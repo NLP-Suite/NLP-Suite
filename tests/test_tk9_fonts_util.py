@@ -40,9 +40,13 @@ def test_a_stubbed_tkinter_needs_nothing():
     assert not t.needed("darwin", MagicMock())
 
 
-def test_match_tk86_sets_tk_86s_72_dpi():
-    from unittest.mock import MagicMock
+def test_tk_scaling_is_left_alone():
+    # Tk 9 converts a pixel font size to points with tk scaling, then draws points 4/3 larger: setting 8.6's 1.0
+    # made every -N px font a third wider again (release-checks run 46519511617)
+    assert not hasattr(t, "match_tk86")
 
-    root = MagicMock()
-    t.match_tk86(root)
-    root.tk.call.assert_called_once_with("tk", "scaling", 1.0)
+
+def test_a_canvas_without_a_size_gets_tk_86s_default():
+    assert t.canvas_86_size(None, {}) == {"width": 283, "height": 198}
+    assert t.canvas_86_size(None, {"width": 50, "bg": "red"}) == {"height": 198, "width": 50, "bg": "red"}
+    assert t.canvas_86_size({"height": 10}, {}) == {"width": 283}
