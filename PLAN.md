@@ -2,13 +2,15 @@
 
 What to do before tagging the next release, and what comes after it. The findings behind each item (evidence, line numbers, proposed fixes) are in [docs/future-work.md](docs/future-work.md); section numbers below refer to it. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release is checked is in §14. What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 23 Nov 2026. v1.6.47 (Python 3.11, Pillow 13, transformers 5: the security release) released 23 Nov; v1.6.46 (fixes from the tool sweep) 23 Nov; v1.6.45 (HW 5 speedups) 22 Nov; v1.6.44 (bundle size) 21 Nov. Releases are Cora's (handed over by Roberto). HW 5 is due Sun 6 Dec.
+**Last updated:** 28 Nov 2026: 1.6.48 checked on CI, ready to tag (below). v1.6.47 (Python 3.11, Pillow 13, transformers 5: the security release) released 23 Nov; v1.6.46 (fixes from the tool sweep) 23 Nov; v1.6.45 (HW 5 speedups) 22 Nov; v1.6.44 (bundle size) 21 Nov. Releases are Cora's (handed over by Roberto). HW 5 is due Sun 6 Dec.
 
 ## Next: 1.6.48, cleanup and what the sweep left
 
-No dependency changes: `requirements*.txt` and the bundled Python (python-build-standalone `20251217`) stay as in 1.6.47, so the sweep against 1.6.47 shows only what the code changed. In order:
+No dependency changes: `requirements*.txt` and the bundled Python (python-build-standalone `20251217`) stay as in 1.6.47, so the sweep against 1.6.47 shows only what the code changed.
 
-1. **Checks before the tag** (§14): tool sweep of the candidate against **1.6.47**: the published zip was swept on 27 Nov, `~/Documents/NLP_output/tool_sweep/1.6.47` (113 ok, 8 EMPTY, 8 WARNED; against rc2 0 regressions, only tie order, §12.4), `bundle_gate.py` against a 1.6.47 snapshot, the self-updater 1.6.47 → 1.6.48. After promotion, merge the release branch back into `roberto` with a merge commit (#1804 did it for 1.6.47).
+**The candidate is `release/v1.6.48`** (28 Nov): #1803 (tests one file per module), #1779 and the categorical charts, the source-checkout sweep config, the dialog-free tests (`fix/tests-no-real-dialogs`), the tie-order fix (`fix/tie-order`, §12.4), the self-updater start race (`fix/updater-swap-start-race-148`, §15), #1706 (`chore/remove-dead-files`), and the version bump. `pytest tests/` 972 passed; `gui_smoke.py` crash list the same as `roberto`'s (Linux).
+
+1. **Checks before the tag** (§14): **done, 28 Nov, on CI** (run 46165327627 on the test branch `claude/tcl9-gui-upgrades-0fr6u2`, the candidate against the published 1.6.47 zips, Windows and the Mac): tool sweep 0 regressions on both; `bundle_gate.py` 0 failures on both (notes only: seven imports no module uses any more, sizes within 5 MB); layout gate as 1.6.47 (Windows at 1920x1080 50/50 on both versions; Mac 6/50 on both, the runner's small screen); gallery 52 screenshots per version on Windows, none on the Mac (the runner cannot take them); the self-updater 1.6.47 → 1.6.48, with 1.6.47's own updater, passed on both. Nothing left before the tag. After promotion, merge the release branch back into `roberto` with a merge commit (#1804 did it for 1.6.47).
 
 ## 1.6.49: Tcl/Tk 9, and the newest CPython 3.11 (§3.3)
 
