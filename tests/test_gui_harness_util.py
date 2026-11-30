@@ -46,3 +46,18 @@ def test_unattended_answers_dialogs_and_starts_nothing(tmp_path):
     assert r.stdout.split() == ["ok", "False", "wait", "0"]
     assert "POPUP showwarning" in r.stderr and "LAUNCH" in r.stderr
     assert not os.path.exists(marker)
+
+
+@pytest.mark.skipif(not HAVE_TK, reason="needs tkinter")
+def test_unattended_keeps_the_real_popen_for_the_harness(tmp_path):
+    # gui_gallery.py restores it around ImageGrab.grab(), which runs `screencapture` on macOS
+    marker = tmp_path / "ran.txt"
+    code = h.UNATTENDED + (
+        "\nimport subprocess, sys"
+        f'\np = subprocess._REAL_POPEN([sys.executable, \'-c\', \'open(r"{marker}", "w").write("x")\'])'
+        "\nprint('wait', p.wait())"
+    )
+    r = h.run_bounded([sys.executable, "-c", code], 60)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.split() == ["wait", "0"]
+    assert os.path.exists(marker)

@@ -437,7 +437,7 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 - No **multi-column chart** regression test for `charts_util` (the v1.6.4 "by Document" grouped-bar fix has no test).
 - **`test_hc_runs_on_real_scikit_learn` fails in a full local run** (27 Nov, on `roberto` too), and passes alone: real scipy's import meets a stub another test file left in `sys.modules` (`TypeError: issubclass() arg 2 must be a class` in `scipy.stats._new_distributions`). CI skips it (no scikit-learn there). Find the stub it meets, and hide it the way the test already hides scikit-learn/scipy stubs.
 
-- **`tests/gui_gallery.py` takes no screenshots on a Mac** (28 Nov): `gui_harness_util.UNATTENDED` fakes `subprocess.Popen`, and PIL's `ImageGrab.grab()` on macOS runs `screencapture` through it, so the grab fails and the card says "no screenshot" (the worker's `SHOT_FAIL` line is dropped when the GUI reported its geometry). Keep the real `Popen` and restore it just before the grab; also show `SHOT_FAIL` on the card. PLAN 1.6.49 item 5.
+- **`tests/gui_gallery.py` took no screenshots on a Mac** (found 28 Nov, fixed 30 Nov): `gui_harness_util.UNATTENDED` faked `subprocess.Popen`, and PIL's `ImageGrab.grab()` on macOS runs `screencapture` through it. The real `Popen` is kept as `subprocess._REAL_POPEN` and restored around the grab; `SHOT_FAIL` shows on the card.
 
 ### 12.7 Hygiene
 

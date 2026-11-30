@@ -45,6 +45,9 @@ class _FakePopen:
     def terminate(self): pass
     def __enter__(self): return self
     def __exit__(self, *a): return False
+# The real Popen stays reachable for the harness itself: on macOS PIL's ImageGrab.grab() runs
+# `screencapture` through subprocess, so gui_gallery.py restores it around the grab.
+_sp._REAL_POPEN = _sp.Popen
 _sp.Popen = _FakePopen
 _os.system = lambda cmd: (print("LAUNCH", str(cmd)[:120], file=_sys.stderr), 0)[1]
 if hasattr(_os, "startfile"):
