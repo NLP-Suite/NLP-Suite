@@ -484,7 +484,7 @@ Deleting someone else's remote branch is Roberto's call.
 - **Long paths:** staging is 17 characters deeper than the install; without Windows LongPathsEnabled the deep `node_modules` paths (#1653) fail to unpack. Fails safely with a message. Fix with #1653.
 - No checksum (GitHub's asset `digest` is unused) and no resume of a broken download. Ctrl-C during the download leaves `_update` behind, which blocks updates for 24 h (the message says which folder to delete).
 - GitHub allows 60 unauthenticated API calls an hour per IP; on a shared campus network the exit-time release lookup can get 403. The fallback is the download page with the reason.
-- The Git update on `current-stable` still runs `git add -A` + `git stash`, so local edits go into a stash silently.
+- The Git update on `current-stable` still runs `git add -A` + `git stash`, so local edits go into a stash silently. Seen 30 Nov 2026 on Roberto's source checkout: it stashed his untracked `config/` (before 1.6.48 ignored it), the menu rebuilt `config/` from defaults and showed the welcome screen again; the old files were only in `stash@{0}`. `reminders/reminders.csv` is tracked and is still stashed on every update. Fix planned for 1.6.50 (PLAN.md).
 - A release file the NLP Suite itself rewrites at run time would keep the backup every time; none is known.
 
 ## 16. Outdated NLP tools and models (scan of 28 Nov 2026)
