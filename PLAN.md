@@ -40,7 +40,6 @@ Ask students who report update problems to send the update log to coralynn.yang@
 ## 1.6.50
 
 - **WordNet zoom-in list order** (§12.4): still changes between builds on one fixed keyword; find out whether NLTK or its WordNet data differ between the two zips.
-- **The Git update must not stash the user's settings** (§15; Roberto, 30 Nov). Small change in `NLP_setup_update_util.py` (the `current-stable` branch, ~line 222): it runs `git add -A .`, `git stash`, `git pull -f origin`, so everything uncommitted goes into a stash without a word. On Roberto's new laptop (30 Nov) the update stashed his whole `config/` (then untracked; `/config/` is in `.gitignore` only since 1.6.48), the menu rebuilt it from defaults and the welcome screen came back (launch count 5 → 1); the old files were only in `stash@{0}`. Since 1.6.48 `config/` is ignored, but `reminders/reminders.csv` is tracked and still goes into the stash on every update. Fix: drop `git add -A` (untracked files then stay put), keep `config/` and `reminders/` out of the stash (`git stash push -- . ':!config' ':!reminders'`, or no stash and `git pull --ff-only`, stopping with a message when local edits block it), and when something was stashed, say so and name `git stash list`. Test on a source checkout with an edited `reminders.csv`, a `config/` folder and an edited `src/` file.
 
 ## After 1.6.50
 
@@ -52,7 +51,7 @@ Ask students who report update problems to send the update log to coralynn.yang@
 - Smaller copy left from #1705 (§5.2); the repeated config warning on a first run from source (§5.3).
 - Roberto's decisions on outdated flows: SRL in the zip, Java row, coreference default, N-grams VIEWER, MALLET coherence, reminders (§5.1).
 - Retest and close recent issues that releases may have fixed; fix the open recent bugs (§10). Triage the 2021–2024 backlog (§11).
-- The updater's known limits: long paths, no checksum or resume, the GitHub API rate limit (§15; the silent `git stash` is in 1.6.50).
+- The updater's known limits: long paths, no checksum or resume, the GitHub API rate limit (§15).
 - UI overhaul (§7), as its own releases.
 - Outdated NLP tools and models (§16): SRL env first, then one configurable embedding model, GlotLID, Maverick and GLiNER as new options; each its own issue, checked with the sweep.
 - Tech debt in §12's order, and the missing chart regression tests (§12.6).
