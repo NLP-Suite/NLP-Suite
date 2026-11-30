@@ -95,3 +95,76 @@ def test_read_git_branch_returns_gits_error_outside_a_repo(tmp_path):
         branch, error = upd.read_git_branch(str(tmp_path))
     assert branch is None
     assert "not a git repository" in error.lower()
+
+
+# The Git update on current-stable (30 Nov 2026: it ran 'git add -A' + 'git stash' and stashed Roberto's config/)
+_GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+
+
+def _g(cwd, *args):
+    return subprocess.run(
+        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True, env=dict(os.environ, **_GIT_ENV)
+    )
+
+
+def _checkout_behind_github(tmp_path):
+    """A 'GitHub' repo with current-stable one commit ahead of the user's source checkout."""
+    github, dev, user = tmp_path / "github.git", tmp_path / "dev", tmp_path / "user"
+    _g(tmp_path, "init", "-q", "--bare", "-b", "current-stable", str(github))
+    _g(tmp_path, "clone", "-q", str(github), str(dev))
+    (dev / "src").mkdir()
+    (dev / "reminders").mkdir()
+    (dev / "src" / "tool.py").write_text("v1\n")
+    (dev / "src" / "other.py").write_text("a\n")
+    (dev / "reminders" / "reminders.csv").write_text("shipped\n")
+    (dev / ".gitignore").write_text("/config/\n")
+    _g(dev, "add", "-A")
+    _g(dev, "commit", "-q", "-m", "1.6.49")
+    _g(dev, "push", "-q", "origin", "current-stable")
+    _g(tmp_path, "clone", "-q", str(github), str(user))
+    (dev / "src" / "tool.py").write_text("v2\n")
+    _g(dev, "commit", "-q", "-am", "1.6.50")
+    _g(dev, "push", "-q", "origin", "current-stable")
+    return user
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs the git program")
+def test_git_update_keeps_settings_and_reminders_and_says_what_it_stashed(tmp_path):
+    user = _checkout_behind_github(tmp_path)
+    (user / "config").mkdir()
+    (user / "config" / "NLP_default_IO_config.csv").write_text("mine\n")
+    (user / "reminders" / "reminders.csv").write_text("my reminders\n")
+    (user / "my_notes.txt").write_text("untracked\n")
+    (user / "src" / "other.py").write_text("my edit\n")
+
+    with mock.patch.dict(os.environ, _GIT_ENV):
+        updated, note = upd.git_update_current_stable(str(user))
+
+    assert updated, note
+    assert (user / "src" / "tool.py").read_text() == "v2\n"
+    assert (user / "config" / "NLP_default_IO_config.csv").read_text() == "mine\n"
+    assert (user / "reminders" / "reminders.csv").read_text() == "my reminders\n"
+    assert (user / "my_notes.txt").read_text() == "untracked\n"
+    # the edit to an NLP Suite file is set aside, named, and the message says how to get it back
+    assert (user / "src" / "other.py").read_text() == "a\n"
+    assert "NLP Suite update" in _g(user, "stash", "list").stdout
+    assert "git stash pop" in note
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs the git program")
+def test_git_update_without_local_edits_stashes_nothing(tmp_path):
+    user = _checkout_behind_github(tmp_path)
+    updated, note = upd.git_update_current_stable(str(user))
+    assert updated and note == ""
+    assert _g(user, "stash", "list").stdout == ""
+    assert (user / "src" / "tool.py").read_text() == "v2\n"
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs the git program")
+def test_git_update_reports_failure_instead_of_claiming_success(tmp_path):
+    user = _checkout_behind_github(tmp_path)
+    _g(user, "remote", "set-url", "origin", str(tmp_path / "no-such-repo.git"))
+    updated, note = upd.git_update_current_stable(str(user))
+    assert not updated
+    assert "Git could not update" in note
+    assert (user / "src" / "tool.py").read_text() == "v1\n"

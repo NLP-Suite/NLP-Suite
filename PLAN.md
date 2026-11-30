@@ -51,7 +51,7 @@ Ask students who report update problems to send the update log to coralynn.yang@
 - Smaller copy left from #1705 (§5.2); the repeated config warning on a first run from source (§5.3).
 - Roberto's decisions on outdated flows: SRL in the zip, Java row, coreference default, N-grams VIEWER, MALLET coherence, reminders (§5.1).
 - Retest and close recent issues that releases may have fixed; fix the open recent bugs (§10). Triage the 2021–2024 backlog (§11).
-- The updater's known limits: long paths, no checksum or resume, the GitHub API rate limit, the silent `git stash` (§15).
+- The updater's known limits: long paths, no checksum or resume, the GitHub API rate limit (§15).
 - UI overhaul (§7), as its own releases.
 - Outdated NLP tools and models (§16): SRL env first, then one configurable embedding model, GlotLID, Maverick and GLiNER as new options; each its own issue, checked with the sweep.
 - Tech debt in §12's order, and the missing chart regression tests (§12.6).

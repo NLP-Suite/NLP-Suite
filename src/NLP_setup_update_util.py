@@ -57,22 +57,21 @@ def exit_window():
                 # if not answer:
                 #     return
                 update_self(GitHub_release_version)
-            else:
-                # should test for stack and not print if 'NLP_menu_main' or 'NLP_welcome_main' are open
-                # import psutil
-                # proc = psutil.Process()
-                # print(proc.open_files())
-                # import inspect
-                # inspect.stack() will return the stack information
-                # ScriptName = inspect.stack()
-                # if not "NLP_setup_IO_main.py" in ScriptName:
-                #     print("ScriptName", ScriptName)
-                if GitHub_release_version.strip() != "0.0.0":  # 0.0.0 = the release could not be checked
-                    print(
-                        "\nYour NLP Suite is up-to-date with the latest release available on GitHub ("
-                        + GitHub_release_version
-                        + ")."
-                    )
+            # should test for stack and not print if 'NLP_menu_main' or 'NLP_welcome_main' are open
+            # import psutil
+            # proc = psutil.Process()
+            # print(proc.open_files())
+            # import inspect
+            # inspect.stack() will return the stack information
+            # ScriptName = inspect.stack()
+            # if not "NLP_setup_IO_main.py" in ScriptName:
+            #     print("ScriptName", ScriptName)
+            elif GitHub_release_version.strip() != "0.0.0":  # 0.0.0 = the release could not be checked
+                print(
+                    "\nYour NLP Suite is up-to-date with the latest release available on GitHub ("
+                    + GitHub_release_version
+                    + ")."
+                )
         except Exception as e:
             print(str(e))
 
@@ -153,6 +152,44 @@ def git_folder_is_damaged(error):
     return "dubious ownership" not in text and any(e in text for e in _DAMAGED_GIT_ERRORS)
 
 
+# The user's own data in a source checkout. config/ is ignored (since 1.6.48); reminders/reminders.csv is
+# tracked, so an update must leave both where they are instead of stashing them.
+USER_DATA_PATHS = ("config", "reminders")
+
+
+def _git(NLPPath, *args):
+    return subprocess.run(["git", *args], cwd=NLPPath, capture_output=True, text=True)
+
+
+def git_update_current_stable(NLPPath):
+    """Pull current-stable into a source checkout without touching the user's settings.
+
+    Untracked files stay where they are (no 'git add -A'). Local edits to tracked files outside
+    USER_DATA_PATHS go into a named stash, and the message says so. The pull is fast-forward only, so
+    it never merges over local commits; when git refuses, nothing is lost and the message gives git's reason.
+    Returns (updated, message)."""
+    excludes = [":(exclude)" + p for p in USER_DATA_PATHS]
+    stash_before = _git(NLPPath, "rev-parse", "-q", "--verify", "refs/stash").stdout.strip()
+    stashed = False
+    if _git(NLPPath, "status", "--porcelain", "--untracked-files=no", "--", ".", *excludes).stdout.strip():
+        result = _git(NLPPath, "stash", "push", "-m", "NLP Suite update: your local edits", "--", ".", *excludes)
+        if result.returncode != 0:
+            return False, "Git could not set your local edits aside, so nothing was updated.\n\n" + (
+                result.stderr or result.stdout
+            ).strip()
+        stashed = _git(NLPPath, "rev-parse", "-q", "--verify", "refs/stash").stdout.strip() != stash_before
+    note = (
+        "\n\nYour edits to NLP Suite files were set aside in a Git stash ('git stash list' shows it; "
+        "'git stash pop' in the NLP Suite folder brings them back). Your settings and reminders were not touched."
+        if stashed
+        else ""
+    )
+    result = _git(NLPPath, "pull", "--ff-only", "origin", "current-stable")
+    if result.returncode != 0:
+        return False, "Git could not update the NLP Suite:\n\n" + (result.stderr or result.stdout).strip() + note
+    return True, note
+
+
 # called by exit_window
 # returns True when error found
 def update_self(GitHub_release_version):
@@ -219,10 +256,23 @@ def update_self(GitHub_release_version):
     branch, git_error = read_git_branch(NLPPath)
     if branch == "current-stable":
         print("Updating the NLP Suite...")
-        for command in (["git", "add", "-A", "."], ["git", "stash"], ["git", "pull", "-f", "origin"]):
-            subprocess.run(command, cwd=NLPPath)
-        print(message_update)
-        mb.showwarning(title="Warning", message=message_update)
+        try:
+            updated, note = git_update_current_stable(NLPPath)
+        except (OSError, subprocess.SubprocessError) as e:
+            updated, note = False, "Git could not be run: " + str(e)
+        if updated:
+            print(message_update + note)
+            mb.showwarning(title="NLP Suite update", message=message_update + note)
+        else:
+            message = (
+                note
+                + "\n\nYou can update by hand with 'git pull' in "
+                + NLPPath
+                + ", or download the new release from\n\n"
+                + RELEASES_URL
+            )
+            print(message)
+            mb.showwarning(title="NLP Suite update", message=message)
         return True
     if branch is not None:
         print(
@@ -291,13 +341,20 @@ def update_self(GitHub_release_version):
         ["git", "init", "."],
         ["git", "remote", "add", "-m", "current-stable", "-f", "origin", "https://github.com/NLP-Suite/NLP-Suite.git"],
         ["git", "checkout", "-f", "current-stable"],
-        ["git", "add", "-A", "."],
-        ["git", "stash"],
-        ["git", "pull", "-f", "origin", "current-stable"],
     )
+    # 'checkout -f' writes current-stable over the tracked files, reminders.csv among them: keep the user's copy
+    reminders = os.path.join(NLPPath, "reminders", "reminders.csv")
+    saved_reminders = None
+    if os.path.isfile(reminders):
+        with open(reminders, "rb") as f:
+            saved_reminders = f.read()
     try:
         for command in commands:
             subprocess.run(command, cwd=NLPPath)
     except (OSError, subprocess.SubprocessError) as e:
         mb.showwarning(title="Git fatal error", message="Rebuilding the .git folder failed.\n\nError: " + str(e))
         return True
+    finally:
+        if saved_reminders is not None:
+            with open(reminders, "wb") as f:
+                f.write(saved_reminders)
