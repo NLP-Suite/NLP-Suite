@@ -136,7 +136,15 @@ try:
     # scaled display (this machine is 150%) a logical bbox grabs a smaller region than the window and
     # cuts the bottom (RUN/CLOSE). Grab the whole physical screen and crop with the logical->physical
     # scale, so it is correct at any scaling.
-    full = ImageGrab.grab()
+    # gui_harness_util.UNATTENDED fakes subprocess.Popen; on macOS grab() runs `screencapture` through it,
+    # so every Mac shot failed silently (28 Nov 2026). Use the real Popen for the grab only.
+    import subprocess as _s
+    _fake = _s.Popen
+    _s.Popen = getattr(_s, "_REAL_POPEN", _fake)
+    try:
+        full = ImageGrab.grab()
+    finally:
+        _s.Popen = _fake
     scale = full.width / w.winfo_screenwidth()
     x, y = w.winfo_rootx(), w.winfo_rooty()
     ww, hh = w.winfo_width(), w.winfo_height()
@@ -283,7 +291,8 @@ def main():
         else:
             note = "overflow %d px &middot; overlaps %d" % (overflow, overlaps)
             if not os.path.exists(png):
-                note += " &middot; no shot"
+                shot_fail = next((ln for ln in out.splitlines() if ln.startswith("SHOT_FAIL")), "")
+                note += " &middot; no shot" + (" (" + esc(shot_fail[:160]) + ")" if shot_fail else "")
         cards.append(
             dict(
                 status=status,
