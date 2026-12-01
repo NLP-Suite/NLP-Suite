@@ -16,7 +16,7 @@ Each piece lands on `roberto` as its own squash-merged PR. `release/vX` is `robe
   - a `sweep` input to `release-checks.yml`, on by default; off only for a candidate that changes no analysis code and no `python-env` (§14).
   - the tag's `build-installers.yml` run publishes the zips of the passing release-checks run for the same commit instead of rebuilding them, and refuses when there is none. Today the published zips are a second build of the checked commit, which resolves unpinned packages again.
   - the Mac check's summary compares the gallery screenshots against the baseline's and lists the GUIs that differ.
-- **WordNet order** (§12.4): found on 1 Dec. It was hash order, not a build difference (NLTK 3.9+ stopped sorting relations), and it also changed a few answers in the actor typology and Zoom OUT/UP. Fix on the fork's `spike/1.6.50-wordnet-order`; it changes analysis output, so it waits until after HW 5.
+- **WordNet order:** fixed on the fork's `spike/1.6.50-wordnet-order`; changes output, so PR after HW 5.
 - **Small student bugs** (§10): the readability tool's negative grade level (#1592), CoNLL Table Analyzer RUN doing nothing (#1607), the GIS country-bias list (#1614), the progress indicator that never shows "complete" (#1616), the encoding warning (#1582).
 - **Retest and close** issues earlier releases may have fixed (§10): #1623 (boxplots), #1620, #1606, #1593, #1589.
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
