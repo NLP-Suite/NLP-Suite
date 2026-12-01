@@ -2,7 +2,7 @@
 
 The findings behind the "Future work" list in [PLAN.md](../PLAN.md): evidence, line numbers, proposed fixes. PLAN.md says what is next; this file says why and how. What has shipped is in [CHANGELOG.md](../CHANGELOG.md): this file lists open items only, so delete an item (or the fixed part of it) in the PR that fixes it.
 
-Moved out of PLAN.md on 11 Nov 2026. The sections keep their scan dates; nothing here was re-checked by the move. The issue lists are proposals for Roberto: nothing in them has been closed or commented on.
+The sections keep their scan dates. The issue lists are proposals for Roberto: nothing in them has been closed or commented on.
 
 ## Contents
 
@@ -27,9 +27,9 @@ Moved out of PLAN.md on 11 Nov 2026. The sections keep their scan dates; nothing
 
 **How it was found:** every `src/*.py` whose module name appears nowhere else in `src/`, `tests/`, `lib/`, the specs, the workflows or the setup scripts (`grep -w`), plus the §5.1 findings. A mention in a comment counts as a use, so the list is short of complete (`videos_util` was found only by reading). Not swept: dead functions and branches inside live modules (§12.7 counts 496 unused variables); `lib/` data files; TIPS pdfs no GUI names.
 
-### 1.1 Kept from #1706
+### 1.1 `post_build_fixup.py`
 
-#1706 (1.6.48) deleted the files §1.1 listed except `post_build_fixup.py`: `NLP_Suite.spec` names it as the local-build counterpart of the workflow's "Copy data directories to dist" step, and it patches `python-env/bin` shebangs (`194365c5`). It is not dead while anyone builds locally. Delete it only together with a note in the spec on how to build locally without it.
+`NLP_Suite.spec` names it as the local-build counterpart of the workflow's "Copy data directories to dist" step, and it patches `python-env/bin` shebangs (`194365c5`). It is not dead while anyone builds locally. Delete it only together with a note in the spec on how to build locally without it.
 
 ### 1.2 Looks dead, is not
 
@@ -47,7 +47,7 @@ Moved out of PLAN.md on 11 Nov 2026. The sections keep their scan dates; nothing
 
 ## 2. Bundle size (scan of 11 Nov 2026)
 
-**Where it stands:** 1.6.44 trimmed the spec to what the menu runs, dropped TensorFlow and 14 packages nothing imports, and recompressed 42 TIPS pdfs (1,332 → 775 MB on the Mac, 1,541 → 863 MB on Windows, CI builds of 13 Nov). Zips since: 1.6.46 723 MB (Mac) and 792 MB (Windows); 1.6.47 789 and 859 MB: Python 3.11 with torch 2.15 and transformers 5 grew the unpacked `python-env` from 1,792 to 2,037 MB (`bundle_gate.py`, 23 Nov). What is left is below.
+**Where it stands:** 1.6.44 trimmed the spec to what the menu runs, dropped TensorFlow and 14 unused packages, and recompressed the TIPS pdfs. Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). What is left is below.
 
 **How it was found:** `gh release view` for the asset sizes; reading `NLP_Suite.spec`, `build-installers.yml` and `run_script_util.py`; a `grep` of `src/*.py` for an `import`/`from` of each package in `requirements*.txt`, then for any mention of the ones with no import. **Not measured:** per-package sizes inside the zip. The figures below that say "estimate" need one release zip unpacked and `du` run on `_internal/` and `python-env/.../site-packages` by package (not possible on Cora's machine; do it on the machine that runs the pre-tag build).
 
@@ -65,16 +65,13 @@ The PyInstaller executable runs only the menu; every tool runs on `python-env`. 
 
 ### 2.5 The checks
 
-On each candidate:
-- `tests/bundle_gate.py` against the last release (`DO_NOT_TRACK=1`).
-- zip size on both OSes; the menu opens from the zip on Windows and on a Mac; `gui_smoke.py`; one tool from each family run from the zip (BERT NER and sentiment, BERTopic, coreference with fastcoref, a CoreNLP parse via the bundled JRE, GIS map, wordclouds, an Excel chart).
-- 14.1: the self-updater 1.6.(n−1) → n still finds its manifest and keeps user files.
+`release-checks.yml` runs `bundle_gate.py`, the sweep, the self-updater and both GUI checks on every candidate (§14). Zip sizes are in its `bundle_gate` notes.
 
 ## 3. Python and pinned dependencies (after 1.6.47)
 
-### 3.1 What 1.6.47 closed
+### 3.1 Dependabot
 
-1.6.47 (23 Nov 2026) moved the build and the bundled `python-env` to Python 3.11, Pillow to 13.0.0 and transformers to 5.x, and deleted `src/requirements*.txt` and `bert-extractive-summarizer` (nothing called it; it held transformers below 4.52). Dependabot on `current-stable` right after the promotion: **0 open, 179 fixed that day.** Re-read it when a requirement changes; `.github/dependabot.yml` is still not wanted (version-update PRs would fight the deliberate pins below).
+Dependabot on `current-stable` showed 0 open alerts after 1.6.47 (23 Nov). Re-read it when a requirement changes.
 
 Not seen by Dependabot: the SRL env (`setup_SRL.py`: `transformer-srl==2.4.6`, torch 1.7, allennlp, spaCy 2, Python 3.8). Old, with advisories of its own, but opt-in and local, with no newer release to move to.
 
@@ -84,7 +81,6 @@ Each of these was found while testing 1.6.47 and is pinned or patched so that re
 
 | What | Where | Why it is held | To move it |
 |---|---|---|---|
-| Tcl/Tk 8.6: python-build-standalone `20251217`, CPython 3.11.14 | `build-installers.yml` (`PBS_TAG`, and a step that fails the build if python-env's Tcl is not 8.6) | From `20260113` on, the Mac (and Linux) 3.11 builds carry Tcl/Tk 9 (`20261110`: 3.11.18 with 9.0.4); the Windows 3.11.18 of `20261124` still carries 8.6.15 (its build log, 28 Nov). Tcl 9 removed `trace variable`, so every GUI that calls `.trace("w", ...)` crashed at open (54 in the first candidate). 3.11.14 lacks four CPython patch releases | §3.3: ported on `chore/tcl9-trace-add`, the bump on `chore/1.6.49-python-3.11.18` (1.6.49) |
 | `pandas>=2.2,<3` | `requirements.txt` | Python 3.10 held it at 2.x; on 3.11 it resolves to 3.1 (default string dtype, copy-on-write). Two tests failed on it (`test_conll_sentence_table`, `test_shape_of_stories_clustering`) | A migration of its own: the pandas 3 deprecation warnings on 2.3 first, then the sweep |
 | `folium<1`, `ipython<9` | `requirements.txt` | 3.11 lifts them to 1.0 and 9; held so GIS maps and pyLDAvis change only when tested for it | Lift one at a time; the GIS and topic-modeling recipes |
 | fastcoref 2.1.6 patched at load | `coreference_neural_util.patch_fastcoref_post_init` | Unmaintained since 2023; on transformers 5 `FCorefModel` misses `post_init()` ("no attribute 'all_tied_weights_keys'"). The patch calls it; weights and clusters match 4.51.3 | Drop the patch if fastcoref gets a release, or replace fastcoref |
@@ -92,22 +88,16 @@ Each of these was found while testing 1.6.47 and is pinned or patched so that re
 
 The local dev env for 3.11 is `NLP311` (conda, Python 3.11.18, Tcl 8.6.15). It did not catch the Tcl 9 crash, because conda's Python has Tcl 8.6: only a sweep or `bundle_gate.py` on the built zip did.
 
-### 3.3 Tcl/Tk 9 (1.6.49)
+### 3.3 Tcl/Tk 9 on the Mac (since 1.6.49)
 
-Goal: bundle the newest CPython 3.11 from python-build-standalone, which on the Mac now comes only with Tcl/Tk 9; the Windows build of the same release (`20261124`, 3.11.18) still has Tcl/Tk 8.6.15. Where each step stands (27 Nov; Windows 28 Nov):
+1.6.49 bundles CPython 3.11.18 (python-build-standalone `20261124`): Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows (the build's Tcl check expects exactly that). What keeps the Mac looking like 8.6, all in `src/tk9_fonts_util.py`, macOS + Tk 9 only:
+- **Fonts:** Tk 9 draws N points as 4/3 N pixels whatever `tk scaling` says; the shim turns point size N into -N px in widget options, ttk styles and `tkinter.font.Font`.
+- **`tk scaling` stays at Tk 9's 1.333.** Tk 9 converts a pixel size to points with it before drawing, so setting 8.6's 1.0 made every -N px font a third larger again (the first 1.6.49 candidate; #1819). Distances in c/i/m/p units follow it too: the only ones in `src/` were the welcome screen's three unsized canvases, which now get 8.6's 283x198 px.
+- With both, the default font, buttons, labels and canvases measure the same as Tk 8.6 to the pixel, and the layout gate gives the same result per GUI on a Mac (30 Nov).
 
-1. **A Tcl 9 dev env: done.** `~/Documents/NLP_output/candidates/tcl9-env/python` is `cpython-3.11.18+20261124` for the Mac (Tcl/Tk 9.0.4, SHA256 checked), with `requirements.txt`, `requirements-mac.txt` and `en_core_web_sm` installed. Every `*_main.py` built on it with `bundle_gate.py`'s harness (real Tk, windows hidden): with `roberto`'s `src/`, 54 crash at open (`bad option "variable": must be add, info, or remove`), as in the first 1.6.47 candidate, so the env reproduces the problem.
-2. **Port the traces: done, `chore/tcl9-trace-add`.** 286 `.trace("w", cb)` calls in 51 files (commented-out ones included) became `.trace_add("write", cb)`, which Tcl 8.6 has too, so it can merge before the Python moves. No callback reads the mode argument (an AST scan of every callback). `tests/test_tk9_compat.py` fails on any old-style trace left in `src/`. With the port, 54 GUIs build on Tcl 9 and `NLP_setup_IO_main` exits while opening, as it does on 8.6 (1.6.47's bundle gate).
-3. **The rest of Tk 9: done on the Mac, `chore/tcl9-trace-add`.** Two bundles that differ only in their Python (3.11.14/Tk 8.6 and 3.11.18/Tk 9), same `src/`, `config/`, `TIPS/` and `jre/`, in `~/Documents/NLP_output/candidates/tcl9-env/pair-*`:
-   - **At open, the same on both:** every GUI's status, and the popups and launches it records, match for all 55 (`pair-tk86.json`, `pair-tk9.json`).
-   - **Layout: Tk 9 drew fonts a third larger.** Tk 8.6 on the Mac drew N points as N pixels; Tk 9 draws 4/3 N and ignores `tk scaling` for point sizes (Courier 12 measured 260 px at every scaling from 0.5 to 2), but not for pixel sizes: it turns -N px into points with `tk scaling`, so -N px matches 8.6 only at Tk 9's own 1.333 (30 Nov). `gui_layout_gate.py` (windows made transparent with `-alpha 0`, so nothing showed on screen): Tk 8.6 49 pass, 1 fail (wordclouds, 71 px, already there); Tk 9 11 pass, 39 fail (overflow up to 452 px). `src/tk9_fonts_util.py`, applied by `GUI_util` and `GUI_IO_util` before the first window, turns point size N into pixel size -N in widget options, ttk styles and `tkinter.font.Font`, on macOS with Tk 9 only. With it Tk 9 matches 8.6 exactly: 49 pass, the same wordclouds overflow.
-   - **Still to look at:** Windows Tk 9 does not arise in 1.6.49 (below); the shim does nothing on Windows. Left: `tkcolorpicker`'s dialog, `PhotoImage` formats, and a look at a few GUIs by a person (the gate measures geometry, not looks). The frozen menu (`_internal`) runs on the build runner's own Python, which keeps Tcl 8.6, so the Windows Tcl DLL list in `build-installers.yml` does not change; the self-updater's window and the Network Graph app use `pack`, which grows to fit.
-4. **The bump: on `chore/1.6.49-python-3.11.18`, not built.** `PBS_TAG` `20261124`, `PY_VER` `3.11.18`, both SHA256 lines from that release's `SHA256SUMS`, and the Tcl check (9 on the Mac, 8.6 on Windows: item 5). Still to do once a candidate is built: the full tool sweep against 1.6.48, the bundle gate, the self-updater (a second python-env swap), and a Windows check (everything above ran on a Mac).
-5. **Windows stays on Tk 8.6.** The first Windows build with this branch's `build-installers.yml` (run 46118332937 on `claude/tcl9-gui-upgrades-0fr6u2`) stopped at the build's Tcl check: `python-env has Tcl/Tk 8.6.15` (python-build-standalone `20261124`, `x86_64-pc-windows-msvc`). The check now expects 9 on the Mac and 8.6 on Windows. So on Windows 1.6.49 changes the Python, not the toolkit: the DPI question (whether Tk 9 declares the process DPI-aware, and what 150 % scaling then does to the placed layout) waits until a Windows build moves to Tk 9, and any Tk 9 feature (SVG images, `tk sysnotify`, `tk print`) needs a fallback on Windows.
-
-6. **Looked at by a person (28 Nov, Cora's Mac, zips of run 46167927020 against the published 1.6.47).** The gallery on each zip's own `python-env` and `src/` (52 GUIs each), compared pixel by pixel, then the menu, welcome screen and Data visualization live. The font fix holds: text size, checkboxes, radio buttons and window sizes match 8.6 everywhere; `tkcolorpicker` works on Tk 9 (both Data visualization colour buttons open, pick and return a colour). Two differences, new on Tk 9:
-   - **Welcome screen (`NLP_welcome_main.py`), fixed 28 Nov, fix corrected 30 Nov (`tk9_fonts_util.canvas_86_size`; looked at by Cora on a Mac the same day: pictures whole, tagline below the buttons, the same as 1.6.47):** the tagline "Go from texts to visuals at the simple click of a button!" sat about 23 px higher, behind the four buttons About / Release history / NLP Suite team / How to cite; the three pictures drew about 20 % larger with their bottoms cut. Cause: `tk scaling` is 1.333 on Tk 9.0.4 on the Mac and 1.0007 on Tk 8.6.14 (the Tk probe of run 46167927020). The three `tk.Canvas` have no size, so they are Tk's default 10c x 7c, in centimetres, which follow `tk scaling`: about 283x198 px on 8.6, 378x265 on Tk 9. The grid then asks for more than the 560 px window, and its two weighted rows (6, the tagline, and 7, the pictures) shrink, so the tagline's centred text rises and the canvases are cut. On real Tk 9.0.3 (Linux, X11), a copy of the welcome grid asks for 642 px at scaling 1.333 (tagline row 123 px, canvases 380x225) and 574 px at 1.0 (157 px, 285x193). The first fix set `tk scaling` to 1.0 on every new `Tk()` on macOS + Tk 9. That undid the font fix in every GUI: Tk 9 converts the shim's pixel sizes to points with `tk scaling`, so at 1.0 all text drew a third larger again ("? HELP" 49 px, 8.6 38; caught 30 Nov by the first Mac screenshots in release-checks run 46519511617, after #1817). Now `tk scaling` stays at Tk 9's value and a `tk.Canvas` given no size gets 8.6's 283x198 px (`tk9_fonts_util.canvas_86_size`); `src/` has no other c/i/m/p distances. Checked on Cora's Mac with the 1.6.49 candidate's `python-env`: the default font, buttons, Arial 22, Courier 12 and the canvas measure the same as Tk 8.6 to the pixel, and `gui_layout_gate.py` gives the same result per GUI on both (48 pass; 3 differences of a few px or 1–2 overlaps, the disabled combobox below).
-   - **Disabled ttk comboboxes: Tk 9's own drawing, no fix at the style level.** On Tk 9 (aqua) they draw a white field with a separate square arrow box, like an enabled one, where 8.6 drew them greyed; they are also 7 px wider. In DB SQL the fourth Cross-complex query box (x +680, width 20) now touches the + button (x +840; the other boxes are 180–190 px apart, this gap 160); the same look in DB PC-ACE data validation, CoNLL table analyzer, Knowledge graphs, GIS and Semantic aggregation (10 px wider window). Tk's source (`macosx/ttkMacOSXTheme.c`, the same in 9.0.4, `core-9-0-branch` and `main` on 28 Nov): the aqua `TCombobox` layout is `Combobox.button` > padding > textarea, and `Combobox.button` reads no style options (`TtkNullElementOptions`) and draws the disabled case like the enabled one (`// Need to add the disabled case to entryDesign.`), so a style map for `fieldbackground` changes nothing; `aquaTheme.tcl` already maps the disabled text to `systemDisabledControlTextColor`. The padding grew from `{4, 4, 20, 4}` (8.6.14) to `{7, 5, 24, 5}`. Options: accept it until Tk draws a disabled state; or, for DB SQL only, move the + button a few px right, or give the four boxes width 19 on macOS + Tk 9 (measure on a Mac first: the expand checkbox is 40 px after the + button).
+Open:
+- **Disabled ttk comboboxes: Tk 9's own drawing, no fix at the style level.** On Tk 9 (aqua) they draw a white field with a separate square arrow box, like an enabled one, where 8.6 drew them greyed; they are also 7 px wider. In DB SQL the fourth Cross-complex query box (x +680, width 20) now touches the + button (x +840; the other boxes are 180–190 px apart, this gap 160); the same look in DB PC-ACE data validation, CoNLL table analyzer, Knowledge graphs, GIS and Semantic aggregation (10 px wider window). Tk's source (`macosx/ttkMacOSXTheme.c`, the same in 9.0.4, `core-9-0-branch` and `main` on 28 Nov): the aqua `TCombobox` layout is `Combobox.button` > padding > textarea, and `Combobox.button` reads no style options (`TtkNullElementOptions`) and draws the disabled case like the enabled one (`// Need to add the disabled case to entryDesign.`), so a style map for `fieldbackground` changes nothing; `aquaTheme.tcl` already maps the disabled text to `systemDisabledControlTextColor`. The padding grew from `{4, 4, 20, 4}` (8.6.14) to `{7, 5, 24, 5}`. Options: accept it until Tk draws a disabled state; or, for DB SQL only, move the + button a few px right, or give the four boxes width 19 on macOS + Tk 9 (measure on a Mac first: the expand checkbox is 40 px after the + button).
+- **Windows on Tk 9** comes only with Python 3.14 (§3.4). Then: whether Tk 9 declares the process DPI-aware and what 150 % scaling does to the placed layout, and a fallback for any Tk 9 feature used (SVG images, `tk sysnotify`, `tk print`). The shim does nothing on Windows.
 
 ### 3.4 Tcl/Tk 9 on Windows means Python 3.14 (resolution check, 28 Nov 2026)
 
@@ -145,7 +135,6 @@ Deletions and behaviour changes. Each is ready to do once decided.
 | 11 | `parsers_annotators_main` | Two unreachable "select Stanford CoreNLP as your default package" branches (300–313, 395–408); "Open coreference GUI" checkbox is read and never used; Word2Vec item never matches its own label; coreference item says "via spaCy" (coreferee is gone); Stanza constituency says "not available yet" though Setup offers it | One PR for the annotator menu |
 | 12 | Open-GUI launchers that use `sys.executable` | `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `DB_SQL_main` (frozen: that is the app, not Python); `corpus_checker_PCACE_data_main` runs `sudo Python X_main.py` on a Mac and launches `WordNet.py`, which does not exist | Use `run_script_util` everywhere |
 | 13 | TIPS menu | "pip install & Anaconda environments", "Python: download, install, run", "Anaconda & pip useful commands" are second in the main TIPS list | Move to the end as developer TIPS, or remove. The pdfs themselves, and the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size", need a read |
-| 14 | Dead files | Deleted by #1706 (1.6.48), except `post_build_fixup.py` (§1.1) | Done |
 | 16 | Reminders | 51 titles are in `reminders.csv` twice, under a GUI and under `*`. Popups read only the `*` row, the dropdown toggles the GUI row, so switching a reminder off there does nothing. About 12 definitions in `reminders_util` are used nowhere (Java 64-bit `-d64`, "CoreNLP Server is shutting down", tkinter Mac bug, SVO/WordNet/MALLET/Google Earth "system requirements") | Delete the per-GUI duplicates and the unused definitions |
 | 18 | wordclouds | Menu offers Wordle (site gone) and Tagxedo (needs Silverlight); "Tagul" is now WordArt; Python WordCloud asks for internet though it needs none | Remove the two, rename the third, drop the check |
 | 19 | `MEMO_Development_Notes.md`, `docs/CustomTkinter-Migration-Plan.md` | June 2026 history (Python 3.8 build, Mac Intel CI, files since deleted); a plan that names `setup-app/` and says installers build from `roberto` | A "historical" banner on each, or delete |
@@ -282,7 +271,6 @@ Every change follows CLAUDE.md: unit tests for new helpers, `pytest tests/`, and
 
 **Compared with §6.2–6.3 (Windows, 9 Nov):** `import GUI_util` is 0.8 s here, not 4.6 s, and the heaviest GUI 13 s, not 30–40 s. Part of that is the Mac, part the work since (1.6.44 moved `requests`, #1704 the Stanza model check). Re-measure on Windows before ranking §6.2's fixes again.
 
-
 ## 7. UI overhaul: findings (10 Nov 2026)
 
 **Decision so far:** stay with CustomTkinter (CTk). A TypeScript front end would mean rewriting 55 GUIs and the way they start each other; CTk keeps every `run()` as it is.
@@ -355,7 +343,6 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| — | MALLET topic modeling crashes in the Mac zip: "Failed to import tkagg backend" (found 22 Nov by `tool_sweep.py`, no issue yet) | Bug | `topic_modeling_gensim_util.py:45` calls `matplotlib.use("TkAgg")` inside a try that falls back to Agg, but `use()` does not load the backend, so it never fails there; the bundled Python's Tk backend then fails at the first figure (`plt.gca()` in the MALLET path). The Suite only saves charts to files: use `Agg` outright, as `charts_util`, `statistics_csv_util` and `GIS_symbolic_util` already do. Gensim's own run passed |
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors don't depend on the corpus. Affects a homework question. Decide: keep, document, or encode in context |
 | 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location. Also matters for the self-updater's `_update` folder |
 | 1623 | Boxplot: asks for an option but none appear | Bug | |
@@ -409,11 +396,6 @@ To do this with `gh` (needs a login): `gh issue close N -c "<comment>"`. Without
 
 Re-measured 18 Nov 2026 over `src/` (223 files). The 16 Jul figures are in brackets.
 
-
-
-| File | Why it is left |
-|---|---|
-
 ### 12.3 Silent failures: 212 bare `except:` [221]
 
 Largest reliability lever. Convert to `except Exception`, and on user-facing paths report via `messagebox`. Worst files in July: `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
@@ -437,8 +419,6 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 - No **multi-column chart** regression test for `charts_util` (the v1.6.4 "by Document" grouped-bar fix has no test).
 - **`test_hc_runs_on_real_scikit_learn` fails in a full local run** (27 Nov, on `roberto` too), and passes alone: real scipy's import meets a stub another test file left in `sys.modules` (`TypeError: issubclass() arg 2 must be a class` in `scipy.stats._new_distributions`). CI skips it (no scikit-learn there). Find the stub it meets, and hide it the way the test already hides scikit-learn/scipy stubs.
 
-- **`tests/gui_gallery.py` took no screenshots on a Mac** (found 28 Nov, fixed 30 Nov): `gui_harness_util.UNATTENDED` faked `subprocess.Popen`, and PIL's `ImageGrab.grab()` on macOS runs `screencapture` through it. The real `Popen` is kept as `subprocess._REAL_POPEN` and restored around the grab; `SHOT_FAIL` shows on the card.
-
 ### 12.7 Hygiene
 
 - Unused variables (F841): 496. Unused imports (F401): 1 [290]. Invalid escapes (W605): 0 [80].
@@ -452,10 +432,11 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 
 Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Remote branches besides `roberto`, `current-stable`:
 
-- `mac-font-pin` (22 Jul 2026): not in `roberto`, no open PR. Check whether it's still needed.
+- `mac-font-pin` (22 Jul 2026): its one change, `GUI_util._pin_default_font_size`, is on `roberto` already. Delete candidate.
+- `docs/plan-updater-stash-config` (Roberto, 30 Nov): merged as part of #1818. Delete candidate.
 - `dictionary` (Sep 2024), `taeeun` (Dec 2024): heads of stale PRs #1528 and #1525. Delete after those PRs are closed.
 - `remove_shortcut_prompt` (2021), `tony` (2023): no open PR. Delete candidates.
-- Cora's, open work: the 1.6.48 candidate (`release/v1.6.48`, PLAN) and 1.6.49 (`chore/tcl9-trace-add`, `chore/1.6.49-python-3.11.18`). The 1.6.43 spike branches and the 1.6.44 backup were deleted on 23 Nov.
+- `release/v1.6.49`: the 1.6.49 release branch, merged back by #1821. Cora's to delete (keep `release/*` until the next release ships, as a reference).
 
 Deleting someone else's remote branch is Roberto's call.
 
@@ -467,11 +448,12 @@ Deleting someone else's remote branch is Roberto's call.
 - **A release may delete files.** The self-updater installs the new release as a whole folder and carries over only `config/`, `reminders/` and files the user added (not in the old manifest); a release file the new release drops is left in `<folder>_previous` and goes with it. A dropped file the user had edited stays in that backup, which is then kept (`user_files` in `NLP_setup_self_update_util.py`).
 - **Pillow** is pinned to 13.0.0 (1.6.47). The old 10.4.0 pin was for a Tcl/Tk crash in `PIL.ImageTk`, which only the Google Earth icon preview still uses, inside a try/except. Don't add new `ImageTk` callers: use `GUI_util.tk_image_from_pil`.
 - **transformers** is `>=5.10` (1.6.47). Don't add a package that holds it below 5; `bert-extractive-summarizer` did, and was removed for it.
-- **CI Python:** 3.11 for tests and installers, and the bundled `python-env` is CPython 3.11.14 from python-build-standalone `20251217` (1.6.47), the last with Tcl/Tk 8.6. 1.6.49 moves it to `20261124` (3.11.18, Tcl/Tk 9.0.4) after the `trace_add` port, on the Mac (Windows: 3.11.18 with Tcl/Tk 8.6.15), and the build then fails if python-env's Tcl is not 9 on the Mac or not 8.6 on Windows. SRL stays on its own 3.8 env.
+- **CI Python:** 3.11 for tests and installers. The bundled `python-env` is CPython 3.11.18 from python-build-standalone `20261124` (1.6.49): Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows; the build fails if that changes (§3.3). The dev env `NLP311` (conda) has Tcl 8.6, so it cannot show Mac Tk 9 problems: use the zip's `python-env`.
 - **Mac runners:** `macos-15` since 2 Nov 2026 (`macos-14` retired). No Intel Mac build.
 - **`src/` is Ruff-formatted** (v1.6.40). PRs opened before that need a rebase, not a hand merge.
 - **Update order matters.** The in-app check reads `current-stable`'s `lib/release_version.txt`, which changes before the tag's zips finish building. The self-updater and the launch popup both wait until that version's zip is on the release page.
 - **Before every tag:** build, unzip both artifacts, confirm `Launch NLP Suite (Mac).command` and the Windows entry point exist, run `tests/bundle_gate.py` (`snapshot` the last release and the candidate, then `compare`), then draft the CHANGELOG section.
+- **The Mac gallery is the only Mac look check on CI.** The Mac runner's ~1024 px screen fails 44 of 50 GUIs in the layout gate on every version, so a size change goes unseen there. Compare the `check-macOS` artifact's `gallery-cand` with `gallery-base` before the tag (on 30 Nov all Mac text was a third larger with every job green; #1819).
 - **When a release changes analysis code**, compare outputs zip against zip with `tests/tool_sweep.py`: `run` each unzipped zip (the last release and the candidate) into its own folder, pass `--external-config config/NLP_setup_external_software_config.csv` so the CoreNLP recipes find CoreNLP, then `compare` the two folders. Use `--only` for the changed tools when `pip list` of the two `python-env`s is the same; run everything when it is not. Differences that are noise, seen on 1.6.44 and 1.6.45: langdetect's confidence and vocd-D (random sampling); CoreNLP's speed assessment (timing); Character Emotion Arcs' character order within a sentence and "Lady Elliot"/"Elliot" (set order); floating-point noise around 1e-14. `tool_sweep_compare.NOISE` encodes these. Without `--external-config`, CoreNLP recipes are SKIPPED (a fresh unzip has no CoreNLP path).
 - **The self-updater can be checked without clicking:** in an unzipped previous release, add a file under `lib/`, a folder, and a config line, then run that release's own `NLP_setup_self_update_util.update_zip_install(app, "<new version>")` on its `python-env` with `tkinter.messagebox` patched to answer Yes, and `NLP_SUITE_UPDATE_QUIET=1` so the swap script shows no dialog. Then diff the tree against a clean unzip of the new release, and call `remove_previous_version(app, background=False)`. It needs the new release published; the swap waits while any `NLP_Suite` process runs. A first launch of the frozen menu opens the welcome screen, which waits for a click before the menu (and its backup cleanup) runs.
 - **The wiki is published from `docs/wiki/`** (one file per page, exact wiki names, plus `_Sidebar.md` and `_Footer.md`). `publish-wiki.yml` copies it over the wiki on every push to `roberto` that touches it, deleting pages that are not there, so edit `docs/wiki/`, never the wiki. On a PR to `roberto` it prints what would change without pushing. The wiki is not tied to releases: a page about a feature that has not shipped waits for the release before it is merged.
@@ -479,12 +461,9 @@ Deleting someone else's remote branch is Roberto's call.
 
 ## 15. The updater: known limits
 
-- **The start race (fixed in 1.6.48).** On a GitHub Windows runner (28 Nov) PowerShell took 30 s to start the swap script; the app gave up at 30 s, said the installer did not start, and deleted the download while the script was starting, which then moved the NLP Suite aside, found nothing to install and moved it back. 1.6.48 waits 120 s and claims the start flag atomically (the app on a timeout, the script as its first act), so a late script changes nothing. Updates *from* 1.6.47 still run 1.6.47's 30 s code: a slow Windows machine may see "the program that installs the new version did not start" once; its NLP Suite keeps working, and the next close tries again.
-
 - **Long paths:** staging is 17 characters deeper than the install; without Windows LongPathsEnabled the deep `node_modules` paths (#1653) fail to unpack. Fails safely with a message. Fix with #1653.
 - No checksum (GitHub's asset `digest` is unused) and no resume of a broken download. Ctrl-C during the download leaves `_update` behind, which blocks updates for 24 h (the message says which folder to delete).
 - GitHub allows 60 unauthenticated API calls an hour per IP; on a shared campus network the exit-time release lookup can get 403. The fallback is the download page with the reason.
-- Fixed in 1.6.49: the Git update on `current-stable` ran `git add -A` + `git stash`, so it set aside every local change without a word (30 Nov 2026 it stashed Roberto's untracked `config/`, and the menu rebuilt it from defaults). It now leaves untracked files and `config/` and `reminders/` alone, stashes only edits to NLP Suite files under a named stash and says so, pulls fast-forward only, and reports git's error instead of claiming success. The .git rebuild keeps `reminders.csv`.
 - A release file the NLP Suite itself rewrites at run time would keep the backup every time; none is known.
 
 ## 16. Outdated NLP tools and models (scan of 28 Nov 2026)
