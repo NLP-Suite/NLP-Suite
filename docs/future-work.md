@@ -350,7 +350,6 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 | 1614 | GIS country-bias list has only 2 countries | Bug | |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
 | 1607 | CoNLL Table Analyzer RUN does nothing | Bug | No error shown, so it breaks the no-silent-failures rule |
-| 1604 | Style analysis error after update | Check | The error is a JSON "detail" message, possibly from a web runner, not this repo |
 | 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Values passed but unused in `GIS_pipeline_util` |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
 | 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Bug | |

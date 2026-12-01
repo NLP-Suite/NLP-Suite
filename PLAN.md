@@ -15,7 +15,6 @@ Each piece lands on `roberto` as its own squash-merged PR. `release/vX` is `robe
 - **Release checks, cheaper and exact:** done on the fork's `spike/1.6.50-release-checks`; open the PR once a fork run passes.
 - **WordNet zoom-in list order** (§12.4): still changes between builds on one fixed keyword; find out whether NLTK or its WordNet data differ between the two zips.
 - **Small student bugs** (§10): the readability tool's negative grade level (#1592), CoNLL Table Analyzer RUN doing nothing (#1607), the GIS country-bias list (#1614), the progress indicator that never shows "complete" (#1616), the encoding warning (#1582).
-- **Close** #1620, #1593, #1589 (retested on 1.6.49); answer #1623, #1606 (the web version, not this repo).
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
 ## On the published 1.6.49, by a person on Windows
