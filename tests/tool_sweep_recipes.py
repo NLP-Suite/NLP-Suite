@@ -234,6 +234,27 @@ for package in ("Stanza", "spaCy", "Stanford CoreNLP"):
         )
     )
 
+# SVO after CoreNLP coreference: the option #1589 reported broken (its coref_CoreNLP output folder was not found)
+add(
+    R(
+        "SVO_CoreNLP_coref",
+        "SVO_main",
+        set=dict(
+            package_var="Stanford CoreNLP",
+            coref_var=1,
+            manual_coref_var=0,
+            SRL_var=0,
+            compare_svo_var=0,
+            gephi_var=0,
+            google_earth_var=0,
+            wordcloud_var=0,
+            map_characters_var=0,
+        ),
+        args=("Stanford CoreNLP",),
+        needs=("corenlp",),
+    )
+)
+
 # ------------------------------------------------------------------ style (each vocabulary option)
 STYLE = {
     "unigrams": "Vocabulary (via unigrams) - List of all words/tokens in input document(s)",
