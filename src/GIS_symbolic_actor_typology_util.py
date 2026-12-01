@@ -168,7 +168,9 @@ def _wordnet_category(word):
             if syn in seen:
                 continue
             seen.add(syn)
-            nxt.extend(syn.hypernyms())
+            # name order: NLTK 3.9+ returns hypernyms in set order, which changes from run to run, and
+            # two anchors on one level then took turns ("quack": professional or criminal_accused)
+            nxt.extend(sorted(syn.hypernyms(), key=lambda s: s.name()))
         if not nxt:
             break
         frontier = nxt

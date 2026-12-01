@@ -84,6 +84,14 @@ def _get_wn_pos(noun_verb):
     return wn.VERB if noun_verb == "VERB" else wn.NOUN
 
 
+def _by_name(synsets):
+    """Synsets in name order. NLTK 3.9+ returns a synset's relations (hyponyms(), hypernyms()) in set order,
+    which changes with Python's per-process string hashing; NLTK 3.8 sorted them by name. Without this, the
+    Zoom IN/DOWN list came out in a different order on every run, and a word with two hypernyms could reach
+    a different anchor in Zoom OUT/UP ("caravan": group or act)."""
+    return sorted(synsets, key=lambda s: s.name())
+
+
 def _get_all_hyponyms(synset):
     result = []
     queue = [synset]
@@ -95,7 +103,7 @@ def _get_all_hyponyms(synset):
         seen.add(s)
         for lemma in s.lemmas():
             result.append((lemma.name().replace("_", " "), s))
-        queue.extend(s.hyponyms())
+        queue.extend(_by_name(s.hyponyms()))
     return result
 
 
@@ -110,7 +118,7 @@ def _climb_to_top(synset, top_synsets):
         lexname = current.lexname().split(".")[-1] if "." in current.lexname() else current.lexname()
         if lexname in top_synsets:
             return lexname, path
-        for parent in current.hypernyms():
+        for parent in _by_name(current.hypernyms()):
             queue.append((path + [parent.name()], parent))
     return "unknown", [synset.name()]
 
@@ -154,7 +162,7 @@ def _climb_to_target(synset, target_synsets, top_synsets):
         visited.add(current)
         if current in target_synsets:
             return current.lemmas()[0].name().replace("_", " "), path
-        for parent in current.hypernyms():
+        for parent in _by_name(current.hypernyms()):
             queue.append((path + [parent.name()], parent))
     category, path = _climb_to_top(synset, top_synsets)
     return "(other) " + category, path
