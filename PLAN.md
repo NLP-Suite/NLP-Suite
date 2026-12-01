@@ -12,10 +12,7 @@ Each piece lands on `roberto` as its own squash-merged PR. `release/vX` is `robe
 
 ## 1.6.50, after HW 5
 
-- **Release checks, cheaper and exact** (no change to the zip):
-  - a `sweep` input to `release-checks.yml`, on by default; off only for a candidate that changes no analysis code and no `python-env` (§14).
-  - the tag's `build-installers.yml` run publishes the zips of the passing release-checks run for the same commit instead of rebuilding them, and refuses when there is none. Today the published zips are a second build of the checked commit, which resolves unpinned packages again.
-  - the Mac check's summary compares the gallery screenshots against the baseline's and lists the GUIs that differ.
+- **Release checks, cheaper and exact** (no change to the zip): spiked on the fork's `spike/1.6.50-release-checks` (1 Dec). A `sweep` input to `release-checks.yml` (on by default); the tag publishes the checked zips instead of rebuilding them, and refuses when there is no passing run for its commit; each check job's summary lists the GUIs whose screenshots differ from the baseline's. Left: one end-to-end run on the fork (checks on a branch, then a throwaway tag) before the PR.
 - **WordNet zoom-in list order** (§12.4): still changes between builds on one fixed keyword; find out whether NLTK or its WordNet data differ between the two zips.
 - **Small student bugs** (§10): the readability tool's negative grade level (#1592), CoNLL Table Analyzer RUN doing nothing (#1607), the GIS country-bias list (#1614), the progress indicator that never shows "complete" (#1616), the encoding warning (#1582).
 - **Retest and close** issues earlier releases may have fixed (§10): #1623 (boxplots), #1620, #1606, #1593, #1589.

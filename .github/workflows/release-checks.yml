@@ -13,11 +13,18 @@ on:
       baseline:
         description: Last published release to compare against (e.g. 1.6.48)
         required: true
+      sweep:
+        description: Run the tool sweep (off only when the candidate changes no analysis code and no python-env)
+        type: boolean
+        default: true
   workflow_call:  # so another workflow can run these checks (the test branch did, 28 Nov)
     inputs:
       baseline:
         type: string
         required: true
+      sweep:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -129,6 +136,13 @@ jobs:
             mv tests/gui_gallery.html tests/gui_screenshots "results/gallery-$d/" 2>/dev/null || true
           done
 
+      - name: Gallery, candidate against baseline (the GUIs whose screenshots differ; also in the job summary)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install pillow
+          python .github/release-checks/gallery_diff.py results/gallery-base/gui_screenshots results/gallery-cand/gui_screenshots 2>&1 | tee results/gallery-diff.txt
+
       - name: Summary (probes, bundle_gate verdict, layout and gallery counts)
         if: always()
         run: |
@@ -137,6 +151,7 @@ jobs:
             echo "===== layout-$d: $(grep -E '^[0-9]+ GUIs:' results/layout-$d.txt 2>/dev/null)"
             echo "===== gallery-$d: $(ls results/gallery-$d/gui_screenshots 2>/dev/null | wc -l) screenshots"
           done
+          echo "===== results/gallery-diff.txt"; cat results/gallery-diff.txt 2>/dev/null || echo "(missing)"
 
       - name: Upload results
         if: always()
@@ -147,8 +162,10 @@ jobs:
           retention-days: 30
 
   # Tool sweep: each tool's real run() on lib/sampleData, on each zip's own python-env and src/.
+  # Off with sweep: false (docs/future-work.md section 14). The tag's publish step accepts a run either way.
   sweep:
     needs: build
+    if: inputs.sweep
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -226,7 +243,7 @@ jobs:
 
   sweep-compare:
     needs: sweep
-    if: always()
+    if: always() && inputs.sweep
     timeout-minutes: 30
     strategy:
       fail-fast: false
