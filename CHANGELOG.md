@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased
+- **CoNLL Table Analyzer: RUN no longer turns off without a word.** Selecting a csv file that is not a CoNLL table (for example a noun or verb list the analyzer itself wrote, whose names also contain "CoNLL") turned the RUN button grey with no message, so clicking it did nothing (#1607). The analyzer now says why the file cannot be used and which file to pick instead.
+- **Readability never reports a "-1th grade".** The overall readability consensus comes from the textstat library, whose versions before 0.7.13 could put a very short sentence ("Go.") at "-1th and 0th grade". The NLP Suite now requires 0.7.13 or later, which keeps the consensus between grades 1 and 18 (#1592). The individual formulas, such as Flesch-Kincaid, can still be below zero for such sentences: that is how those formulas are defined.
+
 ## v1.6.49
 - **The NLP Suite runs on Python 3.11.18, with Tcl/Tk 9 on the Mac.** The bundled Python moves from 3.11.14 to 3.11.18, which brings four Python security releases. On the Mac these Python builds come only with Tcl/Tk 9, the toolkit that draws the windows, so windows may look slightly different there; on Windows the toolkit stays Tcl/Tk 8.6. Like 1.6.47, the update replaces the whole bundled Python, so it is a larger download than usual.
 - **Ready for Tcl/Tk 9 (behind the scenes).** Every window now watches its menus and checkboxes the way both Tcl/Tk 8.6 and 9 support (286 places), and on a Mac with Tcl/Tk 9 text is drawn at the size the windows were laid out for (Tk 9 draws it a third larger), so the NLP Suite can move to the newest Python 3.11 builds, which come only with Tcl/Tk 9 on the Mac. Nothing changes on the current version.

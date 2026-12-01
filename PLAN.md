@@ -17,7 +17,7 @@ Each piece lands on `roberto` as its own squash-merged PR. `release/vX` is `robe
   - the tag's `build-installers.yml` run publishes the zips of the passing release-checks run for the same commit instead of rebuilding them, and refuses when there is none. Today the published zips are a second build of the checked commit, which resolves unpinned packages again.
   - the Mac check's summary compares the gallery screenshots against the baseline's and lists the GUIs that differ.
 - **WordNet zoom-in list order** (§12.4): still changes between builds on one fixed keyword; find out whether NLTK or its WordNet data differ between the two zips.
-- **Small student bugs** (§10): the readability tool's negative grade level (#1592), CoNLL Table Analyzer RUN doing nothing (#1607), the GIS country-bias list (#1614), the progress indicator that never shows "complete" (#1616), the encoding warning (#1582).
+- **Small student bugs** (§10), on the fork's `spike/1.6.50-student-bugs` (1 Dec): #1607 (RUN disabled without a message) fixed; #1592 fixed by requiring textstat 0.7.13 (waits for HW 5: changes output); #1582 gone since Python 3.11, to close; #1614 and #1616 need information from the reporters.
 - **Retest and close** issues earlier releases may have fixed (§10): #1623 (boxplots), #1620, #1606, #1593, #1589.
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 

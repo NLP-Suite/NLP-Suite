@@ -1347,9 +1347,18 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 def changed_filename(tracedInputFile):
     global error
     if os.path.isfile(tracedInputFile):
-        if not CoNLL_util.check_CoNLL(tracedInputFile, True):
+        problem = CoNLL_util.CoNLL_input_problem(tracedInputFile)
+        if problem:
             error = True
             GUI_util.run_button.configure(state="normal" if run_parser_var.get() else "disabled")
+            # #1607: RUN used to turn grey here without a word, so clicking it "did nothing"
+            if not run_parser_var.get():
+                mb.showwarning(
+                    title="Input file",
+                    message=problem
+                    + "\n\nRUN stays disabled until a CoNLL table is selected (Setup INPUT/OUTPUT configuration), "
+                    "or until you tick 'Run the default parser' to parse your texts first.",
+                )
             return
         else:
             error = False

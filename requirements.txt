@@ -25,7 +25,8 @@ spacy
 nltk
 gensim
 textblob
-textstat
+# floor: 0.7.13 clamps the readability consensus to grades 1-18; older versions wrote "-1th and 0th grade" (#1592)
+textstat>=0.7.13
 nrclex
 langdetect
 langid

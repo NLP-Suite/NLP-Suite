@@ -348,19 +348,19 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 | 1623 | Boxplot: asks for an option but none appear | Bug | |
 | 1620 | pdf → txt converter error | Retest | v1.6.34 fixed several pdf → txt faults |
 | 1619 | Selecting a new input file/directory (pdf converter) | Bug | CANCEL path in the I/O setup |
-| 1616 | Progress indicator never shows "complete" | Bug | All tools |
-| 1614 | GIS country-bias list has only 2 countries | Bug | |
+| 1616 | Progress indicator never shows "complete" | Needs info | The NLP Suite draws no progress indicator: the "circling" one is the system's busy cursor while a tool runs on the window's thread (§6). Ask which OS and for a screenshot |
+| 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced (1 Dec): the list has had all 254 countries since 2023, and Tk receives all 254 (10 rows shown, with a scrollbar). Ask for a screenshot and the OS |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
-| 1607 | CoNLL Table Analyzer RUN does nothing | Bug | No error shown, so it breaks the no-silent-failures rule |
+| 1607 | CoNLL Table Analyzer RUN does nothing | Fixed on fork | Choosing a csv that is not a CoNLL table disabled RUN silently. `spike/1.6.50-student-bugs` says why (`CoNLL_util.CoNLL_input_problem`) |
 | 1606 | Gensim Word2Vec error | Retest | v1.6.39 fixed Gensim Word2Vec with Lemmatize |
 | 1604 | Style analysis error after update | Check | The error is a JSON "detail" message, possibly from a web runner, not this repo |
 | 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Values passed but unused in `GIS_pipeline_util` |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
 | 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Bug | |
 | 1593 | Sentiment Analysis GUI fails to open | Retest | Run `tests/gui_smoke.py` |
-| 1592 | Readability: negative grade level ("-1th grade") | Bug | Clamp or label below grade 1 |
+| 1592 | Readability: negative grade level ("-1th grade") | Fixed on fork | The label is textstat's; 0.7.13 clamps it to 1-18. `spike/1.6.50-student-bugs` sets `textstat>=0.7.13` |
 | 1589 | SVO + CoreNLP coreference error (Mac M2) | Retest | v1.6.40 fixed SVO-with-coreference crashes |
-| 1582 | Deprecated `encoding='utf-8', strict=True` warning | Bug | Small |
+| 1582 | Deprecated `encoding='utf-8', strict=True` warning | Close | From `pycorenlp` (0.3.0, unmaintained) on Python 3.8. On 3.11 (since 1.6.47) the call raises, pycorenlp swallows it and returns the text, which `process_CoreNLP_error` parses: no warning, same result |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
 | 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the WSI crash, not the output format |
 | 1573 | Normalize punctuation frequencies | Enhancement | |
