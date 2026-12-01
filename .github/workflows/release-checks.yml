@@ -39,9 +39,11 @@ env:
 jobs:
   build:
     uses: ./.github/workflows/build-installers.yml
-    # its release job asks for contents: write; it only runs on a v* tag, never on this branch
+    # Its release job asks for contents: write and its checked-zips job for actions: read. Both only run on a
+    # v* tag push, never here, but a called workflow may not ask for more than the caller grants, so grant both.
     permissions:
       contents: write
+      actions: read
 
   check:
     needs: build
