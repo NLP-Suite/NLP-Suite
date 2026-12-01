@@ -127,6 +127,15 @@ try:
     w.lift()
     w.attributes('-topmost', True)
     w.update_idletasks()
+    # On CI, move the pointer to the screen's bottom-right corner, off the window: the window sits at +0+0,
+    # and whatever widget lay under the runner's resting pointer showed its hover tip in the screenshot
+    # (21 of 52 Windows shots differed between two builds of the same GUIs on 1 Dec, all from tips).
+    # Not on a person's machine, where it would take their mouse.
+    if os.environ.get('GITHUB_ACTIONS'):
+        try:
+            w.event_generate('<Motion>', warp=True, x=w.winfo_screenwidth() - 2, y=w.winfo_screenheight() - 2)
+        except Exception as e:
+            print("pointer warp failed:", e, file=sys.stderr)
     w.update()
     time.sleep(0.6)
     w.update_idletasks()
