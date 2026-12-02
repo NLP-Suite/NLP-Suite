@@ -145,7 +145,9 @@ def _wordnet_category(word):
         # classified exactly as before. Geocodable places are GIS_main's business, not this tool's.
         if syn.instance_hypernyms():
             continue
-        for path in syn.hypernym_paths():
+        # Paths in the order NLTK 3.8 gave them (depth first over hypernyms sorted by name); NLTK 3.9+
+        # returns hypernyms in set order, which changes from run to run, so the first anchor found did too.
+        for path in sorted(syn.hypernym_paths(), key=lambda p: [s.name() for s in reversed(p)]):
             for hyp in reversed(path):  # most specific first
                 cat = anchor_to_cat.get(hyp.name())
                 if cat:
