@@ -67,7 +67,6 @@ import IO_internet_util
 import IO_user_interface_util
 import reminders_util
 import run_script_util
-import TIPS_util
 
 # import pip not used
 # def install(software_name):
@@ -367,20 +366,6 @@ def check_java_installation(script):
             reminder_message=reminder_message,
         )
 
-    if system_output != "":
-        # checking for 64 bits windows machines
-        if platform == "win32" and "CoreNLP" in script:
-            for info in system_output.split(" "):
-                if "-Bit" in info:  # find the information about bit
-                    if info[:2] != "64":  # check if it's 64 bit
-                        message = "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nAfter checking the Java version installed in your machine, if 32-Bit you will need to uninstall it and download and install the Java 64-Bit version,\n\nTHE PROGRAM WILL EXIT.\n\nDo you want to open the TIPS file now?"
-                        answer = tk.messagebox.askyesno(
-                            "Java version Error",
-                            "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, configure your machine to use JAVA 64-Bit.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nDo you want to open the TIPS file now?",
-                        )
-                        if answer:
-                            TIPS_util.open_TIPS("TIPS_NLP_Stanford CoreNLP memory issues.pdf")
-                        Java_errorFound = True
     return Java_errorFound, error_code, system_output, java_version
 
 
