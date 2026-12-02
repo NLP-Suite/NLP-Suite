@@ -3,6 +3,7 @@
 # if IO_libraries_util.install_all_Python_packages(GUI_util.window, "CoNLL_util",
 # 								['os', 'io','tkinter','pandas','time']) == False:
 # 	sys.exit(0)
+import csv
 import os
 import time
 import tkinter.messagebox as mb
@@ -284,6 +285,41 @@ def find_full_clausalTag(__form__, __clausalTag__):
 # Check that a csv file is a valid CoNLL table.
 # Accepts tables produced by CoreNLP, Stanza, or spaCy.
 # returns False if filename is NOT CoNLL
+def CoNLL_input_problem(filename):
+    """Why *filename* cannot go into the CoNLL Table Analyzer, as a sentence for the user, or "" when it can.
+    Reads only the header row and shows nothing, so a GUI callback can decide whether and how to say it
+    (#1607: picking a csv that was not a CoNLL table turned RUN off without a word)."""
+    if not filename:
+        return "No CoNLL table is selected."
+    if not os.path.isfile(filename):
+        return "The file " + filename + " does not exist."
+    if not filename.lower().endswith(".csv"):
+        return (
+            "The file " + os.path.basename(filename) + " is not a csv file. The CoNLL Table Analyzer needs "
+            "the csv CoNLL table written by Stanford CoreNLP, Stanza or spaCy."
+        )
+    try:
+        with open(filename, encoding="utf-8-sig", errors="ignore", newline="") as f:
+            headers = next(csv.reader(f), [])
+    except OSError as e:
+        return "The file " + os.path.basename(filename) + " could not be read: " + str(e)
+    missing = REQUIRED_COLUMNS - set(headers)
+    if missing:
+        if len(missing) > len(REQUIRED_COLUMNS) // 2:
+            what = "it has none of a CoNLL table's columns, such as Form, Head and DepRel"
+        else:
+            what = "it has no " + ", ".join(sorted(missing)) + " column" + ("s" if len(missing) > 1 else "")
+        return (
+            "The file "
+            + os.path.basename(filename)
+            + " is not a CoNLL table: "
+            + what
+            + ". Tables the analyzer writes from a CoNLL table (noun lists, verb lists and the like) cannot be "
+            "analyzed again; select the CoNLL table the parser wrote (its name ends in CoNLL.csv)."
+        )
+    return ""
+
+
 def check_CoNLL(filename, skipWarning=False):
     headers = IO_csv_util.get_csvfile_headers(filename)
     header_set = set(headers)

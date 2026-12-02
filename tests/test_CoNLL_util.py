@@ -236,3 +236,37 @@ def test_noun_and_verb_lists_come_out_in_the_same_order_every_run(real_pandas, t
             writer.writerow([1, noun, noun, "NN", "O", "0", "root", "", "", i, 1, 1, "doc1.txt"])
     nouns_form_csv = CoNLL_util.get_nouns_verbs_CoNLL(str(path), str(tmp_path))[0]
     assert list(real_pandas.read_csv(nouns_form_csv)["Nouns"]) == nouns
+
+
+# --- CoNLL_input_problem (#1607: RUN turned off without a word when the input was not a CoNLL table) ---
+
+
+def _csv(path, header):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow(header)
+    return str(path)
+
+
+def test_a_CoNLL_table_has_no_problem(tmp_path):
+    assert CoNLL_util.CoNLL_input_problem(_csv(tmp_path / "NLP_CoNLL_Stanza.csv", HEADER)) == ""
+
+
+def test_a_noun_list_is_named_as_not_a_CoNLL_table(tmp_path):
+    p = _csv(tmp_path / "NLP_CoreNLP_PCFG_CoNLL_nouns_form.csv", ["Form", "Frequency"])
+    msg = CoNLL_util.CoNLL_input_problem(p)
+    assert "is not a CoNLL table" in msg
+    assert "none of a CoNLL table's columns" in msg
+    assert "NLP_CoreNLP_PCFG_CoNLL_nouns_form.csv" in msg
+
+
+def test_a_txt_file_and_a_missing_file_and_nothing(tmp_path):
+    txt = tmp_path / "a.txt"
+    txt.write_text("hello")
+    assert "is not a csv file" in CoNLL_util.CoNLL_input_problem(str(txt))
+    assert "does not exist" in CoNLL_util.CoNLL_input_problem(str(tmp_path / "gone.csv"))
+    assert CoNLL_util.CoNLL_input_problem("") == "No CoNLL table is selected."
+
+
+def test_one_missing_column_is_singular(tmp_path):
+    p = _csv(tmp_path / "t.csv", [h for h in HEADER if h != "NER"])
+    assert "has no NER column." in CoNLL_util.CoNLL_input_problem(p)

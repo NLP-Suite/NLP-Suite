@@ -342,15 +342,12 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors don't depend on the corpus. Affects a homework question. Decide: keep, document, or encode in context |
 | 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location. Also matters for the self-updater's `_update` folder |
 | 1619 | Selecting a new input file/directory (pdf converter) | Bug | CANCEL path in the I/O setup |
-| 1616 | Progress indicator never shows "complete" | Bug | All tools |
-| 1614 | GIS country-bias list has only 2 countries | Bug | |
+| 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor (§6); reporter asked for OS and screenshot (1 Dec) |
+| 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
-| 1607 | CoNLL Table Analyzer RUN does nothing | Bug | No error shown, so it breaks the no-silent-failures rule |
 | 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Values passed but unused in `GIS_pipeline_util` |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
 | 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Bug | |
-| 1592 | Readability: negative grade level ("-1th grade") | Bug | Clamp or label below grade 1 |
-| 1582 | Deprecated `encoding='utf-8', strict=True` warning | Bug | Small |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
 | 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the WSI crash, not the output format |
 | 1573 | Normalize punctuation frequencies | Enhancement | |
