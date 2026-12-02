@@ -1065,6 +1065,9 @@ SRL_checkbox = tk.Checkbutton(
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, SRL_checkbox, False
 )
+# the downloaded NLP Suite cannot set up SRL (it needs its own conda Python 3.8 environment)
+if IO_libraries_util.downloaded_build():
+    SRL_checkbox.configure(state="disabled")
 
 SSC_var.set(0)
 SSC_checkbox = tk.Checkbutton(

@@ -101,6 +101,12 @@ def is_available():
     return bool(srl_python()) and os.path.isfile(SRL_WORKER) and bool(srl_model())
 
 
+def _downloaded_build():
+    import IO_libraries_util
+
+    return IO_libraries_util.downloaded_build()
+
+
 def availability_message():
     """Human-readable reason SRL can't run, for surfacing to the user (no silent failure)."""
     missing = []
@@ -110,8 +116,9 @@ def availability_message():
         missing.append("the SRL model (lib/SRL/%s)" % _MODEL_FILENAME)
     if not os.path.isfile(SRL_WORKER):
         missing.append("the SRL worker script (src/SRL_worker.py)")
-    if getattr(sys, "frozen", False):
-        # the downloaded (zip) NLP Suite has no conda and no setup_SRL.py
+    if _downloaded_build():
+        # the downloaded (zip) NLP Suite has no conda and no setup_SRL.py. Its tools run on the bundled
+        # python-env, where sys.frozen is False, so test the install, not sys.frozen
         return (
             "Semantic Role Labeling is not included in the downloaded NLP Suite: it needs its own "
             "Python 3.8 environment, which cannot be bundled.\n\nSRL is available when the NLP Suite "

@@ -1789,7 +1789,8 @@ SRL_checkbox = tk.Checkbutton(
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.run_button_x_coordinate, y_multiplier_integer, SRL_checkbox
 )
-SRL_checkbox.configure(state="normal")
+# the downloaded NLP Suite cannot set up SRL (it needs its own conda Python 3.8 environment)
+SRL_checkbox.configure(state="disabled" if IO_libraries_util.downloaded_build() else "normal")
 
 gephi_var.set(1)
 gephi_checkbox = tk.Checkbutton(window, text="Visualize SVO relations ", variable=gephi_var, onvalue=1, offvalue=0)
