@@ -612,3 +612,70 @@ def test_no_multilingual_pipeline_in_src_is_built_directly():
             ):
                 direct.append(f"{os.path.basename(path)}:{n.lineno}")
     assert direct == [], "build it with IO_internet_util.stanza_multilingual_pipeline: " + ", ".join(direct)
+
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+
+def test_release_check_asks_github_once_per_session(monkeypatch):
+    # every window used to ask GitHub before it could be used (docs/future-work.md §6.6); the first answer is
+    # kept in the environment, which the windows the menu starts inherit
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    calls = []
+    requests = types.SimpleNamespace(get=lambda url, timeout: calls.append(url) or _Resp(200, "1.6.50\n\n"))
+    monkeypatch.setitem(sys.modules, "requests", requests)
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert len(calls) == 1
+    assert os.environ[IO_internet_util.GITHUB_RELEASE_ENV] == "1.6.50"
+
+
+def test_release_check_failure_is_not_remembered(monkeypatch):
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: False)
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(get=lambda url, timeout: _Resp(404, "")))
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    assert IO_internet_util.GITHUB_RELEASE_ENV not in os.environ
+
+
+def test_wait_for_server_returns_as_soon_as_the_port_answers():
+    # CoreNLP used to be given a fixed 5 s to start (docs/future-work.md §6.5): often too long, sometimes too short
+    import socket
+
+    import IO_internet_util
+
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    threading.Timer(0.3, server.listen).start()
+    start = time.time()
+    try:
+        assert IO_internet_util.wait_for_server(port, timeout=10)
+    finally:
+        server.close()
+    assert time.time() - start < 3
+
+
+def test_wait_for_server_stops_when_the_server_process_has_died():
+    import socket
+
+    import IO_internet_util
+
+    free = socket.socket()
+    free.bind(("127.0.0.1", 0))
+    port = free.getsockname()[1]
+    free.close()  # nothing listens on port now
+    dead = types.SimpleNamespace(poll=lambda: 1)
+    start = time.time()
+    assert not IO_internet_util.wait_for_server(port, process=dead, timeout=10)
+    assert time.time() - start < 2
+    assert not IO_internet_util.wait_for_server(port, timeout=0.5)

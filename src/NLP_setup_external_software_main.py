@@ -16,7 +16,6 @@ if (
 #   def external_software_install(calling_script, software_name, existing_software_config):
 
 import os
-import time
 import tkinter as tk
 import tkinter.messagebox as mb
 import webbrowser
@@ -98,7 +97,6 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def openConfigFile():
     IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
 
 
 openInputConfigFile_button = tk.Button(

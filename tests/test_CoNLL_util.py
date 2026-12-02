@@ -69,7 +69,6 @@ def real_pandas(monkeypatch):
         pandas, saved = _real_pandas.swap_in()
     except ImportError as exc:
         pytest.skip(f"real pandas not available: {exc}")
-    monkeypatch.setattr(CoNLL_util, "pd", pandas)
     yield pandas
     _real_pandas.swap_out(saved)
 

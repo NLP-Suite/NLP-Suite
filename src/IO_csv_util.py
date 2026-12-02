@@ -8,8 +8,6 @@ import csv
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -102,6 +100,8 @@ def get_csvfile_headers(csvFile, ask_Question=False):
 def get_csvfile_headers_pandas(inputFilename):
     # index_col = 0 excludes the first column, an ID column; but... we need that column
     # headers = pd.read_csv(inputFilename, index_col=0, nrows=0).columns.tolist()
+    import pandas as pd
+
     try:
         headers = pd.read_csv(inputFilename, nrows=0, encoding="utf-8", on_bad_lines="skip").columns.tolist()
     except:
@@ -192,6 +192,8 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
     entire file into a DataFrame just to take .shape off it.
 
     Columns come from the header alone, so a header-only file still reports its column count."""
+    import pandas as pd
+
     nRecords = 0
     nColumns = 0
     try:
@@ -208,6 +210,8 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
 
 # inputFile has path
 def GetMaxValueInCSVField(inputFilename, algorithm="", columnHeader="Document ID", encodingValue="utf-8"):
+    import pandas as pd
+
     maxvalue = 0
     try:
         df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
@@ -286,6 +290,8 @@ def df_to_csv(window, data_frame, outputFilename, headers=None, index=False, lan
 
 # TODO this is a quick way to still use the old-fashioned way of saving a csv fle
 def list_to_csv(window, list_output, outputFilename, colnum=0, encoding="utf-8"):
+    import pandas as pd
+
     error = False
     if not isinstance(list_output, list):
         return True
@@ -333,6 +339,8 @@ def openCSVOutputFile(outputCSVFilename, IO="w", encoding="utf-8", errors="ignor
 
 
 def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=None):
+    import pandas as pd
+
     import IO_files_util
 
     # TODO must check for data_files passed
@@ -350,6 +358,8 @@ def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=Non
 def convert_Excel_to_csv(inputFilename, outputDir, headers=None):
     # importing pandas as pd
     # Read and store content of an excel file
+    import pandas as pd
+
     read_file = pd.read_excel(inputFilename)
 
     # Write the dataframe object
@@ -368,6 +378,8 @@ def convert_Excel_to_csv(inputFilename, outputDir, headers=None):
 # sort a csv file by a set of columns
 # headers_tobe_sorted is a list of type ['Document ID','Sentence ID']
 def sort_csvFile_by_columns(inputFilename, outputFilename, headers_tobe_sorted):
+    import pandas as pd
+
     df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     df = df.sort_values(by=headers_tobe_sorted)
     df.to_csv(outputFilename, encoding="utf-8", index=False)
@@ -401,6 +413,8 @@ def undressFilenameForCSVHyperlink(fileName):
 #   the function will remove the hyperlinks from every col & row
 # returns a boolean True and the filename no_hyperlink_filename
 def remove_hyperlinks(inputFilename):
+    import pandas as pd
+
     try:
         data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except pd.errors.ParserError:
@@ -432,6 +446,8 @@ def remove_hyperlinks(inputFilename):
 # header1 is old header, header2 is new header
 # returns True if header is changed successfully; otherwise false
 def rename_header(inputFilename, header1, header2):
+    import pandas as pd
+
     headerFound = False
     if not inputFilename.endswith(".csv"):
         mb.showwarning(
@@ -470,6 +486,8 @@ def rename_header(inputFilename, header1, header2):
 
 
 def export_csv_to_text(inputFilename, outputDir, column=None, column_list=[]):
+    import pandas as pd
+
     filename, file_extension = os.path.splitext(inputFilename)
 
     if inputFilename == "" or file_extension != ".csv":
@@ -561,6 +579,8 @@ def df_to_list(df):
 
 
 def list_to_df(tag_list):
+    import pandas as pd
+
     header = tag_list[0]
     df = pd.DataFrame(tag_list[1:], columns=header)
     return df
@@ -570,6 +590,8 @@ def header_check(inputFile):
     # Canonical version (was duplicated in charts_util). Returns the column positions of
     # Sentence ID, Document ID, Document, any Frequency-like columns (Frequency/Number of/Score -
     # possibly several, hence a list), and the full header list. inputFile may be a csv path or a df.
+    import pandas as pd
+
     sentenceID_pos = ""
     docCol_pos = ""
     docName_pos = ""
@@ -600,6 +622,8 @@ def header_check(inputFile):
 
 
 def sort_by_column(input, column):
+    import pandas as pd
+
     if isinstance(input, pd.DataFrame):
         df = input
     else:

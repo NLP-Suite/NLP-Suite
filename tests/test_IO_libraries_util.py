@@ -121,3 +121,29 @@ class TestDownloadedBuild:
 
     def test_plain_source_folder(self, iolib, tmp_path):
         assert not iolib.downloaded_build(str(tmp_path), frozen=False)
+
+
+def test_missing_modules_does_not_import_what_it_checks(iolib, tmp_path, monkeypatch):
+    # Every GUI checks its packages when it opens. Importing them to check cost seconds per GUI (§6.2);
+    # finding them is enough. A package that is present but would fail on import must not be imported here.
+    pkg = tmp_path / "nlp_suite_probe_pkg"
+    pkg.mkdir()
+    (pkg / "__init__.py").write_text("raise RuntimeError('imported')\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    assert iolib.missing_python_modules(["nlp_suite_probe_pkg", "os"]) == []
+    assert "nlp_suite_probe_pkg" not in sys.modules
+
+
+def test_missing_modules_names_the_package_to_install(iolib):
+    missing = iolib.missing_python_modules(["nlp_suite_no_such_mod", "nlp_suite_no_such_mod.sub", "os"])
+    assert missing == ["nlp_suite_no_such_mod", "nlp_suite_no_such_mod.sub"]
+    renamed = iolib.missing_python_modules(["os"], _find=lambda name: None)
+    assert renamed == ["os"]
+    for module, package in [
+        ("PIL", "pillow"),
+        ("spellchecker", "pyspellchecker"),
+        ("docx", "python-docx"),
+        ("pdfminer", "pdfminer.six"),
+        ("vlc", "python-vlc"),
+    ]:
+        assert iolib.missing_python_modules([module], _find=lambda name: None) == [package]

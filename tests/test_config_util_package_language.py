@@ -1,0 +1,86 @@
+"""The parser & language config is read with the csv module, as pandas read it (docs/future-work.md §6.3).
+
+Every GUI reads NLP_default_package_language_config.csv when it opens; importing pandas only for that
+one row cost about a second per window.
+"""
+
+import importlib.util
+import os
+from unittest import mock
+
+import pytest
+
+import _real_pandas
+
+_SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+HEADER = (
+    "Parser & annotators,Parsers,Basic functions (tokenizer/lemmatizer),Corpus language,Language encoding,"
+    "Export Json,CoreNLP memory,CoreNLP document length,CoreNLP sentence-length limit\n"
+)
+CASES = {
+    "saved by the Setup GUI": HEADER
+    + 'Stanza,"Dependency parser, Constituency parser",Stanza,English,utf-8,0.0,0.0,0.0,0.0\n',
+    "whole numbers": HEADER + "Stanford CoreNLP,Neural Network,Stanza,English,utf-8,1,8,90000,100\n",
+    "with a BOM": "﻿" + HEADER + "spaCy,Dependency parser,spaCy,Italian,utf-8,0,4,90000,100\n",
+    "a short row": HEADER + "Stanza,Dependency parser,Stanza,English\n",
+    "an empty field": HEADER + "Stanza,,Stanza,English,utf-8,0,4,90000,100\n",
+    "header only": HEADER,
+}
+
+
+def _pandas_reading(pd, path):
+    """What read_NLP_package_language_config returned when it read the file with pandas."""
+    try:
+        d = pd.read_csv(path, encoding="utf-8", on_bad_lines="skip")
+        return (
+            False,
+            d.iat[0, 0],
+            d.iat[0, 1].split(","),
+            d.iat[0, 2],
+            d.iat[0, 3],
+            d.iat[0, 4],
+            int(d.iat[0, 5]),
+            int(d.iat[0, 6]),
+            int(d.iat[0, 7]),
+            int(d.iat[0, 8]),
+        )
+    except Exception:
+        return (
+            True,
+            "Stanford CoreNLP",
+            ["Neural Network", "Probabilistic Context Free Grammar (PCFG)"],
+            "Stanza",
+            "",
+            "utf-8",
+            0,
+            4,
+            90000,
+            100,
+        )
+
+
+@pytest.fixture
+def config_util(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("config_util_real", os.path.join(_SRC, "config_util.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "GUI_IO_util", mock.MagicMock(configPath=str(tmp_path)))
+    monkeypatch.setattr(module, "mb", mock.MagicMock())
+    return module
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_reads_what_pandas_read(config_util, tmp_path, case):
+    path = tmp_path / "NLP_default_package_language_config.csv"
+    path.write_text(CASES[case], encoding="utf-8")
+    got = config_util.read_NLP_package_language_config()
+    got = got[:5] + got[6:]  # leave out the display text built from the others
+    try:
+        pd, saved = _real_pandas.swap_in()
+    except ImportError as exc:
+        pytest.skip(f"real pandas not available: {exc}")
+    try:
+        expected = _pandas_reading(pd, path)
+    finally:
+        _real_pandas.swap_out(saved)
+    assert got == expected

@@ -7,8 +7,6 @@ import csv
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import GUI_IO_util
 
 # reminders content for specific GUIs are set in the csv file reminders
@@ -379,6 +377,46 @@ message_data_manager_merge7 = (
 )
 
 
+_REMINDER_COLUMNS = ["Routine", "Title", "Message", "Status"]
+
+
+def _read_reminders(remindersFile):
+    """reminders.csv as a list of rows (dicts by column name), read with the csv module.
+
+    pandas was imported only to read this small file, at every GUI opening (docs/future-work.md §6.3).
+    As pandas did (on_bad_lines="skip"), a row with more fields than the header is skipped and a short
+    row is padded; padded and empty fields are "". Raises FileNotFoundError, or ValueError when the
+    file has no header.
+    """
+    with open(remindersFile, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f, restkey=None, restval="")
+        if not reader.fieldnames:
+            raise ValueError("No columns to parse from file")
+        rows = []
+        for row in reader:
+            if None in row:  # more fields than the header
+                continue
+            rows.append({k: ("" if v is None else v) for k, v in row.items()})
+    return rows
+
+
+def _write_reminders(remindersFile, rows):
+    fieldnames = list(rows[0].keys()) if rows else _REMINDER_COLUMNS
+    with open(remindersFile, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator=os.linesep)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _find_reminder(rows, routine, title):
+    """The index of the reminder titled title for routine, else for all routines (*), else None."""
+    for wanted in (routine, "*"):
+        for i, row in enumerate(rows):
+            if row.get("Routine") == wanted and row.get("Title") == title:
+                return i
+    return None
+
+
 def create_remindersFile() -> None:
     """
     Generate The Reminder List with Default Text
@@ -431,13 +469,25 @@ def getReminders_list(scriptName, silent=False):
     title_options = []
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
-        if "Reset to ON all reminders" not in df.iloc[0, 1] or "Reset to OFF all reminders" not in df.iloc[1, 1]:
-            df.iloc[0] = ["*", "Reset to ON all reminders", "Turn ON all available reminders for all GUIs", "ON"]
-            df.iloc[1] = ["*", "Reset to OFF all reminders", "Turn OFF all available reminders for all GUIs", "OFF"]
+        rows = _read_reminders(remindersFile)
+        if (
+            len(rows) < 2
+            or "Reset to ON all reminders" not in rows[0].get("Title", "")
+            or "Reset to OFF all reminders" not in rows[1].get("Title", "")
+        ):
+            reset_rows = [
+                ["*", "Reset to ON all reminders", "Turn ON all available reminders for all GUIs", "ON"],
+                ["*", "Reset to OFF all reminders", "Turn OFF all available reminders for all GUIs", "OFF"],
+            ]
+            columns = list(rows[0].keys()) if rows else _REMINDER_COLUMNS
+            for i, values in enumerate(reset_rows):
+                row = dict(zip(columns, values + [""] * (len(columns) - len(values)), strict=False))
+                if i < len(rows):
+                    rows[i] = row
+                else:
+                    rows.append(row)
             # save the reminders file since it will be read in the function resetReminder
-            remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
-            df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+            _write_reminders(remindersFile, rows)
     except FileNotFoundError:
         if silent == False:
             mb.showwarning(
@@ -460,9 +510,9 @@ def getReminders_list(scriptName, silent=False):
             )
         return None
     # check among the * routine to make sure that the title is not there
-    title_options = df[df["Routine"] == "*"]["Title"].tolist()
+    title_options = [row["Title"] for row in rows if row.get("Routine") == "*"]
     # now check among the specific routines
-    temp = df[df["Routine"] == routine]["Title"].tolist()
+    temp = [row["Title"] for row in rows if row.get("Routine") == routine]
     if len(temp) > 0:
         for t in temp:
             title_options.append(t)
@@ -483,8 +533,8 @@ def displayReminder(df, row_num, title, message, currentStatus, question, seeMsg
         title_options_SVO_system_requirements = ["SVO system requirements"]
         message_SVO_system_requirements = "The extraction and visualization of SVOs requires several software components.\n\n1. The extraction of SVOs requires the Stanford CoreNLP set of NLP tools. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP requires to have the Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/\n\n3. The visualization of the SVO output as GIS maps and network graphs further requires the installation of the FREEWARE software Gephi and Google Earth Pro.\n\n3a. You can download and install the FREEWARE GEPHI at https://gephi.org/users/download/\n\n3b. You can download and install the FREEWARE GOOGLE EARTH PRO at https://www.google.com/earth/versions/#download-pro"
         message = title.replace("title_options_", "message_")
-        message = df.at[row_num, "Message"].replace("\\n", os.linesep)
-    except:
+        message = df[row_num]["Message"].replace("\\n", os.linesep)
+    except (IndexError, KeyError, AttributeError):
         pass
     if message == "":  # there is no message to be displayed
         return
@@ -517,8 +567,6 @@ def displayReminder(df, row_num, title, message, currentStatus, question, seeMsg
 # set silent to True if you just want to check the status of the reminder ON or OFF without asking the question
 def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_event=False, silent=False):
     # unattended/silent mode (NLP_SILENT): mute reminder popups so a sweep doesn't pause
-    import os
-
     if not silent and os.environ.get("NLP_SILENT", "").strip().lower() not in ("", "0", "false", "no", "off"):
         return ""
     # some functions that call checkReminder (getDateFromFileName) do not pass a config file but a txt filename
@@ -535,7 +583,7 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
             return None
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+        df = _read_reminders(remindersFile)
     except FileNotFoundError:
         create_remindersFile()
         return checkReminder(scriptName, title_options, message, triggered_by_GUI_event)
@@ -557,20 +605,13 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
     for title in title_options:
         routines = routine.split(";")  # if more routines use the same reminder; NOT used
         for routine in routines:
-            df1 = df.loc[(df["Routine"] == routine) & (df["Title"] == title)]
-            if len(df1) == 0:
-                # if the title does not exist for a given routine try to see if a universal routine (*) is available
-                df1 = df.loc[(df["Routine"] == "*") & (df["Title"] == title)]
-            if len(df1) != 0:
-                row_num = df1.index[0]
-                # message_csv = df1.at[row_num, "Message"]
-                # if message != '' and message != message_csv:
-                #     message = df1.at[row_num, "Message"]
-                # event = df1.at[row_num, "Event"]
-                status = df1.at[row_num, "Status"]
+            # if the title does not exist for a given routine, the universal routine (*) is tried
+            row_num = _find_reminder(df, routine, title)
+            if row_num is not None:
+                status = df[row_num]["Status"]
                 # save any status changes or messages in reminders.csv file different from the Python reminder message in this scrit
                 #   always update the reminder message in reminders.csv file if we changed the message programmatically
-                message_csv = df1.at[row_num, "Message"].replace("\\n", os.linesep)
+                message_csv = df[row_num]["Message"].replace("\\n", os.linesep)
                 if message != "" and message != message_csv:
                     # must save the new message
                     # saveReminder(df, row_num, message, event, status)
@@ -608,9 +649,9 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
 def resetAllReminders(title):
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+        df = _read_reminders(remindersFile)
         # get the row number of the routine that we are looking at
-    except:
+    except Exception:
         mb.showwarning(
             title="Reminders file error",
             message='The reminders.csv file saved in the reminders subdirectory is ill formed. Most likely, it contains extra , in one of the three fields (Routine, Title, Message).\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.\n\nIf any of the fields contain , the field content must be enclosed in "".',
@@ -627,8 +668,9 @@ def resetAllReminders(title):
     )
     if not answer:
         return
-    df["Status"] = status
-    df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+    for row in df:
+        row["Status"] = status
+    _write_reminders(remindersFile, df)
     tk.messagebox.showwarning(
         "Warning", "ALL reminders for ALL GUIs have been turned " + status + " in the " + remindersFile
     )
@@ -647,36 +689,20 @@ def resetReminder(scriptName, title):
             return
         remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
         try:
-            df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+            df = _read_reminders(remindersFile)
             # get the row number of the routine that we are looking at
-        except:
+        except Exception:
             mb.showwarning(
                 title="Reminders file error",
                 message='The reminders.csv file saved in the reminders subdirectory is ill formed. Most likely, it contains extra , in one of the three fields (Routine, Title, Message).\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.\n\nIf any of the fields contain , the field content must be enclosed in "".',
             )
             return
-        try:
-            df1 = df.loc[(df["Routine"] == routine) & (df["Title"] == title)]
-            if len(df1) != 0:
-                row_num = df1.index[0]
-            else:
-                # check among the * routine to make sure that the title is not there
-                df1 = df.loc[(df["Routine"] == "*") & (df["Title"] == title)]
-                if len(df1) != 0:
-                    row_num = df1.index[0]
-                else:
-                    return
-        except:
-            mb.showwarning(
-                title="Reminders file error",
-                message="The reminders.csv file saved in the reminders subdirectory does not contain the reminder '"
-                + title
-                + "'.\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.",
-            )
+        # the routine's own reminder, else the one for all routines (*)
+        row_num = _find_reminder(df, routine, title)
+        if row_num is None:
             return
-        message = df.at[row_num, "Message"]
-        # event = df.at[row_num, "Event"]
-        status = df.at[row_num, "Status"]
+        message = df[row_num]["Message"]
+        status = df[row_num]["Status"]
         if status == "No" or status == "OFF":  # 'No' the old way of saving reminders
             question = "\n\nNow this reminder is turned OFF. Do you want to turn it ON?"
         else:
@@ -691,10 +717,9 @@ def resetReminder(scriptName, title):
 def saveReminder(df, row_num, message, status):
 
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
-    df.at[row_num, "Message"] = message  # change it to yes or no
-    # df.at[row_num, "Event"] = event # change it to yes or no
-    df.at[row_num, "Status"] = status  # change it to yes or no
-    df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+    df[row_num]["Message"] = message
+    df[row_num]["Status"] = status  # ON/OFF
+    _write_reminders(remindersFile, df)
 
 
 # def insertReminder(routine,title, message, event, status):

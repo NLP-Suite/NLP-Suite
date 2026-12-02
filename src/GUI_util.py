@@ -71,6 +71,7 @@ if sys.platform == "darwin":
 
 
 import os
+import threading
 import tkinter.messagebox as mb
 
 # ----- Unattended / silent batch mode (set env var NLP_SILENT=1 before a tool sweep) -----------
@@ -116,7 +117,6 @@ if silent_mode:
     _fd.asksaveasfilename = lambda *a, **k: ""
     _fd.askopenfile = lambda *a, **k: None
     _fd.asksaveasfile = lambda *a, **k: None
-import time
 
 import config_util
 import GUI_IO_util
@@ -414,37 +414,11 @@ def get_local_release_version():
 
 # also called from exit_window in NLP_setup_update_util
 def get_GitHub_release_version(silent=True):
-    # requests is imported here, not at the top: importing it costs about 1.3 s, paid by every window at open
-    # (docs/future-work.md 6.3)
-    import requests
-
-    # A non-essential check that runs every time a window opens or closes: offline it must stay quiet.
-    # It used to ask "Internet is not available... bypass the check?" each time, so an offline student
-    # clicked through up to four popups per window. The 0.0.0 shown top-left already says "couldn't check".
-    if not IO_internet_util.internet_on():
-        print("NLP Suite version check: no internet connection; the latest release on GitHub was not checked.")
-        return "0.0.0"
-    release_url = "https://raw.githubusercontent.com/NLP-Suite/NLP-Suite/current-stable/lib/release_version.txt"
-    # This is a non-essential "is there a newer release?" check that runs on every launch. A single
-    # transient blip (DNS hiccup, momentary SSL, slow IPv6->IPv4 fallback) must NOT nag the user with
-    # a modal -- retry a few times with a short timeout, then fail QUIETLY to the console. The 0.0.0
-    # shown top-left already signals "couldn't check"; the user can always run the current release.
-    last_err = None
-    for attempt in range(3):
-        try:
-            resp = requests.get(release_url, timeout=6)
-            if resp.status_code == 200 and resp.text.strip():
-                GitHub_newest_release = resp.text
-                GitHub_release_version_var.set(GitHub_newest_release)
-                return GitHub_newest_release
-            last_err = "HTTP " + str(resp.status_code)
-        except Exception as e:
-            last_err = type(e).__name__ + ": " + str(e)
-    print(
-        "NLP Suite version check: could not reach GitHub to check the latest release after 3 tries "
-        "(continuing with the current release). Detail: " + str(last_err)
-    )
-    return "0.0.0"
+    """The newest release on GitHub, or '0.0.0'. Asks GitHub at most once per session (IO_internet_util)."""
+    GitHub_newest_release = IO_internet_util.fetch_GitHub_release_version()
+    if GitHub_newest_release != "0.0.0":
+        GitHub_release_version_var.set(GitHub_newest_release)
+    return GitHub_newest_release
 
 
 def parse_release_version(version_string):
@@ -526,12 +500,9 @@ def display_release():
     else:
         y_multiplier_integer = -0.9
 
-    ## get the release version available on GitHub
-    # get_GitHub_release_version() has a double \n\n which then overwrites the first line of the GUIs: ?HELP and Setup
-    GitHub_newest_release = get_GitHub_release_version().replace("\n", "")
-
-    release_display = "Release " + str(release_version_var.get().replace("\n", "")) + "/" + str(GitHub_newest_release)
-    release_lb = tk.Label(window, text=release_display, foreground="red")  # height=1,
+    local_shown = str(release_version_var.get().replace("\n", ""))
+    # the release on GitHub is checked on a thread (below): until it answers, "..." stands in for it
+    release_lb = tk.Label(window, text="Release " + local_shown + "/...", foreground="red")  # height=1,
     if GUI_IO_util.grid_layout_enabled:
         # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats under the
         # logo at the top-left. display_release() runs at the END (GUI_bottom, after finalize_grid_layout),
@@ -554,13 +525,36 @@ def display_release():
             GUI_IO_util.help_button_x_coordinate,
             "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannnot be retrieved and is displayed as 0.0.0.",
         )
-    # check and display a possible warning message
-    if GitHub_newest_release != "0.0.0":
-        check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
-    else:
-        # no popup: the 0.0.0 top-left already says it, and its hover text explains it
-        print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
-    return local_release_version, GitHub_newest_release
+    # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
+    # about 30 s, docs/future-work.md §6.6). The thread touches no Tk; the main thread picks up its answer.
+    answer = {}
+
+    def ask_GitHub():
+        answer["release"] = IO_internet_util.fetch_GitHub_release_version()
+
+    asking = threading.Thread(target=ask_GitHub, daemon=True)
+    asking.start()
+
+    def show_answer():
+        if asking.is_alive():
+            window.after(200, show_answer)
+            return
+        GitHub_newest_release = answer.get("release", "0.0.0")
+        try:
+            release_lb.config(text="Release " + local_shown + "/" + GitHub_newest_release)
+        except tk.TclError:  # the window was closed before GitHub answered
+            return
+        # check and display a possible warning message
+        if GitHub_newest_release != "0.0.0":
+            GitHub_release_version_var.set(GitHub_newest_release)
+            check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
+        else:
+            # no popup: the 0.0.0 top-left already says it, and its hover text explains it
+            print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
+
+    window.after(50, show_answer)
+    # the release on GitHub, if this session already knows it (it is shown when the thread answers)
+    return local_release_version, os.environ.get(IO_internet_util.GITHUB_RELEASE_ENV, "0.0.0")
 
 
 def selectFile_set_options(
@@ -1077,7 +1071,6 @@ def openConfigFile(config_filename):
         IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
     else:
         IO_files_util.openFile(window, config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
 
 
 # this is the Setup INPUT/OUTPUT configuration
@@ -2151,25 +2144,12 @@ def watch_video(videos_lookup, scriptName):
     if videos_dropdown_field.get() != "Watch videos":
         if not IO_internet_util.check_internet_availability_warning(scriptName):
             return
-        import requests
+        # open the browser directly: fetching the whole page first, only to test that it exists, had no
+        # timeout and hung the window on a stalled connection (docs/future-work.md §6.6); the browser
+        # reports a missing page or a dead connection itself
+        import webbrowser
 
-        url = videos_lookup[videos_dropdown_field.get()]
-        request = requests.get(url, allow_redirects=False)
-        # status_code 200 means that the YouTube video website was found
-        # if request.status_code != 200: # or request.status_code == 301 or request.status_code == 302:
-        if not request.ok:
-            mb.showinfo(
-                title="video error",
-                message="There was an error in opening the video '"
-                + videos_dropdown_field.get()
-                + "' on YouTube for the GUI '"
-                + scriptName
-                + "'.\n\nThis is an error in the NLP Suite, so, please, report the issue on GitHub with GUI and video names so that the NLP Suite developers can fix the error.",
-            )
-        else:
-            import webbrowser
-
-            webbrowser.open(url)
+        webbrowser.open(videos_lookup[videos_dropdown_field.get()])
 
 
 # called via setup_IO_menu_var.trace

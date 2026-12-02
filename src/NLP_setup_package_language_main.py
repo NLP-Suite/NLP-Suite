@@ -227,12 +227,9 @@ def get_str_package_display_area_value():
 
 
 def openConfigFile():
-    import time
-
     import IO_files_util
 
     IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
     # display_IO_setup(window, IO_setup_display_brief, temp_config_filename,
     #                  config_input_output_numeric_options, scriptName, silent)
 

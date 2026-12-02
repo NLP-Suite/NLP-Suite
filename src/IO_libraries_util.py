@@ -4,6 +4,7 @@ from sys import platform
 
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 import csv
+import importlib.util
 import subprocess
 import tkinter as tk
 import tkinter.messagebox as mb
@@ -128,40 +129,51 @@ def nltk_download_message(resource, frozen):
 
 
 # return false if missing modules
+# the name a module is installed under, where it differs from the name it is imported by
+_INSTALL_NAMES = {
+    "pdfminer": "pdfminer.six",  # the specific pdfminer the Suite needs
+    "docx": "python-docx",
+    "vlc": "python-vlc",
+    "spellchecker": "pyspellchecker",
+    "PIL": "pillow",
+}
+
+
+def _find_top_level(name):
+    """The import spec of a module's top-level package, or None. Finds it without importing it."""
+    top = name.split(".")[0]
+    if top in sys.modules:
+        return True
+    try:
+        return importlib.util.find_spec(top)
+    except (ImportError, ValueError):
+        return None
+
+
+def missing_python_modules(modules_to_try, _find=_find_top_level):
+    """The packages to install for the modules in modules_to_try that are not installed.
+
+    Looks the modules up without importing them: importing every package a GUI might use, only to check
+    it is there, cost seconds each time a GUI opened (docs/future-work.md §6.2). A package that is
+    installed but broken now fails where it is first used, with its own error.
+    """
+    missing = []
+    for module in modules_to_try:
+        if _find(module) is None:
+            missing.append(next((v for k, v in _INSTALL_NAMES.items() if k in module), module))
+    return missing
+
+
 def install_all_Python_packages(window, calling_script, modules_to_try):
     # In a PyInstaller frozen build all packages are already bundled;
-    # skip the import check to avoid picking up stale system packages.
+    # skip the check to avoid picking up stale system packages.
     if getattr(sys, "frozen", False):
         return True
-    errorFound = False
-    missingModules = []
-    for module in modules_to_try:
-        # import module
-        try:
-            i = __import__(module, fromlist=[""])
-            # __import__(module)
-        except ImportError as e:
-            print(e)
-            # passing pdfminer.six to this function, would ALWAYS fail the import
-            # so we need to pass only pdfminer but then tell the user which pdfminer to install
-            if "pdfminer" in module:
-                module = "pdfminer.six"  # we need this specific version of pdfminer
-            if "docx" in module:
-                module = "python-docx"  # python-docx would always break the code; must pass docx
-            if "vlc" in module:
-                module = "python-vlc"
-            missingModules.append(module)
-            if "spellchecker" in missingModules:
-                # rename the module to the software_name to be installed
-                missingModules = ["pyspellchecker" if x == "spellchecker" else x for x in missingModules]
-            if "PIL" in missingModules:
-                # rename the module to the software_name to be installed
-                missingModules = ["pillow" if x == "PIL" else x for x in missingModules]
+    missingModules = missing_python_modules(modules_to_try)
     if missingModules:
-        errorFound = True
         window.withdraw()
         mb.showerror(title="Module import error", message=missing_modules_message(calling_script, missingModules))
-    return not errorFound
+    return not missingModules
 
 
 # modules_to_try has the following format: ['re','glob',...]
