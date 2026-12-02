@@ -612,3 +612,36 @@ def test_no_multilingual_pipeline_in_src_is_built_directly():
             ):
                 direct.append(f"{os.path.basename(path)}:{n.lineno}")
     assert direct == [], "build it with IO_internet_util.stanza_multilingual_pipeline: " + ", ".join(direct)
+
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+
+def test_release_check_asks_github_once_per_session(monkeypatch):
+    # every window used to ask GitHub before it could be used (docs/future-work.md §6.6); the first answer is
+    # kept in the environment, which the windows the menu starts inherit
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    calls = []
+    requests = types.SimpleNamespace(get=lambda url, timeout: calls.append(url) or _Resp(200, "1.6.50\n\n"))
+    monkeypatch.setitem(sys.modules, "requests", requests)
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert len(calls) == 1
+    assert os.environ[IO_internet_util.GITHUB_RELEASE_ENV] == "1.6.50"
+
+
+def test_release_check_failure_is_not_remembered(monkeypatch):
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: False)
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(get=lambda url, timeout: _Resp(404, "")))
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    assert IO_internet_util.GITHUB_RELEASE_ENV not in os.environ

@@ -4,6 +4,7 @@
 # 								['os', 'tkinter','urllib']) == False:
 # 	sys.exit(0)
 
+import os
 from tkinter import *
 import tkinter.messagebox as mb
 from urllib.request import urlopen  # to check internet connection
@@ -37,6 +38,47 @@ def internet_on():
         except Exception:
             continue
     return False
+
+
+GITHUB_RELEASE_ENV = "NLP_SUITE_GITHUB_RELEASE"
+_RELEASE_URL = "https://raw.githubusercontent.com/NLP-Suite/NLP-Suite/current-stable/lib/release_version.txt"
+
+
+def fetch_GitHub_release_version():
+    """The newest release on GitHub ('1.6.50'), or '0.0.0' when it cannot be checked. No Tk: safe on a thread.
+
+    Asked once per session: every window used to ask GitHub before it could be used, up to about 30 s on a
+    blocked network (docs/future-work.md §6.6). The answer is kept in the environment, which the windows the
+    menu starts inherit. A failure is not kept, so the next window tries again.
+    """
+    cached = os.environ.get(GITHUB_RELEASE_ENV, "").strip()
+    if cached:
+        return cached
+    # A non-essential check: offline it must stay quiet; the 0.0.0 shown top-left already says "couldn't check".
+    if not internet_on():
+        print("NLP Suite version check: no internet connection; the latest release on GitHub was not checked.")  # noqa: T201 (quiet by design)
+        return "0.0.0"
+    # requests is imported here, not at the top: importing it costs about 1.3 s (docs/future-work.md §6.3)
+    import requests
+
+    # a single transient blip (DNS hiccup, momentary SSL, slow IPv6->IPv4 fallback) must not nag the user:
+    # retry a few times with a short timeout, then fail quietly to the console
+    last_err = None
+    for _attempt in range(3):
+        try:
+            resp = requests.get(_RELEASE_URL, timeout=6)
+            if resp.status_code == 200 and resp.text.strip():
+                version = resp.text.strip()
+                os.environ[GITHUB_RELEASE_ENV] = version
+                return version
+            last_err = "HTTP " + str(resp.status_code)
+        except Exception as e:
+            last_err = type(e).__name__ + ": " + str(e)
+    print(  # noqa: T201 (quiet by design: no popup for a non-essential check)
+        "NLP Suite version check: could not reach GitHub to check the latest release after 3 tries "
+        "(continuing with the current release). Detail: " + str(last_err)
+    )
+    return "0.0.0"
 
 
 # if internet connection is available, return True #otherwise, pop up warning

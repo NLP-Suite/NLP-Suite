@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased
 - **Windows open sooner.** Every window used to load pandas, a large data library, only to read the reminders and the parser settings, and checked the packages it needs by loading each one. It now reads those small files directly and only looks the packages up. On a Mac the light tools (the menu, the file tools, Sample corpus, Knowledge graphs) open about a third faster, about 1.2 seconds instead of 1.9; the gain should be larger on Windows, where pandas is slower to load. The heavy analysis tools still load their libraries when they open.
+- **No waiting on a slow or blocked network.** Each window used to ask GitHub for the newest release before you could use it, which could take up to about half a minute on a blocked or very slow connection. The window now opens at once, shows "Release 1.6.50/..." until GitHub answers, and the NLP Suite asks only once per session. "Watch videos" opens the video in your browser directly instead of first downloading the page, which could hang the window.
 
 ## v1.6.49
 - **The NLP Suite runs on Python 3.11.18, with Tcl/Tk 9 on the Mac.** The bundled Python moves from 3.11.14 to 3.11.18, which brings four Python security releases. On the Mac these Python builds come only with Tcl/Tk 9, the toolkit that draws the windows, so windows may look slightly different there; on Windows the toolkit stays Tcl/Tk 8.6. Like 1.6.47, the update replaces the whole bundled Python, so it is a larger download than usual.
