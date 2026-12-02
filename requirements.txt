@@ -105,9 +105,11 @@ psutil
 # pypdf: decodes the images embedded in a pdf for the pdf --> docx converter; pdfminer's own
 #   ImageWriter fails on ordinary png images ('unrecognized image mode') and what it writes,
 #   python-docx then refuses
-# pdf2image + pytesseract are NOT listed: the OCR converter (v1.6.34) also needs the Tesseract +
-#   poppler BINARIES, which the frozen installers do not ship; the tool tells the user what to install
+# pdf2image + pytesseract: the OCR converter (scanned pdf --> txt). Small, pure Python, so the zip ships them; the
+#   Tesseract and poppler PROGRAMS they call are not shipped, and the tool tells the user how to install them
 pdfminer.six
+pdf2image
+pytesseract
 pypdf
 python-docx
 striprtf
