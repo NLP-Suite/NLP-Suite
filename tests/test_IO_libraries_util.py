@@ -121,3 +121,10 @@ class TestDownloadedBuild:
 
     def test_plain_source_folder(self, iolib, tmp_path):
         assert not iolib.downloaded_build(str(tmp_path), frozen=False)
+
+
+def test_downloaded_suite_does_not_offer_java(iolib):
+    # the zip brings its own Java (the jre folder) and uses it, so Setup external software must not offer one
+    assert "Java (JDK)" not in iolib.external_software_choices(downloaded=True)
+    assert "Java (JDK)" in iolib.external_software_choices(downloaded=False)
+    assert iolib.external_software_choices(downloaded=True)[:3] == ["Stanford CoreNLP", "Gephi", "Google Earth Pro"]

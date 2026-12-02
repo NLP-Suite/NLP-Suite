@@ -95,6 +95,20 @@ def missing_modules_message(calling_script, missing_modules):
     )
 
 
+def external_software_choices(downloaded=None):
+    """The software Setup external software offers to download or install.
+
+    Java is left out in the downloaded NLP Suite, which brings its own (the 'jre' folder) and uses it whatever
+    is installed on the machine (docs/future-work.md §5.1 #3).
+    """
+    choices = ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"]
+    if downloaded is None:
+        downloaded = downloaded_build()
+    if downloaded:
+        choices.remove("Java (JDK)")
+    return choices
+
+
 def downloaded_build(NLPPath=None, frozen=None):
     """True in the downloaded (zip) NLP Suite: the menu app itself, or a tool it started on its bundled python-env.
 
@@ -1307,9 +1321,8 @@ def display_download_installation_messages(
             if "Java" in software_name:
                 # since Stanford CoreNLP, Gephi, and MALLET need Java, check for Java installation
                 Java_errorFound, error_code, system_output, java_version = check_java_installation(software_name)
-                # RF 8/30
-                # if not Java_errorFound:
-                if Java_errorFound:
+                # Java answered "java -version": it is installed (the test was inverted, "RF 8/30")
+                if not Java_errorFound:
                     software_dir = "Java version " + str(java_version) + " installed"
                     # @@@
                     mb.showwarning(
