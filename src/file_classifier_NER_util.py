@@ -31,6 +31,7 @@ import IO_user_interface_util
 # This fuction reads the social actor list from the same directory
 # and save that into a set called "my_soc_actors"
 def load_soc_actors():
+    """The social actors in lib/wordLists/social-actor-list.csv, or None (after an error message) if it is missing."""
     fName = GUI_IO_util.wordLists_libPath + os.sep + "social-actor-list.csv"
     my_soc_actors = set()
     if not os.path.isfile(fName):
@@ -43,7 +44,7 @@ def load_soc_actors():
             title="File not found",
             message='The routine expects a csv dictionary file "social-actor-list.csv" in the lib/wordLists folder of the NLP Suite.\n\nPlease, check your lib directory and try again',
         )
-        sys.exit()
+        return None  # the caller stops; sys.exit() here closed the whole GUI
     with open(fName, encoding="utf-8", errors="ignore") as fin:
         for line in fin:
             # save the list of "social actors"
@@ -244,6 +245,10 @@ def main(
         "Source document,Target directory,Highest index,Relativity index (>" + str(relativity_threshold) + "),Outcome"
     )
     actors = load_soc_actors()
+    if actors is None:
+        sys.stdout = terminal_output
+        f.close()
+        return []
     dirs = glob(inputTargetDir + "/*/")
     if dirs == []:
         mb.showwarning(
