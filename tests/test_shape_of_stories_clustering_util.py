@@ -195,3 +195,44 @@ def test_best_k_helpers_match_the_loop_versions():
         assert np.isclose(mod.compute_dispersion_coeff(consensus), ref_dispersion(consensus))
     finally:
         _real_pandas.swap_out(saved)
+
+
+def test_svd_modes_get_the_same_sign_on_every_machine():
+    """A mode flipped by a different CPU's LAPACK comes back with the same sign (shape-of-stories positive/negative)."""
+    try:
+        _, saved = _real_pandas.swap_in()
+    except ImportError:
+        pytest.skip("numpy not installed")
+    try:
+        import numpy as np
+
+        stubs = {
+            m: MagicMock()
+            for m in (
+                "matplotlib",
+                "matplotlib.pyplot",
+                "scipy",
+                "scipy.cluster",
+                "scipy.cluster.hierarchy",
+                "scipy.linalg",
+                "sklearn",
+                "sklearn.cluster",
+                "sklearn.decomposition",
+                "tqdm",
+            )
+        }
+        stubs.update(_LOCAL_STUBS)
+        with patch.dict(sys.modules, stubs):
+            mod = _load("_sos_clustering_sign")
+        a = np.random.default_rng(1).random((6, 4)) - 0.5  # 6 stories, 4 points each
+        U, s, VT = np.linalg.svd(a)
+        flipped_U, flipped_VT = U.copy(), VT.copy()
+        flipped_U[:, 1] *= -1
+        flipped_VT[1] *= -1  # the same decomposition, with mode 1's sign flipped
+        U1, VT1 = mod.sign_fixed(U, VT)
+        U2, VT2 = mod.sign_fixed(flipped_U, flipped_VT)
+        assert np.allclose(U1, U2) and np.allclose(VT1, VT2)
+        assert all(row[np.argmax(np.abs(row))] > 0 for row in VT1)
+        assert np.allclose(U1[:, :4] @ np.diag(s) @ VT1, a)  # still the same matrix
+    finally:
+        _real_pandas.swap_out(saved)

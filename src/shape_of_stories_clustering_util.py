@@ -19,6 +19,22 @@ import shape_of_stories_visualization_util as viz
 HC_PARAMS = {"metric": "euclidean", "linkage": "ward"}
 
 
+def sign_fixed(U, VT):
+    """U and VT with each mode's sign fixed: the largest entry (by size) of each row of VT is positive.
+
+    An SVD's modes are defined only up to sign: flipping column k of U and row k of VT gives the same matrix.
+    LAPACK picks the sign by arithmetic order, so a different CPU can flip a mode, which swaps the stories
+    reported as that mode's positive and negative ones. scikit-learn's svd_flip uses the same convention.
+    """
+    rows = np.arange(VT.shape[0])
+    signs = np.sign(VT[rows, np.argmax(np.abs(VT), axis=1)])
+    signs[signs == 0] = 1
+    k = min(U.shape[1], len(signs))  # full_matrices: U and VT can have different numbers of modes
+    U = U.copy()
+    U[:, :k] *= signs[:k]
+    return U, VT * signs[:, None]
+
+
 class SVDClustering:
     def __init__(self, n_modes):
         self.n_modes = n_modes
@@ -42,6 +58,7 @@ class SVDClustering:
         normalized_vecs = np.array(vectors) - np.tile(mean_vector, (vectors.shape[1], 1)).transpose()
         # compute svd
         U, s, VT = sp_svd(normalized_vecs)
+        U, VT = sign_fixed(U, VT)  # the same modes, with the same signs, on every machine
         # s is a vector containing the coefficients of the max number of modes in VT
         # Sigma = np.zeros((normalized_vecs.shape[0], normalized_vecs.shape[1]))
         # Sigma[:normalized_vecs.shape[1], :normalized_vecs.shape[1]] = np.diag(s)
