@@ -105,3 +105,31 @@ def test_missing_reset_rows_are_added_not_an_error(reminders):
         "Reset to OFF all reminders",
     ]
     assert len(module._read_reminders(str(path))) == 2
+
+
+DUPLICATED = (
+    "Routine,Title,Message,Status\r\n"
+    "*,Reset to ON all reminders,Turn ON all available reminders for all GUIs,ON\r\n"
+    "*,Reset to OFF all reminders,Turn OFF all available reminders for all GUIs,OFF\r\n"
+    "SVO,Gephi,Gephi needs Java,ON\r\n"
+    "*,Gephi,Gephi needs Java,ON\r\n"
+)
+
+
+def test_dropdown_lists_a_duplicated_reminder_once(reminders):
+    module, path = reminders
+    path.write_text(DUPLICATED, encoding="utf-8")
+    assert module.getReminders_list("SVO_main.py", silent=True).count("Gephi") == 1
+
+
+def test_switching_off_in_the_dropdown_stops_the_popup(reminders, monkeypatch):
+    # docs/future-work.md §5.1 #16: the dropdown toggled the SVO row while the popup read the * row
+    module, path = reminders
+    path.write_text(DUPLICATED, encoding="utf-8")
+    box = mock.MagicMock(return_value="yes")  # "Now this reminder is turned ON. Do you want to turn it OFF?"
+    monkeypatch.setattr(module.GUI_IO_util, "message_box_widget", box)
+    module.resetReminder("SVO_main.py", "Gephi")
+    assert [r["Status"] for r in module._read_reminders(str(path)) if r["Title"] == "Gephi"] == ["OFF", "OFF"]
+    box.reset_mock()
+    assert module.checkReminder("SVO_main.py", ["Gephi"]) == "OFF"
+    box.assert_not_called()
