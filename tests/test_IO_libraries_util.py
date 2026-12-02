@@ -147,3 +147,10 @@ def test_missing_modules_names_the_package_to_install(iolib):
         ("vlc", "python-vlc"),
     ]:
         assert iolib.missing_python_modules([module], _find=lambda name: None) == [package]
+
+
+def test_downloaded_suite_does_not_offer_java(iolib):
+    # the zip brings its own Java (the jre folder) and uses it, so Setup external software must not offer one
+    assert "Java (JDK)" not in iolib.external_software_choices(downloaded=True)
+    assert "Java (JDK)" in iolib.external_software_choices(downloaded=False)
+    assert iolib.external_software_choices(downloaded=True)[:3] == ["Stanford CoreNLP", "Gephi", "Google Earth Pro"]

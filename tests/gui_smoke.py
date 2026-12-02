@@ -51,7 +51,6 @@ KNOWN_SKIP = {
     "NLP_menu_main.py",
     "NLP_setup_IO_main.py",
     "NLP_setup_external_software_main.py",
-    "NLP_welcome_main.py",
     "file_checker_pre_processing_pipeline_main.py",
 }
 

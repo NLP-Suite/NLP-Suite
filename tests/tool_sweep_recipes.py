@@ -815,7 +815,6 @@ add(
 # Tools without a recipe yet, and why. test_tool_sweep.py fails when a *_main.py is in neither list.
 NOT_COVERED = {
     "NLP_menu_main": "the menu: bundle_gate.py starts it",
-    "NLP_welcome_main": "the welcome screen: bundle_gate.py builds it",
     "NLP_setup_IO_main": "setup GUI, no RUN",
     "NLP_setup_package_language_main": "setup GUI, no RUN",
     "NLP_setup_external_software_main": "setup GUI, no RUN",

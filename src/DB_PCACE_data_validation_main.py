@@ -15,7 +15,6 @@ if (
     sys.exit(0)
 
 import os
-import subprocess
 import tkinter as tk
 from tkinter import filedialog, ttk
 import tkinter.messagebox as mb
@@ -28,6 +27,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import run_script_util
 import Stanza_util
 import statistics_csv_util
 
@@ -552,8 +552,7 @@ GUI_util.GUI_top(config_input_output_numeric_options, config_filename, IO_setup_
 
 def _open_sql_gui():
     """Launch the DB SQL GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_SQL_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_SQL_main.py"]
     # hand over OUR I/O config: it is what DB_SQL renders its INPUT/OUTPUT DIR box from, so passing the
     # dirs alone would open it DISPLAYING the default config while operating on ours.
     if GUI_util.config_filename_selected_config.get():
@@ -564,33 +563,31 @@ def _open_sql_gui():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_pcace_analyzer():
     """Launch the PC-ACE data analysis GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_PCACE_data_analysis_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_PCACE_data_analysis_main.py"]
     in_dir = inputDir.get() if hasattr(inputDir, "get") else inputDir
     if in_dir:
         cmd.extend(["--inputdir", in_dir])
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     in_dir = inputDir.get() if hasattr(inputDir, "get") else inputDir
     if in_dir:
         cmd.extend(["--inputdir", in_dir])
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_statistics_csv():
@@ -599,8 +596,7 @@ def _open_statistics_csv():
     No csv is handed over: unlike DB_SQL -- whose RUN drops the query result straight into an INPUT CSV
     widget -- this GUI has no query result to pass, so statistics_csv opens with its INPUT CSV field empty
     for the user to fill (its 'Select INPUT CSV file' button offers this corpus's csv files)."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     # hand over OUR I/O config: it is what statistics_csv renders its INPUT/OUTPUT box from, so without it
     # the GUI would open displaying the DEFAULT config instead of the corpus we are working on.
     if GUI_util.config_filename_selected_config.get():
@@ -608,7 +604,7 @@ def _open_statistics_csv():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_corpus_checker():
@@ -618,8 +614,7 @@ def _open_corpus_checker():
     corpus checker expects the DOCUMENT corpus those tables were coded from -- one subdirectory per event,
     each holding that event's txt articles. Seeding it with our inputDir would prefill a path of the wrong
     shape, so the corpus checker opens on its own configured directories."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corpus_checker_PCACE_data_main.py")
-    subprocess.Popen([sys.executable, script_path])
+    run_script_util.run_script_detached("corpus_checker_PCACE_data_main.py")
 
 
 def _on_open_gui_selected(choice):

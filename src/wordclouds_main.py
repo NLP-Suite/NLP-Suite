@@ -133,26 +133,17 @@ def run():
             if not IO_libraries_util.open_url("remove.bg", url):
                 return
 
-    if (
-        visualization_tools == "TagCrowd"
-        or visualization_tools == "Tagul"
-        or visualization_tools == "Tagxedo"
-        or visualization_tools == "Wordclouds"
-        or visualization_tools == "Wordle"
-    ):
+    # Wordle (site gone) and Tagxedo (needed Silverlight) were removed; Tagul is now WordArt (§5.1 #18)
+    if visualization_tools in ("TagCrowd", "WordArt", "Wordclouds"):
         # check internet connection
         if not IO_internet_util.check_internet_availability_warning(visualization_tools):
             return
         if visualization_tools == "TagCrowd":
             url = "https://tagcrowd.com/"
-        if visualization_tools == "Tagul":
+        if visualization_tools == "WordArt":
             url = "https://wordart.com/"
-        if visualization_tools == "Tagxedo":
-            url = "http://www.tagxedo.com/"
         if visualization_tools == "Wordclouds":
             url = "https://www.wordclouds.com/"
-        if visualization_tools == "Wordle":
-            url = "http://www.wordle.net/"
 
         if not IO_libraries_util.open_url(
             visualization_tools,
@@ -168,8 +159,6 @@ def run():
     elif visualization_tools == "Python WordCloud":
         import wordclouds_util
 
-        if not IO_internet_util.check_internet_availability_warning("wordclouds_main.py"):
-            return
         if (
             differentPOS_differentColor or differentColumns_differentColors
         ):  # should not process stopwords when useing a csv file in input or POS values
@@ -378,7 +367,7 @@ wordclouds_var.set("Python WordCloud")
 selectedImage_var.set("")
 use_contour_only_var.set(1)
 wordclouds = tk.OptionMenu(
-    window, wordclouds_var, "Python WordCloud", "TagCrowd", "Tagul", "Tagxedo", "Wordclouds", "Wordle"
+    window, wordclouds_var, "Python WordCloud", "TagCrowd", "WordArt", "Wordclouds"
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.entry_box_x_coordinate + 120, y_multiplier_integer, wordclouds, True
@@ -1037,8 +1026,6 @@ videos_options = "Wordcloud 1", "Wordcloud 2"
 TIPS_lookup = {
     "Lemmas & stopwords": "TIPS_NLP_NLP Basic language.pdf",
     "Word clouds": "TIPS_NLP_Wordclouds Visualizing word clouds.pdf",
-    "Wordle": "TIPS_NLP_Wordclouds Wordle.pdf",
-    "Tagxedo": "TIPS_NLP_Wordclouds Tagxedo.pdf",
     "Tagcrowd": "TIPS_NLP_Wordclouds Tagcrowd.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
@@ -1048,8 +1035,6 @@ TIPS_options = (
     "Lemmas & stopwords",
     "Word clouds",
     "Tagcrowd",
-    "Tagxedo",
-    "Wordle",
     "csv files - Problems & solutions",
     "Statistical measures",
     "Stopwords",
@@ -1087,7 +1072,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, using the dropdown menu, select the word cloud service you want to use to generate a worldcloud.\n\nFor 'TagCrowd', 'Tagul', 'Tagxedo', 'Wordclouds', and 'Wordle' you must be connected to the internet. You will also need to copy/paste text or upload a text file, depending upon the word clouds service. If you wish to visualize the words in all the files in a directory, you would need to merge the files first via the file_merger_main, then use your merged file.\n\nThe Python algorithm uses Andreas Mueller's Python package wordclouds (https://amueller.github.io/word_cloud/) can be run without internet connection.\n\nIn INPUT the algorithm expects a single txt file or a directory of txt files or a csv CoNLL table file.\n\nIn OUTPUT the algorithm creates word cloud image file(s).",
+        "Please, using the dropdown menu, select the word cloud service you want to use to generate a worldcloud.\n\nFor 'TagCrowd', 'WordArt' and 'Wordclouds' you must be connected to the internet. You will also need to copy/paste text or upload a text file, depending upon the word clouds service. If you wish to visualize the words in all the files in a directory, you would need to merge the files first via the file_merger_main, then use your merged file.\n\nThe Python algorithm uses Andreas Mueller's Python package wordclouds (https://amueller.github.io/word_cloud/) can be run without internet connection.\n\nIn INPUT the algorithm expects a single txt file or a directory of txt files or a csv CoNLL table file.\n\nIn OUTPUT the algorithm creates word cloud image file(s).",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,

@@ -3,7 +3,6 @@ import datetime
 # if IO_libraries_util.install_all_Python_packages(GUI_util.window, "DB_PC-ACE_data_analyzer_main.py", ['os', 'tkinter','pandas'])==False:
 #     sys.exit(0)
 import os
-import subprocess
 import sys
 import tkinter
 import tkinter as tk
@@ -22,6 +21,7 @@ import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
 import reminders_util
+import run_script_util
 import Stanza_util
 import statistics_csv_util
 import TIPS_util
@@ -581,8 +581,7 @@ def open_sql_query():
     so it validates its OWN input. It builds the SQLite itself from the xlsx/csv in the input directory,
     applying the same DB_PCACE_data_analyzer_util.reading_list column renames -- which made the old
     export-then-pre-select step redundant."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_SQL_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_SQL_main.py"]
     # hand over OUR I/O config: it is what DB_SQL renders its INPUT/OUTPUT DIR box from, so passing the
     # dirs alone would open it DISPLAYING the default config while operating on ours.
     if GUI_util.config_filename_selected_config.get():
@@ -591,7 +590,7 @@ def open_sql_query():
         cmd.extend(["--inputdir", inputDir.get()])
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 # Data validation is now a tab in this GUI (see the Data validation tab), so there is no launcher for a
@@ -600,11 +599,10 @@ def open_sql_query():
 
 def _open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_statistics_csv():
@@ -613,15 +611,14 @@ def _open_statistics_csv():
     No csv is handed over: unlike DB_SQL -- whose RUN drops the query result straight into an INPUT CSV
     widget -- this GUI has no query result to pass, so statistics_csv opens with its INPUT CSV field empty
     for the user to fill (its 'Select INPUT CSV file' button offers this corpus's csv files)."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     # hand over OUR I/O config: it is what statistics_csv renders its INPUT/OUTPUT box from, so without it
     # the GUI would open displaying the DEFAULT config instead of the corpus we are working on.
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_corpus_checker():
@@ -631,8 +628,7 @@ def _open_corpus_checker():
     corpus checker expects the DOCUMENT corpus those tables were coded from -- one subdirectory per event,
     each holding that event's txt articles. Seeding it with our inputDir would prefill a path of the wrong
     shape, so the corpus checker opens on its own configured directories."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corpus_checker_PCACE_data_main.py")
-    subprocess.Popen([sys.executable, script_path])
+    run_script_util.run_script_detached("corpus_checker_PCACE_data_main.py")
 
 
 def _on_open_gui_selected(choice):

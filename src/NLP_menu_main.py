@@ -22,39 +22,6 @@ if not getattr(sys, "frozen", False):
         print("The NLP Suite menu needs customtkinter. Installing it now (one time only)...")  # noqa: T201 (no window yet)
         subprocess.call([sys.executable, "-m", "pip", "install", "customtkinter==6.0.0"])
 
-# Show welcome screen for the first 3 launches, then go straight to the menu.
-# --from-welcome flag is passed by NLP_welcome_main to avoid a redirect loop.
-# This runs BEFORE import GUI_util: the redirect needs only json, os and run_script_util, and importing GUI_util
-# first cost the new user several seconds and left a second Tk process waiting while the welcome screen was
-# open (docs/future-work.md 6.7).
-import json as _json
-import os as _os
-
-if "--from-welcome" not in sys.argv:
-    _launch_count_file = _os.path.join(
-        _os.path.dirname(_os.path.abspath(__file__)), "..", "config", "launch_count.json"
-    )
-    try:
-        with open(_launch_count_file) as _f:
-            _launch_data = _json.load(_f)
-        _launch_count = _launch_data.get("count", 0)
-    except (FileNotFoundError, ValueError):
-        _launch_count = 0
-
-    _launch_count += 1
-    try:
-        _os.makedirs(_os.path.dirname(_launch_count_file), exist_ok=True)
-        with open(_launch_count_file, "w") as _f:
-            _json.dump({"count": _launch_count}, _f)
-    except Exception:
-        pass
-
-    if _launch_count <= 3:
-        import run_script_util as _rsu
-
-        _rsu.run_script("NLP_welcome_main.py")
-        sys.exit(0)
-
 import GUI_util
 import IO_libraries_util
 
@@ -296,7 +263,6 @@ pydict["Statistics (txt files): Number of nouns, verbs, adjectives, pronouns, ..
 ]  # ["style_analysis_main.py", 1]
 pydict["Co-Reference PRONOMINAL resolution (via Stanford CoreNLP)"] = ["parsers_annotators_main.py", 1]
 pydict["Co-Occurrences VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
-pydict["N-grams VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["Co-Occurrences"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams search"] = ["NGrams_CoOccurrences_main.py", 1]
@@ -399,7 +365,8 @@ pydict["Stanford CoreNLP"] = ["parsers_annotators_main.py", 1]
 pydict["Semantic analysis"] = ["semantic_analysis_main.py", 1]
 pydict["Syntactic analysis (ALL)"] = ["syntactic_analysis_ALL_main.py", 1]
 pydict["Semantic analysis (ALL)"] = ["semantic_analysis_ALL_main.py", 1]
-pydict["SRL Semantic Role Labeling"] = ["", 0]
+# SRL needs its own conda Python 3.8 environment, which the downloaded NLP Suite cannot set up
+pydict["SRL Semantic Role Labeling"] = ["", 0] if IO_libraries_util.downloaded_build() else ["SRL_main.py", 1]
 pydict["Dictionary items by sentence index"] = ["sentence_analysis_util.dictionary_items_bySentenceID", 0, 3, "txt"]
 pydict["Topic modeling (via MALLET & Gensim)"] = ["topic_modeling_main.py", 1]
 pydict["utf-8 compliance"] = ["file_checker_converter_cleaner_main.py", 1]
@@ -1071,7 +1038,7 @@ videos_options = "Setup the NLP Suite"
 
 TIPS_lookup = {
     "NLP Suite: Package description": "TIPS_NLP_NLP Suite Package description.pdf",
-    "pip install & Anaconda environments": "TIPS_NLP_Anaconda NLP environment pip.pdf",
+    "From source code: pip install & Anaconda environments": "TIPS_NLP_Anaconda NLP environment pip.pdf",
     "Things to do with words: NLP approach": "TIPS_NLP_Things to do with words NLP approach.pdf",
     "Setup Input/Output configuration for your corpus": "TIPS_NLP_Setup INPUT-OUTPUT options.pdf",
     "Setup external software (e.g., MALLET)": "TIPS_NLP_Setup external software.pdf",
@@ -1090,15 +1057,15 @@ TIPS_lookup = {
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
-    "Python: download, install, run": "TIPS_NLP_Python download install run.pdf",
-    "Anaconda & pip useful commands": "TIPS_NLP_Anaconda & pip useful commands.pdf",
+    "From source code: Python download, install, run": "TIPS_NLP_Python download install run.pdf",
+    "From source code: Anaconda & pip useful commands": "TIPS_NLP_Anaconda & pip useful commands.pdf",
     "NLP software options": "TIPS_NLP_NLP software options.pdf",
     "Acknowledgments: external programs": "TIPS_NLP_Acknowledgments External Programs.pdf",
     "Web scraping (background reading)": "TIPS_NLP_Web scraping.pdf",
 }
+# the downloaded NLP Suite needs neither Python nor Anaconda: those TIPS are for running from source code, last
 TIPS_options = (
     "NLP Suite: Package description",
-    "pip install & Anaconda environments",
     "Text encoding (utf-8)",
     "Excel - Enabling Macros",
     "csv files - Problems & solutions",
@@ -1117,11 +1084,12 @@ TIPS_options = (
     "Things to do with words: Rhetoric (Arguments)",
     "Things to do with words: Rhetoric (Tropes & Figures)",
     "Style analysis",
-    "Python: download, install, run",
-    "Anaconda & pip useful commands",
     "NLP software options",
     "Acknowledgments: external programs",
     "Web scraping (background reading)",
+    "From source code: pip install & Anaconda environments",
+    "From source code: Python download, install, run",
+    "From source code: Anaconda & pip useful commands",
 )
 
 

@@ -28,12 +28,6 @@ If you run the NLP Suite from source code (see the [Developer Setup](https://git
 
 ## The look of the NLP Suite
 
-## Welcome to the NLP Suite Window
-
-The first few times you start the NLP Suite you will see the following window with the rolling banner "Go from texts to visuals at the simple click of a button!" and rotating images of what the NLP Suite produces in output.
-
-![NLP Suite Welcome Page](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/lib/images/nlp-welcome.png?raw=true)
-
 ## NLP Suite Menu Window
 
 Upon entering the Suite, the menu window visualizes the range of options available to the user and for different tasks. The linguistic analysis tools are divided into

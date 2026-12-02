@@ -68,7 +68,6 @@ import IO_internet_util
 import IO_user_interface_util
 import reminders_util
 import run_script_util
-import TIPS_util
 
 # import pip not used
 # def install(software_name):
@@ -94,6 +93,20 @@ def missing_modules_message(calling_script, missing_modules):
         "\n\nIf you do not work on the code, use the download from"
         " https://github.com/NLP-Suite/NLP-Suite/releases instead: it needs no Python installation."
     )
+
+
+def external_software_choices(downloaded=None):
+    """The software Setup external software offers to download or install.
+
+    Java is left out in the downloaded NLP Suite, which brings its own (the 'jre' folder) and uses it whatever
+    is installed on the machine (docs/future-work.md §5.1 #3).
+    """
+    choices = ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"]
+    if downloaded is None:
+        downloaded = downloaded_build()
+    if downloaded:
+        choices.remove("Java (JDK)")
+    return choices
 
 
 def downloaded_build(NLPPath=None, frozen=None):
@@ -365,20 +378,6 @@ def check_java_installation(script):
             reminder_message=reminder_message,
         )
 
-    if system_output != "":
-        # checking for 64 bits windows machines
-        if platform == "win32" and "CoreNLP" in script:
-            for info in system_output.split(" "):
-                if "-Bit" in info:  # find the information about bit
-                    if info[:2] != "64":  # check if it's 64 bit
-                        message = "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nAfter checking the Java version installed in your machine, if 32-Bit you will need to uninstall it and download and install the Java 64-Bit version,\n\nTHE PROGRAM WILL EXIT.\n\nDo you want to open the TIPS file now?"
-                        answer = tk.messagebox.askyesno(
-                            "Java version Error",
-                            "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, configure your machine to use JAVA 64-Bit.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nDo you want to open the TIPS file now?",
-                        )
-                        if answer:
-                            TIPS_util.open_TIPS("TIPS_NLP_Stanford CoreNLP memory issues.pdf")
-                        Java_errorFound = True
     return Java_errorFound, error_code, system_output, java_version
 
 
@@ -1319,9 +1318,8 @@ def display_download_installation_messages(
             if "Java" in software_name:
                 # since Stanford CoreNLP, Gephi, and MALLET need Java, check for Java installation
                 Java_errorFound, error_code, system_output, java_version = check_java_installation(software_name)
-                # RF 8/30
-                # if not Java_errorFound:
-                if Java_errorFound:
+                # Java answered "java -version": it is installed (the test was inverted, "RF 8/30")
+                if not Java_errorFound:
                     software_dir = "Java version " + str(java_version) + " installed"
                     # @@@
                     mb.showwarning(

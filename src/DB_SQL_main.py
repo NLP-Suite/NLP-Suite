@@ -16,7 +16,6 @@ if (
 
 import os
 import sqlite3
-import subprocess
 import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
@@ -28,6 +27,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import run_script_util
 import TIPS_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -602,8 +602,7 @@ def open_pcace_analyzer():
     # DB_PCACE_data_analyzer_main.py does NOT exist -- the module is DB_PCACE_data_analysis_main.py (every
     # other caller uses that name). Spawning the wrong name failed in the CHILD process, so the click did
     # nothing at all, with no error anywhere the user could see it.
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_PCACE_data_analysis_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_PCACE_data_analysis_main.py"]
     # hand over OUR I/O config -- see the --config note at the top of this script
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
@@ -611,7 +610,7 @@ def open_pcace_analyzer():
         cmd.extend(["--inputdir", in_dir])
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def open_statistics_csv():
@@ -620,8 +619,7 @@ def open_statistics_csv():
     DB_SQL PRODUCES what statistics_csv CONSUMES: RUN writes the query result and drops it into the INPUT
     CSV widget, so hand that csv straight over (--csvfile) and it lands pre-selected. Falls back to simply
     opening the GUI when no query has been run yet."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
     csv_file = csv_file_var.get()
@@ -630,13 +628,12 @@ def open_statistics_csv():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     # hand over OUR I/O config -- see the --config note at the top of this script
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
@@ -646,7 +643,7 @@ def open_data_manipulation():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _on_open_gui_selected(choice):

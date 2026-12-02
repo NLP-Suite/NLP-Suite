@@ -19,8 +19,7 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 - **Faster window opening:** pandas out of `GUI_util`'s imports (§6.3); `install_all_Python_packages` tests with `find_spec` (§6.2 step 1). Re-measure on Windows.
 - **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos" (§6.6). The fixed sleeps (§6.5).
 - **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits (§6.4).
-- **Menu items that cannot work** (§5.1): hide the N-grams VIEWER (#8), Wordle and Tagxedo (#18), the SRL checkboxes in the zip (#2); remove MALLET coherence (#9); bundle `pytesseract` and `pdf2image` for OCR (#10); hide the Java row when the bundled JRE is found (#3); the annotator menu (#11), the launchers (#12), reminders (#16, #7); delete the two old design docs (#19); drop the welcome-screen redirect (#6).
-- **The rest of §5.2.** A TIPS note that BERT word embeddings are context-free (#1671).
+- **Menu items that cannot work** (§5.1, §5.2, #1671): done on `spike/1.6.50-menu-cleanup`, reminders (#16) on `spike/1.6.50-reminders`. Parsers & annotators (#11) changes what some choices run: after HW 5. Left: read the TIPS pdfs (§5.1 #13); the MALLET and Google Earth download links (§5.2).
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
 ## 1.6.51, winter break
@@ -34,7 +33,7 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 
 Nobody has used the app by hand on Windows since 1.6.42; CI covers the rest (sweep, bundle gate, layout at 1920x1080, gallery, self-updater). By hand:
 1. The menu from the zip, and the first run of the tools that download models: BERT NER, BERTopic, fastcoref and Stanza coreference, WSI with BERT, a first Stanza download (#1704), a CoreNLP parse with the bundled JRE.
-2. Shape of Stories with Hierarchical Clustering; NRC and SentiWordNet; #1705's start-up popups (menu with an empty `config/`, each Setup GUI); the welcome screen and logo.
+2. Shape of Stories with Hierarchical Clustering; NRC and SentiWordNet; #1705's start-up popups (menu with an empty `config/`, each Setup GUI); the logo.
 3. The self-updater from an older install (1.6.46 or 1.6.47) through the Windows (PowerShell) swap script. Read `%TEMP%\NLP_Suite_update.log`.
 
 Ask students who report update problems to send the update log to coralynn.yang@emory.edu.

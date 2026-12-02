@@ -320,6 +320,7 @@ def seed_config(bundle):
     if not os.path.isfile(license_csv):
         with open(license_csv, "w") as f:
             f.write("I/O configuration label,Path,Sort order,Item separator character(s),Date format,Date position\n")
+    # releases before 1.6.50 opened a welcome screen on the first three launches, counted here
     with open(os.path.join(config, "launch_count.json"), "w") as f:
         json.dump({"count": 99}, f)
 
@@ -345,7 +346,7 @@ def check_frozen_menu(bundle, home, seconds=40):
     windows = os.name == "nt"
     with open(log, "w") as f:
         p = subprocess.Popen(
-            [exe, "--from-welcome"],
+            [exe, "--from-welcome"],  # skips the welcome screen of releases before 1.6.50; ignored since
             cwd=bundle,
             env=_env(home),
             stdout=f,

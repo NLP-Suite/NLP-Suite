@@ -122,11 +122,14 @@ def run():
         )
         return
 
-    if annotators_menu_var == "Word embeddings (Word2Vec)":
-        mb.showinfo(
-            "Warning",
-            "The 'Word embeddings (Word2Vec)' annotator is not available yet for either BERT or spaCy. Sorry!\n\nPlease, select an annotator and try try again.",
-        )
+    # Word2Vec has its own GUI (BERT, Gensim); this item used to compare against a label it never had
+    if annotators_var and "Word2Vec" in annotators_menu_var:
+        run_script_util.run_script("word2vec_main.py")
+        return
+
+    # coreference runs here only via Stanford CoreNLP; the Coreference GUI also has Stanza and BERT
+    if annotators_var and "Coreference" in annotators_menu_var and (open_GUI or package != "Stanford CoreNLP"):
+        run_script_util.run_script("coreference_main.py")
         return
 
     # CoreNLP-only annotators (gender, quote, normalized-date, OpenIE) require the Stanford CoreNLP parser.
@@ -310,20 +313,6 @@ def run():
                 annotator = "sentiment"
             elif "SVO extraction" in annotators_menu_var:
                 annotator = "SVO"
-            elif (
-                "Gender" in annotators_menu_var
-                or "Quote" in annotators_menu_var
-                or "Normalized NER" in annotators_menu_var
-                or "Gender" in annotators_menu_var
-                or "OpenIE" in annotators_menu_var
-            ):
-                mb.showwarning(
-                    title="Option not available in spaCy",
-                    message="The "
-                    + annotators_menu_var
-                    + " is not available in spaCy.\n\nThe annotator is available in Stanford CoreNLP. If you wish to run the annotator, please, using the Setup dropdown menu at the bottom of this GUI, select the Setup NLP package (parsers & annotators) and corpus language option and select Stanford CoreNLP as your default package and try again.",
-                )
-                return
             else:
                 mb.showwarning(
                     "Warning",
@@ -374,16 +363,8 @@ def run():
             if IO_libraries_util.check_inputPythonJavaProgramFile("Stanza_util.py") == False:
                 return
         if parser_var:
-            if parser_menu_var == "Constituency parser":
-                mb.showwarning(
-                    "Warning",
-                    'The selected option "'
-                    + parser_menu_var
-                    + '" is not available yet in the NLP Suite implementation of '
-                    + package
-                    + ". Sorry!\n\nPlease, select a different option and try again.",
-                )
-                return
+            # Stanza parses dependencies and, for the languages it has a constituency model for, constituents
+            # (the clause tags of the CoNLL table) in the same run, so both choices run the same parse
             annotator = "depparse"
 
         if annotators_var:
@@ -405,20 +386,6 @@ def run():
                 annotator = "sentiment"
             elif "SVO extraction" in annotators_menu_var:
                 annotator = "SVO"
-            elif (
-                "Gender" in annotators_menu_var
-                or "Quote" in annotators_menu_var
-                or "Normalized NER" in annotators_menu_var
-                or "Gender" in annotators_menu_var
-                or "OpenIE" in annotators_menu_var
-            ):
-                mb.showwarning(
-                    title="Option not available in Stanza",
-                    message="The "
-                    + annotators_menu_var
-                    + " is not available in Stanza.\n\nThe annotator is available in Stanford CoreNLP. If you wish to run the annotator, please, using the Setup dropdown menu at the bottom of this GUI, select the Setup NLP package (parsers & annotators) and corpus language option and select Stanford CoreNLP as your default package and try again.",
-                )
-                return
             else:
                 mb.showwarning(
                     "Warning",
@@ -765,11 +732,11 @@ annotators_menu = tk.OptionMenu(
     "   POS annotator",
     "   NER annotator",
     "Special annotators (via BERT, CoreNLP, spaCy, Stanza) -----------------------------------------",
-    "   Coreference PRONOMINAL resolution (via BERT, CoreNLP, spaCy)",
+    "   Coreference PRONOMINAL resolution (via CoreNLP, Stanza, BERT)",
     "   Sentiment analysis",
     "   OpenIE - Relation triples extractor (via CoreNLP)",
     "   SVO extraction (via CoreNLP, spaCy, Stanza)",
-    "   Word embeddings (Word2Vec) (via BERT, Gensim, spaCy)",
+    "   Word embeddings (Word2Vec) (via BERT, Gensim) (Open GUI)",
     "More special annotators (CoreNLP only) --------------------------------------------------------",
     "   Gender annotator (via CoreNLP)",
     "   Normalized NER date annotator (via CoreNLP)",
