@@ -296,7 +296,6 @@ pydict["Statistics (txt files): Number of nouns, verbs, adjectives, pronouns, ..
 ]  # ["style_analysis_main.py", 1]
 pydict["Co-Reference PRONOMINAL resolution (via Stanford CoreNLP)"] = ["parsers_annotators_main.py", 1]
 pydict["Co-Occurrences VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
-pydict["N-grams VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["Co-Occurrences"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams search"] = ["NGrams_CoOccurrences_main.py", 1]

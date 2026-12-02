@@ -18,8 +18,6 @@ if (
 
 import csv
 import os
-import subprocess
-from sys import platform
 import tkinter as tk
 import tkinter.messagebox as mb
 
@@ -41,33 +39,24 @@ import run_script_util
 def check_filename(outputDir):
     if IO_libraries_util.check_inputPythonJavaProgramFile("file_checker_converter_cleaner_main.py") == False:
         return
-    if platform == "win32":
-        run_script_util.run_script("file_manager_main.py")
-    # linux # OS X
-    elif platform == "linux" or platform == "linux2" or platform == "darwin":
-        subprocess.call("sudo Python file_manager_main.py", shell=True)
+    # the same launcher on every platform: Mac and Linux ran "sudo Python ..." (no terminal for the password)
+    run_script_util.run_script("file_manager_main.py")
     # files are opened in the file_filename_checker_main GUI
 
 
 def character(outputDir):
     if IO_libraries_util.check_inputPythonJavaProgramFile("semantic_aggregation_main.py") == False:
         return
-    if platform == "win32":
-        run_script_util.run_script("semantic_aggregation_main.py", "character")
-    # linux # OS X
-    elif platform == "linux" or platform == "linux2" or platform == "darwin":
-        subprocess.call("sudo Python semantic_aggregation_main.py character", shell=True)
+    # the same launcher on every platform: Mac and Linux ran "sudo Python ..." (no terminal for the password)
+    run_script_util.run_script("semantic_aggregation_main.py", "character")
     # files are opened in the WordNet GUI
 
 
 def find_character_home(outputDir):
     if IO_libraries_util.check_inputPythonJavaProgramFile("file_classifier_main.py") == False:
         return
-    if platform == "win32":
-        run_script_util.run_script("file_classifier_main.py", "character", "home")
-    # linux # OS X
-    elif platform == "linux" or platform == "linux2" or platform == "darwin":
-        subprocess.call("sudo Python file_classifier_main.py character home", shell=True)
+    # the same launcher on every platform: Mac and Linux ran "sudo Python ..." (no terminal for the password)
+    run_script_util.run_script("file_classifier_main.py", "character", "home")
     # files are opened in the file_classifier_main.py GUI
 
 
@@ -121,11 +110,8 @@ def intruder(
 def ancestor(inputDir, outputDir):
     if IO_libraries_util.check_inputPythonJavaProgramFile("semantic_aggregation_main.py") == False:
         return
-    if platform == "win32":
-        run_script_util.run_script("WordNet.py", "ancestor")
-    # linux # OS X
-    elif platform == "linux" or platform == "linux2" or platform == "darwin":
-        subprocess.call("sudo Python semantic_aggregation_main.py ancestor", shell=True)
+    # the same launcher on every platform: Mac and Linux ran "sudo Python ..." (no terminal for the password)
+    run_script_util.run_script("semantic_aggregation_main.py", "ancestor")
     # files are opened in the WordNet GUI
 
 
@@ -340,11 +326,8 @@ def plagiarist(
 def Levenshtein():
     if IO_libraries_util.check_inputPythonJavaProgramFile("file_spell_checker_main.py") == False:
         return
-    if platform == "win32":
-        run_script_util.run_script("file_spell_checker_main.py")
-    # linux # OS X
-    elif platform == "linux" or platform == "linux2" or platform == "darwin":
-        subprocess.call("sudo Python file_spell_checker_main.py", shell=True)
+    # the same launcher on every platform: Mac and Linux ran "sudo Python ..." (no terminal for the password)
+    run_script_util.run_script("file_spell_checker_main.py")
     # files are opened in the spell_checker_main
 
 

@@ -1041,7 +1041,6 @@ NLP_Suite_pre_processing_tools_menu = (
 
 NLP_Suite_corpus_tools_menu = (
     "Co-Occurrences VIEWER",
-    "N-grams VIEWER",
     "Shape of stories",
     "Similarities between documents (via Python difflib)",
     "Similarities between documents (via TF-IDF)",

@@ -12,9 +12,8 @@ SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 
 LAUNCH = re.compile(r"run_script(?:_detached)?\(\s*[\"']([^\"']+\.py)[\"']")
 
-# Known, not fixed here: docs/future-work.md §5.1 #12 (corpus_checker_PCACE_data_main launches a
-# WordNet.py that does not exist). Remove the entry when that launcher is fixed.
-KNOWN_MISSING = {("corpus_checker_PCACE_data_main.py", "WordNet.py")}
+# (caller, target) launches known to point at a missing script and not fixed yet; remove an entry once it is.
+KNOWN_MISSING: set = set()
 
 
 def _launches():

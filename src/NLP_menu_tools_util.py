@@ -25,7 +25,6 @@ OTHER_CATEGORY = "Other tools"
 TOOL_NAMES = {
     # Corpus
     "Co-Occurrences VIEWER": "Co-occurrences viewer",
-    "N-grams VIEWER": "N-grams viewer",
     # Corpus / document
     "CORPUS PROFILER. WHAT'S IN YOUR CORPUS? A SWEEPING VIEW.": "Corpus profiler: a sweeping view of what's in your corpus",
     "Corpus/document(s) statistics (Sentences, words, lines)": "Statistics: sentences, words, lines",
@@ -103,7 +102,6 @@ TOOL_NAMES = {
 TOOL_DESCRIPTIONS = {
     # Corpus
     "Co-Occurrences VIEWER": "Chart how often words appear together, document by document or over time.",
-    "N-grams VIEWER": "Chart how often word sequences appear, document by document or over time.",
     "Shape of stories": "Trace the emotional arc of each story and group stories with similar arcs.",
     "Similarities between documents (via TF-IDF)": "Score how alike documents are, to spot near-duplicates and outliers.",
     "Topic modeling (via MALLET & Gensim)": "Find the topics running through a corpus, with an interactive HTML display.",
