@@ -23,7 +23,7 @@ import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _SRC = os.path.join(os.path.dirname(_HERE), "src")
-_NOT_GUI = ("NLP_menu_main", "NLP_welcome_main", "NLP_setup_")  # not standard placeWidget GUIs
+_NOT_GUI = ("NLP_menu_main", "NLP_setup_")  # not standard placeWidget GUIs
 # GUIs that don't build headless even under real libs (Java/CoreNLP resource probes at import) -- same
 # spirit as gui_smoke's KNOWN_SKIP. Verify these by launching.
 _KNOWN_SKIP = {"file_checker_pre_processing_pipeline_main.py"}

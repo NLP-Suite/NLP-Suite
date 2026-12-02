@@ -1770,11 +1770,8 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
 
 
 def display_about_release_team_cite_buttons(scriptName):
-    if "NLP_welcome_main" in scriptName or "NLP_menu_main" in scriptName:
-        if "NLP_welcome_main" in scriptName:
-            y_multiplier_integer = 1.7
-        else:
-            y_multiplier_integer = 0
+    if "NLP_menu_main" in scriptName:
+        y_multiplier_integer = 0
         about_button = tk.Button(
             window, text="About", width=15, height=1, foreground="red", command=lambda: GUI_IO_util.about()
         )
