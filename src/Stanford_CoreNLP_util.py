@@ -908,7 +908,11 @@ def CoreNLP_annotate(
             stderr=subprocess.DEVNULL,
         )
 
-    time.sleep(5)
+    # wait until the server answers (the default port, 9000), not a fixed 5 s (docs/future-work.md §6.5)
+    import IO_internet_util
+
+    if not IO_internet_util.wait_for_server(9000, process=CoreNLP_nlp):
+        print("Stanford CoreNLP: the server did not answer on port 9000; trying anyway.")  # noqa: T201
 
     if "POS" in str(annotator_params) or "NER" in str(annotator_params):
         reminders_util.checkReminder(

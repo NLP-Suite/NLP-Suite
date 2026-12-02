@@ -81,6 +81,30 @@ def fetch_GitHub_release_version():
     return "0.0.0"
 
 
+def wait_for_server(port, process=None, timeout=60):
+    """Wait until a local server (the CoreNLP server: port 9000) accepts connections. True if it does.
+
+    Replaces a fixed time.sleep(5) (docs/future-work.md §6.5): the server is often ready sooner, and on a
+    slow machine sometimes not after 5 s. Stops early, returning False, when process (the server's Popen)
+    has exited, and after timeout seconds.
+    """
+    import socket
+    import time
+
+    end = time.monotonic() + timeout
+    while True:
+        try:
+            with socket.create_connection(("localhost", port), timeout=0.5):
+                return True
+        except OSError:
+            pass
+        if process is not None and process.poll() is not None:
+            return False
+        if time.monotonic() >= end:
+            return False
+        time.sleep(0.2)
+
+
 # if internet connection is available, return True #otherwise, pop up warning
 # script can be Gensim, Stanford CoreNLP or any script that requires internet cnnection to run
 def check_internet_availability_warning(script):

@@ -645,3 +645,37 @@ def test_release_check_failure_is_not_remembered(monkeypatch):
     monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(get=lambda url, timeout: _Resp(404, "")))
     assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
     assert IO_internet_util.GITHUB_RELEASE_ENV not in os.environ
+
+
+def test_wait_for_server_returns_as_soon_as_the_port_answers():
+    # CoreNLP used to be given a fixed 5 s to start (docs/future-work.md §6.5): often too long, sometimes too short
+    import socket
+
+    import IO_internet_util
+
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    threading.Timer(0.3, server.listen).start()
+    start = time.time()
+    try:
+        assert IO_internet_util.wait_for_server(port, timeout=10)
+    finally:
+        server.close()
+    assert time.time() - start < 3
+
+
+def test_wait_for_server_stops_when_the_server_process_has_died():
+    import socket
+
+    import IO_internet_util
+
+    free = socket.socket()
+    free.bind(("127.0.0.1", 0))
+    port = free.getsockname()[1]
+    free.close()  # nothing listens on port now
+    dead = types.SimpleNamespace(poll=lambda: 1)
+    start = time.time()
+    assert not IO_internet_util.wait_for_server(port, process=dead, timeout=10)
+    assert time.time() - start < 2
+    assert not IO_internet_util.wait_for_server(port, timeout=0.5)

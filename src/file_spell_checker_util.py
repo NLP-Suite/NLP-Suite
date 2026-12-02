@@ -41,7 +41,6 @@ import math
 import os
 import re
 import subprocess
-import time
 from tkinter import filedialog
 import tkinter.messagebox as mb
 
@@ -682,7 +681,9 @@ def check_for_typo(
                 "999999",
             ]
         )
-        time.sleep(5)
+        # wait until the server answers on its default port, not a fixed 5 s (docs/future-work.md §6.5)
+        if not IO_internet_util.wait_for_server(9000, process=p):
+            print("Stanford CoreNLP: the server did not answer on port 9000; trying anyway.")  # noqa: T201
 
     print(
         "Starting to run "

@@ -117,7 +117,6 @@ if silent_mode:
     _fd.asksaveasfilename = lambda *a, **k: ""
     _fd.askopenfile = lambda *a, **k: None
     _fd.asksaveasfile = lambda *a, **k: None
-import time
 
 import config_util
 import GUI_IO_util
@@ -1072,7 +1071,6 @@ def openConfigFile(config_filename):
         IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
     else:
         IO_files_util.openFile(window, config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
 
 
 # this is the Setup INPUT/OUTPUT configuration
