@@ -2,7 +2,7 @@
 
 The findings behind the "Future work" list in [PLAN.md](../PLAN.md): evidence, line numbers, proposed fixes. PLAN.md says what is next; this file says why and how. What has shipped is in [CHANGELOG.md](../CHANGELOG.md): this file lists open items only, so delete an item (or the fixed part of it) in the PR that fixes it.
 
-The sections keep their scan dates. The issue lists are proposals for Roberto: nothing in them has been closed or commented on.
+The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.md says which release each goes in.
 
 ## Contents
 
@@ -117,9 +117,9 @@ A scan of all of `src/`, `reminders/`, the docs and the setup scripts for text a
 
 **Not read line by line:** the long help/readMe bodies of `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `data_visualization_main`, `file_manager_main`, `DB_SQL_main`; the middle of `GUI_util` (about lines 1100–1750, 2190–2600), `NGrams_CoOccurrences_main` (400–1280), `NLP_setup_IO_main` (630–1050), `knowledge_graphs_main` (240–730). These were keyword-searched only. The TIPS pdfs themselves were not opened (only their names were checked). No web link was tested online.
 
-### 5.1 Decisions for Roberto (not changed)
+### 5.1 Outdated flows (decided 1 Dec, not yet changed)
 
-Deletions and behaviour changes. Each is ready to do once decided.
+Deletions and behaviour changes, each decided as proposed (OCR: bundle the two Python modules). PLAN.md says which release.
 
 | # | What | Evidence | Proposal |
 |---|---|---|---|
@@ -217,7 +217,7 @@ The GUIs in the first row already import their logic inside `run()`; they pay th
 
 The countdown is also longer than the `timeout` passed: it counts `timeout / 500` seconds, or `timeout / 1500` for "Started running"/"Finished running" messages (`GUI_IO_util.py:1255-1294`). A "2000 ms" alert waits 4 s, a 6000 ms one 12 s, unless the user clicks OK. Reminders wait 30 s.
 
-**Fix (Roberto decides the behaviour):** for OK-type alerts, show the popup and return at once, letting it close itself with `after(timeout, ...)`; make the countdown equal `timeout`. Yes/No reminders must keep waiting for an answer.
+**Fix (decided 1 Dec):** for OK-type alerts, show the popup and return at once, letting it close itself with `after(timeout, ...)`; make the countdown equal `timeout`. Yes/No reminders must keep waiting for an answer.
 
 ### 6.5 Fixed sleeps
 
@@ -330,10 +330,6 @@ Reviewed 9 Nov 2026. The older PRs conflict only because v1.6.40 reformatted all
 |---|---|---|---|---|---|---|
 | #1682 | 10-16 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Conflict: ruff only, mechanical | 2 pass | Later (shared structure) | Correct: Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values. Shared structure, so not in a release about the updater. spaCy tables already on disk stay 0-based: say "re-parse" in the CHANGELOG |
 | #1683 | 10-16 | Gender dictionary looks up only PERSON tokens | Conflict: ruff only | 5 pass | No | **Needs changes:** hardcodes `Stanford_CoreNLP_util.CoreNLP_annotate` whatever parser is configured (so the option now needs Java); returns `''` with no message when no NER csv comes back; once "Will" is a PERSON anywhere, every "will" is tagged |
-| #1528 | 2024-09 | "dictionary functionality" (CallaGong) | — | — | No | **Close**: targets `current-stable`, 2 years old |
-| #1525 | 2024-09 | Generalized Excel file reads (esunn0412) | — | — | No | **Close**: targets `current-stable`, 2 years old |
-| #1436 | 2024-03 | Document Statistics sentence-length fix (razzak-ammar) | — | — | No | **Close**: check first that v1.6.39's sentence-statistics rewrite fixed it |
-| #1383 | 2024-01 | Alternative STEP2 install script (Eli-Todd) | — | — | No | **Close**: install was rebuilt around PyInstaller |
 
 All 2026 PRs are by coralynnkc and target `roberto`.
 
@@ -379,12 +375,7 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 
 Since then the code has had a full RUN-button rewrite (v1.6.2), a chart-engine rewrite (v1.6.3) and a format pass (v1.6.40). Many of these reports describe code that no longer exists.
 
-**Proposal (needs Roberto's yes):**
-- **Bugs (43):** close as stale with a comment: "Closing as part of a backlog cleanup; much of this code was rewritten in 2026. If it still happens on v1.6.40 or later, please reopen with the steps." Keep any Roberto marks as still real.
-- **Enhancements and unlabelled `Emory-NLP` notes:** Roberto skims and keeps the ones still wanted. Add the kept ones to §10 or to a `wishlist` label, and close the rest.
-- **Other unlabelled reports:** treat as bugs.
-
-To do this with `gh` (needs a login): `gh issue close N -c "<comment>"`. Without a login, use the GitHub web UI.
+**Done 2 Dec:** the 43 open bug reports were closed as stale, with a comment asking to reopen with steps if it still happens on v1.6.49. **Left:** the 65 enhancements and 118 unlabelled notes; keep the few still wanted (in §10 or a `wishlist` label) and close the rest.
 
 ## 12. Tech debt
 
@@ -424,15 +415,7 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 
 ## 13. Branches
 
-Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Remote branches besides `roberto`, `current-stable`:
-
-- `mac-font-pin` (22 Jul 2026): its one change, `GUI_util._pin_default_font_size`, is on `roberto` already. Delete candidate.
-- `docs/plan-updater-stash-config` (Roberto, 30 Nov): merged as part of #1818. Delete candidate.
-- `dictionary` (Sep 2024), `taeeun` (Dec 2024): heads of stale PRs #1528 and #1525. Delete after those PRs are closed.
-- `remove_shortcut_prompt` (2021), `tony` (2023): no open PR. Delete candidates.
-- `release/v1.6.49`: the 1.6.49 release branch, merged back by #1821. Cora's to delete (keep `release/*` until the next release ships, as a reference).
-
-Deleting someone else's remote branch is Roberto's call.
+Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Left besides `roberto` and `current-stable`: `dictionary`, `remove_shortcut_prompt`, `taeeun`, `tony` (stale; their PRs are closed). Delete them (2 Dec: decided, not yet done).
 
 ## 14. Requirements, release checks and settled decisions
 
