@@ -4,6 +4,9 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased
+- **Windows open sooner.** Every window used to load pandas, a large data library, only to read the reminders and the parser settings, and checked the packages it needs by loading each one. It now reads those small files directly and only looks the packages up. On a Mac the light tools (the menu, the file tools, Sample corpus, Knowledge graphs) open about a third faster, about 1.2 seconds instead of 1.9; the gain should be larger on Windows, where pandas is slower to load. The heavy analysis tools still load their libraries when they open.
+
 ## v1.6.49
 - **The NLP Suite runs on Python 3.11.18, with Tcl/Tk 9 on the Mac.** The bundled Python moves from 3.11.14 to 3.11.18, which brings four Python security releases. On the Mac these Python builds come only with Tcl/Tk 9, the toolkit that draws the windows, so windows may look slightly different there; on Windows the toolkit stays Tcl/Tk 8.6. Like 1.6.47, the update replaces the whole bundled Python, so it is a larger download than usual.
 - **Ready for Tcl/Tk 9 (behind the scenes).** Every window now watches its menus and checkboxes the way both Tcl/Tk 8.6 and 9 support (286 places), and on a Mac with Tcl/Tk 9 text is drawn at the size the windows were laid out for (Tk 9 draws it a third larger), so the NLP Suite can move to the newest Python 3.11 builds, which come only with Tcl/Tk 9 on the Mac. Nothing changes on the current version.

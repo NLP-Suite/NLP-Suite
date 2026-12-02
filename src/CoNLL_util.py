@@ -7,8 +7,6 @@ import os
 import time
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import GUI_util
 import IO_csv_util
 import IO_user_interface_util
@@ -311,6 +309,8 @@ def process_df_headers(df, word_type):
     subcategory, e.g. no modal verbs) returns a header-only df so df_to_csv writes a valid file and
     charting doesn't crash. Any other column count raises (previously a cryptic pandas Length
     mismatch)."""
+    import pandas as pd
+
     num_columns = len(df.columns)
     base = [
         "ID",
@@ -712,6 +712,8 @@ def compute_sentence(CoNLL_table, recordID, sentenceID, documentID):
     :type documentID: object
     """
     # Open ConLL
+    import pandas as pd
+
     df = pd.read_csv(open(CoNLL_table, "rb"), sep=",", index_col=False, encoding="utf-8", on_bad_lines="skip")
     df = df[df["Sentence ID"] == sentenceID]
     df = df[df["Document ID"] == documentID]
@@ -734,6 +736,8 @@ def compute_sentence(CoNLL_table, recordID, sentenceID, documentID):
 # the function computes a sentence table from a conll table
 # TODO must check for old and new CoNLL
 def compute_sentence_table(CoNLL_table, output_path):
+    import pandas as pd
+
     RunningCoreNLPFromCommandLine = False
     startTime = time.localtime()
     # print ("")
@@ -802,6 +806,8 @@ def compute_sentence_table(CoNLL_table, output_path):
 # the function extracts DISTINCT nouns and verbs from the CoNLL table in both form and lemma
 # inputFilename contains path
 def get_nouns_verbs_CoNLL(inputFilename, output_dir):
+
+    import pandas as pd
 
     conll_table = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
 

@@ -19,8 +19,6 @@ import csv
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import GUI_IO_util
 import IO_user_interface_util
 import run_script_util
@@ -121,6 +119,8 @@ def write_external_software_config_file(
     window, config_filename, currently_selected_options, currently_selected_parsers
 ):
     # check that the config directory exists inside the NLP main directory
+    import pandas as pd
+
     if os.path.isdir(GUI_IO_util.configPath) is False:
         try:
             os.mkdir(GUI_IO_util.configPath)
@@ -160,6 +160,28 @@ def write_external_software_config_file(
         )
 
 
+def _first_csv_row(filename):
+    """The first data row of a csv file, as pandas read it (on_bad_lines="skip"): a row with more fields
+    than the header is skipped, a short one padded. Read with the csv module so that opening a GUI does
+    not import pandas (docs/future-work.md §6.3). Raises ValueError when there is no data row."""
+    with open(filename, newline="", encoding="utf-8-sig") as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if not header:
+            raise ValueError("No columns to parse from file")
+        for row in reader:
+            if row and len(row) <= len(header):
+                return row + [""] * (len(header) - len(row))
+    raise ValueError("No data row")
+
+
+def _config_value(row, i):
+    # pandas read an empty field as NaN, and using it raised, so the caller fell back to its defaults
+    if row[i] == "":
+        raise ValueError(f"empty field {i + 1}")
+    return row[i]
+
+
 def read_NLP_package_language_config():
     package = ""
     parsers = []
@@ -171,7 +193,6 @@ def read_NLP_package_language_config():
     limit_document_length_var = 90000
     limit_sentence_length_var = 100
     config_filename = GUI_IO_util.configPath + os.sep + "NLP_default_package_language_config.csv"
-    # dataset = pd.read_csv(config_filename, sep='\t')
     error = False
     if not os.path.exists(config_filename):
         mb.showwarning(
@@ -181,21 +202,22 @@ def read_NLP_package_language_config():
         error = True
     else:
         try:
-            dataset = pd.read_csv(config_filename, encoding="utf-8", on_bad_lines="skip")
-            package = dataset.iat[0, 0]
-            parsers = dataset.iat[0, 1].split(",")
-            basics_package = dataset.iat[0, 2]
-            language = dataset.iat[0, 3]
-            encoding_var = dataset.iat[0, 4]
-            export_json_var = int(dataset.iat[0, 5])
-            memory_var = int(dataset.iat[0, 6])
-            limit_document_length_var = int(dataset.iat[0, 7])
-            limit_sentence_length_var = int(dataset.iat[0, 8])
+            row = _first_csv_row(config_filename)
+            package = _config_value(row, 0)
+            parsers = _config_value(row, 1).split(",")
+            basics_package = _config_value(row, 2)
+            language = _config_value(row, 3)
+            encoding_var = _config_value(row, 4)
+            # pandas read 0.0 as a number; the csv module gives the text "0.0"
+            export_json_var = int(float(_config_value(row, 5)))
+            memory_var = int(float(_config_value(row, 6)))
+            limit_document_length_var = int(float(_config_value(row, 7)))
+            limit_sentence_length_var = int(float(_config_value(row, 8)))
             # TODO any change in the labels MAIN NLP PACKAGE, LEMMATIZER PACKAGE, and LANGUAGE(S) must be carried out
             #   several times in this scripts (search for instance for MAIN NLP PACKAGE and change
             #   they also need to be changed in one line in NLP_setup_package_language_main.py
             # package_display_area_value = f"MAIN NLP PACKAGE: {package}, LEMMATIZER PACKAGE: {basics_package}, LANGUAGE(S): {language}"
-        except:
+        except Exception:
             # setup default values if config is not available for first tme users
             package = "Stanford CoreNLP"
             parsers = ["Neural Network", "Probabilistic Context Free Grammar (PCFG)"]
@@ -241,6 +263,8 @@ def write_NLP_package_language_config_file(
     limit_sentence_length,
 ):
     # check that the config directory exists inside the NLP main directory
+    import pandas as pd
+
     if os.path.isdir(GUI_IO_util.configPath) is False:
         try:
             os.mkdir(GUI_IO_util.configPath)
