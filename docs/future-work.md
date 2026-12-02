@@ -39,8 +39,7 @@ The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.
 
 ### 1.3 Later
 
-- `NLP_menu_main`: `setup_external_software_warning` is never called (§5.1 #7). `setup_external_programs_checkbox` is called and runs `java -version` at every start (§6.8), so it goes with that decision, not here.
-- `NLP_welcome_main.py`: dead once §5.1 #6 removes the redirect.
+- `NLP_menu_main`: `setup_external_programs_checkbox` runs `java -version` at every start (§6.8); it goes with that decision.
 - Stale remote branches (§13).
 - A `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
 
@@ -116,35 +115,20 @@ A scan of all of `src/`, `reminders/`, the docs and the setup scripts for text a
 
 **Not read line by line:** the long help/readMe bodies of `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `data_visualization_main`, `file_manager_main`, `DB_SQL_main`; the middle of `GUI_util` (about lines 1100–1750, 2190–2600), `NGrams_CoOccurrences_main` (400–1280), `NLP_setup_IO_main` (630–1050), `knowledge_graphs_main` (240–730). These were keyword-searched only. The TIPS pdfs themselves were not opened (only their names were checked). No web link was tested online.
 
-### 5.1 Outdated flows (decided 1 Dec, not yet changed)
+### 5.1 Outdated flows (decided 1 Dec)
 
-Deletions and behaviour changes, each decided as proposed (OCR: bundle the two Python modules). PLAN.md says which release.
+What is left of the list decided on 1 Dec; the rest is on `spike/1.6.50-menu-cleanup`. PLAN.md says which release.
 
 | # | What | Evidence | Proposal |
 |---|---|---|---|
-| 2 | SRL in the zip build | `setup_SRL.py` is not shipped and needs conda, so SRL cannot be set up there. The checkboxes in SVO, Semantic analysis and SRL_main stay enabled; the menu entry "SRL Semantic Role Labeling" shows as unavailable although `SRL_main.py` exists | Either disable the SRL checkboxes when frozen, or ship an SRL environment. Then fix the menu entry to match |
-| 3 | Java as "external software" | A JRE is bundled, but Setup external software still lists "Java (JDK)" as missing and offers to download it. In the install branch (`IO_libraries_util`, "RF 8/30") the test reads `if Java_errorFound:` → "IS ALREADY INSTALLED" | Hide the Java row when the bundled `jre` is found. Check the RF 8/30 condition |
 | 4 | Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs CoreNLP); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
 | 5 | `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
-| 6 | First three launches open `NLP_welcome_main` in a second process | Decided before `import GUI_util` since 1.6.44; its video button is disabled, Enter only reopens the menu | Remove the redirect and the file |
-| 7 | `NLP_menu_main` external-software reminder | `setup_external_programs_checkbox` returns the module global (always ""), so the reminder never shows; `setup_external_software_warning` is never called | Delete the two |
-| 8 | N-grams VIEWER | The checkbox and two menu entries are live; RUN answers "temporarily disconnected" | Hide until it is back, or reconnect |
-| 9 | Topic modeling "Run MALLET (coherence)" checkbox | Calls `gensim.models.wrappers`, removed in Gensim 4; always ends in "install Gensim 3.8.3" | Remove, or rewrite with Gensim's CoherenceModel. Help text also says "Gensim uses the MALLET algorithm" (it does not) |
-| 10 | OCR menu item | pytesseract/pdf2image are not bundled, so in the zip it can only end in the "missing" message | Hide when frozen, or bundle |
-| 11 | `parsers_annotators_main` | Two unreachable "select Stanford CoreNLP as your default package" branches (300–313, 395–408); "Open coreference GUI" checkbox is read and never used; Word2Vec item never matches its own label; coreference item says "via spaCy" (coreferee is gone); Stanza constituency says "not available yet" though Setup offers it | One PR for the annotator menu |
-| 12 | Open-GUI launchers that use `sys.executable` | `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `DB_SQL_main` (frozen: that is the app, not Python); `corpus_checker_PCACE_data_main` runs `sudo Python X_main.py` on a Mac and launches `WordNet.py`, which does not exist | Use `run_script_util` everywhere |
-| 13 | TIPS menu | "pip install & Anaconda environments", "Python: download, install, run", "Anaconda & pip useful commands" are second in the main TIPS list | Move to the end as developer TIPS, or remove. The pdfs themselves, and the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size", need a read |
-| 16 | Reminders | 51 titles are in `reminders.csv` twice, under a GUI and under `*`. Popups read only the `*` row, the dropdown toggles the GUI row, so switching a reminder off there does nothing. About 12 definitions in `reminders_util` are used nowhere (Java 64-bit `-d64`, "CoreNLP Server is shutting down", tkinter Mac bug, SVO/WordNet/MALLET/Google Earth "system requirements") | Delete the per-GUI duplicates and the unused definitions |
-| 18 | wordclouds | Menu offers Wordle (site gone) and Tagxedo (needs Silverlight); "Tagul" is now WordArt; Python WordCloud asks for internet though it needs none | Remove the two, rename the third, drop the check |
+| 13 | TIPS pdfs | The Python/Anaconda TIPS moved to the end of the menu list (1.6.50); the pdfs themselves, the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size" have not been read since the zip shipped its own Python and Java | Read them; drop what the zip makes obsolete |
 
 ### 5.2 Left from the copy pass (18 Nov)
 
 The wording pass on `release/v1.6.44` fixed the rest of the old §5.2. These were left because they change behaviour, not words:
 
-- `IO_libraries_util` (~line 361): the Windows check for a 32-bit Java. The zip bundles a 64-bit JRE, so only source installs can reach it; drop it with §5.1 #3.
-- `topic_modeling_mallet_util` (~lines 115 and 139): two "THIS IS A TEMPORARY FIX" warnings about `MALLET_HOME` on every run, though the code sets the variable itself. Print instead of a popup.
-- `file_manager_main`: the utf-8 and ASCII checkboxes only answer "not available yet". Hide them.
-- `file_classifier_NER_util`, `file_find_non_related_documents_util`: a missing `social-actor-list.csv` ends in `sys.exit()`, closing the GUI. Return instead.
 - The MALLET and Google Earth download links in Setup external software: not opened since 9 Nov.
 
 ### 5.3 First run from source: the config warning repeats and the window looks frozen
@@ -309,6 +293,8 @@ Most of these are about content and chrome, not the widget toolkit; CTk alone fi
 - Not bugs: `NLP_setup_IO_main` refuses to run on its own (by design); `data_manipulation`, the menu and the setup GUIs build their window only under `__main__`.
 
 ### 7.4 Proposed order (its own releases)
+
+0. **Settings files (decided 2 Dec, not started):** `reminders.csv` mixes the reminder texts, which the code owns, with the user's on/off choice, which the updater must keep, so a changed text never reaches an existing install and every title can exist twice (§5.1 #16 only made the copies agree). Keep the texts in code or `lib/`, and the user's choices in a small key-value file (title → on/off); move the `config/` CSVs to the same key-value format. Do it with the toolkit work, not before: today's CSVs are read byte-identically without pandas (1.6.50).
 
 1. **Content and chrome first, no new toolkit** (11.2 #1–9, #11; decisions for Roberto): cut the welcome block to one line or nothing; replace the HELP column with an ⓘ beside each label that shows the same text; label or icon the four I/O buttons; show the chart row only in GUIs that chart; say why RUN is disabled next to RUN instead of in popups; shorter titles. Almost all of it lives in `GUI_util` and `GUI_IO_util`, so all 55 GUIs change at once.
 2. **Bring the CTk groundwork over as new files** (no conflicts): `GUI_theme_util.py`, `ctk_bundle_util.py`, the theme JSON, `tests/ctk_bundle_smoke.py`. Run the bundle smoke test inside a built zip on Windows and on a Mac before anything uses it.
