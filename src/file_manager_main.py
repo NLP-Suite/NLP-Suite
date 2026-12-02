@@ -738,6 +738,10 @@ ASCII_checkbox = tk.Checkbutton(
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate + 400, y_multiplier_integer, ASCII_checkbox
 )
+# the two filename checks are not written yet: disabled rather than answering "not available yet" at RUN
+# (File checker/converter/cleaner checks and converts the CONTENT of the files)
+utf8_checkbox.configure(state="disabled")
+ASCII_checkbox.configure(state="disabled")
 
 list_var.set(0)
 list_checkbox = tk.Checkbutton(window, text="List", variable=list_var, onvalue=1, offvalue=0)
@@ -1406,7 +1410,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick the checkboxes if you wish to check the input text filename for utf-8 compliance. Non utf-8 compliant filename(s) are likely to lead to code breakdown in some scripts.\n\nTick the checkbox to convert non-ASCII apostrophes & quotes. ASCII apostrophes & quotes (the slanted punctuation symbols of Microsoft Word), will not break any code but they will display in a csv document as weird characters.",
+        "The two checkboxes, checking filenames for utf-8 compliance and converting non-ASCII apostrophes & quotes in filenames, are not available yet and are disabled.\n\nTo check or convert the CONTENT of your files (utf-8 compliance, non-ASCII apostrophes & quotes), use the File checker/converter/cleaner.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,
