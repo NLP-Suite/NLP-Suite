@@ -2,7 +2,7 @@
 
 The findings behind the "Future work" list in [PLAN.md](../PLAN.md): evidence, line numbers, proposed fixes. PLAN.md says what is next; this file says why and how. What has shipped is in [CHANGELOG.md](../CHANGELOG.md): this file lists open items only, so delete an item (or the fixed part of it) in the PR that fixes it.
 
-The sections keep their scan dates. The issue lists are proposals for Roberto: nothing in them has been closed or commented on.
+The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.md says which release each goes in.
 
 ## Contents
 
@@ -116,9 +116,9 @@ A scan of all of `src/`, `reminders/`, the docs and the setup scripts for text a
 
 **Not read line by line:** the long help/readMe bodies of `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `data_visualization_main`, `file_manager_main`, `DB_SQL_main`; the middle of `GUI_util` (about lines 1100–1750, 2190–2600), `NGrams_CoOccurrences_main` (400–1280), `NLP_setup_IO_main` (630–1050), `knowledge_graphs_main` (240–730). These were keyword-searched only. The TIPS pdfs themselves were not opened (only their names were checked). No web link was tested online.
 
-### 5.1 Decisions for Roberto (not changed)
+### 5.1 Outdated flows (decided 1 Dec, not yet changed)
 
-Deletions and behaviour changes. Each is ready to do once decided.
+Deletions and behaviour changes, each decided as proposed (OCR: bundle the two Python modules). PLAN.md says which release.
 
 | # | What | Evidence | Proposal |
 |---|---|---|---|
@@ -215,7 +215,7 @@ The GUIs in the first row already import their logic inside `run()`; they pay th
 
 The countdown is also longer than the `timeout` passed: it counts `timeout / 500` seconds, or `timeout / 1500` for "Started running"/"Finished running" messages (`GUI_IO_util.py:1255-1294`). A "2000 ms" alert waits 4 s, a 6000 ms one 12 s, unless the user clicks OK. Reminders wait 30 s.
 
-**Fix (Roberto decides the behaviour):** for OK-type alerts, show the popup and return at once, letting it close itself with `after(timeout, ...)`; make the countdown equal `timeout`. Yes/No reminders must keep waiting for an answer.
+**Fix (decided 1 Dec):** for OK-type alerts, show the popup and return at once, letting it close itself with `after(timeout, ...)`; make the countdown equal `timeout`. Yes/No reminders must keep waiting for an answer.
 
 ### 6.5 Fixed sleeps
 
@@ -328,10 +328,6 @@ Reviewed 9 Nov 2026. The older PRs conflict only because v1.6.40 reformatted all
 |---|---|---|---|---|---|---|
 | #1682 | 10-16 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Conflict: ruff only, mechanical | 2 pass | Later (shared structure) | Correct: Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values. Shared structure, so not in a release about the updater. spaCy tables already on disk stay 0-based: say "re-parse" in the CHANGELOG |
 | #1683 | 10-16 | Gender dictionary looks up only PERSON tokens | Conflict: ruff only | 5 pass | No | **Needs changes:** hardcodes `Stanford_CoreNLP_util.CoreNLP_annotate` whatever parser is configured (so the option now needs Java); returns `''` with no message when no NER csv comes back; once "Will" is a PERSON anywhere, every "will" is tagged |
-| #1528 | 2024-09 | "dictionary functionality" (CallaGong) | — | — | No | **Close**: targets `current-stable`, 2 years old |
-| #1525 | 2024-09 | Generalized Excel file reads (esunn0412) | — | — | No | **Close**: targets `current-stable`, 2 years old |
-| #1436 | 2024-03 | Document Statistics sentence-length fix (razzak-ammar) | — | — | No | **Close**: check first that v1.6.39's sentence-statistics rewrite fixed it |
-| #1383 | 2024-01 | Alternative STEP2 install script (Eli-Todd) | — | — | No | **Close**: install was rebuilt around PyInstaller |
 
 All 2026 PRs are by coralynnkc and target `roberto`.
 
@@ -343,21 +339,15 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 |---|---|---|---|
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors don't depend on the corpus. Affects a homework question. Decide: keep, document, or encode in context |
 | 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location. Also matters for the self-updater's `_update` folder |
-| 1623 | Boxplot: asks for an option but none appear | Bug | |
-| 1620 | pdf → txt converter error | Retest | v1.6.34 fixed several pdf → txt faults |
 | 1619 | Selecting a new input file/directory (pdf converter) | Bug | CANCEL path in the I/O setup |
 | 1616 | Progress indicator never shows "complete" | Bug | All tools |
 | 1614 | GIS country-bias list has only 2 countries | Bug | |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
 | 1607 | CoNLL Table Analyzer RUN does nothing | Bug | No error shown, so it breaks the no-silent-failures rule |
-| 1606 | Gensim Word2Vec error | Retest | v1.6.39 fixed Gensim Word2Vec with Lemmatize |
-| 1604 | Style analysis error after update | Check | The error is a JSON "detail" message, possibly from a web runner, not this repo |
 | 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Values passed but unused in `GIS_pipeline_util` |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
 | 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Bug | |
-| 1593 | Sentiment Analysis GUI fails to open | Retest | Run `tests/gui_smoke.py` |
 | 1592 | Readability: negative grade level ("-1th grade") | Bug | Clamp or label below grade 1 |
-| 1589 | SVO + CoreNLP coreference error (Mac M2) | Retest | v1.6.40 fixed SVO-with-coreference crashes |
 | 1582 | Deprecated `encoding='utf-8', strict=True` warning | Bug | Small |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
 | 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the WSI crash, not the output format |
@@ -383,12 +373,7 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 
 Since then the code has had a full RUN-button rewrite (v1.6.2), a chart-engine rewrite (v1.6.3) and a format pass (v1.6.40). Many of these reports describe code that no longer exists.
 
-**Proposal (needs Roberto's yes):**
-- **Bugs (43):** close as stale with a comment: "Closing as part of a backlog cleanup; much of this code was rewritten in 2026. If it still happens on v1.6.40 or later, please reopen with the steps." Keep any Roberto marks as still real.
-- **Enhancements and unlabelled `Emory-NLP` notes:** Roberto skims and keeps the ones still wanted. Add the kept ones to §10 or to a `wishlist` label, and close the rest.
-- **Other unlabelled reports:** treat as bugs.
-
-To do this with `gh` (needs a login): `gh issue close N -c "<comment>"`. Without a login, use the GitHub web UI.
+**Done 2 Dec:** the 43 open bug reports were closed as stale, with a comment asking to reopen with steps if it still happens on v1.6.49. **Left:** the 65 enhancements and 118 unlabelled notes; keep the few still wanted (in §10 or a `wishlist` label) and close the rest.
 
 ## 12. Tech debt
 
@@ -428,15 +413,7 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 
 ## 13. Branches
 
-Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Remote branches besides `roberto`, `current-stable`:
-
-- `mac-font-pin` (22 Jul 2026): its one change, `GUI_util._pin_default_font_size`, is on `roberto` already. Delete candidate.
-- `docs/plan-updater-stash-config` (Roberto, 30 Nov): merged as part of #1818. Delete candidate.
-- `dictionary` (Sep 2024), `taeeun` (Dec 2024): heads of stale PRs #1528 and #1525. Delete after those PRs are closed.
-- `remove_shortcut_prompt` (2021), `tony` (2023): no open PR. Delete candidates.
-- `release/v1.6.49`: the 1.6.49 release branch, merged back by #1821. Cora's to delete (keep `release/*` until the next release ships, as a reference).
-
-Deleting someone else's remote branch is Roberto's call.
+Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Left besides `roberto` and `current-stable`: `dictionary`, `remove_shortcut_prompt`, `taeeun`, `tony` (stale; their PRs are closed). Delete them (2 Dec: decided, not yet done).
 
 ## 14. Requirements, release checks and settled decisions
 
@@ -451,7 +428,7 @@ Deleting someone else's remote branch is Roberto's call.
 - **`src/` is Ruff-formatted** (v1.6.40). PRs opened before that need a rebase, not a hand merge.
 - **Update order matters.** The in-app check reads `current-stable`'s `lib/release_version.txt`, which changes before the tag's zips finish building. The self-updater and the launch popup both wait until that version's zip is on the release page.
 - **Before every tag:** build, unzip both artifacts, confirm `Launch NLP Suite (Mac).command` and the Windows entry point exist, run `tests/bundle_gate.py` (`snapshot` the last release and the candidate, then `compare`), then draft the CHANGELOG section.
-- **The Mac gallery is the only Mac look check on CI.** The Mac runner's ~1024 px screen fails 44 of 50 GUIs in the layout gate on every version, so a size change goes unseen there. Compare the `check-macOS` artifact's `gallery-cand` with `gallery-base` before the tag (on 30 Nov all Mac text was a third larger with every job green; #1819).
+- **The Mac gallery is the only Mac look check on CI.** The Mac runner's ~1024 px screen fails 44 of 50 GUIs in the layout gate on every version, so a size change goes unseen there. Compare the `check-macOS` artifact's `gallery-cand` with `gallery-base` before the tag (on 30 Nov all Mac text was a third larger with every job green; #1819). `gallery_diff.py` lists the GUIs that differ in each check job's summary.
 - **When a release changes analysis code**, compare outputs zip against zip with `tests/tool_sweep.py`: `run` each unzipped zip (the last release and the candidate) into its own folder, pass `--external-config config/NLP_setup_external_software_config.csv` so the CoreNLP recipes find CoreNLP, then `compare` the two folders. Use `--only` for the changed tools when `pip list` of the two `python-env`s is the same; run everything when it is not. Differences that are noise, seen on 1.6.44 and 1.6.45: langdetect's confidence and vocd-D (random sampling); CoreNLP's speed assessment (timing); Character Emotion Arcs' character order within a sentence and "Lady Elliot"/"Elliot" (set order); floating-point noise around 1e-14. `tool_sweep_compare.NOISE` encodes these. Without `--external-config`, CoreNLP recipes are SKIPPED (a fresh unzip has no CoreNLP path).
 - **The self-updater can be checked without clicking:** in an unzipped previous release, add a file under `lib/`, a folder, and a config line, then run that release's own `NLP_setup_self_update_util.update_zip_install(app, "<new version>")` on its `python-env` with `tkinter.messagebox` patched to answer Yes, and `NLP_SUITE_UPDATE_QUIET=1` so the swap script shows no dialog. Then diff the tree against a clean unzip of the new release, and call `remove_previous_version(app, background=False)`. It needs the new release published; the swap waits while any `NLP_Suite` process runs. A first launch of the frozen menu opens the welcome screen, which waits for a click before the menu (and its backup cleanup) runs.
 - **The wiki is published from `docs/wiki/`** (one file per page, exact wiki names, plus `_Sidebar.md` and `_Footer.md`). `publish-wiki.yml` copies it over the wiki on every push to `roberto` that touches it, deleting pages that are not there, so edit `docs/wiki/`, never the wiki. On a PR to `roberto` it prints what would change without pushing. The wiki is not tied to releases: a page about a feature that has not shipped waits for the release before it is merged.

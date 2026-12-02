@@ -1,6 +1,11 @@
 name: Build NLP Suite Installers
 
-# Trigger: manually from the Actions tab, or on tagged releases
+# Two paths:
+#   not a tag push (Actions tab, or release-checks.yml through workflow_call): `build` builds both zips as artifacts.
+#   a v* tag push: nothing is built. `checked-zips` takes the zips of the passing "Release candidate checks"
+#   run for the tagged commit and `release` publishes those, so users download the zips that were checked.
+#   It refuses when there is no such run (run the checks on the release branch first; PLAN "How a release goes").
+#   Before 1.6.50 the tag rebuilt the zips, which resolved unpinned packages again (docs/future-work.md section 14).
 on:
   workflow_dispatch:
   # release-checks.yml builds the candidate through this workflow
@@ -14,7 +19,103 @@ permissions:
   contents: read
 
 jobs:
+  # The checks a tag must pass before anything is published; seconds, so they run before the zips are fetched.
+  verify-tag:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # A v* tag MUST ship a matching lib/release_version.txt. The app's exit-time check compares the
+      # INSTALLED file against the copy on current-stable, so when the two drift the check silently lies:
+      # that is exactly how the file sat at 5.3.4 for seven weeks while v1.6.19..v1.6.22 shipped, telling
+      # every user they were up to date. Bumping it is manual, so guard it here.
+      - name: Verify release_version.txt matches the tag
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          FILE_VERSION="$(tr -d ' \t\r\n' < lib/release_version.txt)"
+          echo "tag=${GITHUB_REF_NAME} -> expected '${TAG_VERSION}' | lib/release_version.txt='${FILE_VERSION}'"
+          if [ "${TAG_VERSION}" != "${FILE_VERSION}" ]; then
+            echo "::error::lib/release_version.txt says '${FILE_VERSION}' but the tag is '${GITHUB_REF_NAME}'. Set lib/release_version.txt to '${TAG_VERSION}', commit it, run the release checks on that commit, delete and re-create the tag there. Shipping them out of sync breaks the in-app update check."
+            exit 1
+          fi
+          echo "OK: release_version.txt matches the tag."
+
+      # The release job pastes the TOP CHANGELOG.md section (without its heading) into the release page
+      # as "What's new". If the top is still an "## Unreleased" section, the page shows it under the wrong
+      # version, and a second section below it (there were two "Unreleased" sections on the 1.6.43 and
+      # 1.6.44 branches) is left out without any sign.
+      - name: Verify the top CHANGELOG.md section is this release
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TOP="$(grep -m1 '^## ' CHANGELOG.md | tr -d '\r')"
+          echo "tag=${GITHUB_REF_NAME} | top CHANGELOG heading: '${TOP}'"
+          # "## v1.6.43" alone or followed by text ("## v1.6.43: a smaller download"), but not "## v1.6.430"
+          if ! printf '%s\n' "${TOP}" | grep -Eq "^## v${TAG_VERSION//./\\.}([^0-9.]|$)"; then
+            echo "::error::The top CHANGELOG.md heading is '${TOP}', but the tag is '${GITHUB_REF_NAME}'. Merge this release's sections into one, headed '## ${GITHUB_REF_NAME}', commit it, run the release checks on that commit, delete and re-create the tag there. Otherwise the release page shows the wrong notes."
+            exit 1
+          fi
+          echo "OK: the top CHANGELOG.md section is ${GITHUB_REF_NAME}."
+
+  # The zips the release checks built and checked for this exact commit, passed on to `release` as this run's
+  # artifacts (same names as `build` uploads, so `release` does not care which path made them).
+  checked-zips:
+    needs: verify-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read   # list another workflow's runs and download its artifacts
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Find the passing release-checks run for ${{ github.sha }}
+        id: run
+        run: |
+          set -euo pipefail
+          # The newest successful run on this commit. "success" is the run's conclusion after any
+          # `gh run rerun --failed`: build, sweep-compare (when the sweep ran) and self-update passed.
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow release-checks.yml --commit "$GITHUB_SHA" \
+                  --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$RUN" ]; then
+            echo "::error::No successful 'Release candidate checks' run for $GITHUB_SHA. Nothing was published. Run release-checks.yml on the release branch at this commit (baseline = the last published version), wait for it to pass, then re-run this workflow (Re-run all jobs)."
+            exit 1
+          fi
+          echo "Publishing the zips of https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          echo "id=$RUN" >> "$GITHUB_OUTPUT"
+      - name: Download its zips
+        run: |
+          set -euo pipefail
+          for a in NLP-Suite-windows-x64 NLP-Suite-mac-arm64; do
+            if ! gh run download "${{ steps.run.outputs.id }}" -R "$GITHUB_REPOSITORY" -n "$a" -D "$a"; then
+              echo "::error::Run ${{ steps.run.outputs.id }} has no artifact $a (artifacts expire after 30 days). Run the release checks again on this commit."
+              exit 1
+            fi
+          done
+      - name: Each zip is this version
+        run: |
+          set -euo pipefail
+          for a in NLP-Suite-windows-x64 NLP-Suite-mac-arm64; do
+            V=$(unzip -p "$a/$a.zip" "NLP_Suite/lib/release_version.txt" | tr -d ' \t\r\n')
+            echo "$a.zip: lib/release_version.txt = $V"
+            [ "$V" = "${GITHUB_REF_NAME#v}" ] || { echo "::error::$a.zip says $V, the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NLP-Suite-windows-x64
+          path: NLP-Suite-windows-x64/NLP-Suite-windows-x64.zip
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NLP-Suite-mac-arm64
+          path: NLP-Suite-mac-arm64/NLP-Suite-mac-arm64.zip
+          retention-days: 30
+
   build:
+    # Not on a tag push: a tag publishes the checked zips (checked-zips above). In workflow_call,
+    # github.event_name is the caller's (workflow_dispatch), so release-checks.yml always builds.
+    if: github.event_name != 'push'
     # A normal build takes about 20 minutes; this stops a hung download or pip install from holding
     # the runner for GitHub's default 6 hours.
     timeout-minutes: 90
@@ -39,43 +140,6 @@ jobs:
       # The release job below already checks out the tag, so the two now agree.
       - name: Checkout code
         uses: actions/checkout@v7
-
-      # A v* tag MUST ship a matching lib/release_version.txt. The app's exit-time check compares the
-      # INSTALLED file against the copy on current-stable, so when the two drift the check silently lies:
-      # that is exactly how the file sat at 5.3.4 for seven weeks while v1.6.19..v1.6.22 shipped, telling
-      # every user they were up to date. Bumping it is manual, so guard it here -- this costs seconds and
-      # fails BEFORE the ~20-minute PyInstaller build, rather than publishing installers that misreport
-      # their own version. `shell: bash` because the Windows runner defaults to pwsh.
-      - name: Verify release_version.txt matches the tag
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          FILE_VERSION="$(tr -d ' \t\r\n' < lib/release_version.txt)"
-          echo "tag=${GITHUB_REF_NAME} -> expected '${TAG_VERSION}' | lib/release_version.txt='${FILE_VERSION}'"
-          if [ "${TAG_VERSION}" != "${FILE_VERSION}" ]; then
-            echo "::error::lib/release_version.txt says '${FILE_VERSION}' but the tag is '${GITHUB_REF_NAME}'. Set lib/release_version.txt to '${TAG_VERSION}', commit it, delete and re-create the tag on that commit. Shipping them out of sync breaks the in-app update check."
-            exit 1
-          fi
-          echo "OK: release_version.txt matches the tag."
-
-      # The release job pastes the TOP CHANGELOG.md section (without its heading) into the release page
-      # as "What's new". If the top is still an "## Unreleased" section, the page shows it under the wrong
-      # version, and a second section below it (there were two "Unreleased" sections on the 1.6.43 and
-      # 1.6.44 branches) is left out without any sign. Check the heading here, before the long build.
-      - name: Verify the top CHANGELOG.md section is this release
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          TOP="$(grep -m1 '^## ' CHANGELOG.md | tr -d '\r')"
-          echo "tag=${GITHUB_REF_NAME} | top CHANGELOG heading: '${TOP}'"
-          # "## v1.6.43" alone or followed by text ("## v1.6.43: a smaller download"), but not "## v1.6.430"
-          if ! printf '%s\n' "${TOP}" | grep -Eq "^## v${TAG_VERSION//./\\.}([^0-9.]|$)"; then
-            echo "::error::The top CHANGELOG.md heading is '${TOP}', but the tag is '${GITHUB_REF_NAME}'. Merge this release's sections into one, headed '## ${GITHUB_REF_NAME}', commit it, delete and re-create the tag on that commit. Otherwise the release page shows the wrong notes."
-            exit 1
-          fi
-          echo "OK: the top CHANGELOG.md section is ${GITHUB_REF_NAME}."
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
@@ -445,8 +509,8 @@ jobs:
 
   # Create a GitHub Release with both builds when triggered by a tag
   release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: checked-zips
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
