@@ -87,7 +87,6 @@ def run():
     remove_stopwords_var = globals()["remove_stopwords_var"].get()
     lemmatize_var = globals()["lemmatize_var"].get()
     nounsOnly_var = globals()["nounsOnly_var"].get()
-    Gensim_MALLET_var = globals()["Gensim_MALLET_var"].get()
 
     if not BERT_var and not MALLET_var and not Gensim_var:
         mb.showwarning(
@@ -140,7 +139,7 @@ def run():
             remove_stopwords_var,
             lemmatize_var,
             nounsOnly_var,
-            Gensim_MALLET_var,
+            False,  # MALLET coherence via gensim.models.wrappers: removed with Gensim 4 (§5.1 #9)
             openOutputFiles,
             chartPackage,
             dataTransformation,
@@ -203,7 +202,6 @@ if current_process().name == "MainProcess":
     remove_stopwords_var = tk.IntVar()
     lemmatize_var = tk.IntVar()
     nounsOnly_var = tk.IntVar()
-    Gensim_MALLET_var = tk.IntVar()
     optimize_intervals_var = tk.IntVar()
 
     num_topics_lb = tk.Label(window, text="Number of topics ")
@@ -317,7 +315,7 @@ if current_process().name == "MainProcess":
         False,
         90,
         GUI_IO_util.labels_x_coordinate,
-        "Tick/untick the checkbox to run the Gensim LDA (Latent Dirichlet Allocation) topic modeling algorithm.\nGensim uses the MALLET algorithm and displays the results in beautiful interactive visuals.",
+        "Tick/untick the checkbox to run the Gensim LDA (Latent Dirichlet Allocation) topic modeling algorithm.\nGensim runs its own LDA (not MALLET) and displays the results in interactive visuals.",
     )
     remove_stopwords_var.set(1)
     remove_stopwords_checkbox = tk.Checkbutton(
@@ -347,28 +345,6 @@ if current_process().name == "MainProcess":
         window, GUI_IO_util.labels_x_indented_coordinate + 20, y_multiplier_integer, nounsOnly_checkbox
     )
 
-    Gensim_MALLET_var.set(0)
-    Gensim_MALLET_checkbox = tk.Checkbutton(
-        window,
-        text="Run MALLET (Topic coherence values and plot visualization)",
-        variable=Gensim_MALLET_var,
-        onvalue=1,
-        offvalue=0,
-    )
-    y_multiplier_integer = GUI_IO_util.placeWidget(
-        window, GUI_IO_util.labels_x_indented_coordinate, y_multiplier_integer, Gensim_MALLET_checkbox
-    )
-
-    def Mallet_reminder(*args):
-        if Gensim_MALLET_var.get():
-            routine_options = reminders_util.getReminders_list(scriptName)
-            reminders_util.checkReminder(
-                scriptName, reminders_util.title_options_gensim_release, reminders_util.message_gensim_release, True
-            )
-            routine_options = reminders_util.getReminders_list(scriptName)
-
-    Gensim_MALLET_var.trace_add("write", Mallet_reminder)
-
     def activate_options():
         if BERT_var.get():
             BERT_checkbox.configure(state="normal")
@@ -378,7 +354,6 @@ if current_process().name == "MainProcess":
             remove_stopwords_checkbox.configure(state="disabled")
             lemmatize_checkbox.configure(state="disabled")
             nounsOnly_checkbox.configure(state="disabled")
-            Gensim_MALLET_checkbox.configure(state="disabled")
         elif MALLET_var.get():
             MALLET_checkbox.configure(state="normal")
             optimize_intervals_checkbox.configure(state="normal")
@@ -386,14 +361,12 @@ if current_process().name == "MainProcess":
             remove_stopwords_checkbox.configure(state="disabled")
             lemmatize_checkbox.configure(state="disabled")
             nounsOnly_checkbox.configure(state="disabled")
-            Gensim_MALLET_checkbox.configure(state="disabled")
             BERT_checkbox.configure(state="disabled")
         elif Gensim_var.get():
             Gensim_checkbox.configure(state="normal")
             remove_stopwords_checkbox.configure(state="normal")
             lemmatize_checkbox.configure(state="normal")
             nounsOnly_checkbox.configure(state="normal")
-            Gensim_MALLET_checkbox.configure(state="normal")
             MALLET_checkbox.configure(state="disabled")
             optimize_intervals_checkbox.configure(state="disabled")
             BERT_checkbox.configure(state="disabled")
@@ -404,7 +377,6 @@ if current_process().name == "MainProcess":
             remove_stopwords_checkbox.configure(state="normal")
             lemmatize_checkbox.configure(state="normal")
             nounsOnly_checkbox.configure(state="normal")
-            Gensim_MALLET_checkbox.configure(state="normal")
             BERT_checkbox.configure(state="normal")
 
     videos_lookup = {"No videos available": ""}
@@ -493,7 +465,7 @@ if current_process().name == "MainProcess":
             help_button_x_coordinate,
             y_multiplier_integer,
             "NLP Suite Help",
-            "Please, tick the checkbox if you wish to run Gensim LDA (Latent Dirichlet Allocation) topic modeling algorithm.\nGensim uses the MALLET algorithm and displays the results in beautiful interactive visuals.",
+            "Please, tick the checkbox if you wish to run Gensim LDA (Latent Dirichlet Allocation) topic modeling algorithm.\nGensim runs its own LDA (not MALLET) and displays the results in interactive visuals.",
         )
         y_multiplier_integer = GUI_IO_util.place_help_button(
             window,
@@ -515,13 +487,6 @@ if current_process().name == "MainProcess":
             y_multiplier_integer,
             "NLP Suite Help",
             "Please, tick the checkbox if you wish to run Gensim LDA topic modeling using lemmatized nouns only.\n\nFocusing on nouns only may provide better results.\n\nhttps://msaxton.github.io/topic-model-best-practices/compare_noun_and_regular.html\n\nMartin, Fiona and Mark Johnson. 2015. “More Efficient Topic Modelling Through a Noun Only Approach.” Proceedings of the Australasian Language Technology Association Workshop, pp. 111−115.",
-        )
-        y_multiplier_integer = GUI_IO_util.place_help_button(
-            window,
-            help_button_x_coordinate,
-            y_multiplier_integer,
-            "NLP Suite Help",
-            "Please, tick the checkbox if you wish to run the LDA Mallet topic modeling via Gensim.\n\nThe algorithm will compute\n   1. the coherence value of each topic and\n   2. a plot that provides a visual clue for the 'best' number of topics to be used.\n\nTHESE ALGORITHMS CAN BE VERY SLOW DEPENDING UPON THE NUMBER OF INPUT DOCUMENTS PROCESSED.",
         )
         y_multiplier_integer = GUI_IO_util.place_help_button(
             window, help_button_x_coordinate, y_multiplier_integer, "NLP Suite Help", GUI_IO_util.msg_openOutputFiles

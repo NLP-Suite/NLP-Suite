@@ -40,7 +40,6 @@ The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.
 ### 1.3 Later
 
 - `NLP_menu_main`: `setup_external_software_warning` is never called (§5.1 #7). `setup_external_programs_checkbox` is called and runs `java -version` at every start (§6.8), so it goes with that decision, not here.
-- `MEMO_Development_Notes.md`, `docs/CustomTkinter-Migration-Plan.md`: a "historical" banner or delete (§5.1 #19).
 - `NLP_welcome_main.py`: dead once §5.1 #6 removes the redirect.
 - Stale remote branches (§13).
 - A `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
@@ -137,7 +136,6 @@ Deletions and behaviour changes, each decided as proposed (OCR: bundle the two P
 | 13 | TIPS menu | "pip install & Anaconda environments", "Python: download, install, run", "Anaconda & pip useful commands" are second in the main TIPS list | Move to the end as developer TIPS, or remove. The pdfs themselves, and the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size", need a read |
 | 16 | Reminders | 51 titles are in `reminders.csv` twice, under a GUI and under `*`. Popups read only the `*` row, the dropdown toggles the GUI row, so switching a reminder off there does nothing. About 12 definitions in `reminders_util` are used nowhere (Java 64-bit `-d64`, "CoreNLP Server is shutting down", tkinter Mac bug, SVO/WordNet/MALLET/Google Earth "system requirements") | Delete the per-GUI duplicates and the unused definitions |
 | 18 | wordclouds | Menu offers Wordle (site gone) and Tagxedo (needs Silverlight); "Tagul" is now WordArt; Python WordCloud asks for internet though it needs none | Remove the two, rename the third, drop the check |
-| 19 | `MEMO_Development_Notes.md`, `docs/CustomTkinter-Migration-Plan.md` | June 2026 history (Python 3.8 build, Mac Intel CI, files since deleted); a plan that names `setup-app/` and says installers build from `roberto` | A "historical" banner on each, or delete |
 
 ### 5.2 Left from the copy pass (18 Nov)
 
@@ -282,7 +280,7 @@ Every change follows CLAUDE.md: unit tests for new helpers, `pytest tests/`, and
 - **A CTk migration was mostly built in July and never merged.** Branch `ctk/phase1-grid` on the coralynnkc fork (last commit 23 Jul): `GUI_theme_util.py` (theme, widget factories, tooltips; 880 lines), `ctk_bundle_util.py` (the `CTkImage` fix for the bundled Python), `nlp_suite_theme.json`, `tests/ctk_bundle_smoke.py`, `tests/gui_gallery.py`, and Phases 2–3 (all GUIs converted, PRs #7–#20 on the fork). It is 49 commits ahead and 196 behind `roberto`, and 64 files conflict, mostly because v1.6.40 reformatted `src/`. Only the grid half of Phase 1 (`placeWidget` → grid) reached `roberto`.
 - **On `roberto` only the menu's tool browser is CTk.** Everything else is plain Tk: 326 `tk.Label`, 321 `tk.Checkbutton`, 273 `tk.Button`, 214 `tk.OptionMenu`, 136 `tk.Entry`, 58 `ttk.Combobox`, 9 `tk.Scale`. 171 raw `.place()` calls bypass the layout helper.
 - 9 GUIs opt out of the grid layout (`GUI_IO_util.GRID_OPT_OUT`): 7 on all platforms, `charts_Excel` and `file_manager` on Mac only.
-- `docs/CustomTkinter-Migration-Plan.md` describes the branch, not `roberto`. Its Windows bundle smoke test (§12.1 there) was never run.
+- The branch's plan is `docs/CustomTkinter-Migration-Plan.md` on `ctk/phase1-grid` (deleted from `roberto`). Its Windows bundle smoke test (§12.1 there) was never run.
 
 ### 7.2 What the screenshots show
 

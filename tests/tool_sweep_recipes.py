@@ -141,7 +141,7 @@ for key, label in (("BERT_fastcoref", "BERT"), ("Stanza", "Stanza"), ("CoreNLP",
     )
 
 # ------------------------------------------------------------------ topic modeling
-TM_OFF = dict(BERT_var=0, Gensim_var=0, MALLET_var=0, Gensim_MALLET_var=0)
+TM_OFF = dict(BERT_var=0, Gensim_var=0, MALLET_var=0)
 add(
     R(
         "topics_BERTopic_split",

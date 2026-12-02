@@ -164,7 +164,6 @@ script_to_run = ""
 IO_values = ""
 
 software = ""
-missing_external_software = ""
 
 
 def clear(e):
@@ -473,15 +472,12 @@ def _setup_parsers_and_recheck():
     setup_parsers_annotators_checkbox(NLP_package_language_config)
 
 
-software_dir = ""
-
-
 def setup_external_programs_checkbox():
     # If the config file doesn't exist, external software is not set up
     ext_config = GUI_IO_util.configPath + os.sep + "NLP_setup_external_software_config.csv"
     if not os.path.isfile(ext_config):
         setup_external_software_OK_checkbox_var.set(0)
-        return ""
+        return
     # get the software_dir and software_url for the selected software_name from the config file
     software_dir, software_url, missing_software, error_found = IO_libraries_util.get_external_software_dir(
         "NLP_menu_main", "", silent=True, only_check_missing=True, install_download="download"
@@ -490,30 +486,6 @@ def setup_external_programs_checkbox():
         setup_external_software_OK_checkbox_var.set(0)
     else:
         setup_external_software_OK_checkbox_var.set(1)
-    return missing_external_software
-
-
-def callback(software: str):
-    # print('IN CALLBACK')
-    software_setup_var.set(software)
-    setup_external_programs_checkbox()
-
-
-def setup_external_software_warning():
-    global software
-    mb.showwarning(
-        "External software option",
-        "Please, select next the external software that you would like to download/install using the dropdown menu.",
-    )
-    software = GUI_IO_util.dropdown_menu_widget(
-        window,
-        "Please, select the external software to setup using the dropdown menu on the left, then click OK to accept your selection",
-        ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "MALLET", "WordNet"],
-        "Stanford CoreNLP",
-        callback,
-    )
-    if software != None:
-        setup_external_programs_checkbox()
 
 
 def setup_external_software():
@@ -1282,17 +1254,8 @@ NLP_setup_self_update_util.remove_previous_version(GUI_IO_util.NLPPath)
 setup_IO_checkbox()
 setup_parsers_annotators_checkbox(NLP_package_language_config)
 
-# check for missing external software
-missing_external_software = setup_external_programs_checkbox()
-
-if missing_external_software != "":
-    reminders_util.checkReminder(
-        scriptName,
-        reminders_util.title_options_missing_external_software_NLP_main_GUI,
-        reminders_util.message_missing_external_software_NLP_main_GUI,
-        True,
-    )
-    routine_options = reminders_util.getReminders_list(scriptName)
+# check for missing external software (ticks or clears the Setup panel's checkbox)
+setup_external_programs_checkbox()
 
 if not setup_IO_OK_checkbox_var.get() or not setup_parsers_annotators_OK_checkbox_var.get():
     mb.showwarning(

@@ -92,6 +92,22 @@ def mallet_outputs_missing(keys_file, composition_file):
 # RUN section __________________________________________________________________________________________________________
 
 
+def set_MALLET_HOME(MALLETDir):
+    """Point MALLET_HOME at the MALLET folder chosen in Setup, for this run. Returns True if it changed.
+
+    There is nothing for the user to do, so the console says it; three popups used to, two of them calling it
+    a "TEMPORARY FIX" (docs/future-work.md §5.2).
+    """
+    previous = os.environ.get("MALLET_HOME", "")
+    if previous.replace("\\", "/").lower() == MALLETDir.replace("\\", "/").lower():
+        return False
+    os.environ["MALLET_HOME"] = MALLETDir
+    print(  # noqa: T201
+        "MALLET_HOME set to " + MALLETDir + " for this run" + (" (it was " + previous + ")" if previous else "") + "."
+    )
+    return True
+
+
 def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransformation, OptimizeInterval, numTopics):
     # to setup environment variable programmatically
     #   https://stackoverflow.com/questions/4906977/how-to-access-environment-variable-values
@@ -110,50 +126,7 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     if MALLETDir == None or MALLETDir == "":
         return
 
-    MALLETPath = ""
-    try:
-        # if MALLET_HOME has been set up os.getenv returns the MALLET installation path
-        MALLETPath = os.getenv("MALLET_HOME", "MALLET_HOME")
-        if MALLETPath == "MALLET_HOME":
-            # the env variable has not been setup
-            MALLETPath = ""
-            mb.showwarning(
-                title="MALLET-HOME environment variable",
-                message="The value MALLET-HOME needed by MALLET to run was not found in the environment "
-                "variables.\n\nThe MALLET_HOME value was added programmatically to your "
-                "environment variables.\n\nTHIS IS A TEMPORARY FIX VALID FOR RUNNING THE MALLET AS "
-                "LONG AS THIS GUI REMAINS OPEN. For a more permanent solution, please read the "
-                "TIPS on MALLET installation and setting MALLET environment variables.",
-            )
-            # add environment variable
-            os.environ["MALLET_HOME"] = MALLETDir
-        else:
-            MALLETDir = MALLETDir.replace("\\", "/")
-            MALLETPath = MALLETPath.replace("\\", "/")
-            if str(MALLETPath).lower() != str(MALLETDir).lower():
-                # add updated environment variable
-                os.environ["MALLET_HOME"] = MALLETDir
-                mb.showwarning(
-                    title="MALLET environment variable path update",
-                    message="The value MALLET-HOME in the environment variables was changed from\n\n  "
-                    + MALLETPath
-                    + "\n\nto\n\n  "
-                    + MALLETDir,
-                )
-    except BaseException:
-        mb.showwarning(
-            title="MALLET-HOME environment variable",
-            message="The value MALLET-HOME needed by MALLET to run was not found in the environment "
-            "variables.\n\nThe MALLET_HOME value was added programmatically to your environment "
-            "variables.\n\nTHIS IS A TEMPORARY FIX VALID FOR RUNNING THE MALLET AS LONG AS THIS "
-            "GUI REMAINS OPEN. For a more permanent solution, please read the TIPS on MALLET "
-            "installation and setting MALLET environment variables.",
-        )
-        MALLETDir = MALLETDir.replace("\\", "/")
-        MALLETPath = MALLETPath.replace("\\", "/")
-        if str(MALLETPath).lower() != str(MALLETDir).lower():
-            # add environment variable
-            os.environ["MALLET_HOME"] = MALLETDir
+    set_MALLET_HOME(MALLETDir)
 
     filesToOpen = []
 
