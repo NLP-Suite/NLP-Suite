@@ -158,7 +158,7 @@ Library import cost per GUI (all its libraries together, one process; excludes t
 The GUIs in the first row already import their logic inside `run()`; they pay the cost at RUN instead, which is the right place.
 
 **Fix, in this order.**
-1. **Done for the `*_main.py` files on `spike/1.6.51-backlog`** (54 imports moved; Mac, all GUIs warm: 239 → 126 s). Left: the four GUIs that need the module to build their window (`DB_PCACE_data_analysis_main` and `DB_PCACE_data_validation_main` use `Stanza_util`, `GIS_main` uses `GIS_pipeline_util`, `wordclouds_main` uses `wordclouds_util` at module level), the Parser & language setup GUI (15 s warm: its language list), and the heavy imports inside the shared `_util` modules themselves.
+1. **Done for the `*_main.py` files on `spike/1.6.51-backlog`** (54 imports moved; Mac, all GUIs warm: 239 → 126 s). Left: the four GUIs that need the module to build their window (`DB_PCACE_data_analysis_main` and `DB_PCACE_data_validation_main` use `Stanza_util`, `GIS_main` uses `GIS_pipeline_util`, `wordclouds_main` uses `wordclouds_util` at module level), and the heavy imports inside the shared `_util` modules themselves.
 2. In each `X_main.py`, import `X_util` inside `run()` where it is not needed to build the window (the pattern the fast GUIs already follow).
 
 ### 6.9 The analyses themselves (not profiled)

@@ -679,3 +679,32 @@ def test_wait_for_server_stops_when_the_server_process_has_died():
     assert not IO_internet_util.wait_for_server(port, process=dead, timeout=10)
     assert time.time() - start < 2
     assert not IO_internet_util.wait_for_server(port, timeout=0.5)
+
+
+def test_stanza_resources_dir_honours_STANZA_RESOURCES_DIR(monkeypatch, tmp_path):
+    import IO_internet_util
+
+    monkeypatch.setenv("STANZA_RESOURCES_DIR", str(tmp_path))
+    assert IO_internet_util._stanza_resources_dir_without_stanza() == str(tmp_path)
+
+
+def test_stanza_resources_dir_without_stanza_matches_stanza(monkeypatch):
+    """The Parser & language setup GUI lists Stanza's languages without importing Stanza (3.4 s): the folder it
+    computes must be Stanza's own DEFAULT_MODEL_DIR."""
+    import subprocess
+    import sys
+
+    monkeypatch.delenv("STANZA_RESOURCES_DIR", raising=False)
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    code = (
+        "import sys; sys.path.insert(0, %r)\n"
+        "try:\n    from stanza.resources.common import DEFAULT_MODEL_DIR\nexcept ImportError:\n    print('SKIP'); raise SystemExit\n"
+        "import importlib.util, os\n"
+        "spec = importlib.util.spec_from_file_location('iu', os.path.join(%r, 'IO_internet_util.py'))\n"
+        "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+        "print(m._stanza_resources_dir_without_stanza() == DEFAULT_MODEL_DIR)" % (src, src)
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120).stdout.strip()
+    if out.endswith("SKIP"):
+        pytest.skip("stanza not installed")
+    assert out.endswith("True")

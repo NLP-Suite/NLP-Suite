@@ -69,8 +69,6 @@ window.bind("<Escape>", clear)
 
 
 def display_available_options():
-    import Stanza_util
-
     global \
         y_multiplier_integer, \
         y_multiplier_integer_SV1, \
@@ -153,25 +151,26 @@ def display_available_options():
             language = "English"
         language_var.set(language)
     if package_var.get() == "Stanza":
-        try:
-            import stanza
+        # download the language's model only when it is not on disk (#1704): stanza.download() fetched Stanza's
+        # resource list from GitHub and re-checked the model every time this window opened (about 10 s)
+        import IO_internet_util
+        import NLP_package_languages_util
 
-            # lang_dict_rev will use alias, instead of lang_name, as found in resources.json
-            # e.g., stanza.download(Stanza_util.lang_dict_rev['en'])
-            stanza.download(Stanza_util.lang_dict_rev[language])
-        except Exception:
-            import stanza.resources.common
-
-            DEFAULT_MODEL_DIR = stanza.resources.common.DEFAULT_MODEL_DIR
-            resources_path = os.path.join(DEFAULT_MODEL_DIR, "resources.json")
-            if not os.path.exists(resources_path):
-                mb.showwarning(
-                    title="Warning",
-                    message="The Stanza language models could not be downloaded. The file-path\n\n"
-                    + resources_path
-                    + "\n\ncould not be found.\n\nStanza is part of the NLP Suite, but its language models are downloaded the first time they are used. Please, make sure you are connected to the internet and try again.",
-                )
-                return
+        lang_dict, _ = IO_internet_util.stanza_languages()
+        # the menu lists display names (Chinese_Simplified for Stanza's Simplified_Chinese)
+        code_of = {NLP_package_languages_util.stanza_display_name(name): code for code, name in lang_dict.items()}
+        if language not in code_of:
+            mb.showwarning(
+                title="Warning",
+                message="The list of Stanza languages could not be read (its file, resources.json, is downloaded "
+                "from the internet the first time).\n\nPlease, make sure you are connected to the internet and "
+                "try again.",
+            )
+            return
+        if not IO_internet_util.ensure_stanza_model(
+            "NLP_setup_package_language_main.py", lang=code_of[language], window=window, language_name=language
+        ):
+            return  # the download failure has been shown
     memory_var.set(int(memory))
     document_length_var.set(int(document_length))
     limit_sentence_length_var.set(int(limit_sentence_length))
@@ -343,16 +342,18 @@ global language_menu
 
 
 def get_available_languages():
-    import spaCy_util
-    import Stanza_util
+    # the language names only: spaCy_util and Stanza_util would load spaCy, Stanza and pandas (about 15 s)
+    import IO_internet_util
+    import NLP_package_languages_util
 
     languages_available = []
     if package_var.get() == "Stanford CoreNLP":
         languages_available = ["Arabic", "Chinese", "English", "German", "Hungarian", "Italian", "Spanish"]
     if package_var.get() in ("spaCy", "spaCy (transformer)"):
-        languages_available = spaCy_util.list_all_languages()
+        languages_available = NLP_package_languages_util.spacy_language_names()
     if package_var.get() == "Stanza":
-        languages_available = Stanza_util.list_all_languages()
+        lang_dict, _ = IO_internet_util.stanza_languages()
+        languages_available = NLP_package_languages_util.stanza_display_names(lang_dict.values())
     # languages_available is a list []
     return languages_available
 

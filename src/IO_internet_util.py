@@ -189,9 +189,31 @@ def stanza_resources_dir():
     Since Stanza 1.10 this is a per-version cache folder (STANZA_RESOURCES_DIR if set), e.g.
     ~/Library/Caches/stanza/1.14.0/resources on Mac. The old ~/stanza_resources is no longer used; checking
     it made the model look missing on every machine, so it was re-downloaded at every import (issue #1703)."""
+    fast = _stanza_resources_dir_without_stanza()
+    if fast:
+        return fast
     from stanza.resources.common import DEFAULT_MODEL_DIR
 
     return DEFAULT_MODEL_DIR
+
+
+def _stanza_resources_dir_without_stanza():
+    """Stanza's DEFAULT_MODEL_DIR, computed as Stanza computes it but without importing Stanza (3.4 s on a Mac,
+    paid by the Parser & language setup window only to list the languages). None if it cannot be worked out."""
+    import importlib.util
+    import re
+
+    if os.getenv("STANZA_RESOURCES_DIR"):
+        return os.getenv("STANZA_RESOURCES_DIR")
+    try:
+        spec = importlib.util.find_spec("stanza")
+        with open(os.path.join(os.path.dirname(spec.origin), "_version.py"), encoding="utf-8") as f:
+            version = re.search(r"__resources_version__\s*=\s*['\"]([^'\"]+)['\"]", f.read()).group(1)
+        from platformdirs import user_cache_dir
+
+        return os.path.join(user_cache_dir("stanza", "StanfordNLP", version), "resources")
+    except Exception:  # no stanza, or its layout changed: ask Stanza itself
+        return None
 
 
 def _fetch_stanza_resources_json(model_dir):
