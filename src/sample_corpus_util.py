@@ -55,46 +55,126 @@ def sample_corpus_by_search_words_inFileName(window, inputDir, configFileName, k
         IO_files_util.openExplorer(window, inputDir)
 
 
-def sample_corpus_by_document_id(table, inputDir, outputDir):
+_COMPARE = {
+    "=": lambda a, b: a == b,
+    "<>": lambda a, b: a != b,
+    ">": lambda a, b: a > b,
+    ">=": lambda a, b: a >= b,
+    "<": lambda a, b: a < b,
+    "<=": lambda a, b: a <= b,
+}
+_DAYS = {"day": 1, "month": 30, "year": 365}  # as file_classifier_date_util.create_timedelta
+
+
+def date_matches(file_date, part, comparator, value, *, distance=None, distance_type="day"):
+    """Whether a filename's date passes the WHERE clause (#1175): its year, month, day (value an int) or entire date
+    (value a date) compared with the comparator. With a distance and "=" or "<>", an entire date matches when it is
+    within (or, for "<>", outside) that many days, months (30 days) or years (365 days) of the value."""
+    if part in ("year", "month", "day"):
+        return _COMPARE[comparator](getattr(file_date, part), int(value))
+    if distance and comparator in ("=", "<>"):
+        within = abs((file_date - value).days) <= int(distance) * _DAYS[distance_type]
+        return within if comparator == "=" else not within
+    return _COMPARE[comparator](file_date, value)
+
+
+def document_paths(documents, inputDir):
+    """The input files named in a csv's Document field (plain names, paths or =hyperlink("...") paths), each once,
+    in order, looked up by file name in inputDir; and the names not found there."""
+    found, not_found = [], []
+    for doc in dict.fromkeys(documents):
+        name = os.path.basename(str(doc).replace('=hyperlink("', "").replace('")', "").strip())
+        path = os.path.join(inputDir, name)
+        if os.path.isfile(path):
+            found.append(path)
+        else:
+            not_found.append(name)
+    return found, not_found
+
+
+def _copy_to_subcorpus(window, inputDir, paths, folder, what):
+    target_dir = IO_files_util.make_directory(os.path.join(inputDir, folder))
+    for path in paths:
+        shutil.copy2(path, target_dir)
+    mb.showinfo(title="Subcorpus", message=str(len(paths)) + " files " + what + " were copied to\n\n" + target_dir)
+    IO_files_util.openExplorer(window, target_dir)
+    return target_dir
+
+
+def sample_corpus_by_document_id(window, table, inputDir):
+    """Copy the input files listed in the Document field of an NLP Suite csv file to inputDir/subcorpus_documents."""
     data = pd.read_csv(table, encoding="utf-8", on_bad_lines="skip")
-    try:
-        print(data["Document"])
-    except Exception:
+    if "Document" not in data.columns:
         mb.showwarning(
             title="Warning",
             message="The selected csv INPUT file\n\n"
             + table
             + "\n\ndoes not contain the expected field header 'Document.'\n\nPlease, select the appropriate csv file and try again.",
         )
-        return
-    # create a subdirectory of the output directory
-    inputFilename = ""
-    target_dir = IO_files_util.make_output_subdirectory(
-        inputFilename, inputDir, outputDir, label="sampleDir", silent=True
+        return None
+    found, not_found = document_paths(data["Document"].dropna().tolist(), inputDir)
+    if not_found:
+        mb.showwarning(
+            title="Files not found",
+            message=str(len(not_found))
+            + " document(s) of the csv file are not in the input directory and were not copied, e.g.\n\n"
+            + "\n".join(not_found[:5]),
+        )
+    if not found:
+        return None
+    return _copy_to_subcorpus(window, inputDir, found, "subcorpus_documents", "listed in the csv file")
+
+
+def sample_corpus_by_date(  # noqa: PLR0917 (the GUI's widgets)
+    window, inputDir, configFileName, config_numeric_options, part, comparator, value, distance="", distance_type="day"
+):
+    """Copy the txt files whose filename date passes the WHERE clause to inputDir/subcorpus_dates (#1175, #987).
+    The date format, separator and position are the I/O configuration's."""
+    from datetime import datetime
+
+    import config_util
+
+    has_dates, date_format, separator, position, _ = config_util.get_date_options(
+        configFileName, config_numeric_options
     )
-    if target_dir == "":
-        return
-    doc_loc = set(data["Document"])
-    not_found = []
-    for doc in doc_loc:
-        try:
-            shutil.copy2(os.path.join(inputDir, doc), target_dir)
-        except FileNotFoundError:
-            not_found.append(doc)
-    if len(not_found) > 0:
-        pd.DataFrame(not_found).to_csv(os.path.join(target_dir, "unmatched files.csv"), encoding="utf-8", index=False)
-        extra_msg = "\n\n" + str(len(not_found)) + " files were not found in the input directory and were not copied."
-    else:
-        extra_msg = ""
-    mb.showwarning(
-        title="Warning",
-        message="The sample function successfully copied "
-        + str(len(doc_loc))
-        + " files to the sub-folder "
-        + target_dir
-        + extra_msg,
+    if not has_dates:
+        mb.showwarning(
+            title="No date options",
+            message="Sampling by date reads the date embedded in the filenames. Set the date format, separator and "
+            "position in Setup INPUT/OUTPUT configuration and try again.",
+        )
+        return None
+    try:
+        if part == "Entire date":
+            fmt = date_format.replace("/", "-").replace("yyyy", "%Y").replace("mm", "%m").replace("dd", "%d")
+            value = datetime.strptime(str(value).replace("/", "-").strip(), fmt).date()
+        else:
+            value = int(value)
+        distance = int(distance) if str(distance).strip() else None
+    except ValueError:
+        mb.showwarning(
+            title="Date value",
+            message="The value "
+            + str(value)
+            + " is not a "
+            + ("date in the format " + date_format if part == "Entire date" else part + " number")
+            + ", or the date distance is not a whole number.",
+        )
+        return None
+    paths = []
+    for name in sorted(os.listdir(inputDir)):
+        if name.endswith(".txt"):
+            file_date = IO_files_util.getDateFromFileName(name, date_format, separator, position, errMsg=False)[0]
+            if file_date and date_matches(
+                file_date, part, comparator, value, distance=distance, distance_type=distance_type
+            ):
+                paths.append(os.path.join(inputDir, name))
+    if not paths:
+        mb.showwarning(title="No files", message="No txt file has a date in its filename that passes the WHERE clause.")
+        return None
+    return _copy_to_subcorpus(
+        window, inputDir, paths, "subcorpus_dates", "dated " + part + " " + comparator + " " + str(value)
     )
-    return
 
 
 # ===============================================DEBUG USE=====================================================

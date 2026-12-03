@@ -38,7 +38,6 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 - **pandas 3** (3.2): the deprecation warnings on 2.3 first (the 1.6.51 warning sweep lists them), then the pin; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
 - **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
 - **GUI options that do nothing** (future-work 8.2): wire each up or remove it.
-  - Sampling by date (#1175, #987).
   - Find & replace from a csv file (#1524).
   - Spell checker: NER option (#1521), csv dictionary (#1519).
   - Gender charts (#995); the knowledge-base Databases widget (#831).
