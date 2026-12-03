@@ -140,7 +140,7 @@ def run():
             remove_stopwords_var,
             lemmatize_var,
             nounsOnly_var,
-            False,  # MALLET coherence via gensim.models.wrappers: removed with Gensim 4 (§5.1 #9)
+            False,  # MALLET coherence via gensim.models.wrappers: removed with Gensim 4
             openOutputFiles,
             chartPackage,
             dataTransformation,

@@ -124,7 +124,7 @@ class TestDownloadedBuild:
 
 
 def test_missing_modules_does_not_import_what_it_checks(iolib, tmp_path, monkeypatch):
-    # Every GUI checks its packages when it opens. Importing them to check cost seconds per GUI (§6.2);
+    # Every GUI checks its packages when it opens. Importing them to check cost seconds per GUI;
     # finding them is enough. A package that is present but would fail on import must not be imported here.
     pkg = tmp_path / "nlp_suite_probe_pkg"
     pkg.mkdir()

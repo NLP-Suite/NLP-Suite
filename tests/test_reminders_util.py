@@ -1,4 +1,4 @@
-"""reminders.csv is read and written with the csv module, as pandas did it (docs/future-work.md §6.3).
+"""reminders.csv is read and written with the csv module, as pandas did it.
 
 Every GUI reads reminders.csv when it opens, and importing pandas only for that cost about a second per
 window. reminders.csv is the user's own file (the updater carries it over), so the csv version must read
@@ -123,7 +123,7 @@ def test_dropdown_lists_a_duplicated_reminder_once(reminders):
 
 
 def test_switching_off_in_the_dropdown_stops_the_popup(reminders, monkeypatch):
-    # docs/future-work.md §5.1 #16: the dropdown toggled the SVO row while the popup read the * row
+    # the dropdown toggled the SVO row while the popup read the * row
     module, path = reminders
     path.write_text(DUPLICATED, encoding="utf-8")
     box = mock.MagicMock(return_value="yes")  # "Now this reminder is turned ON. Do you want to turn it OFF?"

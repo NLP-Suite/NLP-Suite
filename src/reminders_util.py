@@ -309,7 +309,7 @@ _REMINDER_COLUMNS = ["Routine", "Title", "Message", "Status"]
 def _read_reminders(remindersFile):
     """reminders.csv as a list of rows (dicts by column name), read with the csv module.
 
-    pandas was imported only to read this small file, at every GUI opening (docs/future-work.md §6.3).
+    pandas was imported only to read this small file, at every GUI opening.
     As pandas did (on_bad_lines="skip"), a row with more fields than the header is skipped and a short
     row is padded; padded and empty fields are "". Raises FileNotFoundError, or ValueError when the
     file has no header.
@@ -442,7 +442,7 @@ def getReminders_list(scriptName, silent=False):
     if len(temp) > 0:
         for t in temp:
             title_options.append(t)
-    # a title can be listed under the GUI and under *: show it once (docs/future-work.md §5.1 #16)
+    # a title can be listed under the GUI and under *: show it once
     title_options = list(dict.fromkeys(title_options))
     if len(title_options) == 0:
         title_options = ["Open reminders"]

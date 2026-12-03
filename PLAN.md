@@ -1,8 +1,8 @@
 # PLAN — NLP Suite
 
-What to do before tagging the next release, and what comes after it. The findings behind each item (evidence, line numbers, proposed fixes) are in [docs/future-work.md](docs/future-work.md); section numbers below refer to it. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release is checked is in §14. What has shipped is in [CHANGELOG.md](CHANGELOG.md).
+What to do before tagging the next release, and what comes after it. The findings behind each item (evidence, line numbers, proposed fixes) are in [docs/future-work.md](docs/future-work.md); section numbers below refer to it. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release is checked is in its section 10. What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 2 Dec 2026. v1.6.49 (CPython 3.11.18, Tcl/Tk 9 on the Mac, the Git update that keeps settings) released 30 Nov; v1.6.48 (cleanup, tie order, updater start race) 30 Nov; v1.6.47 (Python 3.11, the security release) 23 Nov. Releases and the decisions below are Cora's (handed over by Roberto). HW 5 is due Sun 6 Dec: nothing that changes analysis output before then.
+**Last updated:** 3 Dec 2026. v1.6.49 (CPython 3.11.18, Tcl/Tk 9 on the Mac, the Git update that keeps settings) released 30 Nov; v1.6.48 (cleanup, tie order, updater start race) 30 Nov; v1.6.47 (Python 3.11, the security release) 23 Nov. Releases and the decisions below are Cora's (handed over by Roberto). HW 5 is due Sun 6 Dec: nothing that changes analysis output before then.
 
 ## How a release goes (since 1.6.48)
 
@@ -19,15 +19,17 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 - **Faster window opening:** pandas out of `GUI_util`'s imports; `install_all_Python_packages` tests with `find_spec`. Re-measure on Windows.
 - **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos". The fixed sleeps.
 - **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits.
-- **Menu items that cannot work** (§5.1, #1671): done on `spike/1.6.50-menu-cleanup`, reminders (#16) on `spike/1.6.50-reminders`. Parsers & annotators (#11) changes what some choices run: after HW 5. Left: read the TIPS pdfs (§5.1 #13).
+- **Menu items that cannot work** (#1671): done on `spike/1.6.50-menu-cleanup`, reminders on `spike/1.6.50-reminders`. Parsers & annotators changes what some choices run: after HW 5.
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
 ## 1.6.51, winter break
 
+- **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown. Its release-check run needs a rerun after the `reminders.csv` fix.
+- **Remove Google Earth Pro** (decided 3 Dec; future-work 4.1): folium maps everywhere, closes #1603. Its own branch, swept.
 - **#1653:** long Windows paths (the zip under `AppData`, and the self-updater's `_update` folder).
-- **Defaults:** coreference to Stanza, with the menu labels (§5.1 #4); the parser-config fallback to Stanza (#5).
-- **PRs:** merge #1682 (spaCy CoNLL IDs); fix #1683's three problems (§9) or close it.
-- **pandas 3, then folium 1 and ipython 9** (§3.2), one per release, each checked with the sweep.
+- **Defaults:** coreference to Stanza, with the menu labels; the parser-config fallback to Stanza (4.1).
+- **PRs:** merge #1682 (spaCy CoNLL IDs); close #1683 and redesign the gender lookup (7).
+- **pandas 3, then folium 1 and ipython 9** (3.2), one per release, each checked with the sweep. folium 1 goes after the Google Earth removal, which makes folium the only map output.
 
 ## On the published 1.6.49, by a person on Windows
 
@@ -40,9 +42,9 @@ Ask students who report update problems to send the update log to coralynn.yang@
 
 ## Next, in this order
 
-1. **Python 3.14** (§3.4): needed before 3.11's end of life (October 2027) and the only way Windows gets Tk 9; its blocker is gensim, which has no 3.14 wheels.
-2. **Trim the spec further** (§2.1): it keeps spaCy, pandas and the rest for the language advisor, which since #1732 runs on `python-env`. Probe build first.
+1. **Python 3.14** (3.4): needed before 3.11's end of life (October 2027) and the only way Windows gets Tk 9; its blocker is gensim, which has no 3.14 wheels.
+2. **Trim the spec further** (2): it keeps spaCy, pandas and the rest for the language advisor, which since #1732 runs on `python-env`. Probe build first.
 3. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
-4. The backlog's enhancements and unlabelled notes (§11): keep the few still wanted, close the rest.
-5. The updater's other limits: no resume, the GitHub API rate limit (§15).
-6. **Later:** outdated NLP tools and models (§16), each its own opt-in change checked with the sweep; tech debt in §12's order (silent handlers on user paths first) and the missing chart regression tests (§12.6); the UI overhaul (§7), as its own releases.
+4. **Roberto's notes in the 2021–2024 backlog** (8.2, 101 issues): he keeps the few still wanted, the rest close.
+5. The updater's other limits: no resume, the GitHub API rate limit (11).
+6. **Later:** outdated NLP tools and models (12), each its own opt-in change checked with the sweep; tech debt (9: silent handlers on user paths first, then the chart regression test); the UI overhaul (6), as its own releases; the slow first open after unzipping (5.1).

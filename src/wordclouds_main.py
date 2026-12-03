@@ -133,7 +133,7 @@ def run():
             if not IO_libraries_util.open_url("remove.bg", url):
                 return
 
-    # Wordle (site gone) and Tagxedo (needed Silverlight) were removed; Tagul is now WordArt (§5.1 #18)
+    # Wordle (site gone) and Tagxedo (needed Silverlight) were removed; Tagul is now WordArt
     if visualization_tools in ("TagCrowd", "WordArt", "Wordclouds"):
         # check internet connection
         if not IO_internet_util.check_internet_availability_warning(visualization_tools):

@@ -1,4 +1,4 @@
-"""charts_Plotly_util: one chart per category on one html page (docs/future-work.md §12.5)."""
+"""charts_Plotly_util: one chart per category on one html page."""
 
 import importlib.util
 import os

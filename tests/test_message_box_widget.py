@@ -1,4 +1,4 @@
-"""OK alerts no longer hold up the analysis (docs/future-work.md §6.4).
+"""OK alerts no longer hold up the analysis.
 
 GUI_IO_util.message_box_widget waited until its popup closed, and its countdown ran timeout/500 seconds
 (timeout/1500 for "Started/Finished running"): a "2000 ms" alert held a RUN for 4 s. An OK alert now returns at

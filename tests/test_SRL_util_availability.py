@@ -1,4 +1,4 @@
-"""The 'SRL not available' message tells zip users SRL is not in the download (docs/future-work.md §5.1 #2).
+"""The 'SRL not available' message tells zip users SRL is not in the download.
 
 The tools of the downloaded NLP Suite run on its python-env, where sys.frozen is False, so a sys.frozen test
 gave zip users the from-source advice (run setup_SRL.py, which needs Anaconda and is not in the zip).

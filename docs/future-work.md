@@ -1,70 +1,40 @@
 # Future work — NLP Suite
 
-The findings behind the "Future work" list in [PLAN.md](../PLAN.md): evidence, line numbers, proposed fixes. PLAN.md says what is next; this file says why and how. What has shipped is in [CHANGELOG.md](../CHANGELOG.md): this file lists open items only, so delete an item (or the fixed part of it) in the PR that fixes it.
-
-The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.md says which release each goes in.
+The findings behind PLAN.md: evidence, line numbers, proposed fixes. PLAN.md says what is next and in which release; this file says why and how. It lists open items only: delete an item, or the fixed part of it, in the PR that fixes it, and renumber when a section goes (code and tests do not cite these numbers; PLAN.md does). What has shipped is in [CHANGELOG.md](../CHANGELOG.md). Decisions are Cora's since 1 Dec 2026.
 
 ## Contents
 
-- [1. Dead code (scan of 10 Nov 2026)](#1-dead-code-scan-of-10-nov-2026)
-- [2. Bundle size (scan of 11 Nov 2026)](#2-bundle-size-scan-of-11-nov-2026)
-- [3. Python and pinned dependencies (after 1.6.47)](#3-python-and-pinned-dependencies-after-1647)
-- [5. Outdated copy and flows (scan of 9 Nov 2026)](#5-outdated-copy-and-flows-scan-of-9-nov-2026)
-- [6. Performance: slow GUI opening and "downloading"](#6-performance-slow-gui-opening-and-downloading)
-- [7. UI overhaul: findings (10 Nov 2026)](#7-ui-overhaul-findings-10-nov-2026)
-- [9. Open pull requests](#9-open-pull-requests)
-- [10. Recent issues (2025–2026)](#10-recent-issues-20252026)
-- [11. The 2021–2024 backlog](#11-the-20212024-backlog)
-- [12. Tech debt](#12-tech-debt)
-- [13. Branches](#13-branches)
-- [14. Requirements, release checks and settled decisions](#14-requirements-release-checks-and-settled-decisions)
-- [15. The updater: known limits](#15-the-updater-known-limits)
-- [16. Outdated NLP tools and models (scan of 28 Nov 2026)](#16-outdated-nlp-tools-and-models-scan-of-28-nov-2026)
+1. [Dead code](#1-dead-code)
+2. [Bundle size](#2-bundle-size)
+3. [Python and pinned dependencies](#3-python-and-pinned-dependencies)
+4. [Outdated flows and copy](#4-outdated-flows-and-copy)
+5. [Performance](#5-performance)
+6. [UI overhaul](#6-ui-overhaul)
+7. [Open pull requests](#7-open-pull-requests)
+8. [Open issues](#8-open-issues)
+9. [Tech debt](#9-tech-debt)
+10. [Release checks and settled decisions](#10-release-checks-and-settled-decisions)
+11. [The updater: known limits](#11-the-updater-known-limits)
+12. [Outdated NLP tools and models](#12-outdated-nlp-tools-and-models)
 
 ---
 
-## 1. Dead code (scan of 10 Nov 2026)
+## 1. Dead code
 
-**How it was found:** every `src/*.py` whose module name appears nowhere else in `src/`, `tests/`, `lib/`, the specs, the workflows or the setup scripts (`grep -w`), plus the §5.1 findings. A mention in a comment counts as a use, so the list is short of complete (`videos_util` was found only by reading). Not swept: dead functions and branches inside live modules (§12.7 counts 496 unused variables); `lib/` data files; TIPS pdfs no GUI names.
+Scanned 10 Nov 2026: every `src/*.py` whose module name appears nowhere else in the repo (`grep -w`). Not swept: dead functions inside live modules, `lib/` data files.
 
-### 1.1 `post_build_fixup.py`
+- **Looks dead, is not:** `post_build_fixup.py` (the local-build counterpart of the workflow's "Copy data directories to dist" step; delete it only with a note in the spec on building locally without it); `src/network_graph_app.py` and `NetworkGraphViewer.spec` (the Network Graph Viewer, built on `ngv-*` tags); `setup_SRL.py` (SRL for source runs); the root `requirements-mac.txt` and `requirements-windows.txt` (installed by `build-installers.yml`).
+- **Next:** a `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
 
-`NLP_Suite.spec` names it as the local-build counterpart of the workflow's "Copy data directories to dist" step, and it patches `python-env/bin` shebangs (`194365c5`). It is not dead while anyone builds locally. Delete it only together with a note in the spec on how to build locally without it.
+## 2. Bundle size
 
-### 1.2 Looks dead, is not
+Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). 1.6.44 trimmed the spec to what the menu runs and dropped TensorFlow and 14 unused packages. Per-package sizes inside the zip were never measured: unpack one release and run `du` on `_internal/` and `python-env/.../site-packages`.
 
-- `src/network_graph_app.py` and `NetworkGraphViewer.spec`: the standalone Network Graph Viewer, built by `build-network-viewer.yml` on `ngv-*` tags.
-- `setup_SRL.py`: sets up the SRL environment for source runs (§5.1 #2).
-- `requirements-mac.txt`, `requirements-windows.txt` (root): installed by `build-installers.yml`.
+- **`_internal/` still carries spacy, numpy, pandas, scipy, matplotlib, plotly and openpyxl** because the menu's language advisor once imported `spaCy_util` in-process. Since #1732 it runs on `python-env`, so they can probably go: check with a probe build (an entry script importing every module the menu imports) before cutting.
+- **No PyInstaller at all** is the larger option: a small launcher that runs `python-env/python src/NLP_menu_main.py`. It changes the Mac `codesign` step, the `.command` launcher, the Windows DLL copy step, and what `get_java_executable()` and the updater take as the app folder (`sys.executable`'s). Only if the trim leaves too much.
+- Keep `umap-learn` and `hdbscan` (BERTopic needs them) and `lib/namesGender` (compresses well).
 
-### 1.3 Later
-
-- Stale remote branches (§13).
-- A `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
-
-## 2. Bundle size (scan of 11 Nov 2026)
-
-**Where it stands:** 1.6.44 trimmed the spec to what the menu runs, dropped TensorFlow and 14 unused packages, and recompressed the TIPS pdfs. Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). What is left is below.
-
-**How it was found:** `gh release view` for the asset sizes; reading `NLP_Suite.spec`, `build-installers.yml` and `run_script_util.py`; a `grep` of `src/*.py` for an `import`/`from` of each package in `requirements*.txt`, then for any mention of the ones with no import. **Not measured:** per-package sizes inside the zip. The figures below that say "estimate" need one release zip unpacked and `du` run on `_internal/` and `python-env/.../site-packages` by package (not possible on Cora's machine; do it on the machine that runs the pre-tag build).
-
-### 2.1 What is left in `_internal/`
-
-The PyInstaller executable runs only the menu; every tool runs on `python-env`. `release/v1.6.44` trims the spec to what the menu reaches, but keeps spacy, numpy, pandas, scipy, matplotlib, plotly and openpyxl because the menu's language advisor imported `spaCy_util` in-process. Since #1732 (1.6.43) the advisor runs on `python-env` and imports no package util, so those can probably go too: check with a probe build (an entry script importing every module the menu imports) before cutting.
-
-**No PyInstaller at all** stays the larger option: a small launcher that runs `python-env/python src/NLP_menu_main.py`. It removes `_internal/` entirely but changes the Mac `codesign` step, the `.command` launcher, the Windows DLL copy step, and what `get_java_executable()` and the updater take as the app dir (`sys.executable`'s folder). Only if the trim leaves too much.
-
-### 2.2 Requirements and data, still open
-
-- `umap-learn`, `hdbscan`: not imported, but BERTopic depends on them; keep.
-- `lib/namesGender` (34 MB of CSV) compresses well in the zip already; leave it.
-- A §1.3 `vulture` pass is cleanup, not size.
-
-### 2.5 The checks
-
-`release-checks.yml` runs `bundle_gate.py`, the sweep, the self-updater and both GUI checks on every candidate (§14). Zip sizes are in its `bundle_gate` notes.
-
-## 3. Python and pinned dependencies (after 1.6.47)
+## 3. Python and pinned dependencies
 
 ### 3.1 Dependabot
 
@@ -94,7 +64,7 @@ The local dev env for 3.11 is `NLP311` (conda, Python 3.11.18, Tcl 8.6.15). It d
 
 Open:
 - **Disabled ttk comboboxes: Tk 9's own drawing, no fix at the style level.** On Tk 9 (aqua) they draw a white field with a separate square arrow box, like an enabled one, where 8.6 drew them greyed; they are also 7 px wider. In DB SQL the fourth Cross-complex query box (x +680, width 20) now touches the + button (x +840; the other boxes are 180–190 px apart, this gap 160); the same look in DB PC-ACE data validation, CoNLL table analyzer, Knowledge graphs, GIS and Semantic aggregation (10 px wider window). Tk's source (`macosx/ttkMacOSXTheme.c`, the same in 9.0.4, `core-9-0-branch` and `main` on 28 Nov): the aqua `TCombobox` layout is `Combobox.button` > padding > textarea, and `Combobox.button` reads no style options (`TtkNullElementOptions`) and draws the disabled case like the enabled one (`// Need to add the disabled case to entryDesign.`), so a style map for `fieldbackground` changes nothing; `aquaTheme.tcl` already maps the disabled text to `systemDisabledControlTextColor`. The padding grew from `{4, 4, 20, 4}` (8.6.14) to `{7, 5, 24, 5}`. Options: accept it until Tk draws a disabled state; or, for DB SQL only, move the + button a few px right, or give the four boxes width 19 on macOS + Tk 9 (measure on a Mac first: the expand checkbox is 40 px after the + button).
-- **Windows on Tk 9** comes only with Python 3.14 (§3.4). Then: whether Tk 9 declares the process DPI-aware and what 150 % scaling does to the placed layout, and a fallback for any Tk 9 feature used (SVG images, `tk sysnotify`, `tk print`). The shim does nothing on Windows.
+- **Windows on Tk 9** comes only with Python 3.14 (3.4). Then: whether Tk 9 declares the process DPI-aware and what 150 % scaling does to the placed layout, and a fallback for any Tk 9 feature used (SVG images, `tk sysnotify`, `tk print`). The shim does nothing on Windows.
 
 ### 3.4 Tcl/Tk 9 on Windows means Python 3.14 (resolution check, 28 Nov 2026)
 
@@ -108,103 +78,53 @@ Which python-build-standalone `20261124` Windows builds (`x86_64-pc-windows-msvc
 
 Before a 3.14 release: build gensim from source on both runners (or drop or replace it), then a full candidate with the sweep and the bundle gate, as for 1.6.47.
 
-## 5. Outdated copy and flows (scan of 9 Nov 2026)
+## 4. Outdated flows and copy
 
-A scan of all of `src/`, `reminders/`, the docs and the setup scripts for text and flows that predate how the NLP Suite works now: the zip build (no Anaconda, no pip, no terminal), Stanza as default parser, the bundled Java runtime, the self-updater, the new menu, fastcoref, pandas 2, Python 3.10. Six read-only passes, one per slice; each finding below was checked against the code before it was changed or listed.
+### 4.1 Decided, not done
 
-**Not read line by line:** the long help/readMe bodies of `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `data_visualization_main`, `file_manager_main`, `DB_SQL_main`; the middle of `GUI_util` (about lines 1100–1750, 2190–2600), `NGrams_CoOccurrences_main` (400–1280), `NLP_setup_IO_main` (630–1050), `knowledge_graphs_main` (240–730). These were keyword-searched only. The TIPS pdfs themselves were not opened (only their names were checked). No web link was tested online.
+| What | Evidence | Proposal |
+|---|---|---|
+| Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs Java); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
+| `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
+| Google Earth Pro (decided 3 Dec: remove) | Google Earth Pro's desktop download is being deprecated. About 45 files mention it or its KML output: `GIS_Google_Earth_main`, `GIS_Google_pin_util`, the KML steps of `GIS_pipeline_util`, `GIS_geocode_util` and `GIS_main`, the GIS options of SVO, NER, PC-ACE data analysis and the corpus profiler, the external-software setup, the menu, reminders, `simplekml` in the requirements, the Pillow `ImageTk` icon preview (10), the TIPS on Google Earth, and the wiki. The folium HTML maps (`GIS_folium_util`) cover the same need. Also closes #1603 (its styling options were never wired) | Its own branch: remove the Google Earth GUI and KML outputs, make folium the map output everywhere, keep the geocoded csv; sweep the GIS, SVO and NER recipes |
 
-### 5.1 Outdated flows (decided 1 Dec)
+### 4.2 TIPS files
 
-What is left of the list decided on 1 Dec; the rest is on `spike/1.6.50-menu-cleanup`. PLAN.md says which release.
+Built from Markdown since 1.6.51 (`TIPS md/`, `build_tips.py`). `Universal dependencies` (a 2020 copy of universaldependencies.org) breaks some paragraphs where the browser broke pages.
 
-| # | What | Evidence | Proposal |
-|---|---|---|---|
-| 4 | Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs CoreNLP); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
-| 5 | `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
-| 13 | TIPS pdfs | Since 1.6.51 they are built from Markdown (`TIPS md/`, `build_tips.py`). Converted from the pdfs on 3 Dec; `Clause analysis` from its Word file, whose text (Stanza as default parser) was newer than the pdf of March 2025; `Questions & answers` and the HTML TIPS rewritten by hand; `Universal dependencies` (a 2020 copy of universaldependencies.org) keeps its sentence diagrams as pictures and breaks some paragraphs where the browser broke pages. Still to read: the Java, Stanford CoreNLP and MALLET installation TIPS and "NLP Suite Package description" tell every user to install Java and Python; true only from source code (the zip bundles both) `TIPS docx/TIPS_NLP_Text readability.docx.txt` (June 2026, removed with the Word sources; see git history) is a never-published draft on the five readability formulas: it says the NLP Suite counts syllables with its own regex and clamps scores, which the textstat-based tool and #1592 contradict | Mark those "From source code" or trim, in the .md files; check the readability draft against `statistics_txt_util` before merging it into `TIPS_NLP_Text readability.md` |
+- The Java, Stanford CoreNLP and MALLET installation TIPS and "NLP Suite Package description" tell every user to install Java and Python; true only from source code (the zip bundles both). Mark those parts "From source code" or trim them.
+- `TIPS docx/TIPS_NLP_Text readability.docx.txt` (June 2026, in git history) is a never-published draft on the five readability formulas. It says the NLP Suite counts syllables with its own regex and clamps scores, which the textstat-based tool and #1592 contradict: check it against `statistics_txt_util` before merging it into `TIPS_NLP_Text readability.md`.
+- The Google Earth TIPS go with 4.1.
 
-## 6. Performance: slow GUI opening and "downloading"
+## 5. Performance
 
-Evaluated 9 Nov 2026 on `current-stable` @ `43cbca1c` (v1.6.40), Windows 11, NLP env (Python 3.10), warm disk, good connection. Nothing in the code was changed; this section is findings and proposed fixes, ranked.
+### 5.1 Opening a GUI
 
-**Not measured:** the installer (zip) build and its bundled `python-env`; macOS; a cold start after a reboot; a first-time model download; the speed of the analyses themselves after RUN (§6.9 is read from the code only).
+1.6.50 took pandas, the blocking alerts, the fixed sleeps and the network checks off every GUI's start. 1.6.51 moves 54 heavy imports from the `*_main.py` files into the functions that use them (Mac, every GUI opened warm: 239 → 126 s) and stops the Parser & language setup's Stanza download at open (19 → 1.6 s). Left:
 
-**How it was measured.** `python -X importtime -c "import GUI_util"`; each third-party library imported alone in a fresh process; for every `*_main.py`, the libraries it reaches through module-level imports (followed through the local `src` modules, including the `install_all_Python_packages` lists) imported together in one fresh process; `stanza.download("en")` and the Stanza pipeline timed with the model already on disk; `import Stanza_functions_util` and `import statistics_txt_util` run for real. The per-GUI figures in §6.2 are import cost only, from that static trace: no GUI window was opened and clicked.
+- Four GUIs need a heavy module to build their window: `DB_PCACE_data_analysis_main` and `DB_PCACE_data_validation_main` (`Stanza_util`), `GIS_main` (`GIS_pipeline_util`), `wordclouds_main` (`wordclouds_util`). Move what the window needs into a light module.
+- The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
+- Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's).
+- **The first open after unzipping is the slow one** (Mac, 27 Nov): the first import of each library on a fresh unzip takes several times the warm figure (BERTopic 40 s against 9.7, spaCy 21–26 s against 1.2–1.4, scikit-learn 19 s against 0.9), most likely macOS checking each library file once; the zip ships its `.pyc` files. Possible fix: after an install or update, import the heavy libraries once in a background process while the welcome screen shows.
 
-### 6.0 Summary
+### 5.2 The analyses themselves
 
-| # | Finding | Measured cost | Who pays | Fix size |
-|---|---|---|---|---|
-| 1 | Heavy libraries imported when the GUI opens, not at RUN | 10–40 s | 32 of 55 GUIs | Medium, file by file |
-| 7 | Row-by-row pandas loops in the analyses | Not measured | RUN on large corpora | Profile first |
+Not profiled. Read from the code: 96 `iterrows()` / row-append patterns in 29 files, most in `DB_PCACE_data_analysis_util` (35), `charts_util` (13) and `corpus_profiler_util` (6); they grow quadratically on large tables. Time one real corpus run per tool with `cProfile` and fix what the profile shows. Python 3.11 left the analyses' speed unchanged (27 Nov, 20 sweep recipes, 629 → 615 s): their time is in PyTorch, spaCy, numpy/pandas and Java. One sweep's timings are not a benchmark: CoreNLP alone varied by -38 to +73 % between two sweeps.
 
-Finding 1 is where the opening time goes: a GUI such as Style analysis took an estimated half a minute to open on Windows (29 s of it libraries). The 4.6 s every GUI paid for pandas, the blocking alerts, the fixed sleeps and the network checks on the main thread are fixed for 1.6.50 (`spike/1.6.50-startup`).
-
-### 6.2 Heavy libraries are imported when the GUI opens
-
-Each `*_util.py` starts with `install_all_Python_packages(...)`, which **imports** every listed package to test that it is installed, and then with module-level imports of the same libraries. A GUI therefore loads everything any of its options might use before it draws. Since #1704 stopped the Stanza model check, this is most of what is left: `import Stanza_functions_util` takes 18.5 s and `import statistics_txt_util` 21.3 s.
-
-Libraries alone, fresh process (seconds): `sentence_transformers` 39.5 · `summarizer` 25.2 · `spacy_langdetect` 23.6 · `tensorflow` 21.0 · `stanza` 16.8 · `contextualSpellCheck` 15.0 · `spacy` 14.6 · `seaborn` 11.4 · `transformers` 9.4 · `textblob` 8.2 · `pyLDAvis` 8.1 · `textstat` 7.5 · `nltk` 7.4 · `sklearn` 5.6 · `gensim` 5.2 · `folium` 3.6 · `openpyxl` 3.4 · `pandas` 3.1–3.5.
-
-Library import cost per GUI (all its libraries together, one process; excludes the Suite's own code):
-
-| Cost | GUIs |
-|---|---|
-| 3–4 s (23) | menu, welcome, NLP_setup_IO, NLP_setup_external_software, DB_SQL, SRL, corpus_profiler, data_manipulation, file_checker_converter_cleaner, file_handler_ALL, file_manager, file_matcher, file_merger, file_search_ALL, file_splitter, html_annotator, knowledge_graphs, narrative_analysis_ALL, nominalization, sample_corpus, semantic_analysis_ALL, sentiments_emotions_ALL, statistics_txt |
-| 10–18 s (11) | GIS_symbolic 9.9, GIS_distance 10.6, charts_Excel 10.9, data_visualization 10.9, statistics_csv 10.9, GIS_Google_Earth 11.2, wordclouds 12.8, word2vec 13.2, CoNLL_table_analyzer 13.7, semantic_aggregation 13.7, NGrams_CoOccurrences 17.5 |
-| 22–40 s (21) | file_classifier 22.5, sentiment_analysis 22.9, file_checker_pre_processing_pipeline 25.3, topic_modeling 25.4, file_search_byWord 25.5, corpus_checker_PCACE_data 25.9, shape_of_stories 25.9, NER 28.8, SVO 28.9, semantic_analysis 29.1, style_analysis 29.1, syntactic_analysis_ALL 29.1, html_annotator_gender 29.2, sentence_analysis 30.2, coreference 32.0, parsers_annotators 32.0, DB_PCACE_data_validation 33.2, NLP_setup_package_language 33.2, file_spell_checker 38.2, DB_PCACE_data_analysis 38.8, GIS 39.8 |
-
-The GUIs in the first row already import their logic inside `run()`; they pay the cost at RUN instead, which is the right place.
-
-**Fix, in this order.**
-1. **Done for the `*_main.py` files on `spike/1.6.51-backlog`** (54 imports moved; Mac, all GUIs warm: 239 → 126 s). Left: the four GUIs that need the module to build their window (`DB_PCACE_data_analysis_main` and `DB_PCACE_data_validation_main` use `Stanza_util`, `GIS_main` uses `GIS_pipeline_util`, `wordclouds_main` uses `wordclouds_util` at module level), and the heavy imports inside the shared `_util` modules themselves.
-2. In each `X_main.py`, import `X_util` inside `run()` where it is not needed to build the window (the pattern the fast GUIs already follow).
-
-### 6.9 The analyses themselves (not profiled)
-
-Read from the code only: 96 `iterrows()` / row-append patterns in 29 files, most in `DB_PCACE_data_analysis_util` (35), `charts_util` (13) and `corpus_profiler_util` (6). These grow quadratically on large tables. Do not rewrite them blind: time one real corpus run per tool (`python -X importtime` is no help here; use `cProfile`) and fix what the profile shows.
-
-### 6.10 Order of work
-
-1. §6.2, module by module, each with a `tests/gui_smoke.py` run.
-2. Re-measure with `tests/startup_bench.py`, on Windows and on a Mac, on the zip build. Add a CI check that `import GUI_util` under the test stubs does not import pandas or requests, so the gain is not lost.
-
-### 6.11 Re-measured on Python 3.11 (27 Nov 2026)
-
-`tests/startup_bench.py` on the published Mac zips, Apple M2 (8 GB): 1.6.46 (CPython 3.10.15) against 1.6.47 (CPython 3.11.14), each a fresh unzip, three runs per item in a fresh process, the two releases taking turns. "Warm" is the median of runs 2–3; "first" is run 1, a student's first open after unzipping. Raw data: `~/Documents/NLP_output/bench/startup_1.6.46_vs_1.6.47.json` (rebuild the tables with `startup_bench.py report`).
-
-| | 1.6.46 warm | 1.6.47 warm | 1.6.47 / 1.6.46 |
-|---|---|---|---|
-| `python -c pass` | 0.02 s | 0.01 s | 0.50 |
-| `import GUI_util` | 0.88 s | 0.77 s | 0.88 |
-| All 55 GUIs opened, total | 213.4 s | 212.5 s | 1.00 |
-| Light GUIs (about 1 s: file tools, setup GUIs, the menu) | | | mostly 0.66–0.86 (html_annotator 1.17) |
-| Heavy GUIs (5–13 s: style, syntactic, topic modeling, SVO, spell checker, PC-ACE) | | | 0.79 (word2vec) – 1.14 |
-| The 26 heavy libraries alone, total | 32.1 s | 33.7 s | 1.05 |
-
-**What it says.** Python 3.11 made the interpreter and the Suite's own code faster, so most light GUIs open 15–35 % sooner. Heavy GUIs did not, on the whole, get faster, because their time is library import, and the library versions 3.11 brought are a little slower to import: BERTopic 8.6 → 9.7 s, sentence-transformers 4.7 → 5.3 s, Stanza 1.2 → 1.5 s, NLTK 1.1 → 1.3 s (transformers 5 halved, 0.95 → 0.49 s). Overall opening time is unchanged; §6.2–6.3 (import heavy libraries at RUN, not at open) is still the lever.
-
-**The first open after unzipping is the slow one.** Run 1 of each library on a fresh unzip, against warm: BERTopic 40 s (9.7), spaCy 21–26 s (1.2–1.4), scikit-learn 19 s (0.9), seaborn 16 s (1.2), sentence-transformers 13–15 s (5), pandas 13 s (0.3). The same in both releases, and the zip ships its `.pyc` files (22,940 of 23,306 in `site-packages`), so it is not compilation; most likely macOS checking each library file the first time it is loaded. A student pays it once per library, on whichever GUI first imports it: up to about a minute on the first open of a heavy GUI. Not measured on Windows (Defender scans first loads too). A possible fix: after an install or update, import the heavy libraries once in a background process while the welcome screen shows.
-
-**The analyses themselves: no change.** 20 Python-heavy tool-sweep recipes (one or two per family) plus `parser_CoreNLP` as a control, on the same two zips, the releases alternating per recipe, 3 rounds with the first-run order swapped (median of 3; `~/Documents/NLP_output/bench/sweep_interleaved.json`, the script beside it). The 20 together: 629 s on 1.6.46, 615 s on 1.6.47 (0.98). Faster by 10–21 %: SVO with spaCy (0.79), Character Emotion Arcs (0.82), NER with Stanza (0.86), the profiler's characters (0.88), BERTopic and word2vec BERT (0.89). Slower: fastcoref (1.10), BERT sentiment (1.05), the HTML dictionary annotator (1.04); the rest within ±5 %. The CoreNLP control, which Python cannot affect, came out at 0.76 and ranged 44–90 s within a release: differences under about 15 % on one tool are noise. Why so little: 3.11's speed-up is in running pure-Python bytecode, and these tools spend their time in PyTorch, spaCy's compiled code, numpy/pandas/scikit-learn and Java; 3.11 also brought newer libraries (transformers 5, numpy 2.4, scikit-learn 1.9), which the comparison cannot separate from the Python change. Two single full sweeps (1.6.46 and 1.6.47 on 27 Nov, `tool_sweep/1.6.46-rerun`, `tool_sweep/1.6.47`) differed by -38 to +73 % on CoreNLP tools alone, so a single sweep's timings are not a benchmark; `compare`'s SLOWER list is for review only, as it says.
-
-**Compared with §6.2–6.3 (Windows, 9 Nov):** `import GUI_util` is 0.8 s here, not 4.6 s, and the heaviest GUI 13 s, not 30–40 s. Part of that is the Mac, part the work since (1.6.44 moved `requests`, #1704 the Stanza model check). Re-measure on Windows before ranking §6.2's fixes again.
-
-## 7. UI overhaul: findings (10 Nov 2026)
+## 6. UI overhaul
 
 **Decision so far:** stay with CustomTkinter (CTk). A TypeScript front end would mean rewriting 55 GUIs and the way they start each other; CTk keeps every `run()` as it is.
 
 **How it was looked at:** each `*_main.py` built under real Tk on a Mac (macOS, 1470×956 logical screen, the NLP310 env, `config/` seeded from `lib/config_defaults`), screenshotted, and its widgets walked: the `gui_layout_gate.py` method, plus the screenshot step of `tests/gui_gallery.py` from the CTk branch, adapted to `roberto`. All 55 GUIs, Windows not looked at. Counts are from `grep` over `src/`.
 
-### 7.1 Where the migration stands
+### 6.1 Where the migration stands
 
 - **A CTk migration was mostly built in July and never merged.** Branch `ctk/phase1-grid` on the coralynnkc fork (last commit 23 Jul): `GUI_theme_util.py` (theme, widget factories, tooltips; 880 lines), `ctk_bundle_util.py` (the `CTkImage` fix for the bundled Python), `nlp_suite_theme.json`, `tests/ctk_bundle_smoke.py`, `tests/gui_gallery.py`, and Phases 2–3 (all GUIs converted, PRs #7–#20 on the fork). It is 49 commits ahead and 196 behind `roberto`, and 64 files conflict, mostly because v1.6.40 reformatted `src/`. Only the grid half of Phase 1 (`placeWidget` → grid) reached `roberto`.
 - **On `roberto` only the menu's tool browser is CTk.** Everything else is plain Tk: 326 `tk.Label`, 321 `tk.Checkbutton`, 273 `tk.Button`, 214 `tk.OptionMenu`, 136 `tk.Entry`, 58 `ttk.Combobox`, 9 `tk.Scale`. 171 raw `.place()` calls bypass the layout helper.
 - 9 GUIs opt out of the grid layout (`GUI_IO_util.GRID_OPT_OUT`): 7 on all platforms, `charts_Excel` and `file_manager` on Mac only.
-- The branch's plan is `docs/CustomTkinter-Migration-Plan.md` on `ctk/phase1-grid` (deleted from `roberto`). Its Windows bundle smoke test (§12.1 there) was never run.
+- The branch's plan is `docs/CustomTkinter-Migration-Plan.md` on `ctk/phase1-grid` (deleted from `roberto`). Its Windows bundle smoke test (its §12.1) was never run.
 
-### 7.2 What the screenshots show
+### 6.2 What the screenshots show
 
 Most of these are about content and chrome, not the widget toolkit; CTk alone fixes only the last few.
 
@@ -226,52 +146,46 @@ Most of these are about content and chrome, not the widget toolkit; CTk alone fi
 | 14 | The menu mixes the CTk tool browser with the Tk header and footer; its footer still has RUN beside the browser's own Open button | `NLP_menu_main` |
 | 15 | Old-style Tk sliders (`tk.Scale`) | Setup package & language, Semantic analysis (WSI) |
 
-### 7.3 Bugs found along the way
+### 6.3 Proposed order (its own releases)
 
-- Not bugs: `NLP_setup_IO_main` refuses to run on its own (by design); `data_manipulation`, the menu and the setup GUIs build their window only under `__main__`.
+0. **Settings files (decided 2 Dec, not started):** `reminders.csv` mixes the reminder texts, which the code owns, with the user's on/off choice, which the updater must keep, so a changed text never reaches an existing install and every title can exist twice (1.6.50 only made the copies agree). Keep the texts in code or `lib/`, and the user's choices in a small key-value file (title → on/off); move the `config/` CSVs to the same key-value format. Do it with the toolkit work, not before: today's CSVs are read byte-identically without pandas (1.6.50).
 
-### 7.4 Proposed order (its own releases)
-
-0. **Settings files (decided 2 Dec, not started):** `reminders.csv` mixes the reminder texts, which the code owns, with the user's on/off choice, which the updater must keep, so a changed text never reaches an existing install and every title can exist twice (§5.1 #16 only made the copies agree). Keep the texts in code or `lib/`, and the user's choices in a small key-value file (title → on/off); move the `config/` CSVs to the same key-value format. Do it with the toolkit work, not before: today's CSVs are read byte-identically without pandas (1.6.50).
-
-1. **Content and chrome first, no new toolkit** (11.2 #1–9, #11; decisions for Roberto): cut the welcome block to one line or nothing; replace the HELP column with an ⓘ beside each label that shows the same text; label or icon the four I/O buttons; show the chart row only in GUIs that chart; say why RUN is disabled next to RUN instead of in popups; shorter titles. Almost all of it lives in `GUI_util` and `GUI_IO_util`, so all 55 GUIs change at once.
+1. **Content and chrome first, no new toolkit** (6.2 #1–9, #11): cut the welcome block to one line or nothing; replace the HELP column with an ⓘ beside each label that shows the same text; label or icon the four I/O buttons; show the chart row only in GUIs that chart; say why RUN is disabled next to RUN instead of in popups; shorter titles. Almost all of it lives in `GUI_util` and `GUI_IO_util`, so all 55 GUIs change at once.
 2. **Bring the CTk groundwork over as new files** (no conflicts): `GUI_theme_util.py`, `ctk_bundle_util.py`, the theme JSON, `tests/ctk_bundle_smoke.py`. Run the bundle smoke test inside a built zip on Windows and on a Mac before anything uses it.
 3. **CTk chrome:** `GUI_top`, `GUI_bottom`, the help/tooltip and popup widgets through the factories. Every GUI gets the new look outside its own rows.
 4. **Per-GUI conversion in tranches**, re-running the branch's mechanical recipe on today's files instead of rebasing its 49 commits; use the branch commits as the reference for each GUI's quirks.
-5. **Fold the hubs into the menu** (11.2 #11) and hide what the zip cannot run (§5.1).
+5. **Fold the hubs into the menu** (6.2 #11).
 
 Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `roberto` since 1.6.43; unattended since 1.6.49, and run by the release-check workflow on Windows; the Mac runner cannot take screenshots, so on a Mac run it by hand).
 
-## 9. Open pull requests
+## 7. Open pull requests
 
-Reviewed 9 Nov 2026. The older PRs conflict only because v1.6.40 reformatted all of `src/` (PR #1687).
+| PR | What | State |
+|---|---|---|
+| #1682 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Correct (Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values). Conflicts only from the v1.6.40 ruff format. A shared structure: its own release, with "re-parse spaCy tables" in the CHANGELOG |
+| #1683 | Gender dictionary looks up only PERSON tokens | To close (decided 3 Dec): it calls `Stanford_CoreNLP_util.CoreNLP_annotate` whatever parser is configured (so the option needs Java), returns `''` with no message when no NER csv comes back, and once "Will" is a PERSON anywhere every "will" is tagged. Redesign: take the NER column of the configured parser's CoNLL table and tag only the tokens that are PERSON where they occur |
 
-"Tests" = the PR's own new tests, run on Windows in the NLP env on 9 Nov.
+## 8. Open issues
 
-| PR | Opened | What | Merge | Tests | Release | Review |
-|---|---|---|---|---|---|---|
-| #1682 | 10-16 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Conflict: ruff only, mechanical | 2 pass | Later (shared structure) | Correct: Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values. Shared structure, so not in a release about the updater. spaCy tables already on disk stay 0-based: say "re-parse" in the CHANGELOG |
-| #1683 | 10-16 | Gender dictionary looks up only PERSON tokens | Conflict: ruff only | 5 pass | No | **Needs changes:** hardcodes `Stanford_CoreNLP_util.CoreNLP_annotate` whatever parser is configured (so the option now needs Java); returns `''` with no message when no NER csv comes back; once "Will" is a PERSON anywhere, every "will" is tagged |
+126 open on 3 Dec 2026.
 
-All 2026 PRs are by coralynnkc and target `roberto`.
+### 8.1 Since 2025
 
-## 10. Recent issues (2025–2026)
-
-"Retest": a later release says it fixed this or something close. Rerun on v1.6.42 and close if it's gone. All of these were still open on 18 Nov.
+"Retest": a later release may have fixed it; rerun on the latest release and close if it is gone.
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors don't depend on the corpus. Affects a homework question. Decide: keep, document, or encode in context |
-| 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location. Also matters for the self-updater's `_update` folder |
-| 1619 | Selecting a new input file/directory (pdf converter) | Retest | Screenshots show Release 5.3.1 (2025): retest the CANCEL path on 1.6.49 first |
-| 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor (§6); reporter asked for OS and screenshot (1 Dec) |
+| 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Keep, document, or encode in context |
+| 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location; the self-updater's staging folder hits it too (11) |
+| 1619 | Selecting a new input file/directory (pdf converter) | Retest | Screenshots show Release 5.3.1 (2025): retest the CANCEL path |
+| 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
-| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Wider than reported (3 Dec): `GIS_pipeline` takes the group, icon, name, scale, colour, bold and italic lists and uses none of them; `GIS_geocode_util` draws every place with a red pushpin. Implement the styling in the kml writer, or grey the options out until then: a decision |
+| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Closes with the Google Earth removal (4.1) |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
-| 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Retest | Colormap Subject / Verb / Object (no values) on an SVO Stanza table works on the 1.6.50 rc (3 Dec, 5789 × 3429); 1.6.48 fixed the search-value parsing. The report used a PC-ACE SVO table: ask for it, or close |
+| 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Retest | Works on an SVO Stanza table on the 1.6.50 rc (3 Dec); the report used a PC-ACE SVO table: ask for it, or close |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
-| 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the WSI crash, not the output format |
+| 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the crash, not the output format |
 | 1573 | Normalize punctuation frequencies | Enhancement | |
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
 | 1564 | Search words by document: chart and word label | Enhancement | 4 comments |
@@ -279,49 +193,19 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 | 1560 | Bubble chart problem (Mac M2) | Bug | |
 | 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Bug | |
 
-## 11. The 2021–2024 backlog
+### 8.2 The 2021–2024 backlog
 
-229 issues, #44 to #1551. 164 have no comments. 119 were opened by `Emory-NLP` (Roberto's own notes).
+107 open, #44 to #1551: 101 are Roberto's own notes (`Emory-NLP`); 65 are labelled enhancement, 3 help wanted, 39 unlabelled. Every student bug report from those years was closed as stale on 2–3 Dec (121 issues), with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Left: Roberto's notes. Keep the few still wanted (in 8.1 or under a `wishlist` label) and close the rest; his call.
 
-| Labels | Count |
-|---|---|
-| none | 118 |
-| enhancement | 65 |
-| bug | 22 |
-| bug + student-bug | 20 |
-| help wanted | 3 |
-| OS X + bug | 1 |
+## 9. Tech debt
 
-Since then the code has had a full RUN-button rewrite (v1.6.2), a chart-engine rewrite (v1.6.3) and a format pass (v1.6.40). Many of these reports describe code that no longer exists.
+Measured 18 Nov 2026 over `src/` (223 files).
 
-**Done 2 Dec:** the 43 open bug reports were closed as stale, with a comment asking to reopen with steps if it still happens on v1.6.49. **Left:** the 65 enhancements and 118 unlabelled notes; keep the few still wanted (in §10 or a `wishlist` label) and close the rest.
+- **Silent failures:** no bare `except:` is left (1.6.51), but many handlers are `pass` or a `print`. On user-facing paths, catch the specific exception and report it with `messagebox`. Worst files in July: `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`. Do these first.
+- **Tests:** no multi-column chart regression test for `charts_util` (the v1.6.4 "by Document" grouped-bar fix has none).
+- **Hygiene:** 496 unused variables (F841); about 900 `print()` calls (move to `logging` over time). Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 
-## 12. Tech debt
-
-Re-measured 18 Nov 2026 over `src/` (223 files). The 16 Jul figures are in brackets.
-
-### 12.3 Silent failures
-
-No bare `except:` is left (185 became `except Exception:` on `spike/1.6.51-backlog`; none guarded a `sys.exit` or an import). What is left is what they hide: many handlers are `pass` or a `print`. On user-facing paths, catch the specific exception and report it with `messagebox`. Worst files in July: `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
-
-### 12.6 Tests
-
-Coverage is 683 test functions in 67 files [3]. Gaps:
-- No **multi-column chart** regression test for `charts_util` (the v1.6.4 "by Document" grouped-bar fix has no test).
-
-### 12.7 Hygiene
-
-- Unused variables (F841): 496. Unused imports (F401): 1 [290]. Invalid escapes (W605): 0 [80].
-- Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
-- About 900 `print()` calls. Move to `logging` over time.
-
-**Order:** silent handlers on user paths first.
-
-## 13. Branches
-
-Head branches of merged PRs are deleted automatically (repo setting since 18 Nov 2026; the coralynnkc fork has it too). Left besides `roberto` and `current-stable`: `dictionary`, `remove_shortcut_prompt`, `taeeun`, `tony` (stale; their PRs are closed). Delete them (2 Dec: decided, not yet done).
-
-## 14. Requirements, release checks and settled decisions
+## 10. Release checks and settled decisions
 
 - **coreferee** is gone from `requirements.txt` (it pins `spacy<3.6` and broke the PyInstaller build). `fastcoref` replaces it. Don't re-add it. spaCy is unpinned.
 - **pygit2** is no longer a requirement (1.6.41): the source-checkout updater uses the `git` program. Don't re-add it.
@@ -329,7 +213,7 @@ Head branches of merged PRs are deleted automatically (repo setting since 18 Nov
 - **A release may delete files.** The self-updater installs the new release as a whole folder and carries over only `config/`, `reminders/` and files the user added (not in the old manifest); a release file the new release drops is left in `<folder>_previous` and goes with it. A dropped file the user had edited stays in that backup, which is then kept (`user_files` in `NLP_setup_self_update_util.py`).
 - **Pillow** is pinned to 13.0.0 (1.6.47). The old 10.4.0 pin was for a Tcl/Tk crash in `PIL.ImageTk`, which only the Google Earth icon preview still uses, inside a try/except. Don't add new `ImageTk` callers: use `GUI_util.tk_image_from_pil`.
 - **transformers** is `>=5.10` (1.6.47). Don't add a package that holds it below 5; `bert-extractive-summarizer` did, and was removed for it.
-- **CI Python:** 3.11 for tests and installers. The bundled `python-env` is CPython 3.11.18 from python-build-standalone `20261124` (1.6.49): Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows; the build fails if that changes (§3.3). The dev env `NLP311` (conda) has Tcl 8.6, so it cannot show Mac Tk 9 problems: use the zip's `python-env`.
+- **CI Python:** 3.11 for tests and installers. The bundled `python-env` is CPython 3.11.18 from python-build-standalone `20261124` (1.6.49): Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows; the build fails if that changes (3.3). The dev env `NLP311` (conda) has Tcl 8.6, so it cannot show Mac Tk 9 problems: use the zip's `python-env`.
 - **Mac runners:** `macos-15` since 2 Nov 2026 (`macos-14` retired). No Intel Mac build.
 - **`src/` is Ruff-formatted** (v1.6.40). PRs opened before that need a rebase, not a hand merge.
 - **Update order matters.** The in-app check reads `current-stable`'s `lib/release_version.txt`, which changes before the tag's zips finish building. The self-updater and the launch popup both wait until that version's zip is on the release page.
@@ -340,62 +224,62 @@ Head branches of merged PRs are deleted automatically (repo setting since 18 Nov
 - **The wiki is published from `docs/wiki/`** (one file per page, exact wiki names, plus `_Sidebar.md` and `_Footer.md`). `publish-wiki.yml` copies it over the wiki on every push to `roberto` that touches it, deleting pages that are not there, so edit `docs/wiki/`, never the wiki. On a PR to `roberto` it prints what would change without pushing. The wiki is not tied to releases: a page about a feature that has not shipped waits for the release before it is merged.
 - **`bundle_gate.py` sets `DO_NOT_TRACK=1`** for every program it runs, and ignores CustomTkinter's `application has been destroyed` traceback when it closes the menu (both were false alarms on 17 Nov). `lib/release_version.txt` must equal the tag (CI enforces it).
 
-## 15. The updater: known limits
+## 11. The updater: known limits
 
 - **Long paths:** staging is 17 characters deeper than the install; without Windows LongPathsEnabled the deep `node_modules` paths (#1653) fail to unpack. Fails safely with a message. Fix with #1653.
 - No resume of a broken download. Ctrl-C during the download leaves `_update` behind, which blocks updates for 24 h (the message says which folder to delete).
 - GitHub allows 60 unauthenticated API calls an hour per IP; on a shared campus network the exit-time release lookup can get 403. The fallback is the download page with the reason.
 - A release file the NLP Suite itself rewrites at run time would keep the backup every time; none is known.
 
-## 16. Outdated NLP tools and models (scan of 28 Nov 2026)
+## 12. Outdated NLP tools and models
 
-What each tool uses, whether it is still current, and what would replace it. Inventory from `requirements.txt`, model IDs hard-coded in `src/`, and the GUI menus. Replacements were checked with web searches on 28 Nov 2026 (search results only; the pages were not read in full); entries marked *judgment* were not checked. Lexicon and corpus-trained methods (VADER, NRC, hedonometer, MALLET, Word2Vec) are not state of the art on benchmarks but remain defensible in social-science work because they are interpretable: keep them. Every swap changes outputs, so add new options beside the old ones rather than replacing them, record the model ID in the output, and run `tests/tool_sweep.py` (§14).
+Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what would replace it. Inventory from `requirements.txt`, model IDs hard-coded in `src/`, and the GUI menus. Replacements were checked with web searches on 28 Nov 2026 (search results only; the pages were not read in full); entries marked *judgment* were not checked. Lexicon and corpus-trained methods (VADER, NRC, hedonometer, MALLET, Word2Vec) are not state of the art on benchmarks but remain defensible in social-science work because they are interpretable: keep them. Every swap changes outputs, so add new options beside the old ones rather than replacing them, record the model ID in the output, and run `tests/tool_sweep.py` (10).
 
-### 16.1 Proposed order
+### 12.1 Proposed order
 
 | # | Change | Where | Risk |
 |---|---|---|---|
-| 1 | Retire the `transformer-srl` / AllenNLP 3.8 env | `SRL_util.py`, `SRL_worker.py`, `setup_SRL.py`, `lib/SRL/` | High: no maintained drop-in (16.5) |
+| 1 | Retire the `transformer-srl` / AllenNLP 3.8 env | `SRL_util.py`, `SRL_worker.py`, `setup_SRL.py`, `lib/SRL/` | High: no maintained drop-in (12.5) |
 | 2 | One configurable embedding model instead of three hard-coded 2018–2021 ones | `semantic_similarity_util.py:56`, `topic_modeling_bert_util.py:82`, `BERT_util.py:227`; `bert-base-uncased` in `WSI_util.py:219`, `:244` | Medium: outputs change, download grows |
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
-| 4 | Maverick as a coreference option; fastcoref as default (ties to §5.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
+| 4 | Maverick as a coreference option; fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
 | 5 | GLiNER in place of the unimplemented IBM zshot NER option | `BERT_util.NER_tags_BERT()` sibling, `NER_main.py:489` | Low; check its transformers pin against `>=5.10` |
 | 6 | "Legacy" group in the sentiment menu (CoreNLP, Stanza, SentiWordNet, TextBlob) | `SA_algorithms` in `sentiment_analysis_main.py`, `sentiment_analysis_util.selected_algorithms()`, the group-name test at `sentiment_analysis_main.py:792` | Low |
 | 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |
 | 8 | Open English WordNet via `wn` (already a requirement) | 7 files import `nltk.corpus.wordnet`; SentiWordNet must stay on WordNet 3.0 | Low |
 | 9 | CoreNLP no longer the default parser | `NLP_setup_package_language_main.py`; first give OpenIE, enhanced dependencies and clauses a non-CoreNLP path | High |
 
-### 16.2 Parsers
+### 12.2 Parsers
 
 - **Stanford CoreNLP** (repo mentions 4.2.0 and 4.6.0): pre-transformer models; still released (4.5.9 / 4.5.10 in 2025), mostly maintenance ([releases](https://github.com/stanfordnlp/CoreNLP/releases)). Keep as an option.
 - **Stanza** (`>=1.12.2`): current and maintained ([release history](https://stanfordnlp.github.io/stanza/release_history.html)). Keep as default.
 - **spaCy `en_core_web_sm`** (18 call sites): lowest-accuracy English model. Route all loads through one `spaCy_util` loader with a sm/trf choice in setup; `en_core_web_trf` is already used in 2 places.
 
-### 16.3 NER and coreference
+### 12.3 NER and coreference
 
 - **NER, `djagatiya/ner-roberta-base-ontonotesv5-englishv4`:** adequate RoBERTa-base fine-tune (*judgment*). Add [GLiNER](https://github.com/urchade/GLiNER) for user-named entity types; a fork, [neuml/gliner](https://github.com/neuml/gliner), exists to relax its transformers pin.
 - **Coreference:** CoreNLP (about 2016, pronouns only) and Stanza are the menu's first options; fastcoref ("BERT") also clusters nominal mentions. [Maverick](https://aclanthology.org/2024.acl-long.722) (ACL 2024, `pip install maverick-coref`) reports state of the art on CoNLL-2012 at much lower memory and time; a mirror lists its licence as CC BY-NC 4.0 ([libraries.io](https://libraries.io/pypi/maverick-coref)): confirm on the official repo before shipping. It fits as a second backend in `coreference_neural_util.py` under the same `(corefed_files, errorFound)` contract.
 
-### 16.4 Sentiment and emotion
+### 12.4 Sentiment and emotion
 
 - **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, a poor fit for narrative text. The multilingual one is the hard-coded default in `BERT_util.sentiment_main()`.
 - **Obsolete for accuracy:** CoreNLP sentiment (RNTN, 2013), Stanza sentiment, SentiWordNet 3.0, TextBlob/Pattern. Move to "Legacy".
 - **ANEW** (`lib/sentimentLib/EnglishANEW.csv`, 1999, about 1,000 words): Warriner et al. 2013 (about 14k words) or NRC VAD have the same valence/arousal/dominance columns (*judgment*).
 - **Keep:** VADER, hedonometer (also feeds Shape of Stories), NRC EmoLex.
 
-### 16.5 SRL, SVO, OpenIE
+### 12.5 SRL, SVO, OpenIE
 
 - **SRL:** [transformer-srl](https://github.com/riccorl/transformer-srl) (BERT-base, Shi & Lin 2019) on AllenNLP 1.2 / torch 1.7 / Python 3.8; AllenNLP was archived in 2022. The search found no maintained, pip-installable English PropBank SRL with pretrained models; research continues ([2025 survey](https://arxiv.org/html/2502.08660)). Options: keep it frozen and isolated; re-host the checkpoint on current torch/transformers without AllenNLP (*judgment*, unverified); or LLM extraction (open question: acceptable for an offline, reproducible research tool?). Any replacement must write the CSV columns `SRL_util` already produces, so `SRL_main`, `SVO_main`, `semantic_analysis_main` and `corpus_profiler_util` keep working.
 - **OpenIE via CoreNLP** (2015, `SVO_main.py:441`): outdated; neural OpenIE or LLM triples (*judgment*).
 - **SVO by dependency rules:** sound; improves with the parser.
 
-### 16.6 Embeddings and topics
+### 12.6 Embeddings and topics
 
 - `all-MiniLM-L6-v2`, `all-distilroberta-v1` (2021), `bert-base-uncased` (2018) are dated. 2026 blog rankings name Qwen3-Embedding-0.6B and EmbeddingGemma-300m as strong small models and bge-small-en-v1.5 as the smallest ([supermemory](https://supermemory.ai/blog/best-open-source-embedding-models-benchmarked-and-ranked/), [app-lab](https://app-lab.ai/blog/choose-embedding-model-2026/)); confirm on the MTEB leaderboard and check licences (EmbeddingGemma uses Gemma terms, *judgment*).
 - **Keep:** Gensim Word2Vec, BERTopic (swap its embedder), MALLET; Gensim LDA as the no-Java fallback.
-- MALLET: Setup external software links to mallet.cs.umass.edu, whose newest download is 2.0.8 (2016). The project lives on GitHub (`mimno/Mallet`), 2.1.1 of 4 Aug 2026. Try 2.1.1 with the topic-modeling recipes before pointing the link there (checked 3 Dec; the Google Earth Pro link still lands on its download page).
+- MALLET: Setup external software links to mallet.cs.umass.edu, whose newest download is 2.0.8 (2016). The project lives on GitHub (`mimno/Mallet`), 2.1.1 of 4 Aug 2026. Try 2.1.1 with the topic-modeling recipes before pointing the link there (checked 3 Dec).
 
-### 16.7 Knowledge graphs, lexicons, utilities
+### 12.7 Knowledge graphs, lexicons, utilities
 
 - **DBpedia Spotlight** (`knowledge_graphs_DBpedia_util.py:34`, a public http endpoint) and **YAGO**: aging; Wikidata is the natural fourth target (*judgment*).
 - **WordNet** through NLTK is Princeton 3.0; Open English WordNet through `wn`. Wrap access in one helper first: the APIs differ.

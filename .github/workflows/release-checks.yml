@@ -282,7 +282,7 @@ jobs:
           path: sweep-compare.txt
           retention-days: 30
 
-  # The self-updater (docs/future-work.md §14): the baseline's own updater installs the candidate.
+  # The self-updater (docs/future-work.md, Release checks): the baseline's own updater installs the candidate.
   self-update:
     needs: build
     timeout-minutes: 120

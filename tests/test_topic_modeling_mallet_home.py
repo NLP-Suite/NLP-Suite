@@ -1,4 +1,4 @@
-"""MALLET_HOME is set from Setup's MALLET folder without popups (docs/future-work.md §5.2)."""
+"""MALLET_HOME is set from Setup's MALLET folder without popups."""
 
 import os
 

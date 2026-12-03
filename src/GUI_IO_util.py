@@ -1257,7 +1257,7 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
         button.place(x=5, y=screen_height - 35)
 
         # the countdown is the timeout given; it used to run timeout/500 s (timeout/1500 s for "Started/Finished
-        # running") while showing timeout/1000 (docs/future-work.md §6.4)
+        # running") while showing timeout/1000
         seconds = max(1, round(timeout / 1000))
 
         countdownLabel1 = tk.Label(
@@ -1383,7 +1383,7 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
 
     if buttonType == "OK":
         # An OK alert only informs: show it and return, so the analysis starts (or the outputs open) at once
-        # instead of after the countdown (docs/future-work.md §6.4). It closes itself, or with OK, whenever the
+        # instead of after the countdown. It closes itself, or with OK, whenever the
         # event loop runs; while an analysis keeps the loop busy it stays on screen. Questions still wait.
         top_message.update()
         return yes_no_button

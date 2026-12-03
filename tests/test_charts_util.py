@@ -39,7 +39,7 @@ SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 
 
 def _with_mocked_modules(fn, namespace):
-    """The GUIs import their util modules inside the function that uses them (docs/future-work.md §6.2), so a
+    """The GUIs import their util modules inside the function that uses them, so a
     mock handed in through the namespace must also be what `import X` finds in sys.modules while fn runs."""
     import functools
     import sys
@@ -320,7 +320,7 @@ def test_parse_rgb_rejects_what_is_not_a_colour(value):
         _function("charts_util.py", "parse_rgb", {"re": re})(value)
 
 
-# ---- §12.6: an empty table reaches the chart code (empty word-class lists, a tool that found nothing) --------
+# ---- An empty table reaches the chart code (empty word-class lists, a tool that found nothing) --------
 
 
 def _visualize_chart_namespace(pd):

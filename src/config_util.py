@@ -164,7 +164,7 @@ def write_external_software_config_file(
 def _first_csv_row(filename):
     """The first data row of a csv file, as pandas read it (on_bad_lines="skip"): a row with more fields
     than the header is skipped, a short one padded. Read with the csv module so that opening a GUI does
-    not import pandas (docs/future-work.md §6.3). Raises ValueError when there is no data row."""
+    not import pandas. Raises ValueError when there is no data row."""
     with open(filename, newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         header = next(reader, None)
@@ -184,7 +184,7 @@ def _config_value(row, i):
 
 
 # A tool reads the parser config many times while its window is built (52 calls in 28 files); with no config
-# file each read warned again, 3 to 5 times per window (docs/future-work.md §5.3). Warn once per process, and not
+# file each read warned again, 3 to 5 times per window. Warn once per process, and not
 # in the Parser & language setup GUI itself, which shows its own message.
 _missing_package_config_warned = False
 _SETUP_PACKAGE_GUI = "NLP_setup_package_language_main.py"

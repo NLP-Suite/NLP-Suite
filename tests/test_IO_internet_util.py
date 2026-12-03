@@ -620,7 +620,7 @@ class _Resp:
 
 
 def test_release_check_asks_github_once_per_session(monkeypatch):
-    # every window used to ask GitHub before it could be used (docs/future-work.md §6.6); the first answer is
+    # every window used to ask GitHub before it could be used; the first answer is
     # kept in the environment, which the windows the menu starts inherit
     import IO_internet_util
 
@@ -648,7 +648,7 @@ def test_release_check_failure_is_not_remembered(monkeypatch):
 
 
 def test_wait_for_server_returns_as_soon_as_the_port_answers():
-    # CoreNLP used to be given a fixed 5 s to start (docs/future-work.md §6.5): often too long, sometimes too short
+    # CoreNLP used to be given a fixed 5 s to start: often too long, sometimes too short
     import socket
 
     import IO_internet_util

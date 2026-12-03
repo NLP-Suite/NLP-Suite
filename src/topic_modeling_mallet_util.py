@@ -96,7 +96,7 @@ def set_MALLET_HOME(MALLETDir):
     """Point MALLET_HOME at the MALLET folder chosen in Setup, for this run. Returns True if it changed.
 
     There is nothing for the user to do, so the console says it; three popups used to, two of them calling it
-    a "TEMPORARY FIX" (docs/future-work.md §5.2).
+    a "TEMPORARY FIX".
     """
     previous = os.environ.get("MALLET_HOME", "")
     if previous.replace("\\", "/").lower() == MALLETDir.replace("\\", "/").lower():

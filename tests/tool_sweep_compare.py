@@ -10,7 +10,7 @@ classified for a person to review: identical, numbers that moved (with the large
 changed, rows or columns that changed. Only regressions make `compare` fail; content changes are listed,
 because a new library version (transformers in 1.6.46) moves model scores on purpose.
 
-NOISE lists what is known to differ from one run to the next of the same code (docs/future-work.md §14).
+NOISE lists what is known to differ from one run to the next of the same code (docs/future-work.md, Release checks).
 """
 
 import csv

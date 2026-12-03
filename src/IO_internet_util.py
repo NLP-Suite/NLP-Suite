@@ -48,7 +48,7 @@ def fetch_GitHub_release_version():
     """The newest release on GitHub ('1.6.50'), or '0.0.0' when it cannot be checked. No Tk: safe on a thread.
 
     Asked once per session: every window used to ask GitHub before it could be used, up to about 30 s on a
-    blocked network (docs/future-work.md §6.6). The answer is kept in the environment, which the windows the
+    blocked network. The answer is kept in the environment, which the windows the
     menu starts inherit. A failure is not kept, so the next window tries again.
     """
     cached = os.environ.get(GITHUB_RELEASE_ENV, "").strip()
@@ -58,7 +58,7 @@ def fetch_GitHub_release_version():
     if not internet_on():
         print("NLP Suite version check: no internet connection; the latest release on GitHub was not checked.")  # noqa: T201 (quiet by design)
         return "0.0.0"
-    # requests is imported here, not at the top: importing it costs about 1.3 s (docs/future-work.md §6.3)
+    # requests is imported here, not at the top: importing it costs about 1.3 s
     import requests
 
     # a single transient blip (DNS hiccup, momentary SSL, slow IPv6->IPv4 fallback) must not nag the user:
@@ -84,7 +84,7 @@ def fetch_GitHub_release_version():
 def wait_for_server(port, process=None, timeout=60):
     """Wait until a local server (the CoreNLP server: port 9000) accepts connections. True if it does.
 
-    Replaces a fixed time.sleep(5) (docs/future-work.md §6.5): the server is often ready sooner, and on a
+    Replaces a fixed time.sleep(5): the server is often ready sooner, and on a
     slow machine sometimes not after 5 s. Stops early, returning False, when process (the server's Popen)
     has exited, and after timeout seconds.
     """

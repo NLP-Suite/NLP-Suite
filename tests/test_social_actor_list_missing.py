@@ -1,7 +1,6 @@
 """A missing lib/wordLists/social-actor-list.csv stops the tool with a message, not the whole GUI.
 
-file_classifier_NER_util and file_find_non_related_documents_util called sys.exit() there, which closed the GUI
-(docs/future-work.md §5.2), and with sys.stdout still redirected into the tool's output file.
+file_classifier_NER_util and file_find_non_related_documents_util called sys.exit() there, which closed the GUI, and with sys.stdout still redirected into the tool's output file.
 """
 
 import importlib

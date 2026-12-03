@@ -1,4 +1,4 @@
-"""Self-updater check, without clicking (docs/future-work.md §14), for a release that is not published yet.
+"""Self-updater check, without clicking (docs/future-work.md, Release checks), for a release that is not published yet.
 
     python self_update_check.py <old release zip> <candidate zip> <work dir>
 

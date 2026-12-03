@@ -99,7 +99,7 @@ def external_software_choices(downloaded=None):
     """The software Setup external software offers to download or install.
 
     Java is left out in the downloaded NLP Suite, which brings its own (the 'jre' folder) and uses it whatever
-    is installed on the machine (docs/future-work.md §5.1 #3).
+    is installed on the machine.
     """
     choices = ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"]
     if downloaded is None:
@@ -167,7 +167,7 @@ def missing_python_modules(modules_to_try, _find=_find_top_level):
     """The packages to install for the modules in modules_to_try that are not installed.
 
     Looks the modules up without importing them: importing every package a GUI might use, only to check
-    it is there, cost seconds each time a GUI opened (docs/future-work.md §6.2). A package that is
+    it is there, cost seconds each time a GUI opened. A package that is
     installed but broken now fails where it is first used, with its own error.
     """
     missing = []

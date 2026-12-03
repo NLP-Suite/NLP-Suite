@@ -526,7 +526,7 @@ def display_release():
             "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannnot be retrieved and is displayed as 0.0.0.",
         )
     # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
-    # about 30 s, docs/future-work.md §6.6). The thread touches no Tk; the main thread picks up its answer.
+    # about 30 s). The thread touches no Tk; the main thread picks up its answer.
     answer = {}
 
     def ask_GitHub():
@@ -2142,7 +2142,7 @@ def watch_video(videos_lookup, scriptName):
         if not IO_internet_util.check_internet_availability_warning(scriptName):
             return
         # open the browser directly: fetching the whole page first, only to test that it exists, had no
-        # timeout and hung the window on a stalled connection (docs/future-work.md §6.6); the browser
+        # timeout and hung the window on a stalled connection; the browser
         # reports a missing page or a dead connection itself
         import webbrowser
 

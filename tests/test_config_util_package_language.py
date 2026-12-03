@@ -1,4 +1,4 @@
-"""The parser & language config is read with the csv module, as pandas read it (docs/future-work.md §6.3).
+"""The parser & language config is read with the csv module, as pandas read it.
 
 Every GUI reads NLP_default_package_language_config.csv when it opens; importing pandas only for that
 one row cost about a second per window.
@@ -86,7 +86,7 @@ def test_reads_what_pandas_read(config_util, tmp_path, case):
 
 
 def test_missing_config_warns_once_per_process(config_util, monkeypatch):
-    """With no config file a window read it 3 to 5 times and warned each time (docs/future-work.md §5.3)."""
+    """With no config file a window read it 3 to 5 times and warned each time."""
     monkeypatch.setattr(config_util.sys, "argv", ["style_analysis_main.py"])
     for _ in range(4):
         assert config_util.read_NLP_package_language_config()[0] is True

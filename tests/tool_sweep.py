@@ -28,7 +28,7 @@ USAGE
 it). `compare` lists a recipe as SLOWER when it took 1.5x as long and 10 s more (for review: timings depend
 on the machine's load). `run` can also take a source checkout (a folder with src/ and lib/ and no python-env): it then uses this
 Python. --only and --skip take recipe names or fnmatch patterns (e.g. 'sentiment_*'). `compare` exits 1 when
-the candidate lost something the baseline had (docs/future-work.md §14 lists the known noise).
+the candidate lost something the baseline had (docs/future-work.md, Release checks, lists the known noise).
 NLP_SILENT=1 and DO_NOT_TRACK=1 are set for you. Outputs: <sweep dir>/<recipe>/, logs/, report.jsonl, report.md.
 """
 
