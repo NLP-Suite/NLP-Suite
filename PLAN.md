@@ -33,14 +33,17 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 ## 1.6.52: dependencies and models
 
-- **pandas 3** (3.2): the deprecation warnings on 2.3 first, then the pin; then **folium 1** and **ipython 9**. Each its own commit, the sweep on the set.
-- **Models** (12.1): one configurable embedding model (2); fastcoref: decide between making it the neural coreference default (4) and dropping it (unmaintained since 2023, patched to load on transformers 5, and with datasets and pyarrow 110 MB of the zip; Stanza coreference is the default since 1.6.51); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
+- **pandas 3** (3.2): the deprecation warnings on 2.3 first, then the pin; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
+- **Models** (12.1): one configurable embedding model (2); fastcoref **kept and brought in house** (Cora, 3 Dec): vendor its inference code (MIT, ~2,100 lines) as `src/fastcoref_vendored/`, replace the `datasets.Dataset` it builds batches with by plain lists, drop the training code, the transformers-5 patch and the `fastcoref` requirement; with it `datasets`, `pyarrow`, `dill`, `multiprocess` and `xxhash` leave the zip (110 MB unpacked). Test: same clusters as fastcoref 2.1.6 on the sweep articles; Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
 - **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1561 (passive DEPRELs), #1573, #1564, #1579 (CoNLL analyzer on Stanza and spaCy tables, after #1682).
+- **The spec trim** (2, moved from 1.6.53): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports; trim it and check with `bundle_gate.py` on both zips.
+- **#1535/#1536:** Word2Vec's "previously computed distance file" is chosen in the GUI but never passed to the util.
+- **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 - **Performance** (5.2): profile one real corpus per heavy tool; fix the `iterrows` hot spots the profile shows.
 
 ## 1.6.53 and on
 
-- **Python 3.14** (3.4) when gensim has wheels; the spec trim (2); the UI overhaul (6) as its own releases; SRL (12.1, 1) and CoreNLP no longer the default parser (12.1, 9).
+- **Python 3.14** (3.4) when gensim has wheels; the UI overhaul (6) as its own releases; SRL (12.1, 1) and CoreNLP no longer the default parser (12.1, 9).
 
 ## On the published 1.6.49, by a person on Windows
 

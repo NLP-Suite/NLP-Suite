@@ -48,7 +48,7 @@ Each of these was found while testing 1.6.47 and is pinned or patched so that re
 | What | Where | Why it is held | To move it |
 |---|---|---|---|
 | `pandas>=2.2,<3` | `requirements.txt` | Python 3.10 held it at 2.x; on 3.11 it resolves to 3.1 (default string dtype, copy-on-write). Two tests failed on it (`test_conll_sentence_table`, `test_shape_of_stories_clustering`) | A migration of its own. Done (3 Dec, `spike/1.6.51-backlog`): text-column tests through `pandas_compat_util.is_text_column` (three `dtype == "object"` checks in the statistics), `GIS_main`'s `chained_assignment` option removed (no chained assignment found by scan). Next: the sweep with deprecation warnings on, then the sweep with `pd.options.future.infer_string = True` (pandas 3's string dtype, on 2.3), then the two failing tests, then the pin |
-| `folium<1`, `ipython<9` | `requirements.txt` | 3.11 lifts them to 1.0 and 9; held so GIS maps and pyLDAvis change only when tested for it | Lift one at a time; the GIS and topic-modeling recipes |
+| `folium<1` | `requirements.txt` | 3.11 lifts it to 1.0; held so GIS maps change only when tested for it | The GIS recipes |
 | fastcoref 2.1.6 patched at load | `coreference_neural_util.patch_fastcoref_post_init` | Unmaintained since 2023; on transformers 5 `FCorefModel` misses `post_init()` ("no attribute 'all_tied_weights_keys'"). The patch calls it; weights and clusters match 4.51.3 | Drop the patch if fastcoref gets a release, or replace fastcoref |
 | Transitive moves 3.11 brought | python-dateutil 3 → 4, datasets 2.14 → 5.2 (fastcoref), numpy 2.2 → 2.4, scikit-learn 1.7 → 1.9, scipy 1.15 → 1.17 | Not pinned: the 1.6.47 sweep showed no change from them | Watch in the next sweeps |
 
@@ -161,7 +161,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 
 ## 8. Open issues
 
-126 open on 3 Dec 2026.
+119 open on 3 Dec 2026, after #1598, #1609, #1130, #1256, #1287, #611 and #769 were closed.
 
 ### 8.1 Since 2025
 
@@ -179,8 +179,8 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
 | 1564 | Search words by document: chart and word label | Enhancement | 4 comments |
 | 1561 | CoNLL analyzer passive verbs: wrong DEPRELs in output | Bug | Possibly the DEPREL filter fixed by PR #1679 |
-| 1560 | Bubble chart problem (Mac M2) | Bug | |
-| 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Bug | |
+| 1560 | Bubble chart problem (Mac M2) | Retest | |
+| 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Retest | |
 
 ### 8.2 The 2021–2024 backlog
 
