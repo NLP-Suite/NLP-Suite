@@ -22,6 +22,7 @@ from scipy import stats
 import charts_util
 import IO_files_util
 import IO_user_interface_util
+import pandas_compat_util
 
 # ---------------------------------------------------------------------------
 #  Private helpers
@@ -1891,7 +1892,7 @@ def _get_categorical_group_col(df):
         name = col.lower().strip()
         if name in _SKIP_COLS:
             continue
-        if df[col].dtype == "object" and 2 <= df[col].nunique() <= 50:
+        if pandas_compat_util.is_text_column(df[col]) and 2 <= df[col].nunique() <= 50:
             return col
     return None
 
@@ -1951,7 +1952,7 @@ def run_automatic_tests(inputFilename, outputDir, chartPackage="Excel", dataTran
                 for col in df.columns:
                     if col == group_col or col.lower().strip() in _SKIP_COLS:
                         continue
-                    if df[col].dtype == "object" and 2 <= df[col].nunique() <= 50:
+                    if pandas_compat_util.is_text_column(df[col]) and 2 <= df[col].nunique() <= 50:
                         other_cat = col
                         break
                 if other_cat:

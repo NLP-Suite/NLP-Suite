@@ -33,6 +33,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import pandas_compat_util
 
 
 def get_file_size(file_path, file_size_dict):
@@ -230,7 +231,7 @@ def compute_csv_column_statistics_NoGroupBy(
                 + "\n\nhas character encoding that breaks the code. The statistical function only works with utf-8 compliant files.\n\nPlease, check your input file encoding and try again!",
             )
             return None
-        if df.iloc[:, currentColumn].dtypes != "object":  # alphabetic field; do NOT process
+        if not pandas_compat_util.is_text_column(df.iloc[:, currentColumn]):  # alphabetic field; do NOT process
             currentName = df.iloc[:, currentColumn].name
             # currentStats=df.iloc[:, currentColumn].describe()
             inputFile_headers = IO_csv_util.get_csvfile_headers(inputFilename)

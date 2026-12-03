@@ -15,11 +15,6 @@ if (
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
-# Ignore error coming from df['Date'][index] = saved_date
-pd.options.mode.chained_assignment = None
-
 import tkinter as tk
 from tkinter import ttk
 
