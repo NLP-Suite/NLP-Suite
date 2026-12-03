@@ -550,6 +550,15 @@ jobs:
             awk '/^## /{n++} n==1 && !/^## /{print}' CHANGELOG.md >> RELEASE_BODY.md
           fi
 
+      # The zips' checksums as a release file. The self-updater checks the download against GitHub's own digest from
+      # the API; when a campus network has used up GitHub's 60 API calls an hour, it reads this file instead (a
+      # release file, not an API call), and without either it installs nothing (docs/future-work.md 11).
+      - name: Write SHA256SUMS.txt
+        run: |
+          ( cd NLP-Suite-windows-x64 && sha256sum NLP-Suite-windows-x64.zip ) > SHA256SUMS.txt
+          ( cd NLP-Suite-mac-arm64 && sha256sum NLP-Suite-mac-arm64.zip ) >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
       # Each artifact is already a permission-preserving zip built on its native runner.
       # download-artifact@v4 places each into a directory named after the artifact, so attach
       # those zips directly - do NOT re-zip (re-zipping on Linux would strip the Mac exec bits).
@@ -562,3 +571,4 @@ jobs:
           files: |
             NLP-Suite-windows-x64/NLP-Suite-windows-x64.zip
             NLP-Suite-mac-arm64/NLP-Suite-mac-arm64.zip
+            SHA256SUMS.txt

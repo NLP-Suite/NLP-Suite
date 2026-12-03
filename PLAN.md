@@ -37,7 +37,6 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 
 - **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`. Each its own commit, the sweep on the set. folium 1 done (the GIS recipes: same markers and data). (IPython is no longer installed since 1.6.51.)
 - **The spec trim** (2): done (`_internal/` 144 → 60 MB on the Mac, `bundle_gate.py` clean on a local build). The release checks confirm it on both zips.
-- **Updating on a campus network** (11; Cora, 3 Dec): a class updating from one Emory IP shares GitHub's 60 API calls an hour, and the updater's release lookup gets 403. Find the version and the zip without the API (the `releases/latest/download/` links and `lib/release_version.txt` on `current-stable` are not rate-limited), keeping the checksum check.
 - **MALLET 2.1.1** (12.6; Cora, 3 Dec): run the topic-modeling recipes on 2.1.1 (GitHub `mimno/Mallet`), then point Setup external software's link there.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 
@@ -77,4 +76,4 @@ Ask students who report update problems to send the update log to coralynn.yang@
 ## Also next
 
 1. **Roberto's notes** (8.2): triaged 3 Dec. Send him the "his call" list (wishlist or close) and the 1.6.53 features to confirm.
-2. The updater's other limits: no resume, the GitHub API rate limit (11); the slow first open after unzipping (5.1).
+2. The updater's other limit: no resume (11).

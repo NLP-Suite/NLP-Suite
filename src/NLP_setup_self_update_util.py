@@ -30,6 +30,9 @@ import zipfile
 
 RELEASE_API_URL = "https://api.github.com/repos/NLP-Suite/NLP-Suite/releases/latest"
 RELEASES_URL = "https://github.com/NLP-Suite/NLP-Suite/releases/latest"
+# a release's own files: not GitHub API calls, so not under its limit of 60 an hour per IP address (§11)
+DOWNLOAD_URL = "https://github.com/NLP-Suite/NLP-Suite/releases/download/v{version}/{name}"
+SUMS_NAME = "SHA256SUMS.txt"
 # Must match the artifact names in .github/workflows/build-installers.yml (a test checks this).
 ASSET_NAMES = {
     ("win32", "x64"): "NLP-Suite-windows-x64.zip",
@@ -128,6 +131,61 @@ def asset_sha256(release, name):
             if digest.lower().startswith("sha256:"):
                 return digest[len("sha256:") :].lower()
     return None
+
+
+def rate_limited(response):
+    """GitHub's answer when its API limit is used up: 429, or 403 with no calls left. A class updating on one campus
+    network shares one IP address, so 60 calls an hour run out (§11)."""
+    if response.status_code == 429:
+        return True
+    return response.status_code == 403 and str(response.headers.get("X-RateLimit-Remaining", "")) == "0"
+
+
+def sha256_from_sums(text, name):
+    """The checksum of `name` in a SHA256SUMS file ("<hash>  <name>" or "<hash> *<name>" per line), or None."""
+    for line in str(text).splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1].lstrip("*") == name and len(parts[0]) == 64:
+            return parts[0].lower()
+    return None
+
+
+def locate_download(get, head, version, name):
+    """Where to download release `version`'s zip `name`, and how to check it.
+
+    ("ok", url, size, sha256 or None) | ("not_ready",) when that version's zip is not published yet |
+    ("error", reason). get and head are requests.get and requests.head (passed in for the tests).
+    The GitHub API answer is used when it comes. When the API is rate-limited, the zip's plain release link and the
+    release's SHA256SUMS.txt are used instead; without a checksum from either, nothing is installed.
+    """
+    response = get(RELEASE_API_URL, timeout=15, headers={"Accept": "application/vnd.github+json"})
+    if response.status_code == 200:
+        try:
+            release = response.json()
+        except ValueError as e:
+            return "error", "GitHub's answer could not be read (" + str(e) + ")."
+        found = find_asset(release, name, version)
+        if found is None:
+            return ("not_ready",)
+        return ("ok", *found, asset_sha256(release, name))
+    if not rate_limited(response):
+        return "error", "GitHub answered " + str(response.status_code) + "."
+    url = DOWNLOAD_URL.format(version=version, name=name)
+    zip_head = head(url, timeout=15, allow_redirects=True)
+    if zip_head.status_code == 404:
+        return ("not_ready",)
+    size = int(zip_head.headers.get("Content-Length", 0) or 0)
+    if zip_head.status_code != 200 or size <= 0:
+        return "error", "GitHub answered " + str(zip_head.status_code) + " for the download."
+    sums = get(DOWNLOAD_URL.format(version=version, name=SUMS_NAME), timeout=15)
+    sha256 = sha256_from_sums(sums.text, name) if sums.status_code == 200 else None
+    if sha256 is None:
+        return (
+            "error",
+            "GitHub's limit on requests from your network was reached, and this release has no checksum file to "
+            "check the download against without it. Try again in an hour.",
+        )
+    return "ok", url, size, sha256
 
 
 def update_paths(NLPPath):
@@ -778,14 +836,14 @@ def update_zip_install(NLPPath, GitHub_release_version):
     if name is None:
         return no_download_reason()
     try:
-        response = requests.get(RELEASE_API_URL, timeout=15, headers={"Accept": "application/vnd.github+json"})
-        response.raise_for_status()
-        release = response.json()
-    except (requests.RequestException, ValueError) as e:
+        found = locate_download(requests.get, requests.head, version, name)
+    except requests.RequestException as e:
         print("Could not read the latest NLP Suite release from GitHub: " + str(e))
         return "GitHub could not be reached to download it (" + str(e) + ")."
-    found = find_asset(release, name, version)
-    if found is None:
+    if found[0] == "error":
+        print("Could not read the latest NLP Suite release from GitHub: " + found[1])
+        return found[1]
+    if found[0] == "not_ready":
         print("The NLP Suite " + version + " download for this computer is not on GitHub yet. Try again later.")
         mb.showinfo(
             title="NLP Suite update",
@@ -793,7 +851,7 @@ def update_zip_install(NLPPath, GitHub_release_version):
             "about an hour to build).\n\nYou will be asked again the next time you close the NLP Suite.",
         )
         return None
-    url, size = found
+    _, url, size, sha256 = found
 
     paths = update_paths(NLPPath)
     parent = os.path.dirname(paths["app"])
@@ -871,7 +929,7 @@ def update_zip_install(NLPPath, GitHub_release_version):
                 "Downloading NLP Suite " + version + ": " + _gb(done) + " of " + _gb(total), done, total
             ),
             cancelled=lambda: progress.cancelled,
-            expected_sha256=asset_sha256(release, name),
+            expected_sha256=sha256,
         )
         if finished:
             if shutil.disk_usage(parent).free < unpacked_size(zip_path) + (200 << 20):

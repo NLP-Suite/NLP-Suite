@@ -661,3 +661,96 @@ def test_zip_paths_within_the_windows_budget():
 
     names = ["NLP_Suite/src/a.py", "NLP_Suite/" + "x" * 300]
     assert too_long(names, limit=180) == ["NLP_Suite/" + "x" * 300]
+
+
+# ---- a class updating on one campus IP: GitHub's 60 API calls an hour (§11) ----
+# When the API refuses (403 with no calls left, or 429), the zip comes from its plain release link and its checksum
+# from the release's SHA256SUMS.txt, neither of which counts against the API limit. No checksum, no install.
+
+ZIP = "NLP-Suite-mac-arm64.zip"
+SHA = "ab" * 32
+
+
+class _Resp:
+    def __init__(self, status, json_body=None, text="", headers=None):
+        self.status_code, self._json, self.text, self.headers = status, json_body, text, headers or {}
+
+    def json(self):
+        return self._json
+
+
+def _api_release(version="1.6.52"):
+    return {
+        "tag_name": "v" + version,
+        "assets": [{"name": ZIP, "browser_download_url": "https://x/" + ZIP, "size": 100, "digest": "sha256:" + SHA}],
+    }
+
+
+def _web(api, sums=None, head=None):
+    """get/head stand-ins: the API answer, SHA256SUMS.txt, and the zip link's HEAD."""
+    calls = []
+
+    def get(url, **kw):
+        calls.append(url)
+        if "api.github.com" in url:
+            return api
+        return sums if sums is not None else _Resp(404)
+
+    def head_(url, **kw):
+        calls.append("HEAD " + url)
+        return head if head is not None else _Resp(404)
+
+    return get, head_, calls
+
+
+def test_rate_limited_is_403_with_no_calls_left_or_429():
+    assert su.rate_limited(_Resp(403, headers={"X-RateLimit-Remaining": "0"}))
+    assert su.rate_limited(_Resp(429))
+    assert not su.rate_limited(_Resp(403))  # a 403 for another reason is not a rate limit
+    assert not su.rate_limited(_Resp(200))
+
+
+def test_sha256sums_line_for_the_zip():
+    text = f"{'cd' * 32}  NLP-Suite-windows-x64.zip\n{SHA} *{ZIP}\n"
+    assert su.sha256_from_sums(text, ZIP) == SHA
+    assert su.sha256_from_sums(text, "other.zip") is None
+
+
+def test_the_api_answer_is_used_when_it_comes():
+    get, head, calls = _web(_Resp(200, _api_release()))
+    assert su.locate_download(get, head, "1.6.52", ZIP) == ("ok", "https://x/" + ZIP, 100, SHA)
+    assert len(calls) == 1
+
+
+def test_rate_limited_falls_back_to_the_plain_link_and_sha256sums():
+    get, head, calls = _web(
+        _Resp(403, headers={"X-RateLimit-Remaining": "0"}),
+        sums=_Resp(200, text=f"{SHA}  {ZIP}\n"),
+        head=_Resp(200, headers={"Content-Length": "100"}),
+    )
+    status, url, size, sha = su.locate_download(get, head, "1.6.52", ZIP)
+    assert (status, size, sha) == ("ok", 100, SHA)
+    assert url == "https://github.com/NLP-Suite/NLP-Suite/releases/download/v1.6.52/" + ZIP
+    assert not any("api.github.com" in c for c in calls[1:])
+
+
+def test_rate_limited_without_a_checksum_file_does_not_install():
+    get, head, _ = _web(_Resp(429), sums=_Resp(404), head=_Resp(200, headers={"Content-Length": "100"}))
+    status, reason = su.locate_download(get, head, "1.6.52", ZIP)
+    assert status == "error" and "checksum" in reason
+
+
+def test_rate_limited_and_the_zip_not_built_yet_is_not_ready():
+    get, head, _ = _web(_Resp(429), sums=_Resp(200, text=f"{SHA}  {ZIP}\n"), head=_Resp(404))
+    assert su.locate_download(get, head, "1.6.52", ZIP) == ("not_ready",)
+
+
+def test_api_release_of_another_version_is_not_ready():
+    get, head, _ = _web(_Resp(200, _api_release("1.6.51")))
+    assert su.locate_download(get, head, "1.6.52", ZIP) == ("not_ready",)
+
+
+def test_other_api_errors_are_reported():
+    get, head, _ = _web(_Resp(500))
+    status, reason = su.locate_download(get, head, "1.6.52", ZIP)
+    assert status == "error" and "500" in reason

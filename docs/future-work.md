@@ -240,7 +240,6 @@ Measured 18 Nov 2026 over `src/` (223 files).
 ## 11. The updater: known limits
 
 - No resume of a broken download. Ctrl-C during the download leaves `_update` behind, which blocks updates for 24 h (the message says which folder to delete).
-- GitHub allows 60 unauthenticated API calls an hour per IP; on a shared campus network the exit-time release lookup can get 403. The fallback is the download page with the reason.
 - A release file the NLP Suite itself rewrites at run time would keep the backup every time; none is known.
 
 ## 12. Outdated NLP tools and models

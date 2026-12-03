@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.52)
 
+- **Updating works when a whole class updates on one network.** GitHub allows 60 API requests an hour per network address, so on a campus network the update could stop with an error. The updater now downloads the release's files directly when that limit is reached, still checking the download against a published checksum (`SHA256SUMS.txt`, now attached to every release).
 - **About 85 MB smaller download:** the menu's own folder (`_internal/`) no longer carries a second copy of spaCy, numpy, pandas, scipy, matplotlib, plotly and openpyxl, which only the tools use (they run on the bundled Python).
 - **folium 1.0** for the HTML maps (pin, heat and time maps): the same markers and data; the time map's play controls and the map credit are no longer drawn in a shrunken font.
 - **CoNLL noun and verb lists keep the word "None"** (and "NA", "null"). pandas read them as missing values, so they were written as empty cells.
