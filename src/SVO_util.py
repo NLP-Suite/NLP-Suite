@@ -82,6 +82,12 @@ import IO_user_interface_util
 #             added.add((svo[0], svo[3], svo[4], svo[6], svo[5], svo[7], svo[8], svo[1]))
 
 
+def filter_term_set(terms):
+    """The lower-case terms of a WordNet filter list (its Term column), without missing or blank ones. Under
+    pandas 3 a blank Term stayed a float NaN after astype(str), and sorting the set failed (TypeError)."""
+    return {t.strip().lower() for t in terms if isinstance(t, str) and t.strip()}
+
+
 def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesToOpen, openFiles):
     nRecords, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(fileName)
     if nRecords == 0:
@@ -183,7 +189,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_s:
 #         s_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_s_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         s_filtered_set = set(temp_pd)
@@ -192,7 +198,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_v:
 #         v_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_v_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         v_filtered_set = set(temp_pd)
@@ -201,7 +207,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_o:
 #         o_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_o_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         o_filtered_set = set(temp_pd)
@@ -527,29 +533,20 @@ def lemmatize_filter_svo(
     if not filter_s:
         s_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_s_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        s_filtered_set = set(temp_pd)
-        sorted(s_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        s_filtered_set = filter_term_set(pd.read_csv(filter_s_fileName, keep_default_na=False, na_values=[""])["Term"])
         # s_filtered_set = set(pd.read_csv(filter_s_fileName)['Term'])
     if not filter_v:
         v_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_v_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        v_filtered_set = set(temp_pd)
-        sorted(v_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        v_filtered_set = filter_term_set(pd.read_csv(filter_v_fileName, keep_default_na=False, na_values=[""])["Term"])
         # v_filtered_set = set(pd.read_csv(filter_v_fileName)['Term'])
     if not filter_o:
         o_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_o_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        o_filtered_set = set(temp_pd)
-        sorted(o_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        o_filtered_set = filter_term_set(pd.read_csv(filter_o_fileName, keep_default_na=False, na_values=[""])["Term"])
         # o_filtered_set = set(pd.read_csv(filter_o_fileName)['Term'])
     # should add any PERSON or ORGANIZATION or LOCATION to the list, if these PERSON or ORGANIZATION or LOCATION values are not in the WordNet social-actor-list
     # multi name S & O (e.g., Mao Zedong) in WordNet are listed with underscores (Mao_Zedong); we must do the same for multi-word names

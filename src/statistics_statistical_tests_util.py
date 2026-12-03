@@ -614,13 +614,16 @@ def run_mann_kendall_trend_test(
         )
         return filesToOpen
 
-    try:
-        df[date_col] = pd.to_datetime(df[date_col], infer_datetime_format=True)
-    except Exception:
-        mb.showwarning(title="Date parse error", message='Could not parse dates in column "' + date_col + '".')
+    order, kind = pandas_compat_util.order_column(df[date_col])
+    if kind is None:
+        mb.showwarning(
+            title="Date parse error",
+            message='Column "' + date_col + '" holds neither dates nor numbers, so it cannot order the series.',
+        )
         return filesToOpen
+    df[date_col] = order
 
-    df = df.sort_values(date_col).reset_index(drop=True)
+    df = df.sort_values(date_col, kind="stable").reset_index(drop=True)
 
     if len(df) < 8:
         mb.showwarning(
@@ -671,7 +674,9 @@ def run_mann_kendall_trend_test(
     trend_line = mk["intercept"] + mk["slope"] * np.arange(len(df))
     chart_df = pd.DataFrame(
         {
-            date_col: df[date_col].dt.strftime("%Y-%m-%d"),
+            date_col: df[date_col].dt.strftime("%Y-%m-%d")
+            if kind == "date"
+            else df[date_col].map(lambda v: format(v, "g")),
             value_col: df[value_col].values,
             "Trend Line": np.round(trend_line, 4),
         }
@@ -1253,14 +1258,14 @@ def run_change_point_test(
         )
         return filesToOpen
 
-    try:
-        df[date_col] = pd.to_datetime(df[date_col], infer_datetime_format=True)
-        df = df.sort_values(date_col).reset_index(drop=True)
-        x_is_date = True
-    except Exception:
-        # fall back to input order when the column is not parseable as a date
+    order, kind = pandas_compat_util.order_column(df[date_col])
+    x_is_date = kind == "date"
+    if kind is None:
+        # neither dates nor numbers: the input order
         df = df.reset_index(drop=True)
-        x_is_date = False
+    else:
+        df[date_col] = order
+        df = df.sort_values(date_col, kind="stable").reset_index(drop=True)
 
     if len(df) < 10:
         mb.showwarning(
@@ -1276,6 +1281,8 @@ def run_change_point_test(
     mean_after = float(np.mean(values[t:]))
     if x_is_date:
         cp_label = str(df[date_col].iloc[t].strftime("%Y-%m-%d"))
+    elif kind == "number":
+        cp_label = date_col + " " + format(df[date_col].iloc[t], "g")
     else:
         cp_label = "row " + str(t)
 
@@ -1312,6 +1319,8 @@ def run_change_point_test(
     seg_mean = np.where(np.arange(len(values)) < t, mean_before, mean_after)
     if x_is_date:
         x_axis = df[date_col].dt.strftime("%Y-%m-%d")
+    elif kind == "number":
+        x_axis = df[date_col].map(lambda v: format(v, "g"))
     else:
         x_axis = df.index.astype(str)
     chart_df = pd.DataFrame({date_col: x_axis, value_col: values, "Segment mean": np.round(seg_mean, 4)})
@@ -1869,7 +1878,7 @@ def _is_date_column(series):
     if any(hint in name_lower for hint in _DATE_HINTS):
         sample = series.dropna().head(20)
         try:
-            pd.to_datetime(sample, infer_datetime_format=True)
+            pd.to_datetime(sample, format="mixed")
             return True
         except Exception:
             return False

@@ -44,3 +44,30 @@ def test_rows_keep_each_columns_type(pd):
     rows = compat.rows(df)
     assert rows == [[0, 0.25, "mob"], [1, 0.5, "book"]]
     assert type(rows[0][0]) is int
+
+
+# order_column: the column that orders a time series. Both statistical tests parsed it with
+# pd.to_datetime(..., infer_datetime_format=True): pandas 3 removed the argument, so every column, dates included,
+# failed with "Could not parse dates" (Mann-Kendall wrote nothing); and under pandas 2 a numeric column such as
+# Sentence ID was read as nanoseconds after 1970, so the change point was "1970-01-01".
+
+
+def test_numbers_order_the_series_as_numbers(pd):
+    values, kind = compat.order_column(pd.Series([3, 1, 2]))
+    assert kind == "number" and list(values) == [3, 1, 2]
+
+
+def test_numbers_written_as_text_are_numbers(pd):
+    values, kind = compat.order_column(pd.Series(["10", "9", "11"]))
+    assert kind == "number" and list(values) == [10, 9, 11]
+
+
+def test_dates_are_parsed(pd):
+    values, kind = compat.order_column(pd.Series(["2015-02-13", "2016-06-17", "2015-10-29"]))
+    assert kind == "date"
+    assert [d.strftime("%Y-%m-%d") for d in values] == ["2015-02-13", "2016-06-17", "2015-10-29"]
+
+
+def test_text_that_is_neither_is_reported(pd):
+    values, kind = compat.order_column(pd.Series(["spring", "summer", "fall"]))
+    assert kind is None and values is None

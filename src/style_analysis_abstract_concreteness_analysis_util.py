@@ -45,8 +45,6 @@ import os
 import statistics
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import charts_util
 
 # from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text, tokenize_stanza_text, lemmatize_stanza_word
@@ -54,6 +52,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_user_interface_util
 import lib_util
+import word_ratings_util
 
 _stopwords_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "wordLists", "stopwords.txt")
 with open(_stopwords_path) as _fin:
@@ -71,17 +70,12 @@ if not os.path.isfile(ratings):
         message='The concreteness analysis routine expects a csv dictionary file "Concreteness_ratings_Brysbaert_et_al_BRM.csv" in a directory "lib" expected to be a subdirectory of the directory where the concreteness_analysis.py script is stored.\n\nPlease, check your lib directory and try again',
     )
     sys.exit()
-data = pd.read_csv(ratings, encoding="utf-8", on_bad_lines="skip")
-data_dict = {col: list(data[col]) for col in data.columns}
+# "null", "none", "true", "false" are rated words: read_ratings_csv keeps them, and the lookup skips a blank word
+# instead of failing on it (under pandas 3 one missing word emptied the whole dictionary, with no message)
+data = word_ratings_util.read_ratings_csv(ratings)
 # O(1) lookup {lowercase word -> Conc.M mean}. Replaces a per-word linear scan of the ~40k-word
 # ratings list (data_dict['Word'].index(...)), which was a major slowdown.
-_conc = {}
-try:
-    for _w, _s in zip(data["Word"].astype(str), pd.to_numeric(data["Conc.M"], errors="coerce")):
-        if _w:
-            _conc[_w.strip().lower()] = _s
-except Exception:
-    _conc = {}
+_conc = {w: v[0] for w, v in word_ratings_util.ratings_lookup(data["Word"], data["Conc.M"]).items()}
 
 
 # print data_dict

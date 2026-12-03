@@ -35,7 +35,8 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
 
-- **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`. Each its own commit, the sweep on the set. folium 1 done (the GIS recipes: same markers and data). (IPython is no longer installed since 1.6.51.)
+- **pandas 3** (3.2): the full sweep on pandas 2.3.3 and 3.1.2 found four breaks (SVO with a WordNet filter, concreteness, iconicity, Mann-Kendall), all fixed; the rest differ only in the order of tied rows and in the 16th digit. Next: the CoreNLP and MALLET recipes on both (the sweep skipped them without `--external-config`), then the pin. folium 1 done. (IPython is no longer installed since 1.6.51.)
+- **vocd-D changes on every run:** `statistics_corpus_lexical_diversity_util` samples tokens with an unseeded `np.random.choice`, so the corpus profiler's vocd-D moves by up to 4 points between two runs of the same corpus. Seed it so a run can be repeated.
 - **The spec trim** (2): done (`_internal/` 144 → 60 MB on the Mac, `bundle_gate.py` clean on a local build). The release checks confirm it on both zips.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 

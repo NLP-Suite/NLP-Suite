@@ -47,8 +47,6 @@ import os
 import statistics
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import charts_util
 
 # from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text, tokenize_stanza_text, lemmatize_stanza_word
@@ -56,6 +54,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_user_interface_util
 import lib_util
+import word_ratings_util
 
 _stopwords_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "wordLists", "stopwords.txt")
 with open(_stopwords_path) as _fin:
@@ -74,21 +73,12 @@ if not os.path.isfile(ratings):
         message="The ICONICITY analysis routine expects a csv dictionary file 'iconicity_ratings.csv' in a directory 'lib' expected to be a subdirectory of the directory where the style_analysis_iconicity_analysis_util.py script is stored.\n\nPlease, check your lib directory and try again.",
     )
     sys.exit()
-data = pd.read_csv(ratings, encoding="utf-8", on_bad_lines="skip")
-data_dict = {col: list(data[col]) for col in data.columns}
+# "null" and "none" are rated words: read_ratings_csv keeps them, and the lookup skips a blank word instead of
+# failing on it (under pandas 3 one missing word emptied the whole dictionary, with no message)
+data = word_ratings_util.read_ratings_csv(ratings)
 # O(1) lookup {lowercase word -> (rating, rating_sd)}. Replaces a per-word linear scan of the
 # ~14k-word ratings list (data_dict['word'].index(...)), which was a major slowdown.
-_icon = {}
-try:
-    for _w, _r, _sd in zip(
-        data["word"].astype(str),
-        pd.to_numeric(data["rating"], errors="coerce"),
-        pd.to_numeric(data["rating_sd"], errors="coerce"),
-    ):
-        if _w:
-            _icon[_w.strip().lower()] = (_r, _sd)
-except Exception:
-    _icon = {}
+_icon = word_ratings_util.ratings_lookup(data["word"], data["rating"], data["rating_sd"])
 
 
 # print data_dict
