@@ -81,12 +81,6 @@ def run():
     error_flag = False
     ngrams_word_var = True
 
-    if ngrams_viewer_var:
-        mb.showwarning(
-            title="Warning",
-            message="There N-grams VIEWER is temporarily disconnected, while we develop the same fast approach done for the Co-occurrences function.\n\nPlease, check back soon.",
-        )
-        return
     # if csv_file_var!='':
     #     result = mb.askokcancel("Warning",
     #                    "This is a reminder that you are now running the N-grams search with the csv input file\n\n"+csv_file_var+'\n\nPress Cancel then Esc to clear the csv file widget if you do not wish to run the N-grams search.')
@@ -428,31 +422,55 @@ def run():
         #     else:
         #         filesToOpen.extend(outputFiles)
         # else:
-        outputFiles = NGrams_CoOccurrences_util.NGrams_coOccurrences_VIEWER(
-            inputDir,
-            outputDir,
-            config_filename,
-            chartPackage,
-            dataTransformation,
-            ngrams_viewer_var,
-            CoOcc_Viewer_var,
-            search_words,
-            minus_K_words_var,
-            plus_K_words_var,
-            language_list,
-            useLemma,
-            date_options,
-            temporal_aggregation_var,
-            number_of_years,
-            date_format_var,
-            items_separator_var,
-            date_position_var,
-            viewer_options_list,
-            ngrams_size,
-            Ngrams_search_var,
-            csv_file_var,
-            within_sentence_co_occurrence_search_var,
-        )
+        if ngrams_viewer_var:
+            # the N-grams VIEWER on its own (#1489): its counting inside NGrams_coOccurrences_VIEWER was switched off
+            import NGrams_viewer_util
+
+            filesToOpen.extend(
+                NGrams_viewer_util.ngrams_viewer(
+                    inputDir=inputDir,
+                    outputDir=outputDir,
+                    search_words=search_words,
+                    aggregation=temporal_aggregation_var,
+                    number_of_years=number_of_years,
+                    date_format=date_format_var,
+                    items_separator=items_separator_var,
+                    date_position=date_position_var,
+                    case_sensitive=case_sensitive,
+                    exact=exact_word_match,
+                    lemmatize=useLemma,
+                    chartPackage=chartPackage,
+                    dataTransformation=dataTransformation,
+                )
+            )
+
+        outputFiles = None
+        if CoOcc_Viewer_var:
+            outputFiles = NGrams_CoOccurrences_util.NGrams_coOccurrences_VIEWER(
+                inputDir,
+                outputDir,
+                config_filename,
+                chartPackage,
+                dataTransformation,
+                False,
+                CoOcc_Viewer_var,
+                search_words,
+                minus_K_words_var,
+                plus_K_words_var,
+                language_list,
+                useLemma,
+                date_options,
+                temporal_aggregation_var,
+                number_of_years,
+                date_format_var,
+                items_separator_var,
+                date_position_var,
+                viewer_options_list,
+                ngrams_size,
+                Ngrams_search_var,
+                csv_file_var,
+                within_sentence_co_occurrence_search_var,
+            )
 
         if outputFiles != None:
             if isinstance(outputFiles, str):
