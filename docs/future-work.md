@@ -143,14 +143,9 @@ Evaluated 9 Nov 2026 on `current-stable` @ `43cbca1c` (v1.6.40), Windows 11, NLP
 | # | Finding | Measured cost | Who pays | Fix size |
 |---|---|---|---|---|
 | 1 | Heavy libraries imported when the GUI opens, not at RUN | 10–40 s | 32 of 55 GUIs | Medium, file by file |
-| 2 | Every GUI starts with 4.6 s of `GUI_util` imports (pandas) | 4.6 s vs 0.9 s for a bare Tk window | Every GUI, every open | Small |
-| 3 | "Started/Finished running" alerts and reminders block until their countdown ends | 1–12 s each | Every RUN | Small (a decision first) |
-| 4 | Fixed `time.sleep` calls freeze the GUI | 5–10 s each | Config-file edits, CoreNLP, spell checker | Small |
-| 5 | Version check on the main thread on every GUI open; other web calls without a timeout | 0.1 s here; up to ~16–18 s on a blocked or dead network | Every GUI | Small |
-| 6 | Menu runs `java -version` at every start | Not measured | Menu | Small |
 | 7 | Row-by-row pandas loops in the analyses | Not measured | RUN on large corpora | Profile first |
 
-Findings 1–2 are where the opening time goes. Adding up the measured parts, a GUI such as Style analysis takes an estimated half a minute to open (4.6 s base + 29 s of libraries; not timed end to end) and should drop to a few seconds; the menu and the light GUIs should drop from about 5 s to about 1.5 s.
+Finding 1 is where the opening time goes: a GUI such as Style analysis took an estimated half a minute to open on Windows (29 s of it libraries). The 4.6 s every GUI paid for pandas, the blocking alerts, the fixed sleeps and the network checks on the main thread are fixed for 1.6.50 (`spike/1.6.50-startup`).
 
 ### 6.2 Heavy libraries are imported when the GUI opens
 
@@ -169,45 +164,8 @@ Library import cost per GUI (all its libraries together, one process; excludes t
 The GUIs in the first row already import their logic inside `run()`; they pay the cost at RUN instead, which is the right place.
 
 **Fix, in this order.**
-1. **`install_all_Python_packages` (`src/IO_libraries_util.py:102`): test with `importlib.util.find_spec(module)` instead of `__import__`.** It answers "is it installed?" without loading the package. One function, every GUI benefits; the existing name mapping (pdfminer, docx, PIL …) stays. Needs a unit test.
-2. **Move the heavy imports into the functions that use them**, starting with the modules shared by most GUIs: `Stanza_util`, `statistics_txt_util`, `Stanza_functions_util`, `charts_util` (plotly, numpy), `IO_csv_util` (§6.3). Then the slow GUIs from the bottom of the table up. One PR per module, each with a `tests/gui_smoke.py` run.
-3. In each `X_main.py`, import `X_util` inside `run()` where it is not needed to build the window (the pattern the fast GUIs already follow).
-
-### 6.3 Every GUI pays 4.6 s before its own code runs
-
-`import GUI_util` takes **4.6 s** (4.6–5.6 s across three runs); a bare `tkinter.Tk()` process takes 0.9 s. Each GUI is a new Python process (`run_script_util.run_script`), so this is paid on every open, not once per session.
-
-| Part | Time | Why it is there |
-|---|---|---|
-| pandas | 2.2 s (3.1–3.5 s alone) | `IO_csv_util`, `reminders_util` and `config_util` import it at the top to read a few small config CSVs |
-| Tk window, the rest | about 1.1 s | |
-
-**Fix.**
-- `reminders_util`, `config_util`: read `reminders.csv` and the config files with the `csv` module. `getReminders_list` and `checkReminder` each re-read `reminders.csv` with pandas, two or three times per GUI open.
-- `IO_csv_util`: `import pandas` inside the functions that need a DataFrame.
-
-`requests` is already imported only where it is used on `release/v1.6.44` (`import GUI_util` 1.50 s -> 0.82 s on a Mac). Expected saving from pandas: about 2 s on every window, the menu included. The menu also imports `customtkinter` (1.4 s), which is needed.
-
-### 6.4 Timed alerts block the run
-
-`IO_user_interface_util.timed_alert` (372 calls in 94 files) calls `GUI_IO_util.message_box_widget`, which ends with `top_message.wait_window()` (`src/GUI_IO_util.py:1384`). The analysis does not start, or the outputs do not open, until the popup closes.
-
-The countdown is also longer than the `timeout` passed: it counts `timeout / 500` seconds, or `timeout / 1500` for "Started running"/"Finished running" messages (`GUI_IO_util.py:1255-1294`). A "2000 ms" alert waits 4 s, a 6000 ms one 12 s, unless the user clicks OK. Reminders wait 30 s.
-
-**Fix (decided 1 Dec):** for OK-type alerts, show the popup and return at once, letting it close itself with `after(timeout, ...)`; make the countdown equal `timeout`. Yes/No reminders must keep waiting for an answer.
-
-### 6.5 Fixed sleeps
-
-- `time.sleep(10)` after opening a config file, on the GUI thread, so the window freezes for 10 s: `src/GUI_util.py:1075`, `src/NLP_setup_external_software_main.py:101`, `src/NLP_setup_package_language_main.py:235`. The stated reason is "give enough time to save any changes"; re-read the file when it is next needed instead.
-- `src/Stanford_CoreNLP_util.py:900` `time.sleep(5)` and `src/file_spell_checker_util.py:684` `time.sleep(5)`: waiting for the CoreNLP server. Poll the port until it answers (it is often ready sooner, and sometimes not ready after 5 s).
-
-The 1 s pauses in `GIS_geocode_util` and `charts_util` are Nominatim's rate limit and must stay.
-
-### 6.6 Network calls on the main thread
-
-- `GUI_util.display_release()` runs at the end of `GUI_bottom` for every GUI: `internet_on()` then a GET to GitHub, before the window is usable. Here it took 0.03 s + 0.07 s, so on a good connection it is not the problem. On a dead or filtered network `internet_on()` can take up to 16 s (3 + 3 + 5 + 5 s of timeouts), and the GET up to 18 s (3 tries × 6 s).
-- **Fix:** run the check in a background thread and fill the release label with `window.after`; check once per session, not once per window (the menu can pass the result to the GUIs it starts, like `NLP_SUITE_OPEN_WINDOWS`).
-- No timeout at all, so a stalled connection hangs the GUI: `GUI_util.watch_video` (line 2168). (`check_CoreNLPVersion` and `open_url` get 5 s and 10 s on `release/v1.6.44`.) The last two fetch the whole page only to test that it exists before opening the browser; open the browser directly. Give the CoreNLP check `timeout=5` and run it at most once a day.
+1. **Move the heavy imports into the functions that use them**, starting with the modules shared by most GUIs: `Stanza_util`, `statistics_txt_util`, `Stanza_functions_util`, `charts_util` (plotly, numpy), `IO_csv_util` (§6.3). Then the slow GUIs from the bottom of the table up. One PR per module, each with a `tests/gui_smoke.py` run.
+2. In each `X_main.py`, import `X_util` inside `run()` where it is not needed to build the window (the pattern the fast GUIs already follow).
 
 ### 6.9 The analyses themselves (not profiled)
 
@@ -215,13 +173,8 @@ Read from the code only: 96 `iterrows()` / row-append patterns in 29 files, most
 
 ### 6.10 Order of work
 
-1. §6.3 pandas out of the `GUI_util` import chain; §6.2 step 1 (`find_spec`). Every GUI gets faster.
-2. §6.5 sleeps; §6.6 the release check in the background, and `watch_video`'s timeout.
-3. §6.4 alerts, once Roberto has decided the behaviour.
-4. §6.2 steps 2–3, module by module.
-5. Re-measure with the same commands, on Windows and on a Mac, and on the zip build. Add a CI check that `import GUI_util` under the test stubs does not import pandas or requests, so the gain is not lost.
-
-Every change follows CLAUDE.md: unit tests for new helpers, `pytest tests/`, and `python tests/gui_smoke.py` after any GUI edit.
+1. §6.2, module by module, each with a `tests/gui_smoke.py` run.
+2. Re-measure with `tests/startup_bench.py`, on Windows and on a Mac, on the zip build. Add a CI check that `import GUI_util` under the test stubs does not import pandas or requests, so the gain is not lost.
 
 ### 6.11 Re-measured on Python 3.11 (27 Nov 2026)
 

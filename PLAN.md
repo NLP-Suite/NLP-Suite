@@ -16,9 +16,9 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 
 - **Release checks, cheaper and exact:** `spike/1.6.50-release-checks`; can merge before HW 5 (no change to the zip).
 - **#1607** (RUN off without a word): `spike/1.6.50-student-bugs`; can merge before HW 5. **#1592** (textstat floor) and **WordNet order** (`spike/1.6.50-wordnet-order`) change output: after HW 5.
-- **Faster window opening:** pandas out of `GUI_util`'s imports (§6.3); `install_all_Python_packages` tests with `find_spec` (§6.2 step 1). Re-measure on Windows.
-- **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos" (§6.6). The fixed sleeps (§6.5).
-- **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits (§6.4).
+- **Faster window opening:** pandas out of `GUI_util`'s imports; `install_all_Python_packages` tests with `find_spec`. Re-measure on Windows.
+- **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos". The fixed sleeps.
+- **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits.
 - **Menu items that cannot work** (§5.1, §5.2, #1671): done on `spike/1.6.50-menu-cleanup`, reminders (#16) on `spike/1.6.50-reminders`. Parsers & annotators (#11) changes what some choices run: after HW 5. Left: read the TIPS pdfs (§5.1 #13); the MALLET and Google Earth download links (§5.2).
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
