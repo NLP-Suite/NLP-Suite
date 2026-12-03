@@ -337,7 +337,8 @@ def word_embeddings_BERT(
 
     # Plotting the word embeddings
     ## visualization
-    if "Do not plot" not in vis_menu_var:
+    # fewer than two words: no t-SNE map (word2vec_tsne_plot_util.tsne_perplexity, #1534)
+    if "Do not plot" not in vis_menu_var and len(word_embeddings) >= 2:
         # t-SNE is ~O(n^2): run it on the TOP-N most frequent words only, NOT every word. On a large
         # corpus (Harry Potter: 25k+ distinct words) t-SNE over all of them is effectively unbounded --
         # and a 25k-point map is an unreadable hairball anyway. top_words_var is the intended cap (the
@@ -347,7 +348,7 @@ def word_embeddings_BERT(
         _topn = int(top_words_var) if top_words_var else 0
         _plot_words = [w for w, _ in _word_freq.most_common(_topn)] if _topn > 0 else list(word_embeddings.keys())
         _plot_vectors = _np.array([word_embeddings[w] for w in _plot_words])
-        _perplexity = float(max(1, min(30, len(_plot_words) - 1)))
+        _perplexity = word2vec_tsne_plot_util.tsne_perplexity(max(2, len(_plot_words)))
         print(
             f"\nStarted preparing charts via t-SNE for the top {len(_plot_words)} of "
             f"{len(word_embeddings)} distinct words at {time.asctime(time.localtime(time.time()))}"

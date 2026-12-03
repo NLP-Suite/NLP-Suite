@@ -39,7 +39,6 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 - **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
 - **GUI options that do nothing** (future-work 8.2): wire each up or remove it.
   - N-grams VIEWER (#1489, #482).
-  - Word2Vec's error on a sample article (#1534).
   - Sampling by date (#1175, #987).
   - Find & replace from a csv file (#1524).
   - Spell checker: NER option (#1521), csv dictionary (#1519).

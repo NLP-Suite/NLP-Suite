@@ -13,6 +13,7 @@ if (
 
 
 import time
+import tkinter.messagebox as mb
 
 import pandas as pd
 
@@ -21,6 +22,14 @@ import plotly.express as px
 from sklearn.manifold import TSNE
 
 import IO_files_util
+
+
+def tsne_perplexity(n_words):
+    """t-SNE's perplexity for a map of n_words: scikit-learn's 30, but below the number of words, which it requires
+    (#1534: one short article left fewer than 30). None when there are fewer than two words: no map to draw."""
+    if n_words < 2:
+        return None
+    return float(min(30, n_words - 1))
 
 
 def run_word2vec_plot(inputFilename, inputDir, outputDir, word_vector_list, filtered_words, vis_menu_var, dim_menu_var):
@@ -32,7 +41,16 @@ def run_word2vec_plot(inputFilename, inputDir, outputDir, word_vector_list, filt
     )
 
     # fixed seed: the same corpus gives the same map; perplexity must stay below the number of words
-    perplexity = float(max(1, min(30, len(filtered_words) - 1)))
+    perplexity = tsne_perplexity(len(filtered_words))
+    if perplexity is None:
+        mb.showwarning(
+            title="Too few words to plot",
+            message="Only "
+            + str(len(filtered_words))
+            + " distinct word(s) are left to plot, too few for a word map.\n\nLower the minimum count, or keep "
+            "stopwords, or run on more text.",
+        )
+        return filesToOpen
 
     if vis_menu_var == "Plot word vectors":
         if dim_menu_var == "2D":
