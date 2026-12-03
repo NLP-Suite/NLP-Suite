@@ -6,14 +6,12 @@ exclude = [
     "TIPS/",
     "TIPS docx/",
     "reminders/",
-    "setup_Mac/",
-    "setup_Windows/",
 ]
 
 line-length = 120
 
-# Python 3.10 runtime constraint
-target-version = "py310"
+# Python 3.11 runtime (1.6.47)
+target-version = "py311"
 
 
 [tool.ruff.lint]
@@ -53,14 +51,6 @@ ignore = [
     "PLW0128", # redeclared-assigned-name
     "PLW0406", # import-self
     "PLW1510", # subprocess-run-without-check
-    # Auto-fixable simplifications firing on legacy code; clear in a dedicated
-    # `ruff check --fix` pass, then drop these so the rules gate new code.
-    "PLR5501", # collapsible-else-if
-    "PLR1736", # unnecessary-list-index-lookup
-    "PLR2044", # empty-comment
-    "PLR1711", # useless-return
-    "PLR0402", # manual-from-import
-    "PLR1733", # unnecessary-dict-index-lookup
 ]
 
 
