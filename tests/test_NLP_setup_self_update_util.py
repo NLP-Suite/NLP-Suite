@@ -1,5 +1,6 @@
 """Self-update of the downloaded (zip) NLP Suite: picking the release zip, unpacking it, and the folder swap."""
 
+import hashlib
 import os
 import pathlib
 import shutil
@@ -117,6 +118,22 @@ def test_download_rejects_an_incomplete_file(tmp_path):
     with mock.patch.object(sys.modules["requests"], "get", return_value=_fake_response([b"abc"])):
         with pytest.raises(OSError, match="incomplete"):
             su.download("u", str(tmp_path / "a.zip"), 5)
+
+
+def test_download_checks_the_sha256(tmp_path):
+    good = hashlib.sha256(b"abcde").hexdigest()
+    with mock.patch.object(sys.modules["requests"], "get", return_value=_fake_response([b"abc", b"de"])):
+        assert su.download("u", str(tmp_path / "a.zip"), 5, expected_sha256=good)
+    with mock.patch.object(sys.modules["requests"], "get", return_value=_fake_response([b"abc", b"dX"])):
+        with pytest.raises(OSError, match="checksum"):
+            su.download("u", str(tmp_path / "b.zip"), 5, expected_sha256=good)
+
+
+def test_asset_sha256():
+    release = {"assets": [{"name": "a.zip", "digest": "sha256:ABC123"}, {"name": "b.zip"}]}
+    assert su.asset_sha256(release, "a.zip") == "abc123"
+    assert su.asset_sha256(release, "b.zip") is None
+    assert su.asset_sha256(release, "c.zip") is None
 
 
 def test_download_can_be_cancelled(tmp_path):

@@ -9,6 +9,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - **Plotly charts: one chart per category works, and each pie shows its own category.** Asking for a bar, pie, scatter, radar or line chart for each value of a column stopped with an error before any chart was saved (a misspelt option). With that fixed, each pie on the page now counts its own category; they all showed the first category's counts.
 - **Data visualization, Colormap: a colour picked from the palette is used.** A colour picked with the palette was ignored and the default colours were drawn; only a colour typed as "135, 207, 236" worked.
 - **Behind the scenes.** TIPS open on Windows without going through a command shell; a cache module and a function nothing used are deleted; no code is run from text with eval() any more.
+- **The automatic update checks what it downloaded.** It compares the new version's zip with the checksum GitHub lists for it, and installs nothing if they differ (a damaged download is removed, and you are told).
 
 ## Unreleased (1.6.50)
 - **Switching a reminder off works.** Many reminders are kept twice in reminders.csv, once for their window and once for all windows. The Reminders dropdown switched off one copy while the popup read the other, so the reminder kept coming back. Both copies now change together, and the dropdown lists each reminder once.

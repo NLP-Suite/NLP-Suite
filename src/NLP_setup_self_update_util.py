@@ -119,6 +119,17 @@ def find_asset(release, name, expected_version):
     return None
 
 
+def asset_sha256(release, name):
+    """The sha256 GitHub lists for the zip `name` ("digest": "sha256:..."), or None (releases before mid-2025 have
+    none). The download is checked against it, so a damaged or tampered zip is never installed."""
+    for asset in release.get("assets", []):
+        if asset.get("name") == name:
+            digest = str(asset.get("digest") or "")
+            if digest.lower().startswith("sha256:"):
+                return digest[len("sha256:") :].lower()
+    return None
+
+
 def update_paths(NLPPath):
     """The NLP Suite folder, the staging folder the new release is unpacked into, and the backup folder.
 
@@ -261,11 +272,13 @@ def onedrive_folder(path, environ=None):
     return ""
 
 
-def download(url, dest, expected_size, on_progress=None, cancelled=lambda: False):
-    """Stream url to dest. Returns False if cancelled; raises OSError if the download is incomplete."""
+def download(url, dest, expected_size, on_progress=None, cancelled=lambda: False, expected_sha256=None):  # noqa: PLR0917
+    """Stream url to dest. Returns False if cancelled; raises OSError if the download is incomplete or, given
+    expected_sha256, if its checksum differs."""
     import requests
 
     done = 0
+    checksum = hashlib.sha256() if expected_sha256 else None
     with requests.get(url, stream=True, timeout=30) as response:
         response.raise_for_status()
         with open(dest, "wb") as out:
@@ -273,11 +286,15 @@ def download(url, dest, expected_size, on_progress=None, cancelled=lambda: False
                 if cancelled():
                     return False
                 out.write(chunk)
+                if checksum:
+                    checksum.update(chunk)
                 done += len(chunk)
                 if on_progress:
                     on_progress(done, expected_size)
     if done != expected_size:
         raise OSError(f"the download is incomplete ({done} of {expected_size} bytes).")
+    if checksum and checksum.hexdigest() != expected_sha256:
+        raise OSError("the download is damaged: its checksum does not match the one GitHub lists for the release.")
     return True
 
 
@@ -842,6 +859,7 @@ def update_zip_install(NLPPath, GitHub_release_version):
                 "Downloading NLP Suite " + version + ": " + _gb(done) + " of " + _gb(total), done, total
             ),
             cancelled=lambda: progress.cancelled,
+            expected_sha256=asset_sha256(release, name),
         )
         if finished:
             if shutil.disk_usage(parent).free < unpacked_size(zip_path) + (200 << 20):
