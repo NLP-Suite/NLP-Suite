@@ -522,7 +522,7 @@ def search_ngrams_csv_file(
     for word in words:
         try:
             b, df2 = process_ngrams(data, word, minus_K_words_var, plus_K_words_var)
-        except:
+        except Exception:
             mb.showwarning(title="Warning", message='The selected input file does not contain the word "' + word + '".')
             return
         expanded_rows = []

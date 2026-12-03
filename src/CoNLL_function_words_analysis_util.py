@@ -436,7 +436,7 @@ def verb_data_preparation_auxiliary(data):
         verb_deprel = ["auxpass", "aux"]
         data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
         return data_2
-    except:
+    except Exception:
         print(
             "ERROR: INPUT MUST BE A CoNLL TABLE CONTAINING THE SENTENCE ID, as produced by the NLP Suite parsers (Stanza, spaCy or Stanford CoreNLP) in the 'Parsers & annotators' GUI. The NLP Suite will exit."
         )

@@ -135,7 +135,7 @@ def create_output_directory(
                 NER_tag = "DATES"
             else:
                 NER_tag = str(kwargs["NERs"])
-        except:
+        except Exception:
             NER_tag = "ALL NERs"
         outputDir = IO_files_util.make_output_subdirectory(
             inputFilename, inputDir, outputDir, label=annotator + "_" + NER_tag + "_CoreNLP", silent=silent
@@ -1154,7 +1154,7 @@ def CoreNLP_annotate(
                 sentenceID += len(
                     CoreNLP_output["sentences"]
                 )  # update the sentenceID of the first sentence of the next split file
-            except:
+            except Exception:
                 print("Error processing sentence #: ", sentenceID_SV + 1, " in document ", tail)
 
     # generate output csv files and write output -----------------------------------------------
@@ -1236,7 +1236,7 @@ def CoreNLP_annotate(
                         outputFilename_tag = "DATES"
                     else:
                         outputFilename_tag = NERs
-                except:
+                except Exception:
                     NERs = "PERSON, ORGANIZATION, MISC, MONEY, NUMBER, ORDINAL, PERCENT, DATE, TIME, DURATION, SET, EMAIL, URL, CITY,STATE_OR_PROVINCE, COUNTRY, LOCATION, NATIONALITY, RELIGION, TITLE, IDEOLOGY, CRIMINAL_CHARGE,CAUSE_OF_DEATH"
                     outputFilename_tag = "ALL_NER"
                 outputFilename = IO_files_util.generate_output_file_name(
@@ -1616,7 +1616,7 @@ def process_json_normalized_date(config_filename, documentID, document, sentence
                     norm_date = token["normalizedNER"]
                     try:
                         tid = token["timex"]["tid"]
-                    except:
+                    except Exception:
                         print("   tid error")
                         tid = ""
                     # tense = date_get_tense(norm_date)
@@ -1654,7 +1654,7 @@ def process_json_normalized_date(config_filename, documentID, document, sentence
                     norm_date = token["normalizedNER"]
                     try:
                         tid = token["timex"]["tid"]
-                    except:
+                    except Exception:
                         print("   tid error")
                         tid = ""
                     info = date_get_info(norm_date)
@@ -1750,7 +1750,7 @@ def check_NER_tokenBegin_tokenEnd(NER):
         try:
             beginToken_nextRow = NER[index + 1][2]
             NERtag_nextRow = NER[index + 1][1]
-        except:
+        except Exception:
             beginToken_nextRow = None
             NERtag_nextRow = None
         # the NER values must have the same beginning/ending values AND
@@ -1883,7 +1883,7 @@ def process_json_ner(config_filename, documentID, document, sentenceID, json, **
                         else:
                             # date did not match required format
                             norm_date = ""
-                    except:
+                    except Exception:
                         print("normalizedNER not available.")
                         norm_date = ""
                     temp.append(norm_date)
@@ -2748,7 +2748,7 @@ def process_json_openIE(config_filename, documentID, document, sentenceID, json,
                 # T_S.append(token['normalizedNER'])
                 try:
                     T_S.append(token["normalizedNER"])
-                except:
+                except Exception:
                     print("normalizedNER not available.")
             if token["ner"] == "PERSON":
                 person_list.append(token["word"])
@@ -2854,7 +2854,7 @@ def process_json_openIE(config_filename, documentID, document, sentenceID, json,
         #     locations.append(el)
         try:
             visualize_GIS_maps(kwargs, locations, documentID, document, date_str)
-        except:
+        except Exception:
             print("GIS maps are currently not produced for OpenIE")
     return openIE  # 12 items returned
 
@@ -3412,7 +3412,7 @@ def check_pronouns(
                     # some pronouns extracted by CoreNLP coref as such may not be in the list
                     #   e.g., "we both" leading to error
                     pronouns_count[row["Pronoun"].lower()] += 1
-                except:
+                except Exception:
                     continue
         else:
             print("Wrong Option value!")

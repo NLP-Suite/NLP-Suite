@@ -599,7 +599,7 @@ def selectDirectory_set_options(window, input_main_dir_path, output_dir_path, ti
             # if there is no filename it would give an error
             try:
                 inputFilename.set("")  # inputFilename
-            except:
+            except Exception:
                 pass
             input_main_dir_path.set(directoryName)
         else:
@@ -829,7 +829,7 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
     if config_input_output_alphabetic_options[0][1] != "":  # check that there is a file path
         try:
             config_input_output_alphabetic_options[0][5]
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The config file\n"
@@ -868,7 +868,7 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
     if config_input_output_alphabetic_options[1][1] != "":  # check that there is a dir path
         try:
             config_input_output_alphabetic_options[1][5]
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The config file "
@@ -1725,7 +1725,7 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             missing_IO = display_IO_setup(
                 window, IO_setup_display_brief, config_filename, config_input_output_alphabetic_options
             )
-        except:
+        except Exception:
             pass
         if missing_IO != "":
             open_setup_IO_GUI = True

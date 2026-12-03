@@ -504,7 +504,7 @@ def Wordnet_bySentenceID(
     # The file is expected to have 2 columns with headers: Word, WordNet Category
     try:
         wn_dict = pd.read_csv(wordnetDict, encoding="utf-8", on_bad_lines="skip")
-    except:
+    except Exception:
         mb.showwarning(
             "Warning",
             "The file \n\n"
@@ -515,7 +515,7 @@ def Wordnet_bySentenceID(
     # set up the double list conll from the conll data
     try:
         connl = connl[["Form", "Lemma", "POS", "Sentence ID", "Document ID", "Document"]]
-    except:
+    except Exception:
         mb.showwarning(
             "Warning",
             "The file \n\n"

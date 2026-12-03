@@ -39,7 +39,7 @@ def _compute_bigram_stats(sentences, min_freq=2, stop_words=None):
             from nltk.corpus import stopwords
 
             stop_words = set(stopwords.words("english"))
-        except:
+        except Exception:
             stop_words = set()
 
     word_freq = Counter()

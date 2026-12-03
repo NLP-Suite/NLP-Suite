@@ -126,7 +126,7 @@ def select_csv(files, cols=None):
                 )  # gives error on CoNLL table ,on_bad_lines='error')
             else:
                 df = pd.read_csv(file, usecols=cols, encoding="utf-8", on_bad_lines="skip")
-        except:
+        except Exception:
             # https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html
             mb.showwarning(
                 title="Missing field(s)",

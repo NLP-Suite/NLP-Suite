@@ -522,7 +522,7 @@ def build_libraries(inputDir, outputDir):
         data_SimplexDate_lib = create_pkl_file(inputDir, name, "Value", True)
         try:
             data_SimplexDate_lib = data_SimplexDate_lib.rename(columns={"ID": "ID_data_date_number_text"})
-        except:
+        except Exception:
             pass
 
     name = "data_Complex"
@@ -680,7 +680,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_DateValues = data_Simplex_DateValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_DateValues = data_Simplex_DateValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # NUMBER records
@@ -705,7 +705,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_NumberValues = data_Simplex_NumberValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_NumberValues = data_Simplex_NumberValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # STRING records
@@ -727,7 +727,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_StringValues = data_Simplex_StringValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_StringValues = data_Simplex_StringValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # combine all three date, number, text dataframes into one
@@ -824,7 +824,7 @@ def build_data_xref_simplex_complex_ALL_lib(inputDir, outputDir):
                 # rename columns _x
                 xref_simplex_complex = xref_simplex_complex.rename(columns={"Order_x": "Order"})
                 xref_simplex_complex = xref_simplex_complex.rename(columns={"ID_setup_simplex_x": "ID_setup_simplex"})
-            except:
+            except Exception:
                 pass
 
             xref_simplex_complex = xref_simplex_complex.rename(columns={"Name": "Simplex name (xref)"})
@@ -5125,7 +5125,7 @@ def get_setup_complex_ID_Name_from_data_complex_ID(data_complex_ID):
             data_Complex_lib["ID_data_complex"] == data_complex_ID, "ID_setup_complex"
         ]
         setup_complex_ID = setup_complex_ID.iloc[0]
-    except:
+    except Exception:
         setup_complex_ID = -1
         mb.showwarning(
             title="Warning",
@@ -5148,7 +5148,7 @@ def get_setup_simplex_ID_Name_from_simplex_value_ID(data_simplex_ID):
             data_Simplex_lib["ID_data_simplex"] == data_simplex_ID, "ID_setup_simplex"
         ]
         setup_simplex_ID = setup_simplex_ID.iloc[0]
-    except:
+    except Exception:
         setup_simplex_ID = -1
         mb.showwarning(
             title="Warning",

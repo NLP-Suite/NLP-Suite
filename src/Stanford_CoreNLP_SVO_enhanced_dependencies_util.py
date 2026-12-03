@@ -28,7 +28,7 @@ def SVO_enhanced_dependencies_sent_data_reorg(sentence):  # reorganize the depen
         if result[idx]["ner"] == "TIME" or result[idx]["ner"] == "DATE":
             try:
                 result[idx]["normalizedNER"] = token["normalizedNER"]
-            except:
+            except Exception:
                 result[idx]["normalizedNER"] = "N/A"
         # reshape the dependencies to generate a dictionary whose syntactical head (governor) is the corrent token
         # the form: {dep: index}

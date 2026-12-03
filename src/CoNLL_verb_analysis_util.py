@@ -164,7 +164,7 @@ def verb_voice_data_preparation(data):
         verb_deprel = ["aux:pass", "aux"]
         data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
         return data_2
-    except:
+    except Exception:
         print("ERROR: INPUT MUST BE THE CoNLL TABLE CONTAINING THE SENTENCE ID. Program will exit.")
         mb.showinfo(
             "ERROR",

@@ -39,7 +39,7 @@ def _validate_csv_input(inputFilename):
         return None
     try:
         df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-    except:
+    except Exception:
         try:
             df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
         except Exception as e:
@@ -615,7 +615,7 @@ def run_mann_kendall_trend_test(
 
     try:
         df[date_col] = pd.to_datetime(df[date_col], infer_datetime_format=True)
-    except:
+    except Exception:
         mb.showwarning(title="Date parse error", message='Could not parse dates in column "' + date_col + '".')
         return filesToOpen
 
@@ -1256,7 +1256,7 @@ def run_change_point_test(
         df[date_col] = pd.to_datetime(df[date_col], infer_datetime_format=True)
         df = df.sort_values(date_col).reset_index(drop=True)
         x_is_date = True
-    except:
+    except Exception:
         # fall back to input order when the column is not parseable as a date
         df = df.reset_index(drop=True)
         x_is_date = False
@@ -1870,7 +1870,7 @@ def _is_date_column(series):
         try:
             pd.to_datetime(sample, infer_datetime_format=True)
             return True
-        except:
+        except Exception:
             return False
     return False
 
@@ -1918,7 +1918,7 @@ def run_automatic_tests(inputFilename, outputDir, chartPackage="Excel", dataTran
                     inputFilename, outputDir, date_col, val_col, chartPackage, dataTransformation
                 )
                 filesToOpen.extend(results)
-            except:
+            except Exception:
                 pass
 
     # --- Spearman correlation: pairs of numeric columns ---
@@ -1938,7 +1938,7 @@ def run_automatic_tests(inputFilename, outputDir, chartPackage="Excel", dataTran
                     dataTransformation=dataTransformation,
                 )
                 filesToOpen.extend(results)
-            except:
+            except Exception:
                 pass
 
     # --- Chi-square: categorical group col + frequency/count column ---
@@ -1960,7 +1960,7 @@ def run_automatic_tests(inputFilename, outputDir, chartPackage="Excel", dataTran
                             inputFilename, outputDir, group_col, other_cat, chartPackage, dataTransformation
                         )
                         filesToOpen.extend(results)
-                    except:
+                    except Exception:
                         pass
 
     return filesToOpen

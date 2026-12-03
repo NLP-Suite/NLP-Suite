@@ -832,7 +832,7 @@ def get_NER_list(package, language):
                 break
         try:
             NER_list = Stanza_util.NER_dict[short]
-        except:
+        except Exception:
             # check that NER is available first
             if Stanza_util.check_Stanza_annotator_availability(["NER"], short, long, silent=False):
                 # then check for specific NER tags for the selected language

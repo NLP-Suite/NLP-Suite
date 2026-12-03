@@ -300,9 +300,9 @@ Since then the code has had a full RUN-button rewrite (v1.6.2), a chart-engine r
 
 Re-measured 18 Nov 2026 over `src/` (223 files). The 16 Jul figures are in brackets.
 
-### 12.3 Silent failures: 212 bare `except:` [221]
+### 12.3 Silent failures
 
-Largest reliability lever. Convert to `except Exception`, and on user-facing paths report via `messagebox`. Worst files in July: `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
+No bare `except:` is left (185 became `except Exception:` on `spike/1.6.51-backlog`; none guarded a `sys.exit` or an import). What is left is what they hide: many handlers are `pass` or a `print`. On user-facing paths, catch the specific exception and report it with `messagebox`. Worst files in July: `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
 
 ### 12.4 Wrong-result risks
 
@@ -321,7 +321,7 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 - Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 - About 900 `print()` calls. Move to `logging` over time.
 
-**Order:** the F821 left in §12.1 → bare excepts on user paths → B006.
+**Order:** the F821 left in §12.1 → silent handlers on user paths → B006.
 
 ## 13. Branches
 

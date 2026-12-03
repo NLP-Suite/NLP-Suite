@@ -159,7 +159,7 @@ def display_available_options():
             # lang_dict_rev will use alias, instead of lang_name, as found in resources.json
             # e.g., stanza.download(Stanza_util.lang_dict_rev['en'])
             stanza.download(Stanza_util.lang_dict_rev[language])
-        except:
+        except Exception:
             import stanza.resources.common
 
             DEFAULT_MODEL_DIR = stanza.resources.common.DEFAULT_MODEL_DIR

@@ -66,7 +66,7 @@ def prepare_data_to_be_plotted_inExcel(
         # low_memory=False: read each column in one pass so pandas infers a single dtype per column
         # (avoids the "Columns (N) have mixed types" DtypeWarning on large CSVs like a big CoNLL table).
         data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
-    except:
+    except Exception:
         try:
             data = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
             IO_user_interface_util.timed_alert(
@@ -1820,7 +1820,7 @@ def Sankey(data, outputFilename, var1, lengthvar1, var2, lengthvar2, three_way_S
     if type(data) == str:
         try:
             data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The input file "
@@ -2230,22 +2230,22 @@ def TimeMapper(data, outputFilename, var, date_format_var, cumulative, monthly=N
         for i in range(0, len(data[date_field])):
             try:
                 date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-            except:
+            except Exception:
                 continue
         for i in range(0, len(data[date_field])):
             try:
                 year.append(re.search(r"\d{4}", date[i])[0])
-            except:
+            except Exception:
                 continue
         for i in range(0, len(data[date_field])):
             try:
                 month.append(year[i] + "-" + date[i][0:2])
-            except:
+            except Exception:
                 continue
         for i in range(0, len(data[date_field])):
             try:
                 day.append(month[i] + "-" + date[i][3:5])
-            except:
+            except Exception:
                 continue
         data["year"] = year
         data["month"] = month
@@ -2411,7 +2411,7 @@ def visualize_colormap_data(
     plt.figure(figsize=figsize)
     try:
         sns.heatmap(transposed_data, annot=False, fmt=".2f", cmap=color, cbar_kws={"label": normalize})
-    except:
+    except Exception:
         print("There appears to be ann error with cmap; we revert to default ")
         sns.heatmap(transposed_data, annot=False, fmt=".2f", cmap="YlOrBr", cbar_kws={"label": normalize})
     ax = plt.gca()
@@ -2636,7 +2636,7 @@ def cmaps(start_color, end_color):
     cmap_custom = LinearSegmentedColormap.from_list("custom", colors, N=256)
     try:
         return cmap_custom
-    except:
+    except Exception:
         return "YlOrBr"
 
 
@@ -5566,13 +5566,13 @@ def MALLET_heatmap(
 
     try:
         topics = pd.read_csv(topics_file, encoding="utf-8", on_bad_lines="skip")
-    except:
+    except Exception:
         topics = pd.read_csv(topics_file, encoding="ISO-8859-1", on_bad_lines="skip")
     topics.columns = ["Topic", "Weight", "Keys"]
 
     try:
         composition = pd.read_csv(composition_file, encoding="utf-8", on_bad_lines="skip")
-    except:
+    except Exception:
         composition = pd.read_csv(composition_file, encoding="ISO-8859-1", on_bad_lines="skip")
     num_topics = len(composition.columns) - 2
     composition.columns = ["Document ID", "Document"] + [f"Topic {i}" for i in range(1, num_topics + 1)]

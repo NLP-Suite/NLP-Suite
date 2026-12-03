@@ -399,14 +399,14 @@ def Stanza_annotate(
         Stanza_output = []
         try:
             Stanza_output = nlp(text)
-        except:
+        except Exception:
             if "multilingual" in language:
                 try:
                     nlp = IO_internet_util.stanza_multilingual_pipeline(
                         lang_id_config={"langid_lang_subset": ["en", "multilingual"]}
                     )
                     Stanza_output = nlp(text)
-                except:
+                except Exception:
                     mb.showinfo(
                         "Warning",
                         "Stanza encountered an error trying to download the language pack "
@@ -564,7 +564,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
             for i in range(len(dicts)):
                 temp_df = pd.DataFrame.from_dict([dicts[i]])
                 out_df = pd.concat([out_df, temp_df], ignore_index=True)
-        except:
+        except Exception:
             dicts = stanza_doc.to_dict()
             for i in range(len(dicts)):
                 temp_df = pd.DataFrame.from_dict(dicts[i])
@@ -658,7 +658,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
                     and sentences[0].constituency is not None
                 ):
                     has_constituency = True
-            except:
+            except Exception:
                 pass
             if has_constituency:
                 clause_tags_all = []
@@ -668,7 +668,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
                         full_list, _ = Stanford_CoreNLP_clause_util.clausal_info_extract_from_string(tree_str)
                         for tag_list in full_list:
                             clause_tags_all.append(tag_list[0] if isinstance(tag_list, list) else "")
-                    except:
+                    except Exception:
                         for _ in sent.words:
                             clause_tags_all.append("")
                 if len(clause_tags_all) == len(out_df):
@@ -729,7 +729,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
                                         out_df.at[j, "Multi-Word Expression"] = (
                                             out_df.at[j - 1, "Form"] + " " + out_df.at[j + 1, "Multi-Word Expression"]
                                         )
-                                    except:
+                                    except Exception:
                                         print()
             i += 1
 

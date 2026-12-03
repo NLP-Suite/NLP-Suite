@@ -59,7 +59,7 @@ def sample_corpus_by_document_id(table, inputDir, outputDir):
     data = pd.read_csv(table, encoding="utf-8", on_bad_lines="skip")
     try:
         print(data["Document"])
-    except:
+    except Exception:
         mb.showwarning(
             title="Warning",
             message="The selected csv INPUT file\n\n"

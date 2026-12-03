@@ -415,7 +415,7 @@ def getScript(script):
 
     try:
         val = pydict[script]
-    except:
+    except Exception:
         # entry not in dic; programming error; must be added!
         mb.showwarning(
             title="Warning",

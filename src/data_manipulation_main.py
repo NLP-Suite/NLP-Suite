@@ -463,7 +463,7 @@ if __name__ == "__main__":
                     try:
                         if pressedPlus == False:
                             select_csv_field_menu.configure(state="disabled")
-                    except:
+                    except Exception:
                         pass
                     comparator_menu.configure(state="disabled")
 

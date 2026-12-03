@@ -221,7 +221,7 @@ def compute_csv_column_statistics_NoGroupBy(
             #   but you do know it has just a single column.
             #   In that case you can safely call squeeze to ensure you have a Series.
             df = pd.read_csv(inputFilename, encoding="utf-8", index_col=False, on_bad_lines="skip").squeeze("columns")
-        except:
+        except Exception:
             mb.showwarning(
                 title="Data encoding error",
                 message="The input file\n\n"
@@ -384,7 +384,7 @@ def compute_csv_column_statistics_groupBy(
     # reading csv file
     try:
         df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip").squeeze("columns")
-    except:
+    except Exception:
         mb.showwarning(
             title="Data encoding error",
             message="The input file\n\n"
@@ -461,7 +461,7 @@ def compute_csv_column_statistics_groupBy(
         column_name = plotField[0]
         try:
             df_group = df_group[[column_name]]
-        except:
+        except Exception:
             return None
         df_list = [pd.concat([df_group[column_name]], keys=[column_name], names=["Column header"])]
     else:
@@ -694,7 +694,7 @@ def compute_csv_column_frequencies(
     if "Document" in headers:
         try:
             removed_hyperlinks, inputFilename = IO_csv_util.remove_hyperlinks(inputFilename)
-        except:
+        except Exception:
             pass
     data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     if data.empty:
@@ -714,7 +714,7 @@ def compute_csv_column_frequencies(
             try:
                 if data["Document"].nunique() <= 1:
                     tracked = False  # if we find a non byDoc , exit immediately
-            except:
+            except Exception:
                 pass
         else:
             # file_label = file_label + 'by'+group_cols[0] # add only the first element

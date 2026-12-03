@@ -168,7 +168,7 @@ def display_widget_info(window, e, x_coordinate, y_coordinate, x_coordinate_hove
     if _tooltip_window is not None:
         try:
             _tooltip_window.destroy()
-        except:
+        except Exception:
             pass
         _tooltip_window = None
 
@@ -267,7 +267,7 @@ def delete_display_widget_lb(window, e, text_info):
     if _tooltip_window is not None:
         try:
             _tooltip_window.destroy()
-        except:
+        except Exception:
             pass
         _tooltip_window = None
 

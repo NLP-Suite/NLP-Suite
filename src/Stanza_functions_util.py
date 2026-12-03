@@ -94,7 +94,7 @@ def lemmatize_stanza_word_cached(word, return_empty_string=True):
 def lemmatize_stanza_word(text_to_process, return_empty_string=True):
     try:
         return text_to_process.sentences[0].words[0].lemma
-    except:
+    except Exception:
         if return_empty_string:
             return ""
         else:

@@ -1245,7 +1245,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                         import dateutil.parser
 
                         date_obj = dateutil.parser.parse(date_str)
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",
@@ -1264,7 +1264,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                     # date_format = "%Y-%m-%d"  # Old code
                     try:
                         date_obj = datetime.datetime.strptime(date_str, date_format)
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",
@@ -1324,7 +1324,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                                     #     .strftime(GEXF_DATE_FORMAT)}
                                 ],
                             )
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",

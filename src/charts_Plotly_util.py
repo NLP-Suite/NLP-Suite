@@ -66,7 +66,7 @@ def create_Plotly_chart(
         data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
     except pd.errors.ParserError:
         data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter", low_memory=False)
-    except:
+    except Exception:
         print("Error: failed to read the csv file : " + inputFilename)
         return
     # print on X-axis the filename w/o path
@@ -87,7 +87,7 @@ def create_Plotly_chart(
 
         try:
             data["Document"] = data["Document"].apply(do)
-        except:
+        except Exception:
             pass
         if not csv_field_Y_axis_list:
             x_cols = headers[cols_to_plot[j][0]]

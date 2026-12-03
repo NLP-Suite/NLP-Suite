@@ -71,7 +71,7 @@ from nltk.corpus import stopwords
 # https://spacy.io/usage/models OTHER LANGUAGES ARE AVAILABLE; CHECK WEBSITE!
 try:
     spacy.load("en_core_web_sm")
-except:
+except Exception:
     mb.showerror(
         title="Library error",
         message="The Gensim tool could not find the English language model of spaCy (en_core_web_sm).\n\n"
@@ -148,7 +148,7 @@ def malletModelling(MalletDir, outputDir, corpus, num_topics, id2word, data_lemm
     config_filename = "topic_modeling_gensim_config.csv"
     try:
         ldamallet = gensim.models.wrappers.LdaMallet(MalletDir, corpus=corpus, num_topics=num_topics, id2word=id2word)
-    except:
+    except Exception:
         head, scriptName = os.path.split(os.path.basename(__file__))
         routine_options = reminders_util.getReminders_list(scriptName)
         reminders_util.checkReminder(
@@ -587,7 +587,7 @@ def run_Gensim(
     pyLDAvis.prepared_data_to_html(vis)
     try:
         pyLDAvis.save_html(vis, outputFilename)
-    except:
+    except Exception:
         mb.showerror(title="Output html file error", message="Gensim failed to generate the html output file.")
         return
     filesToOpen.append(outputFilename)

@@ -75,7 +75,7 @@ def createCharts(distanceoutputFilename, outputDir, filesToOpen, chartPackage, d
     xlsxFilename = outputFiles.replace(".xlsx", "_Geodesic.xlsx")
     try:
         os.rename(outputFiles, xlsxFilename)
-    except:
+    except Exception:
         # the file already exists and must be removed
         if os.path.isfile(xlsxFilename):
             os.remove(xlsxFilename)
@@ -108,7 +108,7 @@ def createCharts(distanceoutputFilename, outputDir, filesToOpen, chartPackage, d
     xlsxFilename = outputFiles.replace(".xlsx", "_GreatCircle.xlsx")
     try:
         os.rename(outputFiles, xlsxFilename)
-    except:
+    except Exception:
         # the file already exists and must be removed
         if os.path.isfile(xlsxFilename):
             os.remove(xlsxFilename)
@@ -454,7 +454,7 @@ def computeDistancesFromSpecificLocation(
 
         try:
             dt = pd.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")
-        except:
+        except Exception:
             mb.showerror(
                 title="File error",
                 message="There was an error in the function 'Compute GIS distance from specific location' reading the output file\n"
@@ -483,7 +483,7 @@ def computeDistancesFromSpecificLocation(
     else:
         try:
             dt = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
-        except:
+        except Exception:
             mb.showerror(
                 title="Input file error",
                 message="There was an error in the function 'Compute GIS distance from specific location' reading the input file\n"

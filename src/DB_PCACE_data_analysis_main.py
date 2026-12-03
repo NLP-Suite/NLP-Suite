@@ -944,7 +944,7 @@ def _update_required_object_dropdown(*args):
     obj_type = object_type_var.get()
     try:
         c_menu, s_menu = DB_PCACE_data_analysis_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         required_object["values"] = c_menu
@@ -1111,7 +1111,7 @@ def _merge_grammar_objects():
     # Get the list of possible targets (all objects of same type except source)
     try:
         c_menu, s_menu = DB_PCACE_data_analysis_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         targets = [n for n in c_menu if n != source_name]
@@ -1730,7 +1730,7 @@ simplex_value.configure(state="disabled")
 
 try:
     simplex_list = DB_PCACE_data_analysis_util.get_data_simplex_text_date_number(simplex_value_type_var.get())
-except:
+except Exception:
     simplex_list = []
 simplex_value_menu = simplex_list
 simplex_value["values"] = simplex_value_menu

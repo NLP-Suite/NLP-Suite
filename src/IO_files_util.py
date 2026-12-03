@@ -389,7 +389,7 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
 
         try:
             a = pd.read_csv(configFileName, index_col=False, encoding="utf-8", on_bad_lines="skip")
-        except:
+        except Exception:
             if configFileName == "NLP_default_IO_config.csv":
                 if not silent:
                     mb.showwarning(
@@ -410,7 +410,7 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
         a = a.dropna(subset=["Sort order"])
         try:
             sort_order = str(a["Sort order"][1])
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             sort_order = 0
 
@@ -432,12 +432,12 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
             aa = float(sort_order)
             aa = int(aa)
             sort_order = str(aa)
-        except:
+        except Exception:
             pass
 
         try:
             separator = a["Item separator character(s)"][1]
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             separator = ""
 
@@ -446,17 +446,17 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
 
         try:
             date_format = a["Date format"][1]
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             date_format = ""
 
         try:
             date_pos = int(a["Date position"][1])
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             try:
                 date_pos = int(a["Date position"][1])  # changed to 0 from 1
-            except:
+            except Exception:
                 date_pos = 9e999
 
         files = sort_by_filename_settings(files, fileType, sort_order, separator, date_format, date_pos)
@@ -1125,7 +1125,7 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
                     elif file.endswith(".html") and "Folium" in file:
                         try:
                             openFile(window, file)
-                        except:
+                        except Exception:
                             pass
         return
 
@@ -1172,7 +1172,7 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
                 else:
                     try:
                         openFile(window, file)
-                    except:
+                    except Exception:
                         print()
             # once printed empty array
         # if len(filesToOpen)>0:
@@ -1465,7 +1465,7 @@ def getScript(pydict, script):
 
     try:
         val = pydict[script]
-    except:
+    except Exception:
         if "---------------------" in script or len(script) == 0:
             mb.showwarning(
                 title="Warning",

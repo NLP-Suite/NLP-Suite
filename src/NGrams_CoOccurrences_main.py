@@ -323,7 +323,7 @@ def run():
                     try:
                         date_text = ""
                         date_text = filename.split(items_separator_var)[date_position_var - 1]
-                    except:  # if a file in the folder has no date it will break the code
+                    except Exception:  # if a file in the folder has no date it will break the code
                         pass
                     try:
                         datetime.datetime.strptime(date_text, new_date_format)
@@ -1243,7 +1243,7 @@ def get_year_group(*args):
         try:
             number_of_years = int(result[0])
             # if not isinstance(result[0], int):
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="You must enter an integer value. The value " + str(result[0]) + " is not an integer.",

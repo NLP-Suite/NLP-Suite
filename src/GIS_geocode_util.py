@@ -61,7 +61,7 @@ def extract_date_from_filename(filename):
             if match:
                 return match.group(0)  # Return matched date string
         return ""
-    except:
+    except Exception:
         return ""
 
 
@@ -446,13 +446,13 @@ def process_geocoded_data_for_kml(
             if event != "":
                 description = description + "\n" + "<i><b>Event</b></i>: " + event + "<br/><br/>"
             pnt.description = description
-        except:
+        except Exception:
             print("Error processing ", location.upper(), ". No sentence available for description field.")
         # TODO MINO GIS date option
         if datePresent:
             try:
                 GEPdateFormat = convertToGEP(date)
-            except:
+            except Exception:
                 print(date)
                 GEPdateFormat = ""
             pnt.timespan.begin = GEPdateFormat
@@ -460,7 +460,7 @@ def process_geocoded_data_for_kml(
 
     try:
         kml.save(kmloutputFilename)
-    except:
+    except Exception:
         mb.showwarning(
             title="kml file save failure",
             message="Saving the kml file failed. A typical cause of failure is is bad characters in the input text/csv file(s) (e.g, 'LINE TABULATION' or 'INFORMATION SEPARATOR ONE' characters).\n\nThe GIS KML script will now try to automattically clean the kml file, save it in safe mode, and open the kml file in Google Earth Pro.\n\nIf the file cleaning was successful, the map will display correctly. If not, Google Earth Pro will open exactly on the bad character position. Remove the character and save the file. But, you should really clean the original input txt/csv file.",
@@ -740,7 +740,7 @@ def geocode(
                         try:
                             doc = item[4] if len(item) > 4 else ""
                             date = extract_date_from_filename(doc)
-                        except:
+                        except Exception:
                             date = ""
                 if NER_Tag == "COUNTRY":
                     NER_Tag_Nominatim = "country"
@@ -756,7 +756,7 @@ def geocode(
                     try:
                         sentence = item[2]
                         document = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(item[3]))[1]
-                    except:
+                    except Exception:
                         sentence = ""
                         document = ""
             # avoid repetition so as not to access the geocoder service several times for the same location;
@@ -857,7 +857,7 @@ def geocode(
                             location.address,
                         )  # extracting lat from the request results
                         print(f" -> ({lat}, {lng})")
-                    except:
+                    except Exception:
                         lat, lng, address = 0, 0, " LOCATION NOT FOUND BY " + geocoder
                         locationsNotFound = locationsNotFound + 1
                         geowriterNotFound.writerow([itemToGeocode, NER_Tag])
@@ -938,13 +938,13 @@ def geocode(
                     if _has(sentence):
                         _parts.append("<i><b>Sentence</b></i>: " + str(sentence))
                     pnt.description = "<br/><br/>".join(_parts) + "<br/><br/>"
-                except:
+                except Exception:
                     pnt.description = "<i><b>Location</b></i>: " + str(itemToGeocode) + "<br/><br/>"
 
                 if datePresent:
                     try:
                         GEPdateFormat = convertToGEP(date)
-                    except:
+                    except Exception:
                         print(date)
                         GEPdateFormat = ""
                     pnt.timespan.begin = GEPdateFormat
@@ -996,7 +996,7 @@ def geocode(
     if geocoded_count > 0:
         try:
             kml.save(kmloutputFilename)
-        except:
+        except Exception:
             mb.showwarning(
                 title="kml file save failure",
                 message="Saving the kml file failed. A typical cause of failure is is bad characters in the input text/csv file(s) (e.g, 'LINE TABULATION' or 'INFORMATION SEPARATOR ONE' characters).\n\nThe GIS KML script will now try to automattically clean the kml file, save it in safe mode, and open the kml file in Google Earth Pro.\n\nIf the file cleaning was successful, the map will display correctly. If not, Google Earth Pro will open exactly on the bad character position. Remove the character and save the file. But, you should really clean the original input txt/csv file.",
@@ -1168,7 +1168,7 @@ def convertToGEP(date):
                     pass
         try:
             currentDateFormat = dateutil.parser.parse(date)
-        except:
+        except Exception:
             mb.showerror(
                 title="Date error",
                 message="There was an error in processing the date '"
@@ -1181,7 +1181,7 @@ def convertToGEP(date):
         # pre 1900 dates may give a problem in Windows: ValueError: format %y requires year >= 1900 on Windows
         try:
             GEPdateFormat = currentDateFormat.strftime("%Y-%m-%d")
-        except:
+        except Exception:
             mb.showerror(
                 title="Date error",
                 message="There was an error in processing the date '"

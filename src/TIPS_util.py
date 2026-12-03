@@ -17,7 +17,7 @@ def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
     try:
         if len(lookup[selected_TIPS]) == 0:
             pass
-    except:
+    except Exception:
         mb.showinfo(
             title="TIPS keyError",
             message="There was an error in the TIPS dictionary lookup for \n\n"

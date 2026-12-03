@@ -771,7 +771,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 # Get the setup names for the dropdowns (may be empty if no DB loaded yet)
 try:
     _sql_setup_complex_menu, _sql_setup_simplex_menu = DB_PCACE_data_analyzer_util.get_setup_complex_simplex_names()
-except:
+except Exception:
     _sql_setup_complex_menu, _sql_setup_simplex_menu = [], []
 
 
@@ -820,7 +820,7 @@ def _update_required_object_dropdown_sql(*args):
     _ensure_libraries_loaded()
     try:
         c_menu, s_menu = DB_PCACE_data_analyzer_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         required_object_sql["values"] = c_menu

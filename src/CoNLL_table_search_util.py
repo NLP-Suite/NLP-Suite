@@ -115,7 +115,7 @@ def search_deps(token_id_in_sentence, sentence_CoNLL_records, searchedCoNLLField
     """
     try:
         token = sentence_CoNLL_records[int(token_id_in_sentence) - 1]
-    except:
+    except Exception:
         mb.showwarning(
             title="CoNLL table error",
             message="The records in the CoNLL table appear to be out of sequence, leading to computing errors. Please, make sure that you haven't tinkered with the file sorting the data by any columns other than RecordID.\n\nSort the data by RecordID (col. 9) and try again.",

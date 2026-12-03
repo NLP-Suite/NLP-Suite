@@ -559,7 +559,7 @@ def run():
         if len(data) <= 1000000:
             try:
                 data = sorted(data, key=lambda x: int(x[recordID_position]))
-            except:
+            except Exception:
                 mb.showwarning(
                     title="CoNLLL table ill formed",
                     message="The CoNLL table is ill formed. You may have tinkered with it. Please, rerun the parser (Stanford CoreNLP, Stanza, or spaCy) since many scripts rely on the CoNLL table.",
