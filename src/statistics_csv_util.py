@@ -890,20 +890,20 @@ def compute_csv_column_frequencies(
             )
 
             # you can pass Document ID and Document (e.g., in NLTK unusual words), Document (e.g., annotator POS)
-            if "Document" in group_cols[0]:
-                # Create a dictionary to map each document to its index starting from 1
-                document_id_map = {
-                    document: i + 1 for i, document in enumerate(group_cols_count[group_cols[0]].unique())
-                }
-
-                # Add the 'Document ID' column to the dataframe
-                # Document ID should always be the first item, before Document
-                group_cols_count["Document ID"] = group_cols_count[group_cols[0]].map(document_id_map)
+            # Document ID should always be the first item, before Document; the documents were numbered in the
+            #   value_counts order of group_cols_count (most values first), not as the corpus was read (#1281)
+            if "Document" in group_cols[0] and group_cols[0] != "Document ID":
+                group_cols_count["Document ID"] = group_cols_count[group_cols[0]].map(
+                    chart_shape_util.document_ids(data, group_cols[0])
+                )
 
             # Merge the counts back into the original dataframe
             data_final = pd.merge(group_cols_count, plot_cols_count, how="inner", on=group_cols[0])
             # Remove potential duplicate rows
             data_final = data_final.drop_duplicates()
+            # documents in reading order, each one's values still most frequent first (#1281)
+            if "Document ID" in data_final.columns:
+                data_final = data_final.sort_values("Document ID", kind="stable")
 
             # Rearrange columns to desired order
             if group_cols[0] == "Document ID" and group_cols[1] == "Document":
@@ -995,6 +995,9 @@ def compute_csv_column_frequencies(
                             _piv = data_final.pivot_table(
                                 index=_fld, columns=_grp, values=_freq_fld, aggfunc="sum", fill_value=0
                             )
+                            _order = chart_shape_util.group_order(data_final, _grp)  # reading order (#1281)
+                            if _order is not None:
+                                _piv = _piv[_order]
                             _piv.columns = [os.path.splitext(os.path.basename(str(c)))[0] for c in _piv.columns]
                             _plt.figure(figsize=(min(6 + 0.18 * _D, 40), min(4 + 0.28 * _V, 30)))
                             # labels only when few enough to read; otherwise the colour field tells the story

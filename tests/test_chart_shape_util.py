@@ -77,3 +77,47 @@ def test_documents_with_the_same_name_get_distinct_labels(pd):
     )
     out = shape.choose_grouped_chart(data, "Document", "Type", "Frequency_Type")
     assert sorted(c for _, c in out["columns_list"]) == ["story", "story (2)"]
+
+
+# #1281: documents came out in alphabetical order (pivot_table sorts), not in the order the corpus was read
+
+
+def _reading_order(pd):
+    # read in the order b, c, a (Document ID 1, 2, 3)
+    rows = []
+    for doc_id, name in ((1, "/corpus/b.txt"), (2, "/corpus/c.txt"), (3, "/corpus/a.txt")):
+        for v in range(4):
+            rows.append({"Document ID": doc_id, "Document": name, "Type": f"T{v}", "Frequency_Type": v + 1})
+    return pd.DataFrame(rows)
+
+
+def test_document_series_follow_the_document_ids(pd):
+    out = shape.choose_grouped_chart(_reading_order(pd), "Document", "Type", "Frequency_Type")
+    assert out["x_field"] == "Type"
+    assert [c for _, c in out["columns_list"]] == ["b", "c", "a"]
+
+
+def test_documents_on_the_x_axis_follow_the_document_ids(pd):
+    data = _reading_order(pd)
+    data = data[data["Type"] == "T0"]  # one value: the documents go on the x axis
+    data = pd.concat([data, data.assign(Type="T1")])
+    out = shape.choose_grouped_chart(data, "Document", "Type", "Frequency_Type")
+    assert out["x_field"] == "Document"
+    assert list(out["chart_data"]["Document"]) == ["/corpus/b.txt", "/corpus/c.txt", "/corpus/a.txt"]
+
+
+def test_document_ids_keep_the_inputs_ids(pd):
+    # #1281: the by-document table numbered the documents by how many values each had (value_counts order)
+    data = pd.DataFrame(
+        {
+            "Document ID": [1, 2, 2, 2, 3],
+            "Document": ["b.txt", "c.txt", "c.txt", "c.txt", "a.txt"],
+            "NER": list("xyzxy"),
+        }
+    )
+    assert shape.document_ids(data, "Document") == {"b.txt": 1, "c.txt": 2, "a.txt": 3}
+
+
+def test_document_ids_without_ids_follow_reading_order(pd):
+    data = pd.DataFrame({"Document": ["b.txt", "c.txt", "c.txt", "a.txt", "b.txt"]})
+    assert shape.document_ids(data, "Document") == {"b.txt": 1, "c.txt": 2, "a.txt": 3}

@@ -16,6 +16,23 @@ SERIES_MAX = 12  # max coloured series / legend entries for a legible grouped ch
 X_MAX = 40  # max x-axis categories before the bars get too cramped
 
 
+def document_ids(data, doc_col):
+    """Document -> Document ID in reading order: the input's own IDs when it has them, else the order in which the
+    documents first appear (#1281: they were numbered by how many values each had)."""
+    if doc_col != "Document ID" and "Document ID" in data.columns:
+        pairs = data[[doc_col, "Document ID"]].drop_duplicates(doc_col)
+        return dict(zip(pairs[doc_col], pairs["Document ID"], strict=True))
+    return {d: i + 1 for i, d in enumerate(data[doc_col].unique())}
+
+
+def group_order(data_final, grp):
+    """The groups (documents) in reading order, i.e. by Document ID, when the table has one; else None (#1281)."""
+    if grp == "Document ID" or "Document ID" not in data_final.columns:
+        return None
+    ids = data_final[[grp, "Document ID"]].drop_duplicates(grp)
+    return list(ids.sort_values("Document ID", kind="stable")[grp])
+
+
 def choose_grouped_chart(data_final, grp, fld, freq_fld, *, series_max=SERIES_MAX, x_max=X_MAX):
     """The chart for a long table of (grp, fld, freq_fld) rows, e.g. (Document, NER date type, Frequency_...).
 
@@ -35,9 +52,15 @@ def choose_grouped_chart(data_final, grp, fld, freq_fld, *, series_max=SERIES_MA
             x_field, series_field = fld, grp  # x = field, one coloured series per document
         else:
             x_field, series_field = grp, fld  # x = document, one coloured series per field value
-        wide = data_final.pivot_table(
-            index=x_field, columns=series_field, values=freq_fld, aggfunc="sum", fill_value=0
-        ).reset_index()
+        wide = data_final.pivot_table(index=x_field, columns=series_field, values=freq_fld, aggfunc="sum", fill_value=0)
+        # pivot_table sorts the groups alphabetically: put the documents back in the order the corpus was read
+        order = group_order(data_final, grp)
+        if order is not None:
+            if series_field == grp:
+                wide = wide[order]
+            else:
+                wide = wide.reindex(order)
+        wide = wide.reset_index()
         series_values = [c for c in wide.columns if c != x_field]
         # The series-column name IS the legend label. Name them cleanly (document series: basename without
         # path or extension; field-value series: the value) and without a 'Frequency' prefix, so the shared
