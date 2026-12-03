@@ -366,9 +366,7 @@ def activate_GUI_options():
 wordclouds_var.set("Python WordCloud")
 selectedImage_var.set("")
 use_contour_only_var.set(1)
-wordclouds = tk.OptionMenu(
-    window, wordclouds_var, "Python WordCloud", "TagCrowd", "WordArt", "Wordclouds"
-)
+wordclouds = tk.OptionMenu(window, wordclouds_var, "Python WordCloud", "TagCrowd", "WordArt", "Wordclouds")
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.entry_box_x_coordinate + 120, y_multiplier_integer, wordclouds, True
 )
@@ -1173,7 +1171,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
     # this will display the correct hover-over info after the python call, in case options were changed

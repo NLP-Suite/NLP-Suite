@@ -4,7 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
-## Unreleased
+## Unreleased (1.6.51)
+- **One warning, not five, when the parser settings are missing (running from source code).** With no parser settings file, a window warned about it each time it read them (up to five times while it opened). It now warns once; the Parser & language setup window, which explains it itself, does not; and the tool's own message says the setup window opens next and may be behind it.
+
+## Unreleased (1.6.50)
 - **Switching a reminder off works.** Many reminders are kept twice in reminders.csv, once for their window and once for all windows. The Reminders dropdown switched off one copy while the popup read the other, so the reminder kept coming back. Both copies now change together, and the dropdown lists each reminder once.
 - **Windows open sooner.** Every window used to load pandas, a large data library, only to read the reminders and the parser settings, and checked the packages it needs by loading each one. It now reads those small files directly and only looks the packages up. On a Mac the light tools (the menu, the file tools, Sample corpus, Knowledge graphs) open about a third faster, about 1.2 seconds instead of 1.9; the gain should be larger on Windows, where pandas is slower to load. The heavy analysis tools still load their libraries when they open.
 - **No waiting on a slow or blocked network.** Each window used to ask GitHub for the newest release before you could use it, which could take up to about half a minute on a blocked or very slow connection. The window now opens at once, shows "Release 1.6.50/..." until GitHub answers, and the NLP Suite asks only once per session. "Watch videos" opens the video in your browser directly instead of first downloading the page, which could hang the window.

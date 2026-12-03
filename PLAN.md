@@ -44,5 +44,5 @@ Ask students who report update problems to send the update log to coralynn.yang@
 2. **Trim the spec further** (§2.1): it keeps spaCy, pandas and the rest for the language advisor, which since #1732 runs on `python-env`. Probe build first.
 3. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
 4. The backlog's enhancements and unlabelled notes (§11): keep the few still wanted, close the rest.
-5. The updater's other limits: no checksum or resume, the GitHub API rate limit (§15). The repeated config warning on a first run from source (§5.3).
+5. The updater's other limits: no checksum or resume, the GitHub API rate limit (§15).
 6. **Later:** outdated NLP tools and models (§16), each its own opt-in change checked with the sweep; tech debt in §12's order (bare `except:` first) and the missing chart regression tests (§12.6); the UI overhaul (§7), as its own releases.

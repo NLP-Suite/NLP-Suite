@@ -8,9 +8,8 @@ import importlib.util
 import os
 from unittest import mock
 
-import pytest
-
 import _real_pandas
+import pytest
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 HEADER = (
@@ -84,3 +83,18 @@ def test_reads_what_pandas_read(config_util, tmp_path, case):
     finally:
         _real_pandas.swap_out(saved)
     assert got == expected
+
+
+def test_missing_config_warns_once_per_process(config_util, monkeypatch):
+    """With no config file a window read it 3 to 5 times and warned each time (docs/future-work.md §5.3)."""
+    monkeypatch.setattr(config_util.sys, "argv", ["style_analysis_main.py"])
+    for _ in range(4):
+        assert config_util.read_NLP_package_language_config()[0] is True
+    assert config_util.mb.showwarning.call_count == 1
+
+
+def test_missing_config_does_not_warn_in_the_setup_gui(config_util, monkeypatch):
+    """The Parser & language setup GUI shows its own message about the missing file."""
+    monkeypatch.setattr(config_util.sys, "argv", [os.path.join("src", "NLP_setup_package_language_main.py")])
+    assert config_util.read_NLP_package_language_config()[0] is True
+    assert config_util.mb.showwarning.call_count == 0

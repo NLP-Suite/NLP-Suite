@@ -17,6 +17,7 @@
 
 import csv
 import os
+import sys
 import tkinter.messagebox as mb
 
 import GUI_IO_util
@@ -182,6 +183,21 @@ def _config_value(row, i):
     return row[i]
 
 
+# A tool reads the parser config many times while its window is built (52 calls in 28 files); with no config
+# file each read warned again, 3 to 5 times per window (docs/future-work.md §5.3). Warn once per process, and not
+# in the Parser & language setup GUI itself, which shows its own message.
+_missing_package_config_warned = False
+_SETUP_PACKAGE_GUI = "NLP_setup_package_language_main.py"
+
+
+def _should_warn_missing_package_config():
+    global _missing_package_config_warned
+    if _missing_package_config_warned or os.path.basename(sys.argv[0] if sys.argv else "") == _SETUP_PACKAGE_GUI:
+        return False
+    _missing_package_config_warned = True
+    return True
+
+
 def read_NLP_package_language_config():
     package = ""
     parsers = []
@@ -195,10 +211,11 @@ def read_NLP_package_language_config():
     config_filename = GUI_IO_util.configPath + os.sep + "NLP_default_package_language_config.csv"
     error = False
     if not os.path.exists(config_filename):
-        mb.showwarning(
-            title="Warning",
-            message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options: click on 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup dropdown menu at the bottom of any GUI.",
-        )
+        if _should_warn_missing_package_config():
+            mb.showwarning(
+                title="Warning",
+                message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options: click on 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup dropdown menu at the bottom of any GUI.",
+            )
         error = True
     else:
         try:

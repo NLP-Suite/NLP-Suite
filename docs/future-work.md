@@ -131,10 +131,6 @@ The wording pass on `release/v1.6.44` fixed the rest of the old §5.2. These wer
 
 - The MALLET and Google Earth download links in Setup external software: not opened since 9 Nov.
 
-### 5.3 First run from source: the config warning repeats and the window looks frozen
-
-Found 11 Nov, already on `roberto`; the zip ships `lib/config_defaults`, so students do not see it. With no `config/`, `config_util.read_NLP_package_language_config` shows its "config file … could not be found" warning on every call (52 calls in 28 files), so Style analysis and Wordclouds show it 5 times at open and the Parser & language setup GUI itself 3 times. Then `GUI_util` (~2096) opens that setup GUI with the blocking `run_script_util.run_script`, so the tool's window, including the last warning's OK button, looks frozen until the setup GUI (often hidden behind it) is closed. Fix: warn once per process and never inside the setup GUI; open it with `run_script_detached` or say in the warning that a window is opening.
-
 ## 6. Performance: slow GUI opening and "downloading"
 
 Evaluated 9 Nov 2026 on `current-stable` @ `43cbca1c` (v1.6.40), Windows 11, NLP env (Python 3.10), warm disk, good connection. Nothing in the code was changed; this section is findings and proposed fixes, ranked.
