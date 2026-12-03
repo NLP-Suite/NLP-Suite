@@ -219,6 +219,26 @@ def check_typesetting_hyphenation(
 
 
 # replace - followed by a hard carriage return \r at the end of a line with a blank joined to the beginning of the next line
+def join_hyphenation(text):
+    """Join the words split by an end-of-line typesetting hyphen (#1520): 'gath-' at the end of a line and 'ered'
+    at the start of the next become 'gathered' at the start of the next. A dash after a space is not hyphenation,
+    and a hyphen on the last line has nothing to join. Returns (text, number of hyphens joined)."""
+    lines = text.split("\n")
+    out = []
+    holdover = ""
+    joined = 0
+    for i, line in enumerate(lines):
+        line = holdover + line
+        holdover = ""
+        is_last = i == len(lines) - 1 or (i == len(lines) - 2 and lines[-1] == "")
+        if line.endswith("-") and len(line) >= 2 and line[-2] not in " -" and not is_last:
+            line, _, part = line.rpartition(" ")
+            holdover = part[:-1]
+            joined += 1
+        out.append(line)
+    return "\n".join(out), joined
+
+
 def remove_typeseting_hyphenation(
     window,
     inputFilename,
@@ -261,54 +281,53 @@ def remove_typeseting_hyphenation(
         )
         return
 
-    docID = 0
     files = IO_files_util.getFileList(
         inputFilename, inputDir, fileType="txt", silent=False, configFileName=configFileName
     )
     nDocs = len(files)
     if nDocs == 0:
         return
-    for infile in files:
-        docID = docID + 1
+    removed_hyphens = 0
+    changed = 0
+    for docID, infile in enumerate(files, start=1):
         head, tail = os.path.split(infile)
-        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)
-        removed_hyphens = 0
-        # remove_typeseting_hyphenation
+        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)  # noqa: T201
+        with open(infile, encoding="utf-8", errors="ignore") as source:
+            text, n = join_hyphenation(source.read())
+        if n == 0:  # only the files with typesetting hyphens are written (#1520)
+            continue
+        removed_hyphens += n
+        changed += 1
         if inputDir != "":
             # do not modify the filename when processing multiple files in a directory
             #   this way, they can be copied directly over the inputDir
             outfile = outputDir + os.sep + tail
         else:
             outfile = outputDir + os.sep + tail.replace(".txt", label + ".txt")
-        # outfile = outputDir + os.sep + tail.replace('.txt',label+'.txt')
-        with (
-            open(infile, encoding="utf-8", errors="ignore") as source,
-            open(outfile, "w", encoding="utf-8", errors="ignore") as dest,
-        ):
-            holdover = ""
-            for line in source.readlines():
-                line = line.rstrip("\n")
-                if line.endswith("-"):
-                    if len(line) >= 2:
-                        if line[-2] == " ":  # do not convert - preceded by a space
-                            continue
-                    removed_hyphens += 1
-                    lin, _, e = line.rpartition(" ")
-                else:
-                    lin, e = line, ""
-                dest.write(f"{holdover}{lin}\n")
-                holdover = e[:-1]
+        with open(outfile, "w", encoding="utf-8", errors="ignore") as dest:
+            dest.write(text)
     if removed_hyphens > 0:
         if inputDir != "":
             save_msg = (
-                "\n\nOutput files saved in the subdirectory " + outputDir + " of the same directory of input files."
+                "\n\nThe "
+                + str(changed)
+                + " file(s) with hyphens removed are saved in the subdirectory "
+                + outputDir
+                + " of the same directory of input files; the other files are unchanged and not copied."
             )
         else:
             save_msg = "\n\nOutput file saved in the same directory of the input file with " + label + ".txt ending."
     else:
-        save_msg = ""
+        save_msg = "\n\nNo file was written."
     mb.showwarning(
-        "Warning", str(removed_hyphens) + " end-line typesetting hyphens removed from the input file(s)." + save_msg
+        "Warning",
+        str(removed_hyphens)
+        + " end-line typesetting hyphens removed from "
+        + str(changed)
+        + " of "
+        + str(nDocs)
+        + " input file(s)."
+        + save_msg,
     )
     # always open outputDir
     IO_files_util.openExplorer(window, head)
