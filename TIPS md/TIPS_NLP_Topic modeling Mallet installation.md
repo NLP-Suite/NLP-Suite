@@ -4,13 +4,15 @@ title: "Topic modeling Mallet installation"
 
 # Topic Modeling: Mallet Installation
 
+**From the zip (the NLP Suite downloaded for Windows or Mac), MALLET needs no Java of its own:** the NLP Suite comes with Java and runs MALLET with it. You only download MALLET, unpack it in a folder whose path has no blanks (see below), and select that folder in the menu's Setup for external software. The Java steps below are for running the NLP Suite from source code.
+
 ## Windows Instructions
 
 The project page of MALLET can be found here. You can also download MALLET here.
 
-## _JAVA installation_
+## _JAVA installation (from source code only)_
 
-You will also need to install Java developer’s kit as well.
+From source code, you will also need to install the Java Development Kit.
 
 ## _Environment variable_
 
@@ -40,11 +42,11 @@ _Reboot_
 
 Comparing to Windows, the installation of MALLET on MacOS is similar yet easier.
 
-The project page of MALLET can be found here. You can also download MALLET here. You will also need to install Java developer’s kit as well.
+The project page of MALLET can be found here. You can also download MALLET here. From source code, you will also need to install the Java Development Kit.
 
-## _JAVA installation_
+## _JAVA installation (from source code only)_
 
-You will also need to install Java developer’s kit as well.
+From source code, you will also need to install the Java Development Kit.
 
 ## File path with blanks
 

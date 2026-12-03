@@ -34,17 +34,43 @@ a 24 readability score requires DOCTORAL education;
 
 The **Flesch Reading Ease** formula has the following range of values (the maximum score is 121.22; there is no limit on how low the score can be, with a negative score being valid):
 
-0-30 College
+- 90–100: fourth grade
+- 50–60: high school
+- 0–30: college
 
-50-60 High School 90-100 Fourth Grade
+The **Dale-Chall** index uses a list of the 3,000 most common English words (the New Dale-Chall formula), so it differs from the other tests:
 
-The **Dale-Chall** index has the following range of values (different from other tests, since it uses a lookup table of the
+- 4.9 or lower: easily understood by an average 4th-grade student or lower
+- 5.0–5.9: an average 5th- or 6th-grade student
+- 6.0–6.9: an average 7th- or 8th-grade student
+- 7.0–7.9: an average 9th- or 10th-grade student
+- 8.0–8.9: an average 11th- or 12th-grade student
+- 9.0–9.9: an average 13th- to 15th-grade (college) student
 
-most commonly used 3000 English words and returns the grade level using the New Dale-Chall Formula):
+## The formulas
 
-4.9 or lower    easily understood by an average 4th-grade student or lower
+The standard formulas, as textstat computes them (textstat decides what counts as a word, a sentence and a syllable, which can move a score):
 
-5.0–5.9 easily understood by an average 5th or 6th-grade student 6.0–6.9 easily understood by an average 7th or 8th-grade student 7.0–7.9 easily understood by an average 9th or 10th-grade student 8.0–8.9 easily understood by an average 11th or 12th-grade student 9.0–9.9 easily understood by an average 13th to 15th-grade (college) student
+- **Flesch Reading Ease** (Flesch 1948): 206.835 − 1.015 × (words / sentences) − 84.6 × (syllables / words). Higher is easier.
+- **Flesch-Kincaid Grade Level** (Kincaid et al. 1975): 0.39 × (words / sentences) + 11.8 × (syllables / words) − 15.59.
+- **Gunning Fog** (Gunning 1952): 0.4 × [(words / sentences) + 100 × (words of three or more syllables / words)].
+- **Coleman-Liau** (Coleman and Liau 1975): 0.0588 × L − 0.296 × S − 15.8, where L is the average number of letters per 100 words and S the average number of sentences per 100 words.
+- **Automated Readability Index** (Senter and Smith 1967): 4.71 × (characters / words) + 0.5 × (words / sentences) − 21.43.
+
+Coleman-Liau and the Automated Readability Index count characters, not syllables. For the others, textstat counts syllables from a pronunciation dictionary (CMUdict) and, for words not in it (names, abbreviations, words in other languages), from hyphenation rules, which can miscount.
+
+## Why scores can be extreme
+
+These formulas were calibrated between the 1940s and the 1970s on ordinary English prose (newspapers, textbooks, government documents), and the NLP Suite reports what they give, without capping them:
+
+- **Negative grade levels.** Very short, simple sentences give a grade below zero: "Stop. Go. Run." has a Flesch-Kincaid grade of −2.6. A negative grade means "easier than first grade", not an error.
+- **Negative Reading Ease.** Long sentences full of long words (academic, legal or scientific writing) push Flesch Reading Ease below zero.
+- **Very high Fog scores.** Gunning Fog counts every word of three or more syllables as hard, so technical vocabulary ("electromagnetic", "photosynthesis") gives scores above 20 even in clear prose.
+- **Sentence scores.** A single sentence is a very small sample; expect a wider spread in the sentence-by-sentence csv than in the document scores.
+
+## Comparing documents
+
+Readability scores are most useful for comparing documents within a corpus, not as absolute judgments. If document A has a Flesch-Kincaid grade of 12 and document B a grade of 8, B is simpler, even if neither number is a reader's true grade. Across a corpus, look at the range of scores, the trend when the documents are in chronological order, and the documents far from the others, which are worth reading closely.
 
 ## Input
 
@@ -89,3 +115,15 @@ The script produces three types of Excel charts with hover-over capability:
 ![](media/TIPS_NLP_Text_readability/0003-01.png)
 
 ![](media/TIPS_NLP_Text_readability/0004-00.png)
+
+## References
+
+Coleman, Meri, and T. L. Liau. 1975. "A Computer Readability Formula Designed for Machine Scoring." _Journal of Applied Psychology_ 60 (2): 283–84.
+
+Flesch, Rudolf. 1948. "A New Readability Yardstick." _Journal of Applied Psychology_ 32 (3): 221–33.
+
+Gunning, Robert. 1952. _The Technique of Clear Writing_. New York: McGraw-Hill.
+
+Kincaid, J. Peter, Robert P. Fishburne, Richard L. Rogers, and Brad S. Chissom. 1975. _Derivation of New Readability Formulas for Navy Enlisted Personnel_. Research Branch Report 8-75. Millington, TN: Naval Technical Training Command.
+
+Senter, R. J., and E. A. Smith. 1967. _Automated Readability Index_. AMRL-TR-66-220. Wright-Patterson Air Force Base, OH: Aerospace Medical Research Laboratories.

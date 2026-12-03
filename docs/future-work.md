@@ -90,8 +90,6 @@ Before a 3.14 release: build gensim from source on both runners (or drop or repl
 
 Built from Markdown since 1.6.51 (`TIPS md/`, `build_tips.py`). `Universal dependencies` (a 2020 copy of universaldependencies.org) breaks some paragraphs where the browser broke pages.
 
-- The Java, Stanford CoreNLP and MALLET installation TIPS and "NLP Suite Package description" tell every user to install Java and Python; true only from source code (the zip bundles both). Mark those parts "From source code" or trim them.
-- `TIPS docx/TIPS_NLP_Text readability.docx.txt` (June 2026, in git history) is a never-published draft on the five readability formulas. It says the NLP Suite counts syllables with its own regex and clamps scores, which the textstat-based tool and #1592 contradict: check it against `statistics_txt_util` before merging it into `TIPS_NLP_Text readability.md`.
 - The Google Earth TIPS go with 4.1.
 
 ## 5. Performance

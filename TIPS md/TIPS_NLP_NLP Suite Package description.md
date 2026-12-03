@@ -52,11 +52,11 @@ _Filename suffixes and prefixes_
 
 ALL SCRIPTS SUFFIXED BY main CAN BE RUN INDIPENDENTLY OF THE
 
-NLP_main.py. Thus on command line you can type, for instance, Python annotation_main.py and it will fire up the annotator_GUI.py independently of NLP_main.py. Filename prefixes cluster together scripts used for the same purpose. Thus annotator identifies all files dealing with html annotation.
+NLP_menu_main.py. Thus on command line you can type, for instance, python src/html_annotator_main.py and it will open the annotator GUI without the menu. Filename prefixes cluster together scripts used for the same purpose. Thus annotator identifies all files dealing with html annotation.
 
 # What the NLP GUI can do: An overview
 
-When you type Python NLP_main.py in command line, this is what you see. A GUI (Graphical User Interface) that provides access to all tools available in the NLP Suite.
+When you start the NLP Suite (or type python src/NLP_menu_main.py in command line), this is what you see. A GUI (Graphical User Interface) that provides access to all tools available in the NLP Suite.
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0004-08.png)
 
@@ -96,7 +96,7 @@ And here is a typical reminder you get when you fire up the Stanford CoreNLP scr
 
 # Specialized GUIs
 
-You can run the tools in the NLP Suite via the NLP_main.py, or you can also run each separately, for as long as it is a _main type file. And of the core tools is the
+You can run the tools in the NLP Suite via the menu (NLP_menu_main.py), or you can also run each separately, for as long as it is a _main type file. And of the core tools is the
 
 Stanford_CoreNLP_main. It is the engine upon whose output rely many of the other tools. Let’s take a closer look at the Stanford CoreNLP GUI.
 
@@ -260,11 +260,15 @@ More generally, we want to improve the overall organizational structure of NLP s
 
 # How to run the NLP suite
 
-The NLP Suite is launched in command line via Python NLP_main.py; this will fire up the NLP_GUI.py with a convenient Graphical User Interface (GUI) that provides access to the dozens of NLP and visualization tools available to the users.
+There are two ways: the zip, which most users want, and the source code.
 
-# _Download and install NLP Suite.zip_
+**From the zip.** Download the NLP Suite for your computer (Windows or Mac) from the release page on GitHub and unzip it. It includes Python with every library the tools use, and Java. Start it with `NLP_Suite.exe` on Windows, or `Launch NLP Suite (Mac).command` on a Mac. Of the external software below, you install only what your tools need (Stanford CoreNLP, MALLET, Gephi, Google Earth Pro); skip the Python, Java and libraries sections. The NLP Suite checks for new releases and updates itself.
 
-Download the NLP Suite.zip depository and extract the content in an NLP directory, e.g., C:\Program Files (x86)\NLP. Your NLP folder will look like this.
+**From source code.** Clone or download the GitHub repository, then install Python, Java and the Python libraries as described below, and start the NLP Suite from the command line with `python src/NLP_menu_main.py`. The rest of this section is mostly for this way.
+
+# _The NLP Suite folder_
+
+Wherever you unzip or clone it, your NLP Suite folder will look like this (the zip adds `python-env` and `jre`).
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0024-06.png)
 
@@ -282,19 +286,19 @@ The **TIPS subdirectory** will contain some 50 pdf files of help an available to
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0026-01.png)
 
-# _Download and install Python and Java_
+# _Download and install Python and Java (from source code only)_
 
-To run the Python and Java NLP tools you will also need to install both Python and Java. Read the TIPS files
+From source code, to run the Python and Java NLP tools you will also need to install both Python and Java. Read the TIPS files
 
 _TIPS_NLP_Python download install run.pdf_
 
 _TIPS_NLP_Java download install run.pdf_
 
-# _Install Python libraries_
+# _Install Python libraries (from source code only)_
 
 There is an important file inside your NLP directory: requirements.txt (on the function of a requirements.txt file, see TIPS_NLP_Python download install run.pdf). The file contains all the Python libraries used by the various scripts of the NLP suite. Run it, to install automatically all the libraries once and for all.
 
-pip install – r requirements.txt
+pip install -r requirements.txt
 
 # _Download and install Stanford CoreNLP: A language parser and more_
 
@@ -310,28 +314,26 @@ You will also want to download and install Gephi, a freeware network software (h
 
 If you want to automatically visualize maps, you will need to download and install Google Earth Pro, a freeware Geographic Information System (GIS) software (https://www.google.com/earth/versions/).
 
-# _Run NLP.py_
+# _Run the NLP Suite from source code_
 
 Go to command line
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0028-00.png)
 
-change directory to your NLP directory
+change directory to your NLP Suite folder and type
 
-cd C:\Program Files (x86)\NLP
+python src/NLP_menu_main.py
 
-type
-
-python NLP.py
-
-hit return and, with a little bit of luck, you will see this:
+hit return and you will see this:
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0028-06.png)
 
-This GUI (Graphical User Interface) will give you access to all NLP tools available n the NLP suite (see all sections below). You can run any of the scripts that have an embedded GUI directly, without accessing first the NLP GUI. Just type, for instance,
+This GUI (Graphical User Interface) will give you access to all NLP tools available in the NLP suite (see all sections below). You can run any of the scripts that have an embedded GUI directly, without accessing first the NLP GUI. Just type, for instance,
 
-Python Stanford_CoreNLP.py
+python src/parsers_annotators_main.py
 
 Or
 
-Python geocoder_Google_Earth.py And their respective GUIs will open up.
+python src/GIS_main.py
+
+and their GUIs will open up.

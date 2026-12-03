@@ -4,6 +4,8 @@ title: "Java JDK: Download, Install, and Run"
 
 # Java JDK
 
+**From the zip (the NLP Suite downloaded for Windows or Mac), skip this TIPS: Java comes with it** (a Java 17 runtime in the `jre` folder of the NLP Suite), and CoreNLP, MALLET and Gephi use that one. What follows is for running the NLP Suite from source code.
+
 Stanford CoreNLP and many other NLP routines are written in Java. You will need to download and install the Java Standard Edition (SE) **Development Kit** from the Oracle Java website: <https://www.oracle.com/java/technologies/javase-downloads.html#JDK14> **Currently, CoreNLP requires a Java release at least 8 or above. Make sure to download a Java JDK version appropriate for your machine (Windows, Mac, Linux).**
 
 **You will be required to create a free account.**
