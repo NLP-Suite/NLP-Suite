@@ -353,3 +353,20 @@ def test_a_csv_without_dates_has_the_tag_second():
 def test_a_conll_table_has_the_tag_second_even_with_dates():
     item = ["Chicago", "CITY", 3, "A sentence.", 1, "doc.txt", "1893-04-12"]
     assert location_NER_tag(item, inputIsCoNLL=True, datePresent=True) == "CITY"
+
+
+# Google Earth pins (#1289): a field pandas read as NaN (an empty Sentence) made the description fail, and the
+# exception dropped it all, so pins showed no Location, Date or Document either
+
+
+def test_pin_description_skips_empty_and_nan_fields():
+    pin_description = _load("GIS_geocode_util.py", {"pin_description"}, {})["pin_description"]
+
+    text = pin_description(
+        [("Location", "Baltimore"), ("Date", "2015-02-13 00:00:00"), ("Document", "a.txt"), ("Sentence", float("nan"))]
+    )
+    assert text == (
+        "<i><b>Location</b></i>: Baltimore<br/><br/><i><b>Date</b></i>: 2015-02-13<br/><br/>"
+        "<i><b>Document</b></i>: a.txt<br/><br/>"
+    )
+    assert "Sentence" not in pin_description([("Location", "Rome"), ("Sentence", ""), ("Event", None)])

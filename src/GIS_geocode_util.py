@@ -349,6 +349,20 @@ def google_geocode(geolocator, loc, region=None, timeout=10):
 # filenames are '' if empty, perhaps for a permission error
 
 
+def pin_description(fields):
+    """The html description of a Google Earth pin: one bold label and value per field that has a value; empty
+    fields, None and NaN (an empty cell pandas read) are left out, and a date keeps only its day (#1289)."""
+    parts = []
+    for label, value in fields:
+        text = "" if value is None else str(value).strip()
+        if text == "" or text.lower() == "nan":
+            continue
+        if label == "Date":
+            text = text.split(" ")[0]
+        parts.append("<i><b>" + label + "</b></i>: " + text + "<br/><br/>")
+    return "".join(parts)
+
+
 def process_geocoded_data_for_kml(
     window,
     locations,
@@ -432,22 +446,18 @@ def process_geocoded_data_for_kml(
         pnt.style.labelstyle.scale = "1"
         # pnt.style.labelstyle.color = simplekml.Color.rgb(int(r_value), int(g_value), int(b_value))
         # the code would break if no sentence is passed (e.g., from DB_PC-ACE)
-        try:
-            description = "<i><b>Location</b></i>: " + location + "<br/><br/>"
-            if datePresent:
-                # show the date only, not any 00:00:00 time component
-                description = description + "\n" + "<i><b>Date</b></i>: " + str(date).split(" ")[0] + "<br/><br/>"
-            if document != "":
-                description = description + "\n" + "<i><b>Document</b></i>: " + document + "<br/><br/>"
-            if summary != "":
-                description = description + "\n" + "<i><b>Summary</b></i>: " + summary + "<br/><br/>"
-            if sentence != "":
-                description = description + "\n" + "<i><b>Sentence</b></i>: " + sentence + "<br/><br/>"
-            if event != "":
-                description = description + "\n" + "<i><b>Event</b></i>: " + event + "<br/><br/>"
-            pnt.description = description
-        except Exception:
-            print("Error processing ", location.upper(), ". No sentence available for description field.")
+        # an empty field (pandas reads it as NaN, a float) made the string concatenation fail, and the description
+        #   was dropped altogether: pins showed no Location, Date or Document (#1289)
+        pnt.description = pin_description(
+            [
+                ("Location", location),
+                ("Date", date if datePresent else ""),
+                ("Document", document),
+                ("Summary", summary),
+                ("Sentence", sentence),
+                ("Event", event),
+            ]
+        )
         # TODO MINO GIS date option
         if datePresent:
             try:
@@ -697,6 +707,7 @@ def geocode(
     index_locations = 0
     for item in locations:
         index_locations += 1  # items in locations are NOT DISTINCT
+        date = sentence = document = ""  # not every input has them (e.g., a csv of locations without dates)
         if skipNext:
             continue
         if not pd.isna(item[0]) and str(item[0]) != "":
@@ -925,21 +936,9 @@ def geocode(
                 # pnt.style.labelstyle.color = simplekml.Color.rgb(int(r_value), int(g_value), int(b_value))
                 # build the description from only the fields that have a value (skip empty Date/
                 # Document/Sentence so we never print a bare 'Sentence:' label, e.g. for NER output)
-                try:
-
-                    def _has(v):
-                        return v is not None and str(v).strip() != "" and str(v).strip().lower() != "nan"
-
-                    _parts = ["<i><b>Location</b></i>: " + str(itemToGeocode)]
-                    if _has(date):
-                        _parts.append("<i><b>Date</b></i>: " + str(date))
-                    if _has(document):
-                        _parts.append("<i><b>Document</b></i>: " + str(document))
-                    if _has(sentence):
-                        _parts.append("<i><b>Sentence</b></i>: " + str(sentence))
-                    pnt.description = "<br/><br/>".join(_parts) + "<br/><br/>"
-                except Exception:
-                    pnt.description = "<i><b>Location</b></i>: " + str(itemToGeocode) + "<br/><br/>"
+                pnt.description = pin_description(
+                    [("Location", itemToGeocode), ("Date", date), ("Document", document), ("Sentence", sentence)]
+                )
 
                 if datePresent:
                     try:
