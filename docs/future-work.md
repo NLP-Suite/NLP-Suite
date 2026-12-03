@@ -312,7 +312,6 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 ### 12.7 Hygiene
 
 - Unused variables (F841): 496. Unused imports (F401): 1 [290]. Invalid escapes (W605): 0 [80].
-- Tab-indented lines remain in 2 files.
 - Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 - About 900 `print()` calls. Move to `logging` over time.
 

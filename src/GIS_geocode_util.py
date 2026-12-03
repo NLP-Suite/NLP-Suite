@@ -260,10 +260,10 @@ def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=F
     # bounded can take values 0 (No, do not restrict results) or 1 (Yes, restrict results)
     # def string_to_tuples(string: str):
     """
-	This function converts a string of tuples into a list of tuples
-	:param string: a string of tuples, e.g. '(1,2.3),(4,5.5)'
-	:return: a list of tuples, e.g. [(1,2.3),(4,5.5)]
-	"""
+    This function converts a string of tuples into a list of tuples
+    :param string: a string of tuples, e.g. '(1,2.3),(4,5.5)'
+    :return: a list of tuples, e.g. [(1,2.3),(4,5.5)]
+    """
     # return [tuple(map(float, t.strip('()').split(','))) for t in string.split('),(')]
 
     # a retry passes back the already-parsed area (None or a list), so only parse a string

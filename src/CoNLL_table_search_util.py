@@ -194,11 +194,11 @@ def deep_search(related_list):
 
 """
 The 11 indexed items are created in the function search_CoNLL_table:
-	item[0] form/lemma, item[1] postag, item[2] deprel, item[3] is_head, item[4] Document_ID, 
-	item[5] Sentence_ID, item[6] Document, item[7] whole_sent, 
-	item[8] keyword[1]/SEARCHED TOKEN, 
-	item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
-	item[10] keyword[6]/'SEARCHED TOKEN DEPREL'))
+    item[0] form/lemma, item[1] postag, item[2] deprel, item[3] is_head, item[4] Document_ID, 
+    item[5] Sentence_ID, item[6] Document, item[7] whole_sent, 
+    item[8] keyword[1]/SEARCHED TOKEN, 
+    item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
+    item[10] keyword[6]/'SEARCHED TOKEN DEPREL'))
 """
 
 
@@ -845,24 +845,24 @@ put all the output in a csv file.
 """
 The 11 indexed items are created in the function search_CoNLL_table:
 
-			#item[8] keyword[1]/SEARCHED TOKEN 
-			#item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
-			#item[10] keyword[6]/'SEARCHED TOKEN DEPREL')
-			list_queried.append((tok_form,tok_postag,tok_deprel,is_head,str(tok_Document_ID)[:-2],
-				tok_Sentence_ID,tok_Document,
-				whole_sent,keyword[1],keyword[3],keyword[6]))
+            #item[8] keyword[1]/SEARCHED TOKEN 
+            #item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
+            #item[10] keyword[6]/'SEARCHED TOKEN DEPREL')
+            list_queried.append((tok_form,tok_postag,tok_deprel,is_head,str(tok_Document_ID)[:-2],
+                tok_Sentence_ID,tok_Document,
+                whole_sent,keyword[1],keyword[3],keyword[6]))
 
-	item[0] form/lemma
-	item[1] postag
-	item[2] deprel
-	item[3] is_head
-	item[4] Document_ID 
-	item[5] Sentence_ID
-	item[6] Document
-	item[7] whole_sent 
-	item[8] keyword[1]/SEARCHED TOKEN 
-	item[9] keyword[3]/SEARCHED TOKEN POSTAG 
-	item[10] keyword[6]/'SEARCHED TOKEN DEPREL'
+    item[0] form/lemma
+    item[1] postag
+    item[2] deprel
+    item[3] is_head
+    item[4] Document_ID 
+    item[5] Sentence_ID
+    item[6] Document
+    item[7] whole_sent 
+    item[8] keyword[1]/SEARCHED TOKEN 
+    item[9] keyword[3]/SEARCHED TOKEN POSTAG 
+    item[10] keyword[6]/'SEARCHED TOKEN DEPREL'
 """
 
 
@@ -915,16 +915,16 @@ def output_list(list_queried, searchedCoNLLField, documentId_position):
 
 """
 def check_searchField(*args):
-	select_output_file_button.configure(state='active')
-	if searchField_kw.get()!='':
-		outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
-		outputFilename.set(outputfile)
-		setup_IO_configArray(window,input_output_options)
+    select_output_file_button.configure(state='active')
+    if searchField_kw.get()!='':
+        outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
+        outputFilename.set(outputfile)
+        setup_IO_configArray(window,input_output_options)
 searchField_kw.trace_add("write", check_searchField)
 
 def check_searchedCoNLLField(*args):
-	outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
-	outputFilename.set(outputfile)
-	setup_IO_configArray(window,input_output_options)
+    outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
+    outputFilename.set(outputfile)
+    setup_IO_configArray(window,input_output_options)
 searchedCoNLLField.trace_add("write",check_searchedCoNLLField)
 """
