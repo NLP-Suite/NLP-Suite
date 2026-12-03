@@ -29,7 +29,6 @@ Scanned 10 Nov 2026: every `src/*.py` whose module name appears nowhere else in 
 
 Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). 1.6.44 trimmed the spec to what the menu runs and dropped TensorFlow and 14 unused packages. Per-package sizes inside the zip were never measured: unpack one release and run `du` on `_internal/` and `python-env/.../site-packages`.
 
-- **`_internal/` still carries spacy, numpy, pandas, scipy, matplotlib, plotly and openpyxl** because the menu's language advisor once imported `spaCy_util` in-process. Since #1732 it runs on `python-env`, so they can probably go: check with a probe build (an entry script importing every module the menu imports) before cutting.
 - **No PyInstaller at all** is the larger option: a small launcher that runs `python-env/python src/NLP_menu_main.py`. It changes the Mac `codesign` step, the `.command` launcher, the Windows DLL copy step, and what `get_java_executable()` and the updater take as the app folder (`sys.executable`'s). Only if the trim leaves too much.
 - Keep `umap-learn` and `hdbscan` (BERTopic needs them) and `lib/namesGender` (compresses well).
 
