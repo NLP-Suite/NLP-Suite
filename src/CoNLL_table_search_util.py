@@ -209,6 +209,16 @@ def filter_list_by_POStag(keyword_list, kw_desired_postag="*"):
 
 
 # Chen
+# the old Stanford dependency labels the DEPREL menus listed, and the Universal Dependencies labels CoreNLP, Stanza
+#   and spaCy write in the CoNLL table (#1561)
+_UD_DEPREL = {"auxpass": "aux:pass", "nsubjpass": "nsubj:pass", "csubjpass": "csubj:pass", "dobj": "obj"}
+
+
+def ud_deprel(label):
+    """The label as the CoNLL table has it: 'auxpass' is 'aux:pass' there, and a search for it found nothing."""
+    return _UD_DEPREL.get(label, label)
+
+
 def filter_list_by_deprel(keyword_list, kw_desired_deprel="*"):
     if kw_desired_deprel == "*":
         keyword_list = keyword_list

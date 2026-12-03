@@ -373,6 +373,23 @@ add(
             "co_deprel_var": "*",
         },
     ),
+    # passive constructions (#1561): 'was' as passive auxiliary, as the menu offers it (the menu listed the old
+    #   Stanford label auxpass, which matches nothing in a table of Universal Dependencies labels)
+    R(
+        "CoNLL_search_passive",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={
+            **CONLL_OFF,
+            "search_token_var": 1,
+            "searchField_kw_var": "was",
+            "searchedCoNLLField_var": "FORM",
+            "postag_var": "*",
+            "deprel_var": "aux:pass - passive auxiliary",
+            "co_postag_var": "*",
+            "co_deprel_var": "*",
+        },
+    ),
 )
 
 # ------------------------------------------------------------------ semantic aggregation (WordNet, from a CoNLL table)
