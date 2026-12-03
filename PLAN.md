@@ -38,6 +38,12 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 - **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1561 (passive DEPRELs), #1573, #1564, #1579 (CoNLL analyzer on Stanza and spaCy tables, after #1682).
 - **The spec trim** (2, moved from 1.6.53): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports; trim it and check with `bundle_gate.py` on both zips.
 - **#1535/#1536:** Word2Vec's "previously computed distance file" is chosen in the GUI but never passed to the util.
+- **Roberto's notes picked for this release** (future-work 8.2):
+  - GUI options that do nothing get wired up or removed: N-grams VIEWER, sampling by date, find & replace from csv, spell-checker NER and csv dictionary, gender charts, the knowledge-base Databases widget.
+  - The retest list.
+  - CoNLL analyzer and NER on Stanza and spaCy tables; multi-word NER as one record.
+  - The slow per-record loops (with the profiling).
+  - Multilingual WordNet and per-language stopwords.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 - **Performance** (5.2): profile one real corpus per heavy tool; fix the `iterrows` hot spots the profile shows.
 
@@ -57,5 +63,5 @@ Ask students who report update problems to send the update log to coralynn.yang@
 ## Also next
 
 1. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
-2. **Roberto's notes in the 2021–2024 backlog** (8.2, 101 issues): he keeps the few still wanted, the rest close.
+2. **Roberto's notes** (8.2): triaged 3 Dec. Send him the "his call" list (wishlist or close) and the 1.6.53 features to confirm.
 3. The updater's other limits: no resume, the GitHub API rate limit (11); the slow first open after unzipping (5.1).

@@ -179,11 +179,46 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
 | 1564 | Search words by document: chart and word label | Enhancement | 4 comments |
 | 1561 | CoNLL analyzer passive verbs: wrong DEPRELs in output | Bug | Possibly the DEPREL filter fixed by PR #1679 |
-| 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Retest | |
 
-### 8.2 The 2021–2024 backlog
+### 8.2 Roberto's notes (2021–2024)
 
-107 open, #44 to #1551: 101 are Roberto's own notes (`Emory-NLP`); 65 are labelled enhancement, 3 help wanted, 39 unlabelled. Every student bug report from those years was closed as stale on 2–3 Dec (121 issues), with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Left: Roberto's notes. Keep the few still wanted (in 8.1 or under a `wishlist` label) and close the rest; his call.
+Every student bug report from those years was closed as stale on 2–3 Dec, with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Roberto's own notes (`Emory-NLP`) were triaged by Claude on 3 Dec; #311, #1324, #1527 (done) and #1513 (Stanza's behaviour) were closed. 103 remain, sorted by what to do with each.
+
+**1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
+- N-grams VIEWER is switched off with a "temporarily disconnected" message (#1489, #482).
+- Word2Vec has a "previously computed distance file" that is never read (#1535, #1536); Word2Vec errors on a sample article (#1534).
+- "Sample files by date in filename" is not implemented in sample_corpus_util (#1175, #987, #260).
+- Find & replace from a csv file is commented out (#1524).
+- File spell checker: NER option crashes (#1521); csv dictionary to retest (#1519); colloquial gerunds (tellin') flagged as typos (#1523).
+- Gender annotator: dictionary and Social Security results never charted (#995).
+- Knowledge base: the Databases widget for Wikipedia/Wikidata was never implemented (#831).
+
+**1.6.52: retest, then fix or close.** #1561, #1516, #1520, #1403, #1417, #1440, #1335, #1281, #1289 (Google Earth: only until June 2027), #1503, #1599.
+
+**1.6.52: modernization.**
+- CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479).
+- Multi-word NER as one record, a "Complete NER" field (#701, #1329, #1450).
+- Speed: pandas instead of per-record loops (#1507), the dictionary annotator (#517), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
+- Languages: multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948, with OEWN); stopwords per language and a user stopword file (#881, #272).
+
+**1.6.53 and on: larger features.**
+- Networks in Python (pyvis or Plotly) beside Gephi, which would drop a Java install for students (#566).
+- A text classifier (#946, #737).
+- SRL (#129, already planned).
+- Quote attribution (#736); character co-occurrence networks (#1496); imperatives (#1494); nominalization (#288, #312).
+- Dates from a Date column, not only filenames (#1173).
+- Expected running time in reminders (#883, #547); first-run experience (#580, with the UI overhaul).
+
+**Roberto's call: wishlist or close.**
+- Charts: #44, #302, #445, #695, #734, #735, #1203, #1308, #1331, #1339, #1566.
+- csv tools: #273, #276, #713, #733, #1313.
+- Search: #1306, #1403.
+- SVO social-actor filters: #664, #1323, #1342.
+- Spelling: #87, #724, #1504.
+- Data and knowledge bases: #186, #481, #496, #497, #498, #770, #825, #1491.
+- Other analyses: #310, #860, #862, #1106, #1502, #1515.
+- The suite itself: #572, #887, #979, #1330.
+- Mostly done or overtaken: #768 (BERT: NER, coreference, embeddings and sentiment exist); #882 (NER output: IBM gone, GLiNER writes the shared layout); #884 and #989 (audio and videos); #581 (Harry Potter notebook).
 
 ## 9. Tech debt
 
