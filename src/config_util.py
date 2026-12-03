@@ -28,6 +28,21 @@ defaultConfigFilename = "NLP_default_IO_config.csv"
 
 
 # config_input_output_numeric_options is a list
+# config files that hold settings, not I/O options: picking one as an I/O config disables RUN
+RESTRICTED_CONFIG_FILES = ("license", "package_language", "external_software")
+
+
+def config_file_choice(chosen):
+    """What to do with the file picked in the "Select any I/O csv config file" dialog: "setup" when it was
+    cancelled (the dialog says "Press CANCEL to setup new I/O configuration options", which the code had stopped
+    doing, so no new input could be chosen: #1619), "restricted" for a settings file, else "use"."""
+    if not chosen:
+        return "setup"
+    if any(name in os.path.basename(chosen) for name in RESTRICTED_CONFIG_FILES):
+        return "restricted"
+    return "use"
+
+
 def getFiletype(config_input_output_numeric_options):
     if config_input_output_numeric_options[0] == 1:
         fileType = "Input csv CoNLL filename with path"

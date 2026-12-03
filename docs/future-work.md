@@ -170,7 +170,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | # | Title | Kind | Note |
 |---|---|---|---|
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Keep, document, or encode in context |
-| 1619 | Selecting a new input file/directory (pdf converter) | Retest | Screenshots show Release 5.3.1 (2025): retest the CANCEL path |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |

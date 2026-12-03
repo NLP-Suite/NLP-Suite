@@ -628,11 +628,18 @@ def display_IO_setup(window, IO_setup_display_brief, config_filename, config_inp
         return missing_IO
 
     if IO_setup_display_brief:
-        if (
-            "license" in config_filename
-            or "package_language" in config_filename
-            or "external_software" in config_filename
-        ):
+        choice = config_util.config_file_choice(config_filename)
+        if choice == "setup":
+            # Cancel, as the dialog says: open the I/O setup on the current config to choose a new input/output,
+            # then go on below with it. (Not through the open_setup_IO_GUI branch: its changed_setup_IO_config
+            # comes back here with the menu still on "csv config file" and would reopen this dialog.)
+            config_filename = config_filename_selected_config.get()
+            if os.path.split(config_filename)[0] == "":
+                config_filename = GUI_IO_util.configPath + os.sep + config_filename
+            if open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
+                return missing_IO, config_filename_selected_config.get()
+            config_filename = config_filename_selected_config.get()
+        if choice == "restricted":
             return missing_IO
         date_hover_over_label, IO_setup_display_string, config_input_output_alphabetic_options, missing_IO = (
             set_IO_brief_values(config_filename, y_multiplier_integer)
@@ -1668,11 +1675,18 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             None,
             GUI_IO_util.configPath,
         )
-        if (
-            "license" in config_filename
-            or "package_language" in config_filename
-            or "external_software" in config_filename
-        ):
+        choice = config_util.config_file_choice(config_filename)
+        if choice == "setup":
+            # Cancel, as the dialog says: open the I/O setup on the current config to choose a new input/output,
+            # then go on below with it. (Not through the open_setup_IO_GUI branch: its changed_setup_IO_config
+            # comes back here with the menu still on "csv config file" and would reopen this dialog.)
+            config_filename = config_filename_selected_config.get()
+            if os.path.split(config_filename)[0] == "":
+                config_filename = GUI_IO_util.configPath + os.sep + config_filename
+            if open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
+                return missing_IO, config_filename_selected_config.get()
+            config_filename = config_filename_selected_config.get()
+        if choice == "restricted":
             mb.showwarning(
                 title="Warning",
                 message="The selected I/O configuration file\n\n"
@@ -1683,8 +1697,6 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             run_button_state = "disabled"
             run_button.configure(state=run_button_state)
             return missing_IO, config_filename
-    # if config_filename == '':
-    #     open_setup_IO_GUI = True
     config_filename_selected_config.set(config_filename)
     # @@@
     # 2 arguments are passed to python NLP_setup_IO_main.py:
