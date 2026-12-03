@@ -456,6 +456,7 @@ jobs:
           "
 
       - name: Check no path is too long to unzip on Windows
+        if: runner.os == 'Windows'  # the 260-character limit is Windows'; the Mac's python-env is one level deeper
         shell: bash
         run: python tests/build_path_budget.py dist/NLP_Suite
 
