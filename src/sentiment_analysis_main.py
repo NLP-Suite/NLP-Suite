@@ -790,7 +790,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 
 def display_reminder(*args):
-    if "Neural network" in SA_algorithm_var.get() or "Dictionar" in SA_algorithm_var.get():
+    if SA_algorithm_var.get().strip() and sentiment_analysis_util.is_heading(SA_algorithm_var.get()):
         mb.showwarning(
             "Warning",
             SA_algorithm_var.get()
@@ -827,7 +827,7 @@ def display_reminder(*args):
             "spaCy (TextBlob) Sentiment",
             "spaCy sentiment analysis uses TextBlob under the hood, which is a pattern-based dictionary approach (not a neural network).\n\n"
             "It computes polarity scores on a scale of -1.0 (most negative) to +1.0 (most positive).\n\n"
-            "For more accurate neural-network-based sentiment analysis, consider using Stanford CoreNLP or Stanza.\n\n"
+            "For more accurate sentiment analysis, consider BERT.\n\n"
             "For dictionary-based sentiment analysis, VADER generally outperforms TextBlob on most benchmarks.",
         )
 
@@ -843,20 +843,21 @@ SA_algorithms = [
     "   BERT (English model)",
     "   BERT (Multilingual model)",
     "",
-    "Neural network approaches:",
-    "   Stanford CoreNLP",
-    "   Stanza",
-    "",
     "Dictionary approaches:",
     "   ANEW",
     "   hedonometer",
     "   NRC (emotion wheel)",
-    "   spaCy (TextBlob)",
-    "   SentiWordNet",
     "   VADER",
     "",
     "Character-level:",
     "   Character Emotion Arcs (NER + NRC)",
+    "",
+    # older models, kept so earlier results can be reproduced and compared (* still runs them all)
+    "Legacy (older models, kept for comparison):",
+    "   Stanford CoreNLP",
+    "   Stanza",
+    "   spaCy (TextBlob)",
+    "   SentiWordNet",
 ]
 
 SA_algorithm_var.set("*")

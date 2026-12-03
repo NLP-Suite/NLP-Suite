@@ -618,10 +618,9 @@ sentiment_analysis_menu = tk.OptionMenu(
     "Large Language Models (LLM):",
     "   BERT (English model)",
     "   BERT (Multilingual model)",
-    "Neural network approaches:",
+    "Legacy (older models, kept for comparison):",
     "   Stanford CoreNLP",
     "   Stanza",
-    "Dictionary approach:",
     "   spaCy",
     # the dictionary methods (ANEW, hedonometer, SentiWordNet, VADER) are in the Sentiment analysis GUI only:
     # Shape of Stories never computed them, and went on to read the txt folder as a csv (#1722)

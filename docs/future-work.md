@@ -234,7 +234,6 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
 | 4 | Maverick as a coreference option; fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
 | 5 | GLiNER in place of the unimplemented IBM zshot NER option | `BERT_util.NER_tags_BERT()` sibling, `NER_main.py:489` | Low; check its transformers pin against `>=5.10` |
-| 6 | "Legacy" group in the sentiment menu (CoreNLP, Stanza, SentiWordNet, TextBlob) | `SA_algorithms` in `sentiment_analysis_main.py`, `sentiment_analysis_util.selected_algorithms()`, the group-name test at `sentiment_analysis_main.py:792` | Low |
 | 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |
 | 8 | Open English WordNet via `wn` (already a requirement) | 7 files import `nltk.corpus.wordnet`; SentiWordNet must stay on WordNet 3.0 | Low |
 | 9 | CoreNLP no longer the default parser | `NLP_setup_package_language_main.py`; first give OpenIE, enhanced dependencies and clauses a non-CoreNLP path | High |
