@@ -135,8 +135,8 @@ tkcolorpicker
 # the NLP_menu_main setup panel and tool browser (the other GUIs are plain tkinter)
 customtkinter==6.0.0
 
-# IPython: topic_modeling_gensim_util calls pyLDAvis.display, which imports it
-ipython<9
+# IPython is not installed: topic modeling opens pyLDAvis's saved page instead of calling pyLDAvis.display
+# (tests/test_no_ipython.py); with it went jedi, parso, prompt-toolkit and the rest (68 MB).
 
 # Not installed, because nothing in src/ imports them (docs/future-work.md 2.3): geopandas, shapely, gmaps,
 # googlemaps, geojson and geocoder (GIS_Google_Maps_util writes its own JS), SPARQLWrapper, pywsd, mpld3, ipywidgets, and

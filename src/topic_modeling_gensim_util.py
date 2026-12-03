@@ -21,7 +21,6 @@ if (
     sys.exit(0)
 
 # necessary to avoid having to do Ctrl+C to kill pyLDAvis to continue running the code
-from _thread import start_new_thread
 import os
 from pprint import pprint
 import tkinter.messagebox as mb
@@ -630,17 +629,14 @@ def run_Gensim(
     )
     # \n\nYou now need to exit the server.\n\nAt command prompt, enter Ctrl+C, perhaps repeatedly, to exit the server.'
 
-    # open and display on web
-    def show_web(vis):
-        pyLDAvis.display(vis)
-        pyLDAvis.show(vis)
-        pyLDAvis.kill()
+    # Show the saved interactive pyLDAvis page in the browser, unless the output files are opened anyway or
+    # the run is unattended (NLP_SILENT). It used pyLDAvis.display (a notebook function, the only reason the
+    # zip bundled IPython) and pyLDAvis.show, which started a local server for a page already saved to disk.
+    if not openOutputFiles and not os.environ.get("NLP_SILENT"):
+        import pathlib
+        import webbrowser
 
-    # Launch the interactive pyLDAvis web view -- but NOT during an unattended/batch run (NLP_SILENT),
-    # where opening a browser + a local server would derail the pipeline.
-    # necessary to avoid having to do Ctrl+C to kill pyLDAvis to continue running the code
-    if not os.environ.get("NLP_SILENT"):
-        start_new_thread(show_web, (vis,))
+        webbrowser.open(pathlib.Path(outputFilename).resolve().as_uri())
 
     if run_Mallet == True:
         # check that the CoreNLPdir as been setup
