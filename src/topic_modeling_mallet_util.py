@@ -83,6 +83,19 @@ def mallet_commands(
     return import_cmd, train_cmd
 
 
+def java_env(java_executable, environ):
+    """The environment for bin/mallet, which runs plain `java`: the bundled JRE (or NLP_JAVA_HOME/JAVA_HOME) first
+    on the PATH, and JAVA_HOME set to it. Without it MALLET ran only where Java was installed separately, which the
+    bundled JRE is there to make unnecessary. A bare "java" (none found) leaves the environment as it is."""
+    if not os.path.isabs(java_executable):
+        return environ
+    java_bin = os.path.dirname(java_executable)
+    env = dict(environ)
+    env["PATH"] = os.pathsep.join([java_bin] + [p for p in environ.get("PATH", "").split(os.pathsep) if p])
+    env["JAVA_HOME"] = os.path.dirname(java_bin)
+    return env
+
+
 def mallet_outputs_missing(keys_file, composition_file):
     """The expected MALLET outputs that do not exist. EITHER missing means MALLET failed (the check used
     to fire only when BOTH were missing)."""
@@ -234,10 +247,11 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
         Composition_FileName,
     )
     use_shell = platform == "win32"
+    env = java_env(IO_libraries_util.get_java_executable(), os.environ)
 
     # FIRST STEP
     # The output file MALLETFormatted_TXTFiles.mallet contains all corpus TXT files properly formatted for MALLET
-    import_rc = subprocess.call(import_cmd, shell=use_shell)
+    import_rc = subprocess.call(import_cmd, shell=use_shell, env=env)
 
     # SECOND STEP
     # The output file Composition_FileName is a tsv file indicating the breakdown, by percentage,
@@ -247,7 +261,7 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     # see www.gzip.org on how to unzip this
     # Interval Optimization leads to better results according to
     # http://programminghistorian.org/lessons/topic-modeling-and-mallet
-    train_rc = subprocess.call(train_cmd, shell=use_shell)
+    train_rc = subprocess.call(train_cmd, shell=use_shell, env=env)
 
     IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis end", "Finished running MALLET Topic modeling at ", True, "", True, startTime
