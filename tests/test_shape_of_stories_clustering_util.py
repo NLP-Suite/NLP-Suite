@@ -61,9 +61,12 @@ def test_hc_runs_on_real_scikit_learn():
     except ImportError:
         pytest.skip("pandas/numpy not installed")
     try:
-        # another test file may have left scikit-learn/scipy stubs behind: hide them while this runs
+        # another test file may have left stubs behind: hide them while this runs. Besides scikit-learn and
+        # scipy, that means the array libraries scipy's array-API check looks up in sys.modules (a stubbed
+        # torch made it raise "issubclass() arg 2 must be a class" in a full local run)
         with patch.dict(sys.modules):
-            for m in [k for k, v in sys.modules.items() if k.split(".")[0] in ("sklearn", "scipy")]:
+            hide = ("sklearn", "scipy", "torch", "jax", "cupy", "dask", "sparse", "ndonnx", "numpy")
+            for m in [k for k, v in sys.modules.items() if k.split(".")[0] in hide]:
                 if isinstance(sys.modules[m], MagicMock):
                     del sys.modules[m]
             try:
