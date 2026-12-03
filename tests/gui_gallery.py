@@ -29,7 +29,9 @@ import time
 import webbrowser
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_SRC = os.path.join(os.path.dirname(_HERE), "src")
+# NLP_GALLERY_SRC: screenshot another copy's src/ (release checks point it at each zip's own src/, so the
+# candidate's gallery shows the candidate's GUIs, not this checkout's under another Python).
+_SRC = os.path.abspath(os.environ.get("NLP_GALLERY_SRC") or os.path.join(os.path.dirname(_HERE), "src"))
 _SHOTS = os.path.join(_HERE, "gui_screenshots")
 _NOT_GUI = ("NLP_setup_",)
 
@@ -223,7 +225,7 @@ def main():
     release = ""
     try:
         with open(
-            os.path.join(os.path.dirname(_HERE), "lib", "release_version.txt"), encoding="utf-8", errors="ignore"
+            os.path.join(os.path.dirname(_SRC), "lib", "release_version.txt"), encoding="utf-8", errors="ignore"
         ) as _rf:
             release = _rf.read().strip()
     except Exception:

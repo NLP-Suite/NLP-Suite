@@ -128,12 +128,14 @@ jobs:
           done
           exit $rc
 
-      - name: Screenshot gallery on both Pythons
+      - name: Screenshot gallery of both zips (each zip's own src/ on its own Python)
         continue-on-error: true
         timeout-minutes: 60
         run: |
           for d in base cand; do
-            NLP_GALLERY_NO_BROWSER=1 "$d/NLP_Suite/${{ matrix.py }}" tests/gui_gallery.py 2>&1 | tee "results/gallery-$d.txt"
+            mkdir -p "$d/NLP_Suite/config"
+            cp lib/config_defaults/*.csv "$d/NLP_Suite/config/"
+            NLP_GALLERY_SRC="$PWD/$d/NLP_Suite/src" NLP_GALLERY_NO_BROWSER=1 "$d/NLP_Suite/${{ matrix.py }}" tests/gui_gallery.py 2>&1 | tee "results/gallery-$d.txt"
             mkdir -p "results/gallery-$d"
             mv tests/gui_gallery.html tests/gui_screenshots "results/gallery-$d/" 2>/dev/null || true
           done
