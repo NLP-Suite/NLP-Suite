@@ -131,6 +131,32 @@ def get_words_minus_K_plus_K(
     return a
 
 
+def found_keywords(records, minusK_records, *, within_sentence):
+    """The search words a document's found records show were found (#1516). A document search records every word
+    with its frequency (word, frequency, ...); a sentence search records only the sentences a word is in, with the
+    word first, or second after the -K words when -K/+K words are extracted."""
+    if not within_sentence:
+        return {r[0] for r in records if int(r[1]) > 0}
+    return {r[0] for r in records} | {r[1] for r in minusK_records}
+
+
+def search_word_totals(rows):
+    """For the document search's chart: each search word's frequency summed over the documents, and the number of
+    documents it is in. rows: (search word, frequency, document ID, document), as in the search's csv."""
+    totals = {}
+    for word, frequency, *_ in rows:
+        total = totals.setdefault(word, [0, 0])
+        total[0] += int(frequency)
+        total[1] += int(frequency) > 0
+    header = ["Search Word in Document", "Frequency of occurrence", "Documents with the search word"]
+    return [header] + [[word, n, docs] for word, (n, docs) in totals.items()]
+
+
+def keywords_not_found(searched, found):
+    """The distinct search words found in no document or sentence, in the order they were entered."""
+    return [k for k in dict.fromkeys(searched) if k not in found]
+
+
 def search_in_document(
     file,
     create_subcorpus_var,
@@ -448,6 +474,7 @@ def search_sentences_documents(
     all_adjacent_sentences_allDocs = ""
     all_found_sentences_allDocs = ""
     all_search_keywords_NOT_found = []
+    keywords_found_anywhere = set()  # for the distinct search words NOT found (#1516)
     all_found_csv_sentences_records_allDocs = []
     all_found_csv_words_minusK_plusK_records_allDocs = []
     all_found_csv_words_minusK_plusK_records_oneDoc = []
@@ -524,8 +551,8 @@ def search_sentences_documents(
                 )
             )
 
+            keywords_found_anywhere |= found_keywords(all_found_csv_sentences_records_oneDoc, [], within_sentence=False)
             if len(search_keywords_NOT_found) > 0:
-                # @@
                 all_search_keywords_NOT_found.extend(search_keywords_NOT_found)
             if len(all_found_csv_sentences_records_oneDoc) > 0:
                 all_found_csv_sentences_records_allDocs.append(all_found_csv_sentences_records_oneDoc)
@@ -562,6 +589,11 @@ def search_sentences_documents(
                 plus_K_var,
             )
 
+            keywords_found_anywhere |= found_keywords(
+                all_found_csv_sentences_records_oneDoc,
+                all_found_csv_words_minusK_plusK_records_oneDoc,
+                within_sentence=True,
+            )
             # csv output files
             if len(search_keywords_NOT_found) > 0:
                 all_search_keywords_NOT_found.extend(search_keywords_NOT_found)
@@ -596,32 +628,8 @@ def search_sentences_documents(
         inputFilename, inputDir, outputDir, ".csv", "distinct_search_word_NOT_found" + label
     )
 
-    # keywords NOT found applies to both documents and sentences searches
-    # convert list to set to produce distinct values
-    # all_search_keywords_NOT_found_set = set(all_search_keywords_NOT_found)
-    # # convert set back to list
-    # all_search_keywords_NOT_found=list(all_search_keywords_NOT_found_set)
-    # sort the list of keywords not found
-    all_search_keywords_NOT_found.sort()
-    df = pd.DataFrame(all_search_keywords_NOT_found)
-    # insert column names in dataframe
-    # df.columns = ['Searched keyword NOT found', 'Document ID', 'Document']
-
-    # 0 is the column 'Searched keyword NOT found'
-    # group and compute the frequency of 'Searched keyword NOT found' (column 0) in dataframe
-    df.groupby([0]).count()
-    df["Frequency"] = df[0].map(df[0].value_counts())
-    # keywords with a frequency equal to the number of files in corpus signals keywords not found anywhere in the corpus
-    # nfile as criterion only works for document searches!!!
-    df = df.loc[df["Frequency"] == nFile]
-    series = df.iloc[:, 0]
-    # convert series into a dataframe
-    df = series.to_frame().reset_index()
-    # drop the index column introduced by the conversion
-    df = df.drop("index", axis=1)
-    # drop any duplicate keywords; we just a list of distinct values
-    df = df.drop_duplicates()
-    distinct_keywords_not_found_list = df[0].to_list()
+    # the distinct search words found in no document (document search) or no sentence (sentence search)
+    distinct_keywords_not_found_list = keywords_not_found(search_keywords_list, keywords_found_anywhere)
     distinct_keywords_not_found_list.insert(0, "Searched keyword NOT found")
     IO_error = IO_csv_util.list_to_csv(
         GUI_util.window, distinct_keywords_not_found_list, outputFilename_csv_distinct_word_NOT_found
@@ -777,12 +785,28 @@ def search_sentences_documents(
     # visualize results for document searches ---------------------------------------------------------------
 
     if not search_within_sentence:
-        outputFiles = charts_util.plot(
-            outputFilename_csv_word,
+        # each search word's frequency summed over the documents: plot() counted the values of the numeric
+        #   frequency column and stopped with TypeError
+        with open(outputFilename_csv_word, encoding="utf-8", errors="ignore", newline="") as f:
+            totals = search_word_totals(list(csv.reader(f))[1:])
+        totalsFilename = IO_files_util.generate_output_file_name(
+            inputFilename, inputDir, outputDir, ".csv", "search_word_totals_doc"
+        )
+        with open(totalsFilename, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(totals)
+        filesToOpen.append(totalsFilename)
+        outputFiles = charts_util.run_all(
+            [[0, 1]],
+            totalsFilename,
             outputDir,
-            columns=["Frequency of occurrence"],
-            title=chart_title,
-            x_label=search_keywords_str,
+            outputFileLabel="search_word_totals",
+            chartPackage=chartPackage,
+            dataTransformation=dataTransformation,
+            chart_type_list=["bar"],
+            chart_title=chart_title,
+            column_xAxis_label_var="Search word",
+            column_yAxis_label_var="Frequency of occurrence",
+            count_var=0,
         )
         if outputFiles != None:
             if isinstance(outputFiles, str):

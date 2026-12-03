@@ -663,6 +663,33 @@ add(
             create_subcorpus_var=0,
         ),
     ),
+    # the distinct search words NOT found, in sentence and in document searches (#1516): 'zeppelin' is in no article
+    R(
+        "file_search_not_found_sentences",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, zeppelin, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+        ),
+    ),
+    R(
+        "file_search_not_found_documents",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, zeppelin, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+            search_options_list=["Search within document"],
+            search_options_menu_var="",
+        ),
+    ),
     R(
         "file_splitter_by_length",
         "file_splitter_main",
