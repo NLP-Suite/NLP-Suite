@@ -86,7 +86,7 @@ Before a 3.14 release: build gensim from source on both runners (or drop or repl
 |---|---|---|
 | Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs Java); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
 | `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
-| Google Earth Pro (decided 3 Dec: remove) | Google Earth Pro's desktop download is being deprecated. About 45 files mention it or its KML output: `GIS_Google_Earth_main`, `GIS_Google_pin_util`, the KML steps of `GIS_pipeline_util`, `GIS_geocode_util` and `GIS_main`, the GIS options of SVO, NER, PC-ACE data analysis and the corpus profiler, the external-software setup, the menu, reminders, `simplekml` in the requirements, the Pillow `ImageTk` icon preview (10), the TIPS on Google Earth, and the wiki. The folium HTML maps (`GIS_folium_util`) cover the same need. Also closes #1603 (its styling options were never wired) | Its own branch: remove the Google Earth GUI and KML outputs, make folium the map output everywhere, keep the geocoded csv; sweep the GIS, SVO and NER recipes |
+| Google Earth Pro: keep until June 2027, then remove (Cora, 3 Dec) | About 45 files mention it or its KML output: `GIS_Google_Earth_main`, `GIS_Google_pin_util`, the KML steps of `GIS_pipeline_util`, `GIS_geocode_util` (`geocode`, `process_geocoded_data_for_kml`, `convertToGEP`) and `GIS_main`, the GIS options of SVO, NER, PC-ACE data analysis and the corpus profiler, the external-software setup, the menu, reminders, `simplekml`, the Pillow `ImageTk` icon preview (10), the TIPS on Google Earth, and the wiki. The pipeline already falls back to the folium HTML maps when Google Earth Pro is missing, and `GIS_main` takes a csv of locations, so the menu's "From csv file to maps" can point there. QGIS users are told to import the KML: point them to the geocoded csv (Layer > Add Delimited Text Layer, Latitude/Longitude) | Before June 2027, its own branch: remove the Google Earth GUI and KML outputs, folium everywhere, swept. Until then, grey out the Google Earth styling options that do nothing (#1603) |
 
 ### 4.2 TIPS files
 
@@ -181,7 +181,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
-| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Closes with the Google Earth removal (4.1) |
+| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | `GIS_pipeline` takes the group, icon, name, scale, colour, bold and italic lists and uses none of them; every place gets a red pushpin. Grey the options out (4.1) |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
 | 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Retest | Works on an SVO Stanza table on the 1.6.50 rc (3 Dec); the report used a PC-ACE SVO table: ask for it, or close |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
@@ -193,7 +193,11 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1560 | Bubble chart problem (Mac M2) | Bug | |
 | 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Bug | |
 
-### 8.2 The 2021–2024 backlog
+### 8.2 Found in the code (no issue)
+
+- **GIS distance from a csv that is not geocoded crashes.** `GIS_distance_util` (about line 451) calls `GIS_geocode_util.geocode(window, locations, inputFilename, outputDir, locationColumnName, geocoder, "", encodingValue)`: the encoding lands in `area`, `restrict` and `encodingValue` are missing (TypeError), and it unpacks two values from a function that returns four. Pass the arguments by name and take the first two results; add a test.
+
+### 8.3 The 2021–2024 backlog
 
 107 open, #44 to #1551: 101 are Roberto's own notes (`Emory-NLP`); 65 are labelled enhancement, 3 help wanted, 39 unlabelled. Every student bug report from those years was closed as stale on 2–3 Dec (121 issues), with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Left: Roberto's notes. Keep the few still wanted (in 8.1 or under a `wishlist` label) and close the rest; his call.
 

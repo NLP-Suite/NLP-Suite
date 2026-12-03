@@ -25,11 +25,25 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 ## 1.6.51, winter break
 
 - **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown. Its release-check run needs a rerun after the `reminders.csv` fix.
-- **Remove Google Earth Pro** (decided 3 Dec; future-work 4.1): folium maps everywhere, closes #1603. Its own branch, swept.
 - **#1653:** long Windows paths (the zip under `AppData`, and the self-updater's `_update` folder).
 - **Defaults:** coreference to Stanza, with the menu labels; the parser-config fallback to Stanza (4.1).
 - **PRs:** merge #1682 (spaCy CoNLL IDs); close #1683 and redesign the gender lookup (7).
-- **pandas 3, then folium 1 and ipython 9** (3.2), one per release, each checked with the sweep. folium 1 goes after the Google Earth removal, which makes folium the only map output.
+- **pandas 3, then folium 1 and ipython 9** (3.2), one per release, each checked with the sweep.
+
+## 1.6.52, small and safe (after 1.6.51)
+
+Picked to clear the backlog fast without touching analysis output; each its own branch and PR, release-checked together. Future-work section in brackets.
+
+- **Bugs:** GIS distance on a csv that is not geocoded (8.2); grey out the Google Earth styling options that do nothing, #1603 (4.1).
+- **Retest and close:** #1619, #1609, #1598 (8.1) on the 1.6.51 zip; close what is gone, ask for files where needed.
+- **Silent failures on user paths** (9): `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`: `pass`/`print` handlers on what a user runs become a messagebox with the reason. One file per PR, tests for each.
+- **Tests:** the multi-column chart regression test for `charts_util` (9).
+- **Faster opening, the last four GUIs** (5.1): what `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `GIS_main` and `wordclouds_main` need to build their window, moved into light modules. Gallery must stay pixel-identical.
+- **TIPS** (4.2): the Java, CoreNLP, MALLET and Package description TIPS say "From source code only" where they tell users to install Java or Python; check the readability draft and merge what is right.
+- **Dead code:** a `vulture src/` pass (1), deleting only what a grep confirms is unreferenced, with the smoke and gallery checks.
+- **Release-check speed:** the `sweep` on/off input, if not already in 1.6.50.
+
+Not in 1.6.52 (they change output or need a decision): defaults to Stanza (4.1, 1.6.51), pandas 3 / folium 1 / ipython 9 (3.2), PR #1682, the Google Earth removal (before June 2027), the NLP model swaps (12), the UI overhaul (6).
 
 ## On the published 1.6.49, by a person on Windows
 
@@ -45,6 +59,6 @@ Ask students who report update problems to send the update log to coralynn.yang@
 1. **Python 3.14** (3.4): needed before 3.11's end of life (October 2027) and the only way Windows gets Tk 9; its blocker is gensim, which has no 3.14 wheels.
 2. **Trim the spec further** (2): it keeps spaCy, pandas and the rest for the language advisor, which since #1732 runs on `python-env`. Probe build first.
 3. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
-4. **Roberto's notes in the 2021–2024 backlog** (8.2, 101 issues): he keeps the few still wanted, the rest close.
+4. **Roberto's notes in the 2021–2024 backlog** (8.3, 101 issues): he keeps the few still wanted, the rest close.
 5. The updater's other limits: no resume, the GitHub API rate limit (11).
 6. **Later:** outdated NLP tools and models (12), each its own opt-in change checked with the sweep; tech debt (9: silent handlers on user paths first, then the chart regression test); the UI overhaul (6), as its own releases; the slow first open after unzipping (5.1).
