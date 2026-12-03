@@ -140,6 +140,177 @@ def dictionary_annotate(
     return tempOutputFiles
 
 
+# ---------------------------------------------------------------------------------------------
+# Gender of the first names that the configured parser's NER tags PERSON (#1683)
+#
+# The name lists hold everyday words ('In', 'My', 'May' and 'Will' are first names in one list or
+# another, 'The' in the Social Security list), so matching them against every word of the text
+# colours prepositions and modals. Here only the tokens that NER tags PERSON are looked up, at the
+# place where they occur: 'Will' is coloured in "Will came home" and not in "it will rain".
+# ---------------------------------------------------------------------------------------------
+
+# NER tags some pronouns PERSON (CoreNLP does); they are not first names, though 'She' is in the SS list
+personal_pronouns = {"he", "him", "his", "himself", "she", "her", "hers", "herself", "i", "me", "you"}
+
+# how far past the previous token a token may start; a parser that rewrites a token ('(' as '-LRB-')
+#   is not found, and must not be matched against a later occurrence of the same characters
+_MAX_TOKEN_GAP = 50
+
+
+def token_offsets(text, tokens):
+    """(start, end, word, tag) for each (word, tag) token found in text, in order.
+    Tokens the parser rewrote, and so cannot be found where they should be, are left out."""
+    out = []
+    cursor = 0
+    for word, tag in tokens:
+        word = str(word)
+        if not word:
+            continue
+        pos = text.find(word, cursor)
+        if pos < 0 or pos - cursor > _MAX_TOKEN_GAP:
+            continue
+        out.append((pos, pos + len(word), word, tag))
+        cursor = pos + len(word)
+    return out
+
+
+def _normalize_gender(value):
+    v = str(value).strip()
+    return {"F": "Female", "M": "Male"}.get(v.upper(), v.capitalize())
+
+
+def _frequency(row, frequency_column):
+    if not frequency_column:
+        return 1.0
+    try:
+        return float(row.get(frequency_column) or 0)
+    except ValueError:
+        return 0.0
+
+
+def load_name_genders(dictionary_file, name_column, gender_column="Gender"):
+    """{lowercased first name: 'Female'/'Male'} from a gender name list.
+    A name listed under both genders takes the one with the larger total frequency (the Census
+    percentages, the Social Security counts; for lists with no frequency, the number of rows).
+    A tie gives 'Both', which is not coloured."""
+    totals = {}
+    with open(dictionary_file, encoding="utf-8", errors="ignore", newline="") as f:
+        reader = csv.DictReader(f)
+        headers = reader.fieldnames or []
+        frequency_column = next((h for h in headers if h.lower().startswith("frequ")), "")
+        for row in reader:
+            name = str(row.get(name_column) or "").strip().lower()
+            gender = _normalize_gender(row.get(gender_column) or "")
+            if not name or gender not in ("Female", "Male"):
+                continue
+            by_gender = totals.setdefault(name, {"Female": 0.0, "Male": 0.0})
+            by_gender[gender] += _frequency(row, frequency_column)
+    genders = {}
+    for name, t in totals.items():
+        if t["Female"] > t["Male"]:
+            genders[name] = "Female"
+        elif t["Male"] > t["Female"]:
+            genders[name] = "Male"
+        else:
+            genders[name] = "Both"
+    return genders
+
+
+def first_names(offsets, genders):
+    """[(start, end, word, gender)] for the first name of each run of consecutive PERSON tokens:
+    the first token of the run found in the name list ('Mr. Steve Jones' gives Steve, 'Iain Frame'
+    gives Iain). Pronouns tagged PERSON are skipped."""
+    found = []
+    in_run = False
+    named = False
+    for start, end, word, tag in offsets:
+        if tag != "PERSON" or word.lower() in personal_pronouns:
+            in_run = named = False
+            continue
+        if not in_run:
+            in_run, named = True, False
+        if named:
+            continue
+        gender = genders.get(word.lower())
+        if gender is not None:
+            found.append((start, end, word, gender))
+            named = True
+    return found
+
+
+def colour_names(text, names, colors, bold=True):
+    """text with each found first name wrapped in a coloured span; colors maps gender to colour.
+    Names whose gender has no colour ('Both') are left as they are."""
+    weight = "; font-weight: bold" if bold else ""
+    pieces = []
+    last = 0
+    for start, end, _word, gender in names:
+        color = colors.get(gender)
+        if color is None:
+            continue
+        pieces.append(text[last:start])
+        pieces.append('<span style="color: ' + color + weight + '">' + text[start:end] + "</span>")
+        last = end
+    pieces.append(text[last:])
+    return "".join(pieces)
+
+
+def NER_gender_annotate(
+    inputFilename,
+    inputDir,
+    outputDir,
+    config_filename,
+    dictionary_file,
+    *,
+    name_column,
+    colors,
+    parser,
+    bold=True,
+):
+    """Colour, in an html file, the first names the parser's NER tags PERSON, by their gender in
+    dictionary_file; also write a csv of the names found. Returns [html, csv], or [] if nothing ran."""
+    files = IO_files_util.getFileList(inputFilename, inputDir, ".txt", silent=False, configFileName=config_filename)
+    if len(files) == 0:
+        return []
+    genders = load_name_genders(dictionary_file, name_column)
+    writeout = []
+    rows = []
+    for file in files:
+        with open(file, encoding="utf-8", errors="ignore") as f:
+            text = f.read()
+        names = first_names(token_offsets(text, parser.ner(text)), genders)
+        for _, _, word, gender in names:
+            rows.append([word, gender, IO_csv_util.dressFilenameForCSVHyperlink(file)])
+        writeout.append("<@#<b>" + os.path.basename(file) + "</b>#@><br />\n")
+        writeout.append(colour_names(text, names, colors, bold))
+        writeout.append("<br />\n<br />\n")
+    if len(rows) == 0:
+        mb.showwarning(
+            title="No first names found",
+            message="NER found no PERSON in your input whose first name is in\n\n"
+            + dictionary_file
+            + "\n\nso there is nothing to colour.",
+        )
+        return []
+    base = os.path.basename(os.path.normpath(inputDir)) if inputDir != "" else os.path.basename(files[0])[:-4]
+    htmlFilename = os.path.join(outputDir, "NLP_dict_annotated_gender_" + base + ".html")
+    with open(htmlFilename, "w", encoding="utf-8", errors="ignore") as f:
+        f.write("<html>\n<body>\n<div>\n" + "".join(writeout) + "\n</div>\n</body>\n</html>")
+    csvFilename = IO_files_util.generate_output_file_name(
+        inputFilename,
+        inputDir,
+        outputDir,
+        ".csv",
+        "gender_PERSON",
+        os.path.splitext(os.path.basename(dictionary_file))[0],
+    )
+    with open(csvFilename, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["first_name", "gender", "document"])
+        writer.writerows(rows)
+    return [htmlFilename, csvFilename]
+
+
 def SSA_annotate(year_state_var, firstName_entry_var, outputDir):
     filesToOpen = []
     for i in firstName_entry_var.split(","):
