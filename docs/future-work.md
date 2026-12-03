@@ -359,14 +359,7 @@ Largest reliability lever. Convert to `except Exception`, and on user-facing pat
 
 ### 12.4 Wrong-result risks
 
-- **Late-binding closures in loops (B023): 8.** `statistics_csv_util.py` (`col`, `df`/`currentColumn`, `temp_str`), `CoNLL_k_sentences_util.py`, `charts_Plotly_util.py`, `charts_util.py`. Verify each, then bind at definition (`lambda col=col: ...`).
 - **Mutable default arguments (B006): 47.** Mechanical fix.
-- **Shadowed redefinitions (F811): 5** [37].
-
-### 12.5 Fragility
-
-- `eval()` (S307): 6. In `charts_Plotly_util.py`, `charts_util.py` and `hashfile.py`. Replace with `ast.literal_eval` or explicit parsing.
-- `subprocess(..., shell=True)` (S602): 9. Breaks on paths with spaces. Use argument lists.
 
 ### 12.6 Tests
 
@@ -381,7 +374,7 @@ Coverage is 683 test functions in 67 files [3]. Gaps:
 - Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 - About 900 `print()` calls. Move to `logging` over time.
 
-**Order:** the F821 left in §12.1 → bare excepts on user paths → B023 → B006 → eval/shell.
+**Order:** the F821 left in §12.1 → bare excepts on user paths → B006.
 
 ## 13. Branches
 

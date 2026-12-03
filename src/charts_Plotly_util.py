@@ -118,26 +118,25 @@ def create_Plotly_chart(
                                 </html>
                                 """
 
-            def process_multiple(x_cols, y_cols, lst, df2, ops, types, data):
+            def process_multiple(x_cols, lst, make_fig, types):
+                # one chart per name in lst, all on one html page; make_fig(chart_name) builds each chart
+                # (it was an eval of a code string, and the pie charts' counts were evaluated only for the first
+                # name, so every pie showed the first category's counts)
                 chart_htmls = []
                 for chart_name in lst:
-                    print(df2)
-                    try:
-                        df2 = eval(df2)
-                    except:
-                        pass
-                    fig = eval(ops)
-                    chart_html = fig.to_html(full_html=False, include_Plotlyjs="cdn")
+                    fig = make_fig(chart_name)
+                    chart_html = fig.to_html(full_html=False, include_plotlyjs="cdn")
                     chart_htmls.append(f'<div class="chart">{chart_html}</div>')
                 final_html = html_template.format(charts="".join(chart_htmls))
                 with open(outputDir + os.sep + types + "chart of the " + x_cols + ".html", "w") as file:
                     file.write(final_html)
 
+            def pie_of(chart_name):
+                counts = data[data[x_cols] == chart_name][y_cols[0]].value_counts()
+                return px.pie(counts, values=counts.values, names=counts.index, title=chart_name)
+
             if i.lower() == "bar":
-                print(data)
-                process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.bar(data, x=x_cols, color=chart_name)", "bar", data
-                )
+                process_multiple(x_cols, y_cols, lambda chart_name: px.bar(data, x=x_cols, color=chart_name), "bar")
                 file_list.append(outputDir + os.sep + "bar" + "chart of the " + x_cols + ".html")
                 # fig = px.bar(data, x=x_cols, y=y_cols,title = 'Frequency Distribution of '+x_cols)
                 # file_list.append(
@@ -151,14 +150,11 @@ def create_Plotly_chart(
                         save_chart(fig, outputDir, "Pie chart of " + y_cols[0] + "no x grouping", static_flag, x_cols)
                     )
                 else:
-                    df2 = "data[data[x_cols] == chart_name][y_cols[0]].value_counts()"
-                    ops = "px.pie(df2, values=df2.values, names=df2.index, title=chart_name)"
-                    lst = eval("list(data[x_cols].value_counts().keys())")
-                    process_multiple(x_cols, y_cols, lst, df2, ops, "Pie", data)
+                    process_multiple(x_cols, list(data[x_cols].value_counts().keys()), pie_of, "Pie")
                     file_list.append(outputDir + os.sep + "pie" + "chart of the " + x_cols + ".html")
             elif i.lower() == "scatter":
                 process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.scatter(data, x=x_cols, color=chart_name)", "scatter", data
+                    x_cols, y_cols, lambda chart_name: px.scatter(data, x=x_cols, color=chart_name), "scatter"
                 )
                 file_list.append(outputDir + os.sep + "scatter" + "chart of the " + x_cols + ".html")
                 # fig = px.scatter(data, x=x_cols, y=y_cols, title='Frequency Distribution of ' + x_cols)
@@ -166,13 +162,11 @@ def create_Plotly_chart(
                 #    save_chart(fig, outputDir, 'Frequency Distribution of ' + x_cols, static_flag, x_cols))
             elif i.lower() == "radar":
                 process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.line_polar(data, r=x_cols, theta=chart_name)", "Radar", data
+                    x_cols, y_cols, lambda chart_name: px.line_polar(data, r=x_cols, theta=chart_name), "Radar"
                 )
                 file_list.append(outputDir + os.sep + "radar" + "chart of the " + x_cols + ".html")
             elif i.lower() == "line":
-                process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.line(data, x=x_cols, color=chart_name)", "line", data
-                )
+                process_multiple(x_cols, y_cols, lambda chart_name: px.line(data, x=x_cols, color=chart_name), "line")
                 file_list.append(outputDir + os.sep + "line" + "chart of the " + x_cols + ".html")
                 # fig = px.line(data, x=x_cols, y=y_cols, title='Frequency Distribution of ' + x_cols)
                 # file_list.append(

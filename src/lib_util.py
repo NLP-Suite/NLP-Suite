@@ -13,7 +13,6 @@ if IO_libraries_util.install_all_Python_packages(GUI_util.window, "lib util", ["
     sys.exit(0)
 
 import os
-import subprocess
 import tkinter as tk
 import tkinter.messagebox as mb
 
@@ -34,17 +33,6 @@ def check_lib_stopwords():
     else:
         check_lib_stopwords = stopwords_file_withPath
     return check_lib_stopwords
-
-
-# libfile MUST have a path, since lib files are now stored in subdirs of lib
-# it appears that it is never called
-def get_lib(libfile):
-    if os.path.isfile(libfile) == False:
-        libFile_Exists = False
-    else:
-        libFile_Exists = True
-        subprocess.Popen([libfile], shell=True)
-    return libFile_Exists
 
 
 # libfile MUST have a path, since lib files are now stored in subdirs of lib

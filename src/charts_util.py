@@ -2640,6 +2640,18 @@ def cmaps(start_color, end_color):
         return "YlOrBr"
 
 
+def parse_rgb(value):
+    """An RGB colour typed or picked in Data visualization, as a tuple of three ints.
+
+    The field holds "135, 207, 236"; a colour picked from the palette comes back from Tk as "135 207 236" or a
+    tuple. It was eval()'d, which rejected the picked form, so the default colours were used instead.
+    """
+    numbers = re.findall(r"\d+", str(value))
+    if len(numbers) != 3 or any(int(n) > 255 for n in numbers):
+        raise ValueError("not an RGB colour: %r" % (value,))
+    return tuple(int(n) for n in numbers)
+
+
 def colormap(inputFilename, outputDir, csv_file_categorical_field_list, params):
     filesToOpen = []
     dataFrame = read_filename_color(inputFilename)
@@ -2681,8 +2693,8 @@ def colormap(inputFilename, outputDir, csv_file_categorical_field_list, params):
         #     step2 = step2.rename(columns = {header:tail})
         renamedf(step2)  # We rename to file relative location, not absolute location
     try:
-        cmap = cmaps(eval(params[1]), eval(params[2]))
-    except:
+        cmap = cmaps(parse_rgb(params[1]), parse_rgb(params[2]))
+    except ValueError:
         cmap = cmaps((135, 207, 236), (0, 0, 255))
     import IO_files_util
 

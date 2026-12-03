@@ -15,7 +15,6 @@ if (
     sys.exit(0)
 
 import csv
-import datetime
 from datetime import datetime
 import os
 import os.path

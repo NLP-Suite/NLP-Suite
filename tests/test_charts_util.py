@@ -286,3 +286,18 @@ def test_a_field_without_search_values_filters_nothing(real_pd):
     where_data = _function("charts_util.py", "where_data", {"pd": real_pd})
     df = real_pd.DataFrame({"Document ID": [1, 2]})
     assert len(where_data(df, where_column={"Document ID": []})) == 2
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [("135, 207, 236", (135, 207, 236)), ("135 207 236", (135, 207, 236)), ((0, 0, 255), (0, 0, 255))],
+)
+def test_parse_rgb_reads_typed_and_picked_colours(value, expected):
+    """The colormap colours were eval()'d: a colour picked from the palette ("135 207 236") fell back to the default."""
+    assert _function("charts_util.py", "parse_rgb", {"re": re})(value) == expected
+
+
+@pytest.mark.parametrize("value", ["", "red", "1, 2", "300, 0, 0", "__import__('os')"])
+def test_parse_rgb_rejects_what_is_not_a_colour(value):
+    with pytest.raises(ValueError):
+        _function("charts_util.py", "parse_rgb", {"re": re})(value)

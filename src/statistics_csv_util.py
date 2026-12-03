@@ -244,7 +244,6 @@ def compute_csv_column_statistics_NoGroupBy(
             # need at least 3 values to compute skewness and kurtosis
             # mode always returns a series and t must be processed lambda x: stats.mode(x, keepdims=False)[0]
             # df.iloc[:, currentColumn].mode(), \
-            print(lambda x: df.iloc[:, currentColumn].mode(x, keepdims=False)[0])
 
             currentStats = (
                 nDocs,
