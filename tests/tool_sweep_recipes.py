@@ -665,6 +665,21 @@ add(
     ),
 )
 
+# ------------------------------------------------------------------ PC-ACE (a synthetic database: tests/fixtures/pcace_mock.py)
+# the analyzer writes pkl files beside the tables it reads, hence own_input
+add(
+    *(
+        R(
+            f"PCACE_complex_{name}",
+            "DB_PCACE_data_analysis_main",
+            input="pcace",
+            own_input=True,
+            set={"setup_complex_var": "Participant-S", flag: 1},
+        )
+        for name, flag in (("identifiers", "identifiers_var"), ("values", "extended_headers_var"))
+    ),
+)
+
 # ------------------------------------------------------------------ file tools
 add(
     R("file_merger", "file_merger_main", set=dict(merge_subdir_var=0, merge_save_fileName_var=1)),
@@ -954,7 +969,6 @@ NOT_COVERED = {
     "file_search_ALL_main": "opens other GUIs only",
     "semantic_analysis_ALL_main": "opens other GUIs only",
     "sentiments_emotions_ALL_main": "opens other GUIs only",
-    "DB_PCACE_data_analysis_main": "needs a PC-ACE SQLite database",
     "DB_PCACE_data_validation_main": "needs a PC-ACE SQLite database",
     "DB_SQL_main": "needs a PC-ACE SQLite database",
     "corpus_checker_PCACE_data_main": "needs PC-ACE data",

@@ -44,11 +44,12 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 Output changes by design: each change gets a CHANGELOG line saying what moves, and the sweep compare is read change by change.
 
 - **CoNLL and NER on every parser:** the CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479; after #1682).
+- **BERT word embeddings in context** (#1671, Cora, 3 Dec): each word's vector averaged over its occurrences in the corpus's own sentences (mean of its subword pieces), as WSI already does per keyword; today each word is encoded alone, so the vectors describe general English, not the corpus. Output changes by design; the HW 2 BERT-against-Gensim question becomes a fair comparison.
 - **Multi-word NER** as one record, a "Complete NER" field (#701, #1329, #1450).
 - **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
 - **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
-- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker), #1599 (PC-ACE complex objects: the frequencies of their simplex values, as the SVO extractor shows, not of identifiers; needs a PC-ACE sample database from Roberto, none is in the repo).
+- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
 
 ## 1.6.54 and on
 

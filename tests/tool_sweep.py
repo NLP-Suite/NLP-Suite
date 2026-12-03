@@ -113,6 +113,13 @@ def prepare_inputs(bundle, sweep, corpus=None):
     docs = os.path.join(inputs, "docs")
     shutil.rmtree(docs, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, "fixtures", "sweep_docs"), docs)
+    # a synthetic PC-ACE database (xlsx tables) for the PC-ACE analyzer; none ships with the Suite
+    pcace = os.path.join(inputs, "pcace")
+    shutil.rmtree(pcace, ignore_errors=True)
+    sys.path.insert(0, os.path.join(HERE, "fixtures"))
+    import pcace_mock
+
+    pcace_mock.write(pcace)
     if corpus:
         for name in sorted(os.listdir(corpus)):
             if name.endswith(".txt"):
@@ -481,7 +488,7 @@ def set_package(config_dir, package):
 def resolve_input(spec, sweep, bundle):
     """(input folder, input file) for a recipe's input or csv spec."""
     inputs = os.path.join(sweep, "_inputs")
-    if spec in ("articles", "stories", "docs"):
+    if spec in ("articles", "stories", "docs", "pcace"):
         return os.path.join(inputs, spec), ""
     if spec.startswith("docs:"):  # one fixture file, e.g. docs:article.pdf
         return "", os.path.join(inputs, "docs", spec[5:])

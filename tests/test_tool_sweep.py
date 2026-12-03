@@ -24,7 +24,7 @@ def test_recipe_names_are_unique_and_inputs_known():
     assert len(names) == len(set(names))
     fixtures = os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "sweep_docs"))
     for r in tr.RECIPES:
-        assert r.input in ("articles", "stories", "docs") or r.input.startswith(("file:", "from:", "docs:")), r.name
+        assert r.input in ("articles", "stories", "docs", "pcace") or r.input.startswith(("file:", "from:", "docs:")), r.name
         assert r.csv == "" or r.csv.startswith("from:"), r.name
         if r.input.startswith("docs:"):
             assert r.input[5:] in fixtures, r.name
