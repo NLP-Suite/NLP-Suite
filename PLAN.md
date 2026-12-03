@@ -35,7 +35,6 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
 
-- **pandas 3** (3.2): the full sweep on pandas 2.3.3 and 3.1.2 found four breaks (SVO with a WordNet filter, concreteness, iconicity, Mann-Kendall), all fixed; the rest differ only in the order of tied rows and in the 16th digit. Next: the CoreNLP and MALLET recipes on both (the sweep skipped them without `--external-config`), then the pin. folium 1 done. (IPython is no longer installed since 1.6.51.)
 - **vocd-D changes on every run:** `statistics_corpus_lexical_diversity_util` samples tokens with an unseeded `np.random.choice`, so the corpus profiler's vocd-D moves by up to 4 points between two runs of the same corpus. Seed it so a run can be repeated.
 - **The spec trim** (2): done (`_internal/` 144 → 60 MB on the Mac, `bundle_gate.py` clean on a local build). The release checks confirm it on both zips.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
@@ -46,7 +45,7 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 
 - **CoNLL and NER on every parser:** the CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479; after #1682).
 - **BERT word embeddings in context** (#1671, Cora, 3 Dec): each word's vector averaged over its occurrences in the corpus's own sentences (mean of its subword pieces), as WSI already does per keyword; today each word is encoded alone, so the vectors describe general English, not the corpus. Output changes by design; the HW 2 BERT-against-Gensim question becomes a fair comparison.
-- **Words read as missing values:** pandas reads the tokens None, NA, null and nan as missing in about 150 `read_csv` calls on word tables (CoNLL, NER, n-grams, frequencies); "None of them came" loses its first word. One shared reader (`keep_default_na=False, na_values=[""]`), call by call, with the sweep compare. Fixed so far in the CoNLL sentence table and the noun/verb lists.
+- **Words read as missing values:** pandas reads the tokens None, NA, null and nan as missing in about 150 `read_csv` calls on word tables (CoNLL, NER, n-grams, frequencies); "None of them came" loses its first word. One shared reader (`keep_default_na=False, na_values=[""]`), call by call, with the sweep compare. Fixed so far in the CoNLL sentence table, the noun/verb lists, the concreteness and iconicity rating lists (`word_ratings_util.read_ratings_csv`) and the SVO WordNet filters.
 - **Multi-word NER** as one record, a "Complete NER" field (#701, #1329, #1450).
 - **Models** (12.1): one configurable embedding model (2), first among these (Cora, 3 Dec): one setting updates semantic similarity, BERTopic, WSI and the in-context BERT word embeddings; Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).

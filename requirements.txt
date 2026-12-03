@@ -6,9 +6,9 @@
 # Platform-specific extras live in requirements-windows.txt and requirements-mac.txt.
 
 # Core data science
-# pandas < 3: Python 3.10 held it at 2.x; on 3.11 it would resolve to 3.x (string dtype, copy-on-write), a migration
-# of its own, not part of the 1.6.47 security release
-pandas>=2.2,<3
+# pandas 3 since 1.6.52 (a fresh build resolves to 3.1): every sweep recipe was compared on pandas 2.3.3 and 3.1.2
+# (3 Dec 2026) and the four breaks fixed; 2.x still works, for development environments built earlier
+pandas>=2.2,<4
 numpy
 scipy
 # floor: Shape of Stories' Hierarchical Clustering passes AgglomerativeClustering(metric=...), which 1.2 added

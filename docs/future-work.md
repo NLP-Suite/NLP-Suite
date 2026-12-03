@@ -46,7 +46,6 @@ Each of these was found while testing 1.6.47 and is pinned or patched so that re
 
 | What | Where | Why it is held | To move it |
 |---|---|---|---|
-| `pandas>=2.2,<3` | `requirements.txt` | Python 3.10 held it at 2.x; on 3.11 it resolves to 3.1 (default string dtype, copy-on-write) | On pandas 3.1.2 (env `NLP311pd3`, a clone of NLP311) the pytest suite and the sweep pass (3 Dec: four breaks fixed, the rest tie order and 16th-digit rounding). Next: the CoreNLP and MALLET recipes on both, then the pin |
 | Transitive moves 3.11 brought | python-dateutil 3 → 4, datasets 2.14 → 5.2 (fastcoref), numpy 2.2 → 2.4, scikit-learn 1.7 → 1.9, scipy 1.15 → 1.17 | Not pinned: the 1.6.47 sweep showed no change from them | Watch in the next sweeps |
 
 The local dev env for 3.11 is `NLP311` (conda, Python 3.11.18, Tcl 8.6.15). It did not catch the Tcl 9 crash, because conda's Python has Tcl 8.6: only a sweep or `bundle_gate.py` on the built zip did.
