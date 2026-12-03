@@ -20,14 +20,10 @@ import tkinter as tk
 import tkinter.messagebox as mb
 
 import config_util
-import file_spell_checker_util
 import GUI_IO_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import Stanza_util
-import statistics_txt_util
-import style_analysis_abstract_concreteness_analysis_util
 import syntactic_analysis_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -35,6 +31,11 @@ import syntactic_analysis_util
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import style_analysis_abstract_concreteness_analysis_util
+    import file_spell_checker_util
+    import statistics_txt_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

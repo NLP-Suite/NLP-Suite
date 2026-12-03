@@ -149,6 +149,7 @@ def test_longer_sentence_same_shape_keeps_frazier_mean_close(scorer):
 
 # ---- formerly tests/test_spacytextblob_factory.py -----------------------------------------------------------
 
+import sys  # noqa: E402
 from unittest.mock import MagicMock, patch  # noqa: E402
 
 import statistics_txt_util  # noqa: E402
@@ -170,7 +171,7 @@ def test_the_pipeline_imports_spacytextblob_before_add_pipe_and_loads_once():
 
     with (
         patch.object(statistics_txt_util, "_spacy_textblob_nlp", None),
-        patch.object(statistics_txt_util.spacy, "load", return_value=nlp) as load,
+        patch.object(sys.modules["spacy"], "load", return_value=nlp) as load,  # imported inside the function
         patch("builtins.__import__", side_effect=tracking_import),
     ):
         first = statistics_txt_util.spacy_textblob_pipeline()

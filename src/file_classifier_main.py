@@ -18,7 +18,6 @@ import tkinter as tk
 import tkinter.messagebox as mb
 
 import file_classifier_date_util
-import file_classifier_NER_util
 import GUI_IO_util
 import IO_files_util
 import IO_user_interface_util
@@ -28,6 +27,8 @@ import IO_user_interface_util
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import file_classifier_NER_util
+
     input_main_dir_path = GUI_util.input_main_dir_path.get()
     input_secondary_dir_path = GUI_util.input_secondary_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

@@ -922,15 +922,11 @@ def get_OCR_missing_requirements():
     try:
         import pytesseract  # noqa: F401
     except ImportError:
-        missing.append(
-            "the Python module pytesseract   (from source code, type: pip install -r requirements.txt)"
-        )
+        missing.append("the Python module pytesseract   (from source code, type: pip install -r requirements.txt)")
     try:
         import pdf2image  # noqa: F401
     except ImportError:
-        missing.append(
-            "the Python module pdf2image   (from source code, type: pip install -r requirements.txt)"
-        )
+        missing.append("the Python module pdf2image   (from source code, type: pip install -r requirements.txt)")
     if get_tesseract_path() is None:
         if sys.platform == "darwin":
             missing.append("the Tesseract OCR software   (in terminal, type: brew install tesseract)")

@@ -54,11 +54,9 @@ import GUI_IO_util
 import IO_files_util
 import IO_internet_util
 import reminders_util
-import topic_modeling_gensim_util
 
 # @@@
 # import topic_modeling_bert_util
-import topic_modeling_mallet_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -73,6 +71,9 @@ args = parser.parse_args()
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import topic_modeling_mallet_util
+    import topic_modeling_gensim_util
+
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()

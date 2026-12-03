@@ -48,8 +48,6 @@ import pandas as pd
 # import ast
 # import textstat
 # import subprocess
-import spacy
-import stanza
 
 import IO_internet_util
 
@@ -1274,6 +1272,8 @@ def spacy_textblob_pipeline():
     add_pipe failed with E002 "Can't find factory" without that import (#1720). The model used to be loaded
     again for every sentence.
     """
+    import spacy
+
     global _spacy_textblob_nlp
     if _spacy_textblob_nlp is None:
         import spacytextblob.spacytextblob  # noqa: F401  (registers the factory)
@@ -2420,6 +2420,8 @@ def compute_sentence_text_readability(
 # written by Siyan Pu October 2021
 # edited by Roberto Franzosi October 2021
 def sentence_structure_tree(inputFilename, outputDir):
+    import spacy
+
     if inputFilename == "":
         sentences = GUI_IO_util.enter_value_widget(
             "Enter sentence                                                                               ", "Enter", 1
@@ -2506,6 +2508,8 @@ def compute_sentence_complexity(
     window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
 ):
     ## list for csv file
+    import stanza
+
     columns = []
     documentID = []
     document = []
@@ -2669,6 +2673,8 @@ def compute_subordination_ratio(
     window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
 ):
     """Calculate subordination ratio (subordinate clauses / total clauses) for each sentence."""
+    import stanza
+
     columns = []
     documentID = []
     document = []
@@ -2804,6 +2810,8 @@ def compute_dependency_distance(
     window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
 ):
     """Calculate average dependency distance (word distance in parse tree) for each sentence."""
+    import stanza
+
     columns = []
     documentID = []
     document = []

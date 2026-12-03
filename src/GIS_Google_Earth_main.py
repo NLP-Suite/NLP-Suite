@@ -31,7 +31,6 @@ from tkcolorpicker import askcolor
 import CoNLL_util
 import GIS_file_check_util
 import GIS_Google_pin_util
-import GIS_pipeline_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -48,6 +47,8 @@ import reminders_util
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import GIS_pipeline_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

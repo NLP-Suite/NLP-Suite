@@ -22,15 +22,16 @@ import config_util
 import GUI_IO_util
 import GUI_util
 import html_annotator_dictionary_util
-import html_annotator_gender_dictionary_util
 import IO_files_util
-import Stanford_CoreNLP_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_util
+    import html_annotator_gender_dictionary_util
+
     inputFilename = GUI_util.inputFilename.get()
     input_main_dir_path = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

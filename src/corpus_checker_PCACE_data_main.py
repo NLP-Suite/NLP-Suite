@@ -21,15 +21,12 @@ import os
 import tkinter as tk
 import tkinter.messagebox as mb
 
-import charts_util
 import config_aware_parser_util
 import file_find_non_related_documents_util
-import file_summary_checker_util
 import GUI_IO_util
 import IO_files_util
 import IO_user_interface_util
 import lib_util
-import plagiarist_util
 import reminders_util
 import run_script_util
 
@@ -70,6 +67,8 @@ def missing_character(
     dataTransformation,
     checkNER,
 ):
+    import file_summary_checker_util
+
     if IO_libraries_util.check_inputPythonJavaProgramFile("file_summary_checker_util.py") == False:
         return
     Excel_outputFile = file_summary_checker_util.main(
@@ -187,6 +186,9 @@ def plagiarist(
     DatePosition,
     DateCharacterSeparator,
 ):
+    import plagiarist_util
+    import charts_util
+
     if similarityIndex_Plagiarist_var < 0.8:
         mb.showwarning(
             title="Similarity Index warning",

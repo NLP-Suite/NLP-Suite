@@ -22,11 +22,9 @@ import pandas as pd
 import config_util
 import file_checker_util
 import file_cleaner_util
-import file_spell_checker_util
 import GUI_IO_util
 import IO_files_util
 import run_script_util
-import statistics_txt_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -34,6 +32,9 @@ import statistics_txt_util
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import file_spell_checker_util
+    import statistics_txt_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

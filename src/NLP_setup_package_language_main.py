@@ -7,8 +7,6 @@ import config_util
 import GUI_IO_util
 import GUI_util
 import reminders_util
-import spaCy_util
-import Stanza_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -71,6 +69,8 @@ window.bind("<Escape>", clear)
 
 
 def display_available_options():
+    import Stanza_util
+
     global \
         y_multiplier_integer, \
         y_multiplier_integer_SV1, \
@@ -343,6 +343,9 @@ global language_menu
 
 
 def get_available_languages():
+    import spaCy_util
+    import Stanza_util
+
     languages_available = []
     if package_var.get() == "Stanford CoreNLP":
         languages_available = ["Arabic", "Chinese", "English", "German", "Hungarian", "Italian", "Spanish"]

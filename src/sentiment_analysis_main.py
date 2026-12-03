@@ -14,7 +14,6 @@ import os
 import tkinter as tk
 import tkinter.messagebox as mb
 
-import character_emotion_arcs_util
 import config_util
 import GUI_IO_util
 import IO_files_util
@@ -22,12 +21,7 @@ import IO_user_interface_util
 import lib_util
 import reminders_util
 import run_script_util
-import sentiment_analysis_ANEW_util
-import sentiment_analysis_hedonometer_util
-import sentiment_analysis_NRC_util
-import sentiment_analysis_SentiWordNet_util
 import sentiment_analysis_util
-import sentiment_analysis_VADER_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -38,6 +32,13 @@ def run():
     # widgets are all module-level, so that parameter list only added a second arg list to keep
     # in sync.) Options whose value name equals the module-level widget of the same name are read
     # through globals() to avoid the local-shadows-global UnboundLocalError.
+    import sentiment_analysis_VADER_util
+    import sentiment_analysis_SentiWordNet_util
+    import sentiment_analysis_NRC_util
+    import sentiment_analysis_hedonometer_util
+    import sentiment_analysis_ANEW_util
+    import character_emotion_arcs_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

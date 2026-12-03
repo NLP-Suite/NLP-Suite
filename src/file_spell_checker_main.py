@@ -14,7 +14,6 @@ import os
 import tkinter as tk
 import tkinter.messagebox as mb
 
-import file_spell_checker_util
 import GUI_IO_util
 import GUI_util
 import IO_files_util
@@ -40,6 +39,8 @@ def run(
     checker_value_var,
     check_withinSubDir_spell_checker_var,
 ):
+
+    import file_spell_checker_util
 
     config_filename = GUI_util.config_filename_selected_config.get()
 

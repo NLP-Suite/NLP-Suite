@@ -29,8 +29,6 @@ import html_annotator_dictionary_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import semantic_aggregation_util
-import semantic_aggregation_WordNet_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -41,6 +39,9 @@ pd.set_option("display.max_columns", 500)
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import semantic_aggregation_WordNet_util
+    import semantic_aggregation_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -671,6 +672,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def activate_keyword_menu():
     # '+' button: add the current Combobox pick(s) to the list, then clear the box for the next pick
+    import semantic_aggregation_util
+
     global wordNet_keyword_list
     box = keyWord_entry_var.get().strip()
     if not box:
@@ -1162,6 +1165,8 @@ activate_all_options(noun_verb_menu_var.get())
 
 # set menu values
 def setNounVerbMenu(*args):
+    import semantic_aggregation_util
+
     global noun_verb_menu_options
     noun_verb_menu_optionsSV = noun_verb_menu_options
     if noun_verb_menu_var.get() == "NOUN":
@@ -1191,6 +1196,8 @@ setNounVerbMenu()
 
 def filter_category_combobox(event):
     # type-to-filter the Combobox dropdown against the current Knowledge base's categories
+    import semantic_aggregation_util
+
     if event.keysym in ("Up", "Down", "Return", "Left", "Right", "Escape", "Tab"):
         return
     typed = keyWord_entry_var.get().strip().lower()

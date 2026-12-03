@@ -29,7 +29,6 @@ import IO_files_util
 import IO_user_interface_util
 import run_script_util
 import Stanza_util
-import statistics_csv_util
 
 # Track whether the database has been loaded
 _database_loaded = False
@@ -60,6 +59,8 @@ def _ensure_database_loaded(inputDir):
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import statistics_csv_util
+
     inputFilename = GUI_util.inputFilename.get() if hasattr(GUI_util.inputFilename, "get") else ""
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()

@@ -30,7 +30,6 @@ message_English_language_Gensim = "Gensim topic modeling is only available for t
 # message_NLP_Suite_welcome = 'Welcome to the NLP Suite a package of Python 3 and Java tools designed for text processing and visualization. The Suite requires several FREWARE software components in order to run. You will need to download and install them or some functionality will be lost for some of the scripts (e.g., you cannot do any textual analysis of any kind without Stanford CoreNLP or produce any geographic maps without Google Earth Pro).'
 
 
-
 title_options_narrative_analysis_ALL = ["Narrative analysis: every option opens its own GUI"]
 message_narrative_analysis_ALL = 'Every checkbox in this Narrative analysis GUI is an "Open GUI" option: ticking one and clicking RUN opens a separate, dedicated GUI (NER, gender, sentiment arcs, coreference, GIS, SVO, shape of stories, ...) where you carry out that specific task with its own options.\n\nThis GUI does not run the analyses itself; it is a launcher that takes you to the right tool.'
 

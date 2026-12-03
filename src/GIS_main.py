@@ -23,7 +23,6 @@ pd.options.mode.chained_assignment = None
 import tkinter as tk
 from tkinter import ttk
 
-import BERT_util
 import config_util  # used for Google API
 import CoNLL_util
 import constants_util
@@ -34,15 +33,17 @@ import IO_csv_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import spaCy_util
-import Stanford_CoreNLP_util
-import Stanza_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_util
+    import BERT_util
+    import spaCy_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

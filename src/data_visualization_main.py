@@ -18,7 +18,6 @@ import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
 
-import charts_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -56,6 +55,8 @@ def run_relational(
     Sankey_limit2_var,
     Sankey_limit3_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -183,6 +184,8 @@ def run_categorical(
     csv_files_list,
     csv_field_visualization_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -385,6 +388,8 @@ def run_temporal(
     calendar_date_var,
     calendar_value_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -491,6 +496,8 @@ def run_numeric(
     violin_points_var,
     violin_category_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -2360,6 +2367,8 @@ temporal_menu_var.trace_add("write", activate_all_options)
 
 
 def run_command():
+    import charts_util
+
     active_tab = notebook.index(notebook.select())
     inputFile = input_csv_file_var.get() if input_csv_file_var.get() else GUI_util.inputFilename.get()
     outputDir = GUI_util.output_dir_path.get()

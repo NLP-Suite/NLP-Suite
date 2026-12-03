@@ -24,12 +24,29 @@ import pytest
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
 
+def _with_mocked_modules(fn, namespace):
+    """The GUIs import their util modules inside the function that uses them (docs/future-work.md §6.2), so a
+    mock handed in through the namespace must also be what `import X` finds in sys.modules while fn runs."""
+    import functools
+    import sys
+    from unittest.mock import NonCallableMock, patch
+
+    mocked = {k: v for k, v in namespace.items() if isinstance(v, NonCallableMock)}
+
+    @functools.wraps(fn)
+    def call(*args, **kwargs):
+        with patch.dict(sys.modules, mocked):
+            return fn(*args, **kwargs)
+
+    return call
+
+
 def _function(filename, name, namespace):
     # charts_Excel_main.py has old-Mac CR line endings: read with universal newlines
     source = open(os.path.join(SRC, filename), encoding="utf-8-sig").read()
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name)
     exec(ast.get_source_segment(source, node), namespace)
-    return namespace[name]
+    return _with_mocked_modules(namespace[name], namespace)
 
 
 def test_series_names_become_column_positions():

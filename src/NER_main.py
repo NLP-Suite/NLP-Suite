@@ -21,11 +21,7 @@ import tkinter.messagebox as mb
 import config_util
 import GUI_IO_util
 import IO_files_util
-import NER_entity_timeline_util
 import run_script_util
-import spaCy_util
-import Stanford_CoreNLP_util
-import Stanza_util
 
 # location NER tags across all schemes (CoreNLP, OntoNotes, CoNLL); BIOES prefixes are stripped before testing
 _LOCATION_TAGS = ("GPE", "LOC", "LOCATION", "CITY", "STATE_OR_PROVINCE", "COUNTRY")
@@ -71,6 +67,11 @@ def _count_location_entities(ner_csv):
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_util
+    import NER_entity_timeline_util
+    import spaCy_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -820,6 +821,8 @@ add_NER_tag(coming_from_add, coming_from_reset)
 
 
 def get_NER_list(package, language):
+    import Stanza_util
+
     NER_list = []
     if "Stanza" in package:
         import constants_util
@@ -867,6 +870,8 @@ language_list = [language]
 
 
 def activate_NER_Options(coming_from_add, coming_from_reset):
+    import spaCy_util
+
     add_NER_button.configure(state="disabled")
     reset_NER_button.configure(state="disabled")
     NER_menu.configure(state="disabled")

@@ -19,7 +19,7 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 - **Faster window opening:** pandas out of `GUI_util`'s imports; `install_all_Python_packages` tests with `find_spec`. Re-measure on Windows.
 - **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos". The fixed sleeps.
 - **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits.
-- **Menu items that cannot work** (§5.1, #1671): done on `spike/1.6.50-menu-cleanup`, reminders (#16) on `spike/1.6.50-reminders`. Parsers & annotators (#11) changes what some choices run: after HW 5. Left: read the TIPS pdfs (§5.1 #13);.
+- **Menu items that cannot work** (§5.1, #1671): done on `spike/1.6.50-menu-cleanup`, reminders (#16) on `spike/1.6.50-reminders`. Parsers & annotators (#11) changes what some choices run: after HW 5. Left: read the TIPS pdfs (§5.1 #13).
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
 ## 1.6.51, winter break

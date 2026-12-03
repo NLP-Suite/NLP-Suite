@@ -14,8 +14,6 @@ import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
 
-import CoNLL_k_sentences_util
-import CoNLL_table_search_util
 import CoNLL_util
 import GUI_IO_util
 import IO_csv_util
@@ -35,6 +33,9 @@ import Stanford_CoreNLP_tags_util
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import CoNLL_table_search_util
+    import CoNLL_k_sentences_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

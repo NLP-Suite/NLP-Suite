@@ -11,10 +11,8 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
-import charts_util
 import DB_PCACE_data_analysis_util
 import file_filename_util
-import GIS_pipeline_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
@@ -23,7 +21,6 @@ import IO_user_interface_util
 import reminders_util
 import run_script_util
 import Stanza_util
-import statistics_csv_util
 import TIPS_util
 
 
@@ -42,6 +39,9 @@ def run():
 
 def _run_analysis():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import GIS_pipeline_util
+    import charts_util
+
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()
@@ -801,6 +801,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 
 def visualize_grammar_tree():
+    import charts_util
+
     outputDir_val = GUI_util.output_dir_path.get()
     inputDir_val = inputDir.get()
     if not inputDir_val:
@@ -2631,6 +2633,8 @@ def _ensure_database_loaded(inputDir):
 
 def run_validation():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import statistics_csv_util
+
     inputFilename = GUI_util.inputFilename.get() if hasattr(GUI_util.inputFilename, "get") else ""
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()

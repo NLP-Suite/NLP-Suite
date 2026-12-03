@@ -124,9 +124,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 software_download_var.set("")
 # temporarily excluded '*'
-software_download_menu = tk.OptionMenu(
-    window, software_download_var, *IO_libraries_util.external_software_choices()
-)
+software_download_menu = tk.OptionMenu(window, software_download_var, *IO_libraries_util.external_software_choices())
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window,
@@ -219,9 +217,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 software_install_var.set("")
 # temporarily excluded '*'
-software_install_menu = tk.OptionMenu(
-    window, software_install_var, *IO_libraries_util.external_software_choices()
-)
+software_install_menu = tk.OptionMenu(window, software_install_var, *IO_libraries_util.external_software_choices())
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window,
