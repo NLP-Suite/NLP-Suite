@@ -298,14 +298,6 @@ def extract_date(filename):
     return ""
 
 
-def dress_hyperlink(path):
-    """Wrap a file path as an Excel hyperlink, matching the NLP Suite convention used in every
-    output CSV (=hyperlink("path") - click opens the source document). Falls back to the bare
-    filename if the formula would exceed Excel's 255-character hyperlink limit."""
-    link = '=hyperlink("' + str(path) + '")'
-    return link if len(link) <= 255 else os.path.basename(path)
-
-
 def write_html_duplicate(html_dir, doc_name, sentences):
     """Write an HTML copy of the document with one anchored, highlightable element per sentence,
     so a hyperlink ending in #s5 opens the browser scrolled to (and highlighting) sentence 5.

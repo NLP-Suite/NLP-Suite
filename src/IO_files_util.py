@@ -310,33 +310,6 @@ def do_compare(input_list, file_end, sort_order, compare_split, date_format, dat
     return sorted(input_list, key=functools.cmp_to_key(compare))
 
 
-def getFileListOld(inputFile, inputDir, fileType=".*", silent=False):
-    files = []
-    if inputDir != "":
-        if not checkDirectory(inputDir):
-            return files
-        for path in Path(inputDir).glob("*" + fileType):
-            files.append(str(path))
-        if len(files) == 0:
-            mb.showwarning(
-                title="Input files error",
-                message="No files of type " + fileType + " found in the directory\n\n" + inputDir,
-            )
-    else:
-        if not checkFile(inputFile):
-            return files
-        if inputFile.endswith(fileType):
-            files = [inputFile]
-        else:
-            mb.showwarning(
-                title="Input file error",
-                message="The input file type expected by the algorithm is "
-                + fileType
-                + ".\n\nPlease, select the expected file type and try again.",
-            )
-    return files
-
-
 # Files the Suite (or Windows) drops INTO a corpus folder, which are not documents and must never be
 # analysed as if they were. _pkl_version.txt is the worst of them because it ends in .txt: a corpus of
 # five newspaper articles was being read as six documents, the sixth being a version number.

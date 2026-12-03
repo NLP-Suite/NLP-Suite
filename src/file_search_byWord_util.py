@@ -30,7 +30,6 @@ import tkinter.messagebox as mb
 import charts_util
 import IO_csv_util
 import IO_files_util
-import IO_internet_util
 import IO_user_interface_util
 
 
@@ -105,18 +104,6 @@ def find_k_adjacent_tokens(tokenized_sentence, search_word, exact_word_match, km
     return left, mid, right
 
 
-def csv_escape(input_string):
-    # Check if the string contains a comma, newline, or double quote
-    if "," in input_string or "\n" in input_string or '"' in input_string:
-        # Escape double quotes by replacing one double quote with two
-        escaped_string = input_string.replace('"', '""')
-        # Enclose the string in double quotes
-        return f'"{escaped_string}"'
-    else:
-        # Return the string unchanged if it doesn't contain any special characters
-        return input_string
-
-
 def get_words_minus_K_plus_K(
     docText, search_keyword, exact_word_match, minus_K_words_var, plus_K_words_var, lemmatize, form_lemma_pair, lang
 ):
@@ -142,18 +129,6 @@ def get_words_minus_K_plus_K(
             # print('error')
     # a is the word list used for a wordcloud of the set of -K and +K words
     return a
-
-
-# not used
-def get_lemma(form_lemma_pair, lang, keyword):
-    if keyword not in form_lemma_pair:
-        nlp = IO_internet_util.stanza_pipeline(lang=lang, processors="tokenize, lemma")
-        doc = nlp(keyword)
-        lemma_value = doc.sentences[0].words[0].lemma
-        form_lemma_pair[keyword] = lemma_value
-    else:
-        lemma_value = form_lemma_pair[keyword]
-    return form_lemma_pair, lemma_value
 
 
 def search_in_document(

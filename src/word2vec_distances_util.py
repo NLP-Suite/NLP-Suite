@@ -21,7 +21,6 @@ import numpy as np
 from numpy.linalg import norm
 import pandas as pd
 
-import charts_util
 import IO_files_util
 
 
@@ -88,42 +87,6 @@ def split_keywords(keywords_var, vocabulary):
         if k and k not in keywords:
             keywords.append(k)
     return [k for k in keywords if k in vocabulary], [k for k in keywords if k not in vocabulary]
-
-
-def _visualize_and_collect(
-    chartPackage,
-    dataTransformation,
-    outputFilename,
-    outputDir,
-    x_col,
-    y_col,
-    chart_title,
-    outputFileNameType,
-    x_label,
-    filesToOpen,
-):
-    """Run visualization and append output files."""
-    outputFiles = charts_util.visualize_chart(
-        chartPackage,
-        dataTransformation,
-        outputFilename,
-        outputDir,
-        columns_to_be_plotted_xAxis=[x_col],
-        columns_to_be_plotted_yAxis=[y_col],
-        chart_title=chart_title,
-        count_var=0,
-        hover_label=[],
-        outputFileNameType=outputFileNameType,
-        column_xAxis_label=x_label,
-        groupByList=[],
-        plotList=[],
-        chart_title_label="",
-    )
-    if outputFiles is not None:
-        if isinstance(outputFiles, str):
-            filesToOpen.append(outputFiles)
-        else:
-            filesToOpen.extend(outputFiles)
 
 
 def _four_charts(rows, value_col, larger_is_closer, inputFilename, inputDir, outputDir, label, filesToOpen):

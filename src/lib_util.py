@@ -51,30 +51,3 @@ def checklibFile(libfile, script):
         )
         return False
     return True
-
-
-def checkLibLicense(libfile):
-    if os.path.isfile(GUI_IO_util.libPath + os.sep + libfile) == False:
-        mb.showerror(
-            title="License agreement file not found",
-            message="The NLP Suite expects a license agreement file "
-            + libfile
-            + ' in a directory "lib" expected to be a subdirectory of the directory where the NLP Suite is stored.\n\nPlease, check your lib subdirectory and license agreement file and try again.',
-        )
-        return False
-    return True
-
-
-def checklibDir():
-    lib_dir_exists = True
-    if not os.path.isdir("lib" + os.sep):
-        tk.messagebox.showinfo(
-            "lib Warning",
-            "The lib directory "
-            + GUI_IO_util.libPath
-            + " could not be found in your expected lib subdirectory of "
-            + str(GUI_IO_util.NLPPath)
-            + "\n\nRoutine will exit.",
-        )
-        lib_dir_exists = False
-    return lib_dir_exists

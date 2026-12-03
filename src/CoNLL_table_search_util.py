@@ -20,7 +20,6 @@ if (
 
 import builtins
 from enum import Enum
-import tkinter as tk
 import tkinter.messagebox as mb
 
 import pandas as pd
@@ -36,26 +35,6 @@ dict_POSTAG, dict_DEPREL = Stanford_CoreNLP_tags_util.dict_POSTAG, Stanford_Core
 noResults = "No results found matching your search criteria for your input CoNLL file. Please, try different search criteria.\n\nTypical reasons for this warning are:\n   1.  You are searching for a Token_Word not found in the FORM or LEMMA fields (e.g., 'child' in FORM when in fact FORM contains 'children', or 'children' in LEMMA when in fact LEMMA contains 'child'; the same would be true for the verbs 'running' in LEMMA instead of 'run');\n   2. you are searching for a token that is a noun (e.g., 'children'), but you select the POS value 'VB', i.e., verb, for the POSTAG of searched token."
 
 filesToOpen = []  # Store all files that are to be opened once finished
-
-
-# deep search
-def find_children(sentence_children, ind_keyword, searchedCoNLLField):
-    list_children = []
-    list_children_index = []
-    for ind, tok in enumerate(sentence_children):
-        head_num = int(tok[5])
-        if head_num == ind_keyword:
-            token_index = int(tok[0])
-
-            if searchedCoNLLField == "FORM":
-                token_form = tok[1]
-            else:
-                token_form = tok[2]
-            token_postag = tok[3]
-            token_deprel = tok[6]
-            list_children.append((token_form, token_postag, token_deprel))
-            list_children_index.append(token_index)
-    return list_children, list_children_index
 
 
 # Chen
@@ -172,14 +151,6 @@ def search_governors(sentence_CoNLL_records, searchedCoNLLField, target, target_
                 governor_word = token[SearchField.FORM.value]
                 res.append((governor_index, governor_word, target_index))
     return res
-
-
-# Chen
-# NOT USED
-def deep_search(related_list):
-    # TODO: implement search for "conj".
-    #      prevent infinite loop by adding a list.
-    pass
 
 
 # return all indices of the input word
@@ -401,31 +372,6 @@ class CoNLLFilter:
     search_field: SearchField
     should_be_false: bool = False
     is_and: bool
-
-
-def do_include_word(word: list[str], filters: list[CoNLLFilter]) -> bool:
-    # Note: if the filter relationship is "AND", then the flag is true at start,
-    # and changes to false whenever the condition does not meet. On the other hand,
-    # if the filter relationship is "OR," then the flag is false at start, and changes
-    # to true whenever the condition meets.
-    do_include = filters[0].is_and
-    is_and = do_include
-    search_filter: CoNLLFilter
-    for search_filter in filters:
-        if (
-            search_filter.search_type.satisfies(
-                word, search_filter.search_field.get_index(), search_filter.searched_term
-            )
-            ^ search_filter.should_be_false
-        ):
-            # The condition is met.
-            if not is_and:
-                do_include = True
-        # The condition is not met
-        elif is_and:
-            do_include = False
-
-    return do_include
 
 
 # Chen
@@ -826,12 +772,6 @@ def search_CoNLL_table(
 Print all the output.
 
 """
-
-
-def print_result(_list_queried_):
-    if len(_list_queried_) == 0:
-        print(noResults)
-        tk.messagebox.showinfo("NO RESULTS", noResults)
 
 
 # %%

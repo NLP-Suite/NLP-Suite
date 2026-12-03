@@ -969,15 +969,6 @@ def build_timed_alert_message(chart_type, withHeader_var, count_var):
     return withHeader_msg, count_msg
 
 
-# split the pairs of gui x y values into two separate lists of x axis values and y axis value
-def get_xaxis_yaxis_values(columns_to_be_plotted):
-    x = [a[0] for a in columns_to_be_plotted]  # select all the x axis number and put them in a list
-    y = [a[1] for a in columns_to_be_plotted]  # select all the y axis number and put them in a list
-    x1 = [int(b) for b in x]  # convert them into int type
-    y1 = [int(b) for b in y]  # convert them into int type
-    return x1, y1
-
-
 def get_dataRange(columns_to_be_plotted, data):
     dataRange = []
     for i in range(len(columns_to_be_plotted)):

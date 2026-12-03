@@ -80,23 +80,6 @@ def listToString(s, sep):
     return str1[:-1]
 
 
-def get_comparator(phrase: str) -> str:
-    if phrase == "not equals":
-        return "!="
-    elif phrase == "equals":
-        return "=="
-    elif phrase == "greater than":
-        return ">"
-    elif phrase == "greater than or equals":
-        return ">="
-    elif phrase == "less than":
-        return "<"
-    elif phrase == "less than or equals":
-        return "<="
-    else:
-        return ""
-        # assert False, "Invalid comparator phrase"
-
 
 def check_fields_selected(headers, operation):
     """False, with an explanation, when any record carries no field name.

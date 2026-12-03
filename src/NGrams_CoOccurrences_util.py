@@ -35,29 +35,6 @@ def keywords_co_occurr(A, B):
     return keywords_co_occurr
 
 
-def one_text_res(
-    sentences, search_keywords_list, doc_index, doc_name, lemmatize=False, case_sensitive=True, exact_word_match=True
-):
-    results = []
-    sentIndex = 0
-    search_keywords_str = str(", ".join(search_keywords_list))
-    for sentence in sentences:
-        co_occurring = False
-        sentIndex += 1
-        for search_word in search_keywords_list:
-            search_word_frequency = get_search_word_from_text(
-                sentences, search_word, lemmatize, sentence, case_sensitive, exact_word_match
-            )
-
-            if keywords_co_occurr(search_keywords_list, sentence):
-                co_occurring = True
-        results.append((search_keywords_str, co_occurring, sentIndex, sentence, doc_index, doc_name))
-    return pd.DataFrame(
-        results,
-        columns=["Search word(s)", "Co-Occurring in Sentence", "Sentence ID", "Sentence", "Document ID", "Document"],
-    )
-
-
 def readfile(doc):
     with open(doc, encoding="utf-8", errors="ignore") as f:
         fullText = f.read()
@@ -1267,32 +1244,6 @@ def NGrams_coOccurrences_VIEWER(
 """
     Instead of direct aggregation by document, take YES as 1 and NO as 0, and then sum it by document.
 """
-
-
-def aggregate_YES_NO(inputFilename, column, within_sentence_co_occurrence_search_var=True):
-    # @@@
-    if within_sentence_co_occurrence_search_var:
-        cols = ["Sentence ID", "Sentence", "Document ID", "Document"] + column
-    else:
-        cols = ["Document ID", "Document"] + column
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-    df = df.replace("YES", 1)
-    df = df.replace("NO", 0)
-    # create a new data frame with Document ID, Document, and the sum of the column
-    # @@@
-    if within_sentence_co_occurrence_search_var:
-        df = df[cols].groupby(["Sentence ID", "Sentence", "Document ID", "Document"]).sum()
-    else:
-        df = df[cols].groupby(["Document ID", "Document"]).sum()
-    # rename 'column' to Frequency
-    df = df.rename(columns={column[0]: "Frequency"})
-    df = df.reset_index()
-    # save the new data frame to a new file, parse the inputfilename and add _frequency to the end
-    newFilename = inputFilename.split(".")[0] + "_frequency.csv"
-    # save the new data frame to a new file
-    df.to_csv(newFilename, index=False)
-    _, newFilename = IO_csv_util.remove_hyperlinks(newFilename)
-    return newFilename
 
 
 """

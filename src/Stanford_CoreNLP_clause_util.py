@@ -154,37 +154,6 @@ tokens
 """
 
 
-def extract_sent_info(sent_info):
-    list_tokens = []
-    for token in sent_info:
-        token_deps = [token[key] for key in token]
-        list_tokens.append(token_deps)
-    return list_tokens
-
-
-def extract_tok_info(sent_info):
-    list_tokens = []
-    for token in sent_info:
-        token_info = [token[key] for key in ["index", "word", "lemma", "pos", "ner"]]
-        list_tokens.append(token_info)
-    return list_tokens
-
-
-def extract_dep_info(sent_info):
-    list_tokens = []
-    for token in sent_info:
-        token_info = [token[key] for key in ["governor", "dep"]]
-        list_tokens.append(token_info)
-    return list_tokens
-
-
-def merge_token_infos(first, second, third, forth):
-    list_tokens = []
-    for a, b, c, d in zip(first, second, third, forth):
-        list_tokens.append(a + b + c + d)
-    return list_tokens
-
-
 #             0        1        2           3           4                       5              6      7      8       9
 # key_toks = ['index','word','originalText','lemma','characterOffsetBegin','characterOffsetEnd','pos','ner','before','after']
 #            10        11       12              13          14

@@ -312,10 +312,6 @@ def nltk_unusual_words(
     return filesToOpen
 
 
-def generate_simple_csv(Dataframe):
-    pass
-
-
 # check within subdirectory
 def check_for_typo_sub_dir(
     inputDir,

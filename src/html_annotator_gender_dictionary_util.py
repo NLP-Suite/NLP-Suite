@@ -422,9 +422,3 @@ def build_dictionary_state_year(source_file_path):
     if os.path.exists("../lib/namesGender/SS_state_year.csv"):
         os.remove("../lib/namesGender/SS_state_year.csv")
     df.to_csv("../lib/namesGender" + os.sep + "SS_state_year.csv", encoding="utf-8", index=False)
-
-
-def get_date():
-    df = pd.read_csv("../lib/namesGender/SS_state_year.csv", encoding="utf-8", on_bad_lines="skip")
-    lastest_date = df.iloc[-2]["Year"]
-    return int(lastest_date)

@@ -353,25 +353,6 @@ def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=Non
     df.to_csv(outputFilename, encoding="utf-8", columns=columns_to_export, index=False)
     return outputFilename
 
-
-# convert an xlsx file to csv
-def convert_Excel_to_csv(inputFilename, outputDir, headers=None):
-    # importing pandas as pd
-    # Read and store content of an excel file
-    import pandas as pd
-
-    read_file = pd.read_excel(inputFilename)
-
-    # Write the dataframe object
-    # into csv file
-    outputFilename = outputDir + os.sep + "Test.csv"
-    read_file.to_csv(outputFilename, encoding="utf-8", index=None, header=True)
-
-    # read csv file and convert into a dataframe object
-    df = pd.DataFrame(pd.read_csv(outputFilename, encoding="utf-8", on_bad_lines="skip"))
-    df.to_csv(outputFilename, encoding="utf-8", columns=headers, index=False)
-    return outputFilename
-
     # show the dataframe
 
 
@@ -485,80 +466,6 @@ def rename_header(inputFilename, header1, header2):
     return headerFound
 
 
-def export_csv_to_text(inputFilename, outputDir, column=None, column_list=[]):
-    import pandas as pd
-
-    filename, file_extension = os.path.splitext(inputFilename)
-
-    if inputFilename == "" or file_extension != ".csv":
-        mb.showwarning(
-            title="File type error",
-            message="The file\n\n"
-            + inputFilename
-            + "\n\nis not an expected csv file. Please, check the file and try again.",
-        )
-        return
-    if column != None and len(column_list) != 0:
-        mb.showwarning(
-            title="Field(s) input error",
-            message="Cannot have field and field_list as filter at the same time.\n\nPlease, select one and try again.",
-        )
-        return
-    if column == None and len(column_list) == 0:
-        # reading csv file
-        text = open(inputFilename, encoding="utf-8", errors="ignore")
-
-        # joining with space content of text
-        text = " ".join([i for i in text])
-        # replacing ',' by space
-        text = text.replace(",", " ")
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
-
-    elif len(column_list) == 0:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-        if column not in df.columns:
-            mb.showwarning(
-                title="csv file error",
-                message="The selected csv file\n\n"
-                + inputFilename
-                + "\n\ndoes not contain the column header\n\n"
-                + column,
-            )
-            return
-
-        a = list(df[column])
-        # converting list into string and then joining it with space
-        text = "\n".join(str(e) for e in a)
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
-    else:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-
-        for column in column_list:
-            if column not in df.columns:
-                mb.showwarning(
-                    title="csv file error",
-                    message="The selected csv file\n\n"
-                    + inputFilename
-                    + "\n\ndoes not contain the column header\n\n"
-                    + column,
-                )
-                return
-
-        text = df[column_list].to_csv(encoding="utf-8", index=False)
-        # replacing ',' by space
-        text = text.replace(",", " ")
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
-
-
 def df_to_list_w_header(df):
     res = []
     header = list(df.columns)
@@ -619,37 +526,3 @@ def header_check(inputFile):
         except Exception:
             pass
     return sentenceID_pos, docCol_pos, docName_pos, frequency_pos, header
-
-
-def sort_by_column(input, column):
-    import pandas as pd
-
-    if isinstance(input, pd.DataFrame):
-        df = input
-    else:
-        df = pd.read_csv(input, encoding="utf-8", on_bad_lines="skip")
-    col_list = set(df[column].tolist())
-    df_list = [df[df[column] == value] for value in col_list]
-    return df_list
-
-
-def slicing_dataframe(df, columns):
-    df = df[columns]
-    return df
-
-
-def rename_df(df, col):
-    for index, row in df.iterrows():
-        if row[col] != "":
-            name = row[col]
-            break
-    df.rename(columns={"Frequency": name + " Frequency"}, inplace=True)
-    df = df.drop(columns=[col])
-    return df
-
-
-# sortOrder = True (descending 3, 2, 1)
-# sortOrder = False (ascending 1, 2, 3)
-def sort_data(ExcelChartData, sortColumn, sortOrder):
-    sorted_data = sorted(ExcelChartData, key=lambda tup: tup[sortColumn], reverse=sortOrder)
-    return sorted_data

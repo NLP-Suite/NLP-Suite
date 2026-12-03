@@ -3038,55 +3038,6 @@ def process_json_deprel(config_filename, documentID, document, sentenceID, recor
     return result, recordID
 
 
-# processes both lemma and POS
-def process_json_single_annotation(
-    config_filename, documentID, document, sentenceID, recordID, annotation, json, **kwargs
-):
-    print("   Processing Json output file for All POS tags and Lemma")
-    filename_embeds_date_var = False
-    for key, value in kwargs.items():
-        if key == "filename_embeds_date_var" and value == True:
-            filename_embeds_date_var = True
-
-    # get date string of this sub file
-    date_str = date_in_filename(document, **kwargs)
-    result = []
-
-    for i in range(len(json["sentences"])):
-        # print("*************")
-        # print("The ", i, "th Sentence in ", document)
-        # print("OutputSentenceID: ", )
-        sentenceID += 1
-        # print("OutputSentenceID: ", sentenceID)
-        # result = []
-
-        tokens = json["sentences"][i]["tokens"]
-
-        for row in tokens:
-            recordID += 1
-            # if row["ner"]=="DATE":
-            #     print("NER normalized DATE ",row["normalizedNER"])
-            temp = []
-            temp.append(row["index"])
-            temp.append(row["word"])
-            if "All POS" in annotation:
-                temp.append(row["pos"])
-            elif "Lemma" in annotation:
-                temp.append(row["lemma"])
-            temp.append(str(recordID))
-            temp.append(str(sentenceID))
-            temp.append(str(documentID))
-            # temp.append(file)
-            temp.append(IO_csv_util.dressFilenameForCSVHyperlink(document))
-            if filename_embeds_date_var:
-                temp.append(date_str)
-            result.append(temp)
-
-        check_sentence_length(len(tokens), sentenceID, config_filename)
-
-    return result, recordID
-
-
 # processes one document at a time
 def process_json_parser(config_filename, documentID, document, sentenceID, recordID, pcfg, json, **kwargs):
     head, tail = os.path.split(document)
@@ -3224,17 +3175,6 @@ def similar_string_floor_filter(str1, str2):
         return True
     else:
         return False
-
-
-# From Tony Chen Gu to Everyone 10:03 PM
-def get_csv_column_unique_val_list(inputFilename, col):
-    """
-    inputFilename (str) : csv file path
-    col (int)           : the column number of the desired colum
-    returns (list)      : list of unique values in the csv file
-    """
-    data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-    return list(set(data.iloc[:col]))
 
 
 def visualize_GIS_maps(kwargs, locations, documentID, document, date_str):

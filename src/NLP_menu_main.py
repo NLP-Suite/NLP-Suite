@@ -32,7 +32,6 @@ import os
 from sys import platform
 import tkinter as tk
 import tkinter.messagebox as mb
-import webbrowser
 
 import customtkinter as ctk
 
@@ -1019,18 +1018,6 @@ search_entry.bind("<Return>", _search_return)
 
 show_category(current_category)
 select_tool(None)
-
-
-def openYouTube(video_url):
-    if video_url != "":
-        webbrowser.open_new_tab(video_url)
-    else:
-        mb.showwarning(
-            title="Warning",
-            message="The YouTube video "
-            + video_url
-            + " could not be found in the NLP Suite YouTube channel.\n\nPlease, warn the NLP Suite developers.",
-        )
 
 
 videos_lookup = {"Setup the NLP Suite": "https://www.youtube.com/watch?v=W56SU9oAbpc"}

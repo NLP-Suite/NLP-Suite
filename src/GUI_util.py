@@ -1588,16 +1588,6 @@ def IO_config_setup_full(window, y_multiplier_integer):
         )
 
 
-def write_NLP_setup_IO_config():
-    file_name = GUI_IO_util.configPath + os.sep + "NLP_setup_IO_config.csv"
-    import csv
-
-    writeCSV = IO_files_util.openCSVFile(file_name, "w")
-    writer = csv.writer(writeCSV)
-    writer.writerow([config_filename, config_input_output_numeric_options])
-    writeCSV.close()
-
-
 def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
     global config_filename_selected_config
     # blanks or multiple fields in the config_filename will break the argparse algorithm

@@ -429,24 +429,6 @@ def auxiliary_stats(
         return filesToOpen
 
 
-# for verb auxiliaries analysis
-def verb_data_preparation_auxiliary(data):
-    try:
-        verb_postags = ["VB", "VBN", "VBD", "VBG", "VBP", "VBZ"]
-        verb_deprel = ["auxpass", "aux"]
-        data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
-        return data_2
-    except Exception:
-        print(
-            "ERROR: INPUT MUST BE A CoNLL TABLE CONTAINING THE SENTENCE ID, as produced by the NLP Suite parsers (Stanza, spaCy or Stanford CoreNLP) in the 'Parsers & annotators' GUI. The NLP Suite will exit."
-        )
-        mb.showinfo(
-            "ERROR",
-            "INPUT MUST BE A CoNLL TABLE CONTAINING THE SENTENCE ID, as produced by the NLP Suite parsers (Stanza, spaCy or Stanford CoreNLP) in the 'Parsers & annotators' GUI. The NLP Suite will exit.",
-        )
-        sys.exit(0)
-
-
 # Written by Tony Apr 2022
 # prepare data in a given way
 # in the tag_pos position of the data, find if it is in a given list of tags

@@ -606,21 +606,6 @@ def get_columns_to_be_plotted(inputFilename, columns_list):
     return columns_to_be_plotted
 
 
-# TODO Tony, can you pass more than one value? Yngve and Frazier
-# index is the string value for the column, e.g., 'Sentence ID'
-def csv_data_pivot(inputFilename, index, values, no_hyperlinks=True):
-    if no_hyperlinks:
-        temp, no_hyperlinks_filename = IO_csv_util.remove_hyperlinks(inputFilename)
-    else:
-        no_hyperlinks_filename = inputFilename
-    data = pd.read_csv(no_hyperlinks_filename, encoding="utf-8", on_bad_lines="skip")
-    # data = data.pivot(index = 'Sentence ID', columns = 'Document', values = "Yngve score")
-    data = data.pivot(index=index, columns="Document", values=values)
-    data.to_csv(no_hyperlinks_filename, encoding="utf-8")
-    # end of function and pass the document forward
-    return no_hyperlinks_filename
-
-
 # written by Yi Wang
 # edited by Roberto June 2022
 
@@ -1092,10 +1077,6 @@ def compute_csv_column_frequencies(
         # @@@
         columns_to_be_plotted = [[1, 2]]
         hover_over_header = [hover_over_header + "_y"]
-
-    # plot the data from compute_csv_column_frequencies
-    def do_special_lemma_form_by_Doc(data, outputDir):
-        return
 
     df = data
     import statistics_csv_util

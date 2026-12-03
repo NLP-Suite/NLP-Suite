@@ -652,36 +652,3 @@ def Wordnet_bySentenceID(
 #   several intermediate synsets under the same column header Intermediate Synsets
 #   causing problems to pandas
 #   The list of Intermediate Synsets mustt be separated and ut under separate headings
-
-
-def complete_csv_header(inputFilename, padding_base_name):
-    max_length = 0
-    new_header = []
-    # find the longest row
-    with open(inputFilename, newline="", encoding="utf-8", errors="ignore") as f:
-        reader = csv.reader(f)
-        for row in reader:
-            if max_length < len(row):
-                max_length = len(row)
-    with open(inputFilename, newline="", encoding="utf-8", errors="ignore") as f:
-        reader = csv.reader(f)
-        # only read the first line
-        for row in reader:
-            max_length = max_length - len(row)
-            new_header = row
-            for i in range(1, max_length + 1):
-                new_header.append(padding_base_name + " " + str(i + 1))
-            break
-    tempFile = os.path.splitext(inputFilename)[0] + "_modified.csv"
-    os.rename(inputFilename, tempFile)
-    with (
-        open(tempFile, newline="") as fr,
-        open(inputFilename, "w", newline="", encoding="utf-8", errors="ignore") as fw,
-    ):
-        r = csv.reader(fr)
-        w = csv.writer(fw)
-        w.writerow(new_header)
-        next(r, None)
-        for row in r:
-            w.writerow(row)
-    os.remove(tempFile)

@@ -462,7 +462,7 @@ def run_Gensim(
 
     # Faster way to get a sentence clubbed as a trigram/bigram
     bigram_mod = gensim.models.phrases.Phraser(bigram)
-    trigram_mod = gensim.models.phrases.Phraser(trigram)
+    _trigram_mod = gensim.models.phrases.Phraser(trigram)  # noqa: F841 (its only user was dead code)
 
     # See trigram example
     # @print(trigram_mod[bigram_mod[data_words[0]]])
@@ -473,9 +473,6 @@ def run_Gensim(
 
     def make_bigrams(texts):
         return [bigram_mod[doc] for doc in texts]
-
-    def make_trigrams(texts):
-        return [trigram_mod[bigram_mod[doc]] for doc in texts]
 
     def lemmatization(texts, lemmatize=True, allowed_postags=["NOUN", "PROPN", "ADJ", "VERB", "ADV"]):
         """https://spacy.io/api/annotation"""

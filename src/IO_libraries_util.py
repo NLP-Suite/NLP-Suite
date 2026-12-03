@@ -738,14 +738,6 @@ def initialize_software_config_fields(existing_software_config: list) -> list:
     return existing_software_config
 
 
-def delete_software_config(existing_software_config, software):
-    for index, row in enumerate(existing_software_config):
-        if row[0] == software:
-            (existing_software_config[index])[1] = ""
-            break
-    return existing_software_config
-
-
 def get_existing_software_config(external_software_config_file=""):
     if external_software_config_file == "":
         external_software_config_file = "NLP_setup_external_software_config.csv"
@@ -757,59 +749,6 @@ def get_existing_software_config(external_software_config_file=""):
     except Exception:
         existing_software_config = list()
         existing_software_config = initialize_software_config_fields(existing_software_config)
-    return existing_software_config
-
-
-# gets a string of either missing or wrongly installed external software listed in config file:
-#   CoreNLP, Gephi, Google Earth Pro, MALLET, WordNet
-# warn user only if the specific software_name required to run a script is missing
-def get_missing_external_software_list(calling_script, external_software_config_file, software_name, silent=False):
-    if external_software_config_file == "":
-        external_software_config_file = get_existing_software_config(external_software_config_file)
-    index = 0
-    missing_index = 0
-    missing_software = ""
-    # external_software_config_file=external_software_config_file[1:]  # skip header line
-    for row in external_software_config_file[1:]:  # skip header line
-        software_name = row[0]
-        software_dir = row[1]
-        index = index + 1
-        ExternalProgramFile_result = check_inputExternalProgramFile(
-            calling_script, software_dir, software_name, True, silent
-        )
-        if (
-            external_software_config_file[index][1] == ""
-            or os.path.isdir(software_dir) == False
-            or ExternalProgramFile_result == False
-        ):
-            missing_index = missing_index + 1
-            # missing_software = missing_software + '  ' + str(missing_index) + '. ' + str(software_name).upper() + '\n\n'
-            if missing_software == "":
-                missing_software = str(software_name).upper() + "\n\n"
-            else:
-                missing_software = missing_software + str(software_name).upper() + "\n\n"
-                # missing_software = missing_software + ',  ' + str(software_name).upper() + '\n\n'
-        # if calling_script!='NLP_setup_external_software_main.py' and missing_software!='':
-        #     run_script_util.run_script("NLP_setup_external_software_main.py")
-
-    return missing_software
-
-
-def get_software_config(softwareDir, software_name, existing_software_config):
-    software_config = GUI_IO_util.configPath + os.sep + "NLP_setup_external_software_config.csv"
-    if not os.path.isfile(software_config):
-        csv_fields = get_existing_software_config(software_config)
-        with open(software_config, "w+", newline="") as csv_file:
-            writer = csv.writer(csv_file)
-            writer.writerows(csv_fields)
-
-    # read the existing values of csv
-    csv_fields = get_existing_software_config()
-    for i, row in enumerate(csv_fields):
-        if row[0] == software_name:
-            csv_fields[i][1] = softwareDir  # update path of csv_fields
-        else:
-            csv_fields[i][1] = row[1]  # copy current value
     return existing_software_config
 
 

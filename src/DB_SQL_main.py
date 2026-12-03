@@ -1577,19 +1577,6 @@ def _insert_or_replace_placeholder(value, is_table=True):
         SQL_query_entry.configure(state="disabled")
 
 
-def _flat_to_tk_index(text, flat_pos):
-    """Convert a flat character offset to a tkinter 'row.col' index string."""
-    row = 1
-    col = 0
-    for i in range(flat_pos):
-        if i < len(text) and text[i] == "\n":
-            row += 1
-            col = 0
-        else:
-            col += 1
-    return f"{row}.{col}"
-
-
 def get_table_fields_list(*args):
     tableName = select_DB_tables_var.get()
     if tableName == "":

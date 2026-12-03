@@ -10,30 +10,6 @@ import IO_csv_util
 logger = logging.getLogger()
 
 
-# The argument GUI is the title of the GUI displayed (e.g., Narrative Analysis)
-def GUI_under_construction(GUI):
-    mb.showwarning(
-        title="GUI under construction",
-        message='The "' + GUI + '" GUI is under construction. Sorry!\n\nPlease, revisit this option soon.',
-    )
-
-
-def script_under_construction(script):
-    mb.showwarning(
-        title="Script under construction",
-        message='The "' + script + '" script is still under development. Please, revisit this option soon.',
-    )
-
-
-def script_under_development(script):
-    mb.showwarning(
-        title="Script under development",
-        message='The "'
-        + script
-        + '" script is still under development. Take the results with a grain of salt and revisit this option soon.',
-    )
-
-
 def convert_time(time):
     hours = int(time / 3600)
     minutes = int((time - hours * 3600) / 60)

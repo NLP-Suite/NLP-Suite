@@ -149,10 +149,6 @@ def nominalized_verb_detection(docID, doc, dateStr, sent, check_ending, nominali
     nomi_sen = []
     nomi_sen_ = ""
 
-    def is_pos(s, pos):
-        # print(s)
-        return s.split(".")[1] == pos
-
     # tag ALL sentences in one batched call rather than a separate basic_nlp() pass per sentence. Each sentence
     #   is still its own document to the tagger, so tokens, lemmas and POS tags match the per-sentence calls.
     tagged_sentences = basic_NLP_util.basic_nlp_many([str(each_sen) for each_sen in sentences])

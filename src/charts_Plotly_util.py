@@ -217,11 +217,6 @@ def create_Plotly_chart(
     return file_list
 
 
-# need to discuss further
-def get_chart_title(xVar="", yVar="", base_title="", chart_type=""):
-    return base_title + " of " + xVar + " and " + yVar
-
-
 # get frequencies of categorical variables
 def get_frequencies(data, variable):
     # this line give a column of the counts for the categorical vairable

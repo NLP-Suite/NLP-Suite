@@ -1192,10 +1192,6 @@ def GUI_settings(
 from tkinter import Toplevel
 
 
-def Dialog2Display(title: str):
-    Dialog2 = Toplevel(height=1000, width=1000)
-
-
 def message_box_widget(window, message_title, message_text, buttonType="OK", timeout=3000):
     global yes_no_button
     yes_no_button = ""

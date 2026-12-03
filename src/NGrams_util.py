@@ -22,18 +22,6 @@ called = 0
 #         hapax_header=""
 
 
-def process_hapax(ngramsList, frequency, excludePunctuation):
-    if excludePunctuation:
-        freq_col = 1
-    else:
-        freq_col = 2
-    if frequency == 1:  # hapax
-        # for hapax legomena keep rows with frequency=1 only; exclude items with frequency>1, i.e. i[1] > 1
-        ngramsList_new = list(filter(lambda a: a[freq_col] == 1, ngramsList))
-        ngramsList = ngramsList_new
-    return ngramsList
-
-
 import re
 
 

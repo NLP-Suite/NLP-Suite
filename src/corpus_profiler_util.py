@@ -235,23 +235,6 @@ def _run_sentence_length(c):
     )
 
 
-def _run_line_length(c):
-    import statistics_txt_util
-
-    return _files(
-        statistics_txt_util.compute_line_length(
-            c["window"],
-            c["config_filename"],
-            c["inputFilename"],
-            c["inputDir"],
-            c["outputDir"],
-            False,
-            c["chartPackage"],
-            c["dataTransformation"],
-        )
-    )
-
-
 # NOTE: _run_language_detection() was REMOVED from the profiler (2026-07-16). It ran THREE detectors
 # (langdetect, langid, spaCy) over EVERY file -- slow on a large corpus -- to re-confirm the language the
 # user already declared in the I/O configuration (the summary header states it). Nothing interpreted its
@@ -299,10 +282,6 @@ def _run_word_shape(keyword):
         )
 
     return runner
-
-
-def _run_hapax(c):
-    return _run_word_shape("Hapax legomena")(c)
 
 
 def _run_unusual_words(c):
@@ -1739,35 +1718,6 @@ REGISTRY = {
 
 def analyses_in_category(category):
     return [aid for aid in REGISTRY if REGISTRY[aid]["category"] == category]
-
-
-# ---------------------------------------------------------------------------------------------
-# run_profile: execute the selected analyses, collect their output files.
-#   ctx        shared args (window, inputFilename, inputDir, outputDir, config_filename,
-#              chartPackage, dataTransformation, language, export_json_var, memory_var,
-#              document_length_var, limit_sentence_length_var, ...)
-#   selected   list of analysis ids to run (already expanded from the GUI '*' menus)
-# Returns a `results` list of dicts: {id, category, label, kind, files, error}
-# ---------------------------------------------------------------------------------------------
-# ---------------------------------------------------------------------------------------------
-# Shared PARSE CACHE. Each parser-dependent dimension used to launch its OWN full parse of the
-# corpus, so a battery re-parsed all files ~8 times (CoreNLP/Java is the slow one). Parse ONCE per
-# parser up front and let the dimensions read the cached annotations:
-#   * ONE combined CoreNLP pass (NER + gender + quote + normalized-date + POS + SVO) replaces up to
-#     three, routed to Entities / Semantics / Narrative by output filename.
-#   * ONE NER location-tracking pass shared by Spatial and Characters-movement.
-# Best-effort: on any failure a cache stays empty and the dimension falls back to its own parse, so
-# this can never make a run less correct -- only faster. (Stanza can't combine annotators in one call,
-# so POS/sentiment stay separate; the big win is folding the 3 CoreNLP passes into 1.)
-# ---------------------------------------------------------------------------------------------
-def _cache_pick(files, *substrs, exclude=()):
-    """Cached files whose basename contains ALL substrs and none of exclude (case-insensitive)."""
-    out = []
-    for f in files or []:
-        b = os.path.basename(str(f)).lower()
-        if all(s.lower() in b for s in substrs) and not any(x.lower() in b for x in exclude):
-            out.append(f)
-    return out
 
 
 def _cache_pick_any(files, *substrs):

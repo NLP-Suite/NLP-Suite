@@ -24,7 +24,6 @@ The findings behind PLAN.md: evidence, line numbers, proposed fixes. PLAN.md say
 Scanned 10 Nov 2026: every `src/*.py` whose module name appears nowhere else in the repo (`grep -w`). Not swept: dead functions inside live modules, `lib/` data files.
 
 - **Looks dead, is not:** `post_build_fixup.py` (the local-build counterpart of the workflow's "Copy data directories to dist" step; delete it only with a note in the spec on building locally without it); `src/network_graph_app.py` and `NetworkGraphViewer.spec` (the Network Graph Viewer, built on `ngv-*` tags); `setup_SRL.py` (SRL for source runs); the root `requirements-mac.txt` and `requirements-windows.txt` (installed by `build-installers.yml`).
-- **Next:** a `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
 
 ## 2. Bundle size
 

@@ -1017,18 +1017,6 @@ reset_button_relational = tk.Button(
 reset_button_relational.place(x=620, y=42)
 
 
-def show_Gephi_options_list():
-    if len(csv_file_relational_field_list) == 0:
-        mb.showwarning(title="Warning", message="There are no currently selected Gephi options.")
-    else:
-        mb.showwarning(
-            title="Warning",
-            message="The currently selected Gephi options are:\n\n  "
-            + "\n  ".join(csv_file_relational_field_list)
-            + "\n\nPlease, press the Reset button (or ESCape) to start fresh.",
-        )
-
-
 # Gephi/vis.js row
 tab_help(
     tab_relational,

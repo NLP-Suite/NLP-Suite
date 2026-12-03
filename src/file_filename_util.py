@@ -96,49 +96,6 @@ def dateGreater(d1, d2):
         return dt1.date() > dt2.date()
 
 
-def purge_duplicate_rows_byFilename(window, inputFilename, outputDir, openOutputFiles, filenameCol):
-    bestFiles = {}
-    filenameColNum = 2
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        filenameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, filenameCol, inputFilename)
-        if header is not None:
-            for row in csv_reader:
-                head, fName = os.path.split(row[filenameColNum])
-                # First, check if the file at hand exists in the dictionary
-                if fName in bestFiles:
-                    # File exists, compare it's modification date to the one in the dictionary currently
-                    dictDate = get_creation_date(bestFiles.get(fName)[filenameColNum])[1]
-                    testDate = get_creation_date(row[filenameColNum])[1]
-                    if dateGreater(testDate, dictDate):
-                        # The current row has a newer file, update the value in dictionary to this row
-                        bestFiles[fName] = row
-                else:
-                    # File is not yet in dictionary, add it in
-                    bestFiles[fName] = row
-
-    deleteList = []
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        if header is not None:
-            for row in csv_reader:
-                head, fName = os.path.split(row[filenameColNum])
-                # fName = row[0]
-                if fName in bestFiles:
-                    # Only print rows NOT in bestFiles. We want to output the old files (they are the ones to be deleted).
-                    if row != bestFiles.get(fName):
-                        # The above line performs the filtering and skips the deletion of the files we want to KEEP.
-                        deleteList.append([row[filenameColNum]])
-
-    # Now, we can call list_to_csv so that we can generate a new CSV with the list of files to be deleted
-    filesToOpen = [outputDir + os.sep + "files_to_delete.csv"]
-    IO_csv_util.list_to_csv(window, deleteList, outputDir + os.sep + "files_to_delete.csv", colnum=0)
-    if openOutputFiles:
-        IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
-
-
 def fill_dictionary(row, file_dict, nameColNum=0, filenameColNum=2):
     name = row[nameColNum]
     head, fName = os.path.split(row[filenameColNum])
@@ -153,51 +110,6 @@ def fill_dictionary(row, file_dict, nameColNum=0, filenameColNum=2):
                 file_dict[name] = row
     else:
         file_dict[name] = row
-
-
-def purge_partial_matches(window, inputFilename, outputDir, openOutputFiles, nameCol, filenameCol):
-    pdfdict = {}
-    docxdict = {}
-    nameColNum = 0
-    filenameColNum = 2
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        nameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, nameCol, inputFilename)
-        filenameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, filenameCol, inputFilename)
-        print(nameColNum, filenameColNum)
-        if header is not None:
-            for row in csv_reader:
-                if os.path.splitext(row[filenameColNum])[1].lower() == ".pdf":
-                    fill_dictionary(row, pdfdict, nameColNum, filenameColNum)
-                elif os.path.splitext(row[filenameColNum])[1].lower() == ".docx":
-                    fill_dictionary(row, docxdict, nameColNum, filenameColNum)
-                else:
-                    print("Unrecognized file:", row[filenameColNum])
-
-    deleteList = []
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        if header is not None:
-            for row in csv_reader:
-                # Go through the csv file again, this time picking out the files that are NOT in the dictionary
-                name = row[nameColNum]
-                head, fName = os.path.split(row[filenameColNum])
-                if os.path.splitext(fName)[1].lower() == ".pdf":
-                    # We are in the pdf dictionary
-                    if row != pdfdict.get(name):
-                        # This file is not in the dictionary, so we should delete it! Add it to the list.
-                        deleteList.append([row[filenameColNum]])
-                elif os.path.splitext(fName)[1].lower() == ".docx":
-                    if row != docxdict.get(name):
-                        deleteList.append([row[filenameColNum]])
-
-    # Now, we can call list_to_csv so that we can generate a new CSV with the list of files to be deleted
-    filesToOpen = [outputDir + os.sep + "files_to_delete.csv"]
-    IO_csv_util.list_to_csv(window, deleteList, outputDir + os.sep + "files_to_delete.csv", colnum=0)
-    if openOutputFiles:
-        IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
 
 
 def writeOutput(

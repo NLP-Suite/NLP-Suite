@@ -702,22 +702,7 @@ if __name__ == "__main__":
             operation_results_text.configure(state="disabled")
         return False  # no error
 
-    # after clicking on the merge checkbox
-    def merge_reminder1():
-        reminders_util.checkReminder(
-            scriptName,
-            reminders_util.title_options_data_manager_merge,
-            reminders_util.message_data_manager_merge1,
-            True,
-        )
-        activate_all_options()
-        build_merge_string(False, False)
         # mergeSelection(False, False)
-
-    def build_append_string(comingFrom_Plus, comingFrom_OK):
-        errorFound = build_string_for_processing("append", select_csv_field_var.get(), comingFrom_Plus, comingFrom_OK)
-        if not errorFound:
-            activate_csv_fields_selection("append", append_var.get(), comingFrom_Plus, comingFrom_OK)
 
     def operation_OK():
         # single-row OK: record the current selection for whichever operation is chosen (options_var), then
@@ -1064,38 +1049,6 @@ if __name__ == "__main__":
         if not errorFound:
             activate_csv_fields_selection("merge", merge_var.get(), comingFrom_Plus, comingFrom_OK)
 
-    # after clicking OK
-    def merge_reminder_OK():
-        if not merge_var.get():
-            return
-        if file_number_var.get() > 1:
-            reminders_util.checkReminder(
-                scriptName,
-                reminders_util.title_options_data_manager_merge,
-                reminders_util.message_data_manager_merge7,
-                True,
-            )
-        else:
-            reminders_util.checkReminder(
-                scriptName,
-                reminders_util.title_options_data_manager_merge,
-                reminders_util.message_data_manager_merge4,
-                True,
-            )
-        build_merge_string(False, True)
-
-    # after clicking + to add another csv field
-    def merge_reminder_plus():
-        if not merge_var.get():
-            return
-        reminders_util.checkReminder(
-            scriptName,
-            reminders_util.title_options_data_manager_merge,
-            reminders_util.message_data_manager_merge3,
-            True,
-        )
-        build_merge_string(True, False)
-
     def add_csvFile(window, title, fileType):
         global y_multiplier_integer
         initialFolder, initialFile = _default_open_dir_and_file()
@@ -1166,11 +1119,6 @@ if __name__ == "__main__":
 
     selectedCsvFile_var.trace_add("write", lambda x, y, z: changed_filename(selectedCsvFile_var.get()))
     GUI_util.inputFilename.trace_add("write", lambda x, y, z: changed_filename(GUI_util.inputFilename.get()))
-
-    def activate_WHERE_options(*args):
-        # DEAD in the single-row redesign (no callers; the WHERE-clause enabling now lives in
-        # activate_extract_fields / activate_all_options). Kept as a stub to avoid dangling references.
-        pass
 
     def activate_all_options(*args):
         # SINGLE-ROW enable matrix. The operation is chosen in options_var (mirrored into the *_var IntVars

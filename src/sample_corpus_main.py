@@ -158,10 +158,6 @@ window.bind("<Escape>", clear)
 # setup GUI widgets
 
 
-def option_not_available():
-    mb.showwarning(title="Warning", message="The selected option is not available yet.\n\nSorry!")
-
-
 def get_file(window, title, fileType):
     selectedFile_var.set("")
     initialFolder = os.path.dirname(os.path.abspath(__file__))
