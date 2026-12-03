@@ -27,6 +27,7 @@ from pandas.api.types import is_numeric_dtype
 from scipy import stats
 from scipy.stats import zscore
 
+import chart_shape_util
 import charts_util
 import GUI_IO_util
 import IO_csv_util
@@ -983,114 +984,63 @@ def compute_csv_column_frequencies(
                 _fld = plot_cols[0]
                 _freq_fld = "Frequency_" + _fld
                 if _grp in data_final.columns and _fld in data_final.columns and _freq_fld in data_final.columns:
-                    _D = int(data_final[_grp].nunique())
-                    _V = int(data_final[_fld].nunique())
-                    # WHY this block exists: a grouped bar chart of D documents x V values draws D*V bars
-                    # and needs V distinct legend colors. On a big corpus that is an unreadable wall --
-                    # e.g. the Harry Potter corpus's 199 documents x 56 values = ~11,000 bars needing 56
-                    # colors. So below we either pick a legible orientation (small dimension = series,
-                    # large = x-axis) or, when even that is too big, switch to a heatmap.
-                    # The readability bottleneck is the number of COLORED SERIES (the legend), not the
-                    # x-axis: a bar chart handles ~20-40 x categories fine, but not that many colors. So we
-                    # make the SMALLER dimension the series (its size must be small) and the LARGER the
-                    # x-axis (allowed to be bigger).
-                    _SERIES_MAX = 12  # max colored series / legend entries for a legible grouped chart
-                    _X_MAX = 40  # max x-axis categories before the bars get too cramped
-                    _smaller = min(_D, _V)
-                    _larger = max(_D, _V)
-                    if _D > 1 and _smaller <= _SERIES_MAX and _larger <= _X_MAX:
-                        if _V >= _D:
-                            _x_field, _series_field = _fld, _grp  # x = field, one colored series per document
-                        else:
-                            _x_field, _series_field = _grp, _fld  # x = document, one colored series per field value
-                        _wide = data_final.pivot_table(
-                            index=_x_field, columns=_series_field, values=_freq_fld, aggfunc="sum", fill_value=0
-                        ).reset_index()
-                        _series_values = [c for c in _wide.columns if c != _x_field]
-                        # The series-column name IS the legend label. Name them CLEANLY (document series ->
-                        # basename without path/extension; field-value series -> the value) and DO NOT use a
-                        # 'Frequency' prefix, so the shared data_transformation leaves them untouched (no
-                        # 'Frequency_<full path>_No transformation' clutter reaches the legend). De-duplicate
-                        # in case two documents share a basename.
-                        _rename = {}
-                        _seen = {}
-                        for v in _series_values:
-                            lbl = os.path.splitext(os.path.basename(str(v)))[0] if _series_field == _grp else str(v)
-                            if lbl in _seen:
-                                _seen[lbl] += 1
-                                lbl = lbl + " (" + str(_seen[lbl]) + ")"
-                            else:
-                                _seen[lbl] = 1
-                            _rename[v] = lbl
-                        _wide = _wide.rename(columns=_rename)
-                        _clean_labels = [_rename[v] for v in _series_values]
-                        chart_data = _wide
-                        columns_list = [[_x_field, lbl] for lbl in _clean_labels]
-                        auto_column_xAxis = _x_field
-                    else:
-                        _totals = data_final.groupby(_fld, as_index=False)[_freq_fld].sum()
-                        # rename the count column to a clean, non-'Frequency' legend label
-                        _totals = _totals.rename(columns={_freq_fld: "Count"})
-                        chart_data = _totals[[_fld, "Count"]]
-                        columns_list = [[_fld, "Count"]]
-                        auto_column_xAxis = _fld
-                        if _D > 1 and (_smaller > _SERIES_MAX or _larger > _X_MAX):
-                            # A grouped BAR chart of D x V would be an unreadable wall of bars, so switch to
-                            # the visualization built for a big matrix: a HEATMAP (documents on x, field
-                            # values on y, colour = frequency). The legible field-totals bar is kept too,
-                            # and every number stays in the data sheet. _switched is only set (and only then
-                            # claimed in the message) if the heatmap actually rendered -- no false promises.
-                            _switched = ""
-                            try:
-                                import matplotlib
+                    # the chart's shape (grouped bars, field totals, or totals + a heatmap): chart_shape_util
+                    _shape = chart_shape_util.choose_grouped_chart(data_final, _grp, _fld, _freq_fld)
+                    _D, _V = _shape["D"], _shape["V"]
+                    chart_data = _shape["chart_data"]
+                    columns_list = _shape["columns_list"]
+                    auto_column_xAxis = _shape["x_field"]
+                    if _shape["too_big"]:
+                        # A grouped BAR chart of D x V would be an unreadable wall of bars, so switch to
+                        # the visualization built for a big matrix: a HEATMAP (documents on x, field
+                        # values on y, colour = frequency). The legible field-totals bar is kept too,
+                        # and every number stays in the data sheet. _switched is only set (and only then
+                        # claimed in the message) if the heatmap actually rendered -- no false promises.
+                        _switched = ""
+                        try:
+                            import matplotlib
 
-                                matplotlib.use("Agg")
-                                import matplotlib.pyplot as _plt
-                                import seaborn as _sns
+                            matplotlib.use("Agg")
+                            import matplotlib.pyplot as _plt
+                            import seaborn as _sns
 
-                                _piv = data_final.pivot_table(
-                                    index=_fld, columns=_grp, values=_freq_fld, aggfunc="sum", fill_value=0
-                                )
-                                _piv.columns = [os.path.splitext(os.path.basename(str(c)))[0] for c in _piv.columns]
-                                _plt.figure(figsize=(min(6 + 0.18 * _D, 40), min(4 + 0.28 * _V, 30)))
-                                # labels only when few enough to read; otherwise the colour field tells the story
-                                _sns.heatmap(
-                                    _piv,
-                                    cmap="YlOrBr",
-                                    cbar_kws={"label": "Frequency"},
-                                    xticklabels=(_D <= 40),
-                                    yticklabels=(_V <= 60),
-                                )
-                                _plt.xlabel("Document")
-                                _plt.ylabel(str(_fld))
-                                _plt.title(
-                                    "Heatmap: "
-                                    + str(_fld)
-                                    + " frequency by document ("
-                                    + str(_V)
-                                    + " × "
-                                    + str(_D)
-                                    + ")"
-                                )
-                                _plt.tight_layout()
-                                _hm = os.path.splitext(outputFilename)[0] + "_heatmap.png"
-                                _plt.savefig(_hm, dpi=150, bbox_inches="tight")
-                                _plt.close()
-                                filesToOpen.append(_hm)
-                                _switched = " Switched automatically to a heatmap (the full per-document matrix)."
-                            except Exception as _hm_e:
-                                print("Chart: heatmap fallback failed, charting field totals only:", str(_hm_e))
-                            # Popup suppressed (fired often and wasn't informative): log to console instead.
-                            # IO_user_interface_util.timed_alert(window, 4000, 'Chart',
-                            #     'Too many documents/values (' + str(_D) + ' x ' + str(_V) + ') for a legible '
-                            #     'grouped bar chart.' + _switched + '\n\nField totals are also charted; the full '
-                            #     'per-document breakdown is in the data sheet.')
-                            # Record the switch (no per-chart print); the caller prints one summary at
-                            # the end of the run via report_chart_shape_switches(). Count only charts
-                            # whose heatmap actually rendered (_switched); a failed fallback already
-                            # logged its own error above.
-                            if _switched:
-                                _chart_shape_switches.add(os.path.splitext(os.path.basename(outputFilename))[0])
+                            _piv = data_final.pivot_table(
+                                index=_fld, columns=_grp, values=_freq_fld, aggfunc="sum", fill_value=0
+                            )
+                            _piv.columns = [os.path.splitext(os.path.basename(str(c)))[0] for c in _piv.columns]
+                            _plt.figure(figsize=(min(6 + 0.18 * _D, 40), min(4 + 0.28 * _V, 30)))
+                            # labels only when few enough to read; otherwise the colour field tells the story
+                            _sns.heatmap(
+                                _piv,
+                                cmap="YlOrBr",
+                                cbar_kws={"label": "Frequency"},
+                                xticklabels=(_D <= 40),
+                                yticklabels=(_V <= 60),
+                            )
+                            _plt.xlabel("Document")
+                            _plt.ylabel(str(_fld))
+                            _plt.title(
+                                "Heatmap: " + str(_fld) + " frequency by document (" + str(_V) + " × " + str(_D) + ")"
+                            )
+                            _plt.tight_layout()
+                            _hm = os.path.splitext(outputFilename)[0] + "_heatmap.png"
+                            _plt.savefig(_hm, dpi=150, bbox_inches="tight")
+                            _plt.close()
+                            filesToOpen.append(_hm)
+                            _switched = " Switched automatically to a heatmap (the full per-document matrix)."
+                        except Exception as _hm_e:
+                            print("Chart: heatmap fallback failed, charting field totals only:", str(_hm_e))
+                        # Popup suppressed (fired often and wasn't informative): log to console instead.
+                        # IO_user_interface_util.timed_alert(window, 4000, 'Chart',
+                        #     'Too many documents/values (' + str(_D) + ' x ' + str(_V) + ') for a legible '
+                        #     'grouped bar chart.' + _switched + '\n\nField totals are also charted; the full '
+                        #     'per-document breakdown is in the data sheet.')
+                        # Record the switch (no per-chart print); the caller prints one summary at
+                        # the end of the run via report_chart_shape_switches(). Count only charts
+                        # whose heatmap actually rendered (_switched); a failed fallback already
+                        # logged its own error above.
+                        if _switched:
+                            _chart_shape_switches.add(os.path.splitext(os.path.basename(outputFilename))[0])
             except Exception as _auto_e:
                 print("Auto chart-shape selection failed; keeping default layout:", str(_auto_e))
                 chart_data = None

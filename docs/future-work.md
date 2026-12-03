@@ -199,7 +199,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 Measured 18 Nov 2026 over `src/` (223 files).
 
 - **Silent failures:** no bare `except:` is left, and since 1.6.51 the user-facing handlers of `IO_files_util`, `charts_util` (the all-charts function) and `file_filename_util` report in a window (`IO_user_interface_util.report_not_produced`). Left: `pass`/`print` handlers in the other modules; most are per-row or per-sentence and rightly go on. Next by size: `DB_PCACE_data_analysis_util`, `corpus_profiler_util`, `statistics_txt_util`.
-- **Tests:** no multi-column chart regression test for `charts_util` (the v1.6.4 "by Document" grouped-bar fix has none).
 - **Hygiene:** 496 unused variables (F841); about 900 `print()` calls (move to `logging` over time). Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 
 ## 10. Release checks and settled decisions
