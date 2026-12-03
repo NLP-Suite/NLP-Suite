@@ -39,7 +39,6 @@ The sections keep their scan dates. Decisions are Cora's since 1 Dec 2026; PLAN.
 
 ### 1.3 Later
 
-- `NLP_menu_main`: `setup_external_programs_checkbox` runs `java -version` at every start (§6.8); it goes with that decision.
 - Stale remote branches (§13).
 - A `vulture src/` pass for dead functions. Expect false positives: GUI callbacks are bound by name and modules are launched by string.
 
@@ -209,10 +208,6 @@ The 1 s pauses in `GIS_geocode_util` and `charts_util` are Nominatim's rate limi
 - `GUI_util.display_release()` runs at the end of `GUI_bottom` for every GUI: `internet_on()` then a GET to GitHub, before the window is usable. Here it took 0.03 s + 0.07 s, so on a good connection it is not the problem. On a dead or filtered network `internet_on()` can take up to 16 s (3 + 3 + 5 + 5 s of timeouts), and the GET up to 18 s (3 tries × 6 s).
 - **Fix:** run the check in a background thread and fill the release label with `window.after`; check once per session, not once per window (the menu can pass the result to the GUIs it starts, like `NLP_SUITE_OPEN_WINDOWS`).
 - No timeout at all, so a stalled connection hangs the GUI: `GUI_util.watch_video` (line 2168). (`check_CoreNLPVersion` and `open_url` get 5 s and 10 s on `release/v1.6.44`.) The last two fetch the whole page only to test that it exists before opening the browser; open the browser directly. Give the CoreNLP check `timeout=5` and run it at most once a day.
-
-### 6.8 Menu start-up extras (not timed)
-
-- `setup_external_programs_checkbox()` (`NLP_menu_main.py:1280`) → `get_external_software_dir` → `check_java_installation` runs `java -version` in a subprocess on every menu start. Cache the answer in the config file it already updates.
 
 ### 6.9 The analyses themselves (not profiled)
 
