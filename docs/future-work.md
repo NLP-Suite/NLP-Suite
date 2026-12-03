@@ -122,7 +122,7 @@ What is left of the list decided on 1 Dec; the rest is on `spike/1.6.50-menu-cle
 |---|---|---|---|
 | 4 | Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs CoreNLP); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
 | 5 | `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
-| 13 | TIPS pdfs | The Python/Anaconda TIPS moved to the end of the menu list (1.6.50); the pdfs themselves, the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size" have not been read since the zip shipped its own Python and Java | Read them; drop what the zip makes obsolete |
+| 13 | TIPS pdfs | Scanned 3 Dec (text of all 174 pdfs). `TIPS_NLP_pdf converters`: its docx now says the zip ships pytesseract, pdf2image and pypdf (1.6.50 OCR change) and drops `conda activate NLP`; **its pdf must be re-exported from Word** (the pdfs are Word exports). Still to read: the Java, Stanford CoreNLP and MALLET installation TIPS and "NLP Suite Package description" tell every user to install Java and Python; true only from source code (the zip bundles both) | Re-export the one pdf; mark the rest "From source code" or trim |
 
 ## 6. Performance: slow GUI opening and "downloading"
 
