@@ -124,12 +124,6 @@ What is left of the list decided on 1 Dec; the rest is on `spike/1.6.50-menu-cle
 | 5 | `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
 | 13 | TIPS pdfs | The Python/Anaconda TIPS moved to the end of the menu list (1.6.50); the pdfs themselves, the Java / CoreNLP / MALLET install TIPS and "Topic modeling and corpus size" have not been read since the zip shipped its own Python and Java | Read them; drop what the zip makes obsolete |
 
-### 5.2 Left from the copy pass (18 Nov)
-
-The wording pass on `release/v1.6.44` fixed the rest of the old §5.2. These were left because they change behaviour, not words:
-
-- The MALLET and Google Earth download links in Setup external software: not opened since 9 Nov.
-
 ## 6. Performance: slow GUI opening and "downloading"
 
 Evaluated 9 Nov 2026 on `current-stable` @ `43cbca1c` (v1.6.40), Windows 11, NLP env (Python 3.10), warm disk, good connection. Nothing in the code was changed; this section is findings and proposed fixes, ranked.
@@ -405,6 +399,7 @@ What each tool uses, whether it is still current, and what would replace it. Inv
 
 - `all-MiniLM-L6-v2`, `all-distilroberta-v1` (2021), `bert-base-uncased` (2018) are dated. 2026 blog rankings name Qwen3-Embedding-0.6B and EmbeddingGemma-300m as strong small models and bge-small-en-v1.5 as the smallest ([supermemory](https://supermemory.ai/blog/best-open-source-embedding-models-benchmarked-and-ranked/), [app-lab](https://app-lab.ai/blog/choose-embedding-model-2026/)); confirm on the MTEB leaderboard and check licences (EmbeddingGemma uses Gemma terms, *judgment*).
 - **Keep:** Gensim Word2Vec, BERTopic (swap its embedder), MALLET; Gensim LDA as the no-Java fallback.
+- MALLET: Setup external software links to mallet.cs.umass.edu, whose newest download is 2.0.8 (2016). The project lives on GitHub (`mimno/Mallet`), 2.1.1 of 4 Aug 2026. Try 2.1.1 with the topic-modeling recipes before pointing the link there (checked 3 Dec; the Google Earth Pro link still lands on its download page).
 
 ### 16.7 Knowledge graphs, lexicons, utilities
 
