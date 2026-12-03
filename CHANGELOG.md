@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.53)
+
+- **BERT word embeddings are computed in context** (#1671). Each word's vector is now the average of its vectors in the corpus's own sentences; before, each word was encoded alone, so the vectors and nearest neighbours were the same whatever the corpus. Results change by design, and comparing BERT with Word2Vec on your corpus is now a fair comparison. The BERT word embeddings TIPS explains how.
+
 ## Unreleased (1.6.52)
 
 - **CoNLL noun and verb lists keep the word "None"** (and "NA", "null"). pandas read them as missing values, so they were written as empty cells.

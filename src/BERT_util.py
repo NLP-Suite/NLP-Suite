@@ -186,11 +186,77 @@ def stanza_words(stanza_doc, lemmatize):
     (Stanza_functions_util.tokenize_stanza_text returns only the LAST sentence's words, and a regex
     "sentence" can hold several Stanza ones.)
     """
+    return [key for _, key in stanza_word_pairs(stanza_doc, lemmatize)]
+
+
+def stanza_word_pairs(stanza_doc, lemmatize):
+    """(word as written, word as counted) for every word of a Stanza doc: the model reads the first, in its
+    sentence; the embedding is filed under the second (the lemma when lemmatizing)."""
     return [
-        (word.lemma or word.text) if lemmatize else word.text
+        (word.text, (word.lemma or word.text) if lemmatize else word.text)
         for sentence in stanza_doc.sentences
         for word in sentence.words
     ]
+
+
+def accumulate_word_vectors(word_ids, token_vectors, keys, sums, counts, keep):  # noqa: PLR0913, PLR0917
+    """Adds one sentence's word vectors to the running sums (#1671).
+
+    word_ids: for each model token, the index of the word it is a piece of (None for <s>, </s>, padding), as the
+    fast tokenizer's word_ids() gives it; token_vectors: the model's last layer, one row per token; keys: the
+    word (or lemma) each word index is filed under. A word's vector in the sentence is the mean of its pieces.
+    """
+    pieces = {}
+    for position, word in enumerate(word_ids):
+        if word is not None:
+            pieces.setdefault(word, []).append(position)
+    for word, positions in pieces.items():
+        key = keys[word]
+        if key not in keep:
+            continue
+        vector = token_vectors[positions].mean(axis=0)
+        sums[key] = sums[key] + vector if key in sums else vector
+        counts[key] = counts.get(key, 0) + 1
+
+
+def contextual_word_embeddings(encode, sentences, keep, batch_size=32):
+    """{word: its vector averaged over every occurrence in the corpus}, for the words in keep (#1671).
+
+    sentences: [(words as written, words as counted)]; encode(batch of written word lists) returns, per
+    sentence, (word_ids, token_vectors). Each word used to be encoded alone, so its vector did not depend on
+    the corpus at all.
+    """
+    sentences = [s for s in sentences if s[0]]
+    sums, counts = {}, {}
+    for start in range(0, len(sentences), batch_size):
+        batch = sentences[start : start + batch_size]
+        for (_, keys), (word_ids, vectors) in zip(batch, encode([s for s, _ in batch]), strict=True):
+            accumulate_word_vectors(word_ids, vectors, keys, sums, counts, keep)
+    return {key: sums[key] / counts[key] for key in sums}
+
+
+def transformer_encoder(model):
+    """encode() for contextual_word_embeddings, from a SentenceTransformer: its tokenizer and transformer, the
+    last hidden layer per token. RoBERTa tokenizers need add_prefix_space for words given already split."""
+    import torch
+    from transformers import AutoTokenizer
+
+    module = model[0]
+    tokenizer = AutoTokenizer.from_pretrained(module.tokenizer.name_or_path, add_prefix_space=True)
+    network = module.auto_model
+    network.eval()
+    max_length = min(int(getattr(module, "max_seq_length", 512) or 512), 512)
+
+    def encode(batch):
+        encoded = tokenizer(
+            batch, is_split_into_words=True, truncation=True, max_length=max_length, padding=True, return_tensors="pt"
+        )
+        with torch.no_grad():
+            hidden = network(**{k: v.to(network.device) for k, v in encoded.items()}).last_hidden_state
+        hidden = hidden.cpu().numpy()
+        return [(encoded.word_ids(i), hidden[i]) for i in range(len(batch))]
+
+    return encode
 
 
 def csv_word_rows(doc_sentences, kept_words):
@@ -283,6 +349,7 @@ def word_embeddings_BERT(
     # document's own sentences; it used to re-read every document but loop over the leftover `sentences`
     # variable, i.e. the LAST document's sentences, once per document.
     doc_sentences = []
+    model_sentences = []  # (words as written, words as counted) per sentence, for the model (#1671)
     for doc in inputDocs:
         head, tail = os.path.split(doc)
         documentID = documentID + 1
@@ -301,8 +368,10 @@ def word_embeddings_BERT(
             # add all the words from the docs into a list
             # the local pipeline above (NOT Stanza_functions_util's, whose import here used to shadow it and
             # made the Lemmatize option a no-op)
-            words = stanza_words(stanzaPipeLine(s), lemmatize_var)
+            pairs = stanza_word_pairs(stanzaPipeLine(s), lemmatize_var)
+            words = [key for _, key in pairs]
             sentence_words.append((s, words))
+            model_sentences.append(([written for written, _ in pairs], words))
             all_words.extend(words)
         doc_sentences.append((doc, sentence_words))
 
@@ -322,12 +391,15 @@ def word_embeddings_BERT(
         f"\nStarted running BERT Word2Vec model on {len(_unique_words)} distinct words "
         f"({len(words_to_embed)} tokens) at {time.asctime(time.localtime(time.time()))}"
     )
-    word_vectors = model.encode(_unique_words)
-
-    # Creates key-value pairs of words and their corresponding vectors to be added to csv file output
-    # showing words and their corresponding multidimensional vectors
-    for w, e in zip(_unique_words, word_vectors):
-        word_embeddings[w] = e
+    # in context (#1671): every sentence through the model once, each word averaged over its occurrences; each
+    #   word used to be encoded alone, so the vectors described the model's English, not this corpus
+    contextual = contextual_word_embeddings(transformer_encoder(model), model_sentences, set(_unique_words))
+    # a word only past the model's 512 tokens of a very long sentence has no context vector: encoded alone
+    alone = [w for w in _unique_words if w not in contextual]
+    if alone:
+        print(f"   {len(alone)} words only in sentences longer than the model reads: encoded on their own")  # noqa: T201
+        contextual.update(zip(alone, model.encode(alone), strict=True))
+    word_embeddings = {w: contextual[w] for w in _unique_words}
 
     # progress note (NOT the finish -- the real "Finished running BERT word embeddings at HH:MM
     # taking ..." timed_alert fires at the end of this function). Reworded off the old raw-asctime
@@ -428,7 +500,7 @@ def word_embeddings_BERT(
             outputDir,
             chartPackage,
             dataTransformation,
-            word_vectors,
+            None,  # with BERT=True the vectors are read from result_df
             result_df,
             keywords_var,
             compute_distances_var,

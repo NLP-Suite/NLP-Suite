@@ -105,3 +105,69 @@ class TestCsvWordRows:
         doc_sentences = [("a.txt", [("The cat purrs.", ["The", "cat", "purrs", "."])])]
         rows = list(BERT_util.csv_word_rows(doc_sentences, {"cat", "purrs"}))
         assert [r[-1] for r in rows] == ["cat", "purrs"]
+
+
+# ---- BERT word embeddings in context (#1671) ----
+# Each word was encoded alone, as a one-word "sentence", so its vector was the same whatever the corpus. Now
+# every sentence goes through the model once; a word's vector there is the mean of its subword pieces, and
+# its embedding is the mean over all its occurrences in the corpus.
+
+
+def _np():
+    import _real_pandas
+
+    try:
+        _, saved = _real_pandas.swap_in()
+    except ImportError:
+        import pytest
+
+        pytest.skip("numpy not installed")
+    return saved
+
+
+def test_stanza_word_pairs_keep_the_surface_word_beside_the_lemma():
+    doc = _doc([("Banks", "bank"), ("closed", "close")])
+    assert BERT_util.stanza_word_pairs(doc, lemmatize=True) == [("Banks", "bank"), ("closed", "close")]
+    assert BERT_util.stanza_word_pairs(doc, lemmatize=False) == [("Banks", "Banks"), ("closed", "closed")]
+
+
+def test_word_vector_is_the_mean_of_its_pieces():
+    import _real_pandas
+
+    saved = _np()
+    try:
+        import numpy as np
+
+        sums, counts = {}, {}
+        # <s> river bank ##s </s>: word 1 ("banks") is two pieces
+        word_ids = [None, 0, 1, 1, None]
+        tokens = np.array([[9.0, 9.0], [1.0, 0.0], [0.0, 2.0], [0.0, 4.0], [9.0, 9.0]])
+        BERT_util.accumulate_word_vectors(word_ids, tokens, ["river", "bank"], sums, counts, keep={"river", "bank"})
+        assert counts == {"river": 1, "bank": 1}
+        assert sums["bank"].tolist() == [0.0, 3.0]
+        assert sums["river"].tolist() == [1.0, 0.0]
+    finally:
+        _real_pandas.swap_out(saved)
+
+
+def test_embedding_averages_every_occurrence_and_skips_unkept_words():
+    import _real_pandas
+
+    saved = _np()
+    try:
+        import numpy as np
+
+        # a fake model: a word's vector depends on its neighbour, so "bank" differs by sentence
+        def encode(batch):
+            out = []
+            for surfaces in batch:
+                vecs = [[float(len(surfaces[i - 1])) if i else 0.0, 1.0] for i in range(len(surfaces))]
+                out.append((list(range(len(surfaces))), np.array(vecs)))
+            return out
+
+        sentences = [(["river", "bank"], ["river", "bank"]), (["the", "bank"], ["the", "bank"])]
+        emb = BERT_util.contextual_word_embeddings(encode, sentences, keep={"river", "bank"}, batch_size=1)
+        assert set(emb) == {"river", "bank"}  # "the" is not kept (a stop word, say)
+        assert emb["bank"].tolist() == [4.0, 1.0]  # (len("river") 5 + len("the") 3) / 2
+    finally:
+        _real_pandas.swap_out(saved)

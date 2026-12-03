@@ -26,6 +26,14 @@ Take the following example from Gupta (2020):
 
 <mark>“The word</mark> _<mark>bank</mark>_ <mark>is being used in two different contexts — a) financial entity b) land along the river (geography). Word2Vec will generate the same single vector for the word</mark> _<mark>bank</mark>_ <mark>for both the sentences</mark> _<mark>.</mark>_ <mark>Whereas BERT will generate two different vectors for the word</mark> _<mark>bank</mark>_ <mark>being used in two different contexts. One vector will be similar to words like money, cash etc. The other vector would be similar to vectors like beach, coast etc.”</mark>
 
+## How the NLP Suite computes them
+
+The NLP Suite reads every sentence of your corpus through the BERT model (sentence-transformers all-distilroberta-v1). Each time a word occurs, the model gives it a vector that depends on the sentence around it; a word the model splits into pieces (_un-believ-ably_) gets the average of its pieces. The suite then averages a word's vectors over all its occurrences, so you get **one vector per word, built from how your corpus uses it**. In a corpus about rivers, _bank_ lands near _shore_; in a corpus about loans, near _money_. Two corpora give different vectors for the same word, and the nearest neighbours tell you about the corpus, not only about English.
+
+One vector per word still mixes the word's senses within the corpus. To separate the senses of a word (the river _bank_ from the money _bank_ in the same corpus), use Word Sense Induction (WSI), which keeps one vector per occurrence and groups them.
+
+Before version 1.6.53, each word was given to the model on its own, without a sentence, so its vector was the same whatever the corpus.
+
 ## Results: HTML files
 
 Word embeddings with BERT in the NLP Suite will create two **html files** . One will show words when you hover over a plot, the other will already display words on the graph.

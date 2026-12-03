@@ -168,7 +168,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Decided (Cora, 3 Dec): encode in context, 1.6.53 |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
@@ -188,7 +187,6 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.53: analysis.**
 - CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479).
-- BERT word embeddings in context: average each word's contextual vector over its occurrences in the corpus (#1671).
 - Multi-word NER as one record, a "Complete NER" field (#701, #1329, #1450).
 - Speed: pandas instead of per-record loops (#1507), the dictionary annotator (#517), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
 - Languages: multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948, with OEWN); stopwords per language and a user stopword file (#881, #272).

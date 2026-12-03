@@ -19,7 +19,7 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 - **Faster window opening:** pandas out of `GUI_util`'s imports; `install_all_Python_packages` tests with `find_spec`. Re-measure on Windows.
 - **No freezing on a slow network:** the release check in the background, once per session; a timeout on "Watch videos". The fixed sleeps.
 - **Alerts:** OK-type alerts close themselves and let the run go on; the countdown equals the timeout. Yes/No still waits.
-- **Menu items that cannot work** (#1671): done on `spike/1.6.50-menu-cleanup`, reminders on `spike/1.6.50-reminders`. Parsers & annotators changes what some choices run: after HW 5.
+- **Menu items that cannot work** (§5.1): done on `spike/1.6.50-menu-cleanup`, reminders on `spike/1.6.50-reminders`. Parsers & annotators changes what some choices run: after HW 5.
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
 ## Scope of the next releases (Cora, 3 Dec)
@@ -44,7 +44,6 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 Output changes by design: each change gets a CHANGELOG line saying what moves, and the sweep compare is read change by change.
 
 - **CoNLL and NER on every parser:** the CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479; after #1682).
-- **BERT word embeddings in context** (#1671, Cora, 3 Dec): each word's vector averaged over its occurrences in the corpus's own sentences (mean of its subword pieces), as WSI already does per keyword; today each word is encoded alone, so the vectors describe general English, not the corpus. Output changes by design; the HW 2 BERT-against-Gensim question becomes a fair comparison.
 - **Words read as missing values:** pandas reads the tokens None, NA, null and nan as missing in about 150 `read_csv` calls on word tables (CoNLL, NER, n-grams, frequencies); "None of them came" loses its first word. One shared reader (`keep_default_na=False, na_values=[""]`), call by call, with the sweep compare. Fixed so far in the CoNLL sentence table and the noun/verb lists.
 - **Multi-word NER** as one record, a "Complete NER" field (#701, #1329, #1450).
 - **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
