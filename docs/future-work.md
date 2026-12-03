@@ -156,7 +156,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 
 | PR | What | State |
 |---|---|---|
-| #1682 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Correct (Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values). Conflicts only from the v1.6.40 ruff format. A shared structure: its own release, with "re-parse spaCy tables" in the CHANGELOG |
+| #1682 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Merged with `roberto` 3 Dec, mergeable, CHANGELOG line (old spaCy tables number differently; the CoNLL search, which follows HEAD since #1765, now finds the right related words in spaCy tables). In `spike/1.6.51-backlog`. Merge after HW 5, into 1.6.51 |
 | #1683 | Gender dictionary colours only first names NER tags PERSON | Fixed 3 Dec: the configured parser's NER, names coloured where tagged, the first name of each person, ties uncoloured, a csv of the names. Changes output: merge after HW 5, into 1.6.51 |
 
 ## 8. Open issues
