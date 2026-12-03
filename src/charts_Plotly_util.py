@@ -399,31 +399,15 @@ def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column
         color_col = color_column
         keep_cols.append(color_col)
 
-    df = df[keep_cols].dropna()
-    df[x_col] = df[x_col].astype(str)
-    df[y_col] = df[y_col].astype(str)
-    df = df[(df[x_col] != "None") & (df[y_col] != "None")]
+    import chart_bubble_util
 
-    if df.empty:
+    # numeric fields are plotted as numbers (#1560): cast to text, 200 documents' word counts became 200 equally
+    # spaced categories of equal bubbles, and Plotly Express put the first y category at the top
+    counts, numeric = chart_bubble_util.bubble_data(df, x_col, y_col, color_col)
+    if counts.empty:
         print("   No data to plot after filtering.")
         return None
-
-    group_cols = [x_col, y_col]
-    if color_col:
-        df[color_col] = df[color_col].astype(str)
-        group_cols.append(color_col)
-
-    counts = df.groupby(group_cols).size().reset_index(name="Frequency")
-
-    # x_col / y_col were cast to str, so plotly treats them as categories and would order them by
-    # first-appearance (2, 10, 3, ...). Sort each axis NUMERICALLY when its values are numbers,
-    # else alphabetically, so numeric axes (word length, rounded sentiment, counts) read correctly.
-    def _order(series):
-        vals = list(dict.fromkeys(series.tolist()))
-        try:
-            return sorted(vals, key=lambda v: float(v))
-        except (ValueError, TypeError):
-            return sorted(vals)
+    category_orders = {col: chart_bubble_util.category_order(counts[col]) for col in (x_col, y_col) if not numeric[col]}
 
     scatter_kwargs = dict(
         x=x_col,
@@ -431,8 +415,8 @@ def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column
         size="Frequency",
         hover_data={"Frequency": True, x_col: True, y_col: True},
         title="Bubble Chart: " + x_col + " vs. " + y_col,
-        size_max=60,
-        category_orders={x_col: _order(counts[x_col]), y_col: _order(counts[y_col])},
+        size_max=chart_bubble_util.size_max(int(counts["Frequency"].max())),
+        category_orders=category_orders,
     )
     if uniform_color:
         # one user-chosen color for every bubble (no color grouping, so no legend)

@@ -179,7 +179,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
 | 1564 | Search words by document: chart and word label | Enhancement | 4 comments |
 | 1561 | CoNLL analyzer passive verbs: wrong DEPRELs in output | Bug | Possibly the DEPREL filter fixed by PR #1679 |
-| 1560 | Bubble chart problem (Mac M2) | Retest | |
 | 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Retest | |
 
 ### 8.2 The 2021–2024 backlog
