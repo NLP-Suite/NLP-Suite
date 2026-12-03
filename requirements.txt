@@ -75,8 +75,10 @@ wordcloud
 kaleido
 
 # GIS / Maps
-# folium < 1: 3.11 would lift it to 1.0; kept at 0.x so the GIS maps change only when tested for it
-folium<1
+# folium 1 (1.6.52): the GIS recipes give the same markers, popups and data as 0.20; only folium's page scaffolding
+#   changed (map sized in vw/vh, the marker icon font inlined instead of netdna's Bootstrap css, which shrank the
+#   time slider's text). The time-slider patch (folium_time_slider_util) still finds its three anchors
+folium>=1,<2
 geopy
 simplekml
 

@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.52)
 
+- **folium 1.0** for the HTML maps (pin, heat and time maps): the same markers and data; the time map's play controls and the map credit are no longer drawn in a shrunken font.
 - **CoNLL noun and verb lists keep the word "None"** (and "NA", "null"). pandas read them as missing values, so they were written as empty cells.
 - **Charts and tables by document: documents in reading order** (#1281). The by-document frequency tables (NLP_byDoc_freq_...) numbered the documents by how many values each had, so Document ID 1 was the busiest document, not the first one read, and the IDs did not match the tool's own table. The grouped charts listed the documents alphabetically. Both now follow the input's Document IDs. The counts are unchanged.
 - **Plotly grouped bar charts: the legend names each series** (#1335). Every series was named after the x-axis column, so the chart of NER tags by document had a legend of NER, NER, NER... with no way to tell the documents apart. Each series is now named after its document (or other column).

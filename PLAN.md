@@ -35,7 +35,7 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
 
-- **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
+- **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`. Each its own commit, the sweep on the set. folium 1 done (the GIS recipes: same markers and data). (IPython is no longer installed since 1.6.51.)
 - **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 
