@@ -41,6 +41,7 @@ import IO_user_interface_util
 
 # Esri tiles: OpenStreetMap refuses a map page opened from disk (map_tiles_util)
 import map_tiles_util
+import pandas_compat_util
 import statistics_csv_util
 
 # Prepare the data (data_to_be_plotted) to be used in charts_Excel_util.create_excel_chart with the format:
@@ -886,9 +887,8 @@ def run_all(
     if not (isinstance(data_to_be_plotted[0], list)):
         for df in data_to_be_plotted:
             header = list(df.columns)
-            # when running topic modeling the topic number which is an integer gets converted to a decimal and plotted as a decimal
-            #   the following command is doing that
-            data = df.values.tolist()
+            # each value keeps its column's type: df.values.tolist() made MALLET's Topic # 0, 1, 2 into 0.0, 1.0 (#1417)
+            data = pandas_compat_util.rows(df)
             data.insert(0, header)
             transform_list.append(data)
             data_to_be_plotted = transform_list

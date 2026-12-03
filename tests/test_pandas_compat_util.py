@@ -36,3 +36,11 @@ def test_text_columns_are_text_on_pandas_2_and_3(pd, infer_string):
         assert not compat.is_text_column(df["flag"])
         if infer_string:
             assert df["word"].dtype != "object"  # what broke the old test
+
+
+def test_rows_keep_each_columns_type(pd):
+    # df.values upcast a frame of int and float columns to float: MALLET's Topic # 0, 1, 2 charted as 0.0, 1.0 (#1417)
+    df = pd.DataFrame({"Topic #": [0, 1], "Weight": [0.25, 0.5], "Keywords": ["mob", "book"]})
+    rows = compat.rows(df)
+    assert rows == [[0, 0.25, "mob"], [1, 0.5, "book"]]
+    assert type(rows[0][0]) is int
