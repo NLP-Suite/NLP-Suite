@@ -58,6 +58,7 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **The UI overhaul** (6) as its own releases, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
 - **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).
 - **Networks in Python** beside Gephi (#566).
+- **A documentation site in place of the wiki** (Cora, 3 Dec): Docusaurus on GitHub Pages under the NLP-Suite organization, built from the Markdown already in the repo: the 174 TIPS (one page per tool, searchable and linkable; the in-app TIPS PDFs keep being built from the same files) and the 15 `docs/wiki/` pages as Getting started. One source, so it replaces the wiki rather than adding a third copy; `publish-wiki.yml` becomes the site's build. Search engines do not index wikis of repos this size. Docusaurus to match the course site Roberto would run on his own GitHub (modelled on Emory's NLP Essentials site); check Astro Starlight when it starts. Tell Roberto before switching. Most of the work is checking that the 174 converted pages render.
 - **Further features:** a text classifier (#946, #737); quote attribution (#736); character networks (#1496); dates from a Date column (#1173).
 
 ## On the published 1.6.49, by a person on Windows
@@ -71,6 +72,5 @@ Ask students who report update problems to send the update log to coralynn.yang@
 
 ## Also next
 
-1. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
-2. **Roberto's notes** (8.2): triaged 3 Dec. Send him the "his call" list (wishlist or close) and the 1.6.53 features to confirm.
-3. The updater's other limits: no resume, the GitHub API rate limit (11); the slow first open after unzipping (5.1).
+1. **Roberto's notes** (8.2): triaged 3 Dec. Send him the "his call" list (wishlist or close) and the 1.6.53 features to confirm.
+2. The updater's other limits: no resume, the GitHub API rate limit (11); the slow first open after unzipping (5.1).
