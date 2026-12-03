@@ -325,7 +325,9 @@ def plot_multi_bar_chart_px(data, chart_title, cols_to_plot):
     fig = go.Figure()
     headers = data.columns.values.tolist()
     for col in cols_to_plot:
-        fig.add_trace(go.Bar(x=data[headers[col[0]]], y=data[headers[col[1]]], name=headers[col[0]]))
+        # each series is named after its y column (a document, a search word...); naming it after the shared x
+        #   column labelled every series alike, e.g. NER, NER, NER (#1335)
+        fig.add_trace(go.Bar(x=data[headers[col[0]]], y=data[headers[col[1]]], name=headers[col[1]]))
     fig.update_layout(title=chart_title, title_x=0.5)
     if len(cols_to_plot) < 5:
         fig.update_traces(width=0.2)

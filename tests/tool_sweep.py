@@ -502,7 +502,8 @@ def set_io(GUI_util, out_dir, input_dir, input_file):
     GUI_util.input_main_dir_path.set("" if input_file else input_dir)
     GUI_util.output_dir_path.set(out_dir)
     GUI_util.open_csv_output_checkbox.set(0)
-    GUI_util.charts_package_options_widget.set("Excel")
+    # NLP_SWEEP_CHARTS=Plotly runs the sweep with Plotly charts (html) instead of Excel ones
+    GUI_util.charts_package_options_widget.set(os.environ.get("NLP_SWEEP_CHARTS", "Excel"))
     GUI_util.data_transformation_options_widget.set("No transformation")
     GUI_util.config_filename_selected_config.set("NLP_default_IO_config.csv")
 

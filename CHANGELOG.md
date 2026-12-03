@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.52)
 
+- **Plotly grouped bar charts: the legend names each series** (#1335). Every series was named after the x-axis column, so the chart of NER tags by document had a legend of NER, NER, NER... with no way to tell the documents apart. Each series is now named after its document (or other column).
 - **spaCy: a failed language-model download says which model and why** (#1440). The warning read "spaCy encountered an error trying to download the language pack ['English']", with no reason. It now names the language and the model and gives the error. (The English model has shipped with the NLP Suite since the installers, so English no longer downloads anything.)
 - **Word search: the sentence table has the same columns whatever the -K/+K words** (#1403). The words before and after the search word were inserted around it, so with a -K or +K value every column moved; they are now the last two columns, Minus K words and Plus K words. The table of each search word is now named NLP_search_word_<word>.csv (it was outputFilename_csv_word_<word>.csv).
 - **Google Earth: every pin shows its Location, Date and Document again** (#1289). When the Sentence column was empty, as it is for locations found by NER, building the pin's description failed and the whole description was dropped, so clicking a pin showed nothing. Empty fields are now left out instead.
