@@ -31,25 +31,45 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 - **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): Stanza the default for coreference and the config fallback; failures shown, not printed (a failed backup now stops the change); the "by Document" chart shape tested (`chart_shape_util`); long Windows paths (#1653: the updater writes with `\\?\`, the build fails on a path over 180 characters); the last four slow GUIs; the install TIPS split into zip and source code, the readability TIPS merged with its draft; the sentiment menus' "Legacy" group; GLiNER NER in place of the IBM placeholder; Cancel in the I/O config file dialog opens the I/O setup (#1619); 86 dead functions and one dead module removed (vulture, no mention anywhere in the repo); heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown.
 - **PRs:** #1683 (gender lookup) and #1682 (spaCy CoNLL IDs), both merged with `roberto` and mergeable (3 Dec); #1682 is merged into this branch, #1683's fix was applied to it. Merge both on `roberto` after HW 5.
 
-## 1.6.52: dependencies and models
+## 1.6.52: dependencies, size, and options that do nothing
 
-- **pandas 3** (3.2): the deprecation warnings on 2.3 first, then the pin; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
-- **Models** (12.1): one configurable embedding model (2); fastcoref **kept and brought in house** (Cora, 3 Dec): vendor its inference code (MIT, ~2,100 lines) as `src/fastcoref_vendored/`, replace the `datasets.Dataset` it builds batches with by plain lists, drop the training code, the transformers-5 patch and the `fastcoref` requirement; with it `datasets`, `pyarrow`, `dill`, `multiprocess` and `xxhash` leave the zip (110 MB unpacked). Test: same clusters as fastcoref 2.1.6 on the sweep articles; Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
-- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1561 (passive DEPRELs), #1573, #1564, #1579 (CoNLL analyzer on Stanza and spaCy tables, after #1682).
-- **The spec trim** (2, moved from 1.6.53): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports; trim it and check with `bundle_gate.py` on both zips.
-- **#1535/#1536:** Word2Vec's "previously computed distance file" is chosen in the GUI but never passed to the util.
-- **Roberto's notes picked for this release** (future-work 8.2):
-  - GUI options that do nothing get wired up or removed: N-grams VIEWER, sampling by date, find & replace from csv, spell-checker NER and csv dictionary, gender charts, the knowledge-base Databases widget.
-  - The retest list.
-  - CoNLL analyzer and NER on Stanza and spaCy tables; multi-word NER as one record.
-  - The slow per-record loops (with the profiling).
-  - Multilingual WordNet and per-language stopwords.
+Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
+
+- **pandas 3** (3.2): the deprecation warnings on 2.3 first (the 1.6.51 warning sweep lists them), then the pin; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
+- **fastcoref brought in house** (Cora, 3 Dec):
+  - Vendor its inference code (MIT, ~2,100 lines) as `src/fastcoref_vendored/`.
+  - Build its batches from plain lists instead of `datasets.Dataset`.
+  - Drop the training code, the transformers-5 patch and the `fastcoref` requirement. `datasets`, `pyarrow`, `dill`, `multiprocess` and `xxhash` leave the zip with it (110 MB unpacked).
+  - Test: the same clusters as fastcoref 2.1.6 on the sweep articles.
+- **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
+- **GUI options that do nothing** (future-work 8.2): wire each up or remove it.
+  - N-grams VIEWER (#1489, #482).
+  - Word2Vec's distance file (#1535, #1536) and its error on a sample article (#1534).
+  - Sampling by date (#1175, #987).
+  - Find & replace from a csv file (#1524).
+  - Spell checker: NER option (#1521), csv dictionary (#1519).
+  - Gender charts (#995); the knowledge-base Databases widget (#831).
+- **Retest, then fix or close** (8.2): #1561, #1516, #1520, #1403, #1417, #1440, #1335, #1281, #1289, #1503, #1599.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
-- **Performance** (5.2): profile one real corpus per heavy tool; fix the `iterrows` hot spots the profile shows.
 
-## 1.6.53 and on
+## 1.6.53: analysis
 
-- **Python 3.14** (3.4) when gensim has wheels; the UI overhaul (6) as its own releases; SRL (12.1, 1) and CoreNLP no longer the default parser (12.1, 9).
+Output changes by design: each change gets a CHANGELOG line saying what moves, and the sweep compare is read change by change.
+
+- **CoNLL and NER on every parser:** the CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479; after #1682).
+- **Multi-word NER** as one record, a "Complete NER" field (#701, #1329, #1450).
+- **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
+- **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
+- **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
+- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
+
+## 1.6.54 and on
+
+- **Python 3.14** (3.4) when gensim has wheels.
+- **The UI overhaul** (6) as its own releases, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
+- **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).
+- **Networks in Python** beside Gephi (#566).
+- **Further features:** a text classifier (#946, #737); quote attribution (#736); character networks (#1496); dates from a Date column (#1173).
 
 ## On the published 1.6.49, by a person on Windows
 

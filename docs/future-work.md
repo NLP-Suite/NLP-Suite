@@ -195,13 +195,13 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.52: retest, then fix or close.** #1561, #1516, #1520, #1403, #1417, #1440, #1335, #1281, #1289 (Google Earth: only until June 2027), #1503, #1599.
 
-**1.6.52: modernization.**
+**1.6.53: analysis.**
 - CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479).
 - Multi-word NER as one record, a "Complete NER" field (#701, #1329, #1450).
 - Speed: pandas instead of per-record loops (#1507), the dictionary annotator (#517), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
 - Languages: multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948, with OEWN); stopwords per language and a user stopword file (#881, #272).
 
-**1.6.53 and on: larger features.**
+**1.6.54 and on: larger features.**
 - Networks in Python (pyvis or Plotly) beside Gephi, which would drop a Java install for students (#566).
 - A text classifier (#946, #737).
 - SRL (#129, already planned).
