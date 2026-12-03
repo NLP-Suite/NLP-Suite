@@ -49,6 +49,15 @@ def run():
 
     import word2vec_distances_util
 
+    if word_distance_file_var.get():
+        # a previously computed distance file: search it for the keywords, no Word2Vec run (#1535, #1536)
+        filesToOpen = word2vec_distances_util.search_distance_file(
+            word_distance_file_var.get(), keywords_var, outputDir
+        )
+        if openOutputFiles and filesToOpen:
+            IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
+        return
+
     message = word2vec_distances_util.run_requirements_message(BERT_var, Gensim_var, WSI_var, compute_distances_var)
     if message:
         mb.showwarning(title="Warning", message=message)
@@ -446,7 +455,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_indented_coordinate,
-    "Select the previously-computed word distance csv file to be used for searching ",
+    "Select a word-distance csv file computed by an earlier run (..._Cos_Similarity.csv or ..._Euclidean_dist.csv). RUN then searches it for the keywords below, closest pairs first, without running Word2Vec again.",
 )
 
 # setup a button to open Windows Explorer on the selected input directory

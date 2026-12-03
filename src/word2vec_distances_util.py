@@ -101,6 +101,51 @@ def _four_charts(rows, value_col, larger_is_closer, inputFilename, inputDir, out
     filesToOpen.extend(word2vec_charts_util.charts(triples, value_col, larger_is_closer, name))
 
 
+def search_distance_table(df, keywords):
+    """Pairs of a word-distance table (Word_1, Word_2, ..., one measure column) that contain any of the keywords,
+    closest first: highest cosine similarity, or smallest Euclidean distance (#1535, #1536)."""
+    if not {"Word_1", "Word_2"} <= set(df.columns):
+        raise ValueError("not a word-distance file: it has no Word_1 and Word_2 columns")
+    measure = [c for c in df.columns if c not in ("Word_1", "Word_2", "Word_1_2")][-1]
+    keywords = set(keywords)
+    found = df[df["Word_1"].isin(keywords) | df["Word_2"].isin(keywords)]
+    return found.sort_values(measure, ascending="Euclidean" in measure, kind="stable")
+
+
+def search_distance_file(distance_file, keywords_var, outputDir):
+    """Search a previously computed distance csv (Word2Vec's "Select distance file") for the keywords; no Word2Vec
+    run. Returns the output csv files."""
+    keywords = [k.strip() for k in str(keywords_var).split(",") if k.strip()]
+    if not keywords:
+        mb.showwarning(
+            title="No keywords",
+            message="To search the selected distance file, enter the comma-separated keywords to look for.",
+        )
+        return []
+    try:
+        found = search_distance_table(pd.read_csv(distance_file, encoding="utf-8", on_bad_lines="skip"), keywords)
+    except ValueError as e:
+        mb.showwarning(
+            title="Not a distance file",
+            message="The selected file\n\n"
+            + distance_file
+            + "\n\nis not a Word2Vec word-distance file ("
+            + str(e)
+            + ").\n\nSelect a ..._Cos_Similarity.csv or ..._Euclidean_dist.csv file written by Word2Vec.",
+        )
+        return []
+    if found.empty:
+        mb.showwarning(
+            title="No pairs found", message="No pair in the distance file contains " + ", ".join(keywords) + "."
+        )
+        return []
+    outputFilename = IO_files_util.generate_output_file_name(
+        distance_file, "", outputDir, ".csv", "Word2Vec_distance_search"
+    )
+    found.to_csv(outputFilename, encoding="utf-8", index=False)
+    return [outputFilename]
+
+
 def compute_word2vec_distances(
     inputFilename,
     inputDir,

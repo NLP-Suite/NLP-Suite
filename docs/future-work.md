@@ -185,7 +185,7 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
 - N-grams VIEWER is switched off with a "temporarily disconnected" message (#1489, #482).
-- Word2Vec has a "previously computed distance file" that is never read (#1535, #1536); Word2Vec errors on a sample article (#1534).
+- Word2Vec errors on a sample article (#1534).
 - "Sample files by date in filename" is not implemented in sample_corpus_util (#1175, #987, #260).
 - Find & replace from a csv file is commented out (#1524).
 - File spell checker: NER option crashes (#1521); csv dictionary to retest (#1519); colloquial gerunds (tellin') flagged as typos (#1523).

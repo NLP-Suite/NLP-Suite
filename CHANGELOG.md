@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.52)
 
+- **Word2Vec's "Select distance file" works** (#1535, #1536). The button let you pick a distance file from an earlier run, but nothing read it. With a file selected and keywords entered, RUN now searches the file for the pairs that contain the keywords, closest first (highest cosine similarity, or smallest Euclidean distance), without running Word2Vec again.
 - **BERT coreference no longer depends on the unmaintained fastcoref package.** Its F-coref model now runs from the NLP Suite's own copy of fastcoref's code (MIT licence), without the `datasets` and `pyarrow` packages fastcoref needed only to batch texts: the download is 110 MB smaller unpacked. The coreference results are the same (checked on the sample articles).
 
 ## Unreleased (1.6.51)
