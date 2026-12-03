@@ -34,7 +34,7 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 ## 1.6.52: dependencies and models
 
 - **pandas 3** (3.2): the deprecation warnings on 2.3 first, then the pin; then **folium 1** and **ipython 9**. Each its own commit, the sweep on the set.
-- **Models** (12.1): one configurable embedding model (2); fastcoref as the neural coreference default (4); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
+- **Models** (12.1): one configurable embedding model (2); fastcoref: decide between making it the neural coreference default (4) and dropping it (unmaintained since 2023, patched to load on transformers 5, and with datasets and pyarrow 110 MB of the zip; Stanza coreference is the default since 1.6.51); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
 - **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1561 (passive DEPRELs), #1573, #1564, #1579 (CoNLL analyzer on Stanza and spaCy tables, after #1682).
 - **Performance** (5.2): profile one real corpus per heavy tool; fix the `iterrows` hot spots the profile shows.
 
