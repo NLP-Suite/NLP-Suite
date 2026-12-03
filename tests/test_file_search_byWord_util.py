@@ -83,7 +83,8 @@ def test_found_keywords_sentence_search_with_and_without_K_words():
     from file_search_byWord_util import found_keywords
 
     sentence_records = [["mob", "40", "3", "0.1", "1", "3", "A mob gathered.", "1", "a.txt"]]
-    minusK_records = [["the", "crowd", "gathered", "40", "5", "0.2", "1", "5", "The crowd gathered.", "1", "a.txt"]]
+    # #1403: the -K/+K words come last, so the search word is first in every sentence record
+    minusK_records = [["crowd", "40", "5", "0.2", "1", "5", "The crowd gathered.", "1", "a.txt", "the", "gathered"]]
     assert found_keywords(sentence_records, [], within_sentence=True) == {"mob"}
     assert found_keywords([], minusK_records, within_sentence=True) == {"crowd"}
 
@@ -104,3 +105,13 @@ def test_search_word_totals_for_the_document_search_chart():
         ["book", 2, 1],
         ["novel", 5, 2],
     ]
+
+
+def test_sentence_search_header_keeps_the_K0_columns_whatever_the_K_values():
+    # #1403: -K/+K words were inserted before the search word, so every column moved
+    from file_search_byWord_util import sentence_search_header
+
+    plain = sentence_search_header(0, 0)
+    assert plain[0] == "Search Word in Sentence" and plain[-1] == "Document"
+    assert sentence_search_header(2, 0) == [*plain, "Minus K words (2)", "Plus K words (0)"]
+    assert sentence_search_header(0, 3)[: len(plain)] == plain

@@ -134,10 +134,29 @@ def get_words_minus_K_plus_K(
 def found_keywords(records, minusK_records, *, within_sentence):
     """The search words a document's found records show were found (#1516). A document search records every word
     with its frequency (word, frequency, ...); a sentence search records only the sentences a word is in, with the
-    word first, or second after the -K words when -K/+K words are extracted."""
+    word first, with or without the -K/+K words (they come last, #1403)."""
     if not within_sentence:
         return {r[0] for r in records if int(r[1]) > 0}
-    return {r[0] for r in records} | {r[1] for r in minusK_records}
+    return {r[0] for r in records} | {r[0] for r in minusK_records}
+
+
+def sentence_search_header(minus_K, plus_K):
+    """The columns of the sentence-search csv. The -K/+K words, when asked for, are added at the end: they were
+    inserted around the search word, so every column moved with the K values (#1403)."""
+    header = [
+        "Search Word in Sentence",
+        "Number of sentences",
+        "Sentence ID of first occurrence",
+        "Relative position in document",
+        "Frequency of occurrence",
+        "Sentence ID",
+        "Sentence",
+        "Document ID",
+        "Document",
+    ]
+    if minus_K > 0 or plus_K > 0:
+        header += [f"Minus K words ({minus_K})", f"Plus K words ({plus_K})"]
+    return header
 
 
 def search_word_totals(rows):
@@ -325,9 +344,7 @@ def search_in_all_sentences_oneDoc(
                     except Exception:
                         right_words = ""
                     temp_csv_record_oneSentence = [
-                        left_words,
                         search_word,
-                        right_words,
                         str(num_sentences),
                         str(sentences.index(sentence)),
                         str(document_percent_position),
@@ -336,6 +353,8 @@ def search_in_all_sentences_oneDoc(
                         sentence,
                         str(docIndex),
                         IO_csv_util.dressFilenameForCSVHyperlink(file),
+                        left_words,
+                        right_words,
                     ]
                     all_found_csv_words_minusK_plusK_records_oneDoc.append(temp_csv_record_oneSentence)
                 if minus_K_var == 0 and plus_K_var == 0:
@@ -698,32 +717,8 @@ def search_sentences_documents(
         if not IO_error:
             filesToOpen.append(outputFilename_csv_word_NOT_found)
 
-        # headers for csv file for word FOUND
-        header = [
-            search_word_header,
-            "Number of sentences",
-            "Sentence ID of first occurrence",
-            "Relative position in document",
-            "Frequency of occurrence",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-        ]
-
-        header_minusK_plusK = [
-            "Minus K Value of Words (" + str(minus_K_var) + ")",
-            search_word_header,
-            "Plus K Value of Words (" + str(plus_K_var) + ")",
-            "Number of sentences",
-            "Sentence ID of first occurrence",
-            "Relative position in document",
-            "Frequency of occurrence",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-        ]
+        # headers for csv file for word FOUND: the same columns whatever the K values, -K/+K words last (#1403)
+        header = sentence_search_header(minus_K_var, plus_K_var)
 
         if extract_sentences:
             # setup output text files
@@ -737,7 +732,7 @@ def search_sentences_documents(
             writer = csv.writer(f_csv)
 
             if minus_K_var > 0 or plus_K_var > 0:
-                writer.writerow(header_minusK_plusK)  # write out all the csv file records found
+                writer.writerow(header)  # write out all the csv file records found
                 # [i][j] sentence search works for Jiang Li (len 1, 13) -K + K 2 2
                 # [i][j] sentence search works for newspaper articles (2, 1) -K + K 2 2
                 # [i][j] sentence search works for CGWR (50, 19) -K + K 2 2
@@ -842,8 +837,10 @@ def search_sentences_documents(
         file_paths = []
         for word in unique_words:
             filtered_df = df[df["Search Word in Sentence"] == word]
-            output_filename = f"outputFilename_csv_word_{word}.csv"
-            output_path = os.path.join(outputDir, output_filename)
+            # was named outputFilename_csv_word_<word>.csv, the variable's name, without the NLP_ prefix
+            output_path = IO_files_util.generate_output_file_name(
+                inputFilename, inputDir, outputDir, ".csv", "search_word_" + str(word)
+            )
             filtered_df.to_csv(output_path, index=False)
             file_paths.append(output_path)
         for outputFilename_csv_word in file_paths:

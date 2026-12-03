@@ -186,7 +186,7 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 **1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
 - File spell checker: colloquial gerunds (tellin') flagged as typos (#1523).
 
-**1.6.52: retest, then fix or close.** #1403, #1440, #1335, #1281, #1503, #1599.
+**1.6.52: retest, then fix or close.** #1440, #1335, #1281, #1503, #1599.
 
 **1.6.53: analysis.**
 - CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479).
