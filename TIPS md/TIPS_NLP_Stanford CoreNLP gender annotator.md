@@ -80,17 +80,26 @@ Mark Kantrowitz, at Carnegie Mellon, developed a list of first names by gender (
 
 ## _Proper noun first names_
 
-The algorithm uses the **Stanford CoreNLP NER annotator** to extract every **PERSON** tag. It then takes the lemma value of each word tagged (e.g., John) and matches the word lemma with an entry in a selected dictionary to find its gender (e.g., John, male).
+The algorithm runs the NER (named entity recognition) of the NLP package selected in the setup (Stanford CoreNLP, Stanza or spaCy) and looks up only the words it tags **PERSON**, where they occur. Within each person's name, the first word found in the selected list is taken as the first name: "Mr. Steve Jones" gives Steve. That word is coloured red when the list gives it as female and blue when it gives it as male.
+
+Words that are not tagged PERSON are never coloured, even when they are in a list. This matters because the lists hold everyday words: "In", "My" and "May" are women's names in the Census list, "Will" a man's name in Carnegie Mellon's. "Will" is coloured in "Will came home" and not in "it will rain".
+
+A name listed under both genders takes the gender with the larger frequency in the list (the Census percentages, the Social Security counts, the number of entries for Carnegie Mellon and NLTK). A name with equal frequency under both genders is not coloured.
 
 ## _Personal pronouns_
 
-The algorithm also marks every instance of the word “he,” “him,”, “his,” and “she,”, “her,”, “hers” and annotates them, respectively, as male and female.
+Personal pronouns ("he", "she" and so on) are not coloured, even when NER tags them PERSON (Stanford CoreNLP does).
 
 ## INPUT
 
 The algorithm can either process a single file or all the txt files in a directory.
 
 ## OUTPUT
+
+- an html file with the text of every input file, the first names coloured by gender;
+- a csv file listing each first name coloured, its gender and the document it is in.
+
+Because NER runs first, the dictionary option takes longer than a plain word lookup.
 
 ## References
 

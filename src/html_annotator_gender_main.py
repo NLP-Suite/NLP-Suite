@@ -21,7 +21,6 @@ import tkinter.messagebox as mb
 import config_util
 import GUI_IO_util
 import GUI_util
-import html_annotator_dictionary_util
 import IO_files_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -123,33 +122,44 @@ def run():
     elif annotator_dictionary_var == True:
         if IO_libraries_util.check_inputPythonJavaProgramFile("html_annotator_gender_dictionary_util.py") == False:
             return
-        # csvValue_color_list, bold_var, tagAnnotations, '.txt'
+
         if "CMU" in annotator_dictionary_file_var:  # CMU column name for Name is Names
             csv_field1_var = ["Names"]
         else:
             csv_field1_var = ["Name"]
-        if "SS" in annotator_dictionary_file_var:  # US SS classify gender names as F M rather than Female or Male
-            csvValue_color_list = ["Gender", "|", "F", "red", "|", "M", "blue", "|"]
-        else:
-            csvValue_color_list = ["Gender", "|", "Female", "red", "|", "Male", "blue", "|"]
-        tagAnnotations = ['<span style="color: blue; font-weight: bold">', "</span>"]
-        fileSubsc = "gender"
-        output = html_annotator_dictionary_util.dictionary_annotate(
-            inputFilename,
-            input_main_dir_path,
-            outputDir,
-            config_filename,
-            annotator_dictionary_file_var,
-            csv_field1_var,
-            csvValue_color_list,
-            True,
-            tagAnnotations,
-            ".txt",
-            fileSubsc,
-        )
-        if len(output) > 0:
-            # output=output[0]
-            filesToOpen.append(output)
+        # colour only the first names that the configured parser's NER tags PERSON, where they occur:
+        #   the name lists contain 'In', 'My', 'May', 'Will', which colour every such word of the text
+        import config_aware_parser_util
+
+        CoreNLPDir = ""
+        if config_aware_parser_util.requires_CoreNLP():
+            CoreNLPDir, _, errorFound = IO_libraries_util.external_software_install(
+                "html_annotator_gender_main", "Stanford CoreNLP", "", silent=False, errorFound=False
+            )
+            if errorFound or not CoreNLPDir:
+                return
+        try:
+            parser = config_aware_parser_util.get_parser(CoreNLPDir)
+        except Exception as e:
+            mb.showerror(
+                title="NLP package error",
+                message="The NLP package selected in the setup could not be started:\n\n" + str(e),
+            )
+            return
+        try:
+            output = html_annotator_gender_dictionary_util.NER_gender_annotate(
+                inputFilename,
+                input_main_dir_path,
+                outputDir,
+                config_filename,
+                annotator_dictionary_file_var,
+                name_column=csv_field1_var[0],
+                colors={"Female": "red", "Male": "blue"},
+                parser=parser,
+            )
+        finally:
+            parser.close()
+        filesToOpen.extend(output)
 
     # plot annotate
     elif plot_var == True:
