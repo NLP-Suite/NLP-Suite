@@ -124,8 +124,12 @@ def test_table_is_written_to_the_output_folder(real_pandas, conll, tmp_path):
 def test_noun_and_verb_lists(real_pandas, conll, tmp_path):
     files = CoNLL_util.get_nouns_verbs_CoNLL(str(conll), str(tmp_path))
     nouns_form, nouns_lemma, verbs_form, verbs_lemma = (
-        sorted(real_pandas.read_csv(f).iloc[:, 0].astype(str)) for f in files
+        # keep_default_na=False: the noun 'None' is a word; read as missing, pandas 3 keeps it missing through
+        #   astype(str) (pandas 2 made it 'nan'), and the sort failed
+        sorted(real_pandas.read_csv(f, keep_default_na=False).iloc[:, 0].astype(str))
+        for f in files
     )
+    assert nouns_form == ["Cats", "None", "dog"]
     assert nouns_lemma == ["cat", "dog", "none"]
     assert verbs_form == ["barked", "came", "sleep"]
     assert verbs_lemma == ["bark", "come", "sleep"]

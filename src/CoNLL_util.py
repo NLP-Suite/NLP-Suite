@@ -731,7 +731,11 @@ def get_nouns_verbs_CoNLL(inputFilename, output_dir):
 
     import pandas as pd
 
-    conll_table = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    # keep_default_na=False: the word 'None' (or 'NA', 'null') is a word, not a missing value; it was written as an
+    #   empty cell in the noun lists
+    conll_table = pd.read_csv(
+        inputFilename, encoding="utf-8", on_bad_lines="skip", keep_default_na=False, na_values=[""]
+    )
 
     verb_form_set = set()
     verb_lemma_set = set()

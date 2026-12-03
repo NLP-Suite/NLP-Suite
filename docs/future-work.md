@@ -47,7 +47,7 @@ Each of these was found while testing 1.6.47 and is pinned or patched so that re
 
 | What | Where | Why it is held | To move it |
 |---|---|---|---|
-| `pandas>=2.2,<3` | `requirements.txt` | Python 3.10 held it at 2.x; on 3.11 it resolves to 3.1 (default string dtype, copy-on-write). Two tests failed on it (`test_conll_sentence_table`, `test_shape_of_stories_clustering`) | A migration of its own. Done (3 Dec, `spike/1.6.51-backlog`): text-column tests through `pandas_compat_util.is_text_column` (three `dtype == "object"` checks in the statistics), `GIS_main`'s `chained_assignment` option removed (no chained assignment found by scan). Next: the sweep with deprecation warnings on, then the sweep with `pd.options.future.infer_string = True` (pandas 3's string dtype, on 2.3), then the two failing tests, then the pin |
+| `pandas>=2.2,<3` | `requirements.txt` | Python 3.10 held it at 2.x; on 3.11 it resolves to 3.1 (default string dtype, copy-on-write) | On pandas 3.1.2 (env `NLP311pd3`, a clone of NLP311) the whole pytest suite passes. Next: the full sweep on both pandas versions and the compare, then the pin |
 | `folium<1` | `requirements.txt` | 3.11 lifts it to 1.0; held so GIS maps change only when tested for it | The GIS recipes |
 | Transitive moves 3.11 brought | python-dateutil 3 → 4, datasets 2.14 → 5.2 (fastcoref), numpy 2.2 → 2.4, scikit-learn 1.7 → 1.9, scipy 1.15 → 1.17 | Not pinned: the 1.6.47 sweep showed no change from them | Watch in the next sweeps |
 
