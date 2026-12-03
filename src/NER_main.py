@@ -12,7 +12,6 @@ if (
     == False
 ):
     sys.exit(0)
-# IBM https://ibm.github.io/zshot/ "pip install zshot"
 
 import os
 import tkinter as tk
@@ -168,6 +167,32 @@ def run():
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+
+    # GLiNER (zero-shot; not part of '*', so running all packages does not download its 0.75 GB model) ----------
+
+    if not skip_NER_extraction and "GLiNER" in NER_package:
+        if language != "English":
+            mb.showwarning(
+                title="Warning",
+                message="NER with GLiNER is only available for the English language. Your currently selected language is "
+                + language
+                + ".\n\nYou can change the language with the Setup dropdown menu at the bottom of this GUI.",
+            )
+            return
+        import GLiNER_util
+
+        outputFiles = GLiNER_util.NER_tags_GLiNER(
+            window,
+            inputFilename,
+            inputDir,
+            outputDir,
+            config_filename,
+            chartPackage,
+            dataTransformation,
+            NERs=NER_entry_var.get(),
+        )
+        if outputFiles:
+            filesToOpen.extend(outputFiles)
 
     # spaCy -------------------------------------------------------------------------
 
@@ -486,9 +511,15 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 NER_packages_var = tk.StringVar()
 NER_packages_var.set("BERT (English language model)")
-# IBM https://ibm.github.io/zshot/ "pip install zshot" — placeholder; not yet implemented
 NER_packages_menu = tk.OptionMenu(
-    window, NER_packages_var, "*", "BERT (English language model)", "IBM", "spaCy", "Stanford CoreNLP", "Stanza"
+    window,
+    NER_packages_var,
+    "*",
+    "BERT (English language model)",
+    "GLiNER (zero-shot, English)",
+    "spaCy",
+    "Stanford CoreNLP",
+    "Stanza",
 )
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -588,7 +619,7 @@ def set_NER_menu_options(tags_list):
 
 # the package's full set of real tags (excludes the 'All NER tags' and '--- ...' selectors)
 def _full_tag_set(pkg):
-    if "BERT" in pkg:
+    if "BERT" in pkg or "GLiNER" in pkg:
         tags = NER_tags_BERT
     elif ("spaCy" in pkg) or ("Stanza" in pkg):
         tags = NER_tags_OntoNotes
@@ -725,7 +756,7 @@ def add_NER_tag(coming_from_add, coming_from_reset):
     sel = NER_tag_var.get()
     # BERT (OntoNotes-fine-tuned model), spaCy and Stanza all use the OntoNotes NER scheme;
     # CoreNLP uses its own fine-grained scheme
-    if ("BERT" in pkg) or ("spaCy" in pkg) or ("Stanza" in pkg):
+    if ("BERT" in pkg) or ("GLiNER" in pkg) or ("spaCy" in pkg) or ("Stanza" in pkg):
         if "All NER tags" in sel:
             NER_list = [
                 "PERSON",
@@ -875,7 +906,7 @@ def activate_NER_Options(coming_from_add, coming_from_reset):
     add_NER_button.configure(state="disabled")
     reset_NER_button.configure(state="disabled")
     NER_menu.configure(state="disabled")
-    if "BERT" in NER_packages_var.get():
+    if "BERT" in NER_packages_var.get() or "GLiNER" in NER_packages_var.get():
         set_NER_menu_options(NER_tags_BERT)
         NER_menu.configure(state="normal")
         reset_NER_button.configure(state="normal")
@@ -914,13 +945,6 @@ def activate_NER_Options(coming_from_add, coming_from_reset):
     else:
         NER_list = []
         NER_entry_var.set(NER_list)
-        if "IBM" in NER_packages_var.get():
-            mb.showwarning(
-                "Option not available",
-                "The selected "
-                + NER_packages_var.get()
-                + " option is not available yet.\n\nSorry! Please, check back soon...",
-            )
 
 
 NER_packages_var.trace_add("write", lambda x, y, z: activate_NER_Options(coming_from_add, coming_from_reset))
@@ -1020,7 +1044,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
 y_multiplier_integer = help_buttons(window, GUI_IO_util.help_button_x_coordinate, 0)
 
 # change the value of the readMe_message
-readMe_message = "This Python 3 script will extract NER tags from either tetxt file(s) using different packages for NER  annotation: BERT, spaCy, Stanford CoreNLP, Stanza.\n\nIn INPUT the algorith expects a single txt file or a set of txt files in a directory.\n\nIn OUTPUT the algorithm exports a csv file of extracted NER values and several bar charts (if the checkbox 'Create chart(s)' is not ticked off)."
+readMe_message = "This Python 3 script will extract NER tags from either tetxt file(s) using different packages for NER  annotation: BERT, GLiNER, spaCy, Stanford CoreNLP, Stanza.\n\nIn INPUT the algorith expects a single txt file or a set of txt files in a directory.\n\nIn OUTPUT the algorithm exports a csv file of extracted NER values and several bar charts (if the checkbox 'Create chart(s)' is not ticked off)."
 readMe_command = lambda: GUI_IO_util.display_help_button_info("NLP Suite Help", readMe_message)
 GUI_util.GUI_bottom(
     config_filename,

@@ -4,7 +4,7 @@ title: "NER tags across packages"
 
 # NER (Named Entity Recognition) Tags across Packages
 
-# BERT, spaCy, Stanford CoreNLP, Stanza
+# BERT, GLiNER, spaCy, Stanford CoreNLP, Stanza
 
 ## NER Approaches in the NLP Suite
 
@@ -15,6 +15,12 @@ For Named Entity Recognition the NLP Suite uses the RoBERTa model djagatiya/nerr
 Because it is trained on OntoNotes, BERT returns the same 18 entity types as spaCy and Stanza (English) — see the spaCy table below for a plain-language description of each: PERSON, NORP, ORG, GPE, LOC, FAC, PRODUCT, EVENT, WORK_OF_ART, LAW, LANGUAGE, DATE, TIME, PERCENT, MONEY, QUANTITY, ORDINAL, CARDINAL
 
 _(An earlier BERT model used a smaller, coarser tag set — geo, org, per, gpe, tim, art, eve, nat. It has been replaced; those tags no longer apply.)_
+
+## GLiNER
+
+GLiNER (Zaratiana et al. 2024; model urchade/gliner_medium-v2.1, English) is a zero-shot model: it is not trained on a fixed list of entity types but told in plain words what to look for. The NLP Suite asks it for the same 18 OntoNotes types as BERT, spaCy and Stanza, each described in words (PERSON as "person name", GPE as "name of a country, city or state", FAC as "name of a building, airport, highway or bridge", and so on), and writes the OntoNotes tag in the output, so its results can be compared with the other packages' tag by tag. Left out: an entity GLiNER scores below 0.5, and, for the tags of proper names, an entity with no capitalised word ("his father") or that is only a pronoun ("She").
+
+Expect it to do well on people, organizations, dates and events and less well on the finer spatial distinctions (GPE, LOC, FAC). The first run downloads the model (about 0.75 GB); "*" (all packages) does not run GLiNER, so it does not start that download.
 
 ## spaCy
 
@@ -71,3 +77,7 @@ NE, NUM, PNAME, RACE (Burmese) - named entity, number, person name, and ethnic/n
 "hu": [ "LOC", "MISC", "ORG", "PER" ], "af": [ "LOC", "MISC", "ORG", "PERS" ], "bg": [ "EVT", "LOC", "ORG", "PER", "PRO" ], "fi": [ "DATE", "EVENT", "LOC", "ORG", "PER", "PRO" ], "my": [ "LOC", "NE", "NUM", "ORG", "PNAME", "RACE", "TIME" ], "it": [ "LOC", "ORG", "PER" ], "de": [ "LOC", "MISC",
 
 "ORG", "PER" ], "nl": [ "LOC", "MISC", "ORG", "PER" ], "vi": [ "LOCATION", "MISCELLANEOUS", "ORGANIZATION", "PERSON" ], "es": [ "LOC", "MISC", "ORG", "PER" ]
+
+# References
+
+- Zaratiana, Urchade, Nadi Tomeh, Pierre Holat, and Thierry Charnois. 2024. “GLiNER: Generalist Model for Named Entity Recognition Using Bidirectional Transformer.” In _Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics_, pp. 5364–5376.

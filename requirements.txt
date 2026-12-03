@@ -45,6 +45,9 @@ spacy-langdetect
 # 4.51.3 by bert-extractive-summarizer, which is gone (nothing called it).
 transformers>=5.10
 sentence-transformers
+# GLiNER: zero-shot NER, the NER GUI's GLiNER option (GLiNER_util); only gliner itself is new, its other
+# requirements (torch, transformers, huggingface-hub) are already here. 0.2.30 resolves with transformers 5.22.
+gliner>=0.2.30,<0.3
 # TensorFlow (tensorflow, tensorflow-hub, tf-keras, h5py) is not installed: nothing imports it. transformers,
 # sentence-transformers, BERTopic and fastcoref run on torch.
 

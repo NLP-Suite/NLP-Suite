@@ -116,6 +116,7 @@ for key, label in (
 # ------------------------------------------------------------------ NER
 for key, label in (
     ("BERT", "BERT (English language model)"),
+    ("GLiNER", "GLiNER (zero-shot, English)"),
     ("spaCy", "spaCy"),
     ("Stanza", "Stanza"),
     ("CoreNLP", "Stanford CoreNLP"),
