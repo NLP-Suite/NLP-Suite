@@ -86,7 +86,7 @@ a = Analysis(
         'seaborn', 'wordcloud', 'folium', 'geopy', 'simplekml', 'kaleido',
         'pdfminer', 'pypdf', 'docx', 'striprtf', 'pycorenlp', 'stanfordcorenlp',
         'IPython', 'jedi', 'parso', 'ipywidgets', 'h5py',
-        # optional pandas back ends, installed in the build env by umap (numba) and fastcoref's datasets (pyarrow):
+        # optional pandas back ends, installed in the build env by umap (numba) and, before 1.6.52, fastcoref's datasets (pyarrow):
         # 245 MB of the first CI build's _internal/ on the Mac. pandas works without them
         'pyarrow', 'numba', 'llvmlite',
         'gmaps', 'contextualSpellCheck', 'pygit2',

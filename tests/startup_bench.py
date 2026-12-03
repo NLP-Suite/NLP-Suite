@@ -57,7 +57,6 @@ LIBS = [
     "torch",
     "transformers",
     "sentence_transformers",
-    "fastcoref",
     "bertopic",
     "pyLDAvis",
     "wordcloud",

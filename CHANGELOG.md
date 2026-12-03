@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.52)
+
+- **BERT coreference no longer depends on the unmaintained fastcoref package.** Its F-coref model now runs from the NLP Suite's own copy of fastcoref's code (MIT licence), without the `datasets` and `pyarrow` packages fastcoref needed only to batch texts: the download is 110 MB smaller unpacked. The coreference results are the same (checked on the sample articles).
+
 ## Unreleased (1.6.51)
 - **Bubble charts plot numbers as numbers** (#1560). Numeric fields (word counts, syllables, lengths) were drawn as text categories: evenly spaced whatever their values, every bubble the same size, and the y-axis upside down (small values at the top). They are now on a numeric scale, and the largest bubble grows with the largest count instead of always being 60 pixels. Text fields are still categories, in order.
 - **Gensim topic modeling opens its interactive page directly.** The pyLDAvis page was saved and then served a second time from a small local web server; it now opens the saved page in the browser (when the output files are not opened anyway). The zip no longer carries IPython and its dependencies (68 MB unpacked), which only that server step needed.

@@ -49,14 +49,13 @@ sentence-transformers
 # requirements (torch, transformers, huggingface-hub) are already here. 0.2.30 resolves with transformers 5.22.
 gliner>=0.2.30,<0.3
 # TensorFlow (tensorflow, tensorflow-hub, tf-keras, h5py) is not installed: nothing imports it. transformers,
-# sentence-transformers, BERTopic and fastcoref run on torch.
+# sentence-transformers, BERTopic and the vendored fastcoref run on torch.
 
 # Coreference resolution (neural engine for the Coreference GUI)
-# fastcoref -> the 'BERT' option (SpanBERT/LingMess); its model self-downloads on first use. 2.1.6 (unmaintained) needs
-# coreference_neural_util.patch_fastcoref_post_init to load on transformers 5.
+# The 'BERT' option is fastcoref's F-coref model, vendored in src/fastcoref_vendored.py since 1.6.52 (fastcoref 2.1.6 was
+# unmaintained and needed datasets and pyarrow, 110 MB, only to batch texts); its model self-downloads on first use.
 # NOTE: coreferee (the former 'spaCy' option) was removed - it pins spacy<3.6, which forces the
 # whole suite's spaCy stack down into un-buildable source dists and breaks the PyInstaller build.
-fastcoref
 # peft -> the 'Stanza' option: Stanza's coreference model is XLM-RoBERTa with LoRA adapters, loaded through peft.
 # stanza lists peft only under its "transformers" extra, so a plain `stanza` install leaves it out and the zip's
 # Stanza coreference stopped with "No module named 'peft'" (1.6.46). 0.22 needs Python 3.11 and is the first
