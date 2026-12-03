@@ -43,6 +43,22 @@ import reminders_util
 warnings.simplefilter(action="ignore", category=FutureWarning)
 
 
+def model_download_error(language, model_name, error):
+    """The warning when a spaCy language model cannot be downloaded: the language by name (it arrives as a list,
+    which printed as ['English']), the model, and the reason (#1440)."""
+    if isinstance(language, (list, tuple)):
+        language = ", ".join(str(x) for x in language)
+    return (
+        "spaCy could not download the language model "
+        + model_name
+        + " for "
+        + str(language)
+        + ".\n\n"
+        + str(error)
+        + "\n\nCheck your internet connection, and that spaCy has a model for this language."
+    )
+
+
 # list available languages of spaCy
 def list_all_languages():
     return NLP_package_languages_util.spacy_language_names()
@@ -205,13 +221,8 @@ def spaCy_annotate(
             )
             subprocess.check_call([sys.executable, "-m", "spacy", "download", model_name])
             nlp = spacy.load(model_name)
-        except Exception:
-            mb.showinfo(
-                "Warning",
-                "spaCy encountered an error trying to download the language pack "
-                + str(language)
-                + "\n\nCheck if this language is available in spaCy.",
-            )
+        except Exception as e:
+            mb.showwarning("spaCy model download", model_download_error(language, model_name, e))
             return filesToOpen
     try:
         if "sentiment" in annotator_params:
