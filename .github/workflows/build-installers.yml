@@ -241,6 +241,10 @@ jobs:
           "$PYTHON" -m spacy download en_core_web_sm
           # Verify (including that the spaCy English model actually loads)
           "$PYTHON" -c "import pandas, requests, numpy, matplotlib, scipy, sklearn, stanza, spacy, nltk, plotly, seaborn, folium, gensim, wordcloud, transformers, sentence_transformers, bertopic, PIL; spacy.load('en_core_web_sm'); print('All critical packages + en_core_web_sm OK')"
+          # pyLDAvis 3.4.1's wheel carries a stray virtualenv (pyLDAvis/lib/python3.11/site-packages: its own
+          # pip and setuptools, 1,421 files, 20 MB) that it never imports; it held the zip's longest paths (#1653)
+          "$PYTHON" -c "import os, shutil, pyLDAvis; d = os.path.join(os.path.dirname(pyLDAvis.__file__), 'lib'); shutil.rmtree(d, ignore_errors=True); print('removed', d)"
+          "$PYTHON" -c "import pyLDAvis, pyLDAvis.gensim_models; print('pyLDAvis OK')"
           echo "Bundled portable Python environment"
 
       - name: Bundle Java runtime (JRE) for Stanford CoreNLP tools
@@ -450,6 +454,10 @@ jobs:
           print(*bad, sep='\n')
           sys.exit(1 if bad or len(files) < 100 else 0)
           "
+
+      - name: Check no path is too long to unzip on Windows
+        shell: bash
+        run: python tests/build_path_budget.py dist/NLP_Suite
 
       # Last step before zipping: the release's own file list (path, size, hash) in lib/. The in-app
       # self-updater compares the installed folder against it to find the user's own files (added

@@ -173,7 +173,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | # | Title | Kind | Note |
 |---|---|---|---|
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Keep, document, or encode in context |
-| 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location; the self-updater's staging folder hits it too (11) |
 | 1619 | Selecting a new input file/directory (pdf converter) | Retest | Screenshots show Release 5.3.1 (2025): retest the CANCEL path |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
@@ -221,7 +220,6 @@ Measured 18 Nov 2026 over `src/` (223 files).
 
 ## 11. The updater: known limits
 
-- **Long paths:** staging is 17 characters deeper than the install; without Windows LongPathsEnabled the deep `node_modules` paths (#1653) fail to unpack. Fails safely with a message. Fix with #1653.
 - No resume of a broken download. Ctrl-C during the download leaves `_update` behind, which blocks updates for 24 h (the message says which folder to delete).
 - GitHub allows 60 unauthenticated API calls an hour per IP; on a shared campus network the exit-time release lookup can get 403. The fallback is the download page with the reason.
 - A release file the NLP Suite itself rewrites at run time would keep the backup every time; none is known.

@@ -633,3 +633,31 @@ def test_launch_swap_script_really_runs_powershell(tmp_path):
     script.write_text("[System.IO.File]::WriteAllText('" + str(flag) + "', '')\n", encoding="utf-8-sig")
     su.launch_swap_script(str(script), "win32")
     assert su.swap_script_started(str(tmp_path), timeout=30)
+
+
+# --- long paths (#1653) ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        (r"C:\Users\ann\NLP_Suite_update\a.py", "\\\\?\\C:\\Users\\ann\\NLP_Suite_update\\a.py"),
+        (r"\\server\share\NLP_Suite\a.py", "\\\\?\\UNC\\server\\share\\NLP_Suite\\a.py"),
+        ("\\\\?\\C:\\already\\long", "\\\\?\\C:\\already\\long"),
+    ],
+)
+def test_windows_paths_get_the_extended_length_prefix(path, expected):
+    # with \\?\ Windows takes paths past 260 characters even without LongPathsEnabled: the staging folder is
+    # 17 characters deeper than the install, which pushed python-env's deepest files over the limit
+    assert su.long_path(path, nt=True) == expected
+
+
+def test_other_systems_keep_the_path():
+    assert su.long_path("/Users/ann/NLP_Suite_update/a.py", nt=False) == "/Users/ann/NLP_Suite_update/a.py"
+
+
+def test_zip_paths_within_the_windows_budget():
+    from build_path_budget import too_long
+
+    names = ["NLP_Suite/src/a.py", "NLP_Suite/" + "x" * 300]
+    assert too_long(names, limit=180) == ["NLP_Suite/" + "x" * 300]

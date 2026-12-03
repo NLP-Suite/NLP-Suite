@@ -5,6 +5,7 @@ on the corresponding GitHub Release page (the top section is added automatically
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
 ## Unreleased (1.6.51)
+- **Long Windows paths** (#1653). The in-app update could fail to unpack on a PC without long paths enabled, because its staging folder made the deepest files go past Windows' 260-character limit; it now writes past the limit. The zip is also 1,421 files smaller (a stray copy of pip that pyLDAvis carried), and a build with a path too long to unzip into an ordinary Downloads folder now fails before release.
 - **Four more windows open faster.** PC-ACE data analysis and data validation no longer load Stanza to list its languages, GIS no longer loads its geocoding pipeline, and Wordclouds no longer loads its drawing libraries to list your fonts: together about 8 s down to under 3 s on a Mac. Wordclouds also opens on a computer without the usual font folder.
 - **PC-ACE lemmatization in Chinese, Greek, French, Hebrew and Russian variants.** Choosing, say, Chinese_Simplified lemmatized in English, because the name in the list did not match Stanza's own; it now uses the language chosen.
 - **A failed backup now stops the change.** Spell-check corrections, lemmatization, aggregation and find-and-replace offer to back up your files before changing them; when a file could not be copied (a read-only folder, for instance), the NLP Suite said nothing and changed the files anyway. It now names the files it could not back up and changes nothing.

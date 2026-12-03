@@ -298,6 +298,17 @@ def download(url, dest, expected_size, on_progress=None, cancelled=lambda: False
     return True
 
 
+def long_path(path, nt=None):
+    """On Windows, path with the extended-length prefix (\\\\?\\), which lifts the 260-character limit whether or
+    not LongPathsEnabled is set. The staging folder is 17 characters deeper than the install, and python-env's
+    deepest files went past the limit there (#1653). Elsewhere, path unchanged."""
+    if not (os.name == "nt" if nt is None else nt) or path.startswith("\\\\?\\"):
+        return path
+    if path.startswith("\\\\"):  # \\server\share\...
+        return "\\\\?\\UNC\\" + path[2:]
+    return "\\\\?\\" + path
+
+
 def unpacked_size(zip_path):
     with zipfile.ZipFile(zip_path) as zf:
         return sum(info.file_size for info in zf.infolist())
@@ -319,6 +330,7 @@ def extract_zip(zip_path, dest, on_progress=None, cancelled=lambda: False):
             target = os.path.normpath(os.path.join(dest, name))
             if os.path.isabs(name) or os.path.commonpath([dest, target]) != dest:
                 raise ValueError("the zip contains a path outside its folder: " + info.filename)
+            target = long_path(target)
             mode = info.external_attr >> 16
             if name.endswith("/"):
                 os.makedirs(target, exist_ok=True)
@@ -590,7 +602,7 @@ def _delete_backup(backup):
             continue
         path = os.path.join(backup, name)
         if os.path.isdir(path) and not os.path.islink(path):
-            shutil.rmtree(path, ignore_errors=True)
+            shutil.rmtree(long_path(path), ignore_errors=True)
         else:
             try:
                 os.remove(path)
