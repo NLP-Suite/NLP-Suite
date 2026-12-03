@@ -47,21 +47,26 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **BERT word embeddings in context** (#1671, Cora, 3 Dec): each word's vector averaged over its occurrences in the corpus's own sentences (mean of its subword pieces), as WSI already does per keyword; today each word is encoded alone, so the vectors describe general English, not the corpus. Output changes by design; the HW 2 BERT-against-Gensim question becomes a fair comparison.
 - **Words read as missing values:** pandas reads the tokens None, NA, null and nan as missing in about 150 `read_csv` calls on word tables (CoNLL, NER, n-grams, frequencies); "None of them came" loses its first word. One shared reader (`keep_default_na=False, na_values=[""]`), call by call, with the sweep compare. Fixed so far in the CoNLL sentence table and the noun/verb lists.
 - **Multi-word NER** as one record, a "Complete NER" field (#701, #1329, #1450).
-- **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
+- **Models** (12.1): one configurable embedding model (2), first among these (Cora, 3 Dec): one setting updates semantic similarity, BERTopic, WSI and the in-context BERT word embeddings; Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
 - **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
 - **The first open after unzipping** (5.1; Cora, 3 Dec): after an install or update, import the heavy libraries once in a background process while the welcome screen shows, so a student's first BERTopic or spaCy run is not the 40 s one.
 - **A sentiment model for narrative text** (12.4, 12.1 #7; Cora, 3 Dec): the BERT sentiment default and Shape of Stories use Cardiff's tweet-trained model. Add a model trained on longer text as an option beside it, with the model ID in the output; decide the default from the sweep.
+- **GLiNER in the course** (Cora, 3 Dec): a TIPS page with a worked example (entity types the student names, e.g. "protest", "weapon", "newspaper") and a sample-corpus recipe, so the NER week can teach it.
 - **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
 
 ## 1.6.54 and on
 
-- **Python 3.14** (3.4) when gensim has wheels.
-- **The UI overhaul** (6) as its own releases, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
+Order (Cora, 3 Dec): the analyses students would use most come before the UI overhaul. All five are Roberto's own requests.
+
+- **1.6.54, networks without Gephi:** an interactive network in the browser (pyvis or Plotly) for every tool that writes a Gephi file: SVO, co-occurrences, the knowledge graphs (#566). Same output files plus an HTML viewer, as folium did for maps; Gephi stays an option.
+- **1.6.54, characters:** character co-occurrence networks from NER and coreference, drawn with the viewer above (#1496); quote attribution, who says what, from quotation marks, coreference and speech verbs (#736). Check against a hand-coded chapter of the sample stories.
+- **1.6.55, a text classifier** (#946, #737): label some documents in a csv, train scikit-learn (TF-IDF + logistic regression; the configurable embeddings as an option), report cross-validated precision and recall, label the rest. Pairs with the course's LLM unit: hand labels, the classifier and the student's own chat model on the same documents.
+- **Deadlines in 2027:** Google Earth Pro out before June 2027 (4.1). Python 3.14 before fall 2027, since 3.11's support ends in October 2027 (3.4): build gensim from source on both runners in the spring, so there is time to replace it if that fails.
+- **The UI overhaul** (6) as its own releases, after the above, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
 - **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).
-- **Networks in Python** beside Gephi (#566).
 - **A documentation site in place of the wiki** (Cora, 3 Dec): Docusaurus on GitHub Pages under the NLP-Suite organization, built from the Markdown already in the repo: the 174 TIPS (one page per tool, searchable and linkable; the in-app TIPS PDFs keep being built from the same files) and the 15 `docs/wiki/` pages as Getting started. One source, so it replaces the wiki rather than adding a third copy; `publish-wiki.yml` becomes the site's build. Search engines do not index wikis of repos this size. Docusaurus to match the course site Roberto would run on his own GitHub (modelled on Emory's NLP Essentials site); check Astro Starlight when it starts. Tell Roberto before switching. Most of the work is checking that the 174 converted pages render.
-- **Further features:** a text classifier (#946, #737); quote attribution (#736); character networks (#1496); dates from a Date column (#1173).
+- **Further features:** dates from a Date column (#1173).
 
 ## By a person on Windows, on the 1.6.53 candidate before classes (Cora or a volunteer)
 
