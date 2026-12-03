@@ -311,114 +311,145 @@ def NER_gender_annotate(
     return [htmlFilename, csvFilename]
 
 
-def SSA_annotate(year_state_var, firstName_entry_var, outputDir):
+# The Social Security option (#995): how many babies were given a first name, by gender, per year of birth (the
+#   national data, SS_yearOfBirth.csv, in the NLP Suite) or per state (the state data, downloaded by the user from
+#   https://www.ssa.gov/oact/babynames/limits.html and built into SS_state_yearOfBirth.csv)
+SS_NATIONAL = "SS_yearOfBirth.csv"
+SS_STATE = "SS_state_yearOfBirth.csv"
+_GENDERS = {"F": "Female", "M": "Male"}
+
+
+def parse_SS_national(lines, year):
+    """Rows (Name, Gender, Frequency, Year of birth) of a national file, yob1880.txt: 'Mary,F,7065' per line."""
+    return [line.strip().split(",") + [year] for line in lines if line.strip()]
+
+
+def parse_SS_state(lines):
+    """Rows (State, Gender, Year of birth, Name, Frequency) of a state file, AK.TXT: 'AK,F,1910,Mary,14'."""
+    return [line.strip().split(",") for line in lines if line.strip()]
+
+
+def SS_folder_kind(folder):
+    """'national' for the unzipped national data (yob1880.txt ...), 'state' for the state data (AK.TXT ...)."""
+    names = os.listdir(folder)
+    if any(n.lower().startswith("yob") and n.lower().endswith(".txt") for n in names):
+        return "national"
+    if any(len(n) == 6 and n.lower().endswith(".txt") for n in names):
+        return "state"
+    return None
+
+
+def gender_wide(rows, by):
+    """One row per value of by (year of birth or state), in order, with the Female and Male frequencies summed:
+    the table the chart is drawn from. rows: dicts with Gender ('F'/'M'), Frequency and by."""
+    totals = {}
+    for row in rows:
+        counts = totals.setdefault(row[by], {"Female": 0, "Male": 0})
+        counts[_GENDERS.get(row["Gender"], row["Gender"])] += int(row["Frequency"])
+    return [[by, "Female", "Male"]] + [[key, totals[key]["Female"], totals[key]["Male"]] for key in sorted(totals)]
+
+
+def build_SS_dictionaries(folders):
+    """Build SS_yearOfBirth.csv and/or SS_state_yearOfBirth.csv in lib/namesGender from the folders where the user
+    unzipped the SSA's national and state data, whichever order they were selected in. Returns the files built."""
+    built = []
+    for folder in folders:
+        kind = SS_folder_kind(folder)
+        if kind == "national":
+            header, out = ["Name", "Gender", "Frequency", "Year of birth"], SS_NATIONAL
+        elif kind == "state":
+            header, out = ["State", "Gender", "Year of birth", "Name", "Frequency"], SS_STATE
+        else:
+            mb.showwarning(
+                title="Not Social Security data",
+                message="The folder\n\n"
+                + folder
+                + "\n\nhas neither the national files (yob1880.txt ...) nor the state files (AK.TXT ...) of the "
+                "Social Security names data.",
+            )
+            continue
+        rows = []
+        for name in sorted(os.listdir(folder)):
+            if not name.lower().endswith(".txt"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8", errors="ignore") as f:
+                lines = f.readlines()
+            rows.extend(parse_SS_national(lines, name[3:-4]) if kind == "national" else parse_SS_state(lines))
+        path = os.path.join(GUI_IO_util.namesGender_libPath, out)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(header)
+            writer.writerows(rows)
+        built.append(path)
+    return built
+
+
+def SSA_annotate(year_state_var, firstName_entry_var, outputDir, chartPackage="Excel", dataTransformation=""):
+    """For each first name entered: its Social Security frequencies by year of birth, state, or both (csv), and,
+    by year or by state, a chart of the female and male frequencies (#995)."""
+    import charts_util
+
+    by_state = "State" in year_state_var
+    source = os.path.join(GUI_IO_util.namesGender_libPath, SS_STATE if by_state else SS_NATIONAL)
+    if not os.path.isfile(source):
+        mb.showwarning(
+            title="Social Security state data",
+            message="The state data of the Social Security names are not in the NLP Suite. Download 'State-specific "
+            "data' from\n\nhttps://www.ssa.gov/oact/babynames/limits.html\n\nunzip it, and select its folder with "
+            "the option of updating the Social Security data; then try again.",
+        )
+        return []
+    names = [n.strip() for n in firstName_entry_var.split(",") if n.strip()]
+    found = {n: [] for n in names}
+    with open(source, encoding="utf-8", errors="ignore", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["Name"] in found:
+                found[row["Name"]].append(row)
+    columns = {
+        "State": ["Name", "Gender", "Frequency", "State"],
+        "Year of birth": ["Name", "Gender", "Frequency", "Year of birth"],
+        "State & Year of birth": ["Name", "Gender", "Frequency", "Year of birth", "State"],
+    }[year_state_var]
     filesToOpen = []
-    for i in firstName_entry_var.split(","):
-        output = SSA_annotate_help(year_state_var, i, outputDir)
-        filesToOpen.extend(output)
+    for name, rows in found.items():
+        if not rows:
+            mb.showwarning(title="Name not found", message="No baby named " + name + " in the Social Security data.")
+            continue
+        by = "State" if year_state_var == "State" else "Year of birth"
+        if year_state_var == "State":  # summed over the years
+            sums = {}
+            for r in rows:
+                key = (r["Gender"], r["State"])
+                sums[key] = sums.get(key, 0) + int(r["Frequency"])
+            table = [{"Name": name, "Gender": g, "Frequency": n, "State": st} for (g, st), n in sums.items()]
+        else:
+            table = rows
+        table = sorted(table, key=lambda r: -int(r["Frequency"]))
+        output_path = IO_files_util.generate_output_file_name("", "", outputDir, ".csv", year_state_var, name)
+        with open(output_path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(table)
+        filesToOpen.append(output_path)
+        if year_state_var == "State & Year of birth":
+            continue  # two dimensions: the table only
+        chart_path = IO_files_util.generate_output_file_name("", "", outputDir, ".csv", year_state_var, name, "chart")
+        with open(chart_path, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(gender_wide(table, by))
+        filesToOpen.append(chart_path)
+        outputFiles = charts_util.run_all(
+            [[0, 1], [0, 2]],
+            chart_path,
+            outputDir,
+            outputFileLabel="SS_" + name,
+            chartPackage=chartPackage,
+            dataTransformation=dataTransformation,
+            chart_type_list=["line" if by == "Year of birth" else "bar"],
+            chart_title="Babies named " + name + " by " + by.lower() + " (US Social Security)",
+            column_xAxis_label_var=by,
+            column_yAxis_label_var="Frequency",
+            count_var=0,
+        )
+        if outputFiles:
+            filesToOpen.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
     return filesToOpen
-
-
-# return a lst with the filename
-def SSA_annotate_help(year_state_var, firstName_entry_var, outputDir):
-    df1 = pd.read_csv(
-        GUI_IO_util.namesGender_libPath + os.sep + "SS_state_yearOfBirth.csv", encoding="utf-8", on_bad_lines="skip"
-    )
-    target1 = df1[df1["Name"] == firstName_entry_var]
-    df2 = pd.read_csv(
-        GUI_IO_util.namesGender_libPath + os.sep + "SS_yearOfBirth.csv", encoding="utf-8", on_bad_lines="skip"
-    )
-    target2 = df2[df2["Name"] == firstName_entry_var]
-
-    # STATE ---------------------------------------------------------
-
-    if year_state_var == "State":
-        output_path = IO_files_util.generate_output_file_name(
-            "", "", outputDir, ".csv", year_state_var, firstName_entry_var
-        )
-        target1 = target1.drop(columns=["Year of birth"])
-        group1 = target1.groupby(["Gender", "State"]).sum()
-        group1.insert(0, "Name", firstName_entry_var)
-
-        group1.reset_index().to_csv(output_path, encoding="utf-8", index=False)
-        ###########
-        q2 = pd.read_csv(output_path, encoding="utf-8", on_bad_lines="skip")
-        q2 = q2[["Name", "Gender", "Frequency", "State"]]
-        q2 = q2.sort_values(by=["Frequency"], ascending=False)
-        # print(q2)
-        q2.to_csv(output_path, encoding="utf-8", index=False)
-
-    # YEAR OF BIRTH  ---------------------------------------------------------
-
-    elif year_state_var == "Year of birth":
-        output_path = IO_files_util.generate_output_file_name(
-            "", "", outputDir, ".csv", year_state_var, firstName_entry_var
-        )
-
-        target2.to_csv(output_path, encoding="utf-8", index=False)
-        ###########
-        q2 = pd.read_csv(output_path, encoding="utf-8", on_bad_lines="skip")
-        q2 = q2[["Name", "Gender", "Frequency", "Year of birth"]]
-        q2 = q2.sort_values(by=["Frequency"], ascending=False)
-        q2.to_csv(output_path, encoding="utf-8", index=False)
-
-    # STATE & YEAR OF BIRTH  ---------------------------------------------------------
-
-    elif year_state_var == "State & Year of birth":
-        output_path = IO_files_util.generate_output_file_name(
-            "", "", outputDir, ".csv", year_state_var, firstName_entry_var
-        )
-
-        target1.to_csv(output_path, encoding="utf-8", index=False)
-        ###########
-        q2 = pd.read_csv(output_path, encoding="utf-8", on_bad_lines="skip")
-        q2 = q2[["Name", "Gender", "Frequency", "Year of birth", "State"]]
-        q2 = q2.sort_values(by=["Frequency"], ascending=False)
-        q2.to_csv(output_path, encoding="utf-8", index=False)
-
-    return [output_path]
-
-
-def build_dictionary_yob(source_file_path):
-    result = []
-    for folder, subs, files in os.walk(source_file_path):
-        for filename in files:
-            if filename.endswith(".txt") == False and filename.endswith(".TXT") == False:
-                continue
-            with open(os.path.join(folder, filename), encoding="utf-8", errors="ignore") as src:
-                text = src.read().replace("\n", " ")
-                temp = list(text.split(" "))
-                for elmt in temp:
-                    if elmt == " ":
-                        continue
-                    temp_list = list(elmt.split(","))
-                    yob = filename.split(".")[0][3:]
-                    temp_list.append(yob)
-                    result.append(temp_list)
-    source_name = source_file_path.split("/")[-1]
-    df = pd.DataFrame(result, columns=["Name", "Gender", "Frequency", "Year of birth"])
-    if os.path.exists("../lib/namesGender/SS_yearOfBirth.csv"):
-        os.remove("../lib/namesGender/SS_yearOfBirth.csv")
-    df.to_csv("../lib/namesGender" + os.sep + "SS_yearOfBirth.csv", encoding="utf-8", index=False)
-
-
-def build_dictionary_state_year(source_file_path):
-    result = []
-    for folder, subs, files in os.walk(source_file_path):
-        for filename in files:
-            if filename.endswith(".TXT") == False and filename.endswith(".txt") == False:
-                continue
-            else:
-                with open(os.path.join(folder, filename), encoding="utf-8", errors="ignore") as src:
-                    text = src.read().replace("\n", " ")
-                    temp = list(text.split(" "))
-                    for elmt in temp:
-                        if elmt == " ":
-                            continue
-                        temp_list = list(elmt.split(","))
-                        result.append(temp_list)
-    source_name = source_file_path.split("/")[-1]
-    df = pd.DataFrame(result, columns=["State", "Gender", "Year", "Name", "Frequency"])
-    if os.path.exists("../lib/namesGender/SS_state_year.csv"):
-        os.remove("../lib/namesGender/SS_state_year.csv")
-    df.to_csv("../lib/namesGender" + os.sep + "SS_state_year.csv", encoding="utf-8", index=False)

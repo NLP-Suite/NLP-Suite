@@ -102,3 +102,46 @@ def test_names_under_both_genders_are_not_coloured():
     text = "Jody left."
     names = first_names(token_offsets(text, [("Jody", "PERSON"), ("left", "O"), (".", "O")]), {"jody": "Both"})
     assert colour_names(text, names, COLORS) == text
+
+
+# The Social Security option (#995): the data the SSA publishes, and the table its chart is drawn from
+
+with patch.dict(sys.modules, {"Stanford_CoreNLP_util": MagicMock()}):
+    from html_annotator_gender_dictionary_util import SS_folder_kind, gender_wide, parse_SS_national, parse_SS_state
+
+
+def test_parse_SS_national_and_state_files():
+    # yob1880.txt: name,sex,count; AK.TXT: state,sex,year,name,count; blank and trailing lines are skipped
+    assert parse_SS_national(["Mary,F,7065\r\n", "John,M,9655\n", "\n"], "1880") == [
+        ["Mary", "F", "7065", "1880"],
+        ["John", "M", "9655", "1880"],
+    ]
+    assert parse_SS_state(["AK,F,1910,Mary,14\n", "", "AK,M,1910,John,8"]) == [
+        ["AK", "F", "1910", "Mary", "14"],
+        ["AK", "M", "1910", "John", "8"],
+    ]
+
+
+def test_SS_folder_kind_by_file_names(tmp_path):
+    national, state, other = tmp_path / "names", tmp_path / "namesbystate", tmp_path / "x"
+    for d, files in (
+        (national, ["yob1880.txt", "NationalReadMe.pdf"]),
+        (state, ["AK.TXT", "AL.TXT"]),
+        (other, ["a.csv"]),
+    ):
+        d.mkdir()
+        for f in files:
+            (d / f).write_text("")
+    assert SS_folder_kind(str(national)) == "national"
+    assert SS_folder_kind(str(state)) == "state"
+    assert SS_folder_kind(str(other)) is None
+
+
+def test_gender_wide_sums_each_gender_by_year_or_state():
+    rows = [
+        {"Gender": "F", "Frequency": "5", "Year of birth": "1881"},
+        {"Gender": "M", "Frequency": "2", "Year of birth": "1880"},
+        {"Gender": "F", "Frequency": "3", "Year of birth": "1880"},
+        {"Gender": "F", "Frequency": "1", "Year of birth": "1880"},
+    ]
+    assert gender_wide(rows, "Year of birth") == [["Year of birth", "Female", "Male"], ["1880", 4, 2], ["1881", 5, 0]]

@@ -160,17 +160,30 @@ def run():
         finally:
             parser.close()
         filesToOpen.extend(output)
+        # charts of the names found: how many of each gender, and how often each first name occurs (#995)
+        csv_files = [f for f in output if f.endswith(".csv")]
+        if csv_files:
+            import charts_util
+
+            for column, title in (("gender", "Gender of the first names found"), ("first_name", "First names found")):
+                charts = charts_util.plot(
+                    csv_files[0],
+                    outputDir,
+                    columns=[column],
+                    title=title,
+                    x_label=column.replace("_", " ").capitalize(),
+                    group_by=None,
+                    file_label=column,
+                    package=chartPackage,
+                    transform=dataTransformation,
+                )
+                if charts:
+                    filesToOpen.extend([charts] if isinstance(charts, str) else charts)
 
     # plot annotate
     elif plot_var == True:
-        if len(new_SS_folders) > 0:
-            print(new_SS_folders)
-            try:
-                html_annotator_gender_dictionary_util.build_dictionary_state_year(new_SS_folders[0])
-                html_annotator_gender_dictionary_util.build_dictionary_yob(new_SS_folders[1])
-            except Exception:
-                html_annotator_gender_dictionary_util.build_dictionary_state_year(new_SS_folders[1])
-                html_annotator_gender_dictionary_util.build_dictionary_yob(new_SS_folders[0])
+        if len(new_SS_folders) > 0:  # national and/or state data, in either order
+            html_annotator_gender_dictionary_util.build_SS_dictionaries(new_SS_folders)
         if year_state_var == "" or firstName_entry_var == "":
             mb.showwarning(
                 title="Warning",
@@ -179,7 +192,7 @@ def run():
             return
         else:
             outputFiles = html_annotator_gender_dictionary_util.SSA_annotate(
-                year_state_var, firstName_entry_var, outputDir
+                year_state_var, firstName_entry_var, outputDir, chartPackage, dataTransformation
             )
             if outputFiles != None:
                 if isinstance(outputFiles, str):

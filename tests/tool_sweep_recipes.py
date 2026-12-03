@@ -838,6 +838,17 @@ add(
             plot_var=0,
         ),
     ),
+    R(  # Social Security frequencies of first names by year of birth, and their chart (#995)
+        "html_annotator_gender_SS_year",
+        "html_annotator_gender_main",
+        set=dict(
+            CoreNLP_gender_annotator_var=0,
+            annotator_dictionary_var=0,
+            plot_var=1,
+            year_state_var="Year of birth",
+            firstName_entry_var="Leslie, Mary",
+        ),
+    ),
     R(
         "knowledge_graph_Wikipedia",
         "knowledge_graphs_main",
