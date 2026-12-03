@@ -37,7 +37,6 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 
 - **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`; then **folium 1**. Each its own commit, the sweep on the set. (IPython is no longer installed since 1.6.51.)
 - **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
-- **Retest, then fix or close** (8.2): #1599.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 
 ## 1.6.53: analysis
@@ -49,7 +48,7 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
 - **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
-- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
+- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker), #1599 (PC-ACE complex objects: the frequencies of their simplex values, as the SVO extractor shows, not of identifiers; needs a PC-ACE sample database from Roberto, none is in the repo).
 
 ## 1.6.54 and on
 

@@ -186,11 +186,10 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 **1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
 - File spell checker: colloquial gerunds (tellin') flagged as typos (#1523).
 
-**1.6.52: retest, then fix or close.** #1599.
-
 **1.6.53: analysis.**
 - CoNLL Table Analyzer and NER on Stanza and spaCy tables, DepRel and NER analysis from the CoNLL table (#1579, #816, #1479).
 - Multi-word NER as one record, a "Complete NER" field (#701, #1329, #1450).
+- PC-ACE analyzer: complex-object frequencies of their simplex values, not identifiers (#1599). Needs a PC-ACE sample database (none in the repo or `lib/sampleData`).
 - Speed: pandas instead of per-record loops (#1507), the dictionary annotator (#517), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
 - Languages: multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948, with OEWN); stopwords per language and a user stopword file (#881, #272).
 
