@@ -318,3 +318,36 @@ def test_parse_rgb_reads_typed_and_picked_colours(value, expected):
 def test_parse_rgb_rejects_what_is_not_a_colour(value):
     with pytest.raises(ValueError):
         _function("charts_util.py", "parse_rgb", {"re": re})(value)
+
+
+# ---- §12.6: an empty table reaches the chart code (empty word-class lists, a tool that found nothing) --------
+
+
+def _visualize_chart_namespace(pd):
+    io_csv = MagicMock()
+    io_csv.get_csvfile_headers_pandas.side_effect = lambda path: (
+        list(pd.read_csv(path, nrows=0).columns) if os.path.getsize(path) else []
+    )
+    return {
+        "pd": pd,
+        "os": os,
+        "IO_csv_util": io_csv,
+        "IO_user_interface_util": MagicMock(),
+        "GUI_util": MagicMock(),
+        "run_all": MagicMock(return_value=["chart.xlsx"]),
+    }
+
+
+@pytest.mark.parametrize("content", ["", "Document ID,Document,Verb\n"])
+def test_visualize_chart_on_an_empty_table_charts_nothing(real_pd, tmp_path, content):
+    """A file with no rows (or nothing at all) returns no charts and never reaches run_all."""
+    csv = tmp_path / "NLP_empty.csv"
+    csv.write_text(content, encoding="utf-8")
+    ns = _visualize_chart_namespace(real_pd)
+    visualize_chart = _function("charts_util.py", "visualize_chart", ns)
+    out = visualize_chart(
+        "Excel", "", str(csv), str(tmp_path), [], ["Verb"], "Verbs", True, [], "verbs", "", ["Document"], [], "Verbs"
+    )
+    assert out == []
+    ns["run_all"].assert_not_called()
+    assert ns["IO_user_interface_util"].timed_alert.called == (content == "")
