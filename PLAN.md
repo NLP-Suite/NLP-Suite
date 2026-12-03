@@ -22,28 +22,34 @@ Decided by Cora on 1 Dec. Each piece is on a fork branch (`spike/1.6.50-*`) unti
 - **Menu items that cannot work** (#1671): done on `spike/1.6.50-menu-cleanup`, reminders on `spike/1.6.50-reminders`. Parsers & annotators changes what some choices run: after HW 5.
 - The 1.6.50 update is the first Git update (source checkouts) that keeps `config/` and `reminders/` (#1818): if Roberto updates his checkout, check `git stash list` afterwards.
 
-## 1.6.51, winter break
+## Scope of the next releases (Cora, 3 Dec)
 
-- **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown. Its release-check run needs a rerun after the `reminders.csv` fix.
-- **#1653:** long Windows paths (the zip under `AppData`, and the self-updater's `_update` folder).
+Releases can be large: the aim is to clear the backlog and have the suite in shape for next semester. What keeps a large release safe is the release checks (sweep compare, gallery, bundle gate, self-update) on the whole set, plus a CHANGELOG line for every output change. Work happens on `spike/1.6.51-backlog` (fork) and, for PRs already open, on their branches; nothing changing output merges before HW 5 (6 Dec).
+
+## 1.6.51, winter break: the backlog and next semester's defaults
+
+- **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown.
+- **PRs:** #1683 (gender lookup, fixed 3 Dec: the configured parser's NER, names coloured where tagged PERSON) and #1682 (spaCy CoNLL IDs) merge into it.
 - **Defaults:** coreference to Stanza, with the menu labels; the parser-config fallback to Stanza (4.1).
-- **PRs:** merge #1682 (spaCy CoNLL IDs); close #1683 and redesign the gender lookup (7).
-- **pandas 3, then folium 1 and ipython 9** (3.2), one per release, each checked with the sweep.
-
-## 1.6.52, small and safe (after 1.6.51)
-
-Picked to clear the backlog fast without touching analysis output; each its own branch and PR, release-checked together. Future-work section in brackets.
-
-- **Bugs:** GIS distance on a csv that is not geocoded (8.2); grey out the Google Earth styling options that do nothing, #1603 (4.1).
-- **Retest and close:** #1619, #1609, #1598 (8.1) on the 1.6.51 zip; close what is gone, ask for files where needed.
-- **Silent failures on user paths** (9): `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`: `pass`/`print` handlers on what a user runs become a messagebox with the reason. One file per PR, tests for each.
+- **Bugs:** GIS distance on a csv that is not geocoded (8.2); grey out the Google Earth styling options that do nothing, #1603 (4.1); #1653, long Windows paths.
+- **Silent failures on user paths** (9): `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
 - **Tests:** the multi-column chart regression test for `charts_util` (9).
-- **Faster opening, the last four GUIs** (5.1): what `DB_PCACE_data_analysis_main`, `DB_PCACE_data_validation_main`, `GIS_main` and `wordclouds_main` need to build their window, moved into light modules. Gallery must stay pixel-identical.
-- **TIPS** (4.2): the Java, CoreNLP, MALLET and Package description TIPS say "From source code only" where they tell users to install Java or Python; check the readability draft and merge what is right.
-- **Dead code:** a `vulture src/` pass (1), deleting only what a grep confirms is unreferenced, with the smoke and gallery checks.
-- **Release-check speed:** the `sweep` on/off input, if not already in 1.6.50.
+- **Faster opening, the last four GUIs** (5.1).
+- **TIPS** (4.2): "From source code" in the Java, CoreNLP, MALLET and Package description TIPS; the readability draft.
+- **Dead code:** a `vulture src/` pass (1).
+- **Models, low risk** (12.1): the "Legacy" group in the sentiment menu (6); GLiNER in place of the unimplemented zshot NER option (5).
+- **Retest and close:** #1619, #1609, #1598 (8.1) on the 1.6.51 candidate.
 
-Not in 1.6.52 (they change output or need a decision): defaults to Stanza (4.1, 1.6.51), pandas 3 / folium 1 / ipython 9 (3.2), PR #1682, the Google Earth removal (before June 2027), the NLP model swaps (12), the UI overhaul (6).
+## 1.6.52: dependencies and models
+
+- **pandas 3** (3.2): the deprecation warnings on 2.3 first, then the pin; then **folium 1** and **ipython 9**. Each its own commit, the sweep on the set.
+- **Models** (12.1): one configurable embedding model (2); fastcoref as the neural coreference default (4); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, the model ID in the output.
+- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1561 (passive DEPRELs), #1573, #1564, #1579 (CoNLL analyzer on Stanza and spaCy tables, after #1682).
+- **Performance** (5.2): profile one real corpus per heavy tool; fix the `iterrows` hot spots the profile shows.
+
+## 1.6.53 and on
+
+- **Python 3.14** (3.4) when gensim has wheels; the spec trim (2); the UI overhaul (6) as its own releases; SRL (12.1, 1) and CoreNLP no longer the default parser (12.1, 9).
 
 ## On the published 1.6.49, by a person on Windows
 
@@ -54,11 +60,8 @@ Nobody has used the app by hand on Windows since 1.6.42; CI covers the rest (swe
 
 Ask students who report update problems to send the update log to coralynn.yang@emory.edu.
 
-## Next, in this order
+## Also next
 
-1. **Python 3.14** (3.4): needed before 3.11's end of life (October 2027) and the only way Windows gets Tk 9; its blocker is gensim, which has no 3.14 wheels.
-2. **Trim the spec further** (2): it keeps spaCy, pandas and the rest for the language advisor, which since #1732 runs on `python-env`. Probe build first.
-3. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
-4. **Roberto's notes in the 2021–2024 backlog** (8.3, 101 issues): he keeps the few still wanted, the rest close.
-5. The updater's other limits: no resume, the GitHub API rate limit (11).
-6. **Later:** outdated NLP tools and models (12), each its own opt-in change checked with the sweep; tech debt (9: silent handlers on user paths first, then the chart regression test); the UI overhaul (6), as its own releases; the slow first open after unzipping (5.1).
+1. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
+2. **Roberto's notes in the 2021–2024 backlog** (8.3, 101 issues): he keeps the few still wanted, the rest close.
+3. The updater's other limits: no resume, the GitHub API rate limit (11); the slow first open after unzipping (5.1).

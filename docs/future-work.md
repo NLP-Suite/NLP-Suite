@@ -163,7 +163,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | PR | What | State |
 |---|---|---|
 | #1682 | spaCy CoNLL ID/HEAD sentence-level and 1-based | Correct (Stanza and CoreNLP already write 1-based, sentence-level, root 0, and no reader compensates for spaCy's old values). Conflicts only from the v1.6.40 ruff format. A shared structure: its own release, with "re-parse spaCy tables" in the CHANGELOG |
-| #1683 | Gender dictionary looks up only PERSON tokens | To close (decided 3 Dec): it calls `Stanford_CoreNLP_util.CoreNLP_annotate` whatever parser is configured (so the option needs Java), returns `''` with no message when no NER csv comes back, and once "Will" is a PERSON anywhere every "will" is tagged. Redesign: take the NER column of the configured parser's CoNLL table and tag only the tokens that are PERSON where they occur |
+| #1683 | Gender dictionary colours only first names NER tags PERSON | Fixed 3 Dec: the configured parser's NER, names coloured where tagged, the first name of each person, ties uncoloured, a csv of the names. Changes output: merge after HW 5, into 1.6.51 |
 
 ## 8. Open issues
 
