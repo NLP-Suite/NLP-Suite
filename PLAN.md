@@ -45,4 +45,4 @@ Ask students who report update problems to send the update log to coralynn.yang@
 3. **A GitHub Pages site** built from `docs/wiki/` in place of the wiki (search engines do not index wikis of repos this size): tell Roberto before switching.
 4. The backlog's enhancements and unlabelled notes (§11): keep the few still wanted, close the rest.
 5. The updater's other limits: no resume, the GitHub API rate limit (§15).
-6. **Later:** outdated NLP tools and models (§16), each its own opt-in change checked with the sweep; tech debt in §12's order (bare `except:` first) and the missing chart regression tests (§12.6); the UI overhaul (§7), as its own releases.
+6. **Later:** outdated NLP tools and models (§16), each its own opt-in change checked with the sweep; tech debt in §12's order (silent handlers on user paths first) and the missing chart regression tests (§12.6); the UI overhaul (§7), as its own releases.
