@@ -27,6 +27,22 @@ import IO_csv_util
 import IO_files_util
 
 
+# files a run skipped, with the reason; the GUI that ran it reports them once at the end (take_skipped)
+skipped_files = []
+
+
+def _skip(filename, reason):
+    print("The file " + str(filename) + " was skipped from processing: " + str(reason))
+    skipped_files.append((filename, reason))
+
+
+def take_skipped():
+    """The files skipped since the last call, [(file, reason)]; the list is emptied."""
+    out = list(skipped_files)
+    skipped_files.clear()
+    return out
+
+
 def backup_files(inputFilename, inputDir, scripName, fileType=".txt", configFileName=""):
     if inputFilename != "":
         temp_inputDir, tail = os.path.split(inputFilename)
@@ -45,28 +61,28 @@ def backup_files(inputFilename, inputDir, scripName, fileType=".txt", configFile
         return True
     inputDocs = IO_files_util.getFileList(inputFilename, inputDir, fileType, False, configFileName)
     nDocs = len(inputDocs)
-    docID = 0
-    for doc in inputDocs:
-        docID = docID + 1
-        head, tail = os.path.split(doc)
-        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)
+    failed = []
+    for docID, doc in enumerate(inputDocs, start=1):
+        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + os.path.basename(doc))
         try:
             shutil.copy(doc, backup_path + os.sep + os.path.split(doc)[1])
-        except Exception:
-            print(
-                "The file "
-                + doc
-                + " was skipped from processing. An unexpected error occurred when processing the file."
-            )
-            fileFound = False
-        fileFound = True
-    if nDocs != docID:
-        # IO_user_interface_util.timed_alert(GUI_util.window, 2000, 'Warning',
-        #                                    str(nDocs-docID) + ' could not be backed up. Check files and try again.)
-        mb.warning("Warning", str(nDocs - docID) + " could not be backed up. Check files and try again.")
+        except Exception as e:
+            print("   backup failed: " + str(e))
+            failed.append((doc, str(e) or type(e).__name__))
+    if failed:
+        # stop: the caller is about to modify these files, and they have no backup
+        mb.showwarning(
+            title="Backup failed",
+            message=str(len(failed))
+            + " of "
+            + str(nDocs)
+            + " file(s) could not be backed up, so nothing was changed:\n\n"
+            + "\n".join("   " + os.path.basename(d) + ": " + r for d, r in failed[:10])
+            + ("\n   ..." if len(failed) > 10 else "")
+            + "\n\nCheck that the input folder is not read-only and try again.",
+        )
         return False
-    else:
-        return True
+    return True
 
 
 def dateGreater(d1, d2):
@@ -411,33 +427,21 @@ def processFile(
     if "HYPERLINK" in filename:
         filename = IO_csv_util.undressFilenameForCSVHyperlink(filename)
     if len(filename) > 255:
-        print(
-            "The file "
-            + filename
-            + " was skipped from processing. The combined length of filename + path exceeds the maximum of 255 characters."
-        )
+        _skip(filename, "The combined length of filename + path exceeds the maximum of 255 characters.")
         return False, len(filename), "", "", "", "", ""
 
     if copy_var == 1:
         if hasFullPath:
             try:
                 shutil.copy(filename, outputPath + os.sep + os.path.split(filename)[1])
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
         elif fileFound == True:
             try:
                 shutil.copy(inputPath + os.sep + filename, outputPath + os.sep + filename)
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if move_var == 1:
@@ -445,43 +449,27 @@ def processFile(
             try:
                 shutil.move(filename, outputPath + os.sep + os.path.split(filename)[1])
                 fileFound = False
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
         elif fileFound == True:
             try:
                 shutil.move(inputPath + os.sep + filename, outputPath + os.sep + filename)
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if delete_var == 1:
         if hasFullPath:
             try:
                 os.unlink(filename)
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
         elif fileFound == True:
             try:
                 os.unlink(inputPath + os.sep + filename)
-            except Exception:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if split_var == 1:

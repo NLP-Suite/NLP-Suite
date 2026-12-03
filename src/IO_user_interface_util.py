@@ -254,3 +254,17 @@ def process_CoreNLP_error(window, CoreNLP_output, inputFilename, nDocs, filesErr
             ]
         )
     return errorFound, filesError, CoreNLP_output
+
+
+def report_not_produced(title, failed, limit=10):
+    """One warning listing the outputs a run could not make, [(what, reason)], and nothing if none.
+    Past `limit` items the list is cut and the rest counted; the console has them all."""
+    if not failed:
+        return
+    shown = "\n".join("   " + str(what) + ": " + str(reason) for what, reason in failed[:limit])
+    if len(failed) > limit:
+        shown += "\n   ... and " + str(len(failed) - limit) + " more (listed in the command line)"
+    mb.showwarning(
+        title=title,
+        message="These outputs could not be made; the rest of the run went on:\n\n" + shown,
+    )

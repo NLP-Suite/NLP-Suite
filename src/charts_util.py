@@ -4446,6 +4446,14 @@ def stacked_bar_from_csv(inputFilename, outputDir, group_col, segment_col, top_n
 
 
 def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
+    """Every chart that suits the csv's columns; the ones that could not be made are listed in one window."""
+    failed = []
+    result = _auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen, failed)
+    IO_user_interface_util.report_not_produced("Charts not made", failed)
+    return result
+
+
+def _auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen, failed):
     """Auto-generate charts from cross-complex or SVO query CSV results.
 
     Produces: bar charts, Sankey, sunburst, treemap, network graph,
@@ -4466,6 +4474,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
         df = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV for charting: {e}")
+        failed.append(("Charts (the csv could not be read)", e))
         return
 
     if df.empty:
@@ -4660,6 +4669,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                 filesToOpen.append(bar_file)
             except Exception as e:
                 print(f"  WARNING: Bar chart for {col}: {e}")
+                failed.append(("Bar chart for " + str(col), e))
 
     # ── 2. Sankey diagram: flow between merged S-V-O columns ─────────────
     if len(svo_cols) >= 2:
@@ -4695,6 +4705,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                 import traceback
 
                 print(f"  WARNING: Sankey chart failed: {e}")
+                failed.append(("Sankey chart", e))
                 traceback.print_exc()
 
     # ── 3. Sunburst & Treemap: hierarchical view of merged S-V-O ─────────
@@ -4729,6 +4740,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                     import traceback
 
                     print(f"  WARNING: Sunburst chart: {e}")
+                    failed.append(("Sunburst chart", e))
                     traceback.print_exc()
 
                 # Treemap — show all levels expanded
@@ -4749,6 +4761,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                     import traceback
 
                     print(f"  WARNING: Treemap chart: {e}")
+                    failed.append(("Treemap chart", e))
                     traceback.print_exc()
         else:
             print(f"  Sunburst/Treemap skipped: no rows after filtering on {svo_cols}")
@@ -5272,11 +5285,13 @@ network.on("click", function(params) {{
                         print("  Gephi_util not available - skipping .gexf export")
                     except Exception as ge:
                         print(f"  WARNING: Gephi .gexf export: {ge}")
+                        failed.append(("Gephi network file (.gexf)", ge))
 
         except Exception as e:
             import traceback
 
             print(f"  WARNING: Network graph: {e}")
+            failed.append(("Network graph", e))
             traceback.print_exc()
 
     # ── 5. Heatmap: cross-tabulation of first two role columns ────────────
@@ -5301,6 +5316,7 @@ network.on("click", function(params) {{
                     filesToOpen.append(heatmap_file)
         except Exception as e:
             print(f"  WARNING: Heatmap: {e}")
+            failed.append(("Heatmap", e))
 
     # ── 6. Word cloud: role colored (S=red, V=blue, O=green) ──────────────
     # Reproduces the logic from wordclouds_util.SVOWordCloud inline so we
@@ -5418,6 +5434,7 @@ network.on("click", function(params) {{
             import traceback
 
             print(f"  WARNING: {_svo_label} Word Cloud failed: {e}")
+            failed.append((str(_svo_label) + " word cloud", e))
             traceback.print_exc()
 
     # Fall back to plain word clouds if SVO word cloud was not produced
@@ -5462,6 +5479,7 @@ network.on("click", function(params) {{
                     filesToOpen.append(wc_file)
                 except Exception as e:
                     print(f"  WARNING: Word cloud for {col}: {e}")
+                    failed.append(("Word cloud for " + str(col), e))
         except ImportError:
             pass
 
@@ -5544,6 +5562,7 @@ network.on("click", function(params) {{
             print(f"  Note: Folium/geopy not available for map generation: {e}")
         except Exception as e:
             print(f"  WARNING: Proportional circle map: {e}")
+            failed.append(("Proportional circle map", e))
 
 
 def MALLET_heatmap(

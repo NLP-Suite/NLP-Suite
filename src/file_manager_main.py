@@ -505,6 +505,10 @@ def run():
     IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis end", "Finished running File manager at", True, "", True, startTime
     )
+    IO_user_interface_util.report_not_produced(
+        "Files skipped",
+        [(os.path.basename(str(f)), reason) for f, reason in file_filename_util.take_skipped()],
+    )
 
     if i > 0:
         if rename_var == 1:

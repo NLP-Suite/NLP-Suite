@@ -966,6 +966,42 @@ def openFile(window, inputFilename):
 
 # open a set of output files (csv, txt,...) stored as a list in filesToOpen []
 # filesToOpen is a single list []
+def _open_each(window, files):
+    """Open each output file; [(file, reason)] for those that could not be opened."""
+    failed = []
+    for file in files:
+        if file is None or file == "":
+            continue
+        # the length first: on Windows a path this long is not even found
+        if len(file) > 256:
+            failed.append((file, "its path is longer than the 256 characters Windows allows (" + str(len(file)) + ")"))
+            continue
+        if not os.path.isfile(file):
+            failed.append((file, "not found"))
+            continue
+        try:
+            if file.endswith(".kml"):
+                open_kmlFile(window, file)
+            else:
+                openFile(window, file)
+        except Exception as e:
+            failed.append((file, str(e) or type(e).__name__))
+    return failed
+
+
+def _report_unopened(failed):
+    """One warning listing the output files that could not be opened, and why; nothing if none."""
+    if not failed:
+        return
+    lines = "\n\n".join(os.path.basename(f) + ": " + reason + "\n   " + f for f, reason in failed)
+    mb.showwarning(
+        title="Output files not opened",
+        message="These output files could not be opened automatically:\n\n"
+        + lines
+        + "\n\nThey are listed with their folder: open them from there.",
+    )
+
+
 def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName="", filesToOpenSubset=[]):
     if filesToOpen == None:
         return
@@ -1123,10 +1159,7 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
                     if file.endswith(".kml"):
                         open_kmlFile(window, file)
                     elif file.endswith(".html") and "Folium" in file:
-                        try:
-                            openFile(window, file)
-                        except Exception:
-                            pass
+                        _report_unopened(_open_each(window, [file]))
         return
 
     if len(filesToOpen) == 1:
@@ -1153,28 +1186,8 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
         )
         if isinstance(filesToOpen[0], list):
             filesToOpen = filesToOpen[0]
-        for file in filesToOpen:
-            if not os.path.isfile(file):
-                print("The file could not be found by Windows:", file)
-                continue
-            if len(file) > 256:
-                print(
-                    "The file, with path, has length > then the 256 characters allowed by Windows: ",
-                    str(len(file)),
-                    file,
-                )
-                continue
-            if file == None or file == "":
-                continue
-            if os.path.isfile(file):
-                if file.endswith(".kml"):
-                    open_kmlFile(window, file)
-                else:
-                    try:
-                        openFile(window, file)
-                    except Exception:
-                        print()
-            # once printed empty array
+        _report_unopened(_open_each(window, filesToOpen))
+        # once printed empty array
         # if len(filesToOpen)>0:
         #     filesToOpen.clear()
 

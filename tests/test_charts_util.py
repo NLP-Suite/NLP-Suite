@@ -351,3 +351,28 @@ def test_visualize_chart_on_an_empty_table_charts_nothing(real_pd, tmp_path, con
     assert out == []
     ns["run_all"].assert_not_called()
     assert ns["IO_user_interface_util"].timed_alert.called == (content == "")
+
+
+# ---- charts that could not be made are reported, not only printed --------------------------------------------
+
+
+def test_every_chart_warning_is_also_reported():
+    """In _auto_chart_cross_complex each "WARNING: <chart>" printed to the console is followed by failed.append, so
+    the wrapper's window lists it; and the wrapper reports what was collected."""
+    src = open(
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "charts_util.py"),
+        encoding="utf-8",
+    ).read()
+    tree = ast.parse(src)
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    inner = funcs["_auto_chart_cross_complex"]
+    warned = appended = 0
+    for node in ast.walk(inner):
+        if isinstance(node, ast.ExceptHandler):
+            texts = [ast.unparse(s) for s in node.body]
+            if any("WARNING:" in t and t.startswith("print(") for t in texts):
+                warned += 1
+                appended += any(t.startswith("failed.append(") for t in texts)
+    assert warned >= 5
+    assert appended == warned
+    assert "report_not_produced" in ast.unparse(funcs["auto_chart_cross_complex"])
