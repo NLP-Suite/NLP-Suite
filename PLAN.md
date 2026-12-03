@@ -57,12 +57,13 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 
 ## 1.6.54 and on
 
-Order (Cora, 3 Dec): the analyses students would use most come before the UI overhaul. All five are Roberto's own requests.
+Order (Cora, 3 Dec): the analyses students would use most come before the UI overhaul. All five are Roberto's own requests. Target: 1.6.51 to 1.6.55 all released before classes start in mid-January 2027, one release about every week after HW 5; each still goes through the full release checks, and the character tools are checked by hand on a coded chapter before they ship.
 
 - **1.6.54, networks without Gephi:** an interactive network in the browser (pyvis or Plotly) for every tool that writes a Gephi file: SVO, co-occurrences, the knowledge graphs (#566). Same output files plus an HTML viewer, as folium did for maps; Gephi stays an option.
 - **1.6.54, characters:** character co-occurrence networks from NER and coreference, drawn with the viewer above (#1496); quote attribution, who says what, from quotation marks, coreference and speech verbs (#736). Check against a hand-coded chapter of the sample stories.
 - **1.6.55, a text classifier** (#946, #737): label some documents in a csv, train scikit-learn (TF-IDF + logistic regression; the configurable embeddings as an option), report cross-validated precision and recall, label the rest. Pairs with the course's LLM unit: hand labels, the classifier and the student's own chat model on the same documents.
 - **Deadlines in 2027:** Google Earth Pro out before June 2027 (4.1). Python 3.14 before fall 2027, since 3.11's support ends in October 2027 (3.4): build gensim from source on both runners in the spring, so there is time to replace it if that fails.
+- **Why RUN is disabled, said next to RUN** (6.2 #8–9), before January if time allows: the one piece of the overhaul that students hit on day one (14 GUIs open with a popup first). The rest of the overhaul waits.
 - **The UI overhaul** (6) as its own releases, after the above, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
 - **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).
 - **A documentation site in place of the wiki** (Cora, 3 Dec): Docusaurus on GitHub Pages under the NLP-Suite organization, built from the Markdown already in the repo: the 174 TIPS (one page per tool, searchable and linkable; the in-app TIPS PDFs keep being built from the same files) and the 15 `docs/wiki/` pages as Getting started. One source, so it replaces the wiki rather than adding a third copy; `publish-wiki.yml` becomes the site's build. Search engines do not index wikis of repos this size. Docusaurus to match the course site Roberto would run on his own GitHub (modelled on Emory's NLP Essentials site); check Astro Starlight when it starts. Tell Roberto before switching. Most of the work is checking that the 174 converted pages render.
