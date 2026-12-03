@@ -32,7 +32,6 @@ langdetect
 langid
 autocorrect
 pyspellchecker
-fuzzywuzzy[speedup]
 sacremoses
 sentencepiece
 wn

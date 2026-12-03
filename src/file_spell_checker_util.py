@@ -30,7 +30,6 @@ if not IO_libraries_util.install_all_Python_packages(
         "stanfordcorenlp",
         "pandas",
         "collections",
-        "fuzzywuzzy",
     ],
 ):
     sys.exit(0)
@@ -38,13 +37,11 @@ if not IO_libraries_util.install_all_Python_packages(
 import collections
 import csv
 import os
-import re
 import subprocess
 from tkinter import filedialog
 import tkinter.messagebox as mb
 
 from autocorrect import Speller
-from fuzzywuzzy import process
 from langdetect import detect_langs
 from langid.langid import LanguageIdentifier, model
 
@@ -312,7 +309,7 @@ def nltk_unusual_words(
 
 
 # check within subdirectory
-def check_for_typo_sub_dir(
+def check_for_typo_sub_dir(  # noqa: PLR0917 (the GUI's arguments)
     inputDir,
     outputDir,
     inputCsvDictionaryFile,
@@ -324,109 +321,40 @@ def check_for_typo_sub_dir(
     by_all_tokens_var,
     spelling_checker_var=False,
 ):
-    outputFileName_complete = IO_files_util.generate_output_file_name(
-        "", inputDir, outputDir, ".csv", "WordSimil", str(similarity_value), "Edit_dist_algo", "NERs", "Full-table"
+    """check_for_typo on the txt files of inputDir and all its subdirectories, compared together."""
+    return check_for_typo(
+        inputDir,
+        outputDir,
+        inputCsvDictionaryFile,
+        openOutputFiles,
+        chartPackage,
+        dataTransformation,
+        NERs,
+        similarity_value,
+        by_all_tokens_var,
+        subdirs=True,
     )
-    outputFileName_simple = IO_files_util.generate_output_file_name(
-        "", inputDir, outputDir, ".csv", "WordSimil", str(similarity_value), "Edit_dist_algo", "NERs", "Concise-table"
+
+
+def _typo_documents(inputDir, subdirs):
+    """The txt files to check: those of inputDir, or of inputDir and all its subdirectories."""
+    if not subdirs:
+        return IO_files_util.getFileList("", inputDir, fileType=".txt", silent=False, configFileName="")
+    return sorted(
+        os.path.join(root, name) for root, _, names in os.walk(inputDir) for name in names if name.endswith(".txt")
     )
-    filesToOpen = []
-    if inputDir == "":
-        return
-    subdir = [f.path for f in os.scandir(inputDir) if f.is_dir()]
-    if subdir == []:
-        mb.showwarning(
-            title="Check Subdir option",
-            message="There are no sub directories under the selected input directory\n\n"
-            + inputDir
-            + "\n\nPlease, uncheck your subdir option if you want to process this directory and try again.",
-        )
-    df_list = []
-    for dir in subdir:
-        dfs = check_for_typo(
-            inputDir,
-            outputDir,
-            inputCsvDictionaryFile,
-            openOutputFiles,
-            chartPackage,
-            dataTransformation,
-            NERs,
-            similarity_value,
-            by_all_tokens_var,
-        )
-        df_list.append(dfs)
-    if len(df_list) > 0:
-        df_complete_list = [df[0] for df in df_list]
-        df_simple_list = [df[1] for df in df_list]
-        df_complete = pd.concat(df_complete_list, ignore_index=True)
-        df_simple = pd.concat(df_simple_list, ignore_index=True)
-        df_simple.to_csv(outputFileName_simple, encoding="utf-8", index=False)
-        df_complete.to_csv(outputFileName_complete, encoding="utf-8", index=False)
-
-        filesToOpen.append(outputFileName_simple)
-        filesToOpen.append(outputFileName_complete)
-
-        outputFiles = charts_util.plot(
-            outputFileName_simple,
-            outputDir,
-            columns=["Typo?"],
-            title="Frequency of Potential Typos",
-            x_label="Typo",
-            file_label="Leven_spell",
-            group_by=None,
-        )
-        if outputFiles != None:
-            if isinstance(outputFiles, str):
-                filesToOpen.append(outputFiles)
-            else:
-                filesToOpen.extend(outputFiles)
-
-        if openOutputFiles == True:
-            IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
-            filesToOpen = []  # empty the list to avoid opening files twice
-
-    return filesToOpen
 
 
-# the check for typo function
-# check whether a single word is considered as typo within a list of words
-# design choice for this algorithm:
-#   if the word is shorter than user-supplied word length (default 4 characters):
-#       1 or more character mistake will be considered as typo should use 1 only for longer words
-#   else (the word is longer than or equal to user-supplied word length (default 4 characters):
-#       2 or more character mistake will be considered as typo; DEFAULT
-
-# checklist contains words with more than 1 time of appearance
-# similarity_value is the gaging_difference attribute
-
-# -------------------Angel-----------------End of fuzzywuzzy
+def _read_dictionary(csv_file):
+    """The correct words of a dictionary csv file: its first column, header excluded."""
+    with open(csv_file, encoding="utf-8-sig", errors="ignore", newline="") as f:
+        rows = list(csv.reader(f))
+    return {row[0].strip(): "" for row in rows[1:] if row and row[0].strip()}
 
 
-def check_word_similarity(input_word, checklist, similarity_value):  # similarity_value will be on a scale 1-100
-    # TODO see also pyslpellchecker https://pypi.org/project/pyspellchecker/ which is based on
-    #   Peter Norvig’s blog post on setting up a simple spell checking algorithm based on Levenshtein's edit distance
-    # Similarity is a true Levenshtein edit distance computed in string_similarity_util. It used to be
-    # fuzzywuzzy's fuzz.ratio, which silently degraded to difflib's Ratcliff/Obershelp matcher whenever the
-    # optional python-Levenshtein C library was absent -- so the score depended on the installation, and the
-    # comparison was case-sensitive ('COBB' vs 'Cobb' scored 25, and the same name was read as two).
-    match = string_similarity_util.best_match(input_word, checklist, similarity_value)
-    if match is None:
-        return False, "", ""
-    matched_word, matched_frequency, score, edit_distance = match
-    return True, matched_word, matched_frequency
-
-
-# -------------------Angel-----------------End of fuzzywuzzy
-
-
-# the main checking function, takes input:
-#   CoreNLPDirectory, inputDir, output_file_path
-# now checking for NER list ['CITY', 'LOCATION', 'PERSON']
-# output csv header list: ['NNPs', 'sentenceID', 'DocumentID', 'fileName', 'NamedEntity', 'potential_Typo']
-
-
-# using Levenshtein distance to check for typos
-def check_for_typo(
+# using Levenshtein distance to check for typos (#1521, #1519): every word, the named entities of the selected
+#   NER tags, or every word against a dictionary of correct words; see string_similarity_util.possible_typos
+def check_for_typo(  # noqa: PLR0917 (the GUI's arguments)
     inputDir,
     outputDir,
     inputCsvDictionaryFile,
@@ -436,206 +364,33 @@ def check_for_typo(
     NERs,
     similarity_value,
     by_all_tokens_var,
+    subdirs=False,
 ):
-
-    def find_similar_words(word, true_spellings, threshold=95):
-        exact_match = [w for w in true_spellings if w == word]
-        if exact_match:
-            return [(exact_match[0], 100)]
-        similar = process.extractBests(word, true_spellings, score_cutoff=threshold)
-        return similar
-
-    def preprocess_word_list(word_list, true_spellings):
-        processed_words = {}
-        for word in word_list:
-            if len(word) > 3 and word.isalpha():
-                lower_word = word.lower()
-                if lower_word in true_spellings:
-                    processed_words[word] = "Correct spell"
-                elif word[0].isupper():
-                    processed_words[word] = "Potential new spell"
-                else:
-                    processed_words[word] = "Unknown"
-        return processed_words
-
-    def check_spell(word, sentence, processed_words, speller, true_spellings):
-        similar_words = find_similar_words(word, true_spellings)
-        if similar_words and similar_words[0][1] == 100:
-            return word, "Correct spell", similar_words
-
-        if word in processed_words:
-            status = processed_words[word]
-            if status == "Unknown":
-                corrected = stable_correction(speller, word)
-                if corrected != word:
-                    return corrected, "Potential typo", similar_words
-                else:
-                    return word, "Not a spell", []
-            elif status == "Potential new spell":
-                return word, status, similar_words
-            else:
-                return word, status, []
-        else:
-            return word, "Not a spell", []
-
-    def find_unused_spells(true_spellings, words_in_book):
-        return true_spellings - set(words_in_book)
-
-    def find_potential_new_spells(documents, true_spellings):
-        potential_spells = set()
-        for document in documents:
-            for sentence in document[0]:
-                words = sentence.split()
-                for word in words:
-                    if word.isalpha() and len(word) > 3 and word not in true_spellings:
-                        if identify_potential_spell(sentence, word, true_spellings):
-                            potential_spells.add(word)
-        return potential_spells
-
-    def analyze_processed_words(processed_words, true_spellings):
-        correct_spells = set()
-        potential_new_spells = set()
-        potential_typos = set()
-
-        for word, status in processed_words.items():
-            if status == "Correct spell":
-                correct_spells.add(word)
-            elif status == "Potential new spell":
-                potential_new_spells.add(word)
-            elif status == "Unknown":
-                potential_typos.add(word)
-
-        unused_spells = true_spellings - set(word for word in correct_spells)
-
-        return correct_spells, potential_new_spells, potential_typos, unused_spells
-
-    def identify_potential_spell(sentence, word, true_spellings):
-        lower_sentence = sentence.lower()
-        lower_word = word.lower()
-
-        spell_patterns = [
-            r"\b" + re.escape(lower_word) + r"!",
-            r'"' + re.escape(lower_word) + r'"',
-            r"cast.*" + re.escape(lower_word),
-            r"spell.*" + re.escape(lower_word),
-            r"incantation.*" + re.escape(lower_word),
-            r"wand.*" + re.escape(lower_word),
-            r"shouted.*" + re.escape(lower_word),
-            r"yelled.*" + re.escape(lower_word),
-        ]
-
-        if any(re.search(pattern, lower_sentence) for pattern in spell_patterns):
-            return True
-
-        if lower_word in true_spellings:
-            return True
-
-        return False
-
-    def write_additional_analysis(
-        correct_spells,
-        potential_new_spells,
-        potential_typos,
-        unused_spells,
-        outputDir,
-        true_spellings,
-        word_occurrences,
-    ):
-        output_file = os.path.join(outputDir, "spell_analysis.csv")
-        with open(output_file, "w", newline="", encoding="utf-8") as csvfile:
-            csvwriter = csv.writer(csvfile)
-            csvwriter.writerow(
-                [
-                    "Category",
-                    "Spell in Dict",
-                    "Spell in Book",
-                    "Book ID",
-                    "Book File",
-                    "Sentence Number",
-                    "Sentence Content",
-                    "Status",
-                ]
-            )
-
-            def get_closest_true_spelling(word):
-                similar_words = process.extractOne(word, true_spellings)
-                if similar_words:
-                    return similar_words[0]
-                return word
-
-            for word in identified_words:
-                if word in true_spellings:
-                    category = "Correct Spell"
-                    status = "Exact match in dictionary"
-                else:
-                    category = "Potential New Spell"
-                    status = "Similar spell found"
-                true_spell = get_closest_true_spelling(word) if category != "Correct Spell" else word
-                occurrences = word_occurrences.get(word, [])
-                for filename, sentence_number, book_id, sentence_content in occurrences:
-                    csvwriter.writerow(
-                        [category, true_spell, word, book_id, filename, sentence_number, sentence_content, status]
-                    )
-
-            for spell in sorted(unused_spells):
-                csvwriter.writerow(["Unused Spell", spell, "", "", "", "", "", "Not found in text"])
-
-        return output_file
-
-    filesToOpen = []
-    all_header_rows_dict = []
-    ner_dict = {}
-    all_words_in_documents = set()
-    word_occurrences = {}  # Key: word, Value: list of (filename, sentence_number)
-    # The tool runs on whichever NLP package was selected in the NLP Suite setup, so the Stanford CoreNLP
-    # directory is demanded ONLY when CoreNLP is that package; Stanza/spaCy users are not sent off to
-    # install Java and CoreNLP for a tool that no longer needs them.
-    CoreNLPDir = ""
-    if config_aware_parser_util.requires_CoreNLP():
-        # check that the CoreNLPdir has been setup
-        CoreNLPDir, existing_software_config, errorFound = IO_libraries_util.external_software_install(
-            "file_spell_checker_util", "Stanford CoreNLP", "", silent=False, errorFound=False
-        )
-
-        if CoreNLPDir == None or CoreNLPDir == "":
-            return
-    if by_all_tokens_var or inputCsvDictionaryFile != "":
-        pass
-    elif NERs[0] == "*":
-        NERs = ["CITY", "LOCATION", "PERSON", "COUNTRY", "STATE_OR_PROVINCE", "ORGANIZATION"]
+    if inputCsvDictionaryFile:
+        mode, label = "dictionary", "dictionary"
+    elif by_all_tokens_var:
+        mode, label = "words", "header_rows"
     else:
-        pass
-    documents = []
-    folderID = 0
-    fileID = 0
-    # subfolder=[]#angel
-    # nFiles = nFolders = 0#angel
+        mode, label = "NER", "NERs"
 
-    # read dictionary file
-    if inputCsvDictionaryFile != "":
-        df = pd.read_csv(inputCsvDictionaryFile, encoding="utf-8", on_bad_lines="skip")
-        # only the first columns matters; any other column is ignored
-        true_spellings = df.iloc[:, 0]
-        # convert to a set of unique, distinct value
-        true_spellings = set(true_spellings)
+    dictionary = None
+    if mode == "dictionary":
+        dictionary = _read_dictionary(inputCsvDictionaryFile)
+        if not dictionary:
+            mb.showwarning(
+                title="Empty dictionary",
+                message="The dictionary file\n\n"
+                + inputCsvDictionaryFile
+                + "\n\nhas no words in its first column (the first row is read as a header).",
+            )
+            return []
 
-        # Check if there is repetition in the dictionary file
-
-        if len(true_spellings) != len(df):
-            print("There are repeated words in the dictionary file.")
-            return
-        else:
-            print("All words in the dictionary file are distinct.")
-        # print("Dictionary file read successfully. And it contains ", len(true_spellings), " words.")
-        # print(true_spellings)
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 3000, "Word similarity start", "Started running Word similarity at", True, "", True, "", True
-    )
-
-    # Warn BEFORE any parsing: CITY/COUNTRY/STATE_OR_PROVINCE exist only in CoreNLP's model, so under
-    # Stanza/spaCy they match nothing and the run would end with an empty output the user would read as
-    # 'no misspellings found'.
-    if not by_all_tokens_var and inputCsvDictionaryFile == "":
+    CoreNLPDir = ""
+    if mode == "NER":
+        if not NERs or NERs[0] == "*":
+            NERs = ["CITY", "LOCATION", "PERSON", "COUNTRY", "STATE_OR_PROVINCE", "ORGANIZATION"]
+        # CITY/COUNTRY/STATE_OR_PROVINCE exist only in CoreNLP's model: say so BEFORE parsing, or the run would end
+        # with an empty output the user would read as 'no misspellings found'
         unsupported = config_aware_parser_util.unsupported_NER_tags(NERs)
         if unsupported:
             package, _ = config_aware_parser_util.configured_package_language()
@@ -650,486 +405,161 @@ def check_for_typo(
                     "LOCATION, ORGANIZATION or PERSON instead, or select Stanford CoreNLP in the NLP Suite "
                     "setup, and try again.",
                 )
-                return
-            mb.showwarning(
-                title="NER tags not available",
-                message="The NER tag(s) " + ", ".join(unsupported) + " are only computed by Stanford "
-                "CoreNLP.\n\n" + package + ", the NLP package selected in the NLP Suite setup, uses a model "
-                "in which cities, states and countries are all a single LOCATION entity.\n\nThe run will "
-                "continue using the remaining tag(s): " + ", ".join(usable) + ".",
-            )
+                return []
+            if NERs != ["CITY", "LOCATION", "PERSON", "COUNTRY", "STATE_OR_PROVINCE", "ORGANIZATION"]:
+                mb.showwarning(
+                    title="NER tags not available",
+                    message="The NER tag(s) " + ", ".join(unsupported) + " are only computed by Stanford "
+                    "CoreNLP.\n\n" + package + ", the NLP package selected in the NLP Suite setup, uses a "
+                    "model in which cities, states and countries are all a single LOCATION entity.\n\nThe run "
+                    "will continue using the remaining tag(s): " + ", ".join(usable) + ".",
+                )
             NERs = usable
+        if config_aware_parser_util.requires_CoreNLP():
+            CoreNLPDir, _, _ = IO_libraries_util.external_software_install(
+                "file_spell_checker_util", "Stanford CoreNLP", "", silent=False, errorFound=False
+            )
+            if not CoreNLPDir:
+                return []
 
-    # The CoreNLP SERVER is a Java process, so it is started only when CoreNLP is the configured package.
-    # Stanza and spaCy run in-process and need nothing started or torn down.
+    files = _typo_documents(inputDir, subdirs)
+    if not files:
+        return []
+    startTime = IO_user_interface_util.timed_alert(
+        GUI_util.window, 3000, "Word similarity start", "Started running Word similarity at", True, "", True, "", True
+    )
+
+    # The CoreNLP SERVER is a Java process, started only for NER with CoreNLP the configured package
     p = None
-    if config_aware_parser_util.requires_CoreNLP():
-        # TODO which annotators is it using? We do not need all annotators! Sentence splitter and tokenizer (and NER)
-        p = subprocess.Popen(
-            [
-                IO_libraries_util.get_java_executable(),
-                "-mx" + str(5) + "g",
-                "-cp",
-                os.path.join(CoreNLPDir, "*"),
-                "edu.stanford.nlp.pipeline.StanfordCoreNLPServer",
-                "-timeout",
-                "999999",
-            ]
-        )
-        # wait until the server answers on its default port, not a fixed 5 s
-        if not IO_internet_util.wait_for_server(9000, process=p):
-            print("Stanford CoreNLP: the server did not answer on port 9000; trying anyway.")  # noqa: T201
+    NLP = None
+    if mode == "NER":
+        if config_aware_parser_util.requires_CoreNLP():
+            p = subprocess.Popen(
+                [
+                    IO_libraries_util.get_java_executable(),
+                    "-mx" + str(5) + "g",
+                    "-cp",
+                    os.path.join(CoreNLPDir, "*"),
+                    "edu.stanford.nlp.pipeline.StanfordCoreNLPServer",
+                    "-timeout",
+                    "999999",
+                ]
+            )
+            if not IO_internet_util.wait_for_server(9000, process=p):
+                print("Stanford CoreNLP: the server did not answer on port 9000; trying anyway.")  # noqa: T201
+        NLP = config_aware_parser_util.get_parser(CoreNLPDir)
 
-    print(
-        "Starting to run "
-        + config_aware_parser_util.configured_package_language()[0]
-        + " to prepare data for each folder and file."
-    )
-
-    # Built ONCE, outside the per-file loop. It used to be rebuilt for every file, which was merely
-    # wasteful for CoreNLP (an HTTP client) but would reload the whole Stanza/spaCy model per document.
-    NLP = config_aware_parser_util.get_parser(CoreNLPDir)
-
-    files = IO_files_util.getFileList("", inputDir, fileType="txt", silent=False, configFileName="")
-    nDocs = len(files)
-    if nDocs == 0:
-        return
-    fileID = 0
-    for filename in files:
-        # for folder, subs, files in os.walk(inputDir):
-        #     nFolders = len(subs) + 1
-        #     folderID += 1
-        #     print("\nProcessing folder " + str(folderID) + "/" + str(nFolders) + ": " + os.path.basename(
-        #         os.path.normpath(folder)))
-        #     fileID = 0
-        book_id = 0
-        # for filename in files:
-        book_id += 1
-        fileID += 1
-        if not filename.endswith(".txt"):
-            continue
-        # print("  Processing file " + str(fileID) + "/" + str(len(files)) + ": " + filename)
-        print("Processing file " + str(fileID) + "/" + str(len(files)) + ": " + filename)
-        # dir_path = os.path.join(folder, filename)
-        dir_path = os.path.join(inputDir, filename)
-        with open(dir_path, encoding="utf-8", errors="ignore") as src:
-            text = src.read().replace("\n", " ")
-            text = text.replace("%", "percent")
-
-        sentences = sentence_split_stanza_text(stanzaPipeLine(text))
-        documents.append([sentences, filename, dir_path])
-
-        for sentence_number, sentence in enumerate(sentences):
-            words = re.findall(r"\b\w+\b", sentence)
-            for word in words:
-                if word.isalpha() and len(word) > 3:
-                    lower_word = word
-                    all_words_in_documents.add(lower_word)
-                    if lower_word not in word_occurrences:
-                        word_occurrences[lower_word] = []
-                    word_occurrences[lower_word].append((filename, sentence_number + 1, book_id, sentence))
-    identified_words = set()
-    print("~~~all_words_in_documents: ", all_words_in_documents)
-    print(true_spellings)
-    for word in all_words_in_documents:
-        if word in true_spellings:
-            identified_words.add(word)
-        else:
-            similar_words = find_similar_words(word, true_spellings)
-            if similar_words:
-                identified_words.add(word)
-    print("~~~identified_words: ", identified_words)
-    # IO_util.timed_alert(GUI_util.window, 5000, 'Word similarity', 'Finished preparing data...\n\nProcessed '+str(folderID)+' subfolders and '+str(fileID)+' files.\n\nNow running Stanford CoreNLP to get NER values on every file processed... PLEASE, be patient. This may take a while...')
-    if by_all_tokens_var:
-        # TODO header_rows ends up including filename as well; must only include the words in the documents
-        # processed_word_list = []
-        # header_rowID=0
-        # processed_wordID=0
-        # for document_number, document in enumerate(documents):
-        #     for sentence_number, sentence in enumerate(document[0]):
-        #         for word in NLP.word_tokenize(sentence):
-        #             if (len(word) > 3) and (word not in processed_word_list) and (word.isalpha()):
-        #                 processed_wordID = processed_wordID + 1
-        #                 speller = SpellChecker()
-        #                 respelled_word = stable_correction(speller, word)
-        #                 # print("      Processing DISTINCT word " + str(processed_wordID) + "/" + str(
-        #                 #     len(distinct_word_list)) + ": " + word)
-        #                 if respelled_word != word:
-        #                     header_rows = [[word, respelled_word, sentence_number + 1, document_number + 1, sentence, document[1],
-        #                                     IO_csv_util.dressFilenameForCSVHyperlink(document[2]), '']]
-        #                     # value_tuple = check_word_similarity(word, checker_against, similarity_value)  # Angel
-        #                     # value_tuple = check_word_similarity(word, header_rows, similarity_value)  # Angel
-        #                     # if value_tuple[0]:  # a close match been found
-        #                     #     header_row.append(value_tuple[1])  # returned similar word from check_edit_list
-        #                     #     header_row.append(
-        #                     #         value_tuple[2])  # returned similar word frequency from check_edit_list
-        #                     #     header_row.append('Typo?')
-        #                     #     header_row_list_final.append(header_row)
-        #                     distinct_word_list.append(word)
-
-        header_rows = [
-            [
-                token,
-                sentence_number + 1,
-                document_number + 1,
-                sentence,
-                document[1],
-                IO_csv_util.dressFilenameForCSVHyperlink(document[2]),
-                "",
-            ]
-            for document_number, document in enumerate(documents)
-            for sentence_number, sentence in enumerate(document[0])
-            for token in NLP.word_tokenize(sentence)
-        ]  # document[1]: filename, document[0]:sentences
-        temp = [elmt[0] for elmt in header_rows]  # list of all tokens
-        all_header_rows_dict = [(item, count) for item, count in collections.Counter(temp).items() if count > 1]
-        header_row_list_to_check = header_rows
-
-    else:
-        print("Running NER on each file...")
-        print("documents: ", documents)
-
-        NER = [
-            [
-                ners[0],
-                sentence_number + 1,
-                document_number + 1,
-                sentence,
-                document[1],
-                IO_csv_util.dressFilenameForCSVHyperlink(document[2]),
-                ners[1],
-            ]
-            for document_number, document in enumerate(documents)
-            for sentence_number, sentence in enumerate(document[0])
-            for ners in NLP.ner(sentence)
-            if ners[1] in NERs
-        ]
-        ner_dict = {}
-        for each_ner in NERs:
-            temp = [
-                elmt[0] for elmt in NER if elmt[-1] == each_ner
-            ]  # list of all tokens that belong to specified NER categories
-            ner_dict[each_ner] = [(item, count) for item, count in collections.Counter(temp).items() if count > 1]
-        # Testing why NRE is empty
-        # print("NER: ", NER)
-        # print("Sample document:", documents[0] if documents else "Documents is empty")
-        # test_sentence = documents[0][0][0] if documents and documents[0] and documents[0][0] else "This is a test sentence with John Doe and New York."
-        # print("NER test:", NLP.ner(test_sentence))
-        # NER = []
-        # for document_number, document in enumerate(documents):
-        #     for sentence_number, sentence in enumerate(document[0]):
-        #         ners = NLP.ner(sentence)
-        #         print(f"Sentence {sentence_number}: {sentence}")
-        #         print(f"NERs found: {ners}")
-        #         for ner in ners:
-        #             if ner[1] in NERs:
-        #                 NER.append([ner[0], sentence_number + 1, document_number + 1, sentence, document[1],
-        #                             IO_csv_util.dressFilenameForCSVHyperlink(document[2]), ner[1]])
-        #
-        # print("Final NER:", NER)
-        # End of test
-        header_row_list_to_check = NER
-        # word_list = [elmt[0] for elmt in header_row_list_to_check]
-        word_list = []
-        for document in documents:
-            for sentence in document[0]:
-                ners = NLP.ner(sentence)
-
-                for token, entity_type in ners:
-                    word_list.append(token)
-
-        word_list = list(set(word_list))
-        processed_words = preprocess_word_list(word_list, true_spellings)
-        print("Now word_list: ", word_list)
-        unused_spells = find_unused_spells(true_spellings, set(word_list))
-        potential_new_spells = find_potential_new_spells(documents, true_spellings)
-
-    # word_list contains all the first element - token - of each row, i.e., a list of all words
-    word_list = [elmt[0] for elmt in header_row_list_to_check]
-    distinct_word_list = set(word_list)
-    word_freq_dict = dict(collections.Counter(word_list))
-    # convert word_list to set to obtain a list of DISTINCT words
-    # for each element in list_to_check, it is in this format:
-    # word, NamedEntity, sentenceID, documentID, fileName
-
-    print(
-        "Finished running Stanford CoreNLP to prepare data for folder "
-        + str(folderID)
-        + " and "
-        + str(fileID)
-        + " files."
-    )
-    print(
-        "   Processed "
-        + str(len(header_row_list_to_check))
-        + " words and "
-        + str(len(distinct_word_list))
-        + " DISTINCT words. Now computing spelling and word differences for DISTINCT words..."
-    )
-    # IO_util.timed_alert(GUI_util.window, 5000, 'Word similarity', 'Finished running Stanford CoreNLP...\n\nProcessed '+str(len(list_to_check))+' words.\n\nNow computing word differences... PLEASE, be patient. This may take a while...')
-    # These headers reflect the items returned from the processing above
-    # THEIR ORDER CANNOT BE CHANGED, UNLESS ABOVE ORDER OF PROCESSING IS ALSO CHANGED
-    # These headers are then used selectively for the output (see headers2)
-    headers1 = [
-        "Words",
-        "Word frequency in document",
-        "Sentence ID",
-        "Document ID",
-        "Sentence",
-        "Document",
-        "Document path",
-        "Named Entity (NER)",
-        "Similar word in directory",
-        "Similar-word frequency in directory",
-        "Typo?",
-        "Corrected Word",
-        "Spell Status",
-        "Similar Words in Dictionary",
-    ]
-    # Angel: header_row_list_to_check are list of all rows with token and meta-data information
-    header_row_list_final = []  # Angel: header_row_list_final are list of all rows that appear in final output
-    processed_word_list = []  # keeps track of words processed before
-    if by_all_tokens_var:
-        # headers 2 rearranges the headers but must have the same values
-        headers2 = [
-            "Words",
-            "Word frequency in document",
-            "Similar word in directory",
-            "Similar-word frequency in directory",
-            "Typo?",
-            "Number of documents processed",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-            "Document path",
-            "Processed directory",
-            "Corrected Word",
-            "Spell Status",
-            "Similar Words in Dictionary",
-        ]
-        headers2.extend(["Corrected Word", "Spell Status"])
-        header_rowID = 0
-        processed_wordID = 0
-        # Built ONCE, before the loop. It used to be built at the point of the respelled_word call BELOW the
-        # check_spell() call that already needs it, which made 'speller' a local read before assignment:
-        # the first word longer than 3 characters raised UnboundLocalError and the run died.
-        speller = SpellChecker()
-        word_index = headers1.index("Words")
-        sentence_index = headers1.index("Sentence")
-        document_index = headers1.index("Document")
-        for header_row in header_row_list_to_check:
-            header_rowID += 1
-            word = header_row[word_index]
-            sentence = header_row[sentence_index]
-            document = header_row[document_index]
-            header_row.insert(1, word_freq_dict.get(word))
-            checker_against = all_header_rows_dict
-            if (len(word) > 3) and (word not in processed_word_list) and (word.isalpha()):
-                processed_wordID = processed_wordID + 1
-                corrected_word, spell_status, similar_words = check_spell(
-                    word, sentence, processed_words, speller, true_spellings
-                )
-                header_row.append(corrected_word)
-                header_row.append(spell_status)
-                speller = SpellChecker()
-                respelled_word = stable_correction(speller, word)
-                # print("      Processing DISTINCT word " + str(processed_wordID) + "/" + str(len(distinct_word_list)) + " Row " + str(header_rowID) + "/" + str(len(header_row_list_to_check)) + ":" + word)
-                print(
-                    "      Processing DISTINCT word "
-                    + str(processed_wordID)
-                    + "/"
-                    + str(len(distinct_word_list))
-                    + ": "
-                    + word
-                )
-                # else:
-                #    respelled_word = word
-                if similar_words:
-                    header_row.append(", ".join([f"{w}({s})" for w, s in similar_words]))
+    # every occurrence: (word or entity, NER tag or '', sentence ID, sentence, document ID, document path)
+    occurrences = []
+    try:
+        for documentID, path in enumerate(files, start=1):
+            print("Processing file " + str(documentID) + "/" + str(len(files)) + " " + os.path.basename(path))  # noqa: T201
+            with open(path, encoding="utf-8", errors="ignore") as f:
+                text = f.read().replace("\n", " ").replace("%", "percent").replace("\u00ad", "")
+            for sentenceID, sentence in enumerate(sentence_split_stanza_text(stanzaPipeLine(text)), start=1):
+                if mode == "NER":
+                    for entity, tag in string_similarity_util.merge_entities(NLP.ner(sentence)):
+                        entity = string_similarity_util.strip_possessive(entity)  # 'Tyler's' is 'Tyler'
+                        if tag in NERs and len(entity) > 1:
+                            occurrences.append((entity, tag, sentenceID, sentence, documentID, path))
                 else:
-                    header_row.append("")
-                if respelled_word != word:
-                    # should check edit distance only if the word is misspelled
-                    # value_tuple = check_edit_dist(word, checker_against, similarity_value)
-                    value_tuple = check_word_similarity(word, checker_against, similarity_value)  # Angel
-                    # else:
-                    #    value_tuple=[False, '', '']
-                    if value_tuple[0]:  # a close match been found
-                        header_row.append(value_tuple[1])  # returned similar word from check_edit_list
-                        header_row.append(value_tuple[2])  # returned similar word frequency from check_edit_list
-                        header_row.append("Typo?")
-                        header_row_list_final.append(header_row)
-                # else:
-                # header_row.append('')
-                # header_row.append('')
-                # header_row.append('')
-                if spell_status in ["Potential typo", "Potential new spell"]:
-                    value_tuple = check_word_similarity(word, checker_against, similarity_value)
-                    if value_tuple[0]:  # a close match been found
-                        header_row.append(value_tuple[1:])  # returned similar word from check_edit_list
-                        # header_row.append(value_tuple[2])  # returned similar word frequency from check_edit_list
-                        header_row.append("Typo?")
-                        header_row_list_final.append(header_row)
-            # print("      Processing word " + str(header_rowID) + "/" + str(len(header_row_list_to_check)) + ":" + word)
-            if word not in processed_word_list:
-                processed_word_list.append(word)
+                    for word in string_similarity_util.typo_words(sentence):
+                        if len(word) > 3:
+                            occurrences.append((word, "", sentenceID, sentence, documentID, path))
+    finally:
+        if NLP is not None:
+            NLP.close()
+        if p is not None:
+            p.kill()
 
-    # Processing by NER tag
-    else:
-        # headers 2 rearranges the headers but must have the same values
-        # it includes the NER tag
-        headers2 = [
-            "Words",
-            "Named Entity (NER)",
-            "Word frequency in document",
-            "Similar word in directory",
-            "Similar-word frequency in directory",
-            "Typo?",
-            "Number of documents processed",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-            "Document path",
-            "Processed directory",
-            "Corrected Word",
-            "Spell Status",
-            "Similar Words in Dictionary",
-        ]
-        for header_row in header_row_list_to_check:
-            word = header_row[0]
-            speller = SpellChecker()  # Angel
-            respelled_word = stable_correction(speller, word)  # Angel
-            if word not in processed_word_list and respelled_word != word:  # Angel
-                header_row.insert(1, word_freq_dict.get(word))
-                # [('word', Count:int)]
-                for each_ner in NERs:
-                    if header_row[-1] == each_ner:
-                        checker_against = ner_dict.get(each_ner)
-                        # value_tuple = check_edit_dist(word[0], checker_against, similarity_value)
-                        value_tuple = check_word_similarity(word[0], checker_against, similarity_value)  # Angel
-                        if value_tuple[0]:
-                            header_row.append(value_tuple[1])  # returned similar word from check_edit_list
-                            header_row.append(value_tuple[2])  # returned similar word frequency from check_edit_list
-                            header_row.append("Typo?")
-                            header_row_list_final.append(header_row)  # Angel
-                    # else:#Angel
-                    #    header_row.append('')#Angel
-                    #    header_row.append('')#Angel
-                    #    header_row.append('')#Angel
-                processed_word_list.append(word)  # Angel
-    correct_spells, potential_new_spells, potential_typos, unused_spells = analyze_processed_words(
-        processed_words, true_spellings
-    )
-    analysis_file = write_additional_analysis(
-        correct_spells,
-        potential_new_spells,
-        potential_typos,
-        unused_spells,
+    # the words compared with one another: each NER tag's entities apart; all words together
+    groups = collections.defaultdict(collections.Counter)
+    for word, tag, *_ in occurrences:
+        groups[tag][word] += 1
+    skip = set()
+    if mode != "NER":  # words an English spelling dictionary knows are not typos (names are not in it)
+        words = list(groups[""])
+        known = SpellChecker().known([w.lower() for w in words])
+        skip = {w for w in words if w.lower() in known}
+    typos = {
+        tag: string_similarity_util.possible_typos(counts, similarity_value, reference=dictionary, skip=skip)
+        for tag, counts in groups.items()
+    }
+
+    similar_label = "Similar word in dictionary" if mode == "dictionary" else "Similar word in directory"
+    rows = []
+    for word, tag, sentenceID, sentence, documentID, path in occurrences:
+        match = typos[tag].get(word)
+        if match is None:
+            continue
+        similar, similar_frequency, score, distance = match
+        row = {"Words": word}
+        if mode == "NER":
+            row["Named Entity (NER)"] = tag
+        row.update(
+            {
+                "Word frequency in directory": groups[tag][word],
+                similar_label: similar,
+                "Similar-word frequency in directory": groups[tag].get(similar, 0),
+                "Similarity": score,
+                "Edit distance": distance,
+                "Sentence ID": sentenceID,
+                "Sentence": sentence,
+                "Document ID": documentID,
+                "Document": IO_csv_util.dressFilenameForCSVHyperlink(path),
+                "Processed directory": IO_csv_util.dressFilenameForCSVHyperlink(os.path.dirname(path)),
+            }
+        )
+        rows.append(row)
+    if not rows:
+        mb.showinfo(
+            title="No possible typos",
+            message="No "
+            + ("named entity" if mode == "NER" else "word")
+            + " in the "
+            + str(len(files))
+            + " documents is similar enough (similarity "
+            + str(similarity_value)
+            + " or more) to "
+            + ("a word of the dictionary." if mode == "dictionary" else "a more frequent one to look like its typo."),
+        )
+        return []
+
+    def output_name(table):
+        return IO_files_util.generate_output_file_name(
+            "", inputDir, outputDir, ".csv", "WordSimil", str(similarity_value), "Edit_dist_algo", label, table
+        )
+
+    df_complete = pd.DataFrame(rows)  # every occurrence
+    df_simple = df_complete.drop_duplicates(subset=["Words", "Document ID"], keep="first")  # once per document
+    outputFileName_complete, outputFileName_simple = output_name("Full-table"), output_name("Concise-table")
+    df_simple.to_csv(outputFileName_simple, encoding="utf-8", index=False)
+    df_complete.to_csv(outputFileName_complete, encoding="utf-8", index=False)
+    filesToOpen = [outputFileName_simple, outputFileName_complete]
+
+    outputFiles = charts_util.plot(
+        outputFileName_complete,
         outputDir,
-        true_spellings,
-        word_occurrences,
+        columns=["Words"],
+        title="Frequency of Possible Typos",
+        x_label="Possible typo",
+        file_label="Leven_spell",
+        group_by=None,
+        package=chartPackage,
     )
-    filesToOpen.append(analysis_file)
-    # df = pd.DataFrame(header_row_list_to_check, columns=headers1)
-    df = pd.DataFrame(header_row_list_final, columns=headers1)
-    df["Number of documents processed"] = None  # Add this line to initialize the column
-    for index, row in df.iterrows():
-        if row["Similar-word frequency in directory"] != None:
-            tmp = df[df["Words"] == row["Similar word in directory"]]
-            df.loc[index, "Number of documents processed"] = tmp.Document.nunique()  # count number of distinct elements
-    df["Processed directory"] = IO_csv_util.dressFilenameForCSVHyperlink(inputDir)
-    df = df[headers2]
-
-    # complete includes all repeats
-    df_complete = df[headers2]
-
-    # simple excludes all repeats
-    df_simple = df.drop_duplicates(subset=["Words", "Document ID"], keep="last")
-
-    if by_all_tokens_var:
-        outputFileName_complete = IO_files_util.generate_output_file_name(
-            "",
-            inputDir,
-            outputDir,
-            ".csv",
-            "WordSimil",
-            str(similarity_value),
-            "Edit_dist_algo",
-            "header_rows",
-            "Full-table",
-        )
-        outputFileName_simple = IO_files_util.generate_output_file_name(
-            "",
-            inputDir,
-            outputDir,
-            ".csv",
-            "WordSimil",
-            str(similarity_value),
-            "Edit_dist_algo",
-            "header_rows",
-            "Concise-table",
-        )
-    else:
-        outputFileName_complete = IO_files_util.generate_output_file_name(
-            "", inputDir, outputDir, ".csv", "WordSimil", str(similarity_value), "Edit_dist_algo", "NERs", "Full-table"
-        )
-        outputFileName_simple = IO_files_util.generate_output_file_name(
-            "",
-            inputDir,
-            outputDir,
-            ".csv",
-            "WordSimil",
-            str(similarity_value),
-            "Edit_dist_algo",
-            "NERs",
-            "Concise-table",
-        )
-    if len(df_simple) > 0 and len(df_complete) > 0:
-        df_simple.to_csv(outputFileName_simple, encoding="utf-8", index=False)
-        df_complete.to_csv(outputFileName_complete, encoding="utf-8", index=False)
-        filesToOpen.append(outputFileName_simple)
-        filesToOpen.append(outputFileName_complete)
-
-        filesToOpen.append(outputFileName_simple)
-        filesToOpen.append(outputFileName_complete)
-
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            3000,
-            "Word similarity end",
-            "Finished running Word similarity at",
-            True,
-            "",
-            True,
-            startTime,
-            True,
-        )
-
-        outputFiles = charts_util.plot(
-            outputFileName_simple,
-            outputDir,
-            columns=["Typo?"],
-            title="Frequency of Potential Typos",
-            x_label="Typo",
-            file_label="Leven_spell",
-            group_by=None,
-        )
-        if outputFiles != None:
-            if isinstance(outputFiles, str):
-                filesToOpen.append(outputFiles)
-            else:
-                filesToOpen.extend(outputFiles)
-
-    if openOutputFiles == True:
-        IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
-        filesToOpen = []  # empty the list to avoid opening files twice
-
-    NLP.close()
-    if p is not None:  # only CoreNLP starts a Java server; there is nothing to kill for Stanza/spaCy
-        p.kill()
-
+    if outputFiles:
+        filesToOpen.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
+    IO_user_interface_util.timed_alert(
+        GUI_util.window,
+        3000,
+        "Word similarity end",
+        "Finished running Word similarity at",
+        True,
+        "",
+        True,
+        startTime,
+        True,
+    )
     return filesToOpen
 
 

@@ -93,7 +93,6 @@ def fsc():
         "stanza",
         "textblob",
         "autocorrect",
-        "fuzzywuzzy",
         "langdetect",
         "langid",
         "langid.langid",

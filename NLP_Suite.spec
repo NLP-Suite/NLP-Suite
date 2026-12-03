@@ -82,7 +82,7 @@ a = Analysis(
         'sklearn', 'gensim', 'bertopic', 'umap', 'hdbscan', 'pyLDAvis', 'fastcoref',
         'nltk',      # nltk downloads its data at runtime, in the tools
         'textblob', 'textstat', 'pyphen', 'nrclex', 'langdetect', 'langid', 'spacy_langdetect', 'spacytextblob',
-        'autocorrect', 'spellchecker', 'fuzzywuzzy', 'wn', 'emoji',
+        'autocorrect', 'spellchecker', 'wn', 'emoji',
         'seaborn', 'wordcloud', 'folium', 'geopy', 'simplekml', 'kaleido',
         'pdfminer', 'pypdf', 'docx', 'striprtf', 'pycorenlp', 'stanfordcorenlp',
         'IPython', 'jedi', 'parso', 'ipywidgets', 'h5py',

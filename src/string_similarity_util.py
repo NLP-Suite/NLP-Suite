@@ -23,6 +23,21 @@ substitutions are weighted 2 (an insert plus a delete), and the score is
 and monotone in the length of the strings being compared.
 """
 
+import re
+
+_WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+
+
+def strip_possessive(word):
+    """'Tyler's' and 'Tyler’s' to 'Tyler': a possessive is the same name, not a variant of it."""
+    return re.sub(r"['’]s$", "", word)
+
+
+def typo_words(text):
+    """The words of a text for the spell checker: letters only, contractions whole ("weren't"), possessives
+    stripped ("Rowling's" to "Rowling"), soft hyphens (typesetting, invisible) removed."""
+    return [strip_possessive(w) for w in _WORD.findall(text.replace("\u00ad", ""))]
+
 
 def levenshtein_distance(s1, s2):
     """Unit-cost Levenshtein edit distance: the number of single-character edits between s1 and s2."""
@@ -122,3 +137,53 @@ def best_match(word, candidates, threshold):
         if best is None or score > best[2]:
             best = (cand_word, cand_freq, score, levenshtein_distance(_normalize(word), _normalize(cand_word)))
     return best
+
+
+def _could_reach(word, candidate, threshold):
+    """False when the lengths alone keep the ratio below threshold: the weighted distance is at least the length
+    difference, so (total - difference) / total must reach threshold. Saves the edit-distance computation."""
+    total = len(word) + len(candidate)
+    return total and (total - abs(len(word) - len(candidate))) / total * 100 >= threshold
+
+
+def possible_typos(word_counts, threshold, *, reference=None, skip=frozenset()):
+    """The words of word_counts ({word: frequency}) that look like a misspelling, for the spell checker's
+    edit-distance option (#1521, #1519): {word: (closest word, its frequency, similarity, edit distance)}.
+
+    Without reference, a word is a possible typo of a MORE frequent word of the same counts (seen at least twice)
+    at similarity >= threshold: 'Flemming' (once) of 'Fleming' (9 times), 'COBB' of 'Cobb'. The frequent form is
+    the norm the rare one departs from, so it is never reported itself. With reference (a dictionary of correct
+    words, {word: frequency or ''}), a word not in it, in any case, is a possible typo of its closest entry.
+    Words in skip (e.g. words an English spelling dictionary knows) are not checked."""
+    if reference is not None:
+        correct = {w.lower() for w in reference}
+        candidates = list(reference.items())
+    else:
+        correct = set()
+        candidates = sorted(((w, n) for w, n in word_counts.items() if n >= 2), key=lambda wn: (-wn[1], wn[0]))
+    found = {}
+    for word, count in word_counts.items():
+        if word in skip or word.lower() in correct:
+            continue
+        pool = [
+            (w, n) for w, n in candidates if (reference is not None or n > count) and _could_reach(word, w, threshold)
+        ]
+        match = best_match(word, pool, threshold)
+        if match is not None:
+            found[word] = match
+    return found
+
+
+def merge_entities(pairs):
+    """[(token, NER tag)] as the parsers return them, one per token ('O' outside entities), to one
+    (entity, tag) per run of consecutive tokens with the same tag: 'Rebecca', 'Pepper', 'Sinkler' (PERSON) to
+    'Rebecca Pepper Sinkler'."""
+    entities = []
+    previous = "O"
+    for token, tag in pairs:
+        if tag != "O" and tag == previous:
+            entities[-1] = (entities[-1][0] + " " + token, tag)
+        elif tag != "O":
+            entities.append((token, tag))
+        previous = tag
+    return entities

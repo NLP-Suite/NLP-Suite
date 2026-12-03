@@ -184,7 +184,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 Every student bug report from those years was closed as stale on 2–3 Dec, with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Roberto's own notes (`Emory-NLP`) were triaged by Claude on 3 Dec; #311, #1324, #1527 (done) and #1513 (Stanza's behaviour) were closed. 103 remain, sorted by what to do with each.
 
 **1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
-- File spell checker: NER option crashes (#1521); csv dictionary to retest (#1519); colloquial gerunds (tellin') flagged as typos (#1523).
+- File spell checker: colloquial gerunds (tellin') flagged as typos (#1523).
 - Gender annotator: dictionary and Social Security results never charted (#995).
 - Knowledge base: the Databases widget for Wikipedia/Wikidata was never implemented (#831).
 

@@ -8,7 +8,7 @@ import IO_libraries_util
 
 if (
     IO_libraries_util.install_all_Python_packages(
-        GUI_util.window, "annotator_YAGO_util.py", ["os", "re", "pandas", "string", "requests", "stanza", "fuzzywuzzy"]
+        GUI_util.window, "annotator_YAGO_util.py", ["os", "re", "pandas", "string", "requests", "stanza"]
     )
     == False
 ):

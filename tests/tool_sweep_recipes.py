@@ -711,6 +711,39 @@ add(
         call="run_similarity_command",
         set=dict(spelling_checker_var=1, checker_value_var="*", bydictionary_value_var=0, byNER_value_var=0),
     ),
+    # the edit-distance (Levenshtein) checker: possible typos among the named entities, all words, or against a
+    #   dictionary (#1521, #1519)
+    R(
+        "spell_checker_edit_distance_NER",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(
+            spelling_checker_var=0,
+            by_all_words_var=0,
+            bydictionary_value_var=0,
+            byNER_value_var=1,
+            NER_list=["PERSON", "ORGANIZATION"],
+            similarity_value_var=80,
+        ),
+    ),
+    R(
+        "spell_checker_edit_distance_words",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(spelling_checker_var=0, by_all_words_var=1, bydictionary_value_var=0, byNER_value_var=0),
+    ),
+    R(
+        "spell_checker_edit_distance_dictionary",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(
+            spelling_checker_var=0,
+            by_all_words_var=0,
+            bydictionary_value_var=1,
+            selectedCsvFile_var="{lib}/namesGender/NLTK.csv",
+            byNER_value_var=0,
+        ),
+    ),
     R(
         "sample_corpus_by_keyword",
         "sample_corpus_main",

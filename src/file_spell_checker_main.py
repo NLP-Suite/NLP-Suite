@@ -129,12 +129,12 @@ def run(
     # spell checking by CoreNLP algorithms -------------------------------------------------------------------------------------------------
 
     else:
-        if bydictionary_value_var:
+        if bydictionary_value_var and selectedCsvFile_var == "":
             mb.showwarning(
-                title="Option under testing",
-                message="The dictionary option is not completed yet.\n\nPlease, use with caution.",
+                title="No dictionary file",
+                message="Select the csv file whose first column lists the correct words, and try again.",
             )
-            # return
+            return
         if (
             by_all_words_var == False
             and byNER_value_var == False
@@ -161,15 +161,12 @@ def run(
             )
             return
 
-        if check_withinSubDir and (not spelling_checker_var) and (not bydictionary_value_var):
-            # def check_for_typo_sub_dir(inputDir, outputDir, inputCsvDictionaryFile, openOutputFiles, chartPackage,
-            #                            dataTransformation, NERs, similarity_value, by_all_tokens_var,
-            #                            spelling_checker_var=False):
-            #
+        dictionary_file = selectedCsvFile_var if bydictionary_value_var else ""  # a file selected, then unticked
+        if check_withinSubDir and (not spelling_checker_var):
             outputFiles = file_spell_checker_util.check_for_typo_sub_dir(
                 inputDir,
                 outputDir,
-                selectedCsvFile_var,
+                dictionary_file,
                 openOutputFiles,
                 chartPackage,
                 dataTransformation,
@@ -182,7 +179,7 @@ def run(
             outputFiles = file_spell_checker_util.check_for_typo(
                 inputDir,
                 outputDir,
-                selectedCsvFile_var,
+                dictionary_file,
                 openOutputFiles,
                 chartPackage,
                 dataTransformation,
@@ -191,8 +188,8 @@ def run(
                 by_all_words_var,
             )
 
-        if outputFiles != None:
-            filesToOpen.append(outputFiles)
+        if outputFiles:
+            filesToOpen.extend(outputFiles)
 
     if openOutputFiles:
         IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir, scriptName)
