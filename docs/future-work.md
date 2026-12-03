@@ -84,8 +84,6 @@ Before a 3.14 release: build gensim from source on both runners (or drop or repl
 
 | What | Evidence | Proposal |
 |---|---|---|
-| Coreference default | `coreference_main` defaults to Stanford CoreNLP (needs Java); Stanza and BERT need nothing. Menu labels still say "CoreNLP annotator - coreference", "Pronominal resolution via CoreNLP" (`constants_util` 1011, 1067; `NLP_menu_tools_util` 40, 87, 97) | Default to Stanza; rename the labels (keys change in three files together) |
-| `config_util` fallback | When the package config cannot be read the fallback is Stanford CoreNLP (line 199) | Stanza |
 | Google Earth Pro: keep until June 2027, then remove (Cora, 3 Dec) | About 45 files mention it or its KML output: `GIS_Google_Earth_main`, `GIS_Google_pin_util`, the KML steps of `GIS_pipeline_util`, `GIS_geocode_util` (`geocode`, `process_geocoded_data_for_kml`, `convertToGEP`) and `GIS_main`, the GIS options of SVO, NER, PC-ACE data analysis and the corpus profiler, the external-software setup, the menu, reminders, `simplekml`, the Pillow `ImageTk` icon preview (10), the TIPS on Google Earth, and the wiki. The pipeline already falls back to the folium HTML maps when Google Earth Pro is missing, and `GIS_main` takes a csv of locations, so the menu's "From csv file to maps" can point there. QGIS users are told to import the KML: point them to the geocoded csv (Layer > Add Delimited Text Layer, Latitude/Longitude) | Before June 2027, its own branch: remove the Google Earth GUI and KML outputs, folium everywhere, swept. The styling options it never applied (group icons, icon type, NAME, Color) go with it; RUN lists them since 1.6.51 (#1603) |
 
 ### 4.2 TIPS files

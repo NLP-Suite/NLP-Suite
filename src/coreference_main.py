@@ -306,7 +306,7 @@ input_main_dir_path = GUI_util.input_main_dir_path
 
 
 def clear(e):
-    CoRef_var.set("Stanford CoreNLP")
+    CoRef_var.set(config_util.default_coref_package(config_util.read_NLP_package_language_config()[4]))
     manual_Coref_var.set(0)
     manual_Coref_checkbox.configure(state="disabled")
     corefed_txt_file_var.set("")
@@ -346,7 +346,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, CoRef_lb, True
 )
 
-CoRef_var.set("Stanford CoreNLP")
+CoRef_var.set(config_util.default_coref_package(config_util.read_NLP_package_language_config()[4]))
 CoRef_var_menu = tk.OptionMenu(window, CoRef_var, "Stanford CoreNLP", "Stanza", "BERT")
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(

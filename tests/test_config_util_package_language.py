@@ -44,10 +44,11 @@ def _pandas_reading(pd, path):
             int(d.iat[0, 8]),
         )
     except Exception:
+        # the fallback is Stanza since 1.6.51 (it was Stanford CoreNLP, which needs Java)
         return (
             True,
-            "Stanford CoreNLP",
-            ["Neural Network", "Probabilistic Context Free Grammar (PCFG)"],
+            "Stanza",
+            ["Dependency parser", "Constituency parser"],
             "Stanza",
             "",
             "utf-8",
@@ -98,3 +99,21 @@ def test_missing_config_does_not_warn_in_the_setup_gui(config_util, monkeypatch)
     monkeypatch.setattr(config_util.sys, "argv", [os.path.join("src", "NLP_setup_package_language_main.py")])
     assert config_util.read_NLP_package_language_config()[0] is True
     assert config_util.mb.showwarning.call_count == 0
+
+
+def test_unreadable_config_falls_back_to_stanza(config_util, tmp_path):
+    """A config the reader cannot use gives Stanza, which needs no Java, not Stanford CoreNLP."""
+    (tmp_path / "NLP_default_package_language_config.csv").write_text(HEADER, encoding="utf-8")
+    error, package, parsers = config_util.read_NLP_package_language_config()[:3]
+    assert error is True
+    assert package == "Stanza"
+    assert parsers == ["Dependency parser", "Constituency parser"]
+
+
+@pytest.mark.parametrize(
+    ("language", "package"),
+    [("English", "Stanza"), ("Chinese", "Stanford CoreNLP"), ("", "Stanza"), ("Italian", "Stanza")],
+)
+def test_default_coref_package(config_util, language, package):
+    """Stanza for English (no Java); CoreNLP for Chinese, the one other language with coreference."""
+    assert config_util.default_coref_package(language) == package

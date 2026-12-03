@@ -236,8 +236,9 @@ def read_NLP_package_language_config():
             # package_display_area_value = f"MAIN NLP PACKAGE: {package}, LEMMATIZER PACKAGE: {basics_package}, LANGUAGE(S): {language}"
         except Exception:
             # setup default values if config is not available for first tme users
-            package = "Stanford CoreNLP"
-            parsers = ["Neural Network", "Probabilistic Context Free Grammar (PCFG)"]
+            # Stanza needs no Java, so it works on every machine
+            package = "Stanza"
+            parsers = ["Dependency parser", "Constituency parser"]
             basics_package = "Stanza"
             language = ""
             encoding_var = "utf-8"
@@ -266,6 +267,12 @@ def read_NLP_package_language_config():
         limit_document_length_var,
         limit_sentence_length_var,
     )
+
+
+def default_coref_package(language):
+    """The coreference package a GUI preselects: Stanza (no Java) except for Chinese, which only
+    Stanford CoreNLP resolves. For languages no package covers, the GUI's RUN says so."""
+    return "Stanford CoreNLP" if language == "Chinese" else "Stanza"
 
 
 def write_NLP_package_language_config_file(

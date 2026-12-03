@@ -115,11 +115,11 @@ def configured_package_language():
     """(package, language) as selected in the NLP Suite setup; safe defaults if the config is unreadable."""
     try:
         cfg = config_util.read_NLP_package_language_config()
-        package = cfg[1] if (cfg and len(cfg) > 1 and cfg[1]) else "Stanford CoreNLP"
+        package = cfg[1] if (cfg and len(cfg) > 1 and cfg[1]) else "Stanza"
         language = cfg[4] if (cfg and len(cfg) > 4 and cfg[4]) else "English"
         return package, language
     except Exception:
-        return "Stanford CoreNLP", "English"
+        return "Stanza", "English"
 
 
 def requires_CoreNLP():

@@ -1008,7 +1008,7 @@ NLP_Suite_pre_processing_tools_menu = (
     "File cleaner (file content) (Find & Replace string)",
     "File cleaner (file content) (Remove blank lines from txt file(s))",
     "File cleaner (file content) (Add full stop . at the end of paragraphs without end-of-paragraph punctuation)",
-    "File cleaner (file content) (Pronominal resolution via CoreNLP)",
+    "File cleaner (file content) (Pronominal resolution)",
     "File finder (file name)",
     "File manager (file name) (List, Rename, Copy, Move, Delete, Count, Split)",
 )
@@ -1063,7 +1063,7 @@ NLP_Suite_corpus_document_tools_menu = (
     "CoreNLP annotator - date (normalized NER date)",
     "CoreNLP annotator - gender (male & female names; via CoreNLP and dictionaries)",
     "CoreNLP annotator - quote",
-    "CoreNLP annotator - coreference (pronominal)",
+    "Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)",
     "Hedge/uncertainty annotator",
     "HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)",
     "",

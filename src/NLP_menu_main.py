@@ -241,7 +241,7 @@ pydict["CoreNLP annotator - gender (male & female names; via CoreNLP and diction
     1,
 ]
 pydict["CoreNLP annotator - quote"] = ["parsers_annotators_main.py", 1]
-pydict["CoreNLP annotator - coreference (pronominal)"] = ["coreference_main.py", 1]
+pydict["Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)"] = ["coreference_main.py", 1]
 pydict["SVO (Subject-Verb-Object) extractor & visualization"] = ["SVO_main.py", 1]
 pydict["Knowledge graphs: DBpedia, YAGO & Wikipedia"] = ["knowledge_graphs_main.py", 1]
 pydict["HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)"] = [
@@ -261,7 +261,7 @@ pydict["Statistics (txt files): Number of nouns, verbs, adjectives, pronouns, ..
     "statistics_txt_main.py",
     1,
 ]  # ["style_analysis_main.py", 1]
-pydict["Co-Reference PRONOMINAL resolution (via Stanford CoreNLP)"] = ["parsers_annotators_main.py", 1]
+pydict["Co-Reference PRONOMINAL resolution (Stanza, BERT, CoreNLP)"] = ["coreference_main.py", 1]
 pydict["Co-Occurrences VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["Co-Occurrences"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams"] = ["NGrams_CoOccurrences_main.py", 1]
@@ -293,7 +293,7 @@ pydict["File cleaner (file content) (Remove blank lines from txt file(s))"] = [
 pydict[
     "File cleaner (file content) (Add full stop . at the end of paragraphs without end-of-paragraph punctuation)"
 ] = ["file_checker_converter_cleaner_main.py", 1]
-pydict["File cleaner (file content) (Pronominal resolution via CoreNLP)"] = ["coreference_main.py", 1]
+pydict["File cleaner (file content) (Pronominal resolution)"] = ["coreference_main.py", 1]
 pydict["File classifier (dumb classifier via embedded date) (file name)"] = ["file_classifier_main.py", 1]
 # the wording constants_util.NLP_Suite_data_file_handling_tools_menu lists it under
 pydict["File classifier (file name) (dumb classifier via embedded date)"] = ["file_classifier_main.py", 1]

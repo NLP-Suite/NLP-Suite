@@ -70,7 +70,7 @@ In NLP, this problem is known as coreference resolution. Unfortunately, the accu
 
 **In the NLP Suite:** there are two points of entry to coreference resolution, with several different options available. Under *CORPUS/DOCUMENT analysis tools* select:
 
-- CoreNLP annotator - coreference (pronominal)
+- Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)
 - Parsers & annotators (BERT, CoreNLP, spaCy, Stanza)
 
 ## Semantic relations between words
