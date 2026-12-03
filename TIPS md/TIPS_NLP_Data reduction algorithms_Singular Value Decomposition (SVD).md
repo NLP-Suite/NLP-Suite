@@ -1,0 +1,69 @@
+---
+title: "Data reduction algorithms_Singular Value Decomposition (SVD)"
+---
+
+# Singular Value Decomposition (SVD)
+
+## What is Singular Value Decomposition?
+
+The Singular Value Decomposition (SVD) of a matrix is a factorization of that matrix into three matrices. It has some interesting algebraic properties and conveys important geometrical and theoretical insights about linear transformations.
+
+The SVD of the m × n matrix A is given by the formula:
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0001-05.png)
+
+where:
+
+- U: m × m orthogonal matrix
+
+- Σ: m × n diagonal matrix with nonnegative real entries on the diagonal.
+
+- )<sup>!</sup> : n × n orthogonal matrix
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0001-10.png)
+
+The goal of SVD is to reduce the dimension of your problem in order to get rid of any noise impacting your analysis. if A is a matrix representing some dataset, in our case a Stanford CoreNLP Sentiment Score table, and you provide a small integer k, then the singular value decomposition computes the rank k matrix *" which best approximates A. And since now we’re comfortable identifying a data matrix with the subspace defined by the data, this is the same thing as finding the k-dimensional subspace of the sentiments scores in A which is the best approximation of the data. Here k would be the number of clusters.
+
+## Output
+
+## _Positive & Negative Decomposition graphs_
+
+In the NLP Suite, the Singular Value decomposition is displayed by two plots showing the Sentiment Score breakdown done by the decomposition. SVD has broken down sentiment scores into positive and negative sentiment scores for each cluster.
+
+Here is a quick preview of the output of the Shape of Stories tool for a single cluster:
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0002-04.png)
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0002-05.png)
+
+You will notice that unsurprisingly Negative and Positive decomposition seem to follow opposite symmetric path which is to be expected since they model opposite sentiments!
+
+## _CSV_
+
+In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in both the Positive and Negative Decompositions _SVD Positive Documents.csv_ and _SVD Negative Documents.csv._
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0003-02.png)
+
+The CSV file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the SVD results.
+
+## References
+
+- Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative Style.” _Literary and Linguistic Computing_ , Vol. 2, No. 2, pp. 61-70.
+
+Franzosi, Roberto. 2004. _From Words to Numbers_ . Cambridge, UK: Cambridge University Press.
+
+- Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_ . Thousand Oaks, CA: Sage.
+
+Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan
+
+   - Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_ , Vol. 5, No. 31, pp. 1-12.
+
+- Vonnegut, Kurt. https://www.youtube.com/watch?v=oP3c1h8v2ZQ
+
+Vonnegut, Kurt. https://www.youtube.com/watch?v=GOGru_4z1Vc
+
+- Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
+
+- Nakagome, S. (2019, February 10). _Linear Algebra 101 - part 9: Singular value decomposition (SVD)_ . Medium. Retrieved April 17, 2022, from <https://medium.com/sho-jp/linear-algebra101-part-9-singular-value-decomposition-svd-a6c53ed2319e>
+
+3

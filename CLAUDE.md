@@ -10,7 +10,7 @@ A Tkinter-GUI toolkit for text analysis in the social sciences and humanities. A
 |---|---|
 | `src/` | All code |
 | `lib/` | Data: word lists (`lib/wordLists`), dictionaries, reference CSVs, `release_version.txt`, the app icons (`lib/images/NLP_Suite.icns`, `.ico`). Resolve via `GUI_IO_util.libPath` |
-| `TIPS/`, `TIPS docx/` | PDF help files shown by each GUI's TIPS menu, and their editable `.docx` sources |
+| `TIPS/`, `TIPS md/` | PDF help files shown by each GUI's TIPS menu, built from their Markdown sources in `TIPS md/`: edit the `.md`, then run `python "TIPS md/build_tips.py"` (pandoc + Typst); `tests/test_tips_md.py` fails on a pdf not rebuilt |
 | `tests/` | pytest suite plus standalone GUI checks |
 | `docs/` | Design notes and `future-work.md`. `docs/wiki/` is the source of the GitHub wiki (one file per page, exact wiki names): edit there; `publish-wiki.yml` copies it to the wiki on every push to `roberto` |
 | `NLP_Suite.spec` | PyInstaller build (`dist/`, `build/` are output) |

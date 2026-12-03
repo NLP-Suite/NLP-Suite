@@ -12,6 +12,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - **Data visualization, Colormap: a colour picked from the palette is used.** A colour picked with the palette was ignored and the default colours were drawn; only a colour typed as "135, 207, 236" worked.
 - **Behind the scenes.** TIPS open on Windows without going through a command shell; a cache module and a function nothing used are deleted; no code is run from text with eval() any more.
 - **The automatic update checks what it downloaded.** It compares the new version's zip with the checksum GitHub lists for it, and installs nothing if they differ (a damaged download is removed, and you are told).
+- **TIPS files are written in Markdown.** The help files each window opens from its TIPS menu are built from Markdown files in `TIPS md/` (`python "TIPS md/build_tips.py"`, with pandoc and Typst) instead of being exported from Word, so anyone can correct one in a text editor or on GitHub. Clausal analysis now shows its latest text (Stanza as the default parser), Questions & answers is readable as questions and answers again, and the pdf converters TIPS says what the downloaded NLP Suite already includes for OCR.
 
 ## Unreleased (1.6.50)
 - **Switching a reminder off works.** Many reminders are kept twice in reminders.csv, once for their window and once for all windows. The Reminders dropdown switched off one copy while the popup read the other, so the reminder kept coming back. Both copies now change together, and the dropdown lists each reminder once.

@@ -35,8 +35,9 @@ except BaseException:
 # call time, and any other module importing PIL now gets a working one.
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# a real, repo-tracked pdf that embeds 3 images (2 png + 1 jpg)
-TIPS_PDF = os.path.join(REPO, "TIPS", "TIPS_NLP_Annotator dictionary.pdf")
+# a real pdf exported from Word that embeds 3 images (2 png + 1 jpg): the TIPS file on the dictionary annotator as
+# it was before the TIPS were built from Markdown (1.6.51), kept here because these tests rely on its layout
+TIPS_PDF = os.path.join(REPO, "tests", "fixtures", "word_export_annotator_dictionary.pdf")
 
 
 class TestGetConvertedOutputPath:

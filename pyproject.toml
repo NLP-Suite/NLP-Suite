@@ -4,7 +4,6 @@ exclude = [
     "lib/",
     "docs/",
     "TIPS/",
-    "TIPS docx/",
     "reminders/",
 ]
 

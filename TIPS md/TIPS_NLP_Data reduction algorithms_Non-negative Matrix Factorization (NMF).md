@@ -1,0 +1,61 @@
+---
+title: "Data reduction algorithms_Non-negative Matrix Factorization (NMF)"
+---
+
+# Non-Negative Matrix Factorization (NMF)
+
+## What is Non-Negative Matrix Factorization (NMF)?
+
+Non-negative matrix factorization (NMF) is a group of algorithms in multivariate analysis and linear algebra where a matrix V is factorized into two matrices W and H, with the property that all three matrices have no negative elements. This non-negativity makes the resulting matrices easier to inspect.
+
+## _Clustering in NMF_
+
+Non-Negative Matrix Factorization (NMF) is an unsupervised technique which means that there are no labeling of clusters that the model will be trained on. The way it works is that, NMF decomposes high-dimensional vectors into a lower-dimensional representation. These lowerdimensional vectors are non-negative which also means their coefficients are non-negative. Using the original matrix V, NMF will give you two matrices (W and H). W gathers the clusters found and H is the coefficients (weights) for those clusters. In other words, V is the CoreNLP Sentiment Score table, H is the texts in those clusters and W is the weights of each cluster.
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0001-06.png)
+
+## Output
+
+The NLP Suite produces 2 different output graphs for each cluster: a main plot showing NMF sentiment score throughout each cluster and a more precise subplot that shows distinct sentiment score for each text in each cluster.
+
+## _NMF Clusters plots_
+
+NMF Clusters are displayed in the NLP Suite by line plots. Each Blue line represents a single text while the red line represents the general trend of the cluster.
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0002-00.png)
+
+It is important to notice that the x-axis corresponds to the vector size set up by the user before running the algorithm and the y-axis is the sentiment score. One graph will be created for each cluster.
+
+_NMF Clusters Subplots_
+
+The subplots generated let you have separated graphs for each text in your cluster. These subplots are ideal if you want to do closer reading onto a single text.
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0003-00.png)
+
+## _CSV_
+
+In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in _NMF Documents.csv_
+
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0003-03.png)
+
+The CSV file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the NMF results.
+
+## References
+
+- Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative Style.” _Literary and Linguistic Computing_ , Vol. 2, No. 2, pp. 61-70.
+
+Franzosi, Roberto. 2004. _From Words to Numbers_ . Cambridge, UK: Cambridge University Press.
+
+Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_ . Thousand Oaks, CA: Sage.
+
+Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_ , Vol. 5, No. 31, pp. 1-12.
+
+Vonnegut, Kurt. https://www.youtube.com/watch?v=oP3c1h8v2ZQ
+
+Vonnegut, Kurt. https://www.youtube.com/watch?v=GOGru_4z1Vc
+
+- Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
+
+- Salgado, R. (2020, April 16). _Topic modeling articles with NMF_ . Medium. Retrieved April 17, 2022, from https://towardsdatascience.com/topic-modeling-articles-with-nmf8c6b2a227a45
+
+4
