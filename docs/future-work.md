@@ -263,13 +263,13 @@ All 2026 PRs are by coralynnkc and target `roberto`.
 |---|---|---|---|
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors don't depend on the corpus. Affects a homework question. Decide: keep, document, or encode in context |
 | 1653 | Windows zip: JavaScript paths too long under `AppData\Local\Programs` | Bug | MAX_PATH in bundled node_modules. Shorten in the build or document the install location. Also matters for the self-updater's `_update` folder |
-| 1619 | Selecting a new input file/directory (pdf converter) | Bug | CANCEL path in the I/O setup |
+| 1619 | Selecting a new input file/directory (pdf converter) | Retest | Screenshots show Release 5.3.1 (2025): retest the CANCEL path on 1.6.49 first |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor (§6); reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
-| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Values passed but unused in `GIS_pipeline_util` |
+| 1603 | Google Earth GUI: "Icon for group of values" not implemented | Bug | Wider than reported (3 Dec): `GIS_pipeline` takes the group, icon, name, scale, colour, bold and italic lists and uses none of them; `GIS_geocode_util` draws every place with a red pushpin. Implement the styling in the kml writer, or grey the options out until then: a decision |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
-| 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Bug | |
+| 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Retest | Colormap Subject / Verb / Object (no values) on an SVO Stanza table works on the 1.6.50 rc (3 Dec, 5789 × 3429); 1.6.48 fixed the search-value parsing. The report used a PC-ACE SVO table: ask for it, or close |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
 | 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the WSI crash, not the output format |
 | 1573 | Normalize punctuation frequencies | Enhancement | |
