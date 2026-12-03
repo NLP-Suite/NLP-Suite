@@ -100,6 +100,11 @@ def has_google_api_key(Google_config):
         return False
 
 
+def default_geocoder():
+    """Google when a Google geocoder API key is set up, else Nominatim (Google refuses requests without a key)."""
+    return "Google" if has_google_api_key("Google-geocode-API_config.csv") else "Nominatim"
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # GIS settings — per-database country bias, area, restrict
 # Saved as GIS_settings.json in the INPUT directory alongside the Excel files.

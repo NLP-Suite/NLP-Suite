@@ -127,9 +127,25 @@ def run():
         )
         return
 
+    unused = GIS_Google_pin_util.unused_styling(
+        group=group_var,
+        icon=icon_var.get(),
+        specific_icon=specific_icon_var.get(),
+        name=name_var.get(),
+        color=color_var.get(),
+    )
+    if unused and not mb.askokcancel(
+        title="Styling options not used yet",
+        message="These options are not used yet:\n\n   "
+        + "\n   ".join(unused)
+        + "\n\nEvery place will be a red pushpin, described by its location, date, document and sentence "
+        "(and by the DESCRIPTION field you select for an already geocoded csv).\n\nRun anyway?",
+    ):
+        return
+
     datePresent = False
-    geocoder = "Nominatim"  # Nominatim performs too poorly and until we figure it out, we must geocode with Google
-    geocoder = "Google"
+    # Google only with a Google geocoder API key: without one, Google refuses every request
+    geocoder = GIS_pipeline_util.default_geocoder()
     encodingValue = "utf-8"
 
     reminders_util.checkReminder(

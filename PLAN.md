@@ -31,7 +31,7 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 - **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown.
 - **PRs:** #1683 (gender lookup, fixed 3 Dec: the configured parser's NER, names coloured where tagged PERSON) and #1682 (spaCy CoNLL IDs) merge into it.
 - **Defaults:** coreference to Stanza, with the menu labels; the parser-config fallback to Stanza (4.1).
-- **Bugs:** grey out the Google Earth styling options that do nothing, #1603 (4.1); #1653, long Windows paths.
+- **Bugs:** #1653, long Windows paths.
 - **Silent failures on user paths** (9): `IO_files_util`, `GIS_geocode_util`, `file_filename_util`, `charts_util`, `Stanford_CoreNLP_util`.
 - **Tests:** the multi-column chart regression test for `charts_util` (9).
 - **Faster opening, the last four GUIs** (5.1).
