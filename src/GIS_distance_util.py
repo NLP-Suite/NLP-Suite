@@ -357,6 +357,23 @@ def computePairwiseDistances(
 #       otherwise it will geocode the location names
 
 
+def geocode_locations(window, locations, *, inputFilename, outputDir, locationColumnName, geocoder, encodingValue):
+    """Geocode locations with no country bias or area; (geocoded csv, not-found csv), both '' without internet."""
+    geocoded, not_found, _not_found_all, _kml = GIS_geocode_util.geocode(
+        window,
+        locations,
+        inputFilename,
+        outputDir,
+        locationColumnName,
+        geocoder,
+        country_bias="",
+        area="",
+        restrict=False,
+        encodingValue=encodingValue,
+    )
+    return geocoded, not_found
+
+
 def computeDistancesFromSpecificLocation(
     window,
     inputFilename,
@@ -448,9 +465,18 @@ def computeDistancesFromSpecificLocation(
         if locations == None or len(locations) == 0:
             filesToOpen.append("")
             return filesToOpen
-        geocodedLocationsoutputFilename, locationsNotFoundFilename = GIS_geocode_util.geocode(
-            window, locations, inputFilename, outputDir, locationColumnName, geocoder, "", encodingValue
+        geocodedLocationsoutputFilename, locationsNotFoundFilename = geocode_locations(
+            window,
+            locations,
+            inputFilename=inputFilename,
+            outputDir=outputDir,
+            locationColumnName=locationColumnName,
+            geocoder=geocoder,
+            encodingValue=encodingValue,
         )
+        if geocodedLocationsoutputFilename == "":  # no internet: the geocoder has already said so
+            filesToOpen.append("")
+            return filesToOpen
 
         try:
             dt = pd.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")

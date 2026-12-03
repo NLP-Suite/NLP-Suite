@@ -193,11 +193,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1560 | Bubble chart problem (Mac M2) | Bug | |
 | 1558 | utf-8 problem in n-grams VIEWER output (Mac M2) | Bug | |
 
-### 8.2 Found in the code (no issue)
-
-- **GIS distance from a csv that is not geocoded crashes.** `GIS_distance_util` (about line 451) calls `GIS_geocode_util.geocode(window, locations, inputFilename, outputDir, locationColumnName, geocoder, "", encodingValue)`: the encoding lands in `area`, `restrict` and `encodingValue` are missing (TypeError), and it unpacks two values from a function that returns four. Pass the arguments by name and take the first two results; add a test.
-
-### 8.3 The 2021–2024 backlog
+### 8.2 The 2021–2024 backlog
 
 107 open, #44 to #1551: 101 are Roberto's own notes (`Emory-NLP`); 65 are labelled enhancement, 3 help wanted, 39 unlabelled. Every student bug report from those years was closed as stale on 2–3 Dec (121 issues), with a comment asking to reopen with steps if it still happens on v1.6.49 or later. Left: Roberto's notes. Keep the few still wanted (in 8.1 or under a `wishlist` label) and close the rest; his call.
 
