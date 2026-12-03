@@ -30,7 +30,6 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 - **Done on `spike/1.6.51-backlog`** (CHANGELOG "Unreleased (1.6.51)"): Stanza the default for coreference and the config fallback; failures shown, not printed (a failed backup now stops the change); the "by Document" chart shape tested (`chart_shape_util`); long Windows paths (#1653: the updater writes with `\\?\`, the build fails on a path over 180 characters); the last four slow GUIs; the install TIPS split into zip and source code, the readability TIPS merged with its draft; the sentiment menus' "Legacy" group; GLiNER NER in place of the IBM placeholder; Cancel in the I/O config file dialog opens the I/O setup (#1619); 86 dead functions and one dead module removed (vulture, no mention anywhere in the repo); heavy imports at RUN, not at open (Mac, every GUI warm: 239 → 126 s); the Parser & language setup opens in 1.6 s; one missing-config warning; Plotly per-category charts and the Colormap colour fix; no `eval` or shell; the updater checks the zip's checksum; no bare `except:`; the TIPS built from Markdown.
 - **PRs:** #1683 (gender lookup) and #1682 (spaCy CoNLL IDs), both merged with `roberto` and mergeable (3 Dec); #1682 is merged into this branch, #1683's fix was applied to it. Merge both on `roberto` after HW 5.
-- **Retest and close:** #1609, #1598 (8.1) on the 1.6.51 candidate.
 
 ## 1.6.52: dependencies and models
 

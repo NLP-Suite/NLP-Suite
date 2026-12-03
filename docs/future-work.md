@@ -172,9 +172,7 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 | 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Keep, document, or encode in context |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
-| 1609 | Parser runs but writes nothing | Retest | Needs a reproduction |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
-| 1598 | Data visualization 1: colormap/heatmap error on SVO csv | Retest | Works on an SVO Stanza table on the 1.6.50 rc (3 Dec); the report used a PC-ACE SVO table: ask for it, or close |
 | 1579 | CoNLL Table Analyzer works only on CoreNLP tables | Enhancement | Extend to Stanza and spaCy. Related: PR #1682 |
 | 1575 | WSI output: csv extension, chartable | Enhancement | v1.6.39 fixed the crash, not the output format |
 | 1573 | Normalize punctuation frequencies | Enhancement | |
