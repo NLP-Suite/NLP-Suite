@@ -96,6 +96,8 @@ def run():
             chartPackage,
             dataTransformation,
         )
+        if function_to_run == "spelling_checker_cleaner":
+            args = (*args, selectedCsvFile_var.get())  # the csv selected in the GUI; empty, a dialog asks (#1524)
         result = func(*args)
         if "sentence_length" in function_to_run and result:
             outputFile = result

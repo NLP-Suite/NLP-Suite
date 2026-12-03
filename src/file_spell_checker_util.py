@@ -37,7 +37,6 @@ if not IO_libraries_util.install_all_Python_packages(
 
 import collections
 import csv
-import math
 import os
 import re
 import subprocess
@@ -1134,45 +1133,40 @@ def check_for_typo(
     return filesToOpen
 
 
-def spelling_checker_cleaner(window, inputFilename, inputDir, outputDir, openOutputFiles, configFileName):
-    mb.showwarning(
-        title="Find & Replace csv file (with 'Original' and 'Corrected' headers)",
-        message="Please, select the csv file that contains the information about words that need correcting.\n\nMostly likely this file was created by the spell checker algorithms and edited by you keeping only correct entries.\n\nThe Find & Replace will expect 2 column headers 'Original' and 'Corrected'.\n\nPlease, make sure that your csv file has those characteristics.",
-    )
-    # initialdir=initialFolder,
-    csv_spelling_file = filedialog.askopenfilename(
-        title="Select INPUT csv spelling file (with 'Original' and 'Corrected' headers)",
-        filetypes=[("csv files", "*.csv")],
-    )  # https://docs.python.org/3/library/dialog.html
-    if csv_spelling_file == "":
+def spelling_checker_cleaner(window, inputFilename, inputDir, outputDir, openOutputFiles, configFileName, csv_file=""):  # noqa: PLR0917
+    """Find & Replace strings in the txt input with the (old, new) pairs of a csv file (#1524): the spell checker's
+    'Original' and 'Corrected' columns, or any csv's first two columns. csv_file is the one selected in the GUI;
+    without one, a dialog asks for it."""
+    if not csv_file:
+        csv_file = filedialog.askopenfilename(
+            title="Select the Find & Replace csv file (old string, new string in the first two columns)",
+            filetypes=[("csv files", "*.csv")],
+        )
+    if csv_file == "":
         return
-    df = pd.read_csv(csv_spelling_file, encoding="utf-8", on_bad_lines="skip")
-    try:  # make sure the csv have two columns of "original" and "corrected"
-        original = df["Original"]
-        corrected = df["Corrected"]
-    except Exception:
+    import csv
+
+    with open(csv_file, encoding="utf-8-sig", errors="ignore", newline="") as f:
+        pairs = file_cleaner_util.replacement_pairs(list(csv.reader(f)))
+    if not pairs:
         mb.showwarning(
             title="CSV file error",
-            message="The selected csv file does not have the expected format. The Find & Replace expects 2 column headers 'Original' and 'Corrected'.\n\nPlease, make sure that your csv file has those characteristics and try again.",
-        )
-        print(
-            "The selected csv file does not have the expected format. The Find & Replace expects 2 column headers 'Original' and 'Corrected'.\n\nPlease, make sure that your csv file has those characteristics and try again."
+            message="The selected csv file\n\n"
+            + csv_file
+            + "\n\nhas no strings to replace. Find & Replace reads the old strings from the first column and the new "
+            "strings from the second (or from the columns 'Original' and 'Corrected' of the spell checker's csv files); "
+            "an empty new string deletes the old one.",
         )
         return
-    # preparting the input to the cleaning function: lists of words to replace
-    input_original = []
-    input_corrected = []
-    for i in range(len(original)):
-        # the correction can be empty string or NaN,
-        #   then both original and corrected will be added to the input lists
-        # if (isinstance(corrected[i], str) and corrected[i] != '') or (not math.isnan(corrected[i])):
-        if isinstance(corrected[i], str) or (math.isnan(corrected[i])):
-            input_original.append(original[i])
-            if math.isnan(corrected[i]):
-                corrected[i] = ""
-            input_corrected.append(corrected[i])
     file_cleaner_util.find_replace_string(
-        window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, input_original, input_corrected
+        window,
+        inputFilename,
+        inputDir,
+        outputDir,
+        configFileName,
+        openOutputFiles,
+        [old for old, _ in pairs],
+        [new for _, new in pairs],
     )
 
 

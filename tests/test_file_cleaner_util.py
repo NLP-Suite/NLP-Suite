@@ -75,3 +75,21 @@ class TestPunctuateTitle:
         # a headline glued to the first sentence is the bug the routine exists for
         headline = fc.punctuate_title("THREE NEGROES LYNCHED")
         assert headline.split(".")[0] == "THREE NEGROES LYNCHED"
+
+
+# Find & Replace string (via csv file) (#1524): which (old, new) pairs a csv gives
+
+
+def test_replacement_pairs_first_two_columns_any_header():
+    rows = [["old string", "new string", "notes"], ["colour", "color", "x"], ["teh", "the"], ["", "skip"], ["N.Y.", ""]]
+    assert fc.replacement_pairs(rows) == [("colour", "color"), ("teh", "the"), ("N.Y.", "")]
+
+
+def test_replacement_pairs_spell_checker_headers_in_any_order():
+    rows = [["Document", "Corrected", "Original"], ["a.txt", "receive", "recieve"], ["a.txt", "", "wierd"]]
+    assert fc.replacement_pairs(rows) == [("recieve", "receive"), ("wierd", "")]
+
+
+def test_replacement_pairs_too_few_columns():
+    assert fc.replacement_pairs([["only"], ["one"]]) is None
+    assert fc.replacement_pairs([]) is None

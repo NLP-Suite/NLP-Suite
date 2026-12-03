@@ -1186,36 +1186,25 @@ def convert_2_ASCII(window, inputFilename, inputDir, outputDir, configFileName):
 
 # TODO to be completed w/o opening and closing the txt file for every string processed
 # Finished
-# def find_replace_string_csvINPUT(window, inputFilename_txt, inputFilename_csv, outputDir, openOutputFiles):
-# 	df = pd.read_csv(inputFilename_csv)
-# 	try:
-# 		original = df['Original']
-# 		corrected = df['Corrected']
-# 	except:
-# 		mb.showwarning(title='CSV Spelling File',
-# 					   message='Please, select a csv file with spelling correction information, or check the headers of that csv file for Original and Corrected')
-# 		print(
-# 			"Please select a csv file with spelling correction information, or check the header of that csv file for Original and Corrected")
-# 		return
+def replacement_pairs(rows):
+    """The (old, new) string pairs of a Find & Replace csv file, read as rows with the header first (#1524).
 
-# 	# loop through input spelling csv file for each spelling error to replaced
-# 	l = len(original)
-# 	outputstring = ''
-# 	outputFilename = IO_files_util.generate_output_file_name(inputFilename_txt, '', outputDir, '.txt', "spelling","corrected")
-# 	with open(inputFilename_txt, 'r+',encoding='utf_8',errors='ignore') as file:
-# 		fullText = file.read()
-# 	for i in range(l):
-# 		if corrected[i] != '':
-# 			print('Original: ', original[i], ' Corrected: ', corrected[i])
-# # 			find_replace_string(window, inputFilename_txt, inputDir, outputDir, openOutputFiles,
-# # 												  string_IN=original[i], string_OUT=corrected[i])
-
-# 		if (string_IN in fullText):
-# 			fullText = str(fullText).replace(str(string_IN), str(string_OUT))
-# 			docError = docError + 1
-# 			file.seek(0)
-# 			file.write(fullText)
-# 			file.close()
+    The spell checker's csv files have 'Original' and 'Corrected' columns, used wherever they are; any other csv
+    gives its first two columns, whatever their headers, and the rest are ignored. An empty new string deletes
+    the old one; a row with no old string is skipped. None if the file has fewer than two columns."""
+    if not rows or len(rows[0]) < 2:
+        return None
+    header = [h.strip() for h in rows[0]]
+    if "Original" in header and "Corrected" in header:
+        old_col, new_col = header.index("Original"), header.index("Corrected")
+    else:
+        old_col, new_col = 0, 1
+    pairs = []
+    for row in rows[1:]:
+        old = row[old_col].strip() if len(row) > old_col else ""
+        if old:
+            pairs.append((old, row[new_col].strip() if len(row) > new_col else ""))
+    return pairs
 
 
 def find_replace_string(
