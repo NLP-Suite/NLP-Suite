@@ -2498,7 +2498,7 @@ def compute_sentence_complexity(
         # stanza is 1.10+, and pip is not available in the frozen build.
         stanza.download("en", verbose=False)
         nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,constituency", use_gpu=False)
-    op = pd.DataFrame(columns=columns)
+    rows = []  # one dict per sentence; the table is built once at the end (it was re-copied for every sentence)
     for idx, txt in enumerate(all_input_docs.items()):
         doc = nlp(txt[1])
         tail = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(document[idx]))[1]
@@ -2507,42 +2507,20 @@ def compute_sentence_complexity(
             sentence_length = len(sentence.words)
             yAvg, ySum, fAvg, fSum = sentence_complexity_scores(str(sentence.constituency))
 
-            # new ordering
-            # op = op.append({
-            #     'Sentence length (No. of words)': sentence_length,
-            #     'Yngve score': yAvg,
-            #     'Yngve sum': ySum,
-            #     'Frazier score': fAvg,
-            #     'Frazier sum': fSum,
-            #     'Sentence ID': i + 1,
-            #     'Sentence': sentence.text,
-            #     'Document ID': idx + 1,
-            #     'Document': document[idx],
-            # },ignore_index=True)
-            # op = op.append({ deprecated
-            # https://stackoverflow.com/questions/75956209/dataframe-object-has-no-attribute-append
-            # df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
-            op = pd.concat(
-                [
-                    op,
-                    pd.DataFrame(
-                        [
-                            {
-                                "Sentence length (No. of words)": sentence_length,
-                                "Yngve score": yAvg,
-                                "Yngve sum": ySum,
-                                "Frazier score": fAvg,
-                                "Frazier sum": fSum,
-                                "Sentence ID": i + 1,
-                                "Sentence": sentence.text,
-                                "Document ID": idx + 1,
-                                "Document": document[idx],
-                            }
-                        ]
-                    ),
-                ],
-                ignore_index=True,
+            rows.append(
+                {
+                    "Sentence length (No. of words)": sentence_length,
+                    "Yngve score": yAvg,
+                    "Yngve sum": ySum,
+                    "Frazier score": fAvg,
+                    "Frazier sum": fSum,
+                    "Sentence ID": i + 1,
+                    "Sentence": sentence.text,
+                    "Document ID": idx + 1,
+                    "Document": document[idx],
+                }
             )
+    op = pd.DataFrame(rows, columns=columns)
     # not necessary sorted already
     # op.sort_values(by=['Document ID', 'Sentence ID'], ascending=True, inplace=True)
 

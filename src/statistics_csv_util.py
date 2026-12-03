@@ -427,13 +427,15 @@ def compute_csv_column_statistics_groupBy(
             # mode always returns a series and it must be processed lambda x: stats.mode(x, keepdims=False)[0]
             df_group = df.groupby(groupByField)[_numeric_cols].agg(
                 [
-                    np.sum,
-                    np.mean,
+                    # pandas names, not np.sum etc.: pandas 2 swapped those in anyway (so the sample std, ddof=1);
+                    # pandas 3 would call numpy's own (np.std: the population std)
+                    "sum",
+                    "mean",
                     lambda x: stats.mode(x, keepdims=False)[0],
-                    np.median,
-                    np.std,
-                    np.min,
-                    np.max,
+                    "median",
+                    "std",
+                    "min",
+                    "max",
                     stats.skew,
                     stats.kurtosis,
                     percentile(25),

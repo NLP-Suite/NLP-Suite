@@ -166,7 +166,7 @@ multi_name_locations = pd.read_csv(os.path.join(GUI_IO_util.wordLists_libPath, "
 _location_alias_lookup = {}
 try:
     for _, row in multi_name_locations.iterrows():
-        multi_name_location = str(row[0]).split(", ")
+        multi_name_location = str(row.iloc[0]).split(", ")
         standard_name = row["Location single name"]
         ner_tag = row.get("NER_Tag", "")
         ner_tag_nominatim = row.get("NER_Tag_Nominatim", "")
