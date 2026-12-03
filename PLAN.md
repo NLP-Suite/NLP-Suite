@@ -37,6 +37,8 @@ Little output should change: the sweep compare against 1.6.51 is the check, and 
 
 - **pandas 3** (3.2): the deprecation warnings on 2.3 are fixed (none left in the warning sweep); next the pin, with a sweep under `future.infer_string`. Each its own commit, the sweep on the set. folium 1 done (the GIS recipes: same markers and data). (IPython is no longer installed since 1.6.51.)
 - **The spec trim** (2): `_internal/` (195 MB) holds copies of packages the frozen menu no longer imports. Trim it and check with `bundle_gate.py` on both zips.
+- **Updating on a campus network** (11; Cora, 3 Dec): a class updating from one Emory IP shares GitHub's 60 API calls an hour, and the updater's release lookup gets 403. Find the version and the zip without the API (the `releases/latest/download/` links and `lib/release_version.txt` on `current-stable` are not rate-limited), keeping the checksum check.
+- **MALLET 2.1.1** (12.6; Cora, 3 Dec): run the topic-modeling recipes on 2.1.1 (GitHub `mimno/Mallet`), then point Setup external software's link there.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 
 ## 1.6.53: analysis
@@ -50,6 +52,8 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **Models** (12.1): one configurable embedding model (2); Open English WordNet beside 3.0 (8); GlotLID for language detection (3). New options beside the old ones, with the model ID in the output.
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
 - **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
+- **The first open after unzipping** (5.1; Cora, 3 Dec): after an install or update, import the heavy libraries once in a background process while the welcome screen shows, so a student's first BERTopic or spaCy run is not the 40 s one.
+- **A sentiment model for narrative text** (12.4, 12.1 #7; Cora, 3 Dec): the BERT sentiment default and Shape of Stories use Cardiff's tweet-trained model. Add a model trained on longer text as an option beside it, with the model ID in the output; decide the default from the sweep.
 - **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
 
 ## 1.6.54 and on
@@ -61,7 +65,7 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **A documentation site in place of the wiki** (Cora, 3 Dec): Docusaurus on GitHub Pages under the NLP-Suite organization, built from the Markdown already in the repo: the 174 TIPS (one page per tool, searchable and linkable; the in-app TIPS PDFs keep being built from the same files) and the 15 `docs/wiki/` pages as Getting started. One source, so it replaces the wiki rather than adding a third copy; `publish-wiki.yml` becomes the site's build. Search engines do not index wikis of repos this size. Docusaurus to match the course site Roberto would run on his own GitHub (modelled on Emory's NLP Essentials site); check Astro Starlight when it starts. Tell Roberto before switching. Most of the work is checking that the 174 converted pages render.
 - **Further features:** a text classifier (#946, #737); quote attribution (#736); character networks (#1496); dates from a Date column (#1173).
 
-## On the published 1.6.49, by a person on Windows
+## By a person on Windows, on the 1.6.53 candidate before classes (Cora or a volunteer)
 
 Nobody has used the app by hand on Windows since 1.6.42; CI covers the rest (sweep, bundle gate, layout at 1920x1080, gallery, self-updater). By hand:
 1. The menu from the zip, and the first run of the tools that download models: BERT NER, BERTopic, fastcoref and Stanza coreference, WSI with BERT, a first Stanza download (#1704), a CoreNLP parse with the bundled JRE.
