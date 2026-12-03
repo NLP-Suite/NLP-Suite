@@ -100,7 +100,6 @@ Built from Markdown since 1.6.51 (`TIPS md/`, `build_tips.py`). `Universal depen
 
 1.6.50 took pandas, the blocking alerts, the fixed sleeps and the network checks off every GUI's start. 1.6.51 moves 54 heavy imports from the `*_main.py` files into the functions that use them (Mac, every GUI opened warm: 239 → 126 s) and stops the Parser & language setup's Stanza download at open (19 → 1.6 s). Left:
 
-- Four GUIs need a heavy module to build their window: `DB_PCACE_data_analysis_main` and `DB_PCACE_data_validation_main` (`Stanza_util`), `GIS_main` (`GIS_pipeline_util`), `wordclouds_main` (`wordclouds_util`). Move what the window needs into a light module.
 - The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
 - Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's).
 - **The first open after unzipping is the slow one** (Mac, 27 Nov): the first import of each library on a fresh unzip takes several times the warm figure (BERTopic 40 s against 9.7, spaCy 21–26 s against 1.2–1.4, scikit-learn 19 s against 0.9), most likely macOS checking each library file once; the zip ships its `.pyc` files. Possible fix: after an install or update, import the heavy libraries once in a background process while the welcome screen shows.

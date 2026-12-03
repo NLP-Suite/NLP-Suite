@@ -27,7 +27,6 @@ import config_util  # used for Google API
 import CoNLL_util
 import constants_util
 import GIS_file_check_util
-import GIS_pipeline_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -39,6 +38,7 @@ import run_script_util
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import GIS_pipeline_util
     import Stanford_CoreNLP_util
     import BERT_util
     import spaCy_util
@@ -826,6 +826,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def activate_Google_API_geocode(*args):
     if geocoder_var.get() == "Google":
+        import GIS_pipeline_util  # here, not at the top: it imports pandas and geopy, and this runs at open
+
         key = GIS_pipeline_util.getGoogleAPIkey(window, "Google-geocode-API_config.csv")
         if key == "" or key == None:
             geocoder_var.set("Nominatim")
@@ -1058,6 +1060,13 @@ open_API_config_var.set("Google Maps")
 API = tk.OptionMenu(window, open_API_config_var, "Google Maps", "Google geocoding")
 y_multiplier_integer = GUI_IO_util.placeWidget(window, GUI_IO_util.label_columns, y_multiplier_integer, API, True)
 
+
+def _view_Google_API_key(config_file):
+    import GIS_pipeline_util
+
+    GIS_pipeline_util.getGoogleAPIkey(window, config_file, True)
+
+
 open_API_config_button = tk.Button()
 if "Maps" in open_API_config_var.get():
     config_file = "Google-Maps-API_config.csv"
@@ -1067,7 +1076,7 @@ open_API_config_button = tk.Button(
     window,
     width=GUI_IO_util.open_file_directory_button_width,
     text="",
-    command=lambda: GIS_pipeline_util.getGoogleAPIkey(window, config_file, True),
+    command=lambda: _view_Google_API_key(config_file),
 )
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1119,6 +1128,8 @@ def activate_Google_API_Google_Maps(*args):
             )
         return
     if "Maps" in GIS_package_var.get():
+        import GIS_pipeline_util  # here, not at the top: it imports pandas and geopy, and this runs at open
+
         key = GIS_pipeline_util.getGoogleAPIkey(window, "Google-Maps-API_config.csv")
         if key == "" or key == None:
             GIS_package_var.set("Google Earth Pro")

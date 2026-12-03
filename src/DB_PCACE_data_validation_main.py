@@ -28,7 +28,6 @@ import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
 import run_script_util
-import Stanza_util
 
 # Track whether the database has been loaded
 _database_loaded = False
@@ -264,7 +263,7 @@ def run():
             False,
         )
         lang_name = lemmatize_lang_var.get()
-        lang_code = Stanza_util.lang_dict_rev.get(lang_name, "en")
+        lang_code = _stanza_codes.get(lang_name, "en")  # display name -> code (was a miss for variants)
 
         # Get selected simplex types from the + button lists
         # Also include the currently selected dropdown value if not already added
@@ -941,7 +940,13 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 
 # Language selection — all languages supported by Stanza
-_stanza_languages = Stanza_util.list_all_languages()
+# Stanza's languages from its resources.json, without importing Stanza (it took about 2 s at every open)
+import IO_internet_util  # noqa: E402
+import NLP_package_languages_util  # noqa: E402
+
+_stanza_lang_dict = IO_internet_util.stanza_languages()[0]
+_stanza_codes = NLP_package_languages_util.stanza_display_codes(_stanza_lang_dict)
+_stanza_languages = NLP_package_languages_util.stanza_display_names(_stanza_lang_dict.values())
 lemmatize_lang_var = tk.StringVar()
 lemmatize_lang_var.set("English")
 lemmatize_lang_menu = ttk.Combobox(

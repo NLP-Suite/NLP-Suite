@@ -33,39 +33,7 @@ import IO_internet_util
 import IO_user_interface_util
 
 
-# written by Tony Chen Gu Feb 22, 2022
-# this function is to tell whether the machine is Mac or Windows
-def get_os_type():
-    if os.name == "posix":
-        return "Mac"
-    else:
-        return "Windows"
-
-
-# get the font installation location on the machine base on the OS
-def get_font_installed():
-    os_type = get_os_type()
-    if os_type == "Mac":
-        # location where Mac OS X stores the fonts
-        font_path = "/Library/Fonts/"
-    else:
-        # location where Windows stores the fonts
-        font_path = "C:/Windows/Fonts/"
-    return font_path
-
-
-# get list of font installed on the machine
-def get_font_list():
-    font_list = os.listdir(get_font_installed())
-    # the Default should be the first font in the list
-    # it means not specifying any font for the python wordcloud, the font_path will be set to None
-    font_list = [
-        font[:-4]
-        for font in font_list
-        if font.endswith(".ttf") or font.endswith(".otf") or font.endswith(".TTF") or font.endswith(".OTF")
-    ]
-    font_list.insert(0, "Default")
-    return font_list
+from wordclouds_fonts_util import get_font_installed, get_font_list, get_os_type  # noqa: E402, F401
 
 
 # when users select the font, try both ttf and otf

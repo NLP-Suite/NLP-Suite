@@ -1199,9 +1199,9 @@ message = (
 )
 reminders_util.checkReminder(scriptName, title, message)
 
-import wordclouds_util
+import wordclouds_fonts_util  # not wordclouds_util: its matplotlib, wordcloud and pandas are needed only at RUN
 
-font_list = wordclouds_util.get_font_list()
+font_list = wordclouds_fonts_util.get_font_list()
 font["values"] = font_list
 
 GUI_util.window.mainloop()
