@@ -286,7 +286,7 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 
 - `all-MiniLM-L6-v2`, `all-distilroberta-v1` (2021), `bert-base-uncased` (2018) are dated. 2026 blog rankings name Qwen3-Embedding-0.6B and EmbeddingGemma-300m as strong small models and bge-small-en-v1.5 as the smallest ([supermemory](https://supermemory.ai/blog/best-open-source-embedding-models-benchmarked-and-ranked/), [app-lab](https://app-lab.ai/blog/choose-embedding-model-2026/)); confirm on the MTEB leaderboard and check licences (EmbeddingGemma uses Gemma terms, *judgment*).
 - **Keep:** Gensim Word2Vec, BERTopic (swap its embedder), MALLET; Gensim LDA as the no-Java fallback.
-- MALLET: Setup external software links to mallet.cs.umass.edu, whose newest download is 2.0.8 (2016). The project lives on GitHub (`mimno/Mallet`), 2.1.1 of 4 Aug 2026. Try 2.1.1 with the topic-modeling recipes before pointing the link there (checked 3 Dec).
+- MALLET: stay on 2.0.8 (mallet.cs.umass.edu). 2.1.1 (GitHub `mimno/Mallet`, 4 Aug 2026) needs the `jdk.jshell` module, which only a full JDK has; on the bundled Temurin JRE every command stops with `NoClassDefFoundError: jdk/jshell/JShellException` (3 Dec). To move: build the bundled Java with `jlink` (the JRE's modules plus `jdk.jshell`) on the build runners, or ship the JDK (larger), then the topic-modeling recipes on both zips. The setup TIPS and the folder check say to use 2.0.8.
 
 ### 12.7 Knowledge graphs, lexicons, utilities
 

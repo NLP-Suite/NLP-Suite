@@ -648,7 +648,9 @@ def check_inputExternalProgramFile(calling_script, software_dir, programName, re
             wrong_dir_msg
             + "\n\nThe "
             + programName.upper()
-            + " directory should contain, among other things, the subdirectories 'bin' and 'class'"
+            + " directory should contain, among other things, the subdirectories 'bin' and 'class'.\n\nMALLET 2.1"
+            " (a folder with 'bin' and 'lib' but no 'class') is not supported yet: it needs a full Java Development Kit,"
+            " which the NLP Suite does not include. Use MALLET 2.0.8 from " + MALLET_download
         )
         message = directory_content + unarchive_msg + select_directory_msg
 
