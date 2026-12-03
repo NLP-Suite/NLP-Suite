@@ -38,7 +38,6 @@ def run():
     dataTransformation = GUI_util.data_transformation_options_widget.get()
     knowledge_graphs_var = globals()["knowledge_graphs_var"].get()
     confidence_level = confidence_level_entry.get()
-    databases_var = globals()["databases_var"].get()
     sub_class_entry = sub_class_entry_var.get()
     ontology_list = globals()["ontology_list"]
     create_HTML_files_var = globals()["create_HTML_files_var"].get()
@@ -255,7 +254,6 @@ color_map = {}
 # knowledge_graphs_DBpedia_var=tk.IntVar() # to annotate a document using DBpedia
 # knowledge_graphs_YAGO_var=tk.IntVar() # to annotate a document using YAGO
 confidence_level_var = tk.StringVar()
-databases_var = tk.StringVar()
 ontology_class_var = tk.StringVar()
 sub_class_entry_var = tk.StringVar()
 create_HTML_files_var = tk.IntVar()

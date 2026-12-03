@@ -185,7 +185,6 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.52: options the GUI offers that do not work.** Wire each one up or take it out of the GUI, as 1.6.50 did for the menus:
 - File spell checker: colloquial gerunds (tellin') flagged as typos (#1523).
-- Knowledge base: the Databases widget for Wikipedia/Wikidata was never implemented (#831).
 
 **1.6.52: retest, then fix or close.** #1561, #1516, #1520, #1403, #1417, #1440, #1335, #1281, #1289 (Google Earth: only until June 2027), #1503, #1599.
 
