@@ -35,7 +35,6 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
 
-- **vocd-D changes on every run:** `statistics_corpus_lexical_diversity_util` samples tokens with an unseeded `np.random.choice`, so the corpus profiler's vocd-D moves by up to 4 points between two runs of the same corpus. Seed it so a run can be repeated.
 - **The spec trim** (2): done (`_internal/` 144 → 60 MB on the Mac, `bundle_gate.py` clean on a local build). The release checks confirm it on both zips.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
 

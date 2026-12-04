@@ -37,9 +37,8 @@ REL_TOL = 1e-9
 #   names      the file names themselves vary from run to run: such files are compared by count, not name
 # Found by running the same zip twice (22 Nov, 1.6.45): everything else was identical.
 NOISE = [
-    # langdetect's confidence and vocd-D's sampling are random
+    # langdetect's confidence is random (vocd-D's sampling is seeded since 1.6.52)
     ("*", "*anguage*detect*", "ignore", ("Probability", "Confidence", "langdetect probability")),
-    ("*", "*exical*iversity*", "ignore", ("vocd-D", "vocd_D", "VOCD-D")),
     # CoreNLP's speed assessment is a timing
     ("*", "*speed*assess*", "skip", ()),
     # Character Emotion Arcs builds a sentence's characters from a set: their order, and which of

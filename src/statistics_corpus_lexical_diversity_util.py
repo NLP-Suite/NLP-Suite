@@ -78,15 +78,18 @@ def _mtld(tokens, threshold=0.72):
     return (forward + backward) / 2.0
 
 
-def _vocd_single(tokens, sample_size):
+def _vocd_single(tokens, sample_size, rng):
     if sample_size > len(tokens):
         return _ttr(tokens)
-    indices = np.random.choice(len(tokens), sample_size, replace=False)
+    indices = rng.choice(len(tokens), sample_size, replace=False)
     sample = [tokens[i] for i in indices]
     return _ttr(sample)
 
 
-def _vocd(tokens, n_trials=100, min_sample=35, max_sample=50):
+def _vocd(tokens, n_trials=100, min_sample=35, max_sample=50, seed=0):
+    # The samples come from a generator seeded here, so the same text always gets the same D (numpy's global,
+    # unseeded generator moved D by up to 4 points between two runs of the same corpus).
+    rng = np.random.default_rng(seed)
     if len(tokens) < min_sample:
         return 0.0
     actual_max = min(max_sample, len(tokens))
@@ -96,7 +99,7 @@ def _vocd(tokens, n_trials=100, min_sample=35, max_sample=50):
 
     observed_ttrs = {}
     for ss in sample_sizes:
-        ttrs = [_vocd_single(tokens, ss) for _ in range(n_trials)]
+        ttrs = [_vocd_single(tokens, ss, rng) for _ in range(n_trials)]
         observed_ttrs[ss] = np.mean(ttrs)
 
     best_d = 50.0
