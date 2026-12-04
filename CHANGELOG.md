@@ -7,6 +7,7 @@ release workflow). Keep the newest version's section at the very top and update 
 ## Unreleased (1.6.55): the look of every window
 
 - The five-line welcome text at the top of every tool is now one line, and the release number sits beside the logo, so each window is about 40 px shorter.
+- The release label says what it means: "Version 1.6.55 (up to date)", or "(1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56".
 
 ## Unreleased (1.6.54)
 

@@ -1,0 +1,59 @@
+"""The release label beside the logo of every window (GUI_util.display_release).
+
+It showed "Release 1.6.49/1.6.54" with no word on what the two numbers were (docs/future-work.md 6.2 #4); the
+hover text that explained them was lost in the grid layout. No third-party imports; tested in
+tests/test_release_label_util.py.
+"""
+
+
+def parse_release_version(version_string):
+    """'1.6.22' -> (1, 6, 22), so releases can be compared numerically.
+
+    The previous parser sliced every SECOND character ([i:i+1] for i in range(0, len, 2)), which silently
+    assumed SINGLE-DIGIT parts: it read '5.3.4' correctly but truncated '1.6.22' to ('1','6','2') -- making
+    1.6.21 and 1.6.22 indistinguishable and any two-digit release un-announceable.
+
+    Returns (0, 0, 0) for anything unparseable (empty file, 'Not Found', '0.0.0' offline sentinel) so a
+    malformed value NEVER nags the user -- this is a non-essential check. Tolerates a leading 'v' and
+    trailing whitespace/newlines, and pads short versions ('1.7' -> (1, 7, 0))."""
+    s = str(version_string or "").strip().lstrip("vV")
+    parts = []
+    for p in s.split("."):
+        p = p.strip()
+        if not p.isdigit():
+            return (0, 0, 0)
+        parts.append(int(p))
+    if not parts:
+        return (0, 0, 0)
+    parts = (parts + [0, 0, 0])[:3]
+    return tuple(parts)
+
+
+def label(local, GitHub=None):
+    """The label's text: this install's version, and the newest on GitHub when it is newer.
+
+    GitHub is None while the check is running, "0.0.0" when it could not be made (no internet).
+    """
+    local = str(local or "").strip()
+    shown = "Version " + local
+    if GitHub is None:
+        return shown + " (checking for updates…)"
+    GitHub = str(GitHub).strip()
+    if GitHub == "0.0.0":
+        return shown + " (could not check for updates)"
+    local_parsed, GitHub_parsed = parse_release_version(local), parse_release_version(GitHub)
+    if (0, 0, 0) in (local_parsed, GitHub_parsed):
+        return shown
+    if update_available(local, GitHub):
+        return shown + " (" + GitHub + " available)"
+    return shown + " (up to date)"
+
+
+def update_available(local, GitHub):
+    """True when GitHub has a newer release than this install (red label); False also when it is unknown."""
+    local_parsed, GitHub_parsed = parse_release_version(local), parse_release_version(GitHub)
+    return (0, 0, 0) not in (local_parsed, GitHub_parsed) and local_parsed < GitHub_parsed
+
+
+def colour(local, GitHub=None):
+    return "red" if update_available(local, GitHub) else "gray40"

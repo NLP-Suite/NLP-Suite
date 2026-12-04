@@ -122,6 +122,7 @@ import config_util
 import GUI_IO_util
 import IO_files_util
 import IO_internet_util
+import release_label_util
 import reminders_util
 import run_disabled_reason_util
 import run_script_util
@@ -435,27 +436,7 @@ def get_GitHub_release_version(silent=True):
     return GitHub_newest_release
 
 
-def parse_release_version(version_string):
-    """'1.6.22' -> (1, 6, 22), so releases can be compared numerically.
-
-    The previous parser sliced every SECOND character ([i:i+1] for i in range(0, len, 2)), which silently
-    assumed SINGLE-DIGIT parts: it read '5.3.4' correctly but truncated '1.6.22' to ('1','6','2') -- making
-    1.6.21 and 1.6.22 indistinguishable and any two-digit release un-announceable.
-
-    Returns (0, 0, 0) for anything unparseable (empty file, 'Not Found', '0.0.0' offline sentinel) so a
-    malformed value NEVER nags the user -- this is a non-essential check. Tolerates a leading 'v' and
-    trailing whitespace/newlines, and pads short versions ('1.7' -> (1, 7, 0))."""
-    s = str(version_string or "").strip().lstrip("vV")
-    parts = []
-    for p in s.split("."):
-        p = p.strip()
-        if not p.isdigit():
-            return (0, 0, 0)
-        parts.append(int(p))
-    if not parts:
-        return (0, 0, 0)
-    parts = (parts + [0, 0, 0])[:3]
-    return tuple(parts)
+parse_release_version = release_label_util.parse_release_version
 
 
 def check_GitHub_release(local_release_version: str, silent=False, GitHub_newest_release=None):
@@ -515,10 +496,12 @@ def display_release():
         y_multiplier_integer = -0.9
 
     local_shown = str(release_version_var.get().replace("\n", ""))
-    # the release on GitHub is checked on a thread (below): until it answers, "..." stands in for it
-    release_lb = tk.Label(window, text="Release " + local_shown + "/...", foreground="red")  # height=1,
+    # the release on GitHub is checked on a thread (below): until it answers, the label says it is checking
+    release_lb = tk.Label(
+        window, text=release_label_util.label(local_shown), foreground=release_label_util.colour(local_shown)
+    )
     if GUI_IO_util.grid_layout_enabled:
-        # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats under the
+        # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats beside the
         # logo at the top-left. display_release() runs at the END (GUI_bottom, after finalize_grid_layout),
         # so gridding it dropped it into a row BELOW the tall intro (far-left, y~94), and its ~107px width
         # also forced the narrow left column wide. .place touches no column and reproduces the classic
@@ -538,7 +521,7 @@ def display_release():
             False,
             90,
             GUI_IO_util.help_button_x_coordinate,
-            "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannnot be retrieved and is displayed as 0.0.0.",
+            "The NLP Suite release on your machine, and the newest release on GitHub when it is newer.\nWithout internet the newest release cannot be checked.",
         )
     # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
     # about 30 s). The thread touches no Tk; the main thread picks up its answer.
@@ -556,7 +539,10 @@ def display_release():
             return
         GitHub_newest_release = answer.get("release", "0.0.0")
         try:
-            release_lb.config(text="Release " + local_shown + "/" + GitHub_newest_release)
+            release_lb.config(
+                text=release_label_util.label(local_shown, GitHub_newest_release),
+                foreground=release_label_util.colour(local_shown, GitHub_newest_release),
+            )
         except tk.TclError:  # the window was closed before GitHub answered
             return
         # check and display a possible warning message
@@ -564,8 +550,8 @@ def display_release():
             GitHub_release_version_var.set(GitHub_newest_release)
             check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
         else:
-            # no popup: the 0.0.0 top-left already says it, and its hover text explains it
-            print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
+            # no popup: the label top-left already says the check could not be made
+            print("The newest NLP Suite release on GitHub could not be checked (no internet).")
 
     window.after(50, show_answer)
     # the release on GitHub, if this session already knows it (it is shown when the thread answers)
