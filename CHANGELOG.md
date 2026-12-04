@@ -6,6 +6,8 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- Character network and quote attribution: the title before a name is kept ("Mrs. Bennet", which Stanza tags as "Bennet"), and a surname used with two titles is a family's, so Mrs. Bennet, Mr. Bennet and Elizabeth Bennet are three characters and Miss Bingley is not Mr. Bingley. Checked on a hand-coded chapter of Pride and Prejudice: every character's name count now matches the hand count (Mrs. and Mr. Bennet had none, folded into Elizabeth), and speakers found went from 3 to 7 of 19.
+- Coreference (Stanza and BERT/fastcoref): a pronoun is replaced by the name used most often in its chain, not by the chain's first description ("her husband" had replaced 87 pronouns in that chapter); possessives keep the possessive ("his" -> "Mr. Bingley's"). Pronouns given the right character: Stanza 17% -> 66%, fastcoref 58% -> 69%. Stanza's coreferenced text keeps its paragraphs and spacing.
 - Text classifier: a Features menu adds sentence embeddings beside TF-IDF words. Embeddings need far fewer labeled documents (on four newsgroup topics with 5 labeled documents each, F1 0.94 against 0.65) but have no top-words table, so TF-IDF stays the default. The model is the Parser & language setup's Embedding model, else all-MiniLM-L6-v2; long documents are embedded in 150-word windows.
 - The corpus profiler annotates each document with Stanza once instead of five times (once per section): annotated documents are kept, up to about 300,000 words, and reused.
 - GIS geocoding with Nominatim waits only for what is left of the one second its usage policy requires between requests, instead of a full second after each one.
