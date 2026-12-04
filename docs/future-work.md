@@ -185,7 +185,6 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.53: analysis.**
 - BERT word embeddings in context: average each word's contextual vector over its occurrences in the corpus (#1671).
-- Multi-word NER as one record, a "Complete NER" field (#701, #1329, #1450).
 - Speed: pandas instead of per-record loops (#1507), the dictionary annotator (#517), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
 - Languages: multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948, with OEWN); stopwords per language and a user stopword file (#881, #272).
 
@@ -199,7 +198,7 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 - Expected running time in reminders (#883, #547); first-run experience (#580, with the UI overhaul).
 
 **Roberto's call: wishlist or close.**
-- Charts: #44, #302, #445, #695, #734, #735, #1203, #1308, #1331, #1339, #1566.
+- Charts: #44, #302, #445, #695, #734, #735, #1203, #1308, #1331, #1339.
 - csv tools: #273, #276, #713, #733, #1313.
 - Search: #1306, #1403.
 - SVO social-actor filters: #664, #1323, #1342.
@@ -269,7 +268,7 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 
 ### 12.4 Sentiment and emotion
 
-- **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, a poor fit for narrative text. The multilingual one is the hard-coded default in `BERT_util.sentiment_main()`.
+- **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, but measured on narrative (4 Dec 2026, `tests/sentiment_model_eval.py`: Alm's annotated fairy tales and SST-5) the English one is the best licensed model: 67% on the fairy tales against 70% for j-hartmann's 3-class RoBERTa-large (no licence, 13 times slower) and 29% for SiEBERT (no neutral class; most story sentences are neutral). Kept as the default; the multilingual one stays for other languages.
 - **Obsolete for accuracy:** CoreNLP sentiment (RNTN, 2013), Stanza sentiment, SentiWordNet 3.0, TextBlob/Pattern. Move to "Legacy".
 - **ANEW** (`lib/sentimentLib/EnglishANEW.csv`, 1999, about 1,000 words): Warriner et al. 2013 (about 14k words) or NRC VAD have the same valence/arousal/dominance columns (*judgment*).
 - **Keep:** VADER, hedonometer (also feeds Shape of Stories), NRC EmoLex.

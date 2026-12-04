@@ -52,9 +52,9 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **Languages:** multilingual WordNet through the Open Multilingual WordNet in NLTK (#722, #948); stopwords per language and a user stopword file (#881, #272).
 - **Speed** (5.2): profile one real corpus per heavy tool. Then replace the per-record loops the profile shows (#1507, #517, #765, #1506).
 - **The first open after unzipping** (5.1; Cora, 3 Dec): after an install or update, import the heavy libraries once in a background process while the welcome screen shows, so a student's first BERTopic or spaCy run is not the 40 s one.
-- **A sentiment model for narrative text** (12.4, 12.1 #7; Cora, 3 Dec): the BERT sentiment default and Shape of Stories use Cardiff's tweet-trained model. Add a model trained on longer text as an option beside it, with the model ID in the output; decide the default from the sweep.
+- **A sentiment model for narrative text**: measured 4 Dec, no change: the English Cardiff model already in use is the best licensed model on annotated fairy tales (future-work 12.4, `tests/sentiment_model_eval.py`).
 - **GLiNER in the course** (Cora, 3 Dec): a TIPS page with a worked example (entity types the student names, e.g. "protest", "weapon", "newspaper") and a sample-corpus recipe, so the NER week can teach it.
-- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (Document ID in "by Document" charts), #1573, #1564, #1523 (colloquial gerunds in the spell checker).
+- **Enhancements from 8.1:** #1575 (WSI csv), #1566 (done: reading order, hyperlinks), #1573, #1564, #1523 (done).
 
 ## 1.6.54 and on
 
