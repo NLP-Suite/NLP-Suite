@@ -139,8 +139,12 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 videos_lookup = {"No videos available": ""}
 videos_options = "No videos available"
-TIPS_lookup = {"No TIPS available": ""}
-TIPS_options = "No TIPS available"
+TIPS_lookup = {
+    "Text classifier": "TIPS_NLP_Text classifier.pdf",
+    "Stopwords": "TIPS_NLP_Stopwords.pdf",
+    "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
+}
+TIPS_options = "Text classifier", "Stopwords", "Statistical measures"
 
 
 def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):

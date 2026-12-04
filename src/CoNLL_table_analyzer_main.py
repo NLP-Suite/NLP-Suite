@@ -1666,6 +1666,8 @@ TIPS_lookup = {
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "Network Graphs (via Gephi)": "TIPS_NLP_Gephi network graphs.pdf",
+    "Character network": "TIPS_NLP_Character network.pdf",
+    "Quote attribution": "TIPS_NLP_Quote attribution.pdf",
 }
 TIPS_options = (
     "CoNLL Table",
@@ -1685,6 +1687,8 @@ TIPS_options = (
     "Excel smoothing data series",
     "Statistical measures",
     "Network Graphs (via Gephi)",
+    "Character network",
+    "Quote attribution",
 )
 
 # add all the lines to the end to every special GUI

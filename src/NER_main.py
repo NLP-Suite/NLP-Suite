@@ -971,12 +971,14 @@ TIPS_lookup = {
     "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
     "CoreNLP NER (Named Entity Recognition)": "TIPS_NLP_NER tags across packages.pdf",
     "NER tags across packages": "TIPS_NLP_NER tags across packages.pdf",
+    "NER with GLiNER": "TIPS_NLP_NER GLiNER.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
 }
 TIPS_options = (
     "CoreNLP NER (Named Entity Recognition)",
     "NER tags across packages",
+    "NER with GLiNER",
     "csv files - Problems & solutions",
     "Statistical measures",
     "Stanford CoreNLP supported languages",
