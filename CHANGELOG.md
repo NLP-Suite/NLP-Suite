@@ -10,6 +10,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - The release label says what it means: "Version 1.6.55 (up to date)", or "(1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56".
 - Window titles are the tool's name ("Wordclouds"), without "Graphical User Interface (GUI) for" in front.
 - The four blank buttons at the right of the INPUT/OUTPUT row are one "Open" menu: INPUT file, INPUT files directory, OUTPUT files directory, I/O config file. The paste button is labelled "Paste text". Wordclouds no longer runs 71 px past the right edge of its window.
+- The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.
 
 ## Unreleased (1.6.54)
 

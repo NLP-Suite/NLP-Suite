@@ -2222,106 +2222,111 @@ def GUI_bottom(
         # create_chart_output_checkbox.set(1)
         # y_multiplier_integer=y_multiplier_integer+1
         # y_multiplier_integer=y_multiplier_integer+1
-        charts_package_options = ["No charts", "Excel", "Python Plotly (dynamic)", "Python Plotly (static)"]
-        # TODO EXCEL widget (same as open reminders)
         charts_package_options_widget.set("Excel")
-        charts_package_menu_lb = tk.OptionMenu(window, charts_package_options_widget, *charts_package_options)
-        y_multiplier_integer = GUI_IO_util.placeWidget(
-            window,
-            GUI_IO_util.open_TIPS_x_coordinate,
-            y_multiplier_integer,
-            charts_package_menu_lb,
-            True,
-            False,
-            False,
-            False,
-            90,
-            GUI_IO_util.open_TIPS_x_coordinate,
-            "Select the package you wish to use to visualize charts: Excel or Plotly (dynamic/static).\nSelect the 'No charts' option if you do not wish to compute and visualize charts.",
-        )
-
-        # TODO chart type widget (same as setup)
-        if scriptName == "data_visualization_main.py":
-            charts_type_options = [
-                "_________________ Excel & Python options",
-                "Bar chart",
-                "Line chart",
-                "Pie chart",
-                "_________________ Open GUI",
-                "Geographic maps (Open GUI)",
-                "Wordcloud (Open GUI)",
-            ]
-        else:
-            charts_type_options = [
-                "_________________ Excel & Python options",
-                "Bar chart",
-                "Line chart",
-                "Pie chart",
-                "_________________ Open GUI",
-                "Bubble, Radar, Scatter plots (Open GUI)",
-                "Boxplot (Open GUI)",
-                "Colormap (Open GUI)",
-                "Comparative bar charts (Open GUI)",
-                "Geographic maps (Open GUI)",
-                "Gephi (Open GUI)",
-                "Sankey flowchart (Open GUI)",
-                "Sunburst chart (Open GUI)",
-                "Time mapper (Open GUI)",
-                "Treemap chart (Open GUI)",
-                "Wordcloud (Open GUI)",
-            ]
         charts_type_options_widget.set("Bar chart")
-        charts_type_menu_lb = tk.OptionMenu(window, charts_type_options_widget, *charts_type_options)
-        # place widget with hover-over info
-        y_multiplier_integer = GUI_IO_util.placeWidget(
-            window,
-            GUI_IO_util.open_reminders_x_coordinate,
-            y_multiplier_integer,
-            charts_type_menu_lb,
-            True,
-            False,
-            False,
-            False,
-            90,
-            GUI_IO_util.open_TIPS_x_coordinate,
-            "Charts can be visualized automatically as bar, line, or pie charts. Select your preferred option.\nMany more chart types are available in the specialized GUI data_visualization_main.py.\nOpen that GUI and select the csv file and variable you wish to chart.",
-        )
-
-        data_transformation_options = [
-            "No transformation",
-            "Normalize by document size",
-            "Ln",
-            "Log",
-            "Square rooot",
-            "Z score",
-        ]
         data_transformation_options_widget.set("No transformation")
-        data_transformation_menu_lb = tk.OptionMenu(
-            window, data_transformation_options_widget, *data_transformation_options
-        )
-        # place widget with hover-over info
-        y_multiplier_integer = GUI_IO_util.placeWidget(
-            window,
-            GUI_IO_util.open_setup_x_coordinate,
-            y_multiplier_integer,
-            data_transformation_menu_lb,
-            True,
-            False,
-            False,
-            False,
-            90,
-            GUI_IO_util.open_reminders_x_coordinate,
-            "Select the type of data transformation you wish to apply in plotting charts.\nAll charts involving multiple documents are automatically normalized by document size.",
-        )
+        makes_charts = os.path.basename(scriptName) not in GUI_IO_util.NO_CHART_GUIS
+        if makes_charts:
+            charts_package_options = ["No charts", "Excel", "Python Plotly (dynamic)", "Python Plotly (static)"]
+            # TODO EXCEL widget (same as open reminders)
+            charts_package_options_widget.set("Excel")
+            charts_package_menu_lb = tk.OptionMenu(window, charts_package_options_widget, *charts_package_options)
+            y_multiplier_integer = GUI_IO_util.placeWidget(
+                window,
+                GUI_IO_util.open_TIPS_x_coordinate,
+                y_multiplier_integer,
+                charts_package_menu_lb,
+                True,
+                False,
+                False,
+                False,
+                90,
+                GUI_IO_util.open_TIPS_x_coordinate,
+                "Select the package you wish to use to visualize charts: Excel or Plotly (dynamic/static).\nSelect the 'No charts' option if you do not wish to compute and visualize charts.",
+            )
 
-        def run_data_transformation(*args):
-            if "Normalize" in data_transformation_options_widget.get():
-                mb.showwarning(
-                    title="Warning",
-                    message="All charts involving multiple documents are automatically normalized by document size",
-                )
+            # TODO chart type widget (same as setup)
+            if scriptName == "data_visualization_main.py":
+                charts_type_options = [
+                    "_________________ Excel & Python options",
+                    "Bar chart",
+                    "Line chart",
+                    "Pie chart",
+                    "_________________ Open GUI",
+                    "Geographic maps (Open GUI)",
+                    "Wordcloud (Open GUI)",
+                ]
+            else:
+                charts_type_options = [
+                    "_________________ Excel & Python options",
+                    "Bar chart",
+                    "Line chart",
+                    "Pie chart",
+                    "_________________ Open GUI",
+                    "Bubble, Radar, Scatter plots (Open GUI)",
+                    "Boxplot (Open GUI)",
+                    "Colormap (Open GUI)",
+                    "Comparative bar charts (Open GUI)",
+                    "Geographic maps (Open GUI)",
+                    "Gephi (Open GUI)",
+                    "Sankey flowchart (Open GUI)",
+                    "Sunburst chart (Open GUI)",
+                    "Time mapper (Open GUI)",
+                    "Treemap chart (Open GUI)",
+                    "Wordcloud (Open GUI)",
+                ]
+            charts_type_options_widget.set("Bar chart")
+            charts_type_menu_lb = tk.OptionMenu(window, charts_type_options_widget, *charts_type_options)
+            # place widget with hover-over info
+            y_multiplier_integer = GUI_IO_util.placeWidget(
+                window,
+                GUI_IO_util.open_reminders_x_coordinate,
+                y_multiplier_integer,
+                charts_type_menu_lb,
+                True,
+                False,
+                False,
+                False,
+                90,
+                GUI_IO_util.open_TIPS_x_coordinate,
+                "Charts can be visualized automatically as bar, line, or pie charts. Select your preferred option.\nMany more chart types are available in the specialized GUI data_visualization_main.py.\nOpen that GUI and select the csv file and variable you wish to chart.",
+            )
 
-        data_transformation_options_widget.trace_add("write", run_data_transformation)
+            data_transformation_options = [
+                "No transformation",
+                "Normalize by document size",
+                "Ln",
+                "Log",
+                "Square rooot",
+                "Z score",
+            ]
+            data_transformation_options_widget.set("No transformation")
+            data_transformation_menu_lb = tk.OptionMenu(
+                window, data_transformation_options_widget, *data_transformation_options
+            )
+            # place widget with hover-over info
+            y_multiplier_integer = GUI_IO_util.placeWidget(
+                window,
+                GUI_IO_util.open_setup_x_coordinate,
+                y_multiplier_integer,
+                data_transformation_menu_lb,
+                True,
+                False,
+                False,
+                False,
+                90,
+                GUI_IO_util.open_reminders_x_coordinate,
+                "Select the type of data transformation you wish to apply in plotting charts.\nAll charts involving multiple documents are automatically normalized by document size.",
+            )
+
+            def run_data_transformation(*args):
+                if "Normalize" in data_transformation_options_widget.get():
+                    mb.showwarning(
+                        title="Warning",
+                        message="All charts involving multiple documents are automatically normalized by document size",
+                    )
+
+            data_transformation_options_widget.trace_add("write", run_data_transformation)
 
         def open_GUI(*args):
             if "Geographic" in charts_type_options_widget.get():
@@ -2331,7 +2336,8 @@ def GUI_bottom(
             if "_____________" in charts_type_options_widget.get():
                 charts_type_options_widget.set("Bar chart")
 
-        charts_type_options_widget.trace_add("write", open_GUI)
+        if makes_charts:
+            charts_type_options_widget.trace_add("write", open_GUI)
 
         # if not 'data_manipulation_main.py' in scriptName and not 'data_visualization_1_main.py' in scriptName :
         data_tools_options = ["Data/corpus sampling", "Data manipulation", "Data statistics", "Data visualization"]

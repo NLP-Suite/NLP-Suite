@@ -509,6 +509,22 @@ grid_layout_enabled = True
 #   'darwin' -> macOS only. Grid fits Windows, but its width-expansion (Mac's wider default font) overflows
 #               the smaller Mac screen, so on Mac these keep the compact hand-tuned .place coordinates.
 # To add a Windows-/Linux-only opt-out later, just use scope 'win32' / 'linux'.
+# GUIs whose RUN makes no chart: GUI_bottom leaves out the chart package, chart type and data transformation
+# menus, which did nothing there (docs/future-work.md 6.2 #5). tests/test_no_chart_guis.py fails if one of these
+# starts reading a chart setting, so the list cannot hide a menu a GUI uses.
+NO_CHART_GUIS = {
+    "charts_Excel_main.py",
+    "data_manipulation_main.py",
+    "file_manager_main.py",
+    "file_matcher_main.py",
+    "file_merger_main.py",
+    "GIS_symbolic_main.py",
+    "narrative_analysis_ALL_main.py",
+    "text_classifier_main.py",
+    "wordclouds_main.py",
+}
+
+
 GRID_OPT_OUT = {
     "DB_PCACE_data_analysis_main.py": "all",
     "DB_PCACE_data_validation_main.py": "all",
