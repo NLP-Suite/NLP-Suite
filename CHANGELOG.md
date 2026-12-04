@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Punctuation as figures of pathos also writes NLP_punctuation_share.csv and a chart: each document's exclamation and question marks as a percentage of all its punctuation marks, with a corpus row, so corpora that punctuate differently can be compared (#1573).
 - Word Sense Induction writes NLP_WSI_senses.csv: every occurrence of each keyword with its sense, sentence and document (a hyperlink), to sort, filter and chart. Its working files (sentence pickles, NumPy centroids, the extension-less senses file) are deleted after the run (#1575).
 - Excel charts by document list the documents in the order they were read, not alphabetically, and the by-document frequency table's documents are hyperlinks again, so they open with a click (#1566).
 - Spell checker (edit distance): colloquial gerunds such as tellin' and nothin' are kept whole and no longer reported as typos of telling and nothing (#1523).

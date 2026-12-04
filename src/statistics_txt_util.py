@@ -74,6 +74,7 @@ import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import punctuation_share_util
 import reminders_util
 import statistics_csv_util
 import statistics_statistical_tests_util
@@ -1229,6 +1230,42 @@ def repetition_k(k_str, default):
     return k, ""
 
 
+def _punctuation_share_table(
+    window, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, punctuation_counts
+):
+    """! and ? as percentages of all punctuation marks, by document and for the corpus, and its chart (#1573)."""
+    files = []
+    rows = punctuation_share_util.share_rows(
+        [
+            (doc_id, IO_csv_util.dressFilenameForCSVHyperlink(doc), e, q, n)
+            for doc_id, (doc, e, q, n) in sorted(punctuation_counts.items())
+        ]
+    )
+    outputFilename = IO_files_util.generate_output_file_name(
+        inputFilename, inputDir, outputDir, ".csv", "punctuation_share"
+    )
+    if IO_csv_util.list_to_csv(window, [punctuation_share_util.HEADER] + rows, outputFilename):
+        return files
+    files.append(outputFilename)
+    if chartPackage != "No charts":
+        outputFiles = charts_util.run_all(
+            [[1, 5], [1, 6]],
+            outputFilename,
+            outputDir,
+            outputFileLabel="punct_share",
+            chartPackage=chartPackage,
+            dataTransformation=dataTransformation,
+            chart_type_list=["bar"],
+            chart_title="Exclamation and Question Marks as a Share of All Punctuation Marks",
+            column_xAxis_label_var="Document",
+            column_yAxis_label_var="% of punctuation marks",
+            hover_info_column_list=[],
+        )
+        if outputFiles:
+            files.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
+    return files
+
+
 def process_words(
     window,
     configFileName,
@@ -1254,6 +1291,7 @@ def process_words(
     exclamation_punctuation = 0
     question_punctuation = 0
     punctuation_docs = []
+    punctuation_counts = {}  # documentID -> [document, !, ?, all punctuation marks] (pathos; #1573)
     header = []
     fileLabel = ""
     columns_to_be_plotted_xAxis = []
@@ -1443,6 +1481,12 @@ def process_words(
             else:
                 words = tokenize_stanza_text(stanzaPipeLine(s))
             words_with_stop = [word for word in words if word.isalpha()]
+            if "pathos" in processType.lower():
+                _e, _q, _n = punctuation_share_util.count(words)
+                _c = punctuation_counts.setdefault(documentID, [doc, 0, 0, 0])
+                _c[1] += _e
+                _c[2] += _q
+                _c[3] += _n
             # print(words_with_stop)
             # don't process stopwords
             filtered_words = words
@@ -1892,6 +1936,13 @@ def process_words(
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+
+    if "pathos" in processType.lower() and punctuation_counts:
+        filesToOpen.extend(
+            _punctuation_share_table(
+                window, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, punctuation_counts
+            )
+        )
 
     if "Repetition" in processType and chartPackage != "No charts":
         import pandas as _pd
