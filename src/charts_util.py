@@ -41,6 +41,7 @@ import csv_hyperlink_util
 import csv_words_util
 import IO_csv_util
 import IO_internet_util
+import missing_sentence_ids_util
 import IO_user_interface_util
 
 # Esri tiles: OpenStreetMap refuses a map page opened from disk (map_tiles_util)
@@ -1113,60 +1114,18 @@ def get_data_to_be_plotted_NO_counts(inputFilename, withHeader_var, headers, col
 
 
 # TODO Samir very slow
-def process_sentenceID_record(
-    Row_list,
-    Row_list_new,
-    index,
-    start_sentence,
-    end_sentence,
-    header,
-    sentenceID_pos,
-    docCol_pos,
-    docName_pos,
-    frequency_pos,
-    save_current,
-):
-    # Append one filler row per missing sentence (start_sentence .. end_sentence-1). Each filler carries
-    # the document's ID/name (constant across the gap), the missing Sentence ID, and 0 in every frequency
-    # column (blank elsewhere). A prototype row is built ONCE and copied per sentence -- the old code
-    # rescanned all columns for every missing sentence (O(gap x columns)) and fired two timed_alert
-    # console prints on every call (thousands of times on a corpus).
-    # Fixes a latent bug: the old inner loop wrote temp[frequency_pos[i]] (i = sentence number) instead
-    # of iterating the frequency positions -> IndexError / wrong column once i exceeded len(frequency_pos).
-    template = [""] * len(header)
-    if isinstance(docCol_pos, int):
-        template[docCol_pos] = Row_list[index][docCol_pos]
-    if isinstance(docName_pos, int):
-        template[docName_pos] = Row_list[index][docName_pos]
-    for p in frequency_pos:
-        if isinstance(p, int):
-            template[p] = 0
-    for i in range(start_sentence, end_sentence, 1):
-        row = template.copy()
-        row[sentenceID_pos] = i
-        Row_list_new.append(row)
-
-    if save_current:
-        Row_list_new.append(Row_list[index])
-
-    return Row_list_new
 
 
-# written by Yi Wang
-# rewritten by Roberto July 2022
+# written by Yi Wang; rewritten by Roberto July 2022; filling moved to missing_sentence_ids_util (#765)
 
 
 # input can be a csv filename or a dataFrame
 # output is a csv file
-# TODO Samir very slow
-def add_missing_IDs(input, outputFilename):
-
-    # Count each document's sentences with a TOKENIZE-ONLY pipeline (built once here). The old code ran
-    # the shared tokenize+lemma pipeline and lemmatized every word of every document just to count its
-    # sentences -- lemmatization does not affect sentence segmentation, so this gives the SAME count while
-    # dropping the per-word neural lemmatizer inference (the dominant cost that made this 'VERY SLOW').
-    sentence_counter = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize", use_gpu=False, verbose=False)
-    # TODO temporary to measure process time
+def add_missing_IDs(input, outputFilename, sentence_counts=None):
+    """Write the table with a row for every sentence of every document (missing_sentence_ids_util.fill).
+    sentence_counts: {Document ID: number of sentences}, from the CoNLL table the values came from
+    (missing_sentence_ids_util.counts_from_conll). Without it each document's text is split into sentences with
+    Stanza's tokenizer, about 0.3 s a document."""
     startTime = IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis start", "Started running Excel Add missing IDs at", True, "", True, "", True
     )
@@ -1174,114 +1133,12 @@ def add_missing_IDs(input, outputFilename):
         df = input
     else:
         df = csv_words_util.read_csv(input, encoding="utf-8", on_bad_lines="skip")
-    # define variables
-    start_sentence = 1  # first sentence in loop
-    end_sentence = 1  # last sentence in loop
-    number_sentences = []
-    Row_list_new = []
-    sentenceID_pos, docCol_pos, docName_pos, frequency_pos, header = IO_csv_util.header_check(input)
+    header = list(df.columns)
     Row_list = IO_csv_util.df_to_list(df)
-    len_Row_list = len(Row_list)
-    for index, row in enumerate(Row_list):
-        newDoc = False
-        if index == 0:  # first record
-            newDoc = True
-        elif row[docCol_pos] - Row_list[index - 1][docCol_pos] > 0:
-            newDoc = True
-
-        if newDoc:
-            start_sentence = 1
-            end_sentence = row[sentenceID_pos]
-            inputFilename = row[docName_pos]
-            inputFilename = IO_csv_util.undressFilenameForCSVHyperlink(inputFilename)
-            text = open(inputFilename, encoding="utf-8", errors="ignore").read()
-            number_sentences.append([inputFilename, len(sentence_counter(text).sentences)])
-
-            # check whether the last sentence for the previous doc was less than number of sentences
-            if index == 0:  # first record in df
-                Row_list_new = process_sentenceID_record(
-                    Row_list,
-                    Row_list_new,
-                    index,
-                    start_sentence,
-                    end_sentence,
-                    header,
-                    sentenceID_pos,
-                    docCol_pos,
-                    docName_pos,
-                    frequency_pos,
-                    save_current=True,
-                )
-            else:  # index>0 all other records
-                # select the number of sentences for the right document
-                for i in range(len(number_sentences)):
-                    # TODO hyperlinks should be removed in file before passing it to add_missing_IDs
-                    if (
-                        IO_csv_util.undressFilenameForCSVHyperlink(Row_list[index - 1][docName_pos])
-                        == number_sentences[i][0]
-                    ):
-                        n_sentences = number_sentences[i][1]
-                if Row_list[index - 1][sentenceID_pos] < n_sentences:
-                    start_sentence = Row_list[index - 1][sentenceID_pos] + 1
-                    end_sentence = n_sentences + 1
-                    # pass index-1 as argument since we are adding sentence IDs to the previous document
-                    Row_list_new = process_sentenceID_record(
-                        Row_list,
-                        Row_list_new,
-                        index - 1,
-                        start_sentence,
-                        end_sentence,
-                        header,
-                        sentenceID_pos,
-                        docCol_pos,
-                        docName_pos,
-                        frequency_pos,
-                        save_current=False,
-                    )
-                    # do NOT save current; already saved when first processing the record
-                # now process the current record
-                start_sentence = 1
-                end_sentence = row[sentenceID_pos]
-                Row_list_new = process_sentenceID_record(
-                    Row_list,
-                    Row_list_new,
-                    index,
-                    start_sentence,
-                    end_sentence,
-                    header,
-                    sentenceID_pos,
-                    docCol_pos,
-                    docName_pos,
-                    frequency_pos,
-                    save_current=True,
-                )
-        else:  # same document
-            # check that current sentence is not just one sentence greater than previous one
-            #   in which case start and end are the same
-            if row[sentenceID_pos] == Row_list[index - 1][sentenceID_pos] + 1:
-                start_sentence = row[sentenceID_pos]
-                end_sentence = row[sentenceID_pos]
-            else:
-                start_sentence = Row_list[index - 1][sentenceID_pos]
-                end_sentence = row[sentenceID_pos]
-            Row_list_new = process_sentenceID_record(
-                Row_list,
-                Row_list_new,
-                index,
-                start_sentence,
-                end_sentence,
-                header,
-                sentenceID_pos,
-                docCol_pos,
-                docName_pos,
-                frequency_pos,
-                save_current=True,
-            )
-
-    df = pd.DataFrame(Row_list_new, columns=header)
-    df.sort_values(by=["Document ID", "Sentence ID"], ascending=True, inplace=True)
-    df.to_csv(outputFilename, encoding="utf-8", index=False)
-    # TODO temporary to measure process time
+    if sentence_counts is None:
+        sentence_counts = _count_sentences_with_Stanza(Row_list, header)
+    Row_list_new = missing_sentence_ids_util.fill(Row_list, header, sentence_counts)
+    pd.DataFrame(Row_list_new, columns=header).to_csv(outputFilename, encoding="utf-8", index=False)
     IO_user_interface_util.timed_alert(
         GUI_util.window,
         2000,
@@ -1294,6 +1151,26 @@ def add_missing_IDs(input, outputFilename):
         True,
     )
     return outputFilename
+
+
+def _count_sentences_with_Stanza(Row_list, header):
+    """{Document ID: number of sentences}, each document's text split with a tokenize-only Stanza pipeline."""
+    if "Document ID" not in header or "Document" not in header:
+        return {}
+    doc_pos, name_pos = header.index("Document ID"), header.index("Document")
+    sentence_counter = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize", use_gpu=False, verbose=False)
+    counts = {}
+    for row in Row_list:
+        try:
+            doc = int(float(row[doc_pos]))
+        except (TypeError, ValueError):
+            continue
+        if doc in counts:
+            continue
+        filename = IO_csv_util.undressFilenameForCSVHyperlink(row[name_pos])
+        with open(filename, encoding="utf-8", errors="ignore") as f:
+            counts[doc] = len(sentence_counter(f.read()).sentences)
+    return counts
 
 
 # Tony Chen Gu written at April 2022 mortified at May 2022

@@ -185,7 +185,7 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 
 **1.6.53: analysis.**
 - BERT word embeddings in context: average each word's contextual vector over its occurrences in the corpus (#1671).
-- Speed: pandas instead of per-record loops (#1507), `add_missing_IDs` (#765), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
+- Speed: pandas instead of per-record loops (#1507), spaCy TextBlob objectivity (#1506). Goes with the profiling item (5.2).
 
 **1.6.54 and on: larger features.**
 - Networks in Python (pyvis or Plotly) beside Gephi, which would drop a Java install for students (#566).

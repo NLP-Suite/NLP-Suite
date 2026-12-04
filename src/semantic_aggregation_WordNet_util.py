@@ -32,6 +32,7 @@ import reminders_util
 IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/wordnet", "wordnet")
 from nltk.corpus import wordnet as wn
 
+import missing_sentence_ids_util
 import wordnet_language_util
 import wordnet_version_util
 
@@ -569,6 +570,10 @@ def Wordnet_bySentenceID(
             + "\n\ndoes not appear to be a CoNLL table with expected column names: Form,Lemma,POS, SentenceID, DocumentID, Document.\n\nPlease, select the right input file and try again.",
         )
         return
+    # each document's number of sentences, before keeping only nouns or verbs (#765)
+    sentence_counts = missing_sentence_ids_util.counts_from_conll(
+        connl[["Sentence ID", "Document ID"]].values.tolist(), ["Sentence ID", "Document ID"]
+    )
     # filter the list by noun or verb
     connl = connl[connl["POS"].apply(pos_match)]
     # detect the word column (Term/Word/Lemma) and the category column for ANY resource
@@ -598,32 +603,10 @@ def Wordnet_bySentenceID(
     # put headers on conll list
     connl.columns = ["Form", "Lemma", "POS", "Category", "Sentence ID", "Document ID", "Document"]
 
-    Row_list = []
-    # Iterate over each row
-    for index, rows in connl.iterrows():
-        # Create list for the current row
-        my_list = [
-            rows.Form,
-            rows.Lemma,
-            rows.POS,
-            rows.Category,
-            rows["Sentence ID"],
-            rows["Document ID"],
-            rows.Document,
-        ]
-        # append the list to the final list
-        Row_list.append(my_list)
-    for index, row in enumerate(Row_list):
-        if index == 0 and row[4] != 1:
-            for i in range(row[4] - 1, 0, -1):
-                Row_list.insert(0, ["", "", "", "", i, row[5], row[6]])
-        elif index < len(Row_list) - 1 and Row_list[index + 1][4] - row[4] > 1:
-            for i in range(Row_list[index + 1][4] - 1, row[4], -1):
-                Row_list.insert(index + 1, ["", "", "", "", i, row[5], row[6]])
-    df = pd.DataFrame(
-        Row_list, columns=["Form", "Lemma", "POS", category_label, "Sentence ID", "Document ID", "Document"]
-    )
-    outputFilename = charts_util.add_missing_IDs(df, outputFilename)
+    # a row for every sentence, 0 where it has no noun (or verb) of the dictionary (missing_sentence_ids_util)
+    df = connl.reset_index(drop=True)
+    df.columns = ["Form", "Lemma", "POS", category_label, "Sentence ID", "Document ID", "Document"]
+    outputFilename = charts_util.add_missing_IDs(df, outputFilename, sentence_counts)
     if outputFilename:
         filesToOpen.append(outputFilename)  # the by-sentence category data table
 
@@ -632,17 +615,17 @@ def Wordnet_bySentenceID(
         # 'Frequency_<col>' columns but pivots on a plain 'Frequency' it never creates - see tech-debt notes).
         # Count each category per sentence, pivot to one column per category, and line-chart across sentence index.
         try:
-            freq = (
-                df.groupby(["Document ID", "Document", "Sentence ID", category_label])
-                .size()
-                .reset_index(name="Frequency")
-            )
-            pivot = freq.pivot_table(
-                index=["Document ID", "Document", "Sentence ID"],
-                columns=category_label,
-                values="Frequency",
-                fill_value=0,
-            ).reset_index()
+            # counted from the filled table, so a sentence without a category has a row of zeros (#765)
+            ids = ["Document ID", "Document", "Sentence ID"]
+            filled = csv_words_util.read_csv(outputFilename, encoding="utf-8", on_bad_lines="skip")
+            categorized = filled[filled[category_label].fillna("").astype(str) != ""]
+            freq = categorized.groupby(ids + [category_label]).size().reset_index(name="Frequency")
+            pivot = freq.pivot_table(index=ids, columns=category_label, values="Frequency", fill_value=0).reset_index()
+            pivot.columns.name = None
+            pivot = filled[ids].drop_duplicates().merge(pivot, how="left", on=ids)
+            counts = [c for c in pivot.columns if c not in ids]
+            pivot[counts] = pivot[counts].fillna(0).astype(int)
+            pivot = pivot.sort_values(["Document ID", "Sentence ID"], kind="mergesort")
             freqFilename = os.path.join(
                 outputDir, os.path.splitext(os.path.basename(outputFilename))[0] + "_by_sentence_frequency.csv"
             )
