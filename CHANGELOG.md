@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Gender annotator help: the gender file is named in the CoreNLP models jar of the installed version, not the 3.5.2 jar (#1831).
 - DB SQL: the SQL duplicates template is valid SQL (its inner SELECT had no FROM) (#1829).
 - Dictionary annotator: output files are named NLP_dict_annotated_<file>.html (and NLP_multiDict_annotated_<file>.html), without the double underscore (#1828).
 - Data visualization: Colormap/heatmap no longer greys out the search fields it needs, so it can be run directly (#1827).
