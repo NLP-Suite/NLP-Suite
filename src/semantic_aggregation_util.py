@@ -25,6 +25,7 @@ import re
 import tkinter.messagebox as mb
 
 import charts_util
+import csv_words_util
 import GUI_IO_util
 import IO_user_interface_util
 import semantic_aggregation_WordNet_util as wn_util
@@ -126,9 +127,8 @@ def get_categories(knowledge_base, noun_verb):
 
 
 def _read_word_list(inputFile):
-    import pandas as pd
 
-    data = pd.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
     if data.shape[1] == 0:
         return []
     return [str(w).strip() for w in data.iloc[:, 0].dropna().unique().tolist() if str(w).strip()]
@@ -271,13 +271,12 @@ def wsd_aggregate_WordNet(conll_file, outputDir, noun_verb, chartPackage, dataTr
     then aggregate to that synset's WordNet top-level category (lexname / supersense). This picks the
     context-correct sense instead of the bare-lemma first sense. WordNet-only - VerbNet/FrameNet sense
     disambiguation is the SRL/SemLink route. See docs/Semantic_Aggregation_GUI_design.md section 8 (WSD vs WSI)."""
-    import pandas as pd
 
     IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/wordnet", "wordnet")
     from nltk.wsd import lesk
 
     try:
-        conll = pd.read_csv(conll_file, encoding="utf-8", on_bad_lines="skip")
+        conll = csv_words_util.read_csv(conll_file, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         mb.showwarning(
             title="Word sense disambiguation", message="Could not read the CoNLL table:\n\n%s\n\n%s" % (conll_file, e)

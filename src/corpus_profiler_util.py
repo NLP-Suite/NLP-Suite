@@ -20,6 +20,8 @@
 import html as _html
 import os
 
+import csv_words_util
+
 # ---------------------------------------------------------------------------------------------
 # Category metadata (order + user-question titles). Adding/moving categories is done here.
 # ---------------------------------------------------------------------------------------------
@@ -158,7 +160,7 @@ def _sentence_length_from_conll(conll_path, c):
         import charts_util
         import IO_files_util
 
-        df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
         if not {"Form", "Sentence ID", "Document ID"}.issubset(df.columns):
             return []
         outdir = IO_files_util.make_output_subdirectory(
@@ -622,8 +624,6 @@ def _find_existing_parse_csv(c, must, required_columns, exclude=(), kind=""):
         return []
     import glob
 
-    import pandas as pd
-
     # 'lemma' is here for a measured reason, not tidiness: a Stanza SVO run writes BOTH
     # NLP_SVO_Stanza_Dir_<corpus>.csv (0.23MB, the canonical table) and NLP_SVO_lemma_Stanza_Dir_<corpus>.csv
     # (0.24MB, a lemmatised variant) with IDENTICAL columns -- the variant is LARGER, so 'largest wins'
@@ -648,7 +648,7 @@ def _find_existing_parse_csv(c, must, required_columns, exclude=(), kind=""):
         if not all(m in b for m in must) or any(x in b for x in skip):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or not all(col in head.columns for col in required_columns):
@@ -717,8 +717,6 @@ def _find_existing_ner_csv(c):
         return []
     import glob
 
-    import pandas as pd
-
     tag = _configured_parser_tag(c)
     best, best_size = None, 0
     for p in glob.glob(os.path.join(outdir, "**", "*.csv"), recursive=True):
@@ -745,7 +743,7 @@ def _find_existing_ner_csv(c):
         ):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or "NER" not in head.columns:
@@ -986,8 +984,6 @@ def _find_existing_pos_csv(c):
         return []
     import glob
 
-    import pandas as pd
-
     best, best_size = None, 0
     for p in glob.glob(os.path.join(outdir, "**", "*.csv"), recursive=True):
         b = os.path.basename(p).lower()
@@ -996,7 +992,7 @@ def _find_existing_pos_csv(c):
         if any(x in b for x in ("binned", "frequency", "chart", "no_hyperlinks", "group", "bydoc", "stats", "lemma")):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or "POS" not in head.columns:
@@ -1409,7 +1405,7 @@ def _run_spatial_symbolic(c):
     try:
         import pandas as pd
 
-        df = pd.read_csv(events_csv, encoding="utf-8-sig", on_bad_lines="skip")
+        df = csv_words_util.read_csv(events_csv, encoding="utf-8-sig", on_bad_lines="skip")
     except Exception as e:
         print("Corpus Profiler: symbolic events written but not readable back (%s)" % e)
         return out
@@ -1494,9 +1490,7 @@ def _run_character_movement(c):
     map_dir = os.path.dirname(track_csv)
     map_input = track_csv
     try:
-        import pandas as pd
-
-        df = pd.read_csv(track_csv)
+        df = csv_words_util.read_csv(track_csv)
         if "Location" in df.columns and df["Location"].nunique() > 40:
             top_locs = df["Location"].value_counts().head(40).index
             capped = os.path.join(map_dir, "NLP_character_movement_top40_locations.csv")
@@ -2409,14 +2403,16 @@ def parsed_sentence_count(outputDir, n_docs=0, parser_tag=""):
         if tag and tag not in b:
             continue
         try:
-            head = pd.read_csv(p, nrows=1, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=1, encoding="utf-8", on_bad_lines="skip")
             columns = set(head.columns)
             # a real parse: one token per row
             if not {"Document ID", "Sentence ID"}.issubset(columns):
                 continue
             if not ({"Form", "Word"} & columns):
                 continue
-            df = pd.read_csv(p, usecols=["Document ID", "Sentence ID"], encoding="utf-8", on_bad_lines="skip")
+            df = csv_words_util.read_csv(
+                p, usecols=["Document ID", "Sentence ID"], encoding="utf-8", on_bad_lines="skip"
+            )
             if n_docs and df["Document ID"].nunique() != n_docs:
                 continue
             total = int(pd.to_numeric(df["Sentence ID"], errors="coerce").groupby(df["Document ID"]).max().sum())
@@ -2731,14 +2727,13 @@ _LIGHT_VERBS = frozenset(
 
 def _read_csv(path):
     """Version-tolerant CSV read -> DataFrame or None (never raises)."""
-    import pandas as pd
 
     try:
-        return pd.read_csv(path)
+        return csv_words_util.read_csv(path)
     except Exception:
         for kw in ({"engine": "python", "on_bad_lines": "skip"}, {"engine": "python", "error_bad_lines": False}):
             try:
-                return pd.read_csv(path, **kw)
+                return csv_words_util.read_csv(path, **kw)
             except Exception:
                 continue
     return None

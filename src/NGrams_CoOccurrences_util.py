@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 import constants_util
+import csv_words_util
 import GUI_util
 import IO_csv_util
 import IO_files_util
@@ -471,7 +472,7 @@ def search_ngrams_csv_file(
     if csv_file_var is None:
         print("empty csv file, do again, this ought not to happen?!")
         return
-    data = pd.read_csv(csv_file_var)
+    data = csv_words_util.read_csv(csv_file_var)
     if "gram" not in data.columns[0]:
         mb.showwarning(
             title="Input file error",

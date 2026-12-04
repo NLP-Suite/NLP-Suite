@@ -11,6 +11,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import DB_PCACE_data_analysis_util
 import file_filename_util
 import GUI_IO_util
@@ -38,8 +39,8 @@ def run():
 
 def _run_analysis():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
-    import GIS_pipeline_util
     import charts_util
+    import GIS_pipeline_util
 
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -2698,7 +2699,7 @@ def run_validation():
             matplotlib.use("Agg")
             import matplotlib.pyplot as plt
 
-            dupes_df = pd.read_csv(dupes_csv)
+            dupes_df = csv_words_util.read_csv(dupes_csv)
             n_flagged = dupes_df["Value"].nunique() if "Value" in dupes_df.columns else len(dupes_df)
             n_correct = max(0, n_total - n_flagged)
             fig, ax = plt.subplots(figsize=(6, 4))
@@ -3185,10 +3186,9 @@ def _apply_changes():
             title="Apply changes", message="Could not load the PC-ACE database. Please check the input directory."
         )
         return
-    import pandas as pd
 
     try:
-        cols = set(pd.read_csv(csv_path, nrows=0).columns)
+        cols = set(csv_words_util.read_csv(csv_path, nrows=0).columns)
     except Exception as e:
         mb.showerror(title="Apply changes", message=f"Could not read CSV headers:\n\n{e}")
         return

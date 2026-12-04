@@ -24,6 +24,7 @@ import tkinter.messagebox as mb
 import pandas as pd
 
 import charts_util
+import csv_words_util
 import data_manipulation_util
 import IO_user_interface_util
 import reminders_util
@@ -334,7 +335,7 @@ def aggregate_GoingUP(
         True,
     )
 
-    data = pd.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
     words = data.iloc[:, 0].dropna().unique().tolist()
 
     fileName = os.path.basename(inputFile).split(".")[0]
@@ -499,11 +500,11 @@ def Wordnet_bySentenceID(
     else:  # both noun and verb (Penn or Universal POS tags)
         pos_match = lambda p: CoNLL_util.is_noun_POS(p) or CoNLL_util.is_verb_POS(p)
     # read in the CoreNLP CoNLL table
-    connl = pd.read_csv(ConnlTable, encoding="utf-8", on_bad_lines="skip")
+    connl = csv_words_util.read_csv(ConnlTable, encoding="utf-8", on_bad_lines="skip")
     # read in the dictionary file to be used to filter CoNLL values
     # The file is expected to have 2 columns with headers: Word, WordNet Category
     try:
-        wn_dict = pd.read_csv(wordnetDict, encoding="utf-8", on_bad_lines="skip")
+        wn_dict = csv_words_util.read_csv(wordnetDict, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         mb.showwarning(
             "Warning",

@@ -10,8 +10,7 @@ import tkinter.messagebox as mb
 # table: path to the NLP Suite output csv file
 # corpus_location: the location of the corpus
 # folder_name: the name of the folder to save the sub corpus
-import pandas as pd
-
+import csv_words_util
 import IO_files_util
 
 
@@ -103,7 +102,7 @@ def _copy_to_subcorpus(window, inputDir, paths, folder, what):
 
 def sample_corpus_by_document_id(window, table, inputDir):
     """Copy the input files listed in the Document field of an NLP Suite csv file to inputDir/subcorpus_documents."""
-    data = pd.read_csv(table, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(table, encoding="utf-8", on_bad_lines="skip")
     if "Document" not in data.columns:
         mb.showwarning(
             title="Warning",

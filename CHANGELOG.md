@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.53)
+
+- **The words None, NA, null and nan are no longer lost.** When a tool read back a table (CoNLL tables, n-grams, word frequencies, NER, SVO, the charts and the corpus profiler's steps), these words were read as empty cells, so "None of them came" lost its first word, a count of "none" was missing from the frequency table, and the grandmother "Nan" vanished from a list of names. All tables are now read keeping them as words. In a column of numbers, NA, null and None still mean a missing number (as R writes them), and empty cells are missing as before. If a csv of your own writes NA for a missing *label* (not a number), it now shows up as the label "NA".
+
 ## Unreleased (1.6.52)
 
 - **vocd-D is the same every time:** it is estimated from random samples of the text, which were drawn differently on every run, so the same corpus could score up to 4 points apart in two runs of Lexical diversity or the corpus profiler. The samples are now drawn the same way each time. A vocd-D you computed before can differ by those few points from the one you get now.

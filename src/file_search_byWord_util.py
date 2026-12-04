@@ -1,3 +1,5 @@
+import csv_words_util
+
 #!/usr/bin/env Python
 """
 Created on Wed Jun 10 21:37:40 2020
@@ -413,8 +415,6 @@ def search_sentences_documents(
     dataTransformation,
 ):
 
-    import pandas as pd
-
     filesToOpen = []
     outputFiles = []
 
@@ -436,7 +436,7 @@ def search_sentences_documents(
         case_sensitive = True
     # when processing an input csv file must create the search_keywords_list
     if search_by_dictionary:
-        df = pd.read_csv(selectedCsvFile)
+        df = csv_words_util.read_csv(selectedCsvFile)
         colname = df.columns[0]
         search_keywords_list = df[colname].tolist()
         search_keywords_str = ", ".join(search_keywords_list)
@@ -822,14 +822,14 @@ def search_sentences_documents(
         outputFilename_csv_word = ""
     else:
         try:
-            df = pd.read_csv(outputFilename_csv_word)
+            df = csv_words_util.read_csv(outputFilename_csv_word)
         except UnicodeEncodeError:
             # mb.showwarning(title='Output file error', message="Could not write the file " + outputFilename + "\n\nA file with the same name is already open. Please, close the Excel file and then click OK to resume.")
             mb.showwarning(
                 title="Input file error",
                 message="Could not read the file " + outputFilename_csv_word + "\n\nThe file is not utf-8",
             )
-            df = pd.read_csv(outputFilename_csv_word, encoding="ISO-8859-1")
+            df = csv_words_util.read_csv(outputFilename_csv_word, encoding="ISO-8859-1")
         # except UnicodeEncodeError:
         #     print('   Filename ' + outputFilename_csv_word + ' is not utf-8')
         unique_words = df["Search Word in Sentence"].unique()

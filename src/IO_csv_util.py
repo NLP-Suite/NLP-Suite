@@ -8,6 +8,7 @@ import csv
 import os
 import tkinter.messagebox as mb
 
+import csv_words_util
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -100,10 +101,11 @@ def get_csvfile_headers(csvFile, ask_Question=False):
 def get_csvfile_headers_pandas(inputFilename):
     # index_col = 0 excludes the first column, an ID column; but... we need that column
     # headers = pd.read_csv(inputFilename, index_col=0, nrows=0).columns.tolist()
-    import pandas as pd
 
     try:
-        headers = pd.read_csv(inputFilename, nrows=0, encoding="utf-8", on_bad_lines="skip").columns.tolist()
+        headers = csv_words_util.read_csv(
+            inputFilename, nrows=0, encoding="utf-8", on_bad_lines="skip"
+        ).columns.tolist()
     except Exception:
         headers = []
     return headers
@@ -192,13 +194,14 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
     entire file into a DataFrame just to take .shape off it.
 
     Columns come from the header alone, so a header-only file still reports its column count."""
-    import pandas as pd
 
     nRecords = 0
     nColumns = 0
     try:
-        nColumns = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, nrows=0).shape[1]
-        for chunk in pd.read_csv(
+        nColumns = csv_words_util.read_csv(
+            inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, nrows=0
+        ).shape[1]
+        for chunk in csv_words_util.read_csv(
             inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, chunksize=100000
         ):
             nRecords += len(chunk)
@@ -210,11 +213,10 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
 
 # inputFile has path
 def GetMaxValueInCSVField(inputFilename, algorithm="", columnHeader="Document ID", encodingValue="utf-8"):
-    import pandas as pd
 
     maxvalue = 0
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         mb.showwarning(
             title="csv file error",
@@ -348,7 +350,7 @@ def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=Non
         inputFilename, "", outputDir, ".csv", "extract", "", "", "", "", False, True
     )
 
-    df = pd.DataFrame(pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip"))
+    df = pd.DataFrame(csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip"))
     # TODO must extract columns by specific values passed
     df.to_csv(outputFilename, encoding="utf-8", columns=columns_to_export, index=False)
     return outputFilename
@@ -359,9 +361,8 @@ def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=Non
 # sort a csv file by a set of columns
 # headers_tobe_sorted is a list of type ['Document ID','Sentence ID']
 def sort_csvFile_by_columns(inputFilename, outputFilename, headers_tobe_sorted):
-    import pandas as pd
 
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     df = df.sort_values(by=headers_tobe_sorted)
     df.to_csv(outputFilename, encoding="utf-8", index=False)
 
@@ -397,9 +398,9 @@ def remove_hyperlinks(inputFilename):
     import pandas as pd
 
     try:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except pd.errors.ParserError:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter")
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter")
     except Exception:
         print("Error: failed to read the csv file named: " + inputFilename)
         return False, ""
@@ -427,7 +428,6 @@ def remove_hyperlinks(inputFilename):
 # header1 is old header, header2 is new header
 # returns True if header is changed successfully; otherwise false
 def rename_header(inputFilename, header1, header2):
-    import pandas as pd
 
     headerFound = False
     if not inputFilename.endswith(".csv"):
@@ -446,7 +446,7 @@ def rename_header(inputFilename, header1, header2):
         if header1 == header:
             ID = get_columnNumber_from_headerValue(headers, header1, inputFilename)
             # If Column A is 'Word' (coming from CoreNLP NER annotator), rename to 'Location'
-            temp = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+            temp = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
             if temp.columns[ID] == header1:
                 temp = temp.rename(columns={header1: header2})
                 temp.to_csv(inputFilename, encoding="utf-8", index=False)

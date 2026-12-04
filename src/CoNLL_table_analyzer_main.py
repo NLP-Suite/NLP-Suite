@@ -15,6 +15,7 @@ from tkinter import ttk
 import tkinter.messagebox as mb
 
 import CoNLL_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -33,8 +34,8 @@ import Stanford_CoreNLP_tags_util
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
-    import CoNLL_table_search_util
     import CoNLL_k_sentences_util
+    import CoNLL_table_search_util
 
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
@@ -596,9 +597,7 @@ def run():
         if outputDir == "":
             return
 
-        import pandas as pd
-
-        df = pd.read_csv(inputFilename)
+        df = csv_words_util.read_csv(inputFilename)
         df_nouns = df[df["POS"].isin(["NN", "NNPS", "NNP", "NNS"])][["Lemma", "POS"]]
         inputFilename_nouns = outputDir + os.sep + "CoNLL_nouns_forWordNet.csv"
         df_nouns.to_csv(inputFilename_nouns, index=False)  # , header=None

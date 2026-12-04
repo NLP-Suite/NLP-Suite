@@ -25,6 +25,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+import csv_words_util
 import IO_csv_util
 
 ## NOTE:
@@ -63,9 +64,11 @@ def create_Plotly_chart(
     try:
         # low_memory=False: single-pass dtype inference avoids the "Columns (N) have mixed types"
         # DtypeWarning on large CSVs (e.g. a big CoNLL table auto-routed here from Excel).
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
     except pd.errors.ParserError:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter", low_memory=False)
+        data = csv_words_util.read_csv(
+            inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter", low_memory=False
+        )
     except Exception:
         print("Error: failed to read the csv file : " + inputFilename)
         return
@@ -260,7 +263,7 @@ def save_chart(fig, outputDir, chart_title, static_flag, x_label="", y_label="")
 # Users are expected to provide the x label and their hights.
 # If not call the get_frequencies function to get the frequencies of the categorical variables in x_label column
 def plot_bar_chart_px(x_label, fileName, chart_title, height=""):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if height == "":
         height = x_label + "_count"
         data = get_frequencies(data, x_label)
@@ -279,7 +282,7 @@ def plot_bar_chart_px(x_label, fileName, chart_title, height=""):
 # the output file would be a html file with hover over effect names by the chart title
 # duplicates allowed, would add up the counts
 def plot_pie_chart_px(x_label, fileName, chart_title, height=""):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if height == "":
         height = x_label + "_count"
         data = get_frequencies(data, x_label)
@@ -294,7 +297,7 @@ def plot_pie_chart_px(x_label, fileName, chart_title, height=""):
 # y_label indicates the column name of y axis from the data    COULD BE A DISCRETE VARIABLE
 # the output file would be a html file with hover over effect names by the chart title
 def plot_scatter_chart_px(x_label, y_label, fileName, chart_title):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     fig = px.scatter(data, x=x_label, y=y_label)
     fig.update_layout(title=chart_title, title_x=0.5)
     return fig
@@ -307,7 +310,7 @@ def plot_scatter_chart_px(x_label, y_label, fileName, chart_title):
 # the output file would be a html file with hover over effect names by the chart title
 # null value will cause an unclosed shape. This function default removes all rows contaning null values
 def plot_radar_chart_px(theta_label, r_label, fileName, chart_title):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if r_label is None:
         r_label = theta_label + "_count"
         data = get_frequencies(data, theta_label)
@@ -336,7 +339,7 @@ def plot_multi_bar_chart_px(data, chart_title, cols_to_plot):
 
 # plot multi line chart
 def plot_multi_line_chart_w_slider_px(fileName, chart_title, col_to_be_ploted, series_label_list=None):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     data.fillna(0, inplace=True)
     figs = make_subplots()
     col_name = list(data.head())
@@ -371,7 +374,7 @@ def plot_multi_line_chart_w_slider_px(fileName, chart_title, col_to_be_ploted, s
 
 def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column=""):
 
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
 
     x_col = X_axis_var if X_axis_var else df.columns[0]
     y_col = y_column

@@ -18,6 +18,7 @@ import tkinter as tk
 import tkinter.messagebox as mb
 
 import config_util
+import csv_words_util
 import GUI_IO_util
 import IO_files_util
 import run_script_util
@@ -43,10 +44,9 @@ def _find_main_NER_csv(files):
 
 def _count_location_entities(ner_csv):
     # count location entities in an NER output csv (entity heads when a Multi-Word Expression column exists)
-    import pandas as pd
 
     try:
-        df = pd.read_csv(ner_csv, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(ner_csv, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         return 0
     if "NER" not in df.columns:
@@ -66,9 +66,9 @@ def _count_location_entities(ner_csv):
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
-    import Stanford_CoreNLP_util
     import NER_entity_timeline_util
     import spaCy_util
+    import Stanford_CoreNLP_util
     import Stanza_util
 
     inputFilename = GUI_util.inputFilename.get()

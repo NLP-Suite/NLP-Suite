@@ -8,6 +8,7 @@ import os
 import time
 import tkinter.messagebox as mb
 
+import csv_words_util
 import GUI_util
 import IO_csv_util
 import IO_user_interface_util
@@ -634,9 +635,10 @@ def compute_sentence(CoNLL_table, recordID, sentenceID, documentID):
     :type documentID: object
     """
     # Open ConLL
-    import pandas as pd
 
-    df = pd.read_csv(open(CoNLL_table, "rb"), sep=",", index_col=False, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(
+        open(CoNLL_table, "rb"), sep=",", index_col=False, encoding="utf-8", on_bad_lines="skip"
+    )
     df = df[df["Sentence ID"] == sentenceID]
     df = df[df["Document ID"] == documentID]
     rows = []  # Store data
@@ -673,7 +675,7 @@ def compute_sentence_table(CoNLL_table, output_path):
     # df = pd.read_csv(io.open(os.path.join(output_path,CoNLL_table), 'rb'), sep='\t', header=None, index_col=False) # Open ConLL
     # keep_default_na=False: a token such as 'None' or 'NA' is a word, not a missing value (a sentence starting
     #   with 'None' crashed the loop below)
-    df = pd.read_csv(
+    df = csv_words_util.read_csv(
         open(os.path.join(output_path, CoNLL_table), "rb"),
         sep=",",
         index_col=False,
@@ -733,7 +735,7 @@ def get_nouns_verbs_CoNLL(inputFilename, output_dir):
 
     # keep_default_na=False: the word 'None' (or 'NA', 'null') is a word, not a missing value; it was written as an
     #   empty cell in the noun lists
-    conll_table = pd.read_csv(
+    conll_table = csv_words_util.read_csv(
         inputFilename, encoding="utf-8", on_bad_lines="skip", keep_default_na=False, na_values=[""]
     )
 

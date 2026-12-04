@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 import IO_internet_util
@@ -200,9 +201,8 @@ def analyze_conll_table(conll_path):
     same (fast, lexicon-based) NRC scoring. Per (document, sentence, PERSON character) a row with the 8 NRC
     emotion scores; character names are normalized across the WHOLE corpus, exactly as analyze_file does
     it. Returns [] if the table lacks the needed columns (the caller then parses)."""
-    import pandas as pd
 
-    df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
     formcol = "Form" if "Form" in df.columns else ("Word" if "Word" in df.columns else None)
     if not formcol or not {"NER", "Sentence ID", "Document ID"}.issubset(df.columns):
         return []
@@ -1153,7 +1153,7 @@ def main(
         writer.writerows(all_rows)
     filesToOpen.append(outputFilename)
 
-    df = pd.read_csv(outputFilename)
+    df = csv_words_util.read_csv(outputFilename)
     # one sentence axis for the corpus, so the charts can put the characters on
     # the same x and a gap means the character is absent
     df = add_corpus_position(df)

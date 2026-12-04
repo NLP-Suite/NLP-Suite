@@ -34,6 +34,7 @@ import pandas as pd
 import stanza
 
 import constants_util
+import csv_words_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
@@ -41,8 +42,8 @@ import IO_csv_util
 # from tenacity import retry_unless_exception_type
 import IO_files_util
 import IO_internet_util
-import NLP_package_languages_util
 import IO_user_interface_util
+import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import Stanford_CoreNLP_clause_util
 
@@ -510,7 +511,7 @@ def Stanza_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 # inputFilename is the original file
                 # outputFilename is the csv file containing the fields to be visualized

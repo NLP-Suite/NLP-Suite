@@ -21,6 +21,7 @@ import tkinter.messagebox as mb
 import webbrowser
 
 import CoNLL_util
+import csv_words_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
@@ -358,10 +359,9 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
         head, tail = os.path.split(configFileName)
         if head == "":
             configFileName = GUI_IO_util.configPath + os.sep + configFileName
-        import pandas as pd
 
         try:
-            a = pd.read_csv(configFileName, index_col=False, encoding="utf-8", on_bad_lines="skip")
+            a = csv_words_util.read_csv(configFileName, index_col=False, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             if configFileName == "NLP_default_IO_config.csv":
                 if not silent:

@@ -48,9 +48,9 @@ import time
 import tkinter.messagebox as mb
 
 import numpy as np  # np
-import pandas as pd
 
 import charts_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -67,7 +67,7 @@ if not os.path.isfile(anew):
         + " could not be found. The ANEW sentiment analysis routine expects a csv dictionary file 'EnglishShortenedANEW.csv' in a directory 'lib' expected to be a subdirectory of the directory where the sentiment_analysis_ANEW.py script is stored.\n\nPlease, check your lib directory and try again."
     )
     sys.exit()
-data = pd.read_csv(anew, encoding="utf-8", on_bad_lines="skip")
+data = csv_words_util.read_csv(anew, encoding="utf-8", on_bad_lines="skip")
 data_dict = {col: list(data[col]) for col in data.columns}
 
 

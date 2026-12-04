@@ -17,6 +17,7 @@ import folium
 from folium.plugins import HeatMap, TimestampedGeoJson
 import pandas as pd
 
+import csv_words_util
 import folium_time_slider_util
 import IO_files_util
 import IO_user_interface_util
@@ -27,7 +28,7 @@ import map_tiles_util
 
 def _load_geocoded_data(inputFilename):
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         mb.showwarning("Warning", "Could not read the input csv file\n\n" + inputFilename + "\n\n" + str(e))
         return None

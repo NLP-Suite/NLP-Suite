@@ -20,6 +20,7 @@ import pandas as pd
 from scipy import stats
 
 import charts_util
+import csv_words_util
 import IO_files_util
 import IO_user_interface_util
 import pandas_compat_util
@@ -39,10 +40,10 @@ def _validate_csv_input(inputFilename):
         )
         return None
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         try:
-            df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+            df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
         except Exception as e:
             mb.showwarning(
                 title="Data encoding error",

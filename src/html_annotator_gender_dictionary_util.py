@@ -14,6 +14,7 @@ from tkinter import messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -105,7 +106,7 @@ def dictionary_annotate(
             reader = csv.reader(x.replace("\0", "") for x in infile)
             headers = next(reader)
         header_indices = [i for i, item in enumerate(headers) if item]
-        ners = pd.read_csv(NER_fileName, usecols=[0, 1], encoding="utf-8", on_bad_lines="skip")
+        ners = csv_words_util.read_csv(NER_fileName, usecols=[0, 1], encoding="utf-8", on_bad_lines="skip")
 
     articles, inputDir = text_generate(inputFilename, inputDir)
 
@@ -124,7 +125,7 @@ def dictionary_annotate(
                     if token in ["She", "she", "Her", "her"]:
                         people.append([token, "Female", sentence, sentence_num + 1, article_num + 1, article[1]])
 
-    dict_df = pd.read_csv(dictionary_file, encoding="utf-8", on_bad_lines="skip")
+    dict_df = csv_words_util.read_csv(dictionary_file, encoding="utf-8", on_bad_lines="skip")
     for person in people:
         if len(person) == 5:
             temp = dict_df[dict_df["Name"] == person[0]]["Gender"]

@@ -21,6 +21,7 @@ import numpy as np
 from numpy.linalg import norm
 import pandas as pd
 
+import csv_words_util
 import IO_files_util
 
 
@@ -123,7 +124,9 @@ def search_distance_file(distance_file, keywords_var, outputDir):
         )
         return []
     try:
-        found = search_distance_table(pd.read_csv(distance_file, encoding="utf-8", on_bad_lines="skip"), keywords)
+        found = search_distance_table(
+            csv_words_util.read_csv(distance_file, encoding="utf-8", on_bad_lines="skip"), keywords
+        )
     except ValueError as e:
         mb.showwarning(
             title="Not a distance file",
@@ -167,7 +170,7 @@ def compute_word2vec_distances(
 
     # compute only distances if inputFile is csv (re-run on previously saved vectors)
     if inputFilename.endswith("csv"):
-        w2v_df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        w2v_df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
         if "Vector" in w2v_df.columns:
             w2v_df["Vector"] = w2v_df["Vector"].astype(object)
 

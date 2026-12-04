@@ -2,6 +2,7 @@ import sys
 
 import pandas as pd
 
+import csv_words_util
 import GUI_util
 import IO_libraries_util
 
@@ -160,7 +161,7 @@ def _nominatim_featuretype(location_str, NER_Tag):
 
 # multi_name_locations is provided in the NLP Suite lib/wordLists to make sure that multiple name locations are processed correctly
 # e.g., China, People's Republic of China, US, U.S., United States, United States of America
-multi_name_locations = pd.read_csv(os.path.join(GUI_IO_util.wordLists_libPath, "multi_name_locations.csv"))
+multi_name_locations = csv_words_util.read_csv(os.path.join(GUI_IO_util.wordLists_libPath, "multi_name_locations.csv"))
 
 # Build lookup dictionary for fast location alias matching (instead of iterating through rows for every location)
 _location_alias_lookup = {}
@@ -395,7 +396,7 @@ def process_geocoded_data_for_kml(
     # 	but in the regular output directory
     kmloutputFilename = outputDir + os.sep + tail
 
-    input_df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+    input_df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     # input_df = input_df[['Location', 'Latitude', 'Longitude']]
     input_df = input_df.reset_index()
     for index, row in input_df.iterrows():
@@ -539,7 +540,7 @@ def geocode(
     inputIsCoNLL, inputIsGeocoded, withHeader, headers, datePresent, filenamePositionInCoNLLTable = (
         GIS_file_check_util.CoNLL_checker(inputFilename)
     )
-    input_df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+    input_df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
 
     startTime = IO_user_interface_util.timed_alert(
         window,

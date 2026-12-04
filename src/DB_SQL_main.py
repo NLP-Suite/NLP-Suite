@@ -22,6 +22,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import DB_PCACE_data_analysis_util as DB_PCACE_data_analyzer_util
 import GUI_IO_util
 import IO_csv_util
@@ -89,7 +90,7 @@ def _build_sqlite(inpath_str, outpath_str):
             if ext == "xlsx":
                 df = pd.read_excel(filepath)
             else:
-                df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+                df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
             # Apply the same column renames that the analyzer uses
             # so that SQL queries are compatible across both paths
             if table_name in rename_lookup:

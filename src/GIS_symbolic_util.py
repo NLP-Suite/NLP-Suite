@@ -12,6 +12,7 @@
 
 import os
 
+import csv_words_util
 import GIS_symbolic_typology_util as typology
 
 # Space types that are inherently symbolic/interior even if a string happens to
@@ -312,10 +313,10 @@ def symbolic_movement_timeline(
     import pandas as pd
 
     try:
-        df = pd.read_csv(events_csv, encoding="utf-8-sig")
+        df = csv_words_util.read_csv(events_csv, encoding="utf-8-sig")
     except Exception:
         try:
-            df = pd.read_csv(events_csv, encoding="ISO-8859-1")
+            df = csv_words_util.read_csv(events_csv, encoding="ISO-8859-1")
         except Exception:
             return ""
     if actor_col not in df.columns:
@@ -718,7 +719,7 @@ def extract_actor_space_events(conll_file, outputDir):
     import pandas as pd
 
     try:
-        df = pd.read_csv(conll_file, encoding="utf-8", dtype=str, keep_default_na=False)
+        df = csv_words_util.read_csv(conll_file, encoding="utf-8", dtype=str, keep_default_na=False)
     except Exception:
         return "", 0
     needed = {"ID", "Form", "Lemma", "POS", "Head", "DepRel", "Sentence ID", "Document ID"}

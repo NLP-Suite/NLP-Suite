@@ -35,6 +35,7 @@ import pandas as pd
 
 import charts_Excel_util
 import charts_Plotly_util
+import csv_words_util
 import IO_csv_util
 import IO_internet_util
 import IO_user_interface_util
@@ -66,10 +67,10 @@ def prepare_data_to_be_plotted_inExcel(
     try:
         # low_memory=False: read each column in one pass so pandas infers a single dtype per column
         # (avoids the "Columns (N) have mixed types" DtypeWarning on large CSVs like a big CoNLL table).
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
     except Exception:
         try:
-            data = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+            data = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
             IO_user_interface_util.timed_alert(
                 GUI_util.window,
                 2000,
@@ -357,7 +358,7 @@ def _bin_numeric_columns_for_chart(inputFilename, outputDir, value_col_indices, 
     try:
         import numpy as np
 
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         return None
     binned_any = False
@@ -536,7 +537,7 @@ def visualize_chart(
     # A file with headers but no data rows (e.g. an empty word-class subcategory such as modal verbs
     # on a Stanza table) cannot be plotted; skip it gracefully rather than erroring in the plotting code.
     try:
-        if pd.read_csv(inputFilename, nrows=1).shape[0] == 0:
+        if csv_words_util.read_csv(inputFilename, nrows=1).shape[0] == 0:
             print("The file\n\n" + inputFilename + "\n\nhas no data rows; skipping chart.")
             return filesToOpen
     except Exception:
@@ -1162,7 +1163,7 @@ def add_missing_IDs(input, outputFilename):
     if isinstance(input, pd.DataFrame):
         df = input
     else:
-        df = pd.read_csv(input, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(input, encoding="utf-8", on_bad_lines="skip")
     # define variables
     start_sentence = 1  # first sentence in loop
     end_sentence = 1  # last sentence in loop
@@ -1292,7 +1293,7 @@ def add_missing_IDs(input, outputFilename):
 
 
 def complete_sentence_index(file_path):
-    data = pd.read_csv(file_path, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(file_path, encoding="utf-8", on_bad_lines="skip")
     if "Sentence ID" not in data:
         head, tail = os.path.split(file_path)
         IO_user_interface_util.timed_alert(
@@ -1420,7 +1421,7 @@ def comparative_bar_charts(csv_files, outputDir, var, top_n=20):
     """
     frames = []
     for path in csv_files:
-        df = pd.read_csv(path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(path, encoding="utf-8", on_bad_lines="skip")
         if var not in df.columns:
             mb.showwarning(
                 title="Comparative bar charts",
@@ -1457,7 +1458,7 @@ def boxplot(data, outputFilename, var, points, bycategory=None, category=None, c
         color = None
 
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var][0])) and "float" not in str(type(data[var][0])):
         mb.showwarning(
@@ -1492,7 +1493,7 @@ def boxplot(data, outputFilename, var, points, bycategory=None, category=None, c
 
 def histogram(data, outputFilename, var, nbins=0, category=None, color=None, marginal=None):
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var].dropna().iloc[0])) and "float" not in str(type(data[var].dropna().iloc[0])):
         mb.showwarning(
@@ -1520,7 +1521,7 @@ def violin_plot(data, outputFilename, var, points="all", category=None, color=No
         points = False
 
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var].dropna().iloc[0])) and "float" not in str(type(data[var].dropna().iloc[0])):
         mb.showwarning(
@@ -1554,7 +1555,7 @@ def correlation_heatmap(inputFilename, outputDir, columns=None):
     str or ''   Path to output HTML file.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1613,7 +1614,7 @@ def heatmap_calendar(inputFilename, outputDir, date_col, value_col=None, date_fo
     str or ''   Path to output HTML file.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1723,7 +1724,7 @@ def waffle_chart(inputFilename, outputDir, category_col, top_n=10, grid_size=10)
     import numpy as np
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1810,7 +1811,7 @@ def Sankey(data, outputFilename, var1, lengthvar1, var2, lengthvar2, three_way_S
 
     if type(data) == str:
         try:
-            data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+            data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             mb.showwarning(
                 title="Warning",
@@ -2005,7 +2006,7 @@ def Sunburst(
     half_text=None,
 ):
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
         # @@@ nan values will break the code
         data = data.fillna("Blank/missing value")
     # The presence of a Nan value will classify the object as float
@@ -2118,7 +2119,7 @@ def Sunburst(
 # The graph shows the frequencies of each group by default depending on the interest vector and the initial variable of choice. If specified, it shows the average of average_variable per group
 def Treemap(data, outputFilename, interest, csv_file_field, extra_dimension_average, average_variable=None):
     if type(data) == str:  # convert data to dataframe
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
     # The presence of a Nan value will classify the object as float
     if type(data[csv_file_field][0]) != str:
         mb.showwarning(
@@ -2177,7 +2178,7 @@ def TimeMapper(data, outputFilename, var, date_format_var, cumulative, monthly=N
         )
         return
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
     date = []
     year = []
     month = []
@@ -2488,7 +2489,7 @@ def renamedf(df):
 def read_filename_color(inputFilename):
     try:
         # print("Thank you. Data reading success.\n")
-        dataFrame = pd.read_csv(inputFilename)
+        dataFrame = csv_words_util.read_csv(inputFilename)
         # Displaying some basic statistics
         # print(f"Number of Columns: {dataFrame.shape[1]}")
         # print(f"Number of Rows: {dataFrame.shape[0]}\n")
@@ -2777,7 +2778,7 @@ def Sunburst_Treemap(
 
     print(fixed_param_var, rate_param_var, base_param_var, filter_options_var, case_sensitive)
     # print("======")
-    data = pd.read_csv(inputFilename)
+    data = csv_words_util.read_csv(inputFilename)
 
     if not case_sensitive:
         data = data.astype(str).apply(lambda s: s.str.lower())
@@ -2888,7 +2889,7 @@ def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=Non
     import math as _math
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -3437,9 +3438,9 @@ def hierarchical_tree(inputFilename, outputDir, parent_col, child_col, label_col
     import re as _re
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -3845,9 +3846,9 @@ def animated_migration_map(
     import re as _re
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -4258,7 +4259,7 @@ def proportional_circle_map(inputFilename, outputDir, location_col, Google_API="
         return ""
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -4393,7 +4394,7 @@ def stacked_bar_from_csv(inputFilename, outputDir, group_col, segment_col, top_n
     str or ''   Path to output PNG file, or empty string on failure.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -4462,7 +4463,7 @@ def _auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen, fa
         _px = None
 
     try:
-        df = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV for charting: {e}")
         failed.append(("Charts (the csv could not be read)", e))
@@ -5575,15 +5576,15 @@ def MALLET_heatmap(
     import seaborn as sns
 
     try:
-        topics = pd.read_csv(topics_file, encoding="utf-8", on_bad_lines="skip")
+        topics = csv_words_util.read_csv(topics_file, encoding="utf-8", on_bad_lines="skip")
     except Exception:
-        topics = pd.read_csv(topics_file, encoding="ISO-8859-1", on_bad_lines="skip")
+        topics = csv_words_util.read_csv(topics_file, encoding="ISO-8859-1", on_bad_lines="skip")
     topics.columns = ["Topic", "Weight", "Keys"]
 
     try:
-        composition = pd.read_csv(composition_file, encoding="utf-8", on_bad_lines="skip")
+        composition = csv_words_util.read_csv(composition_file, encoding="utf-8", on_bad_lines="skip")
     except Exception:
-        composition = pd.read_csv(composition_file, encoding="ISO-8859-1", on_bad_lines="skip")
+        composition = csv_words_util.read_csv(composition_file, encoding="ISO-8859-1", on_bad_lines="skip")
     num_topics = len(composition.columns) - 2
     composition.columns = ["Document ID", "Document"] + [f"Topic {i}" for i in range(1, num_topics + 1)]
 

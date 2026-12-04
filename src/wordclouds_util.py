@@ -24,15 +24,13 @@ import tkinter.messagebox as mb
 
 import matplotlib.pyplot as plt  # pip install matplotlib
 import numpy as np
-import pandas as pd
 from PIL import Image
 from wordcloud import STOPWORDS, WordCloud
 
+import csv_words_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
-
-
 from wordclouds_fonts_util import get_font_installed, get_font_list, get_os_type  # noqa: E402, F401
 
 
@@ -160,7 +158,7 @@ def SVOWordCloud(svoFile, inputFilename, outputDir, transformed_image_mask, word
     wordcloud_title = get_wordcloud_title(inputFilename, "", wordcloud_title)
 
     # read SVO result in
-    svo_df = pd.read_csv(svoFile, encoding="utf-8", on_bad_lines="skip")
+    svo_df = csv_words_util.read_csv(svoFile, encoding="utf-8", on_bad_lines="skip")
     svo_df = svo_df.fillna("")
     words_list = []
     # RGB color codes: red for S, blue for V, green for O
@@ -792,7 +790,7 @@ def python_wordCloud(
                 #   with the option of selecting specific colors and display them in selected colors
                 try:
                     # this assumes that the input csv file is a CoNLL table
-                    df = pd.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
+                    df = csv_words_util.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
                     forms_ = df["Form"]
                     lemmas_ = df["Lemma"]
                     postags_ = df["POS"]
@@ -807,7 +805,7 @@ def python_wordCloud(
                         currenttext = (" ").join(forms_)
                         words_ = forms_
 
-                    df = pd.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
+                    df = csv_words_util.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
                     df = df.dropna(subset=["Form", "Lemma", "POS"])
                     text_words = []
                     for row in df.itertuples():

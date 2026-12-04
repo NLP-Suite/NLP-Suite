@@ -21,6 +21,8 @@ import webbrowser
 
 import pandas as pd
 
+import csv_words_util
+
 
 def _detect_columns(df):
     """Auto-detect SVO, date, and image columns from a DataFrame."""
@@ -66,9 +68,9 @@ def _build_network_html(inputFilename, outputDir, col1, col2, col3, date_col=Non
     import math as _math
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
 
     svo_cols = [col1, col2, col3]
     for c in svo_cols:
@@ -536,9 +538,9 @@ def main():
         sys.exit(0)
 
     try:
-        df = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(csv_path, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(csv_path, encoding="ISO-8859-1", on_bad_lines="skip")
 
     col1, col2, col3, date_col, image_col = _detect_columns(df)
 

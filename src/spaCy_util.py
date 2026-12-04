@@ -32,6 +32,7 @@ import warnings
 import pandas as pd
 
 import constants_util
+import csv_words_util
 import GUI_util
 import IO_csv_util
 import IO_files_util
@@ -336,7 +337,7 @@ def spaCy_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 # inputFilename is the original file
                 # outputFilename is the csv file containing the fields to be visualized

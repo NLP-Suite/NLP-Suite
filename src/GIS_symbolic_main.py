@@ -20,6 +20,7 @@ import os
 import tkinter as tk
 from tkinter import filedialog
 
+import csv_words_util
 import GUI_IO_util
 import IO_files_util
 
@@ -220,9 +221,9 @@ def run():
 
     try:
         try:
-            df = pd.read_csv(inputFilename, encoding="utf-8", engine="python")
+            df = csv_words_util.read_csv(inputFilename, encoding="utf-8", engine="python")
         except UnicodeDecodeError:
-            df = pd.read_csv(inputFilename, encoding="ISO-8859-1", engine="python")
+            df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", engine="python")
     except Exception as e:
         mb.showerror(title="Could not read CSV", message=f"Failed to read the input CSV:\n{e}")
         return
@@ -728,12 +729,10 @@ def refresh_columns(*args):
     path = csv_file_var.get()
     if path and os.path.isfile(path):
         try:
-            import pandas as pd
-
             try:
-                cols = list(pd.read_csv(path, nrows=0, encoding="utf-8", engine="python").columns)
+                cols = list(csv_words_util.read_csv(path, nrows=0, encoding="utf-8", engine="python").columns)
             except UnicodeDecodeError:
-                cols = list(pd.read_csv(path, nrows=0, encoding="ISO-8859-1", engine="python").columns)
+                cols = list(csv_words_util.read_csv(path, nrows=0, encoding="ISO-8859-1", engine="python").columns)
         except Exception:
             cols = []
     # Pre-select the columns the BUILD step writes. Its output is the ordinary input here, and its

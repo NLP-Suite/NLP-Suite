@@ -29,6 +29,7 @@ from scipy.stats import zscore
 
 import chart_shape_util
 import charts_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -67,7 +68,7 @@ def apply_transformation(column, transformation):
 
 
 def data_transformation(infile, arg):
-    df = pd.read_csv(infile)
+    df = csv_words_util.read_csv(infile)
     # file has to be a dataframe using pandas, it is tested using pd.read_csv(some filename)
     if "Document" in df.columns:
         # print("Effective Document was detected in your dataframe's columns")
@@ -222,7 +223,9 @@ def compute_csv_column_statistics_NoGroupBy(
             # This method is most useful when you don’t know if your object is a Series or DataFrame,
             #   but you do know it has just a single column.
             #   In that case you can safely call squeeze to ensure you have a Series.
-            df = pd.read_csv(inputFilename, encoding="utf-8", index_col=False, on_bad_lines="skip").squeeze("columns")
+            df = csv_words_util.read_csv(inputFilename, encoding="utf-8", index_col=False, on_bad_lines="skip").squeeze(
+                "columns"
+            )
         except Exception:
             mb.showwarning(
                 title="Data encoding error",
@@ -385,7 +388,7 @@ def compute_csv_column_statistics_groupBy(
         )
     # reading csv file
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip").squeeze("columns")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip").squeeze("columns")
     except Exception:
         mb.showwarning(
             title="Data encoding error",
@@ -675,7 +678,7 @@ def compute_csv_column_frequencies(
             reader = csv.reader(x.replace("\0", "") for x in infile)
             headers = next(reader)
         header_indices = [i for i, item in enumerate(headers) if item]
-        data = pd.read_csv(inputFilename, usecols=header_indices, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(inputFilename, usecols=header_indices, encoding="utf-8", on_bad_lines="skip")
 
     # remove hyperlink before processing
     data.to_csv(inputFilename, encoding="utf-8", index=False)
@@ -685,7 +688,7 @@ def compute_csv_column_frequencies(
             removed_hyperlinks, inputFilename = IO_csv_util.remove_hyperlinks(inputFilename)
         except Exception:
             pass
-    data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     if data.empty:
         print("empty df")
     # TODO check if data is empty exit

@@ -213,10 +213,21 @@ def real_pd():
     _real_pandas.swap_out(saved)
 
 
+def _csv_words_util():
+    """The real shared csv reader (charts_util reads its tables with csv_words_util.read_csv)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("csv_words_util_real", os.path.join(SRC, "csv_words_util.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _chart_namespace(pd):
     import re
 
     ns = {"pd": pd, "re": re, "os": os, "mb": MagicMock(), "px": MagicMock(), "go": MagicMock()}
+    ns["csv_words_util"] = _csv_words_util()
     ns["IO_csv_util"] = MagicMock()
     ns["IO_csv_util"].get_csvfile_headers.side_effect = lambda path: list(pd.read_csv(path, nrows=0).columns)
     _function("charts_util.py", "frequency_table", ns)
@@ -330,6 +341,7 @@ def _visualize_chart_namespace(pd):
     )
     return {
         "pd": pd,
+        "csv_words_util": _csv_words_util(),
         "os": os,
         "IO_csv_util": io_csv,
         "IO_user_interface_util": MagicMock(),

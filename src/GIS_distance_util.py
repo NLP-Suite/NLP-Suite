@@ -37,6 +37,7 @@ from geopy.distance import great_circle
 import pandas as pd
 
 import charts_util
+import csv_words_util
 import GIS_geocode_util
 
 # from geopy.extra.rate_limiter import RateLimiter
@@ -129,7 +130,7 @@ def create_distance_distribution_charts(distanceoutputFilename, outputDir, files
         print("GIS_distance distribution charts: matplotlib/numpy unavailable:", e)
         return filesToOpen
     try:
-        df = pd.read_csv(distanceoutputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(distanceoutputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception as e:
         print("GIS_distance distribution charts: cannot read", distanceoutputFilename, e)
         return filesToOpen
@@ -209,7 +210,7 @@ def computePairwiseDistances(
         True,
     )
     try:
-        df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception:
         mb.showerror(
             title="Input file error",
@@ -426,7 +427,10 @@ def computeDistancesFromSpecificLocation(
     # so read its coordinates directly instead of re-geocoding (the CoNLL_checker flag can
     # miss Suite-format geocoded files -> without this they wrongly enter the geocoding branch)
     try:
-        _cols = {str(c).strip().lower() for c in pd.read_csv(inputFilename, nrows=0, encoding=encodingValue).columns}
+        _cols = {
+            str(c).strip().lower()
+            for c in csv_words_util.read_csv(inputFilename, nrows=0, encoding=encodingValue).columns
+        }
         if any("latitude" in c for c in _cols) and any("longitude" in c for c in _cols):
             InputIsGeocoded = True
     except Exception:
@@ -479,7 +483,7 @@ def computeDistancesFromSpecificLocation(
             return filesToOpen
 
         try:
-            dt = pd.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")
+            dt = csv_words_util.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")
         except Exception:
             mb.showerror(
                 title="File error",
@@ -508,7 +512,7 @@ def computeDistancesFromSpecificLocation(
     # geocoded input
     else:
         try:
-            dt = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+            dt = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
         except Exception:
             mb.showerror(
                 title="Input file error",
@@ -666,7 +670,7 @@ def computeConsecutiveDistances(
         True,
     )
     try:
-        df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception:
         mb.showerror(
             title="Input file error",

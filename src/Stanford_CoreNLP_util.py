@@ -52,6 +52,7 @@ import pandas as pd
 from pycorenlp import StanfordCoreNLP
 
 import charts_util
+import csv_words_util
 import file_splitter_ByLength_util
 import IO_csv_util
 import IO_files_util
@@ -1318,7 +1319,7 @@ def CoreNLP_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 outputFilename = filesToVisualize[j]
                 # when multiple annotators are selected (e.g., quote, gender, normalized-date)
@@ -2665,7 +2666,7 @@ def process_json_SVO_enhanced_dependencies(
         fn = kwargs["gender_filename"]
         # TODO MINO: properly read and save csv without additional row of headers
         if os.path.isfile(fn):
-            original_df = pd.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
+            original_df = csv_words_util.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
             merge_df = pd.concat([original_df, merge_df], ignore_index=True)
         outputFilename = IO_csv_util.df_to_csv(GUI_util.window, merge_df, fn, columns, False, language_encoding)
         # merge_df.to_csv(fn, index=False, encoding=language_encoding)
@@ -2706,7 +2707,7 @@ def process_json_SVO_enhanced_dependencies(
         fn = kwargs["quote_filename"]
         # TODO MINO: properly read and save csv without additional row of headers
         if os.path.isfile(fn):
-            original_df = pd.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
+            original_df = csv_words_util.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
             merge_df = pd.concat([original_df, merge_df], ignore_index=True)
         outputFilename = IO_csv_util.df_to_csv(GUI_util.window, merge_df, fn, columns, False, language_encoding)
         # merge_df.to_csv(fn, index=False, encoding=language_encoding)
@@ -3258,7 +3259,7 @@ def check_pronouns(
     all_pronouns: int,
 ):
     return_files = []
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     if df.empty:
         return return_files
     # pronoun cases:

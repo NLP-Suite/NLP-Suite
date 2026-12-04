@@ -23,6 +23,7 @@ import tkinter.messagebox as mb
 #   pip3 install stanfordnlp
 # import stanfordnlp
 import config_util
+import csv_words_util
 import GUI_IO_util
 
 # import wordclouds_util
@@ -54,14 +55,14 @@ def main_SVO_csv(svo_dir):
 def run(package=None):
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
     # package: set only by the '*' option below, which runs each parser in turn
-    import SVO_util
-    import statistics_csv_util
-    import Stanford_CoreNLP_util
-    import Stanford_CoreNLP_coreference_util
-    import semantic_aggregation_WordNet_util
     import GIS_pipeline_util
+    import semantic_aggregation_WordNet_util
     import spaCy_util
+    import Stanford_CoreNLP_coreference_util
+    import Stanford_CoreNLP_util
     import Stanza_util
+    import statistics_csv_util
+    import SVO_util
 
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
@@ -694,7 +695,7 @@ def run(package=None):
     for _svo_file in svo_result_list:
         try:
             if _svo_file and str(_svo_file).lower().endswith(".csv") and os.path.isfile(_svo_file):
-                _df = pd.read_csv(_svo_file, encoding="utf-8", on_bad_lines="skip")
+                _df = csv_words_util.read_csv(_svo_file, encoding="utf-8", on_bad_lines="skip")
                 _changed = False
                 for _col in ("Subject (S)", "Object (O)"):
                     if _col in _df.columns and _df[_col].astype(str).str.contains("@#", regex=False).any():
@@ -975,7 +976,7 @@ def run(package=None):
         else:
             svo_file = svo_result_list[0]
         try:
-            svo_df = pd.read_csv(svo_file, encoding="utf-8", on_bad_lines="skip")
+            svo_df = csv_words_util.read_csv(svo_file, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             svo_df = pd.DataFrame()
         if "Subject (S)" in svo_df.columns and "Location" in svo_df.columns:

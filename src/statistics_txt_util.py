@@ -41,14 +41,14 @@ import nltk
 from nltk.draw import TreeView
 from nltk.stem.porter import PorterStemmer
 from nltk.tree import Tree
+import pandas as pd
 
 # from gensim.utils import lemmatize
-import pandas as pd
+import csv_words_util
 
 # import ast
 # import textstat
 # import subprocess
-
 import IO_internet_util
 
 # For objectivity/subjectivity
@@ -420,8 +420,6 @@ def _find_matching_conll_table(inputDocs, search_dirs):
     import glob
     import re as _re
 
-    import pandas as pd
-
     want = {os.path.splitext(os.path.basename(str(d)))[0].lower() for d in inputDocs if str(d)}
     if not want:
         return ""
@@ -452,7 +450,7 @@ def _find_matching_conll_table(inputDocs, search_dirs):
             ):
                 continue
             try:
-                cols = set(pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip").columns)
+                cols = set(csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip").columns)
             except Exception:
                 continue
             # a genuine PER-TOKEN parse table (the profiler's own signature): 'Form' + a parse annotation
@@ -466,7 +464,7 @@ def _find_matching_conll_table(inputDocs, search_dirs):
                 continue
             try:
                 docvals = (
-                    pd.read_csv(p, usecols=["Document"], encoding="utf-8", on_bad_lines="skip")["Document"]
+                    csv_words_util.read_csv(p, usecols=["Document"], encoding="utf-8", on_bad_lines="skip")["Document"]
                     .astype(str)
                     .unique()
                 )
@@ -490,10 +488,9 @@ def _sentence_length_from_conll(conll_path, outputFilename, csv_headers):
     """Derive the sentence-length table by GROUPING an existing CoNLL parse (one token row each, carrying
     Sentence ID + Document ID) -- the canonical 'parse once -> analyze' flow, no re-parse. Writes the same
     columns compute_sentence_length writes. Returns the sentence count, or -1 if the table is unusable."""
-    import pandas as pd
 
     try:
-        df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         return -1
     formcol = "Form" if "Form" in df.columns else ("Word" if "Word" in df.columns else None)

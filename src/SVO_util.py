@@ -2,9 +2,9 @@
 import os
 
 import numpy as np
-import pandas as pd
 
 import charts_util
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
@@ -512,7 +512,7 @@ def lemmatize_filter_svo(
         True,
     )
 
-    df = pd.read_csv(svo_file_name, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(svo_file_name, encoding="utf-8", on_bad_lines="skip")
     df = df.replace(np.nan, "", regex=True)  # replace NaNs with empty strings
     num_rows = df.shape[0]
     if lemmatize_s or lemmatize_v or lemmatize_o:
@@ -534,19 +534,25 @@ def lemmatize_filter_svo(
         s_filtered_set = set()
     else:
         # all WordNet categories in lower case, to make comparison easier
-        s_filtered_set = filter_term_set(pd.read_csv(filter_s_fileName, keep_default_na=False, na_values=[""])["Term"])
+        s_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_s_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # s_filtered_set = set(pd.read_csv(filter_s_fileName)['Term'])
     if not filter_v:
         v_filtered_set = set()
     else:
         # all WordNet categories in lower case, to make comparison easier
-        v_filtered_set = filter_term_set(pd.read_csv(filter_v_fileName, keep_default_na=False, na_values=[""])["Term"])
+        v_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_v_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # v_filtered_set = set(pd.read_csv(filter_v_fileName)['Term'])
     if not filter_o:
         o_filtered_set = set()
     else:
         # all WordNet categories in lower case, to make comparison easier
-        o_filtered_set = filter_term_set(pd.read_csv(filter_o_fileName, keep_default_na=False, na_values=[""])["Term"])
+        o_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_o_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # o_filtered_set = set(pd.read_csv(filter_o_fileName)['Term'])
     # should add any PERSON or ORGANIZATION or LOCATION to the list, if these PERSON or ORGANIZATION or LOCATION values are not in the WordNet social-actor-list
     # multi name S & O (e.g., Mao Zedong) in WordNet are listed with underscores (Mao_Zedong); we must do the same for multi-word names
@@ -962,7 +968,7 @@ def normalize_date_svo(inputFilename, outputDir, chartPackage="Excel", dataTrans
     filesToOpen = []
 
     # read the file to make sure there are dates to visualize
-    data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     # col='Date expression'
     if data["Date expression"].empty or data["Date expression"].isna().all():
         print("There are no NER normalized dates for the extracted SVOs")

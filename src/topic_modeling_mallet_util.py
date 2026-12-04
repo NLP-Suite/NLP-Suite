@@ -40,6 +40,7 @@ from sys import platform
 import tkinter.messagebox as mb
 
 import charts_util
+import csv_words_util
 import file_converter_util
 import IO_files_util
 import IO_user_interface_util
@@ -292,9 +293,8 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     header.extend(Topic_Weight_in_Document)
     Composition_FileName = file_converter_util.tsv_converter(GUI_util.window, Composition_FileName, outputDir, header)
     # Composition files from MALLET contain file:
-    import pandas as pd
 
-    df = pd.read_csv(Composition_FileName, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(Composition_FileName, encoding="utf-8", on_bad_lines="skip")
     # new_df = df[df['Document'].isin(included_tags)]
     # import IO_csv_util
     # item = IO_csv_util.dressFilenameForCSVHyperlink(item)

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tkinter.messagebox as mb
 
+import csv_words_util
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -225,10 +226,9 @@ def _add_wordnet_column(srl_csv):
     IN CONTEXT with the Lesk algorithm against the row's Sentence (same approach as the WSD feature).
     Placed next to the SemLink 'VerbNet class'/'FrameNet frame' columns so the table carries all three
     sense inventories (WordNet, VerbNet, FrameNet) for the predicate. Errors are surfaced, not swallowed."""
-    import pandas as pd
 
     try:
-        df = pd.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
+        df = csv_words_util.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
     except Exception as e:
         mb.showwarning(
             title="SRL WordNet column", message="Could not read the SRL table to add the WordNet column:\n\n%s" % e
@@ -291,7 +291,7 @@ def _build_srl_visualizations(window, srl_csv, srl_dir, inputFilename, inputDir,
     try:
         # 'VerbNet class' must stay a string: ids like '44' or '9.10' would be mangled to 44.0 / 9.1
         # if pandas infers the column as float.
-        df = pd.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
+        df = csv_words_util.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
     except Exception as e:
         mb.showwarning(title="SRL visualization", message="Could not read the SRL output for visualization:\n\n%s" % e)
         return outputs

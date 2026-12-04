@@ -44,10 +44,10 @@ import re
 import string
 
 from nltk.corpus import wordnet as wn
-import pandas as pd
 
 import charts_util
 import config_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -84,7 +84,7 @@ def check_word_for_nominalization(word, nominalized_verbs_set):
 def load_nominalized_verbs_set(csv_path):
     """The words of lib/wordLists/nominalized-verbs-list.csv as a set. The first line is the header
     ('Nominalized verbs'), exactly as pd.read_csv treated it when the list was scanned row by row."""
-    return set(pd.read_csv(csv_path).iloc[:, 0])
+    return set(csv_words_util.read_csv(csv_path).iloc[:, 0])
 
 
 # --- deverbal-nominalization detection (WordNet derivational morphology; reproducible, NLTK-only) ---

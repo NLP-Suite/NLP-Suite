@@ -71,6 +71,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
@@ -282,7 +283,7 @@ def check_missing(fileName):
         csv_path = os.path.splitext(fileName)[0] + ".csv"
         if os.path.isfile(csv_path):
             print(f"  Reading CSV fallback: {os.path.basename(csv_path)}")
-            fileName_lib = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+            fileName_lib = csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
             return fileName_lib
         mb.showwarning(
             title="Warning",
@@ -3360,7 +3361,7 @@ def _load_table_from_dir(db_dir, table_name):
         elif os.path.isfile(xlsx_path):
             return pd.read_excel(xlsx_path)
         elif os.path.isfile(csv_path):
-            return pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+            return csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not load {table_name} from {db_dir}: {e}")
     return pd.DataFrame()
@@ -3630,7 +3631,7 @@ def build_crosstab(side_by_side_csv, outputDir, original_col, aggregate_cols):
     list of str
         Paths to output CSV files.
     """
-    df = pd.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
     if original_col not in df.columns:
         print(f"  Crosstab: column '{original_col}' not found")
         return []
@@ -3740,7 +3741,7 @@ def build_coverage_heatmap(side_by_side_csv, outputDir, simplex_cols):
     import matplotlib.pyplot as plt
     import seaborn as sns
 
-    df = pd.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
     cols_present = [c for c in simplex_cols if c in df.columns]
     if not cols_present:
         print("  Coverage heatmap: none of the simplex columns found")
@@ -3916,7 +3917,7 @@ def apply_lemmatization_corrections(review_csv_path, inputDir):
         print(f"  ERROR: Review CSV not found: {review_csv_path}")
         return -1
 
-    review_df = pd.read_csv(review_csv_path, encoding="utf-8")
+    review_df = csv_words_util.read_csv(review_csv_path, encoding="utf-8")
 
     required = {"Original value", "Lemmatized form", "Accept?"}
     if not required.issubset(set(review_df.columns)):
@@ -4197,7 +4198,7 @@ def apply_spell_check_corrections(review_csv_path, inputDir):
         print(f"  ERROR: Review CSV not found: {review_csv_path}")
         return -1
 
-    review_df = pd.read_csv(review_csv_path, encoding="utf-8")
+    review_df = csv_words_util.read_csv(review_csv_path, encoding="utf-8")
 
     # Validate required columns
     required = {"Value", "Suggested correction", "Accept?"}
@@ -4312,7 +4313,7 @@ def apply_aggregate_corrections(edited_csv_path, inputDir, original_csv_path=Non
     if hasattr(inputDir, "get"):
         inputDir = inputDir.get()
 
-    edited_df = pd.read_csv(edited_csv_path, encoding="utf-8")
+    edited_df = csv_words_util.read_csv(edited_csv_path, encoding="utf-8")
     if "ID_data_complex" not in edited_df.columns:
         print("  ERROR: edited CSV missing ID_data_complex column")
         return -1
@@ -4324,7 +4325,7 @@ def apply_aggregate_corrections(edited_csv_path, inputDir, original_csv_path=Non
         return -1
 
     if original_csv_path and os.path.isfile(original_csv_path):
-        orig_df = pd.read_csv(original_csv_path, encoding="utf-8")
+        orig_df = csv_words_util.read_csv(original_csv_path, encoding="utf-8")
     else:
         orig_df = None
 
