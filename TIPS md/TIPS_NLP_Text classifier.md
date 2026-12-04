@@ -25,7 +25,7 @@ The NLP Suite comes with an example, lib/sampleData/classifier_labels_sample.csv
 
 ## How it works
 
-1. Each document becomes a list of numbers, one for each word and each two-word phrase in the corpus: its TF-IDF weight (high for a word frequent in that document and rare in the others). The stopwords of the corpus language are left out (see the Stopwords setting in the Parser & language setup).
+1. Each document becomes a list of numbers. With **Features** set to Words (the default), there is one number for each word and each two-word phrase in the corpus: its TF-IDF weight (high for a word frequent in that document and rare in the others). The stopwords of the corpus language are left out (see the Stopwords setting in the Parser & language setup).
 
 2. A logistic regression learns a weight for each word and each label from the coded documents. Labels with fewer documents count as much as the others (balanced class weights).
 
@@ -33,12 +33,30 @@ The NLP Suite comes with an example, lib/sampleData/classifier_labels_sample.csv
 
 4. A model trained on all the coded documents codes the rest.
 
+## Words or meaning
+
+The **Features** menu chooses what the numbers of step 1 are.
+
+- **Words (TF-IDF)**, the default: the numbers stand for words, so the tool can list the words that weigh most for each label (see below). But the classifier knows only the words your coded documents use: if they talk about “goalkeepers” and a new document about “strikers”, nothing links the two.
+- **Meaning (sentence embeddings)**: a sentence-embedding model, trained on a large amount of English, turns each document into a vector of 384 numbers (with the default model, all-MiniLM-L6-v2) in which documents about the same thing lie close together even when they share few words. The model reads about 200 words at a time, so a long document is read in pieces of 150 words and its vector is the average of theirs. The model is the Embedding model of the Parser & language setup, if one is chosen there; it is downloaded the first time (about 80 MB for the default).
+
+Meaning needs far fewer coded documents. On four topics of a standard collection of newsgroup posts (hockey, medicine, computer graphics, gun politics), with 400 posts held out, the F1 averaged over the topics was:
+
+| Coded documents per label | Words | Meaning |
+|---|---|---|
+| 5 | 0.65 | 0.94 |
+| 10 | 0.67 | 0.95 |
+| 25 | 0.85 | 0.95 |
+| 50 | 0.89 | 0.97 |
+
+What Meaning cannot do is explain itself: the 384 numbers are not words, so there is no top words file. A good way to work is to run both. If Meaning does much better, your categories are about topics the words of a few documents do not capture yet; if both do about as well, Words tells you why.
+
 ## Output
 
 - **NLP_text_classifier_predictions.csv**: every document, your label, the predicted label (cross-validated for the coded ones), and, for the documents the classifier coded, the probability of its choice. A probability near 1 / (number of labels) means the classifier could hardly tell; read those documents yourself.
 - **NLP_text_classifier_report.csv**: for each label, precision (of the documents predicted with that label, the share that have it), recall (of the documents with that label, the share predicted with it) and F1 (their harmonic mean), plus the overall accuracy.
 - **NLP_text_classifier_confusion_matrix.csv**: for each true label (rows), how many of its documents were predicted with each label (columns). The off-diagonal cells show which categories the classifier confuses.
-- **NLP_text_classifier_top_words.csv**: for each label, the 15 words and phrases that weigh most for it.
+- **NLP_text_classifier_top_words.csv** (Words only): for each label, the 15 words and phrases that weigh most for it.
 
 ## Read the top words
 
