@@ -49,11 +49,15 @@ def document_similarity_clustering(
         return []
 
     # --- SBERT embeddings ---
+    import embedding_model_util
+
+    # the model chosen in the Parser & language setup, or all-MiniLM-L6-v2 (small, fast; ~80 MB, downloaded once)
+    model_id = embedding_model_util.model_for("semantic similarity")
     try:
         from sentence_transformers import SentenceTransformer
         from sklearn.metrics.pairwise import cosine_similarity
 
-        model = SentenceTransformer("all-MiniLM-L6-v2")  # small & fast; downloaded once (~80 MB) on first use
+        model = SentenceTransformer(model_id)
         emb = model.encode(docs, show_progress_bar=False)
     except Exception as e:
         mb.showerror(
@@ -61,7 +65,7 @@ def document_similarity_clustering(
             "Could not load the SBERT model or compute embeddings:\n\n"
             + str(e)
             + "\n\nThis feature needs the 'sentence-transformers' package (bundled with the NLP Suite) and, "
-            "on first use, an internet connection to download the 'all-MiniLM-L6-v2' model.",
+            f"on first use, an internet connection to download the '{model_id}' model.",
         )
         return []
 

@@ -250,7 +250,7 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 | # | Change | Where | Risk |
 |---|---|---|---|
 | 1 | Retire the `transformer-srl` / AllenNLP 3.8 env | `SRL_util.py`, `SRL_worker.py`, `setup_SRL.py`, `lib/SRL/` | High: no maintained drop-in (12.5) |
-| 2 | One configurable embedding model instead of three hard-coded 2018–2021 ones | `semantic_similarity_util.py:56`, `topic_modeling_bert_util.py:82`, `BERT_util.py:227`; `bert-base-uncased` in `WSI_util.py:219`, `:244` | Medium: outputs change, download grows |
+| 2 | One configurable embedding model: done for BERTopic, semantic similarity and word embeddings (1.6.53, `embedding_model_util`; unset keeps each tool's model). Left: WSI, which groups BERT's `##` pieces itself (`WSI_util.py:219`, `:244`): move it to `word_ids()` | `WSI_util.py` | Low |
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
 | 4 | Maverick as a coreference option; fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
 | 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |

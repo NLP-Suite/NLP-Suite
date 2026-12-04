@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- **Choose the embedding model** for BERTopic, semantic similarity and BERT word embeddings, in Setup → Parser & language ("Embedding model"). Left at "Each tool's own model", nothing changes. The list offers newer English models (BGE, 2023), a stronger English model (all-mpnet-base-v2) and two that handle 50+ languages, so a French and an English sentence that say the same thing come out close; you can also type the ID of any Hugging Face sentence-transformers model. Word sense induction keeps its BERT model.
 - **The words None, NA, null and nan are no longer lost.** When a tool read back a table (CoNLL tables, n-grams, word frequencies, NER, SVO, the charts and the corpus profiler's steps), these words were read as empty cells, so "None of them came" lost its first word, and the lower-case "none" and "null" were missing from word-frequency tables. All tables are now read keeping them as words. In a column of numbers, NA, null and None still mean a missing number (as R writes them), and empty cells are missing as before. If a csv of your own writes NA for a missing *label* (not a number), it now shows up as the label "NA".
 
 ## Unreleased (1.6.52)

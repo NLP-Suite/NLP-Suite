@@ -66,8 +66,12 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
             f"{len(docs)}.\n\nPlease, add documents or tick 'Split documents into sentences', and try again.",
         )
         return []
+    import embedding_model_util
+
+    # the model chosen in the Parser & language setup, or BERTopic's own (all-MiniLM-L6-v2)
+    embedding_model = embedding_model_util.model_for("BERTopic")
     _cache_dir = os.path.join(
-        os.path.expanduser("~"), ".cache", "huggingface", "hub", "models--sentence-transformers--all-MiniLM-L6-v2"
+        os.path.expanduser("~"), ".cache", "huggingface", "hub", embedding_model_util.cache_folder_name(embedding_model)
     )
     if not os.path.isdir(_cache_dir):
         import IO_user_interface_util
@@ -76,10 +80,10 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
             GUI_util.window,
             6000,
             "BERT model download",
-            'Downloading the BERT model "all-MiniLM-L6-v2" for the first time.\n\nThis is a one-time download. Please be patient.',
+            f'Downloading the BERT model "{embedding_model}" for the first time.\n\nThis is a one-time download. Please be patient.',
             False,
         )
-    sentence_model = SentenceTransformer("all-MiniLM-L6-v2")
+    sentence_model = SentenceTransformer(embedding_model)
     embeddings = sentence_model.encode(docs, show_progress_bar=True)
     vectorizer_model = CountVectorizer(stop_words="english")
     # BERTopic's own default UMAP, plus the seed (which also makes UMAP run on one core)
@@ -90,7 +94,6 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
     model_path = f"{outputDir}/models"
     if not os.path.exists(model_path):
         os.makedirs(model_path)
-    embedding_model = "sentence-transformers/all-MiniLM-L6-v2"
     topic_model.save(
         f"{model_path}/model.pt", serialization="pytorch", save_ctfidf=True, save_embedding_model=embedding_model
     )

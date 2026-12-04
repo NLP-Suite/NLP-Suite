@@ -4,6 +4,7 @@ from tkinter import ttk
 import tkinter.messagebox as mb
 
 import config_util
+import embedding_model_util
 import GUI_IO_util
 import GUI_util
 import reminders_util
@@ -18,8 +19,8 @@ IO_setup_display_brief = True
 GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
     IO_setup_display_brief,
     GUI_width=GUI_IO_util.get_GUI_width(1),
-    GUI_height_brief=480,  # height at brief display
-    GUI_height_full=520,  # height at full display
+    GUI_height_brief=520,  # height at brief display
+    GUI_height_full=560,  # height at full display
     y_multiplier_integer=GUI_util.y_multiplier_integer,
     y_multiplier_integer_add=1,  # to be added for full display
     increment=1,
@@ -547,6 +548,47 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 
 
+embedding_model_lb = tk.Label(window, text="Embedding model")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, embedding_model_lb, True
+)
+
+embedding_model_var = tk.StringVar()
+embedding_model_var.set(embedding_model_util.label_for(embedding_model_util.read_choice(GUI_IO_util.configPath)))
+embedding_model_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=embedding_model_var,
+    values=embedding_model_util.labels(),
+)
+
+
+def save_embedding_model(*args):
+    # saved at once, in its own file (config/NLP_embedding_model_config.csv), not with CLOSE
+    embedding_model_util.save_choice(GUI_IO_util.configPath, embedding_model_var.get())
+
+
+embedding_model_menu.bind("<<ComboboxSelected>>", save_embedding_model)
+embedding_model_menu.bind("<Return>", save_embedding_model)
+embedding_model_menu.bind("<FocusOut>", save_embedding_model)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    embedding_model_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The sentence-embedding model used by BERTopic topic modeling, semantic similarity and BERT word embeddings\n"
+    "Each tool's own model (the default) keeps the model each tool always used; pick another, or type any Hugging Face sentence-transformers model ID\n"
+    "A model is downloaded the first time a tool uses it",
+)
+
+
 def save_NLP_config(parsers):
     encoding = encoding_var.get()
     export_json = export_json_var.get()
@@ -866,6 +908,18 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "The performance of different NLP tools (e.g., Stanford CoreNLP) is affected by various issues: memory size of your computer, document size, sentence length\n\nPlease, select the memory size Stanford CoreNLP will use. Default memory is 4. Lower this value if CoreNLP runs out of resources.\n   For CoreNLP co-reference resolution you may wish to increase the memory size when processing larger files (compatibly with the memory size of your machine).\n\nLonger documents affect performace. Stanford CoreNLP has a limit of 100,000 characters processed (the NLP Suite limits this to 90,000 as default). If you run into performance issues you may wish to further reduce the document size.\n\nSentence length also affect performance. The Stanford CoreNLP recommendation is to limit sentence length to 70 or 100 words.\n   You may wish to compute the sentence length of your document(s) so that perhaps you can edit the longer sentences.\n\nOn these issues, please, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf."
         + GUI_IO_util.msg_Esc
         + GUI_IO_util.msg_save_uponClose,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the sentence-embedding model used by three tools: BERTopic topic modeling, semantic similarity and BERT word embeddings.\n\n"
+        "Each tool's own model (the default) keeps the model each tool has always used (all-MiniLM-L6-v2 for BERTopic and semantic similarity, all-distilroberta-v1 for word embeddings), so your results do not change.\n\n"
+        "Any other choice is used by all three tools. The multilingual models handle 50+ languages; the BGE models (2023) are newer and usually better on English. "
+        "You can also type the ID of any Hugging Face sentence-transformers model. A model is downloaded the first time a tool uses it.\n\n"
+        "Word sense induction (WSI) is not affected: it needs a BERT model and keeps bert-base-uncased.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_embedding_model_config.csv." + GUI_IO_util.msg_Esc,
     )
     return y_multiplier_integer
 

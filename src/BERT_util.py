@@ -223,8 +223,12 @@ def word_embeddings_BERT(
     remove_stopwords_var,
     configFileName,
 ):
-    _bert_first_download_alert("sentence-transformers/all-distilroberta-v1")
-    model = SentenceTransformer("sentence-transformers/all-distilroberta-v1")
+    import embedding_model_util
+
+    # the model chosen in the Parser & language setup, or all-distilroberta-v1, the one word embeddings always used
+    model_id = embedding_model_util.model_for("word embeddings")
+    _bert_first_download_alert(model_id)
+    model = SentenceTransformer(model_id)
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
