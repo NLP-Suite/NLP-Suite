@@ -1011,8 +1011,6 @@ NLP_Suite_pre_processing_tools_menu = (
     "File cleaner (file content) (Pronominal resolution)",
     "File finder (file name)",
     "File manager (file name) (List, Rename, Copy, Move, Delete, Count, Split)",
-)
-(
     "File merger (file content)",
     "File splitter (file content)",
     "File splitter (file name)",
@@ -1022,7 +1020,6 @@ NLP_Suite_pre_processing_tools_menu = (
     "Find non-related documents",
     "Language detection",
     "Newspaper article/Document titles",
-    "Sample corpus (ALL options GUI)",
     "Similarities between documents (via TF-IDF)",
     "Similarities between documents (via Python difflib)",
     "Similarities between words (Levenshtein distance)",
