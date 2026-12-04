@@ -18,6 +18,7 @@ if (
 ):
     sys.exit(0)
 
+import csv
 import re
 import warnings
 
@@ -36,6 +37,7 @@ import pandas as pd
 import chart_shape_util
 import charts_Excel_util
 import charts_Plotly_util
+import csv_hyperlink_util
 import csv_words_util
 import IO_csv_util
 import IO_internet_util
@@ -731,6 +733,13 @@ def visualize_chart(
             chartPackage,
             dataTransformation,
         )
+        # the by-document frequency table was computed without hyperlinks; with its charts and statistics done,
+        #   its documents are made clickable again (#1566)
+        if byDoc and count_var == 1 and str(temp_inputFilename).lower().endswith(".csv"):
+            try:
+                csv_hyperlink_util.hyperlink_documents(temp_inputFilename)
+            except (OSError, csv.Error, UnicodeDecodeError) as e:
+                print("Could not add hyperlinks to " + str(temp_inputFilename) + ": " + str(e))  # noqa: T201
 
         if outputFiles != None:
             if isinstance(outputFiles, str):
