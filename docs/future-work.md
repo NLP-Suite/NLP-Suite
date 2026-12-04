@@ -128,7 +128,7 @@ Most of these are about content and chrome, not the widget toolkit; CTk alone fi
 | 5 | Nine controls of chrome on every analysis GUI: the chart row (Excel, Bar chart, No transformation, Data tools), even in tools that make no chart, plus Read Me, Watch videos, Open TIPS files, Open reminders, Setup. "Watch videos" is red in some GUIs and black in others; the colour code is not explained | `GUI_util.GUI_bottom` |
 | 6 | Window titles all start "Graphical User Interface (GUI) for …" | `GUI_label` in each GUI |
 | 7 | The grid spreads columns across the full 1350 px, so a value can sit far from its label (GIS "Country bias", N-grams "Options", Sample corpus "Date type"); columns do not line up across rows | grid layout |
-| 8 | Disabled controls are very faint, and a disabled RUN looks almost like an enabled one; why it is disabled is said only in a popup at open | all |
+| 8 | Disabled controls are very faint, and a disabled RUN looks almost like an enabled one (a click on it now says why: 1.6.53, `run_disabled_reason_util`) | all |
 | 9 | 14 GUIs show one to three popups before the window can be used, mostly "requires a csv FILE in INPUT; RUN is disabled": CoNLL table analyzer (2), PC-ACE data analysis (3), Excel charts (2), Data manipulation (2), Setup external software (2, one asks to watch a video), the menu (the "three setup options" question, removed in #1705), GIS Google Earth, GIS distance, GIS symbolic, Corpus checker, Data visualization, File classifier, File manager, Statistics csv | `check_IO_requirements`-style code at the end of each GUI |
 | 10 | Mixed fonts: tab labels and section headings in red bold Courier (PC-ACE data analysis, Data visualization, Narrative analysis ALL); italic red headings in the welcome window | those GUIs |
 | 11 | The five "ALL" hubs (File handler, File search, Semantic analysis, Sentiments & emotions, Syntactic analysis) are lists of "(Open GUI)" buttons, each with a HELP button. The menu's searchable tool list already does this | the `_ALL_main` GUIs |
@@ -251,7 +251,7 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 | # | Change | Where | Risk |
 |---|---|---|---|
 | 1 | Retire the `transformer-srl` / AllenNLP 3.8 env | `SRL_util.py`, `SRL_worker.py`, `setup_SRL.py`, `lib/SRL/` | High: no maintained drop-in (12.5) |
-| 2 | One configurable embedding model: done for BERTopic, semantic similarity and word embeddings (1.6.53, `embedding_model_util`; unset keeps each tool's model). Left: WSI, which groups BERT's `##` pieces itself (`WSI_util.py:219`, `:244`): move it to `word_ids()` | `WSI_util.py` | Low |
+| 2 | One configurable embedding model: done for BERTopic, semantic similarity and word embeddings (1.6.53, `embedding_model_util`; unset keeps each tool's model). WSI keeps `bert-base-uncased` on purpose (decided 3 Dec): its method (Lucy & Bamman) clusters the last four layers of that model's word pieces; the setting's models are sentence encoders tuned for similarity, which would change what WSI measures | `WSI_util.py` | Done |
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
 | 4 | Maverick as a coreference option; fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
 | 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |

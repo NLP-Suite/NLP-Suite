@@ -123,6 +123,7 @@ import GUI_IO_util
 import IO_files_util
 import IO_internet_util
 import reminders_util
+import run_disabled_reason_util
 import run_script_util
 import TIPS_util
 import usage_util
@@ -293,6 +294,19 @@ def _track_run_click(event):
 
 
 run_button.bind("<ButtonRelease-1>", _track_run_click, add="+")
+
+
+def _explain_disabled_run(event):
+    # A disabled Tk button ignores clicks: say why RUN is disabled instead of doing nothing (future-work 6.2 #8)
+    inside = 0 <= event.x < event.widget.winfo_width() and 0 <= event.y < event.widget.winfo_height()
+    if inside and str(run_button.cget("state")) == "disabled":
+        mb.showinfo(
+            title="Why RUN is disabled",
+            message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
+        )
+
+
+run_button.bind("<ButtonRelease-1>", _explain_disabled_run, add="+")
 
 # license agreement GUI
 agreement_checkbox_var = tk.IntVar()
@@ -708,6 +722,8 @@ def check_fileName(scriptName, file_type, config_input_output_numeric_options):
 # supplies with a GUI button (rather than in the config csv) can clear its own "missing" line and let the
 # RUN button come back to life -- see revalidate_run_button_secondary_dir.
 last_missing_IO = ""
+# activateRunButton's message about the input file or directory, when it disabled RUN for it ("" otherwise)
+last_input_problem = ""
 
 
 # Called when the user selects a secondary INPUT directory with the GUI button.
@@ -731,8 +747,9 @@ def revalidate_run_button_secondary_dir():
 # config_filename can be either the Default value or the GUI_specific value depending on setup_IO_menu_var.get()
 def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missing_IO, silent=False):
     # global run_button_state, answer
-    global last_missing_IO
+    global last_missing_IO, last_input_problem
     last_missing_IO = missing_IO
+    last_input_problem = ""
     run_button_state = "normal"
     err_msg = ""
 
@@ -789,6 +806,7 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
             # during build, or macOS can't finish laying out the window behind it.
             window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
             run_button_state = "disabled"
+            last_input_problem = err_msg or "the INPUT is not the kind this tool expects (a file or a directory)"
 
     # in menu__main the RUN button should be normal to allow users to see specific GUIs but warning should be given
     if scriptName == "NLP_menu_main.py":
@@ -1644,6 +1662,7 @@ def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename)
 
 # called when clicking on the IO configuration button
 def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, open_setup_IO_GUI):
+    global last_missing_IO  # set when a restricted config file disables RUN
     global config_input_output_numeric_options, config_input_output_alphabetic_options
     # @@@
     config_filename = ""
@@ -1694,6 +1713,7 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
                 + '\n\nis not an expected I/O file.\n\nIt is one of three restricted files:\n   license_config.csv\n   NLP_default_package_language_config.csv\n   NLP_setup_external_software_config.csv.\n\nThe RUN button will be disabled.\n\nPlease, selected an expected I/O config file and try again.\n\nAlternatively, click on the "Select INPUT/OUTPUT configuration" button to setup a new I/O csv config file.',
             )
             missing_IO = "Wrong I/O csv config file\n"
+            last_missing_IO = missing_IO
             run_button_state = "disabled"
             run_button.configure(state=run_button_state)
             return missing_IO, config_filename
