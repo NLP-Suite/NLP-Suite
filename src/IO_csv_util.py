@@ -154,10 +154,8 @@ def get_headerValue_from_columnNumber(headers, column_number=0):
 # returns a sorted list of DISTINCT values or a string of comma-separated values (to be used, for instance, for a wordcloud)
 # since a set contains only unique values, it cannot be used as such to construct wordclouds images
 def get_csv_field_values(inputFilename, column_name, uniqueValues=True, returnList=True):
-    if uniqueValues:
-        unique_values = set()
-    else:
-        unique_values = ""
+    """A column's values: uniqueValues, the distinct values sorted (capitalized names first); otherwise the
+    non-empty values as one string, last row first, each followed by ", ". [""] for no file or column."""
     if inputFilename == "" or column_name == "":
         return [""]
 
@@ -168,16 +166,11 @@ def get_csv_field_values(inputFilename, column_name, uniqueValues=True, returnLi
         col_num = get_columnNumber_from_headerValue(fields, column_name, inputFilename)
         if col_num == None:
             return [""]
-        for row in csvreader:
-            if uniqueValues:
-                unique_values.add(row[col_num])
-                # convert set to list; to obtain a string of values simply str(sorted_unique_values)
-                # the list is sorted with proper names, with capital initial first, then the improper names
-                sorted_unique_values = sorted(unique_values)
-                list(sorted_unique_values)
-            elif row[col_num] != "":
-                unique_values = row[col_num] + ", " + unique_values
-    return unique_values
+        values = [row[col_num] for row in csvreader]
+    # sorted once at the end: sorting after every row took minutes on a 30,000-term dictionary (#517)
+    if uniqueValues:
+        return sorted(set(values))
+    return "".join(value + ", " for value in reversed(values) if value != "")
 
 
 # get the number of records and columns of a csv file

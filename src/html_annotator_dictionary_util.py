@@ -22,33 +22,15 @@ import os
 import re
 import tkinter.messagebox as mb
 
+import dictionary_regex_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
 
 
 def _term_regex(term):
-    """Build a whole-word regex for a dictionary term, to be used with re.IGNORECASE:
-    - flexible whitespace inside multi-word terms (extra spaces / line breaks);
-    - FrameNet '(particle)' notation treated as OPTIONAL (e.g. 'fall (upon)' matches 'fall' or 'fall upon');
-    - all other characters escaped (hyphens, dots, ...).
-    Replace matches via a function using m.group(0) so the text's original case/spacing is preserved."""
-    pieces = []
-    for piece in re.split(r"(\([^)]*\))", term.strip()):
-        if not piece:
-            continue
-        if piece.startswith("(") and piece.endswith(")"):
-            inner = piece[1:-1].split()
-            if inner:
-                pieces.append(r"(?:\s+" + r"\s+".join(re.escape(w) for w in inner) + r")?")
-        else:
-            words = piece.split()
-            if words:
-                pieces.append(r"\s+".join(re.escape(w) for w in words))
-    core = "".join(pieces)
-    if not core:
-        return None
-    return r"\b(?=\w)" + core + r"\b(?!\w)"
+    """Whole-word regex for a dictionary term (dictionary_regex_util.term_regex)."""
+    return dictionary_regex_util.term_regex(term)
 
 
 def _expand_terms_by_lemma(terms, files):
@@ -218,8 +200,8 @@ def dictionary_annotate(
     # check the dictionary list if any of the reserved annotator terms (bold, color, font, span, style, weight) appear in the list
     #   reserved terms must be processed first to avoid replacing terms twice
 
-    # PERFORMANCE: compile ONE combined regex per colour group (or one for a flat dictionary) ONCE, up
-    # front, and tag every term in a SINGLE pass per file below. The old code ran a full-text re.sub
+    # PERFORMANCE: ONE combined regex per colour group (or one for a flat dictionary), built for each file from
+    # only the terms whose first word occurs in it (#517), tags every term in a SINGLE pass per file below. The old code ran a full-text re.sub
     # PER TERM PER FILE -- on a large corpus with thousands of dialogue terms that is files x terms
     # full-text scans (over an hour on Harry Potter). Terms are combined longest-first so a longer
     # phrase wins over a shorter substring at the same position; reserved HTML/CSS words (span, style,
@@ -227,23 +209,10 @@ def dictionary_annotate(
     # <span ...> tag -- which is what the old per-term reserved_dictionary pre-pass tried to prevent.
     # m.group(0) in the replacement preserves each match's original case/spacing.
     def _build_combined_regex(term_group):
-        _reserved = set(w.lower() for w in reserved_dictionary)
-        seen, alts = set(), []
-        for t in sorted((str(x) for x in term_group), key=len, reverse=True):
-            tl = t.strip().lower()
-            if not tl or tl in seen or tl in _reserved:
-                continue
-            seen.add(tl)
-            p = _term_regex(t)
-            if p:
-                alts.append("(?:%s)" % p)
-        if not alts:
-            return None
-        try:
-            return re.compile("|".join(alts), re.IGNORECASE)
-        except re.error as _e:
-            print("Dictionary annotator: could not build the combined regex (%s)" % _e)
-            return None
+        # [(first word, regex)] per term; each file is tagged with only the terms whose first word it contains
+        # (dictionary_regex_util, #517): same matches, without trying 30,000 terms at every position
+        entries = dictionary_regex_util.group_entries(term_group, reserved=reserved_dictionary)
+        return entries or None
 
     _compiled_groups = []  # list of (compiled_regex, tagAnnotations)
     if len(csvValue_color_list) == 0:
@@ -278,8 +247,8 @@ def dictionary_annotate(
         # order (as before), so an earlier group tags before a later one.
         for _rx, _tags in _compiled_groups:
             try:
-                text = _rx.sub(lambda m, _t=_tags: _t[0] + m.group(0) + _t[1], text)
-            except Exception as _e:
+                text = dictionary_regex_util.tag(_rx, text, _tags)
+            except re.error as _e:
                 print("   Dictionary annotator: a tagging pass failed on this file (%s)" % _e)
         writeout.append(text)
         writeout.append("<br />\n<br />\n")  # add 2 hard returns
