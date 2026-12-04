@@ -23,6 +23,7 @@ if not IO_libraries_util.install_all_Python_packages(
         "spacy",
         "spacy_langdetect",
         "langid",
+        "fast_langdetect",
         "csv",
         "spellchecker",
         "textblob",
@@ -66,6 +67,7 @@ import IO_files_util
 from IO_files_util import make_directory
 import IO_internet_util
 import IO_user_interface_util
+import language_fasttext_util
 import reminders_util
 from Stanza_functions_util import sentence_split_stanza_text, stanzaPipeLine
 import string_similarity_util
@@ -1025,10 +1027,8 @@ def language_detection(
             # pt, qu, ro, ru, rw, se, si, sk, sl, sq,
             # sr, sv, sw, ta, te, th, tl, tr, ug, uk,
             # ur, vi, vo, wa, xh, zh, zu
-            print("   LANGID", language, probability)  # ('en', 0.999999999999998)
-            currentLine.append(
-                ["LANGID", language, probability, fileID, IO_csv_util.dressFilenameForCSVHyperlink(filename)]
-            )
+            # (the LANGID row is written below, after langid has run: it used to be appended here, a copy of
+            # langdetect's language and probability)
 
             # spaCY ----------------------------------------------------------
             # (model + detector pipe built once above the loop -- not per file)
@@ -1062,6 +1062,24 @@ def language_detection(
                     filenameSV = filename
                 print("  langid Unknown file read error.")
                 continue  # skip this file; do NOT abort the whole run (a break here truncated the CSV)
+            language = lang_dict.get(value[0], value[0])
+            probability = round(float(value[1]), 2)
+            print("   LANGID", language, probability)  # ('en', 0.999999999999998)
+            currentLine.append(
+                ["LANGID", language, probability, fileID, IO_csv_util.dressFilenameForCSVHyperlink(filename)]
+            )
+
+            # fastText (176 languages; language_fasttext_util) ----------------------------------------------
+            try:
+                code, probability = language_fasttext_util.detect(text)
+            except Exception as e:
+                print("  fastText language identification error:", e)  # noqa: T201 (beside the other detectors' lines)
+            else:
+                language = lang_dict.get(code, code)
+                print("   FASTTEXT", language, probability)  # noqa: T201 (beside the other detectors' lines)
+                currentLine.append(
+                    ["fastText", language, probability, fileID, IO_csv_util.dressFilenameForCSVHyperlink(filename)]
+                )
 
             # Stanza  ----------------------------------------------------------
 

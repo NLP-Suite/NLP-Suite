@@ -30,6 +30,9 @@ textstat>=0.7.13
 nrclex
 langdetect
 langid
+# fastText's 176-language identifier (language detection); runs on fasttext-predict, which has wheels for
+# Python 3.13 and 3.14 (fastText itself was archived in 2024)
+fast-langdetect>=1.2
 autocorrect
 pyspellchecker
 sacremoses

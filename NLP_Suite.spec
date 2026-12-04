@@ -79,7 +79,7 @@ a = Analysis(
         'stanza',    # needs torch, so it could not load in the menu even before 1.6.43
         'sklearn', 'gensim', 'bertopic', 'umap', 'hdbscan', 'pyLDAvis', 'fastcoref',
         'nltk',      # nltk downloads its data at runtime, in the tools
-        'textblob', 'textstat', 'pyphen', 'nrclex', 'langdetect', 'langid', 'spacy_langdetect', 'spacytextblob',
+        'textblob', 'textstat', 'pyphen', 'nrclex', 'langdetect', 'langid', 'fast_langdetect', 'fasttext', 'spacy_langdetect', 'spacytextblob',
         'autocorrect', 'spellchecker', 'wn', 'emoji',
         'seaborn', 'wordcloud', 'folium', 'geopy', 'simplekml', 'kaleido',
         'pdfminer', 'pypdf', 'docx', 'striprtf', 'pycorenlp', 'stanfordcorenlp',
