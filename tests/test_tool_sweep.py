@@ -116,6 +116,17 @@ def test_compare_flags_lost_status_and_lost_files_only(tmp_path):
     assert regressions == 2 and "REGRESSION  a" in text and "REGRESSION  b" in text
 
 
+def test_files_removed_on_purpose_are_not_lost(tmp_path):
+    rec = [{"recipe": "semantic_WSI_BERT", "status": "ok"}]
+    base = _sweep(
+        tmp_path, "base", rec, {"semantic_WSI_BERT/output/centroids/book.npy": "x", "semantic_WSI_BERT/k.csv": "a\n"}
+    )
+    cand = _sweep(tmp_path, "cand", rec, {"semantic_WSI_BERT/k.csv": "a\n"})
+    results = {name: problems for name, problems, _ in tc.compare_sweeps(base, cand)}
+    assert results["semantic_WSI_BERT"] == []
+    assert not tc.removed_on_purpose("parser_spaCy", "x/book.npy")
+
+
 def test_slower_only_when_both_ratio_and_seconds_are_crossed():
     assert tc.timing({"status": "ok", "secs": 10}, {"status": "ok", "secs": 40}) == "10s -> 40s (4.0x)"
     assert tc.timing({"status": "ok", "secs": 2}, {"status": "ok", "secs": 8}) == ""  # 4x but only 6 s more

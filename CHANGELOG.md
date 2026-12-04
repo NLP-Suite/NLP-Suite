@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Word Sense Induction writes NLP_WSI_senses.csv: every occurrence of each keyword with its sense, sentence and document (a hyperlink), to sort, filter and chart. Its working files (sentence pickles, NumPy centroids, the extension-less senses file) are deleted after the run (#1575).
 - Excel charts by document list the documents in the order they were read, not alphabetically, and the by-document frequency table's documents are hyperlinks again, so they open with a click (#1566).
 - Spell checker (edit distance): colloquial gerunds such as tellin' and nothin' are kept whole and no longer reported as typos of telling and nothing (#1523).
 - **CoNLL Table Analyzer: NER and DepRel analysis** from a CoNLL table already made, by any parser: one row per named entity, the whole name (New York, not New and York), with its type, and one row per dependency relation with its description, each with frequency charts. A new choice in the analyses menu, also run by "*" (#1479, #816).

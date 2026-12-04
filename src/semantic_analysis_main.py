@@ -138,10 +138,11 @@ def run():
         if not all_vocab:
             return
         WSI_util.match_embeddings(all_sent, all_vocab, Word2Vec_Dir)
-        s_paths = WSI_util.get_cluster_sentences(Word2Vec_Dir)
+        s_paths = WSI_util.get_cluster_sentences(Word2Vec_Dir, doc_paths=list(docs))
         v_paths = WSI_viz.sense_bar_chart(Word2Vec_Dir)
         n = int(ngrams_menu_var.get().split("-")[0])
         k_paths = WSI_keyterms.get_keyterms(Word2Vec_Dir, topn=top_keywords_var.get(), ngram_range=(1, n))
+        WSI_util.remove_working_files(Word2Vec_Dir)
         filesToOpen = s_paths + v_paths + k_paths
 
     if WSD_var:

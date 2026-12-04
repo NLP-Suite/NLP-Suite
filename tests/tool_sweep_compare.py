@@ -107,6 +107,20 @@ def files_of(folder):
             found.append(os.path.relpath(os.path.join(root, n), folder))
     return sorted(found)
 
+# Files a release stops writing on purpose: (recipe pattern, file pattern, release, why). Not counted as lost.
+# An entry can go once the baseline is that release or later.
+REMOVED = [
+    # WSI's working files (#1575): the sentences and sense assignments are in NLP_WSI_senses.csv now
+    ("semantic_WSI_*", "*.pickle", "1.6.53", "WSI working files"),
+    ("semantic_WSI_*", "*.npy", "1.6.53", "WSI working files"),
+    ("semantic_WSI_*", "senses", "1.6.53", "WSI working files"),
+]
+
+
+def removed_on_purpose(recipe, rel):
+    name = os.path.basename(rel).lower()
+    return any(fnmatch.fnmatch(recipe, r) and fnmatch.fnmatch(name, f.lower()) for r, f, _, _ in REMOVED)
+
 
 def rule_for(recipe, rel):
     for recipe_pat, file_pat, rule, columns in NOISE:
@@ -244,7 +258,7 @@ def compare_sweeps(base_dir, cand_dir):
             )
         files_a = [f for f in files_a if f not in unstable_a]
         files_b = [f for f in files_b if f not in unstable_b]
-        lost = [f for f in files_a if f not in files_b]
+        lost = [f for f in files_a if f not in files_b and not removed_on_purpose(recipe, f)]
         if lost:
             problems.append(f"{len(lost)} file(s) missing: {', '.join(lost[:5])}")
         slower = timing(a, b)

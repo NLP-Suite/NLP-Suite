@@ -34,6 +34,7 @@ import os
 import pickle
 import random
 import re
+import shutil
 
 import numpy as np
 import spacy
@@ -42,6 +43,7 @@ from transformers import BertModel, BertTokenizer
 
 import IO_files_util
 from WSI_classes import Clusterer, Matcher
+import WSI_senses_util
 
 SEED = 0
 batch_size = 32
@@ -256,12 +258,13 @@ def match_embeddings(all_sent, all_vocab, Word2Vec_Dir):
     print("\nWord sense induction finished. Producing output files...\n")
 
 
-def get_cluster_sentences(Word2Vec_Dir):
-    # should export the file as a csv file so that items can be used for analyzing, sorting, opening exported filenames with hyperlinks
-    # should use the dressFilenameForCSVHyperlink in the filename IO_csv_util.dressFilenameForCSVHyperlink(tail)
+def get_cluster_sentences(Word2Vec_Dir, doc_paths=()):
+    """The per-keyword cluster text files and NLP_WSI_senses.csv (WSI_senses_util, #1575): every occurrence with
+    its sense, sentence and document (a hyperlink). doc_paths: the input documents in reading order."""
     s_paths = []
-    with open(f"{Word2Vec_Dir}/output/senses") as f:
-        tokens = f.read().split("\n")[:-1]
+    with open(f"{Word2Vec_Dir}/output/senses", encoding="utf-8") as f:
+        sense_lines = f.read().split("\n")[:-1]
+    tokens = sense_lines
     vocab = sorted(set([tok.split("\t")[1] for tok in tokens]))
     tokens = [tok.split("\t") for tok in tokens]
     d = {}
@@ -301,7 +304,25 @@ def get_cluster_sentences(Word2Vec_Dir):
     with open(f"{Word2Vec_Dir}/output/d.pickle", "wb") as f:
         pickle.dump(d, f)
 
+    sentences_by_document = {}
+    for path in doc_paths:
+        name = os.path.basename(path)
+        pickled = os.path.join(Word2Vec_Dir, "output", os.path.splitext(name)[0], "sentences.pickle")
+        if os.path.isfile(pickled):
+            with open(pickled, "rb") as f:
+                sentences_by_document[name] = pickle.load(f)
+    rows = WSI_senses_util.sense_rows(sense_lines, sentences_by_document, list(doc_paths))
+    s_paths.insert(0, WSI_senses_util.write(os.path.join(Word2Vec_Dir, WSI_senses_util.FILE_NAME), rows))
+
     return s_paths
+
+
+def remove_working_files(Word2Vec_Dir):
+    """Delete WSI's working folder (output/: sentence pickles, NumPy centroids, the raw senses file) once every
+    result is written; the results are in NLP_WSI_senses.csv and results/ (#1575)."""
+    working = os.path.join(Word2Vec_Dir, "output")
+    if os.path.isdir(working):
+        shutil.rmtree(working)
 
 
 def main():
