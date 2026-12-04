@@ -105,3 +105,15 @@ class TestCsvWordRows:
         doc_sentences = [("a.txt", [("The cat purrs.", ["The", "cat", "purrs", "."])])]
         rows = list(BERT_util.csv_word_rows(doc_sentences, {"cat", "purrs"}))
         assert [r[-1] for r in rows] == ["cat", "purrs"]
+
+
+def test_sentiment_pipeline_is_built_once_per_model(monkeypatch):
+    """It was built for every file: a 100-file corpus loaded the model 100 times and asked huggingface.co
+    about it each time, until the Hub answered 429 and the run waited minutes (4 Dec 2026, tool sweep)."""
+    built = []
+    monkeypatch.setattr(BERT_util, "pipeline", lambda *a, **k: built.append(k["model"]) or object())
+    monkeypatch.setattr(BERT_util, "_sentiment_pipelines", {})
+    a = BERT_util.sentiment_pipeline("cardiffnlp/twitter-roberta-base-sentiment-latest")
+    assert BERT_util.sentiment_pipeline("cardiffnlp/twitter-roberta-base-sentiment-latest") is a
+    BERT_util.sentiment_pipeline("cardiffnlp/twitter-xlm-roberta-base-sentiment")
+    assert built == ["cardiffnlp/twitter-roberta-base-sentiment-latest", "cardiffnlp/twitter-xlm-roberta-base-sentiment"]
