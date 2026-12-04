@@ -21,6 +21,7 @@ import IO_files_util
 import IO_user_interface_util
 import reminders_util
 import run_script_util
+import spacy_model_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -283,7 +284,7 @@ def run():
                     filesToOpen.extend(outputFiles)
 
     # spaCy ---------------------------------------------------------------------------
-    if package == "spaCy":
+    if spacy_model_util.is_spacy(package):  # "spaCy" or "spaCy (transformer)", which used to run nothing
         if parser_var or (annotators_var and annotators_menu_var != ""):
             if IO_libraries_util.check_inputPythonJavaProgramFile("spaCy_util.py") == False:
                 return

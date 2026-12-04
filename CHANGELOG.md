@@ -4,6 +4,11 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.56): speed and models
+
+- spaCy works in every language it offers: German, Spanish, French and the others asked for models that do not exist (de_core_web_sm instead of de_core_news_sm), so their download failed.
+- "spaCy (transformer)" in the Parser & language setup works: the parser and SVO ran nothing with it, and every tool loaded the small model. It now uses spaCy's transformer model (en_core_web_trf; also Catalan, Chinese, Danish, Japanese, Slovenian and Ukrainian, the small model elsewhere), downloaded the first time.
+
 ## Unreleased (1.6.54)
 
 - **Time mapper: dates from a Date column, and dates that are read right** (#1173). The dates come from the column picked, a Date column, or the filenames in the Document column, in the date format chosen; years, blank cells and dates in another format no longer stop the chart. Rows without a date are left out, and a message says how many. The dates in a table's hyperlinked filenames (the NLP Suite's own tables) were misread, which collapsed the chart to one frame; each date is its own frame again.

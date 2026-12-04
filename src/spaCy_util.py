@@ -41,6 +41,7 @@ import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import reminders_util
+import spacy_model_util
 
 warnings.simplefilter(action="ignore", category=FutureWarning)
 
@@ -205,27 +206,25 @@ def spaCy_annotate(
 
     # set up spaCy pipeline
     # load selected spaCy language model (download only if not already installed)
-    model_default = "_core_web_sm"
-    model_name = lang + model_default
+    # the small model, or the transformer one when the setup says "spaCy (transformer)" (spacy_model_util)
+    transformer = spacy_model_util.setup_wants_transformer()
+    model_name = spacy_model_util.model_name(lang, transformer)
+    if not spacy_model_util.installed(model_name):
+        IO_user_interface_util.timed_alert(
+            GUI_util.window,
+            6000,
+            "spaCy model download",
+            'Downloading the spaCy language model "'
+            + model_name
+            + '" for the first time.\n\nThis is a one-time download. Please be patient.',
+            False,
+        )
     try:
-        nlp = spacy.load(model_name)
-    except OSError:
-        # model not installed yet — download once
-        try:
-            IO_user_interface_util.timed_alert(
-                GUI_util.window,
-                6000,
-                "spaCy model download",
-                'Downloading the spaCy language model "'
-                + model_name
-                + '" for the first time.\n\nThis is a one-time download. Please be patient.',
-                False,
-            )
-            subprocess.check_call([sys.executable, "-m", "spacy", "download", model_name])
-            nlp = spacy.load(model_name)
-        except Exception as e:
-            mb.showwarning("spaCy model download", model_download_error(language, model_name, e))
-            return filesToOpen
+        # a fresh pipeline: the sentiment option below adds a component to it
+        nlp = spacy_model_util.load(lang, transformer, notify=lambda t, m: mb.showinfo(t, m), fresh=True)
+    except OSError as e:
+        mb.showwarning("spaCy model download", model_download_error(language, model_name, e))
+        return filesToOpen
     try:
         if "sentiment" in annotator_params:
             # importing it registers the "spacytextblob" factory; without it add_pipe failed with E002 (#1720)
