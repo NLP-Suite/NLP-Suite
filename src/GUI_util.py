@@ -1145,9 +1145,7 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
     # else:
     #     config_filename = config_filename_selected_config.get()
     # setup button to open a pop-up text entry widget where users can paste text to be used instead of an input file
-    openTextWidget_button = tk.Button(
-        window, width=GUI_IO_util.open_file_directory_button_width, text="", command=open_paste_text_popup
-    )
+    openTextWidget_button = tk.Button(window, text="Paste text", command=open_paste_text_popup)
     # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
         window,
@@ -1186,98 +1184,43 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
     )
     update_display_area(IO_setup_display_string, IO_setup_brief_display_area)
 
-    # setup buttons to open an input file, an input directory, an output directory, and a csv config file
-    x_coordinate_hover_over = GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_file_button_brief
-    # setup a button to open an input file
-    openInputFile_button = tk.Button(
-        window,
-        width=GUI_IO_util.open_file_directory_button_width,
-        text="",
+    # One "Open" menu for the input file, the input and output folders and the config file: they were four
+    # blank buttons whose purpose showed only on hover, and the last one ran off the window (6.2 #3).
+    open_menubutton = tk.Menubutton(window, text="Open", relief="raised", indicatoron=True, padx=8)
+    open_menu = tk.Menu(open_menubutton, tearoff=0)
+    open_menu.add_command(
+        label="INPUT file",
         command=lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
     )
+    open_menu.add_command(
+        label="INPUT files directory",
+        command=lambda: IO_files_util.open_directory_removing_date_from_directory(
+            window, input_main_dir_path.get(), True
+        ),
+    )
+    open_menu.add_command(
+        label="OUTPUT files directory", command=lambda: IO_files_util.openExplorer(window, output_dir_path.get())
+    )
+    open_menu.add_separator()
+    open_menu.add_command(
+        label="I/O config file (csv)", command=lambda: openConfigFile(config_filename_selected_config.get())
+    )
+    open_menubutton["menu"] = open_menu
     # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
         window,
         GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_file_button_brief,
         y_multiplier_integer,
-        openInputFile_button,
-        True,
-        False,
-        True,
-        False,
-        90,
-        x_coordinate_hover_over,
-        "Open INPUT file",
-    )
-
-    # setup a button to open Windows Explorer on the selected INPUT directory
-    openInputDirectory_button = tk.Button(
-        window,
-        width=GUI_IO_util.open_file_directory_button_width,
-        text="",
-        command=lambda: IO_files_util.open_directory_removing_date_from_directory(
-            window, input_main_dir_path.get(), True
-        ),
-    )
-    # place widget with hover-over info
-    y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_inputDir_button_brief,
-        y_multiplier_integer,
-        openInputDirectory_button,
-        True,
-        False,
-        True,
-        False,
-        90,
-        x_coordinate_hover_over,
-        "Open INPUT files directory",
-    )
-
-    # setup a button to open Windows Explorer on the selected OUTPUT directory
-    openOutputDirectory_button = tk.Button(
-        window,
-        width=GUI_IO_util.open_file_directory_button_width,
-        text="",
-        command=lambda: IO_files_util.openExplorer(window, output_dir_path.get()),
-    )
-    # place widget with hover-over info
-    y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_outputDir_button_brief,
-        y_multiplier_integer,
-        openOutputDirectory_button,
-        True,
-        False,
-        True,
-        False,
-        90,
-        x_coordinate_hover_over,
-        "Open OUTPUT files directory",
-    )
-
-    # Open csv config file
-    openInputConfigFile_button = tk.Button(
-        window,
-        width=GUI_IO_util.open_file_directory_button_width,
-        text="",
-        command=lambda: openConfigFile(config_filename_selected_config.get()),
-    )
-    # place widget with hover-over info
-    y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_config_file_button_brief,
-        y_multiplier_integer,
-        openInputConfigFile_button,
+        open_menubutton,
         True,
         False,
         True,
         False,
         90,
         GUI_IO_util.open_reminders_x_coordinate,
-        "Open csv config file\nAll config files are stored in a subdirectory Config where you installed the NLP Suite; together with src, TIPS, etc.",
+        "Open the INPUT file, the INPUT or OUTPUT files directory, or the csv file that stores this I/O configuration"
+        "\nAll config files are stored in the config subdirectory where you installed the NLP Suite.",
     )
-    # x_coordinate_hover_over
 
 
 def update_display_area(IO_setup_display_string, IO_setup_brief_display_area):
