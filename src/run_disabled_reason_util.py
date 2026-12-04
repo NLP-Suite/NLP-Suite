@@ -6,6 +6,8 @@ on a click on the disabled button, shows reason(). No third-party imports; teste
 tests/test_run_disabled_reason_util.py.
 """
 
+import re
+
 
 def _lines(text):
     return [line.strip() for line in str(text or "").splitlines() if line.strip()]
@@ -39,3 +41,18 @@ def reason(missing_IO, input_problem):
             "window, and fill in what it asks for."
         )
     return "\n\n".join(parts)
+
+
+def short(missing_IO, input_problem):
+    """One line for the label beside RUN (GUI_util), in place of the popups some GUIs showed on opening.
+
+    The full message, reason(), is still shown by a click on the disabled RUN.
+    """
+    missing = _lines(missing_IO)
+    if missing:
+        return "RUN is disabled: set the " + "; ".join(missing) + " (Setup INPUT/OUTPUT configuration)."
+    problem = _lines(input_problem)
+    if problem:
+        first = re.sub(r"^The script '[^']*' ", "this tool ", problem[0])
+        return "RUN is disabled: " + first.rstrip(".") + "."
+    return "RUN is disabled until you choose an option above."

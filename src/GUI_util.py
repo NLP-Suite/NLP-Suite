@@ -298,14 +298,41 @@ def _track_run_click(event):
 run_button.bind("<ButtonRelease-1>", _track_run_click, add="+")
 
 
+def show_run_status():
+    """Say why RUN is disabled in a line under it, in place of the popups some GUIs showed on opening (6.2 #9).
+
+    RUN is enabled and disabled by GUI_util and by each GUI's own callbacks, so the line follows the button's
+    state rather than any one of them. A click on the disabled RUN still gives the full message.
+    """
+    status = tk.Label(window, text="", foreground="#b3261e", cursor="hand2")
+    status.place(relx=1.0, rely=1.0, anchor="se", x=-24, y=-6)
+    status.bind("<Button-1>", lambda e: _explain_disabled_run_message())
+
+    def update():
+        try:
+            disabled = str(run_button.cget("state")) == "disabled"
+            text = run_disabled_reason_util.short(last_missing_IO, last_input_problem) if disabled else ""
+            if status.cget("text") != text:
+                status.configure(text=text)
+            window.after(500, update)
+        except tk.TclError:  # the window was closed
+            return
+
+    update()
+
+
+def _explain_disabled_run_message():
+    mb.showinfo(
+        title="Why RUN is disabled",
+        message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
+    )
+
+
 def _explain_disabled_run(event):
     # A disabled Tk button ignores clicks: say why RUN is disabled instead of doing nothing (future-work 6.2 #8)
     inside = 0 <= event.x < event.widget.winfo_width() and 0 <= event.y < event.widget.winfo_height()
     if inside and str(run_button.cget("state")) == "disabled":
-        mb.showinfo(
-            title="Why RUN is disabled",
-            message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
-        )
+        _explain_disabled_run_message()
 
 
 run_button.bind("<ButtonRelease-1>", _explain_disabled_run, add="+")
@@ -749,7 +776,9 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
     run_button_state, _open_ignored = config_util.check_missing_IO(
         window, config_filename, scriptName, IO_setup_display_brief, missing_IO, silent=True
     )
-    if missing_IO != "" and not silent:
+    # Other GUIs say why RUN is disabled in the line under RUN (show_run_status), not in a popup on opening;
+    # the menu has no such line and keeps its warnings.
+    if missing_IO != "" and not silent and scriptName == "NLP_menu_main.py":
 
         def _deferred_missing_IO(cf=config_filename, mio=missing_IO):
             _state, open_setup_IO_GUI = config_util.check_missing_IO(
@@ -792,7 +821,8 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
                 RUN_msg = "\n\nThe RUN button is disabled until the expected I/O options are entered."
             # Deferred (window.after) for the same reason as the missing-I/O warning above: no modal
             # during build, or macOS can't finish laying out the window behind it.
-            window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
+            if scriptName == "NLP_menu_main.py":
+                window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
             run_button_state = "disabled"
             last_input_problem = err_msg or "the INPUT is not the kind this tool expects (a file or a directory)"
 
@@ -2616,13 +2646,16 @@ def GUI_bottom(
             # it -- large on short GUIs, none on tall ones. reqheight already includes the bar, so
             # reqheight + a fixed margin gives every GUI the same breathing room under its bottom row.
             # (Width keeps its floor: that is the Mac clipping fix and doesn't cause this.)
-            _BOTTOM_MARGIN = 12
+            # 30, not 12: the strip under the bottom row holds the "RUN is disabled: ..." line (show_run_status)
+            _BOTTOM_MARGIN = 30
             height = min(window.winfo_reqheight() + _BOTTOM_MARGIN, window.winfo_screenheight() - 80)
             window.geometry("%dx%d" % (width, height))
         except Exception:
             pass  # keep the hand-tuned geometry if anything about the measurement fails
 
     # Any message should be displayed after the whole GUI has been displayed
+    if run_button.winfo_manager():  # GUIs without a RUN button (setup and ALL GUIs) have nothing to explain
+        show_run_status()
 
     # although the release version appears in the top part of the GUI,
     #   it is run here otherwise a message will be displayed with an incomplete GUI

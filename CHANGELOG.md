@@ -12,6 +12,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - The four blank buttons at the right of the INPUT/OUTPUT row are one "Open" menu: INPUT file, INPUT files directory, OUTPUT files directory, I/O config file. The paste button is labelled "Paste text" ("Paste" in the few tools on the old fixed layout, where there is no room). Wordclouds no longer runs 71 px past the right edge of its window.
 - The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.
 - The "? HELP" button that started every row is an ⓘ: point at it to read the row's help, or click it to open the help in a window as before. The left column is about 40 px narrower.
+- When RUN is disabled, a red line under it says why ("RUN is disabled: set the Input files directory (Setup INPUT/OUTPUT configuration)."); click it, or RUN, for the full message. The warnings that popped up when a tool opened with the wrong or missing INPUT are gone (the main menu keeps its own).
 
 ## Unreleased (1.6.54)
 
