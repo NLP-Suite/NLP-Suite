@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Verb analysis, modality: modals are matched whatever their case (sentence-initial Must, Can, Will), with the contractions 'll and 'd (straight or curly apostrophe); the semi-modals have to and be to count as high-value modals when a verb follows; "form" is no longer an obligation modal (#1830).
 - Function words analysis: passive auxiliaries are counted. The parsers write the UD label aux:pass and the count looked for the old auxpass, so it was always 0 (#1823). On the sample corpus: 29 more rows in the auxiliaries list.
 - The main menu's Pre-processing category lists File merger, File splitter, File search, File-type converter, Find non-related documents, Language detection, Newspaper titles, the Similarities tools and the Spelling checkers again; since the 1.6.4x reformat they were reachable only through the search box (#1832).
 - **Clicking a disabled RUN now says why** it is disabled: the I/O options still missing (an input file or directory, an output directory), a wrong kind of input, or that no option is chosen yet. Before, the click did nothing, and the reason was only in a popup when the window opened.
