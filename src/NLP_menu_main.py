@@ -37,6 +37,7 @@ import customtkinter as ctk
 
 import config_util
 import constants_util
+import first_open_warmup_util
 import GUI_IO_util
 import IO_files_util
 import NLP_menu_tools_util
@@ -1204,6 +1205,14 @@ def ensure_default_configs():
 configs_created = ensure_default_configs()
 # the new version started, so the copy of the old one kept by the updater can go
 NLP_setup_self_update_util.remove_previous_version(GUI_IO_util.NLPPath)
+# the first open of a new install or update: import the heavy libraries once in the background, so the first
+#   tool run does not pay for the system's first read of their files (first_open_warmup_util)
+first_open_warmup_util.start(
+    run_script_util._find_python(),
+    GUI_IO_util.configPath,
+    GUI_util.get_local_release_version(),
+    run_script_util._is_frozen(),
+)
 
 # check for missing I/O configuration options
 setup_IO_checkbox()

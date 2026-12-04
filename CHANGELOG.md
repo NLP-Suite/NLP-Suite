@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- The first time a new install or update opens, the menu imports the large libraries (spaCy, Stanza, PyTorch, BERTopic and others) once in the background, at low priority, so the first tool run is not the slow one (on a fresh unzip the first import took up to 40 s). Once per version; nothing in the output changes.
 - Search words: a new table and chart of each search word's frequency in each document (NLP_search_word_byDoc), in sentence and document searches; the per-word charts of a sentence search name their word in the title instead of listing all the search words (#1564).
 - Punctuation as figures of pathos also writes NLP_punctuation_share.csv and a chart: each document's exclamation and question marks as a percentage of all its punctuation marks, with a corpus row, so corpora that punctuate differently can be compared (#1573).
 - Word Sense Induction writes NLP_WSI_senses.csv: every occurrence of each keyword with its sense, sentence and document (a hyperlink), to sort, filter and chart. Its working files (sentence pickles, NumPy centroids, the extension-less senses file) are deleted after the run (#1575).

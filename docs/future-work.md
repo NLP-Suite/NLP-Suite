@@ -96,7 +96,7 @@ Built from Markdown since 1.6.51 (`TIPS md/`, `build_tips.py`). `Universal depen
 
 - The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
 - Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's).
-- **The first open after unzipping is the slow one** (Mac, 27 Nov): the first import of each library on a fresh unzip takes several times the warm figure (BERTopic 40 s against 9.7, spaCy 21–26 s against 1.2–1.4, scikit-learn 19 s against 0.9), most likely macOS checking each library file once; the zip ships its `.pyc` files. Possible fix: after an install or update, import the heavy libraries once in a background process while the welcome screen shows.
+- **The first open after unzipping is the slow one** (Mac, 27 Nov): BERTopic 40 s against 9.7 warm, spaCy 21–26 s against 1.2–1.4. 1.6.53 imports the heavy libraries once in the background when a new version's menu opens (`first_open_warmup_util`); measure a fresh unzip's first BERTopic run with and without it on both systems.
 
 ### 5.2 The analyses themselves
 
