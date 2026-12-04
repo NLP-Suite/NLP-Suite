@@ -172,3 +172,19 @@ def test_strip_possessive():
     assert strip_possessive("Anne Tyler's") == "Anne Tyler"
     assert strip_possessive("Rowling’s") == "Rowling"
     assert strip_possessive("Ross") == "Ross"
+
+
+# Colloquial gerunds (#1523) -----------------------------------------------------------------------------------
+
+
+def test_colloquial_gerunds_keep_their_apostrophe():
+    words = sim.typo_words("I was tellin' him, nothin’ doin'. 'Tis rock 'n' roll; the 'garden' was fine.")
+    assert "tellin'" in words and "nothin’" in words and "doin'" in words
+    assert "garden" in words and "garden'" not in words
+
+
+def test_colloquial_gerunds_are_not_typos():
+    assert sim.possible_typos({"tellin'": 1, "telling": 5}, 80) == {}
+    assert sim.possible_typos({"tellin'": 1}, 80, reference={"telling": ""}) == {}
+    # a real typo is still found
+    assert "tellng" in sim.possible_typos({"tellng": 1, "telling": 5}, 80)

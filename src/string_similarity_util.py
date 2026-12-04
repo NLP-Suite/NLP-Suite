@@ -25,7 +25,10 @@ and monotone in the length of the strings being compared.
 
 import re
 
-_WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+# a word: letters, with inner apostrophes (weren't); a word ending in "in" keeps a final apostrophe, the
+# colloquial gerund (tellin', nothin’: #1523)
+_WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*(?:(?<=[iI][nN])['’](?![^\W\d_]))?")
+_COLLOQUIAL_GERUND = re.compile(r"[iI][nN]['’]$")
 
 
 def strip_possessive(word):
@@ -34,8 +37,9 @@ def strip_possessive(word):
 
 
 def typo_words(text):
-    """The words of a text for the spell checker: letters only, contractions whole ("weren't"), possessives
-    stripped ("Rowling's" to "Rowling"), soft hyphens (typesetting, invisible) removed."""
+    """The words of a text for the spell checker: letters only, contractions whole ("weren't"), colloquial
+    gerunds whole ("tellin'"), possessives stripped ("Rowling's" to "Rowling"), soft hyphens (typesetting,
+    invisible) removed."""
     return [strip_possessive(w) for w in _WORD.findall(text.replace("\u00ad", ""))]
 
 
@@ -164,6 +168,8 @@ def possible_typos(word_counts, threshold, *, reference=None, skip=frozenset()):
     found = {}
     for word, count in word_counts.items():
         if word in skip or word.lower() in correct:
+            continue
+        if _COLLOQUIAL_GERUND.search(word):  # tellin' is a spelling, not a typo of telling (#1523)
             continue
         pool = [
             (w, n) for w, n in candidates if (reference is not None or n > count) and _could_reach(word, w, threshold)
