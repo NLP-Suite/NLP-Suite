@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- Text classifier: a Features menu adds sentence embeddings beside TF-IDF words. Embeddings need far fewer labeled documents (on four newsgroup topics with 5 labeled documents each, F1 0.94 against 0.65) but have no top-words table, so TF-IDF stays the default. The model is the Parser & language setup's Embedding model, else all-MiniLM-L6-v2; long documents are embedded in 150-word windows.
 - The corpus profiler annotates each document with Stanza once instead of five times (once per section): annotated documents are kept, up to about 300,000 words, and reused.
 - GIS geocoding with Nominatim waits only for what is left of the one second its usage policy requires between requests, instead of a full second after each one.
 - Sentiment (hedonometer, ANEW, VADER): sentences are tokenized in one Stanza call instead of one call per sentence, and hedonometer looks each word up instead of scanning its whole word list. The results are unchanged.

@@ -585,7 +585,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_coordinate,
-    "The sentence-embedding model used by BERTopic topic modeling, semantic similarity and BERT word embeddings\n"
+    "The sentence-embedding model used by BERTopic topic modeling, semantic similarity, BERT word embeddings and the text classifier's Meaning features\n"
     "Each tool's own model (the default) keeps the model each tool always used; pick another, or type any Hugging Face sentence-transformers model ID\n"
     "A model is downloaded the first time a tool uses it",
 )
@@ -1004,9 +1004,9 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, using the dropdown menu, select the sentence-embedding model used by three tools: BERTopic topic modeling, semantic similarity and BERT word embeddings.\n\n"
-        "Each tool's own model (the default) keeps the model each tool has always used (all-MiniLM-L6-v2 for BERTopic and semantic similarity, all-distilroberta-v1 for word embeddings), so your results do not change.\n\n"
-        "Any other choice is used by all three tools. The multilingual models handle 50+ languages; the BGE models (2023) are newer and usually better on English. "
+        "Please, using the dropdown menu, select the sentence-embedding model used by four tools: BERTopic topic modeling, semantic similarity, BERT word embeddings and the text classifier (its Meaning features).\n\n"
+        "Each tool's own model (the default) keeps the model each tool has always used (all-MiniLM-L6-v2 for BERTopic, semantic similarity and the text classifier, all-distilroberta-v1 for word embeddings), so your results do not change.\n\n"
+        "Any other choice is used by all four tools. The multilingual models handle 50+ languages; the BGE models (2023) are newer and usually better on English. "
         "You can also type the ID of any Hugging Face sentence-transformers model. A model is downloaded the first time a tool uses it.\n\n"
         "Word sense induction (WSI) is not affected: it needs a BERT model and keeps bert-base-uncased.\n\n"
         "The choice is saved as soon as you make it, in config/NLP_embedding_model_config.csv." + GUI_IO_util.msg_Esc,

@@ -4,17 +4,22 @@ Input: a csv with a Document column (the file names or hyperlinks the NLP Suite 
 Text column) and a label column (default "Label"). Rows with a label are the training documents; rows without
 one are labeled by the classifier.
 
-Model: TF-IDF word and two-word features (stopwords of the corpus language removed, stopwords_util) and logistic
-regression with balanced class weights (scikit-learn). How well it does is measured by stratified k-fold cross
+Model: logistic regression with balanced class weights (scikit-learn) on one of two kinds of features.
+TFIDF (the default): word and two-word features (stopwords of the corpus language removed, stopwords_util); its
+top words say what the classifier learned. EMBEDDINGS: each document's sentence embedding (the model of the
+Parser & language setup's "Embedding model", else all-MiniLM-L6-v2), which knows that "goalkeeper" and "striker"
+are about the same thing even when the labeled documents never use both, so it usually needs fewer labeled
+documents; but it has no words to show. A long document is embedded in windows of WINDOW_WORDS words, averaged,
+because the models read only the first few hundred word pieces. How well it does is measured by stratified k-fold cross
 validation on the labeled documents (k = 5, fewer when a label has fewer than 5 documents): each labeled document
 is predicted by a model that did not see it, and those predictions give each label's precision, recall and F1 and
 the confusion matrix. The model trained on all labeled documents then labels the rest, with the probability of its
-choice. For each label, the words that weigh most for it (the largest coefficients) say what the classifier
-learned, which is what a student can check against their own reading.
+choice. With TF-IDF, for each label, the words that weigh most for it (the largest coefficients) say what the
+classifier learned, which is what a student can check against their own reading.
 
 Outputs: predictions (every document: its label, the cross-validated or predicted label, the probability, which
 set it is in), the report (precision, recall, F1, documents per label, plus accuracy), the confusion matrix and
-the top words. Tested in tests/test_text_classifier_util.py (the model parts need scikit-learn).
+(TF-IDF only) the top words. Tested in tests/test_text_classifier_util.py (the model parts need scikit-learn).
 """
 
 import csv
@@ -26,6 +31,8 @@ LABELED, PREDICTED = "labeled (cross-validated)", "unlabeled (predicted)"
 PREDICTIONS_HEADER = ["Document ID", "Document", "Label", "Predicted label", "Probability", "Set"]
 REPORT_HEADER = ["Label", "Precision", "Recall", "F1", "Documents"]
 TOP_WORDS = 15
+TFIDF, EMBEDDINGS = "tfidf", "embeddings"
+WINDOW_WORDS = 150  # all-MiniLM-L6-v2 reads 256 word pieces; 150 words stay under that
 
 
 def read_documents(csv_path, label_column="Label", document_column="Document", text_column="Text", base_dir=""):
@@ -114,10 +121,39 @@ def write_template(input_dir, output_dir, base="NLP_text_classifier_labels"):
     return path
 
 
-def run(labels_csv, output_dir, input_dir="", stop_words=()):
-    """read, classify, write: the four output paths."""
+def run(labels_csv, output_dir, input_dir="", stop_words=(), features=TFIDF):
+    """read, classify, write: the output paths (four with TF-IDF, three with embeddings)."""
     docs = read_documents(labels_csv, base_dir=input_dir)
-    return write(classify(docs, stop_words), docs, output_dir)
+    return write(classify(docs, stop_words, features=features), docs, output_dir)
+
+
+def word_windows(text, size=WINDOW_WORDS):
+    """The text in pieces of size words (at least one piece)."""
+    words = text.split()
+    return [" ".join(words[i : i + size]) for i in range(0, len(words), size)] or [""]
+
+
+def embed_documents(texts, encode=None):
+    """One vector per text: the mean of its windows' normalized embeddings, all windows encoded in one call.
+    encode(list of strings) -> vectors; None loads the setup's embedding model (embedding_model_util)."""
+    import numpy as np
+
+    if encode is None:
+        import embedding_model_util
+        from sentence_transformers import SentenceTransformer
+
+        model = SentenceTransformer(embedding_model_util.model_for("text classifier"))
+
+        def encode(windows):
+            return model.encode(windows, normalize_embeddings=True, show_progress_bar=len(windows) > 50)
+
+    windows = [word_windows(t) for t in texts]
+    vectors = np.asarray(encode([w for ws in windows for w in ws]), dtype=float)
+    out, start = [], 0
+    for ws in windows:
+        out.append(vectors[start : start + len(ws)].mean(axis=0))
+        start += len(ws)
+    return np.vstack(out)
 
 
 def _pipeline(stop_words):
@@ -131,32 +167,55 @@ def _pipeline(stop_words):
     )
 
 
-def classify(docs, stop_words=(), random_state=0):
+def classify(docs, stop_words=(), random_state=0, features=TFIDF, encode=None):
     """Train, cross-validate and predict. Returns a dict: labels, cv (predicted label per labeled document),
-    predictions [(index, label, probability)] for the unlabeled ones, top_words {label: [(word, weight)]}."""
+    predictions [(index, label, probability)] for the unlabeled ones, top_words {label: [(word, weight)]} (empty
+    with embeddings). encode: see embed_documents."""
     from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
     labeled = [i for i, d in enumerate(docs) if d[2]]
     unlabeled = [i for i, d in enumerate(docs) if not d[2]]
-    texts = [docs[i][1] for i in labeled]
     y = [docs[i][2] for i in labeled]
-    counts = check_labels(y)
+    counts = check_labels(y)  # before the embedding model is loaded
     labels = sorted(counts)
-    cv = StratifiedKFold(n_splits=folds(counts), shuffle=True, random_state=random_state)
-    cv_pred = list(cross_val_predict(_pipeline(stop_words), texts, y, cv=cv))
+    if features == EMBEDDINGS:
+        from sklearn.linear_model import LogisticRegression
 
-    model = _pipeline(stop_words).fit(texts, y)
+        vectors = embed_documents([d[1] for d in docs], encode)
+        X, X_rest = vectors[labeled], vectors[unlabeled]
+
+        def make():
+            return LogisticRegression(max_iter=2000, class_weight="balanced")
+    else:
+        X, X_rest = [docs[i][1] for i in labeled], [docs[i][1] for i in unlabeled]
+
+        def make():
+            return _pipeline(stop_words)
+
+    cv = StratifiedKFold(n_splits=folds(counts), shuffle=True, random_state=random_state)
+    cv_pred = list(cross_val_predict(make(), X, y, cv=cv))
+
+    model = make().fit(X, y)
     predictions = []
     if unlabeled:
-        proba = model.predict_proba([docs[i][1] for i in unlabeled])
+        proba = model.predict_proba(X_rest)
         classes = list(model.classes_)
         for i, p in zip(unlabeled, proba, strict=True):
             best = max(range(len(classes)), key=lambda k: p[k])
             predictions.append((i, classes[best], round(float(p[best]), 3)))
 
+    top_words = {}
+    if features == EMBEDDINGS:  # dimensions of a vector, not words: nothing to show
+        return {
+            "labels": labels,
+            "labeled": labeled,
+            "cv": cv_pred,
+            "predictions": predictions,
+            "top_words": {},
+            "y": y,
+        }
     vectorizer, regression = model.steps[0][1], model.steps[1][1]
     vocabulary = vectorizer.get_feature_names_out()
-    top_words = {}
     classes = list(regression.classes_)
     for k, label in enumerate(classes):
         # two labels: one coefficient row, positive for the second class
@@ -174,7 +233,7 @@ def classify(docs, stop_words=(), random_state=0):
 
 
 def write(result, docs, output_dir, base="NLP_text_classifier"):
-    """The four tables; returns their paths."""
+    """The tables (no top words with embeddings); returns their paths."""
     rows = []
     for i, pred in zip(result["labeled"], result["cv"], strict=True):
         rows.append([i + 1, docs[i][0], docs[i][2], pred, "", LABELED])
@@ -195,6 +254,8 @@ def write(result, docs, output_dir, base="NLP_text_classifier"):
         ),
     }
     paths = []
+    if not result["top_words"]:
+        del tables["_top_words.csv"]
     for suffix, (header, table) in tables.items():
         path = os.path.join(output_dir, base + suffix)
         with open(path, "w", encoding="utf-8", newline="") as f:
