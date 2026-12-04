@@ -117,7 +117,8 @@ for i in range(len(S)):
 opted = 0 if GUI_IO_util.grid_layout_enabled else 1
 title = ''
 try:
-    title = w.title()
+    # the tool's own name, without the corpus the live title adds (GUI_util.set_window)
+    title = getattr(GUI_util, 'GUI_label', '') or w.title()
 except Exception:
     pass
 print("META overflow=%d overlaps=%d opted=%d title=%s"

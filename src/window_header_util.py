@@ -69,6 +69,8 @@ def window_title(label):
     A label without the prefix is returned as it is.
     """
     label = " ".join(str(label or "").split())
+    # no em dashes in titles: "Space — from Text to Narrative-Space Map" -> "Space: from Text to ..."
+    label = label.replace(" \u2014 ", ": ").replace("\u2014", "-")
     if not label.lower().startswith(_TITLE_PREFIX):
         return label
     name = label[len(_TITLE_PREFIX) :]
@@ -77,3 +79,8 @@ def window_title(label):
             name = name[len(article) :]
             break
     return name[:1].upper() + name[1:]
+
+
+def with_corpus(title, name):
+    """The title with the corpus (input folder or database) it is working on: "Wordclouds (newspaperArticles)"."""
+    return title + " (" + name + ")" if name else title

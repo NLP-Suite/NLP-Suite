@@ -53,3 +53,14 @@ def test_window_title_drops_the_GUI_prefix():
 def test_window_title_keeps_other_labels():
     assert r.window_title("License agreement for suite of NLP tools") == "License agreement for suite of NLP tools"
     assert r.window_title("") == ""
+
+
+def test_window_title_has_no_em_dash():
+    assert r.window_title(
+        "Graphical User Interface (GUI) for Non-geocodable (Symbolic) Space — from Text to Narrative-Space Map"
+    ) == ("Non-geocodable (Symbolic) Space: from Text to Narrative-Space Map")
+
+
+def test_with_corpus():
+    assert r.with_corpus("Wordclouds", "newspaperArticles") == "Wordclouds (newspaperArticles)"
+    assert r.with_corpus("Wordclouds", "") == "Wordclouds"

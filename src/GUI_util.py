@@ -178,7 +178,7 @@ def set_window(size, label, config, config_option):
         dir_path = input_main_dir_path.get()
         if dir_path and os.path.isdir(dir_path):
             folder_name = os.path.basename(os.path.normpath(dir_path))
-            window.title(GUI_label + "  —  " + folder_name)
+            window.title(window_header_util.with_corpus(GUI_label, folder_name))
         else:
             window.title(GUI_label)
 

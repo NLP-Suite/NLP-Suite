@@ -5,6 +5,7 @@ import sys
 
 import GUI_util
 import IO_libraries_util
+import window_header_util
 
 if (
     IO_libraries_util.install_all_Python_packages(
@@ -544,7 +545,7 @@ def _auto_build_sqlite(*args):
                 "",
                 False,
             )
-        window.title(GUI_util.GUI_label + "  —  Loading " + db_folder_name + "...")
+        window.title(window_header_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
         window.update_idletasks()
         result = _build_sqlite(in_dir, out_dir)
         if result != -1:
@@ -949,7 +950,7 @@ def _show_active_db(*args):
     the user selects directly) -- the build branch alone used to set the title, so a REUSED database
     never showed at all."""
     db = select_SQLite_DB_var.get()
-    window.title(GUI_util.GUI_label + ("  —  " + os.path.basename(db) if db else ""))
+    window.title(window_header_util.with_corpus(GUI_util.GUI_label, os.path.basename(db) if db else ""))
 
 
 select_SQLite_DB_var.trace_add("write", _show_active_db)
