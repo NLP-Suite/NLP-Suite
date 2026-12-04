@@ -71,8 +71,8 @@ args = parser.parse_args()
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
-    import topic_modeling_mallet_util
     import topic_modeling_gensim_util
+    import topic_modeling_mallet_util
 
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -140,7 +140,6 @@ def run():
             remove_stopwords_var,
             lemmatize_var,
             nounsOnly_var,
-            False,  # MALLET coherence via gensim.models.wrappers: removed with Gensim 4
             openOutputFiles,
             chartPackage,
             dataTransformation,
