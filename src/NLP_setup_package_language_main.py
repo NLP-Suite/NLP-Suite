@@ -8,6 +8,7 @@ import embedding_model_util
 import GUI_IO_util
 import GUI_util
 import reminders_util
+import stopwords_util
 import wordnet_version_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -20,8 +21,8 @@ IO_setup_display_brief = True
 GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
     IO_setup_display_brief,
     GUI_width=GUI_IO_util.get_GUI_width(1),
-    GUI_height_brief=560,  # height at brief display
-    GUI_height_full=600,  # height at full display
+    GUI_height_brief=600,  # height at brief display
+    GUI_height_full=640,  # height at full display
     y_multiplier_integer=GUI_util.y_multiplier_integer,
     y_multiplier_integer_add=1,  # to be added for full display
     increment=1,
@@ -627,6 +628,56 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     "Open English WordNet continues WordNet 3.0 (2006) with newer words and revised hierarchies (see HELP); SentiWordNet always uses 3.0",
 )
 
+stopwords_lb = tk.Label(window, text="Stopwords")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, stopwords_lb, True
+)
+
+stopwords_var = tk.StringVar()
+stopwords_var.set(stopwords_util.label_for(stopwords_util.read_choice(GUI_IO_util.configPath)))
+stopwords_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=stopwords_var,
+    values=[stopwords_util.DEFAULT_LABEL, stopwords_util.OWN_FILE_LABEL],
+    state="readonly",
+)
+
+
+def save_stopwords_choice(*args):
+    # saved at once, in its own file (config/NLP_stopwords_config.csv), not with CLOSE
+    if stopwords_var.get() == stopwords_util.OWN_FILE_LABEL:
+        from tkinter import filedialog
+
+        path = filedialog.askopenfilename(
+            title="Select your stopword file (a txt file: one word per line or separated by spaces)",
+            filetypes=[("txt files", "*.txt"), ("All files", "*.*")],
+        )
+        if not path:  # cancelled: keep the current choice
+            stopwords_var.set(stopwords_util.label_for(stopwords_util.read_choice(GUI_IO_util.configPath)))
+            return
+    else:
+        path = ""
+    stopwords_util.save_choice(GUI_IO_util.configPath, path)
+    stopwords_var.set(stopwords_util.label_for(path))
+
+
+stopwords_menu.bind("<<ComboboxSelected>>", save_stopwords_choice)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    stopwords_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The stopwords the tools remove when you ask them to: your own file, or the corpus language's list (English: the NLP Suite's own list)",
+)
+
 
 def save_NLP_config(parsers):
     encoding = encoding_var.get()
@@ -970,6 +1021,17 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "Open English WordNet (2025) continues WordNet 3.0 with about 3,000 more synsets, words 3.0 does not have (e.g., emoji, hashtag) and revised hierarchies. Two differences change the results: many roles (worker, protester, the professions) are no longer under person but under actor (someone who acts), so zooming in from person finds far fewer words; and a word's senses are not ordered by how common they are, so the first sense, which zoom out uses, can be a rare one (the first doctor is a Doctor of the Church). It is downloaded (about 11 MB) the first time a tool uses it.\n\n"
         "SentiWordNet sentiment always uses WordNet 3.0, whose synsets its scores belong to.\n\n"
         "The choice is saved as soon as you make it, in config/NLP_wordnet_config.csv." + GUI_IO_util.msg_Esc,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the stopwords (the, of, and...) that the tools remove when you tick their stopword option (n-grams, word embeddings, topic modeling, word statistics and others).\n\n"
+        "Default: the list for the corpus language selected above. For English, each tool keeps the list it has always used (the NLP Suite's lib/wordLists/stopwords.txt; NLTK's for topic modeling with Gensim and collocations), so your results do not change. For another language, spaCy's list for that language (about 75 languages); a language spaCy has no list for gets the English one.\n\n"
+        "My own file: select a txt file with your stopwords, one per line or separated by spaces (lines starting with # are ignored). Every tool then uses it, whatever the language. Start from lib/wordLists/stopwords.txt to add or remove words.\n\n"
+        "Lexicon-based sentiment and concreteness tools (ANEW, hedonometer, SentiWordNet, VADER, concreteness, iconicity) score English word lists and keep the English stopwords.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_stopwords_config.csv." + GUI_IO_util.msg_Esc,
     )
     return y_multiplier_integer
 

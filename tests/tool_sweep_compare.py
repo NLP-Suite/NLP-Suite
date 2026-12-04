@@ -107,6 +107,7 @@ def files_of(folder):
             found.append(os.path.relpath(os.path.join(root, n), folder))
     return sorted(found)
 
+
 # Files a release stops writing on purpose: (recipe pattern, file pattern, release, why). Not counted as lost.
 # An entry can go once the baseline is that release or later.
 REMOVED = [

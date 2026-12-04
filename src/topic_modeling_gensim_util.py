@@ -55,6 +55,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 import IO_files_util
 import IO_user_interface_util
+import stopwords_util
 
 # whether stopwordst were already downloaded can be tested, see stackoverflow
 # https://stackoverflow.com/questions/23704510/how-do-i-test-whether-an-nltk-resource-is-already-installed-on-the-machine-runni
@@ -62,7 +63,6 @@ import IO_user_interface_util
 # check stopwords
 IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/stopwords", "stopwords")
 
-from nltk.corpus import stopwords
 
 # https://spacy.io/usage/models OTHER LANGUAGES ARE AVAILABLE; CHECK WEBSITE!
 try:
@@ -168,7 +168,8 @@ def run_Gensim(
 
     data = df.content.values.tolist()
 
-    stop_words = stopwords.words("english")
+    # the user's stopword file, or the corpus language's list (English: NLTK's, as always)
+    stop_words = sorted(stopwords_util.stopword_set(english="nltk"))
     # TODO: (optional) add more stop words that are common but unncesseary for topic modeling
     # stop_words.append(['','']
     # 	stop_words = stopwords.words('english')

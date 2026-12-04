@@ -78,6 +78,7 @@ import punctuation_share_util
 import reminders_util
 import statistics_csv_util
 import statistics_statistical_tests_util
+import stopwords_util
 import TIPS_util
 
 # https://github.com/nltk/nltk/wiki/Frequently-Asked-Questions-(Stackoverflow-Edition)
@@ -156,9 +157,8 @@ def word_count(text):
 
 
 def excludeStopWords_list(words):
-    # stop_words = stopwords.words('english')
-    fin = open("../lib/wordLists/stopwords.txt")
-    stop_words = set(fin.read().splitlines())
+    # the user's stopword file, or the corpus language's list (stopwords_util; English: lib/wordLists/stopwords.txt)
+    stop_words = stopwords_util.stopword_set()
     # since stop_words are lowercase exclude initial-capital words (He, I)
     words_excludeStopWords = [word for word in words if word.lower() not in stop_words]
     words = words_excludeStopWords
@@ -1304,8 +1304,6 @@ def process_words(
     word_list_temp = []
     word_list_temp3 = []
 
-    fin = open("../lib/wordLists/stopwords.txt")
-    stops = set(fin.read().splitlines())
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
