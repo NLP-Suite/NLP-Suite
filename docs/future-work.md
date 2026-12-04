@@ -190,7 +190,6 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 **1.6.54 and on: larger features.**
 - SRL (#129, already planned).
 - Imperatives (#1494); nominalization (#288, #312).
-- Dates from a Date column, not only filenames (#1173).
 - A documentation site (Docusaurus, GitHub Pages) from the TIPS Markdown and `docs/wiki/`, in place of the wiki.
 - Expected running time in reminders (#883, #547); first-run experience (#580, with the UI overhaul).
 

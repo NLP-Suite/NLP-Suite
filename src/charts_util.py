@@ -2066,91 +2066,33 @@ def TimeMapper(data, outputFilename, var, date_format_var, cumulative, monthly=N
         return
     if type(data) == str:
         data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
-    date = []
-    year = []
-    month = []
-    day = []
+    # year, month and day of each row's date in the chosen format (#1173); rows without one are left out
+    import date_parts_util
 
-    if date_format_var == "yyyy":  # creates year variable based on yyyy format
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", data[date_field][i])[0])
-            data["year"] = year
-    elif date_format_var == "mm-yyyy":  # creates year and month variable in yyyy-mm format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][0:2])
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "yyyy-mm":  # creates year and month variable in yyyy-mm format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][-2:])
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "dd-mm-yyyy":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][3:5])
-        for i in range(0, len(data[date_field])):
-            day.append(month[i] + "-" + date[i][0:2])
-        data["day"] = day
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "mm-dd-yyyy":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            try:
-                date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-            except Exception:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                year.append(re.search(r"\d{4}", date[i])[0])
-            except Exception:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                month.append(year[i] + "-" + date[i][0:2])
-            except Exception:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                day.append(month[i] + "-" + date[i][3:5])
-            except Exception:
-                continue
-        data["year"] = year
-        data["month"] = month
-        data["day"] = day
-    elif date_format_var == "yyyy-mm-dd":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][5:7])
-        data["year"] = year
-        data["month"] = month
-        data["day"] = date
-    elif date_format_var == "yyyy-dd-mm":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][-2:])
-        for i in range(0, len(data[date_field])):
-            day.append(month[i] + "-" + date[i][5:7])
-        data["year"] = year
-        data["month"] = month
-        data["day"] = day
+    if date_format_var not in date_parts_util.FORMATS:
+        mb.showwarning(title="Warning", message="Select a date format: " + ", ".join(date_parts_util.FORMATS) + ".")
+        return
+    found = [date_parts_util.parts(value, date_format_var) for value in data[date_field]]
+    kept = [f is not None for f in found]
+    if not any(kept):
+        mb.showwarning(
+            title="Warning",
+            message="No value of the " + date_field + " column is a date in the format " + date_format_var + ".\n\n"
+            "Check the date format and the column, and try again.",
+        )
+        return
+    if not all(kept):
+        mb.showwarning(
+            title="Warning",
+            message=str(kept.count(False)) + " of the " + str(len(kept)) + " rows have no date in the format "
+            + date_format_var + " in the " + date_field + " column and are left out of the time mapper.",
+        )
+        data = data[kept].reset_index(drop=True)
+        found = [f for f in found if f is not None]
+    data["year"] = [f[0] for f in found]
+    # a format without months or days: monthly and daily graphs fall back to the finest unit it has
+    data["month"] = [f[1] for f in found] if "mm" in date_format_var else data["year"]
+    data["day"] = [f[2] for f in found] if "dd" in date_format_var else data["month"]
 
     # Compute a fixed Y-axis category order from the full dataset so that
     # bar positions stay stable as the animation slider moves.

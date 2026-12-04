@@ -625,6 +625,18 @@ for key, option in (
     )
 add(
     R(
+        "dataviz_temporal_time_mapper",
+        "data_visualization_main",
+        call="run_command",
+        tab=2,
+        input=VADER,
+        set=dict(
+            temporal_menu_var="Time mapper", csv_field_relational_var="Sentiment label", date_format_var="mm-dd-yyyy"
+        ),
+    ),
+)
+add(
+    R(
         "dataviz_relational_Sankey",
         "data_visualization_main",
         call="run_command",

@@ -56,7 +56,6 @@ Order (Cora, 3 Dec): the analyses students would use most come before the UI ove
 - **The UI overhaul** (6) as its own releases, after the above, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
 - **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).
 - **A documentation site in place of the wiki** (Cora, 3 Dec): Docusaurus on GitHub Pages under the NLP-Suite organization, built from the Markdown already in the repo: the 174 TIPS (one page per tool, searchable and linkable; the in-app TIPS PDFs keep being built from the same files) and the 15 `docs/wiki/` pages as Getting started. One source, so it replaces the wiki rather than adding a third copy; `publish-wiki.yml` becomes the site's build. Search engines do not index wikis of repos this size. Docusaurus to match the course site Roberto would run on his own GitHub (modelled on Emory's NLP Essentials site); check Astro Starlight when it starts. Tell Roberto before switching. Most of the work is checking that the 174 converted pages render.
-- **Further features:** dates from a Date column (#1173).
 
 ## By a person on Windows, on the 1.6.53 candidate before classes (Cora or a volunteer)
 
