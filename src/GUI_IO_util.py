@@ -568,7 +568,7 @@ _GRID_LEFT_MARGIN = 18
 # Span used by full-width (centerX) rows and by the intro header. Grid creates columns on demand and
 # empty ones collapse to zero width, so a span past the last real column costs nothing.
 _GRID_TOTAL_COLUMNS = 64
-_HELP_COLUMN_WIDTH = 34  # the ⓘ column (place_help_button), with a small gap before the row's label
+_HELP_COLUMN_WIDTH = 26  # the ⓘ column (place_help_button), with a small gap before the row's label
 # No horizontal padding: the spacing between widgets comes from the per-column minimum widths that
 # finalize_grid_layout derives from the legacy x-coordinates. Padding on top of those would be charged
 # on both sides of every column -- ~220px across a GUI with 28 of them -- and push the last widgets on
@@ -579,6 +579,18 @@ _GRID_PAD_Y = 3
 _grid_placements = {}  # row -> [(x, widget), ...] in placement order
 _grid_centered = []  # [(row, widget), ...] for centerX rows
 _grid_columns = {}  # x -> column, built by finalize_grid_layout
+
+
+def legacy_x(x):
+    """Where a GUI on the old fixed layout (grid opted out) places an x-coordinate: shifted left as the grid GUIs
+    are (Cora, 4 Dec: the ⓘ is much narrower than "? HELP", so the GUI can move left). Everything moves by the
+    grid's margin saving; what is right of the ⓘ moves also by the ⓘ column's saving. Relative positions within
+    the content do not change, so the hand-tuned (and deliberately overlapping) PC-ACE layouts stay as they were."""
+    margin_saving = help_button_x_coordinate - _GRID_LEFT_MARGIN
+    if x <= help_button_x_coordinate:
+        return max(int(x) - margin_saving, 2)
+    column_saving = max(labels_x_coordinate - help_button_x_coordinate - _HELP_COLUMN_WIDTH, 0)
+    return int(x) - margin_saving - column_saving
 
 
 def _reset_grid_layout():
@@ -669,6 +681,14 @@ def finalize_grid_layout(window):
             column = _grid_columns[x]
             try:
                 widget.grid_configure(row=row, column=column, columnspan=max(1, end_column - column))
+                if x == help_button_x_coordinate and end_column - column > 1:
+                    # a wide widget in the ⓘ column (Read Me, in the bottom row) spans into the next column;
+                    # Tk would spread its extra width over both and widen the ⓘ column in every row. Charge
+                    # it to the next column, which is empty on that row, so the content sits close to the ⓘ.
+                    needed = widget.winfo_reqwidth() - _HELP_COLUMN_WIDTH
+                    current = int(window.grid_columnconfigure(column + 1)["minsize"])
+                    if needed > current:
+                        window.grid_columnconfigure(column + 1, minsize=needed)
             except Exception:
                 pass  # a GUI may have destroyed or re-placed the widget since; layout is cosmetic
     for row, widget in _grid_centered:
@@ -699,6 +719,7 @@ def placeWidget(
     # spread them, and by how much depends on exact per-machine widget metrics, so the same code that
     # fits here can run off the edge elsewhere. For those, absolute placement is the honest choice.
     if not grid_layout_enabled:
+        x_coordinate = legacy_x(x_coordinate)
         y = basic_y_coordinate + 40 * y_multiplier_integer  # 40 = the legacy line-by-line increment
         if centerX:
             widget_name.place(relx=0.5, anchor=tk.CENTER, y=y)

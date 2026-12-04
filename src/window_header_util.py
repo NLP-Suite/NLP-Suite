@@ -33,20 +33,21 @@ def label(local, GitHub=None):
     """The label's text: this install's version, and the newest on GitHub when it is newer.
 
     GitHub is None while the check is running, "0.0.0" when it could not be made (no internet).
+    Two lines, the version and its status, so the label is about as wide as the logo above it.
     """
     local = str(local or "").strip()
     shown = "Version " + local
     if GitHub is None:
-        return shown + " (checking…)"
+        return shown + "\nchecking…"
     GitHub = str(GitHub).strip()
     if GitHub == "0.0.0":
-        return shown + " (offline)"
+        return shown + "\noffline"
     local_parsed, GitHub_parsed = parse_release_version(local), parse_release_version(GitHub)
     if (0, 0, 0) in (local_parsed, GitHub_parsed):
         return shown
     if update_available(local, GitHub):
-        return shown + " (" + GitHub + " available)"
-    return shown + " (up to date)"
+        return shown + "\n" + GitHub + " available"
+    return shown + "\nup to date"
 
 
 def update_available(local, GitHub):
@@ -84,3 +85,21 @@ def window_title(label):
 def with_corpus(title, name):
     """The title with the corpus (input folder or database) it is working on: "Wordclouds (newspaperArticles)"."""
     return title + " (" + name + ")" if name else title
+
+
+# (key, button text) for the I/O row's open buttons, in order (6.2 #3)
+_OPEN_BUTTONS = [
+    ("input_file", "Input file", "File"),
+    ("input_dir", "Input folder", "Input"),
+    ("output_dir", "Output folder", "Output"),
+    ("config", "Config file", "Config"),
+]
+
+
+def open_buttons(numeric_options, short=False):
+    """The open buttons a tool shows, from its config_input_output_numeric_options [input file, input folder,
+    secondary folder, output folder]: only what it uses, so the labelled buttons fit the I/O row. short: one-word
+    labels, for the GUIs on the old fixed layout, where the buttons sit beside the I/O text."""
+    opts = list(numeric_options or []) + [0, 0, 0, 0]
+    wanted = {"input_file": opts[0], "input_dir": opts[1], "output_dir": opts[3], "config": True}
+    return [(key, brief if short else text) for key, text, brief in _OPEN_BUTTONS if wanted[key]]

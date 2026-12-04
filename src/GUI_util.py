@@ -247,6 +247,7 @@ setup_IO_menu = tk.OptionMenu(window, setup_IO_menu_var, "Default I/O configurat
 
 IO_setup_var = tk.StringVar()
 IO_setup_brief_display_area = None
+_io_box_frame = None  # the frame holding the I/O text and open buttons (_io_box)
 
 select_inputFilename_button = tk.Button()
 select_input_main_dir_button = tk.Button()
@@ -433,10 +434,8 @@ def display_logo():
             # the ? HELP column's left edge, minus the ~12px of built-in whitespace on the logo's left, so
             # the mark sits flush above the ? HELP buttons: the reduced grid margin, or the legacy x for a
             # GUI that opted out of grid and still places ? HELP at help_button_x_coordinate.
-            if GUI_IO_util.grid_layout_enabled:
-                logo.place(x=max(GUI_IO_util._GRID_LEFT_MARGIN - 12, 2), y=10)
-            else:
-                logo.place(x=GUI_IO_util.help_button_x_coordinate - 12, y=10)
+            # both layouts start at the same left margin (GUI_IO_util.legacy_x shifts the old fixed one)
+            logo.place(x=max(GUI_IO_util._GRID_LEFT_MARGIN - 12, 2), y=6)
     except Exception:
         pass  # Logo is cosmetic; skip silently if PIL/ImageTk is unavailable or incompatible
 
@@ -518,38 +517,33 @@ def display_release():
     #
     release_version_var.set(local_release_version)
 
-    if sys.platform == "darwin":  # Mac OS
-        y_multiplier_integer = -0.8
-    else:
-        y_multiplier_integer = -0.9
-
     local_shown = str(release_version_var.get().replace("\n", ""))
     # the release on GitHub is checked on a thread (below): until it answers, the label says it is checking
+    # two centred lines (version, status), a size smaller than the window's text: about the logo's width
     release_lb = tk.Label(
-        window, text=window_header_util.label(local_shown), foreground=window_header_util.colour(local_shown)
+        window,
+        text=window_header_util.label(local_shown),
+        foreground=window_header_util.colour(local_shown),
+        justify="center",
+        font=("TkDefaultFont", 11),
     )
-    if GUI_IO_util.grid_layout_enabled:
-        # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats under the
-        # logo at the top-left. display_release() runs at the END (GUI_bottom, after finalize_grid_layout),
-        # so gridding it dropped it into a row BELOW the tall intro (far-left, y~94), and its ~107px width
-        # also forced the narrow left column wide. .place touches no column and reproduces the classic
-        # .place header exactly: release tucked under the logo.
-        release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN, y=62)
-    else:
-        # place widget with hover-over info
-        y_multiplier_integer = GUI_IO_util.placeWidget(
-            window,
-            GUI_IO_util.help_button_x_coordinate,
-            y_multiplier_integer,
-            release_lb,
-            True,
-            False,
-            False,
-            False,
-            90,
-            GUI_IO_util.help_button_x_coordinate,
-            "The NLP Suite release on your machine, and the newest release on GitHub when it is newer.\nWithout internet the newest release cannot be checked.",
-        )
+    # Kept OUT of the grid flow, like the .place'd logo, so it floats under the logo at the top-left in both layouts
+    # (the old fixed layout is shifted to the same left margin, GUI_IO_util.legacy_x). display_release() runs at
+    # the END (GUI_bottom, after finalize_grid_layout): gridding it dropped it into a row below the intro, and its
+    # width forced the narrow left column wide. Centred under the logo's mark (the logo is 85 px wide with ~12 px
+    # of white on its left), y high enough that its second line clears a first row that starts under the intro.
+    release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN + 35, y=56, anchor="n")
+    GUI_IO_util.hover_over_widget(
+        window,
+        None,
+        None,
+        release_lb,
+        False,
+        False,
+        None,
+        "The NLP Suite release on your machine, and the newest release on GitHub when it is newer.\n"
+        "Without internet the newest release cannot be checked.",
+    )
     # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
     # about 30 s). The thread touches no Tk; the main thread picks up its answer.
     answer = {}
@@ -1012,21 +1006,10 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
             pass
 
     # re-lay the widget to display the correct hover-over info
-    IO_setup_brief_display_area = tk.Text(width=60, height=2)
-    # place widget with hover-over info
+    io_box, IO_setup_brief_display_area = _io_box(window, date_hover_over_label)
     y_multiplier_integer = 0
     y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.setup_IO_brief_coordinate,
-        y_multiplier_integer,
-        IO_setup_brief_display_area,
-        False,
-        False,
-        False,
-        False,
-        90,
-        GUI_IO_util.setup_IO_brief_coordinate,
-        date_hover_over_label,
+        window, GUI_IO_util.setup_IO_brief_coordinate, y_multiplier_integer, io_box, False, True
     )
     update_display_area(IO_setup_display_string, IO_setup_brief_display_area)
     # update_display_area(IO_setup_display_string)
@@ -1199,60 +1182,57 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         date_hover_over_label, IO_setup_display_string, config_input_output_alphabetic_options, missing_IO = (
             set_IO_brief_values(config_filename, y_multiplier_integer)
         )
-    IO_setup_brief_display_area = tk.Text(width=60, height=2)
-    # place widget with hover-over info
+    io_box, IO_setup_brief_display_area = _io_box(window, date_hover_over_label)
+    # the hover is on the text and on each button (_io_box): a frame has no text to colour
     y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.setup_IO_brief_coordinate,
-        y_multiplier_integer,
-        IO_setup_brief_display_area,
-        True,
-        False,
-        False,
-        False,
-        90,
-        GUI_IO_util.setup_IO_brief_coordinate,
-        date_hover_over_label,
+        window, GUI_IO_util.setup_IO_brief_coordinate, y_multiplier_integer, io_box, True, True
     )
     update_display_area(IO_setup_display_string, IO_setup_brief_display_area)
 
-    # One "Open" menu for the input file, the input and output folders and the config file: they were four
-    # blank buttons whose purpose showed only on hover, and the last one ran off the window (6.2 #3).
-    open_menubutton = tk.Menubutton(window, text="Open", relief="raised", indicatoron=True, padx=8)
-    open_menu = tk.Menu(open_menubutton, tearoff=0)
-    open_menu.add_command(
-        label="INPUT file",
-        command=lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
-    )
-    open_menu.add_command(
-        label="INPUT files directory",
-        command=lambda: IO_files_util.open_directory_removing_date_from_directory(
+
+def _io_box(window, hover_text):
+    """The I/O display text with, under it, labelled buttons to open the input file or folder, the output folder and
+    the config file (Cora, 4 Dec: buttons, not a menu). They were four blank buttons whose purpose showed only on
+    hover, and the last one ran off the window (6.2 #3). In one frame, in the I/O row's own grid cell: the row has
+    no room for them beside the text (69-241 px over), and a new grid row would shift every GUI's help icons.
+    Only the buttons the tool uses (window_header_util.open_buttons). Returns (frame, text).
+    The box is built twice when a GUI opens (set_IO_brief_values, then IO_config_setup_brief): the earlier one is
+    destroyed, so only one sits in the cell."""
+    global _io_box_frame
+    if _io_box_frame is not None:
+        try:
+            _io_box_frame.destroy()
+        except tk.TclError:
+            pass  # already gone with its window
+    box = _io_box_frame = tk.Frame(window)
+    # grid: the buttons under the text, in the row's own cell. The old fixed layout (GUI_IO_util.grid_opt_out) places
+    # rows by hand, so a taller cell would run into the next row: there they go beside the text, one word each.
+    stacked = GUI_IO_util.grid_layout_enabled
+    text = tk.Text(box, width=60 if stacked else 54, height=2)
+    text.pack(side=tk.TOP if stacked else tk.LEFT, anchor="w")
+    GUI_IO_util.hover_over_widget(window, None, None, text, False, False, None, hover_text)
+    commands = {
+        "input_file": lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
+        "input_dir": lambda: IO_files_util.open_directory_removing_date_from_directory(
             window, input_main_dir_path.get(), True
         ),
-    )
-    open_menu.add_command(
-        label="OUTPUT files directory", command=lambda: IO_files_util.openExplorer(window, output_dir_path.get())
-    )
-    open_menu.add_separator()
-    open_menu.add_command(
-        label="I/O config file (csv)", command=lambda: openConfigFile(config_filename_selected_config.get())
-    )
-    open_menubutton["menu"] = open_menu
-    # place widget with hover-over info
-    y_multiplier_integer = GUI_IO_util.placeWidget(
-        window,
-        GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_file_button_brief,
-        y_multiplier_integer,
-        open_menubutton,
-        True,
-        False,
-        True,
-        False,
-        90,
-        GUI_IO_util.open_reminders_x_coordinate,
-        "Open the INPUT file, the INPUT or OUTPUT files directory, or the csv file that stores this I/O configuration"
-        "\nAll config files are stored in the config subdirectory where you installed the NLP Suite.",
-    )
+        "output_dir": lambda: IO_files_util.openExplorer(window, output_dir_path.get()),
+        "config": lambda: openConfigFile(config_filename_selected_config.get()),
+    }
+    hover = {
+        "input_file": "Open the INPUT file",
+        "input_dir": "Open the INPUT files directory",
+        "output_dir": "Open the OUTPUT files directory",
+        "config": "Open the csv file that stores this I/O configuration\n"
+        "All config files are stored in the config subdirectory where you installed the NLP Suite.",
+    }
+    buttons = tk.Frame(box)
+    buttons.pack(side=tk.TOP, anchor="w", pady=(3, 0)) if stacked else buttons.pack(side=tk.LEFT, padx=(6, 0))
+    for key, label in window_header_util.open_buttons(config_input_output_numeric_options, short=not stacked):
+        button = tk.Button(buttons, text=label, padx=4, command=commands[key])
+        button.pack(side=tk.LEFT, padx=(0, 4))
+        GUI_IO_util.hover_over_widget(window, None, None, button, False, False, None, hover[key])
+    return box, text
 
 
 def update_display_area(IO_setup_display_string, IO_setup_brief_display_area):
@@ -2455,6 +2435,13 @@ def GUI_bottom(
         GUI_IO_util.watch_videos_x_coordinate,
         "Use the dropdown menu to select the video to watch.\nWhen videos are available the 'Watch videos' widget is red, otherwise black.",
     )
+    if not GUI_IO_util.grid_layout_enabled:
+        # the old fixed layout moves what is right of the ⓘ further left than Read Me, which sits in the ⓘ column
+        # (GUI_IO_util.legacy_x): keep Watch videos clear of Read Me's right edge
+        window.update_idletasks()
+        clear_x = int(readme_button.place_info().get("x", 0)) + readme_button.winfo_reqwidth() + 8
+        if int(videos_menu_lb.place_info().get("x", 0)) < clear_x:
+            videos_menu_lb.place_configure(x=clear_x)
     # the video names are set in each GUI with these commands
     #   videos_lookup = {'Setup NLP package & language options': 'https://www.youtube.com/watch?v=-F8C22F_T_E_###'}
     #   videos_options = 'Setup NLP package & language options'

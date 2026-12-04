@@ -9,22 +9,28 @@ def test_parse_release_version():
     assert r.parse_release_version("Not Found") == (0, 0, 0)
 
 
+def test_two_lines_about_the_logo_s_width():
+    """On one line, "Version 1.6.49 (checking…)" was twice as wide as the logo above it (Cora, 4 Dec)."""
+    for GitHub in (None, "0.0.0", "1.6.54", "1.6.49"):
+        assert max(len(line) for line in r.label("1.6.49", GitHub).split("\n")) <= 16  # one line: up to 33
+
+
 def test_while_checking():
-    assert r.label("1.6.54\n") == "Version 1.6.54 (checking…)"
+    assert r.label("1.6.54\n") == "Version 1.6.54\nchecking…"
 
 
 def test_offline():
-    assert r.label("1.6.54", "0.0.0") == "Version 1.6.54 (offline)"
+    assert r.label("1.6.54", "0.0.0") == "Version 1.6.54\noffline"
 
 
 def test_newer_on_GitHub():
-    assert r.label("1.6.49", "1.6.54") == "Version 1.6.49 (1.6.54 available)"
+    assert r.label("1.6.49", "1.6.54") == "Version 1.6.49\n1.6.54 available"
 
 
 def test_up_to_date_or_ahead():
-    assert r.label("1.6.54", "1.6.54") == "Version 1.6.54 (up to date)"
+    assert r.label("1.6.54", "1.6.54") == "Version 1.6.54\nup to date"
     # a development checkout ahead of the last release
-    assert r.label("1.6.55", "1.6.54") == "Version 1.6.55 (up to date)"
+    assert r.label("1.6.55", "1.6.54") == "Version 1.6.55\nup to date"
 
 
 def test_unparseable_shows_only_the_version():
@@ -64,3 +70,17 @@ def test_window_title_has_no_em_dash():
 def test_with_corpus():
     assert r.with_corpus("Wordclouds", "newspaperArticles") == "Wordclouds (newspaperArticles)"
     assert r.with_corpus("Wordclouds", "") == "Wordclouds"
+
+
+def test_open_buttons_only_for_what_the_tool_uses():
+    """Cora (4 Dec) prefers labelled buttons to the "Open" menu. Four labelled buttons do not fit the I/O row
+    (87-158 px over in the widest GUIs), so a tool shows only the ones it uses: its input file and/or input folder,
+    its output folder, and always the config file."""
+    assert [k for k, _ in r.open_buttons([0, 1, 0, 1])] == ["input_dir", "output_dir", "config"]
+    assert [k for k, _ in r.open_buttons([2, 0, 0, 1])] == ["input_file", "output_dir", "config"]
+    assert [k for k, _ in r.open_buttons([1, 1, 0, 1])] == ["input_file", "input_dir", "output_dir", "config"]
+    assert [k for k, _ in r.open_buttons([0, 0, 0, 0])] == ["config"]
+    assert all(len(text) <= 13 for _, text in r.open_buttons([1, 1, 0, 1]))
+    # the old fixed layout has room only beside the I/O text, on its line: one word each
+    assert [t for _, t in r.open_buttons([0, 1, 0, 1], short=True)] == ["Input", "Output", "Config"]
+    assert [t for _, t in r.open_buttons([1, 1, 0, 1], short=True)] == ["File", "Input", "Output", "Config"]

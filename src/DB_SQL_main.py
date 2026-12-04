@@ -1920,11 +1920,12 @@ def _align_widgets_to_close(event=None):
     # Align Save SQL query button so its right edge matches
     window.update_idletasks()
     save_btn_width = save_query_button.winfo_reqwidth()
-    save_query_button.place(x=target_right - save_btn_width)
+    # legacy_x: this GUI is on the old fixed layout, which placeWidget shifts left (the CLOSE button included)
+    save_query_button.place(x=GUI_IO_util.legacy_x(target_right) - save_btn_width)
 
     # Align Generate and + Target buttons to same right edge as Save SQL query
     gen_btn_width = generate_cross_btn.winfo_reqwidth()
-    generate_cross_btn.place(x=target_right - gen_btn_width)
+    generate_cross_btn.place(x=GUI_IO_util.legacy_x(target_right) - gen_btn_width)
     # No alignment needed for + button (it sits inline)
 
 

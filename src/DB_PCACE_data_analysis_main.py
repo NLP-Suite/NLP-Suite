@@ -1427,7 +1427,8 @@ comments_menu.grid(row=1, column=2, sticky="w", padx=4, pady=1)
 # identifier (right of the combobox) stays on the combobox row; the row counter is bumped past the
 # frame just before the Simplex row below.
 complex_options_frame.place(
-    x=GUI_IO_util.labels_x_coordinate + 90, y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_complex_y_row + 1)
+    x=GUI_IO_util.legacy_x(GUI_IO_util.labels_x_coordinate + 90),
+    y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_complex_y_row + 1),
 )
 
 complex_identifiers_lb = tk.Label(query_tab, text="Complex identifier")
@@ -1612,7 +1613,8 @@ simplex_GIS_checkbox.grid(row=0, column=3, sticky="w", padx=4, pady=1)
 # kept so the dynamic GIS "last updated" hover-over (bound below) still resolves a row
 _gis_checkbox_y_row = _setup_simplex_y_row
 simplex_options_frame.place(
-    x=GUI_IO_util.labels_x_coordinate + 90, y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_simplex_y_row + 1)
+    x=GUI_IO_util.legacy_x(GUI_IO_util.labels_x_coordinate + 90),
+    y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_simplex_y_row + 1),
 )
 
 simplex_values_var = tk.StringVar()
