@@ -46,7 +46,7 @@ For a comparative evaluation of different sentiment lexicons, see Jagdale et al.
 
 # _Sentiment Analysis with ANEW (Affective Norms for English Words)_
 
-The NLP Suite Python script – sentiment_analysis_ANEW_util.py – is based on dictionary approach ANEW (Affective Norms for English Words) ratings for SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL) by Bradley, M.M. & Lang, P.J. (2017). Affective Norms for English Words (ANEW): Instruction manual and affective ratings. Technical Report C- 3. Gainesville, FL:UF Center for the Study of Emotion and Attention.
+The NLP Suite Python script – sentiment_analysis_ANEW_util.py – is based on dictionary approach ANEW (Affective Norms for English Words) ratings for SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL). The ratings the NLP Suite uses are those of Warriner, Kuperman and Brysbaert (2013), which extended Bradley and Lang's ANEW (1999, about 1,000 words) to 13,915 English lemmas on the same 1–9 scales.
 
 # THE SCRIPT EXPECTS TO FIND THE FILE EnglishShortenedANEW.csv IN A “lib” SUBFOLDER OF THE FOLDER WHERE THE sentiment_analysis_ANEW.py SCRIPT IS STORED.
 
@@ -82,6 +82,7 @@ The results of any of the sentiment analysis algorithms are displayed in Excel p
 
 # References
 
+- Warriner, Amy Beth, Victor Kuperman, and Marc Brysbaert. 2013. “Norms of Valence, Arousal, and Dominance for 13,915 English Lemmas.” _Behavior Research Methods_ 45 (4): 1191–1207.
 - Bradley, Margaret M. and Peter J. Lang. 1999. _Affective Norms for English Words (ANEW): Instruction Manual and Affective Ratings_ . NIMH Center for the Study of Emotion and Attention. Technical Report C-1, The Center for Research in Psychophysiology, University of Florida.
 
 - Jagdale, R. S., V. S. Shirsat, and S. N. Deshmukh. 2018. Review on sentiment lexicons. In 2018 3rd International Conference on Communication and Electronics Systems (ICCES).
