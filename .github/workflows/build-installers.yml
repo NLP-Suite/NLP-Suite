@@ -245,6 +245,33 @@ jobs:
           # pip and setuptools, 1,421 files, 20 MB) that it never imports; it held the zip's longest paths (#1653)
           "$PYTHON" -c "import os, shutil, pyLDAvis; d = os.path.join(os.path.dirname(pyLDAvis.__file__), 'lib'); shutil.rmtree(d, ignore_errors=True); print('removed', d)"
           "$PYTHON" -c "import pyLDAvis, pyLDAvis.gensim_models; print('pyLDAvis OK')"
+          # The packages' own test suites (folders named tests or test: pandas, gensim, scipy, sympy, numpy...) and
+          # torch's C++ headers (torch/include, for compiling extensions) are never used by the NLP Suite: about
+          # 240 MB unpacked, 78 MB of the zip (measured on the 1.6.52 Mac candidate, 3 Dec). Nothing imports them
+          # at run time (numexpr imports its tests only inside numexpr.test(); numba only in a help command);
+          # bundle_gate.py and the tool sweep in the release checks are the check.
+          "$PYTHON" - <<'PY'
+          import os, shutil, sysconfig
+          site = sysconfig.get_paths()["purelib"]
+          removed = 0
+          def drop(path):
+              global removed
+              for root, _dirs, files in os.walk(path):
+                  removed += sum(os.path.getsize(os.path.join(root, f)) for f in files)
+              shutil.rmtree(path)
+          for top in os.listdir(site):
+              pkg = os.path.join(site, top)
+              if not os.path.isdir(pkg) or top.endswith((".dist-info", ".data")):
+                  continue
+              for root, dirs, _files in os.walk(pkg):
+                  for d in [d for d in dirs if d in ("tests", "test")]:
+                      drop(os.path.join(root, d))
+                      dirs.remove(d)
+          if os.path.isdir(os.path.join(site, "torch", "include")):
+              drop(os.path.join(site, "torch", "include"))
+          print(f"removed the packages' test suites and torch's headers: {removed / 2**20:.0f} MB")
+          PY
+          "$PYTHON" -c "import pandas, numpy, scipy, sklearn, gensim, nltk, torch, transformers, spacy, stanza, bertopic, numba, joblib, sympy; print('imports OK after removing tests')"
           echo "Bundled portable Python environment"
 
       - name: Bundle Java runtime (JRE) for Stanford CoreNLP tools

@@ -27,7 +27,9 @@ Scanned 10 Nov 2026: every `src/*.py` whose module name appears nowhere else in 
 
 ## 2. Bundle size
 
-Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). 1.6.44 trimmed the spec to what the menu runs and dropped TensorFlow and 14 unused packages. Per-package sizes inside the zip were never measured: unpack one release and run `du` on `_internal/` and `python-env/.../site-packages`.
+Zips of 1.6.49: 818 MB (Mac), 877 MB (Windows). 1.6.44 trimmed the spec to what the menu runs and dropped TensorFlow and 14 unused packages. Measured on the 1.6.52 Mac candidate (3 Dec; zip 700 MB, unpacked 2.2 GB): `python-env` 1,920 MB, `jre` 130, `lib` 71, `TIPS` 61, `_internal` 58. In site-packages: torch 646 MB (`libtorch_cpu.dylib` alone 418), llvmlite 126 (numba, for UMAP and HDBSCAN), transformers 120, scipy 100, pandas 83, sympy 79 (torch needs it), plotly 61, scikit-learn 49, gensim 46. Bytecode (`__pycache__`) is 323 MB unpacked, 124 MB of the zip: kept on purpose (5.1, the first open). 1.6.52 removes the packages' own test suites (201 MB unpacked, 69 MB zipped; gensim 21, pandas 11, scipy 8, sympy 7) and torch's C++ headers (38 MB, 9 zipped) in the build.
+
+What is left is mostly torch. A CPU-only torch is what the Mac wheel already is; on Windows, check that pip resolves the CPU wheel and not a CUDA one (the Windows zip is 44 MB larger).
 
 - **No PyInstaller at all** is the larger option: a small launcher that runs `python-env/python src/NLP_menu_main.py`. It changes the Mac `codesign` step, the `.command` launcher, the Windows DLL copy step, and what `get_java_executable()` and the updater take as the app folder (`sys.executable`'s). Only if the trim leaves too much.
 - Keep `umap-learn` and `hdbscan` (BERTopic needs them) and `lib/namesGender` (compresses well).

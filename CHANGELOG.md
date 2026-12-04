@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.52)
 
+- **About 80 MB smaller download** again (240 MB less on disk): the bundled Python no longer carries the test suites of the libraries it includes (pandas, gensim, scipy, sympy, numpy and others) or PyTorch's C++ headers, none of which the NLP Suite uses.
 - **vocd-D is the same every time:** it is estimated from random samples of the text, which were drawn differently on every run, so the same corpus could score up to 4 points apart in two runs of Lexical diversity or the corpus profiler. The samples are now drawn the same way each time. A vocd-D you computed before can differ by those few points from the one you get now.
 - **MALLET topic modeling runs on the NLP Suite's own Java.** MALLET's launcher used whatever Java was installed on the computer, so on a computer without one it stopped with "Unable to locate a Java Runtime" and wrote nothing, although the download ships Java.
 - **Updating works when a whole class updates on one network.** GitHub allows 60 API requests an hour per network address, so on a campus network the update could stop with an error. The updater now downloads the release's files directly when that limit is reached, still checking the download against a published checksum (`SHA256SUMS.txt`, now attached to every release).
