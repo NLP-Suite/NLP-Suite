@@ -19,7 +19,7 @@ tk9_fonts_util.apply()  # its popups are built at Tk 8.6 font sizes too (macOS +
 NLP_Suite_website_name = "NLP Suite GitHub"
 # HELP messages
 
-introduction_main = 'Set the INPUT and OUTPUT, choose the options, then click RUN (it stays disabled until the INPUT/OUTPUT is set). "? HELP" explains each row; "Read Me" and "Open TIPS files" explain the tool.'
+introduction_main = 'Set the INPUT and OUTPUT, choose the options, then click RUN (it stays disabled until the INPUT/OUTPUT is set). Point at or click ⓘ for help on a row; "Read Me" and "Open TIPS files" explain the tool.'
 # msg_fileButtonDisabled="\n\nIf the Select INPUT file button is greyed out because you previously selected an INPUT directory but you now wish to use a file as input, click on the Select INPUT directory button and press ESCape to make all INPUT options available."
 # msg_dirButtonDisabled="\n\nIf the Select INPUT directory button is greyed out because you previously selected an INPUT file but you now wish to use a directory as input, click on the Select INPUT file button and press ESCape to make all INPUT options available."
 msg_openExplorer = "\n\nA small button appears next to the select directory button. Click on the button to open the directory displayed in File Explorer (Finder on a Mac), if one is displayed, or on the directory where the NLP script is saved."
@@ -131,8 +131,19 @@ remindersPath = os.path.join(NLPPath, "reminders")
 
 
 # The function places and displays a message for each ? HELP button in the GUIs
+HELP_MARK = "\u24d8"  # ⓘ, in place of the "? HELP" button that started every row (docs/future-work.md 6.2 #2)
+
+
+def help_mark(parent, text_title, text_info):
+    """The ⓘ that opens a row's help in a window when clicked; the caller places it."""
+    mark = tk.Label(parent, text=HELP_MARK, foreground="#1a5fb4", cursor="hand2", font=("TkDefaultFont", 18))
+    mark.bind("<Button-1>", lambda e: display_help_button_info(text_title, text_info))
+    return mark
+
+
 def place_help_button(window, x_coordinate, y_coordinate, text_title, text_info):
-    help_button = tk.Button(window, text="? HELP", command=lambda: display_help_button_info(text_title, text_info))
+    # An ⓘ, not a button: hovering shows the row's help at once, a click opens it in a window as before.
+    help_button = help_mark(window, text_title, text_info)
     # place widget with hover-over info
     y_multiplier_integer = placeWidget(
         window,
@@ -145,8 +156,7 @@ def place_help_button(window, x_coordinate, y_coordinate, text_title, text_info)
         False,
         90,
         help_button_x_coordinate,
-        "Press the ?HELP button to get information about what you can do on this line of the GUI.\n"
-        "Press the Read Me button to get general information about what the algorithms behind this GUI are meant to do.",
+        text_info,
     )
 
     # y_multiplier_integer = placeWidget(window,x_coordinate,y_coordinate,help_button,False,False,True)
@@ -558,6 +568,7 @@ _GRID_LEFT_MARGIN = 18
 # Span used by full-width (centerX) rows and by the intro header. Grid creates columns on demand and
 # empty ones collapse to zero width, so a span past the last real column costs nothing.
 _GRID_TOTAL_COLUMNS = 64
+_HELP_COLUMN_WIDTH = 34  # the ⓘ column (place_help_button), with a small gap before the row's label
 # No horizontal padding: the spacing between widgets comes from the per-column minimum widths that
 # finalize_grid_layout derives from the legacy x-coordinates. Padding on top of those would be charged
 # on both sides of every column -- ~220px across a GUI with 28 of them -- and push the last widgets on
@@ -638,7 +649,11 @@ def finalize_grid_layout(window):
     try:
         window.grid_columnconfigure(0, minsize=left_margin)
         for i in range(len(x_values) - 1):
-            window.grid_columnconfigure(i + 1, minsize=int(x_values[i + 1] - x_values[i]))
+            gap = int(x_values[i + 1] - x_values[i])
+            if x_values[i] == help_button_x_coordinate:
+                # the ⓘ column: its gap was sized for the old "? HELP" button, about 70 px wide
+                gap = min(gap, _HELP_COLUMN_WIDTH)
+            window.grid_columnconfigure(i + 1, minsize=gap)
         # the last column has no following x to measure against: let its content decide
         window.grid_columnconfigure(len(x_values), minsize=0)
     except Exception:

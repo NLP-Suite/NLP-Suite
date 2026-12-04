@@ -1844,7 +1844,10 @@ def GUI_top(config_input_output_numeric_options, config_filename, IO_setup_displ
             # intro goes into the reserved top grid row (spanning all columns, so its width is distributed
             # and forces no single content column wide). The logo stays .place'd in the top-left corner.
             intro = tk.Label(window, text=GUI_IO_util.introduction_main, wraplength=1100, justify="center")
-            intro.grid(row=0, column=0, columnspan=GUI_IO_util._GRID_TOTAL_COLUMNS, padx=6, pady=(6, 4), sticky="n")
+            # padx: the .place'd logo takes the first ~100 px, so the text is centred in the rest
+            intro.grid(
+                row=0, column=0, columnspan=GUI_IO_util._GRID_TOTAL_COLUMNS, padx=(105, 6), pady=(6, 4), sticky="n"
+            )
             # the .place'd logo (y 10-60) and release label sit in this row: keep it as tall as the logo
             window.grid_rowconfigure(0, minsize=66)
         else:

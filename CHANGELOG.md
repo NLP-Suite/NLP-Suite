@@ -11,6 +11,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - Window titles are the tool's name ("Wordclouds"), without "Graphical User Interface (GUI) for" in front.
 - The four blank buttons at the right of the INPUT/OUTPUT row are one "Open" menu: INPUT file, INPUT files directory, OUTPUT files directory, I/O config file. The paste button is labelled "Paste text". Wordclouds no longer runs 71 px past the right edge of its window.
 - The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.
+- The "? HELP" button that started every row is an ⓘ: point at it to read the row's help, or click it to open the help in a window as before. The left column is about 40 px narrower.
 
 ## Unreleased (1.6.54)
 

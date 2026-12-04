@@ -663,11 +663,10 @@ GUI_IO_util.place_help_button(
 
 # Shell ? HELP for the launcher/notebook row (the classic per-row ? HELP column was dropped with the
 # window-level help_buttons()). sameY, so it sits left of the launcher dropdown rather than on its own row.
-_shell_help_button = tk.Button(
+_shell_help_button = GUI_IO_util.help_mark(
     window,
-    text="? HELP",
-    command=lambda: GUI_IO_util.display_help_button_info(
-        "NLP Suite Help",
+    "NLP Suite Help",
+    (
         "PC-ACE Tables Analyzer -- all PC-ACE analysis in one window, in two tabs.\n\n"
         "Grammar tab: view table relations; view the grammar as text or as an interactive tree; update the "
         "grammar and identifiers; and rename / remove / merge grammar objects.\n\n"
@@ -675,7 +674,7 @@ _shell_help_button = tk.Button(
         "headers, Parents & children, Document sources, Comments) and Simplex objects (Export values, Charts, "
         "Time chart, GIS map); search simplex values; and list parents/children.\n\n"
         "Use the 'Open ... GUI' dropdown to launch related PC-ACE tools (SQL, data validation, data "
-        "manipulation, statistics, corpus checker)." + GUI_IO_util.msg_Esc,
+        "manipulation, statistics, corpus checker)." + GUI_IO_util.msg_Esc
     ),
 )
 GUI_IO_util.placeWidget(
@@ -721,7 +720,7 @@ tab_help_x = GUI_IO_util.close_button_x_coordinate - GUI_IO_util.labels_x_coordi
 def tab_help(parent, y, message, x=6):
     # ? HELP in the tab's LEFT margin (content starts at labels_x_coordinate), mirroring the classic
     # left ? HELP column so it never overlaps the row's widgets.
-    btn = tk.Button(parent, text="? HELP", command=lambda m=message: mb.showinfo("NLP Suite Help", m))
+    btn = GUI_IO_util.help_mark(parent, "NLP Suite Help", message)
     btn.place(x=x, y=y)
 
 

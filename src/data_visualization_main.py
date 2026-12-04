@@ -895,7 +895,7 @@ tab_help_x = GUI_IO_util.close_button_x_coordinate - GUI_IO_util.labels_x_coordi
 
 
 def tab_help(parent, y, message):
-    btn = tk.Button(parent, text="? HELP", command=lambda: mb.showinfo("NLP Suite Help", message))
+    btn = GUI_IO_util.help_mark(parent, "NLP Suite Help", message)
     btn.place(x=tab_help_x, y=y)
 
 
