@@ -1188,26 +1188,15 @@ def yule(window, inputFilename, inputDir, outputDir, configFileName, hideMessage
 
 
 # called by sentence_analysis_main and style_analysis_main
-_spacy_textblob_nlp = None
+def textblob_subjectivity(sentence):
+    """TextBlob's subjectivity score of a sentence (0 objective to 1 subjective).
 
-
-def spacy_textblob_pipeline():
-    """spaCy's English model with the spacytextblob pipe, loaded once per process.
-
-    spacytextblob registers its "spacytextblob" factory only when spacytextblob.spacytextblob is imported, so
-    add_pipe failed with E002 "Can't find factory" without that import (#1720). The model used to be loaded
-    again for every sentence.
+    The spacytextblob pipe this used scores TextBlob(doc.text), and doc.text is the sentence itself, so the score is
+    the same without running spaCy's tagger, parser and named entities on every sentence first (#1506).
     """
-    import spacy
+    from textblob import TextBlob
 
-    global _spacy_textblob_nlp
-    if _spacy_textblob_nlp is None:
-        import spacytextblob.spacytextblob  # noqa: F401  (registers the factory)
-
-        nlp = spacy.load("en_core_web_sm")
-        nlp.add_pipe("spacytextblob")
-        _spacy_textblob_nlp = nlp
-    return _spacy_textblob_nlp
+    return TextBlob(sentence).sentiment.subjectivity
 
 
 def repetition_k(k_str, default):
@@ -1505,7 +1494,6 @@ def process_words(
                 # annotator_available = spaCy_util.check_spaCy_annotator_availability(['Objectivity/subjectivity'], language, silent=False)
                 # if not annotator_available:
                 #     return
-                nlp = spacy_textblob_pipeline()
 
                 header = ["Subjectivity Score", "Sentence ID", "Sentence", "Document ID", "Document"]
                 select_col = ["Subjectivity Scores"]
@@ -1517,9 +1505,7 @@ def process_words(
                 chart_title_bySentID = "Frequency of subjectivity scores by Sentence ID"
                 column_xAxis_label = "Subjectivity scores"
 
-                # process sentence
-                d = nlp(s)
-                subjectivity_score = d._.blob.subjectivity
+                subjectivity_score = textblob_subjectivity(s)
 
                 word_list.append(
                     [subjectivity_score, sentenceID, s, documentID, IO_csv_util.dressFilenameForCSVHyperlink(doc)]
