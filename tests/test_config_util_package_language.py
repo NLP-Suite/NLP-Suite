@@ -112,8 +112,8 @@ def test_unreadable_config_falls_back_to_stanza(config_util, tmp_path):
 
 @pytest.mark.parametrize(
     ("language", "package"),
-    [("English", "Stanza"), ("Chinese", "Stanford CoreNLP"), ("", "Stanza"), ("Italian", "Stanza")],
+    [("English", "BERT"), ("Chinese", "Stanford CoreNLP"), ("", "Stanza"), ("Italian", "Stanza")],
 )
 def test_default_coref_package(config_util, language, package):
-    """Stanza for English (no Java); CoreNLP for Chinese, the one other language with coreference."""
+    """fastcoref for English (28 s against Stanza's 13+ minutes on 100 documents); CoreNLP for Chinese; else Stanza."""
     assert config_util.default_coref_package(language) == package

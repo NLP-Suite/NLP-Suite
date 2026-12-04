@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- Coreference preselects BERT (fastcoref) for English: on 100 documents it took 28 seconds where Stanza took 13 to 34 minutes. Stanza stays in the menu.
 - Four word lists had lost every word containing "extend", renamed "append" by an old find-and-replace: VADER (extend, extends), the hedonometer (extend, extended, extending, extends), the concreteness ratings (11 words, and "infinity" read "Inf"); and one sample review. Each restored row was checked against the list's published source.
 - ANEW sentiment cites the ratings it uses: Warriner, Kuperman and Brysbaert (2013), 13,915 English lemmas, not Bradley and Lang's ANEW (about 1,000 words), which the GUI and TIPS named. The word "extend" was missing from the list (it read "append").
 - PC-ACE's lemmatizer no longer downloads Stanza files on every run; it works offline once the model is there.
