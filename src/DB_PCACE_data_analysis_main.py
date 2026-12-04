@@ -2041,7 +2041,7 @@ def changed_filename(*args):
         inputDirSV = GUI_util.input_main_dir_path.get()
         # Show the selected database name immediately in the window title
         db_folder_name = os.path.basename(inputDirSV)
-        window.title(GUI_label + "  —  Loading " + db_folder_name + "...")
+        window.title(GUI_util.GUI_label + "  —  Loading " + db_folder_name + "...")
         window.update_idletasks()
         inputDocs = IO_files_util.getFileList("", GUI_util.input_main_dir_path.get(), fileType=".xlsx", silent=True)
         nDocs = len(inputDocs)
@@ -2225,7 +2225,7 @@ def changed_filename(*args):
         _update_last_updated_hovers(inputDir.get(), outputDir.get())
 
         # Update window title to show loaded database name
-        window.title(GUI_label + "  —  " + db_folder_name)
+        window.title(GUI_util.GUI_label + "  —  " + db_folder_name)
     elif inputFilename.get() != "":
         simplex_value_type_menu.configure(state="disabled")
         GUI_util.run_button.configure(state="disabled")
