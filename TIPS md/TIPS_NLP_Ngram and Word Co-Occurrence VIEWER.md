@@ -6,17 +6,15 @@ title: "Ngram and Word Co-Occurrence VIEWER"
 
 ## A GUI for N-grams, Ngram and Word Co-Occurrence Viewer
 
-The NLP Suite provides a specialized GUI for computing and plotting N-grams and for viewing N-grams and word co-occurrences (the NLT Ngram and Word Co-Occurrence Viewer).
+The NLP Suite provides a specialized GUI for computing and plotting N-grams and for viewing N-grams and word co-occurrences (the NLP Suite Ngram and Word Co-Occurrence Viewer).
 
 ![](media/TIPS_NLP_Ngram_and_Word_Co_Occurrence_VIEWER/0001-04.png)
 
 ## Why not use the Google Ngram Viewer?
 
-Google has a powerful freeware tool for viewing N-grams (https://books.google.com/ngrams). Why, then, bother writing a new tool for the NLP Suite? A case of re-inventing the wheel, and probably not as good as the Google wheel? Good question. But… as the Google Ngram Viewer url shows, the url contain the word _books_ . Indeed, the Google Ngram Viewer applies to the
+Google has a powerful freeware tool for viewing N-grams (https://books.google.com/ngrams). Why, then, bother writing a new tool for the NLP Suite? A case of re-inventing the wheel, and probably not as good as the Google wheel? Good question. But… as the Google Ngram Viewer url shows, the url contains the word _books_. Indeed, the Google Ngram Viewer applies to the millions of books digitized by Google (some 25 million! https://www.edsurge.com/news/2017-08-10-what-happened-to-google-s-effort-to-scan-millions-of-university-library-books).
 
-millions of books digitized by Google (some 25 millions! https://www.edsurge.com/news/2017- 08-10-what-happened-to-google-s-effort-to-scan-millions-of-university-library-books).
-
-**If you have your own corpus, made up of blogs, of your own in-depth interviews, you could not use the Google Ngram Viewer. This is why we created a Java tool (NGrams_CoOccurrences.jar), so that you can visualize n-grams with your corpus, just like the Google Ngram Viewer.**
+**If you have your own corpus, made up of blogs, of your own in-depth interviews, you could not use the Google Ngram Viewer. This is why we created the NLP Suite N-grams and Co-Occurrences VIEWERs, so that you can visualize n-grams with your corpus, just like the Google Ngram Viewer.**
 
 **How does the NLP NGram and Word Co-Occurrence Viewer work?**
 
@@ -24,37 +22,35 @@ The tool works in exactly the same way as the Google tool. You enter keyword sea
 
 ## _Ngrams search_
 
-The NGrams_CoOccurrences.jar is a Java routine that allows searches for Ngrams, i.e., key words (e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram) that occur in different documents within a selected time period (e.g., month, year). It works similarly to **Google Ngram Viewer** except this routine works on documents supplied by the user rather than on the millions of Google books (see <https://books.google.com/ngrams/info).>
+The N-grams VIEWER allows searches for Ngrams, i.e., key words (e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram) that occur in different documents within a selected time period (e.g., month, year). It works similarly to **Google Ngram Viewer** except this routine works on documents supplied by the user rather than on the millions of Google books (see <https://books.google.com/ngrams/info>).
 
-The routine relies on the Stanford CoreNLP for lemmatizing words.
+The routine relies on Stanza for lemmatizing words.
 
-## The routine will display the FREQUENCY OF NGRAMS (WORDS), NOT the frequency of documents where searched word(s) appear, as with Word Co-Occurrences.
+The routine will display the FREQUENCY OF NGRAMS (WORDS), NOT the frequency of documents where searched word(s) appear, as with Word Co-Occurrences.
 
-_Date in filename required_
+### Date in filename required
 
-**The NGrams part of the NGrams_CoOccurrences.jar routine requires date metadata, i.e., a date embedded in the filename (e.g., The New York Time_2-18-1872).**
+**The N-grams VIEWER requires date metadata, i.e., a date embedded in the filename (e.g., The New York Times_2-18-1872).**
 
 ## _Normalization_
 
-Hovering over each data point in the Excel line chart will display the following information: the Group size (i.e., the number of all available documents at that specific data point, regardless of whether any of the documents contain any of the searched words) and the total number of documents in the corpus.
+The N-grams VIEWER counts each search word or phrase per year, quarter, month or group of years and charts it per 10,000 words of that period, so periods with more text are not favoured.
 
-## _Inherent bias_
+## _Inherent bias of N-gram searches_
 
 THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT”) THAT IS MENTIONED REPEATEDLY IN A SINGLE DOCUMENT WILL LEAD TO A HIGH FREQUENCY, ALTHOUGH THE ACTUAL NUMBER OF DISTINCT “ASSAULT” EVENTS MAY BE LOW.
 
 ## _Word Co-occurrences search_
 
-The word co-occurrences part of the Java routine will allow searches for word co-occurrence, i.e., key words that occur together in the same document.
+The Co-Occurrences VIEWER allows searches for word co-occurrence, i.e., key words that occur together in the same sentence (the default) or the same document (“Search within document”).
 
-The routine uses a SET OF TEXT FILES in input and produce an Excel line chart in output. **The word co-occurrences part of the NGrams_CoOccurrences.jar routine DOES NOT require date metadata, i.e., a date embedded in the filename (e.g., The New York Time_218-1872).**
+The routine uses a SET OF TEXT FILES in input and produces a csv file and a bar chart (Excel or Plotly, depending on the chart package selected) in output. **The Co-Occurrences VIEWER DOES NOT require date metadata, i.e., a date embedded in the filename (e.g., The New York Times_2-18-1872).**
 
-**The routine will display the FREQUENCY OF DOCUMENTS where searched word(s) appear together in the same document, NOT the frequency of the searched word(s) as with NGrams.**
+**The routine will display the FREQUENCY OF SENTENCES OR DOCUMENTS where searched word(s) appear together, NOT the frequency of the searched word(s) as with NGrams.**
 
-Hovering over each data point in the Excel line chart will display the following information: the Group size (i.e., the number of all available documents at that specific data point, regardless of whether any of the documents contain any of the searched words) and the total number of documents in the corpus.
+## _Inherent bias of co-occurrence searches_
 
-_Inherent bias_
-
-THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT”) THAT APPEARED IN MANY DCUMENTS WILL LEAD TO A HIGH FREQUENCY, ALTHOUGH THE ACTUAL NUMBER OF DISTINCT “ASSAULT” EVENTS MAY BE LOW.
+THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT”) THAT APPEARED IN MANY DOCUMENTS WILL LEAD TO A HIGH FREQUENCY, ALTHOUGH THE ACTUAL NUMBER OF DISTINCT “ASSAULT” EVENTS MAY BE LOW.
 
 ## Input
 
@@ -64,8 +60,9 @@ NGRAM AND WORD CO-OCCURRENCE SEARCHES DO NOT MAKE MUCH SENSE WITH A SINGLE FILE;
 
 ## Output
 
-In output the Java routine produces an Excel line chart with hover-over effects.
+In output the routines produce csv files and charts (Excel or Plotly, depending on the chart package selected): a line chart for the N-grams VIEWER, a bar chart for the Co-Occurrences VIEWER.
 
 ## More TIPS
 
-TIPS_NLP_Ngram (word & character).pdf TIPS_NLP_Ngram Google Ngram Viewer.pdf
+- TIPS_NLP_Ngram (word & character).pdf
+- TIPS_NLP_Ngram Google Ngram Viewer.pdf

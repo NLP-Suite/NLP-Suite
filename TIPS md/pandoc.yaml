@@ -11,5 +11,12 @@ variables:
   header-includes: |
     #set table(stroke: 0.5pt + luma(180), align: left, inset: 5pt)
     #show table.cell.where(y: 0): strong
+    #show table: set text(hyphenate: true)
+  # left-aligned, not justified: long file names and URLs stretch justified lines (pandoc's template sets
+  # justify: true after header-includes, so this goes in include-before, which comes after it)
+  # tables sit in figures, which never break across pages; long tables would run off the page
+  include-before: |
+    #set par(justify: false)
+    #show figure: set block(breakable: true)
 filters:
   - html.lua

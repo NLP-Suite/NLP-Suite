@@ -20,15 +20,13 @@ A recital of events that have or are alleged to have happened; a series of event
 
 _And what is an event?_
 
-- We seem to be facing here an infinite regress. Franzosi continues (2010:17): But what is an event? Despite the central role of this concept in any definition of narrative, story, and plot, you will be hard-pressed to find a rigorous
+We seem to be facing here an infinite regress. Franzosi continues (2010:17): But what is an event? Despite the central role of this concept in any definition of narrative, story, and plot, you will be hard-pressed to find a rigorous definition of event in the vast body of literature on narrative. The event almost seems to be taken as a given, as a commonsensical element of the language that does not need to be defined.
 
-definition of event in the vast body of literature on narrative. The event almost seems to be taken as a given, as a commonsensical element of the language that does not need to be defined.
-
-… what narrative theorists have in mind when they talk about events is _human action_ . Other types of events (and characters) can be part of narrative but only in a subordinate position (e.g., a heat wave and the effect that global warming may have on the probability of this type of event). They don't play a leading role but only a supportive one (e.g., in a story of older people having to be hospitalized during the heat wave).
+… what narrative theorists have in mind when they talk about events is _human action_. Other types of events (and characters) can be part of narrative but only in a subordinate position (e.g., a heat wave and the effect that global warming may have on the probability of this type of event). They don’t play a leading role but only a supportive one (e.g., in a story of older people having to be hospitalized during the heat wave).
 
 _5 Ws + H_
 
-**A story, then, involves characters (typically, human) who act in time and space, the** **_scene_ of the action, a text structure that can be summed up in the Who, What, When Where, Why, and How, or the 5 Ws of journalism + H.**
+**A story, then, involves characters (typically, human) who act in time and space, the** **_scene_ of the action, a text structure that can be summed up in the Who, What, When, Where, Why, and How, or the 5 Ws of journalism + H.**
 
 ## _So… What is a story shape?_
 
@@ -42,7 +40,7 @@ Nearly all OED definitions of shape have this in common: a focus on the visual, 
 
 _Story & plot_
 
-There is another OED definition, albeit obsolete, that is of particular interest in this context: “Form, order and arrangement (of words, etc.); course, order (of a story). Obsolete.” The order of a story? There is an old distinction in narrative theory between story and plot. In his _From Words to Numbers,_ Franzosi (2004: 56) thus introduces the distinction between story and plot: It is the Russian formalists who introduced the distinction between story versus plot in narrative ( _fabula_ versus _sjužet_ ). Building upon Aristotle’s idea of plot-structure – mythos, in the master’s own words: “[B]y this term ‘plot-structure’ I mean the organisation of the events” – Tomashevski (1965, p. 67) wrote: “Plot is distinct from story. Both include the same events, but in the plot the events are arranged and connected according to the orderly sequence in which they were presented in the work. [Continued in a note; the story is] “the action itself, … [the plot] how the reader learns of the action.” A story, in other words, refers to a skeletal description of the fundamental events in their natural logical and chronological order (perhaps, with an equally skeletal listing of the roles of the characters in the story).
+There is another OED definition, albeit obsolete, that is of particular interest in this context: “Form, order and arrangement (of words, etc.); course, order (of a story). Obsolete.” The order of a story? There is an old distinction in narrative theory between story and plot. In his _From Words to Numbers,_ Franzosi (2004: 56) thus introduces the distinction between story and plot: It is the Russian formalists who introduced the distinction between story versus plot in narrative (_fabula_ versus _sjužet_). Building upon Aristotle’s idea of plot-structure – mythos, in the master’s own words: “[B]y this term ‘plot-structure’ I mean the organisation of the events” – Tomashevski (1965, p. 67) wrote: “Plot is distinct from story. Both include the same events, but in the plot the events are arranged and connected according to the orderly sequence in which they were presented in the work. [Continued in a note; the story is] “the action itself, … [the plot] how the reader learns of the action.” A story, in other words, refers to a skeletal description of the fundamental events in their natural logical and chronological order (perhaps, with an equally skeletal listing of the roles of the characters in the story).
 
 A _story_ then moves the events chronologically; a _plot_ scrambles them for rhetorical effect, to keep the audience interested, like Hitchcock starting his movies from the murder scene and then moving back to the antecedents.
 
@@ -50,11 +48,11 @@ How would you visualize the differences between story and plot? A question for a
 
 ## _The consequences of action_
 
-For Aristotle, a story has a beginning, a middle, and an end. What happens in the middle determines whether the story is happy ending (a _comedy_ ) or unhappy ending (a _tragedy_ ). A tragedy no doubt is Oedipus’s story who, after much tribulations, ends up unwittingly killing his father and marrying his mother (only the Greeks can think of such horrible stories, with Oedipus’ mother ending up killing herself when she finds out the truth about her new relationship).
+For Aristotle, a story has a beginning, a middle, and an end. What happens in the middle determines whether the story is happy ending (a _comedy_) or unhappy ending (a _tragedy_). A tragedy no doubt is Oedipus’s story who, after much tribulations, ends up unwittingly killing his father and marrying his mother (only the Greeks can think of such horrible stories, with Oedipus’ mother ending up killing herself when she finds out the truth about her new relationship).
 
 _Sentiment analysis_
 
-Killing your father is not a good thing. Neither is sleeping with your mother. And we frown upon suicide. That is how we react to these events, _negatively_ . Modern computational tools allow us to measure these reactions, to put a number to them. We can use those numbers to plot the unfolding of events, the ups and downs of stories. The technique is called **sentiment analysis** . To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
+Killing your father is not a good thing. Neither is sleeping with your mother. And we frown upon suicide. That is how we react to these events, _negatively_. Modern computational tools allow us to measure these reactions, to put a number to them. We can use those numbers to plot the unfolding of events, the ups and downs of stories. The technique is called **sentiment analysis**. To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
 
 Our “shape of stories” algorithm is fundamentally based on sentiment scores, computed via a variety of algorithms.
 
@@ -88,7 +86,7 @@ The “Shape of Stories” tool incorporates 3 different approaches to the Shape
 
 3. Non-Negative Matrix Factorization (NMF)
 
-Please refer to specific sections for further information on each technique.  Each technique relies on previously computed sentiment score to perform the “Shape of Stories.
+Please refer to specific sections for further information on each technique.  Each technique relies on previously computed sentiment score to perform the “Shape of Stories.”
 
 _Graphical User Interface (GUI)_
 
@@ -100,15 +98,11 @@ First, like other NLP Suite pipelines, it contains ‘? HELP’ buttons that wil
 
 _Sentiment Analysis_
 
-The first tick box (    ) available to the user is Sentiment Analysis. Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level— whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive,
+The first tick box available to the user is Sentiment Analysis. Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level— whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive, negative, or neutral. Advanced, “beyond polarity” sentiment classification looks, for instance, at emotional states such as “angry”, “sad”, and “happy”. (Wikipedia)
 
-negative, or neutral. Advanced, "beyond polarity" sentiment classification looks, for instance, at emotional states such as "angry", "sad", and "happy". (Wikipedia)
+You can compute sentiment scores with BERT (English model, the default, or Multilingual model) or, under “Legacy (older models, kept for comparison)”, with Stanford CoreNLP, Stanza or spaCy. The dictionary-based methods (ANEW, hedonometer, SentiWordNet, VADER) are available in the Sentiment analysis GUI, not here.
 
-You will be able to choose from 5 different approaches for the computation of sentiment scores: the neural network approach by Stanford CoreNLP or the dictionary-based approaches by ANEW, hedonometer, SentiWordNet, and VADER. **For maximum accuracy please choose Stanford CoreNLP as your Sentiment Analysis Algorithm.**
-
-Once you have your sentiment score computed, if you wish to re-use the “Shape of Stories” tool, you can directly input the csv file created
-
-( _NLP_CoreNLP_sentiment_Dir_times_reviews.csv_ ) in your “Setup INPUT/OUTPUT configuration” to avoid repetitive computations by the NLP Suite.
+Once you have your sentiment score computed, if you wish to re-use the “Shape of Stories” tool, you can directly input the csv file of sentiment scores it created in your “Setup INPUT/OUTPUT configuration” to avoid repetitive computations by the NLP Suite.
 
 To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
 
@@ -124,31 +118,31 @@ _Hierarchical Clustering (HC)_
 
 Hierarchical Clustering (HC) is the first “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Hierarchical Clustering, read the TIPS_NLP_HC.
+To learn more about Hierarchical Clustering, read the TIPS_NLP_Data reduction algorithms_Hierarchical clustering (HC).
 
 _Singular Value Decomposition (SVD)_
 
 Singular Value Decomposition (SVD) is the second “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Singular Value Decomposition, read the TIPS_NLP_SVD.
+To learn more about Singular Value Decomposition, read the TIPS_NLP_Data reduction algorithms_Singular Value Decomposition (SVD).
 
 _Non-Negative Matrix Factorization (NMF)_
 
 Non-Negative Matrix Factorization (NMF) is the third “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Non-Negative Matrix Factorization, read the TIPS_NLP_NMF.
+To learn more about Non-Negative Matrix Factorization, read the TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).
 
 _Parameters GUIs_
 
 The NLP Suite allows you to tune parameters of the algorithms in order to get personalized results answering best to your needs and type of Analysis.
 
-To learn more about Parameter Tuning, read the TIPS_NLP_SoS_Parameters.
+To learn more about Parameter Tuning, read the TIPS_NLP_Data reduction algorithms Parameters formulae.
 
 _Best Topic Estimation_
 
 The Best Topic Estimation script is used to find the optimal number of clusters (k) to run the Shape of Stories tool.
 
-To learn more about the Best Topic Estimation function, read the TIPS_NLP_Best Topic Estimation.
+To learn more about the Best Topic Estimation function, read the TIPS_NLP_Shape of stories_Best topic estimation.
 
 ## _Output_
 
@@ -156,11 +150,9 @@ The pipeline provides a number of tabular (csv files) and visual tools to help t
 
 _Principal Component Analysis (PCA)_
 
-Principal Component Analysis is produced by all scripts. The principal components of a collection of points in a real coordinate space are a sequence of p unit vectors, where the i-th vector is the direction of a line that best fits the data while being orthogonal to the first i-1
+Principal Component Analysis is produced by all scripts. The principal components of a collection of points in a real coordinate space are a sequence of p unit vectors, where the i-th vector is the direction of a line that best fits the data while being orthogonal to the first i-1 vectors. Here, a best-fitting line is defined as one that minimizes the average squared distance from the points to the line. It is commonly used for dimensionality reduction by projecting each data point onto only the first few principal components to obtain lower-dimensional data while preserving as much of the data’s variation as possible (Wikipedia).
 
-vectors. Here, a best-fitting line is defined as one that minimizes the average squared distance from the points to the line. It is commonly used for dimensionality reduction by projecting each data point onto only the first few principal components to obtain lower-dimensional data while preserving as much of the data's variation as possible (Wikipedia).
-
-In the NLP Suite, PCA is used to reduce dimensions of n-dimensional vector and produce a 2- dimensional graph allowing us to highlight relationships between points belonging to the same cluster (Similar to Word2Vec in the approach) using the Sentiment Score.
+In the NLP Suite, PCA is used to reduce dimensions of n-dimensional vector and produce a 2-dimensional graph allowing us to highlight relationships between points belonging to the same cluster (Similar to Word2Vec in the approach) using the Sentiment Score.
 
 _Output graph:_
 
@@ -168,20 +160,16 @@ _Output graph:_
 
 ## References
 
-Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative
+Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative Style.” _Literary and Linguistic Computing_, Vol. 2, No. 2, pp. 61-70.
 
-Style.” _Literary and Linguistic Computing_ , Vol. 2, No. 2, pp. 61-70.
+Franzosi, Roberto. 2004. _From Words to Numbers_. Cambridge, UK: Cambridge University Press.
 
-Franzosi, Roberto. 2004. _From Words to Numbers_ . Cambridge, UK: Cambridge University Press.
+Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: Sage.
 
-Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_ . Thousand Oaks, CA: Sage. Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan
-
-Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_ , Vol. 5, No. 31, pp. 1-12.
+Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
 Vonnegut, Kurt. https://www.youtube.com/watch?v=oP3c1h8v2ZQ
 
 Vonnegut, Kurt. https://www.youtube.com/watch?v=GOGru_4z1Vc
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
-
-7

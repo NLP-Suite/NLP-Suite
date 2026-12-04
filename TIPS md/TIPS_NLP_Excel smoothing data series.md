@@ -2,19 +2,17 @@
 title: "Excel smoothing data series"
 ---
 
-# Excel
-
-# Options for Smoothing Data Series
+# Options for smoothing data series in Excel
 
 # Why smoothing
 
-A data series, particularly long series, can display an erratic behavior up and down from which it is hard to see a clear pattern. Is there a trend, up or down? Are there regular cycles? **Smoothing a series is particularly useful for line plots of NLP measures that present a great deal of variability, such as the results of sentiment analysis, sentence complexity, verb voices and more) plotted by sentence index.**
+A data series, particularly long series, can display an erratic behavior up and down from which it is hard to see a clear pattern. Is there a trend, up or down? Are there regular cycles? **Smoothing a series is particularly useful for line plots of NLP measures that present a great deal of variability (such as the results of sentiment analysis, sentence complexity, verb voices and more) plotted by sentence index.**
 
 # The Excel Analysis ToolPak add-ins
 
 In order to perform data series smoothing in Excel you will need to add an add-in first.
 
-# Add the Analysis ToolPak add-in to Excel
+## Add the Analysis ToolPak add-in to Excel
 
 The Analysis ToolPak is an Excel add-in program that provides data analysis tools for financial, statistical and engineering data analysis.
 
@@ -26,11 +24,11 @@ To load the Analysis ToolPak add-in, execute the following steps.
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0002-00.png)
 
-3. Under Add-ins, select Analysis ToolPak and click on the **Go button** .
+3. Under Add-ins, select Analysis ToolPak and click on the **Go** button.
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0003-00.png)
 
-4. Check Analysis ToolPak and click on **OK button** .
+4. Check Analysis ToolPak and click on the **OK** button.
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0004-00.png)
 
@@ -54,7 +52,7 @@ Both Exponential smoothing and Moving average options will be displayed among th
 
 Let’s now focus on Exponential smoothing by considering an example.
 
-1. First, let's take a look at our time series.
+1. First, let’s take a look at our time series.
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0005-04.png)
 
@@ -68,7 +66,7 @@ Let’s now focus on Exponential smoothing by considering an example.
 
 4. Click in the Input Range box and select the range B2:M2.
 
-5. Click in the Damping factor box and type 0.9. Literature often talks about the smoothing constant α (alpha). The value (1- α) is called the damping factor.
+5. Click in the Damping factor box and type 0.9. Literature often talks about the smoothing constant α (alpha). The value (1 − α) is called the damping factor.
 
 6. Click in the Output Range box and select cell B3.
 
@@ -86,7 +84,7 @@ Explanation: because we set alpha to 0.1, the previous data point is given a rel
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0008-00.png)
 
-# Conclusion
+## Conclusion
 
 The smaller alpha (larger the damping factor), the more the peaks and valleys are smoothed out. The larger alpha (smaller the damping factor), the closer the smoothed values are to the actual data points.
 
@@ -98,19 +96,19 @@ Let’s now consider another example based on sentiment analysis for the Moving 
 
 Before you get started, you need to insert a new column for the moving average output not to overwrite any of your data.
 
-You will be required to enter the range of your data to be smoothed (B2:B227)
+You will be required to enter the range of your data to be smoothed (here A1:A227, header included, since Labels in First Row is ticked).
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0009-01.png)
 
-Ener the appropriate values, the rage of values in the column input. Click the checkbox Labels in First Row, since we do have headers. In the Output Range start from row 2. The Chart Output option will automatically create a chart. Click OK to visualize the output.
+Enter the appropriate values: the range of values in the column input. Click the checkbox Labels in First Row, since we do have headers. In the Output Range start from row 2. The Chart Output option will automatically create a chart. Click OK to visualize the output.
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0009-03.png)
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0010-00.png)
 
-# **Two tings to notice** .
+## Two things to notice
 
-1. The #N/A indicate that values are Not Available since with an interval of 10 the first available value would be at 11.
+1. The #N/A values indicate that values are Not Available since with an interval of 10 the first available value would be at 11.
 
 2. The chart itself is pretty messy. Click on the chart, expand it, and right click on it to select Change Series Chart Type to change it to a simpler line chart.
 
@@ -118,7 +116,7 @@ Ener the appropriate values, the rage of values in the column input. Click the c
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0010-05.png)
 
-Click on the first options and voila’. Here is your chart (after changing the chart title by adding 10 as your interval option).
+Click on the first option and voilà. Here is your chart (after changing the chart title by adding 10 as your interval option).
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0011-00.png)
 

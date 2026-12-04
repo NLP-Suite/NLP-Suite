@@ -4,19 +4,21 @@ title: "Python download install run"
 
 # Python: Download, Install, and Run
 
+_You need this TIPS only to run the NLP Suite from source code. The downloaded NLP Suite (the zip) includes its own Python and every library it uses._
+
 ## Installing Python via Anaconda
 
-Many NLP routines are written in Python. You will need to download and install the latest Python.
+Many NLP routines are written in Python. You will need Python 3.11, the version the NLP Suite is built and tested on.
 
-The easiest way to download and install Python is through Anaconda at <https://www.anaconda.com/distribution/> Make sure you download version 3 of Python graphical installer.
+The easiest way to download and install Python is through Anaconda at <https://www.anaconda.com/download>.
 
 **Anaconda is a great way of installing python, especially for data science. Anaconda for python comes with most (if not all) of the python libraries you are likely to need for data science. Anaconda makes it easy to install python on to a windows system and gives consistency if you work on different platforms.**
 
 **Watch the installation video** <https://www.youtube.com/watch?reload=9&v=RzMYjN6fa9c>
 
-**You don’t need to install Python if you installed Anaconda. You may need to set your path for python and conda if you are on a windows. You can learn more about that here. If you are in a Mac, you may need to configure your .bash_profile (but it was probably done for you when you installed anaconda.**
+**You don’t need to install Python if you installed Anaconda. You may need to set your path for python and conda if you are on a windows. If you are in a Mac, you may need to configure your .bash_profile (but it was probably done for you when you installed anaconda).**
 
-**If you need a different version of Python or module then the one you started with use a conda environment to separate that from your main install (I use different environments for all my projects)**
+**If you need a different version of Python or module than the one you started with use a conda environment to separate that from your main install (I use different environments for all my projects)**
 
 ## _Running Python_
 
@@ -32,21 +34,24 @@ Once Anaconda is installed, you will need to run Python through Anaconda by runn
 
 **myenv** below can be any name you want, e.g., NLP
 
-conda create -n myenv python=3.7
+conda create -n NLP python=3.11
 
-## Use the flag python=3.7 otherwise, with the standard command conda create -n myenv, the pip command is not recognized.
+Use the flag python=3.11; otherwise, with the plain command conda create -n NLP, the pip command is not recognized.
 
 After creating an environment you will need to activate the environment.
 
-activate NLP
+conda activate NLP
 
-to exit deactivate NLP
+to exit: conda deactivate
 
 **Install all the libraries that you need in this environment at the same time. Installing one library at a time can lead to dependency conflicts.**
 
 **You can install all libraries via the requirements.txt**
 
-## pip install – r requirements.txt
+```
+pip install -r requirements.txt
+pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
+```
 
 ## _Sharing an environment_
 
@@ -58,13 +63,21 @@ activate myenv
 
 conda env export > environment.yml
 
-## The environment.yml will be placed in the current directory. Email or copy the exported environment.yml file to the other person.
+The environment.yml will be placed in the current directory. Email or copy the exported environment.yml file to the other person.
 
-name: nlp channels: - defaults dependencies: - certifi=2018.8.24=py35_1 - pip=10.0.1=py35_0 - python=3.5.6=he025d50_0 - setuptools=40.2.0=py35_0 - vc=14.1=h0510ff6_4 - vs2015_runtime=14.15.26706=h3a45250_4 - wheel=0.31.1=py35_0 - wincertstore=0.2=py35hfebbdb8_0 prefix: C:\Users\rfranzo\AppData\Local\conda\conda\envs\nlp
+```
+name: NLP
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+prefix: C:\Users\<you>\anaconda3\envs\NLP
+```
 
 change
 
-name: myenv to new envname prefix: path to a new envname path
+name: and prefix: to the new environment’s name and path
 
 _Note_
 
@@ -82,13 +95,13 @@ Activate the new environment: conda activate myenv
 
 ## _Listing all environments_
 
-To see a **list of all of your environments** , in your terminal window or an Anaconda Prompt, run:
+To see a **list of all of your environments**, in your terminal window or an Anaconda Prompt, run:
 
 conda env list
 
 ## _Removing an environment_
 
-To **remove an environment** , in your terminal window or an Anaconda Prompt, run:
+To **remove an environment**, in your terminal window or an Anaconda Prompt, run:
 
 conda env remove --name myenv
 
@@ -100,67 +113,25 @@ Activating environments is essential to making the software in the environments 
 
 To **activate** an environment: conda activate myenv
 
-To **deactivate** an environment: conda deactivate myenv
+To **deactivate** an environment: conda deactivate
 
 If conda gives an error in the activate or deactivate commands, simply type **activate myenv** or **deactivate myenv**
 
 ## _Installing Python libraries_
 
-Different NLP Python routines will require the following specialized libraries.
-
-1. conllu
-
-2. nltk
-
-3. numpy
-
-4. openpyxl
-
-5. pandas
-
-6. pycorenlp
-
-7. stanfordcorenlp
-
-8. unidecode
-
-9. csv
-
-10. gensim
-
-11. spacy
-
-12. pyLDAvis
-
-13. matplotlib
-
-14. simplekml
-
-15. geopy
-
-16. tkinter
-
-17. pprint
+The libraries the NLP Suite needs are listed, with their versions, in requirements.txt (and requirements-windows.txt or requirements-mac.txt). Install them all at once with the command below, not one by one.
 
 Most of these libraries are automatically available in Anaconda. Individual libraries can be installed via the command pip install at the anaconda prompt, for instance
 
 pip install unidecode
 
-You will also need the nltk stopwords. These are available through Anaconda but they can aso be imported in the anaconda prompt:
-
-1. Type python then click enter
-
-2. Type import nltk then click enter
-
-3. Type nltk.download(‘stopwords’) then click enter
-
-4. Type exit() then click enter
+You do not need to download the NLTK stopwords or other NLTK data yourself: the NLP Suite downloads what it needs the first time a tool uses it.
 
 _Installing libraries via requirements.txt_
 
 Python scripts are VERY sensitive to the library version used to create the script. To ensure that the library will work on your computer, use the following command to install the required library version.
 
-pip install – r requirements.txt
+pip install -r requirements.txt
 
 _Checking a library version_
 
@@ -168,7 +139,7 @@ You can check the version of any library (e.g., unidecode) via the pip command
 
 _pip show unidecode_
 
-You can install these libraries from command line using the command. But you can also use the script **NLP_pip_install.py** and all libraries will be automatically installed.
+You can install a single library from the command line:
 
 **pip install numpy** (or any of the required libraries)
 
@@ -192,18 +163,16 @@ activate myenv
 
 2. then change directory CD to where you store your python script to run
 
-cd C:\Program Files (x86)\PC-ACE\NLP
+`cd <your NLP Suite folder>`
 
 3. Then enter the command
 
-Python [filename]
+python src/NLP_menu_main.py
 
-where filename is any Python script, for instance, the main GUI of the suite  of NLP tools: nlp.py
+(or `python src/<tool>_main.py` to open one tool directly)
 
 This command will open the following GUI
 
-![](media/TIPS_NLP_Python_download_install_run/0006-17.png)
+![](media/TIPS_NLP_Python_download_install_run/0007-00.png)
 
 **When you run Python in an active environment the command Python may not be recognized. Use py instead of python.**
-
-![](media/TIPS_NLP_Python_download_install_run/0007-00.png)

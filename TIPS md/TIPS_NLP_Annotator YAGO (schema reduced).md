@@ -4,7 +4,7 @@ title: "Annotator YAGO (schema reduced)"
 
 # Annotation via YAGO
 
-YAGO relies mostly on the schema ontology classes but… it does not use all of schema classes. Here is the shorter list of schema classes YAGO uses. In addition, YAGO has classes of its own, such as emotion.
+YAGO relies mostly on the schema ontology classes but… it does not use all of the schema classes. Here is the shorter list of schema classes YAGO uses. In addition, YAGO has classes of its own, such as emotion.
 
 <https://yago-knowledge.org/schema>
 

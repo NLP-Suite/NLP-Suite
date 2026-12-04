@@ -10,19 +10,19 @@ If you are obtaining your corpus from the web (e.g., company and university miss
 
 Web scraping (web harvesting or web data extraction) is a computer software technique of extracting information from websites. This is accomplished by either directly implementing the Hypertext Transfer Protocol (on which the Web is based), or embedding a web browser.
 
-Web indexing
+### Web indexing
 
-Web indexing (or Internet indexing) refers to various methods for indexing the contents of a website or of the Internet as a whole so that it become available to search engines (e.g., Google). Individual websites or intranets typically use a back-of-the-book index; search engines prefer keywords and metadata as a more useful way of Internet or onsite searching.
+Web indexing (or Internet indexing) refers to various methods for indexing the contents of a website or of the Internet as a whole so that it becomes available to search engines (e.g., Google). Individual websites or intranets typically use a back-of-the-book index; search engines prefer keywords and metadata as a more useful way of Internet or onsite searching.
 
-Bots
+### Bots
 
 A “bot” is short for robot, a computer software that crawls the web and performs automated tasks (e.g., data extraction).
 
 ## Software options
 
-There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub** . While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at http://www.outwit.com/products/hub/.
+There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub**. While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at http://www.outwit.com/products/hub/.
 
-Caveat!
+**Caveat!**
 
 Scraping requires knowledge of the data structure of each website where data are taken from. Scraping will be more efficient than human copy-and-paste if the documents to be scraped are stored under the same website (so that knowledge of only one type of data structure is required); otherwise, **you may be better off by copying and pasting by hand, depending upon how much data you are downloading and from how many websites.**
 

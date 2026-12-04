@@ -12,7 +12,7 @@ Another option is to download default layers available online.
 
 ![](media/TIPS_NLP_QGIS_Shape_files/0001-04.png)
 
-## 2. Search for OpenLayers Plugins
+2. Search for OpenLayers Plugins
 
 ![](media/TIPS_NLP_QGIS_Shape_files/0001-06.png)
 

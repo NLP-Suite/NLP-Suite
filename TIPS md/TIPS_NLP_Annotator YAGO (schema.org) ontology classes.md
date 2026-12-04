@@ -1,20 +1,14 @@
 ---
-title: "8/16/2020"
+title: "YAGO (schema.org) ontology classes"
 ---
 
-Full Hierarchy - schema.org
+# schema.org full hierarchy
 
-# schema.org
-
-![](media/TIPS_NLP_Annotator_YAGO_schema_org_ontology_classes/0001-03.png)
-
-Home Schemas Documentation
-
-F u l l H i e r a r c h y
+Source: https://schema.org/docs/full.html (retrieved 16 August 2020).
 
 Schema.org is defined as two hierarchies: one for textual property values, and one for the things that they describe.
 
-This is the main schema.org hierarchy: a collection of types (or "classes"), each of which has one or more parent types. Although a type may have more than one super-type, here we show each type in one branch of the tree only. There is also a parallel hierarchy for data types.
+This is the main schema.org hierarchy: a collection of types (or “classes”), each of which has one or more parent types. Although a type may have more than one super-type, here we show each type in one branch of the tree only. There is also a parallel hierarchy for data types. A class marked + also appears under another parent.
 
 ## Thing
 
@@ -60,27 +54,19 @@ This is the main schema.org hierarchy: a collection of types (or "classes"), eac
 
    - InstallAction
 
-https://schema.org/docs/full.html
+   - ListenAction
 
-1/33
+   - ReadAction
 
-8/16/2020
+   - UseAction
 
-Full Hierarchy - schema.org
+      - WearAction
 
-## ListenAction
+   - ViewAction
 
-- ReadAction
+   - WatchAction
 
-- UseAction
-
-   - WearAction
-
-- ViewAction
-
-- WatchAction
-
-## ControlAction
+- ControlAction
 
    - ActivateAction
 
@@ -120,7 +106,11 @@ Full Hierarchy - schema.org
 
       - AskAction
 
-      - CheckInAction CheckOutAction CommentAction
+      - CheckInAction
+
+      - CheckOutAction
+
+      - CommentAction
 
       - InformAction
 
@@ -141,14 +131,6 @@ Full Hierarchy - schema.org
    - LeaveAction
 
    - MarryAction
-
-https://schema.org/docs/full.html
-
-2/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
 
    - RegisterAction
 
@@ -188,7 +170,7 @@ Full Hierarchy - schema.org
 
       - ScheduleAction
 
-## PlayAction
+- PlayAction
 
    - ExerciseAction
 
@@ -228,14 +210,6 @@ Full Hierarchy - schema.org
 
    - MoneyTransfer
 
-https://schema.org/docs/full.html
-
-3/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
 - ReceiveAction
 
 - ReturnAction
@@ -244,21 +218,21 @@ Full Hierarchy - schema.org
 
 - TakeAction
 
-## UpdateAction
+- UpdateAction
 
-## AddAction
+   - AddAction
 
-InsertAction
+      - InsertAction
 
-            - AppendAction
+         - AppendAction
 
-            - PrependAction
+         - PrependAction
 
-      - DeleteAction
+   - DeleteAction
 
-      - ReplaceAction
+   - ReplaceAction
 
-- CreativeWork
+## CreativeWork
 
    - ArchiveComponent
 
@@ -292,17 +266,17 @@ InsertAction
 
          - BlogPosting
 
-LiveBlogPosting
+            - LiveBlogPosting
 
-   - DiscussionForumPosting
+         - DiscussionForumPosting
 
-- TechArticle
+      - TechArticle
 
-APIReference
+         - APIReference
 
-Atlas
+- Atlas
 
-Blog
+- Blog
 
 - Book
 
@@ -310,31 +284,25 @@ Blog
 
 - Chapter
 
-Claim Clip
+- Claim
 
-https://schema.org/docs/full.html
+- Clip
 
-4/33
+   - MovieClip
 
-8/16/2020
+   - RadioClip
 
-Full Hierarchy - schema.org
-
-- MovieClip
-
-RadioClip
-
-TVClip
+   - TVClip
 
    - VideoGameClip
 
 - Collection
 
-ProductCollection
+   - ProductCollection
 
-## ComicStory
+- ComicStory
 
-ComicCoverArt
+   - ComicCoverArt
 
 - Comment
 
@@ -398,21 +366,13 @@ ComicCoverArt
 
    - TextDigitalDocument
 
-https://schema.org/docs/full.html
-
-5/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
 - Drawing
 
-EducationalOccupationalCredential
+- EducationalOccupationalCredential
 
 - Episode
 
-PodcastEpisode
+   - PodcastEpisode
 
    - RadioEpisode
 
@@ -420,9 +380,9 @@ PodcastEpisode
 
 - ExercisePlan
 
-## Game
+- Game
 
-## VideoGame
+   - VideoGame
 
 - Guide
 
@@ -446,7 +406,7 @@ PodcastEpisode
 
 - Legislation
 
-LegislationObject
+   - LegislationObject
 
 - Manuscript
 
@@ -480,17 +440,11 @@ LegislationObject
 
    - EmailMessage
 
-- Movie MusicComposition
+- Movie
 
-https://schema.org/docs/full.html
+- MusicComposition
 
-6/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
-## MusicPlaylist
+- MusicPlaylist
 
    - MusicAlbum
 
@@ -568,14 +522,6 @@ Full Hierarchy - schema.org
 
 - WebPage
 
-https://schema.org/docs/full.html
-
-7/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
 - AboutPage
 
 - CheckoutPage
@@ -604,21 +550,21 @@ Full Hierarchy - schema.org
 
 - SearchResultsPage
 
-## WebPageElement
+- WebPageElement
 
-- SiteNavigationElement
+   - SiteNavigationElement
 
-- Table
+   - Table
 
-- WPAdBlock
+   - WPAdBlock
 
-- WPFooter
+   - WPFooter
 
-- WPHeader
+   - WPHeader
 
-- WPSideBar
+   - WPSideBar
 
-## WebSite
+- WebSite
 
 ## Event
 
@@ -654,29 +600,21 @@ Full Hierarchy - schema.org
 
    - BroadcastEvent
 
-https://schema.org/docs/full.html
+   - OnDemandEvent
 
-8/33
+- SaleEvent
 
-8/16/2020
+- ScreeningEvent
 
-Full Hierarchy - schema.org
+- SocialEvent
 
-## OnDemandEvent
+- SportsEvent
 
-   - SaleEvent
+- TheaterEvent
 
-   - ScreeningEvent
+- VisualArtsEvent
 
-   - SocialEvent
-
-   - SportsEvent
-
-   - TheaterEvent
-
-   - VisualArtsEvent
-
-- Intangible
+## Intangible
 
    - ActionAccessSpecification
 
@@ -738,21 +676,13 @@ Full Hierarchy - schema.org
 
    - Enumeration
 
-BoardingPolicyType
+- BoardingPolicyType
 
-https://schema.org/docs/full.html
+   - GroupBoardingPolicy
 
-9/33
+   - ZoneBoardingPolicy
 
-8/16/2020
-
-Full Hierarchy - schema.org
-
-GroupBoardingPolicy
-
-- ZoneBoardingPolicy
-
-## BookFormatType
+- BookFormatType
 
    - AudiobookFormat
 
@@ -782,7 +712,7 @@ GroupBoardingPolicy
 
    - TollFree
 
-## DayOfWeek
+- DayOfWeek
 
    - Friday
 
@@ -818,31 +748,35 @@ GroupBoardingPolicy
 
 - EventAttendanceModeEnumeration
 
-   - MixedEventAttendanceMode OfflineEventAttendanceMode OnlineEventAttendanceMode
+   - MixedEventAttendanceMode
+
+   - OfflineEventAttendanceMode
+
+   - OnlineEventAttendanceMode
 
 - GamePlayMode
 
-https://schema.org/docs/full.html
+   - CoOp
 
-10/33
+   - MultiPlayer
 
-8/16/2020
+   - SinglePlayer
 
-Full Hierarchy - schema.org
+- GenderType
 
-CoOp
+   - Female
 
-- MultiPlayer SinglePlayer
+   - Male
 
-GenderType
-
-Female Male
-
-GovernmentBenefitsType
+- GovernmentBenefitsType
 
    - BasicIncome
 
-   - BusinessSupport DisabilitySupport HealthCare
+   - BusinessSupport
+
+   - DisabilitySupport
+
+   - HealthCare
 
    - OneTimePayments
 
@@ -870,25 +804,35 @@ GovernmentBenefitsType
 
    - OverviewHealthAspect
 
-   - PatientExperienceHealthAspect PreventionHealthAspect
+   - PatientExperienceHealthAspect
+
+   - PreventionHealthAspect
 
    - PrognosisHealthAspect
 
    - RelatedTopicsHealthAspect
 
-   - RisksOrComplicationsHealthAspect ScreeningHealthAspect SeeDoctorHealthAspect SelfCareHealthAspect SideEffectsHealthAspect StagesHealthAspect SymptomsHealthAspect TreatmentsHealthAspect
+   - RisksOrComplicationsHealthAspect
 
-   - TypesHealthAspect UsageOrScheduleHealthAspect
+   - ScreeningHealthAspect
 
-ItemAvailability
+   - SeeDoctorHealthAspect
 
-https://schema.org/docs/full.html
+   - SelfCareHealthAspect
 
-11/33
+   - SideEffectsHealthAspect
 
-8/16/2020
+   - StagesHealthAspect
 
-Full Hierarchy - schema.org
+   - SymptomsHealthAspect
+
+   - TreatmentsHealthAspect
+
+   - TypesHealthAspect
+
+   - UsageOrScheduleHealthAspect
+
+- ItemAvailability
 
    - Discontinued
 
@@ -956,29 +900,35 @@ Full Hierarchy - schema.org
 
       - FDAcategoryA
 
-      - FDAcategoryB FDAcategoryC FDAcategoryD
+      - FDAcategoryB
 
-   - FDAcategoryX FDAnotEvaluated
+      - FDAcategoryC
+
+      - FDAcategoryD
+
+      - FDAcategoryX
+
+      - FDAnotEvaluated
 
    - DrugPrescriptionStatus
 
-https://schema.org/docs/full.html
+      - OTC
 
-12/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
-OTC
-
-   - PrescriptionOnly
+      - PrescriptionOnly
 
 - InfectiousAgentClass
 
    - Bacteria
 
-   - Fungus MulticellularParasite Prion Protozoa Virus
+   - Fungus
+
+   - MulticellularParasite
+
+   - Prion
+
+   - Protozoa
+
+   - Virus
 
 - MedicalAudienceType
 
@@ -996,7 +946,9 @@ OTC
 
    - EvidenceLevelA
 
-   - EvidenceLevelB EvidenceLevelC
+   - EvidenceLevelB
+
+   - EvidenceLevelC
 
 - MedicalImagingTechnique
 
@@ -1018,7 +970,9 @@ OTC
 
    - CohortStudy
 
-   - CrossSectional Longitudinal
+   - CrossSectional
+
+   - Longitudinal
 
    - Observational
 
@@ -1036,57 +990,93 @@ OTC
 
    - Cardiovascular
 
-https://schema.org/docs/full.html
+   - CommunityHealth
 
-13/33
+   - Dentistry
 
-8/16/2020
+   - Dermatology
 
-Full Hierarchy - schema.org
+   - DietNutrition
 
-- CommunityHealth Dentistry Dermatology DietNutrition Emergency
+   - Emergency
 
-- Endocrine
+   - Endocrine
 
-- Gastroenterologic
+   - Gastroenterologic
 
-- Genetic
+   - Genetic
 
-- Geriatric
+   - Geriatric
 
-- Gynecologic
+   - Gynecologic
 
-- Hematologic
+   - Hematologic
 
-- Infectious
+   - Infectious
 
-- LaboratoryScience Midwifery
+   - LaboratoryScience
 
-- Musculoskeletal Neurologic
+   - Midwifery
 
-- Nursing Obstetric Oncologic Optometric Otolaryngologic Pathology Pediatric
+   - Musculoskeletal
 
-- PharmacySpecialty Physiotherapy PlasticSurgery Podiatric PrimaryCare Psychiatric PublicHealth Pulmonary Radiography + Renal
+   - Neurologic
 
-- RespiratoryTherapy
+   - Nursing
 
-- Rheumatologic SpeechPathology Surgical Toxicologic Urologic
+   - Obstetric
 
-https://schema.org/docs/full.html
+   - Oncologic
 
-14/33
+   - Optometric
 
-8/16/2020
+   - Otolaryngologic
 
-Full Hierarchy - schema.org
+   - Pathology
 
-## MedicalStudyStatus
+   - Pediatric
+
+   - PharmacySpecialty
+
+   - Physiotherapy
+
+   - PlasticSurgery
+
+   - Podiatric
+
+   - PrimaryCare
+
+   - Psychiatric
+
+   - PublicHealth
+
+   - Pulmonary
+
+   - Radiography +
+
+   - Renal
+
+   - RespiratoryTherapy
+
+   - Rheumatologic
+
+   - SpeechPathology
+
+   - Surgical
+
+   - Toxicologic
+
+   - Urologic
+
+- MedicalStudyStatus
 
    - ActiveNotRecruiting
 
    - Completed
 
-   - EnrollingByInvitation NotYetRecruiting
+   - EnrollingByInvitation
+
+   - NotYetRecruiting
 
    - Recruiting
 
@@ -1116,7 +1106,9 @@ Full Hierarchy - schema.org
 
    - SingleBlindedTrial
 
-   - SingleCenterTrial TripleBlindedTrial
+   - SingleCenterTrial
+
+   - TripleBlindedTrial
 
 - MedicineSystem
 
@@ -1152,19 +1144,17 @@ Full Hierarchy - schema.org
 
    - MusculoskeletalExam
 
-Neck
+   - Neck
 
-https://schema.org/docs/full.html
+   - Neuro
 
-15/33
+   - Nose
 
-8/16/2020
+   - Skin
 
-Full Hierarchy - schema.org
+   - Throat
 
-Neuro Nose Skin Throat
-
-MerchantReturnEnumeration
+- MerchantReturnEnumeration
 
    - MerchantReturnFiniteReturnWindow
 
@@ -1224,7 +1214,9 @@ MerchantReturnEnumeration
 
    - NLNonprofitType
 
-      - NonprofitANBI NonprofitSBBI
+      - NonprofitANBI
+
+      - NonprofitSBBI
 
    - UKNonprofitType
 
@@ -1232,33 +1224,85 @@ MerchantReturnEnumeration
 
       - LimitedByGuaranteeCharity
 
-https://schema.org/docs/full.html
+      - UKTrust
 
-16/33
+      - UnincorporatedAssociationCharity
 
-8/16/2020
+   - USNonprofitType
 
-Full Hierarchy - schema.org
+      - Nonprofit501a
 
-UKTrust
+      - Nonprofit501c1
 
-UnincorporatedAssociationCharity
+      - Nonprofit501c10
 
-USNonprofitType
+      - Nonprofit501c11
 
-- Nonprofit501a Nonprofit501c1
+      - Nonprofit501c12
 
-- Nonprofit501c10 Nonprofit501c11 Nonprofit501c12 Nonprofit501c13 Nonprofit501c14 Nonprofit501c15 Nonprofit501c16 Nonprofit501c17 Nonprofit501c18 Nonprofit501c19 Nonprofit501c2 Nonprofit501c20 Nonprofit501c21 Nonprofit501c22 Nonprofit501c23 Nonprofit501c24 Nonprofit501c25 Nonprofit501c26 Nonprofit501c27 Nonprofit501c28 Nonprofit501c3 Nonprofit501c4 Nonprofit501c5 Nonprofit501c6 Nonprofit501c7 Nonprofit501c8 Nonprofit501c9 Nonprofit501d Nonprofit501e Nonprofit501f Nonprofit501k Nonprofit501n Nonprofit501q Nonprofit527
+      - Nonprofit501c13
 
-https://schema.org/docs/full.html
+      - Nonprofit501c14
 
-17/33
+      - Nonprofit501c15
 
-8/16/2020
+      - Nonprofit501c16
 
-Full Hierarchy - schema.org
+      - Nonprofit501c17
 
-## OfferItemCondition
+      - Nonprofit501c18
+
+      - Nonprofit501c19
+
+      - Nonprofit501c2
+
+      - Nonprofit501c20
+
+      - Nonprofit501c21
+
+      - Nonprofit501c22
+
+      - Nonprofit501c23
+
+      - Nonprofit501c24
+
+      - Nonprofit501c25
+
+      - Nonprofit501c26
+
+      - Nonprofit501c27
+
+      - Nonprofit501c28
+
+      - Nonprofit501c3
+
+      - Nonprofit501c4
+
+      - Nonprofit501c5
+
+      - Nonprofit501c6
+
+      - Nonprofit501c7
+
+      - Nonprofit501c8
+
+      - Nonprofit501c9
+
+      - Nonprofit501d
+
+      - Nonprofit501e
+
+      - Nonprofit501f
+
+      - Nonprofit501k
+
+      - Nonprofit501n
+
+      - Nonprofit501q
+
+      - Nonprofit527
+
+- OfferItemCondition
 
    - DamagedCondition
 
@@ -1300,11 +1344,15 @@ Full Hierarchy - schema.org
 
       - FourWheelDriveConfiguration
 
-      - FrontWheelDriveConfiguration RearWheelDriveConfiguration
+      - FrontWheelDriveConfiguration
+
+      - RearWheelDriveConfiguration
 
    - SteeringPositionValue
 
-      - LeftHandDriving RightHandDriving
+      - LeftHandDriving
+
+      - RightHandDriving
 
 - RefundTypeEnumeration
 
@@ -1332,15 +1380,7 @@ Full Hierarchy - schema.org
 
    - LowLactoseDiet
 
-https://schema.org/docs/full.html
-
-18/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
-## LowSaltDiet
+   - LowSaltDiet
 
    - VeganDiet
 
@@ -1382,11 +1422,19 @@ Full Hierarchy - schema.org
 
       - EventCancelled
 
-      - EventMovedOnline EventPostponed EventRescheduled EventScheduled
+      - EventMovedOnline
+
+      - EventPostponed
+
+      - EventRescheduled
+
+      - EventScheduled
 
    - GameServerStatus
 
-      - OfflinePermanently OfflineTemporarily
+      - OfflinePermanently
+
+      - OfflineTemporarily
 
       - Online
 
@@ -1396,31 +1444,39 @@ Full Hierarchy - schema.org
 
       - InForce
 
-      - NotInForce PartiallyInForce
+      - NotInForce
+
+      - PartiallyInForce
 
    - OrderStatus
 
-      - OrderCancelled OrderDelivered
+      - OrderCancelled
+
+      - OrderDelivered
 
       - OrderInTransit
 
       - OrderPaymentDue
 
-https://schema.org/docs/full.html
+      - OrderPickupAvailable
 
-19/33
+      - OrderProblem
 
-8/16/2020
+      - OrderProcessing
 
-Full Hierarchy - schema.org
-
-      - OrderPickupAvailable OrderProblem OrderProcessing OrderReturned
+      - OrderReturned
 
       - PaymentStatusType
 
          - PaymentAutomaticallyApplied
 
-         - PaymentComplete PaymentDeclined PaymentDue PaymentPastDue
+         - PaymentComplete
+
+         - PaymentDeclined
+
+         - PaymentDue
+
+         - PaymentPastDue
 
       - ReservationStatusType
 
@@ -1480,15 +1536,7 @@ Full Hierarchy - schema.org
 
    - HowToSection +
 
-https://schema.org/docs/full.html
-
-20/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
-## HowToStep +
+   - HowToStep +
 
    - HowToTip +
 
@@ -1504,13 +1552,13 @@ Full Hierarchy - schema.org
 
 - Offer
 
-- AggregateOffer
+   - AggregateOffer
 
-- OfferForLease
+   - OfferForLease
 
-- OfferForPurchase
+   - OfferForPurchase
 
-## Order
+- Order
 
 - OrderItem
 
@@ -1566,65 +1614,73 @@ Full Hierarchy - schema.org
 
    - TrainReservation
 
-https://schema.org/docs/full.html
+- Role
 
-21/33
+   - LinkRole
 
-8/16/2020
+   - OrganizationRole
 
-Full Hierarchy - schema.org
+      - EmployeeRole
 
-Role
+   - PerformanceRole
 
-LinkRole
+- Schedule
 
-OrganizationRole
+- Seat
 
-EmployeeRole
+- Series
 
-PerformanceRole
+   - CreativeWorkSeries +
 
-Schedule
+   - EventSeries +
 
-Seat
+- Service
 
-Series
+   - BroadcastService
 
-CreativeWorkSeries +
+      - RadioBroadcastService
 
-EventSeries +
+   - CableOrSatelliteService
 
-Service
+   - FinancialProduct
 
-BroadcastService
+      - BankAccount
 
-- RadioBroadcastService
+         - DepositAccount
 
-CableOrSatelliteService
-
-- FinancialProduct
-
-   - BankAccount
-
-      - DepositAccount
-
-CurrencyConversionService
+      - CurrencyConversionService
 
       - InvestmentOrDeposit
 
-         - BrokerageAccount DepositAccount + InvestmentFund
+         - BrokerageAccount
 
-      - LoanOrCredit CreditCard + MortgageLoan
+         - DepositAccount +
 
-      - PaymentCard + PaymentService
+         - InvestmentFund
+
+      - LoanOrCredit
+
+         - CreditCard +
+
+         - MortgageLoan
+
+      - PaymentCard +
+
+      - PaymentService
 
    - FoodService
 
    - GovernmentService
 
-   - TaxiService WebAPI
+   - TaxiService
 
-- ServiceChannel SpeakableSpecification StatisticalPopulation
+   - WebAPI
+
+- ServiceChannel
+
+- SpeakableSpecification
+
+- StatisticalPopulation
 
 - StructuredValue
 
@@ -1636,15 +1692,7 @@ CurrencyConversionService
 
    - DefinedRegion
 
-https://schema.org/docs/full.html
-
-22/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
-
-DeliveryTimeSettings
+   - DeliveryTimeSettings
 
    - EngineSpecification
 
@@ -1674,7 +1722,11 @@ DeliveryTimeSettings
 
       - CompoundPriceSpecification
 
-      - DeliveryChargeSpecification PaymentChargeSpecification UnitPriceSpecification
+      - DeliveryChargeSpecification
+
+      - PaymentChargeSpecification
+
+      - UnitPriceSpecification
 
    - PropertyValue
 
@@ -1698,7 +1750,7 @@ DeliveryTimeSettings
 
 - Ticket
 
-Trip
+- Trip
 
    - BoatTrip
 
@@ -1712,19 +1764,11 @@ Trip
 
 - VirtualLocation
 
-MedicalEntity
+## MedicalEntity
 
-AnatomicalStructure
+- AnatomicalStructure
 
-Bone
-
-https://schema.org/docs/full.html
-
-23/33
-
-8/16/2020
-
-Full Hierarchy - schema.org
+   - Bone
 
    - BrainStructure
 
@@ -1802,81 +1846,73 @@ Full Hierarchy - schema.org
 
       - ReportedDoseSchedule
 
-DrugLegalStatus
+   - DrugLegalStatus
 
-https://schema.org/docs/full.html
+   - DrugStrength
 
-24/33
+   - MedicalCode +
 
-8/16/2020
+   - MedicalConditionStage
 
-Full Hierarchy - schema.org
+- MedicalProcedure
 
-      - DrugStrength
+   - DiagnosticProcedure
 
-      - MedicalCode +
+   - PalliativeProcedure
 
-      - MedicalConditionStage
+   - PhysicalExam +
 
-   - MedicalProcedure
+   - SurgicalProcedure
 
-      - DiagnosticProcedure
+   - TherapeuticProcedure
 
-      - PalliativeProcedure
+      - MedicalTherapy
 
-      - PhysicalExam +
+         - OccupationalTherapy
 
-      - SurgicalProcedure
+         - PalliativeProcedure +
 
-      - TherapeuticProcedure
+         - PhysicalTherapy
 
-         - MedicalTherapy
+         - RadiationTherapy
 
-            - OccupationalTherapy
+         - RespiratoryTherapy +
 
-            - PalliativeProcedure +
+      - PsychologicalTreatment
 
-            - PhysicalTherapy
+- MedicalRiskEstimator
 
-            - RadiationTherapy
+   - MedicalRiskCalculator
 
-            - RespiratoryTherapy +
+   - MedicalRiskScore
 
-         - PsychologicalTreatment
+- MedicalRiskFactor
 
-   - MedicalRiskEstimator
+- MedicalStudy
 
-      - MedicalRiskCalculator
+   - MedicalObservationalStudy
 
-      - MedicalRiskScore
+   - MedicalTrial
 
-   - MedicalRiskFactor
+- MedicalTest
 
-   - MedicalStudy
+   - BloodTest
 
-      - MedicalObservationalStudy
+   - ImagingTest
 
-      - MedicalTrial
+   - MedicalTestPanel
 
-   - MedicalTest
+   - PathologyTest
 
-      - BloodTest
+- Substance
 
-      - ImagingTest
+   - DietarySupplement
 
-      - MedicalTestPanel
+   - Drug
 
-      - PathologyTest
+- SuperficialAnatomy
 
-   - Substance
-
-      - DietarySupplement
-
-      - Drug
-
-   - SuperficialAnatomy
-
-- Organization
+## Organization
 
    - Airline
 
@@ -1890,21 +1926,13 @@ Full Hierarchy - schema.org
 
       - ElementarySchool
 
-https://schema.org/docs/full.html
+      - HighSchool
 
-25/33
+      - MiddleSchool
 
-8/16/2020
+      - Preschool
 
-Full Hierarchy - schema.org
-
-   - HighSchool
-
-   - MiddleSchool
-
-   - Preschool
-
-   - School
+      - School
 
 - FundingScheme
 
@@ -1972,59 +2000,53 @@ Full Hierarchy - schema.org
 
    - FinancialService
 
-      - AccountingService AutomatedTeller
+      - AccountingService
 
-https://schema.org/docs/full.html
+      - AutomatedTeller
 
-26/33
+      - BankOrCreditUnion
 
-8/16/2020
+      - InsuranceAgency
 
-Full Hierarchy - schema.org
+- FoodEstablishment
 
-## BankOrCreditUnion
+   - Bakery
 
-## InsuranceAgency
+   - BarOrPub
 
-## FoodEstablishment
+   - Brewery
 
-- Bakery
+   - CafeOrCoffeeShop
 
-- BarOrPub
+   - Distillery
 
-- Brewery
+   - FastFoodRestaurant
 
-- CafeOrCoffeeShop
+   - IceCreamShop
 
-- Distillery
+   - Restaurant
 
-- FastFoodRestaurant
+   - Winery
 
-- IceCreamShop
+- GovernmentOffice
 
-- Restaurant
+   - PostOffice
 
-- Winery
+- HealthAndBeautyBusiness
 
-## GovernmentOffice
+   - BeautySalon
 
-- PostOffice
+   - DaySpa
 
-## HealthAndBeautyBusiness
+   - HairSalon
 
-- BeautySalon
+   - HealthClub
 
-- DaySpa
+   - NailSalon
 
-- HairSalon
+   - TattooParlor
 
-- HealthClub
-
-- NailSalon
-
-- TattooParlor
-
-## HomeAndConstructionBusiness
+- HomeAndConstructionBusiness
 
    - Electrician
 
@@ -2056,23 +2078,17 @@ Full Hierarchy - schema.org
 
    - BedAndBreakfast
 
-   - Campground Hostel
+   - Campground
 
-https://schema.org/docs/full.html
+   - Hostel
 
-27/33
+   - Hotel
 
-8/16/2020
+   - Motel
 
-Full Hierarchy - schema.org
+   - Resort
 
-## Hotel
-
-- Motel
-
-Resort
-
-## MedicalBusiness
+- MedicalBusiness
 
    - CommunityHealth +
 
@@ -2128,7 +2144,9 @@ Resort
 
 - RadioStation
 
-- RealEstateAgent RecyclingCenter
+- RealEstateAgent
+
+- RecyclingCenter
 
 - SelfStorage
 
@@ -2142,113 +2160,103 @@ Resort
 
    - GolfCourse
 
-https://schema.org/docs/full.html
+   - HealthClub +
 
-28/33
+   - PublicSwimmingPool
 
-8/16/2020
+   - SkiResort
 
-Full Hierarchy - schema.org
+   - SportsClub
 
-HealthClub +
+   - StadiumOrArena
 
-- PublicSwimmingPool
+   - TennisComplex
 
-- SkiResort
+- Store
 
-- SportsClub
+   - AutoPartsStore +
 
-- StadiumOrArena TennisComplex
+   - BikeStore
 
-## Store
+   - BookStore
 
-- AutoPartsStore +
+   - ClothingStore
 
-- BikeStore
+   - ComputerStore
 
-- BookStore
+   - ConvenienceStore
 
-- ClothingStore
+   - DepartmentStore
 
-- ComputerStore
+   - ElectronicsStore
 
-- ConvenienceStore DepartmentStore
+   - Florist
 
-- ElectronicsStore
+   - FurnitureStore
 
-- Florist
+   - GardenStore
 
-- FurnitureStore
+   - GroceryStore
 
-- GardenStore
+   - HardwareStore
 
-- GroceryStore
+   - HobbyShop
 
-- HardwareStore
+   - HomeGoodsStore
 
-- HobbyShop
+   - JewelryStore
 
-- HomeGoodsStore
+   - LiquorStore
 
-- JewelryStore
+   - MensClothingStore
 
-- LiquorStore
+   - MobilePhoneStore
 
-- MensClothingStore
+   - MovieRentalStore
 
-- MobilePhoneStore
+   - MusicStore
 
-- MovieRentalStore
+   - OfficeEquipmentStore
 
-- MusicStore
+   - OutletStore
 
-- OfficeEquipmentStore
+   - PawnShop
 
-- OutletStore
+   - PetStore
 
-- PawnShop
+   - ShoeStore
 
-- PetStore
+   - SportingGoodsStore
 
-- ShoeStore
+   - TireShop
 
-- SportingGoodsStore
+   - ToyStore
 
-- TireShop
+   - WholesaleStore
 
-- ToyStore
+- TelevisionStation
 
-- WholesaleStore
+- TouristInformationCenter
 
-TelevisionStation TouristInformationCenter
+- TravelAgency
 
-https://schema.org/docs/full.html
+- MedicalOrganization
 
-29/33
+   - Dentist +
 
-8/16/2020
+   - DiagnosticLab
 
-Full Hierarchy - schema.org
+   - Hospital +
 
-## TravelAgency
+   - MedicalClinic +
 
-## MedicalOrganization
+   - Pharmacy +
 
-- Dentist +
+   - Physician +
 
-- DiagnosticLab
+   - VeterinaryCare
 
-- Hospital +
-
-- MedicalClinic +
-
-- Pharmacy +
-
-- Physician +
-
-- VeterinaryCare
-
-## NGO
+- NGO
 
 - NewsMediaOrganization
 
@@ -2260,7 +2268,7 @@ Full Hierarchy - schema.org
 
    - TheaterGroup
 
-## Project
+- Project
 
    - FundingAgency
 
@@ -2270,13 +2278,13 @@ Full Hierarchy - schema.org
 
    - SportsTeam
 
-## WorkersUnion
+- WorkersUnion
 
-Person
+## Person
 
 - Patient +
 
-Place
+## Place
 
 - Accommodation
 
@@ -2306,143 +2314,133 @@ Place
 
    - State
 
-CivicStructure
+- CivicStructure
 
-https://schema.org/docs/full.html
+   - Airport
 
-30/33
+   - Aquarium
 
-8/16/2020
+   - Beach
 
-Full Hierarchy - schema.org
+   - BoatTerminal
 
-- Airport Aquarium
+   - Bridge
 
-- Beach
+   - BusStation
 
-- BoatTerminal
+   - BusStop
 
-- Bridge
+   - Campground +
 
-- BusStation
+   - Cemetery
 
-- BusStop
+   - Crematorium
 
-- Campground +
+   - EducationalOrganization +
 
-- Cemetery
+   - EventVenue
 
-- Crematorium
+   - FireStation +
 
-- EducationalOrganization +
+   - GovernmentBuilding
 
-- EventVenue
+      - CityHall
 
-- FireStation +
+      - Courthouse
 
-- GovernmentBuilding
+      - DefenceEstablishment
 
-   - CityHall
+      - Embassy
 
-   - Courthouse
+      - LegislativeBuilding
 
-   - DefenceEstablishment
+   - Hospital +
 
-   - Embassy
+   - MovieTheater +
 
-   - LegislativeBuilding
+   - Museum
 
-- Hospital +
+   - MusicVenue
 
-- MovieTheater +
+   - Park
 
-- Museum
+   - ParkingFacility
 
-- MusicVenue
+   - PerformingArtsTheater
 
-- Park
+   - PlaceOfWorship
 
-- ParkingFacility
+      - BuddhistTemple
 
-- PerformingArtsTheater
+      - Church
 
-- PlaceOfWorship
+         - CatholicChurch
 
-   - BuddhistTemple
+      - HinduTemple
 
-   - Church
+      - Mosque
 
-      - CatholicChurch
+      - Synagogue
 
-   - HinduTemple
+   - Playground
 
-   - Mosque
+   - PoliceStation +
 
-   - Synagogue
+   - PublicToilet
 
-- Playground
+   - RVPark
 
-- PoliceStation +
+   - StadiumOrArena +
 
-- PublicToilet
+   - SubwayStation
 
-- RVPark
+   - TaxiStand
 
-- StadiumOrArena + SubwayStation
+   - TrainStation
 
-https://schema.org/docs/full.html
+   - Zoo
 
-31/33
+- Landform
 
-8/16/2020
+   - BodyOfWater
 
-Full Hierarchy - schema.org
+      - Canal
 
-      - TaxiStand TrainStation
+      - LakeBodyOfWater
 
-      - Zoo
+      - OceanBodyOfWater
 
-   - Landform
+      - Pond
 
-      - BodyOfWater
+      - Reservoir
 
-         - Canal
+      - RiverBodyOfWater
 
-         - LakeBodyOfWater
+      - SeaBodyOfWater
 
-         - OceanBodyOfWater
+      - Waterfall
 
-         - Pond
+   - Continent
 
-         - Reservoir
+   - Mountain
 
-         - RiverBodyOfWater
+   - Volcano
 
-         - SeaBodyOfWater
+- LandmarksOrHistoricalBuildings
 
-         - Waterfall
+- LocalBusiness +
 
-      - Continent
+- Residence
 
-      - Mountain
+   - ApartmentComplex
 
-      - Volcano
+   - GatedResidenceCommunity
 
-   - LandmarksOrHistoricalBuildings
+- TouristAttraction
 
-   - LocalBusiness +
+- TouristDestination
 
-   - Residence
-
-      - ApartmentComplex
-
-      - GatedResidenceCommunity
-
-   - TouristAttraction
-
-   - TouristDestination
-
-- Product
+## Product
 
    - IndividualProduct
 
@@ -2464,27 +2462,29 @@ Full Hierarchy - schema.org
 
       - MotorizedBicycle
 
-D a t a T y p e s
+## Data types
 
-## Boolean
+- Boolean
 
-https://schema.org/docs/full.html
+   - False
 
-32/33
+   - True
 
-8/16/2020
+- DataType
 
-Full Hierarchy - schema.org
+   - Boolean +
 
-False
+   - Date +
 
-True
+   - DateTime +
 
-DataType
+   - Number +
 
-- Boolean +
+   - Text +
 
-Date
+   - Time +
+
+- Date
 
 - DateTime
 
@@ -2492,32 +2492,16 @@ Date
 
    - Float
 
-Integer
+   - Integer
 
-Text
+- Text
 
-- CssSelectorType
+   - CssSelectorType
 
-- PronounceableText
+   - PronounceableText
 
-URL
+   - URL
 
-      - XPathType
+   - XPathType
 
-   - Time
-
-- Date +
-
-- DateTime +
-
-- Number +
-
-- Text +
-
-- Time +
-
-An experimental D3-compatible JSON version is also available.
-
-https://schema.org/docs/full.html
-
-33/33
+- Time

@@ -2,9 +2,7 @@
 title: "Stanford CoreNLP: Download, Install, and Run"
 ---
 
-Table of contents
-
-The NLP Suite relies on the freeware **Stanford CoreNLP** package for several of its NLP tasks (among others, parser, coreference, sentiment analysis). CoreNLP needs to be downloaded and installed. Since CoreNLP is a Java program, it also needs **Java**: the NLP Suite downloaded as a zip (Windows or Mac) includes it, so the "Java download" section below is only for running the NLP Suite from source code.
+The NLP Suite can use the freeware **Stanford CoreNLP** package for several of its NLP tasks (among others, parser, coreference, sentiment analysis), and some annotators (gender of nouns and pronouns, dialogue/quotes, normalized dates) run only with it. Stanza and spaCy, which need no download, can do most of the same tasks. To use CoreNLP, it needs to be downloaded and installed. Since CoreNLP is a Java program, it also needs **Java**: the NLP Suite downloaded as a zip (Windows or Mac) includes it, so the “Java download” section below is only for running the NLP Suite from source code.
 
 # Stanford CoreNLP download
 
@@ -14,7 +12,7 @@ You can download the latest release of the Java CoreNLP at
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_download_install_run/0001-07.png)
 
-Click the download link of the latest release. You will find a zip file in your Downloads folder; it takes several minutes to download, since it is very large.
+The screenshots show version 4.1.0; download whatever release is current. Click the download link of the latest release. You will find a zip file in your Downloads folder; it takes several minutes to download, since it is very large.
 
 # _Stanford CoreNLP installation_
 
@@ -22,18 +20,14 @@ Once download is complete, unzip CoreNLP.
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_download_install_run/0002-02.png)
 
-You can place the stanford-corenlp folder anywhere on your computer. Then tell the NLP Suite where it is: in the menu, open the Setup for external software and select the folder for Stanford CoreNLP.
+You can place the stanford-corenlp folder anywhere on your computer. Then tell the NLP Suite where it is: in the NLP Suite menu, in the Setup panel, click External software, choose Stanford CoreNLP in the Software INSTALL on your machine dropdown, and select the stanford-corenlp folder.
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_download_install_run/0002-04.png)
 
-_Warning_
-
-# On some machines, CoreNLP will not work unless the folder is placed INSIDE the NLP directory or even the src directory. But this is VERY unusual.
+**Warning.** On some machines, CoreNLP will not work unless the folder is placed inside the NLP Suite folder or even its src folder. This is very unusual.
 
 # Java download (from source code only)
 
-**Java** can be downloaded from <https://www.oracle.com/java/technologies/downloads/archive/>
+If you run the NLP Suite from source code, install **Java 17** from <https://adoptium.net/temurin/releases/?version=17> (no account needed): download the JDK installer for your machine (Mac/Windows) and run it.
 
-To download Java from the Oracle website, you will need to sign in in your Oracle account (you must create a FREE Oracle account if you do not have one).
-
-If Java is not installed on your machine, the NLP Suite will ask you if you want to install it, then open the Java download website. You will need to select the most current Java SE version then download the JDK suited for your machine (Mac/Windows) and finally run the downloaded executable.
+If Java cannot be started on your machine, the NLP Suite warns you when you run a tool that needs it (Stanford CoreNLP or MALLET).

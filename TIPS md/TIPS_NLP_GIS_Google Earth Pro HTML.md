@@ -2,17 +2,17 @@
 title: "HTML: Introductory Notes"
 ---
 
-HTML (**H**yper**T**ext **M**arkup **L**anguage) is the standard markup language used to create webpages, user interfaces, and so on. It can be used to insert images, define text structure, etc. In PC-ACE, you will most likely see it in the context of text formatting, particularly in GIS. We use HTML in formatting descriptions in Google Earth Pro.
+HTML (**H**yper**T**ext **M**arkup **L**anguage) is the standard markup language used to create webpages, user interfaces, and so on. It can be used to insert images, define text structure, etc. In the NLP Suite, you will most likely see it in the GIS tools, which use HTML to format the descriptions of places in Google Earth Pro.
 
-The following are common text-formatting tags you may use in creating description. To use these tags, simply put the tags around the text you wish to format (replace the word “text” with the text that you want to change).
+The following are common text-formatting tags you may use in creating descriptions. To use these tags, simply put the tags around the text you wish to format (replace the word “text” with the text that you want to change).
 
 `<b>text</b>` - **bold**
 
 `<i>text</i>` - *italics*
 
-`<u>text</u>` - underline
+`<u>text</u>` - underline (a line under the text)
 
-` ` - line break (i.e. single space), inserted at the point where ` ` is placed. For example, `line break` is equivalent to:
+`<br>` - line break (i.e. single space), inserted at the point where `<br>` is placed. For example, `line<br>break` is equivalent to:
 
 line\
 break
@@ -23,8 +23,8 @@ line
 
 break
 
-`<a href=“http://www.example.com”>text</a>` - hyperlink (link URL in the quotes in the first bracket, link text between brackets)
+`<a href="http://www.example.com">text</a>` - hyperlink (link URL in the quotes in the first bracket, link text between brackets)
 
-For example, `<a href=“http://www.pc-ace.com”>PC-ACE</a>` gives the following result: [PC-ACE](http://www.pc-ace.com)
+For example, `<a href="http://www.pc-ace.com">PC-ACE</a>` gives the following result: [PC-ACE](http://www.pc-ace.com)
 
-In the DESCRIPTION section, choosing bold, italic, and a color will automatically insert the corresponding tags (as described above) around your field names/field values for you.
+In the Google Earth GUI, each place’s description lists its location, date, document and sentence, with each field name in bold italic. The Bold and Italic options of the DESCRIPTION section, like the ICON, NAME and Color options, are not applied yet (#1603).

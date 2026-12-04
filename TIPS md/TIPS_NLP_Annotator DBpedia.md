@@ -16,19 +16,19 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 
 ## The DBpedia annotator GUI
 
-The NLP Suite provides a convenient GUI to annotate a text via DBpedia entries.
+The NLP Suite’s Knowledge graphs GUI annotates a text via DBpedia entries: select DBpedia in the “Knowledge bases (Knowledge graphs)” menu, set the “DBpedia confidence level” (0.5 by default) and pick one or more ontology classes.
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0002-02.png)
 
 ## DBpedia demo
 
-DBpedia offers an online demo at https://www.dbpedia-spotlight.org/demo/. You can use the website to test any texts that you may wish. Just replace the demo text (“First documented in the 13th century, Berlin was the capital of the Kingdom of Prussia…”) with our text, select the DBpedia ontology class you wish to use then click Annotate to see the results.
+DBpedia offers an online demo at https://www.dbpedia-spotlight.org/demo/. You can use the website to test any texts that you may wish. Just replace the demo text (“First documented in the 13th century, Berlin was the capital of the Kingdom of Prussia…”) with your text, select the DBpedia ontology class you wish to use then click Annotate to see the results.
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0003-00.png)
 
 ## Confidence level & n-best candidates: What are they?
 
-The DBpedia Spotlight demo offers 2 parameters: **confidence** and **n-best candidates** . What are they?
+The DBpedia Spotlight demo offers 2 parameters: **confidence** and **n-best candidates**. What are they?
 
 ## _Confidence_
 
@@ -40,9 +40,7 @@ If an item in your text can be found in more than one ontology class (e.g., Berl
 
 ## _Spotlight is VERY spotty…_
 
-**Don’t be surprised if you run the DBpedia Spotlight demo and you get nothing in return even when using their demo text and selecting all annotations with confidence value 0**
-
-## and n-best candidates ticked. That is unfortunately a common problem with DBpedia regardless of the browser you use.
+**Don’t be surprised if you run the DBpedia Spotlight demo and you get nothing in return even when using their demo text and selecting all annotations with confidence value 0 and n-best candidates ticked.** That is unfortunately a common problem with DBpedia regardless of the browser you use.
 
 ## The output html annotated file
 
@@ -64,11 +62,11 @@ In the last sentence of Faulkner’s _Dry September_ “The dark world seemed to
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0005-02.png)
 
-**�otice how ‘Moon’ is capitalized in the DBpedia database under the Entity of Type planet. If you capitalize moon it will be annotated.**
+**Notice how ‘Moon’ is capitalized in the DBpedia database under the Entity of Type planet. If you capitalize moon it will be annotated.**
 
 ## _Forbidden/Permission denied: Why do I get this?_
 
-If your output file only contains the following message, don’t worry. The DBpedia server was having a bad moment. This happens to the best of us, including DBpedia. Don’t get discouraed. Simply repeat your query.
+If your output file only contains the following message, don’t worry. The DBpedia server was having a bad moment. This happens to the best of us, including DBpedia. Don’t get discouraged. Simply repeat your query.
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0006-00.png)
 
@@ -78,6 +76,8 @@ You can recognize a file that has been annotated via DBpedia by a specific tag:
 
 NLP_DBpedia_annotated_Faulkner_Dry September.html
 
-**Further readings: More TIPS files**
+## Further reading: more TIPS files
 
-TIPS_NLP_Annotator.pdf TIPS_NLP_Annotator dictionary.pdf TIPS_NLP_Annotator extractor.pdf
+- TIPS_NLP_Annotator.pdf
+- TIPS_NLP_Annotator dictionary.pdf
+- TIPS_NLP_Annotator extractor.pdf

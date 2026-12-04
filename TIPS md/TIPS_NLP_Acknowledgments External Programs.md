@@ -4,17 +4,31 @@ title: "Acknowledgments External Programs"
 
 # Acknowledgments on External NLP Tools
 
-Stanford CoreNLP Website: http://stanfordnlp.github.io/CoreNLP/
+## Stanza
 
-## CoreNLP Pipeline:
+Website: https://stanfordnlp.github.io/stanza/
+
+Peng Qi, Yuhao Zhang, Yuhui Zhang, Jason Bolton and Christopher D. Manning. 2020. Stanza: A Python Natural Language Processing Toolkit for Many Human Languages. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations.
+
+## spaCy
+
+Website: https://spacy.io
+
+Matthew Honnibal, Ines Montani, Sofie Van Landeghem and Adriane Boyd. 2020. spaCy: Industrial-strength Natural Language Processing in Python. https://doi.org/10.5281/zenodo.1212303
+
+## Stanford CoreNLP
+
+Website: https://stanfordnlp.github.io/CoreNLP/
+
+### CoreNLP pipeline
 
 Manning, Christopher D., Mihai Surdeanu, John Bauer, Jenny Finkel, Steven J. Bethard, and David McClosky. 2014. The Stanford CoreNLP Natural Language Processing Toolkit In Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics: System Demonstrations, pp. 55-60.
 
-## Dependency parser:
+### Dependency parser
 
 Danqi Chen and Christopher D Manning. 2014. A Fast and Accurate Dependency Parser using Neural Networks. Proceedings of EMNLP 2014
 
-## Dependencies representation:
+### Dependencies representation
 
 Joakim Nivre, Marie-Catherine de Marneffe, Filip Ginter, Yoav Goldberg, Jan Hajič, Christopher D. Manning, Ryan McDonald, Slav Petrov, Sampo Pyysalo, Natalia Silveira, Reut Tsarfaty, and Daniel Zeman. 2016. Universal Dependencies v1: A Multilingual Treebank Collection. In LREC 2016.
 
@@ -26,43 +40,37 @@ Sebastian Schuster and Christopher D. Manning. 2016. Enhanced English Universal 
 
 Marie-Catherine de Marneffe, Bill MacCartney and Christopher D. Manning. 2006. Generating Typed Dependency Parses from Phrase Structure Parses. In LREC 2006.
 
-## German parser:
+### German parser
 
 Anna Rafferty and Christopher D. Manning. 2008. Parsing Three German Treebanks: Lexicalized and Unlexicalized Baselines. In ACL Workshop on Parsing German.
 
-## Chinese Parser:
+### Chinese parser
 
 Roger Levy and Christopher D. Manning. 2003. Is it harder to parse Chinese, or the Chinese Treebank? ACL 2003, pp. 439-446.
 
-## Chinese Stanford Dependencies:
+### Chinese Stanford Dependencies
 
 Pi-Chuan Chang, Huihsin Tseng, Dan Jurafsky, and Christopher D. Manning. 2009. Discriminative Reordering with Chinese Grammatical Relations Features. In Proceedings of the Third Workshop on Syntax and Structure in Statistical Translation.
 
-## French parser:
+### French parser
 
-Spence Green, Marie-Catherine de Marneffe, John Bauer, and Christopher D. Manning. 2010. Multiword Expression Identification with Tree Substitution Grammars: A Parsing tour de force with French.. In EMNLP 2011.
+Spence Green, Marie-Catherine de Marneffe, John Bauer, and Christopher D. Manning. 2011. Multiword Expression Identification with Tree Substitution Grammars: A Parsing tour de force with French. In EMNLP 2011.
 
-## Sentiment Analysis:
+### Sentiment analysis
 
-Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher Manning, Andrew Ng and Christopher Potts. Recursive Deep Models for Semantic Compositionality Over a Sentiment
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher Manning, Andrew Ng and Christopher Potts. 2013. Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank. In Conference on Empirical Methods in Natural Language Processing (EMNLP 2013).
 
-Treebank Conference on Empirical Methods in Natural Language Processing (EMNLP 2013)
-
-POS Tagging:
+### POS tagging
 
 Kristina Toutanova and Christopher D. Manning. 2000. Enriching the Knowledge Sources Used in a Maximum Entropy Part-of-Speech Tagger. In Proceedings of the Joint SIGDAT Conference on Empirical Methods in Natural Language Processing and Very Large Corpora (EMNLP/VLC-2000), pp. 63-70.
 
-Kristina Toutanova, Dan Klein, Christopher Manning, and Yoram Singer. 2003. Feature-Rich Partof-Speech Tagging with a Cyclic Dependency Network. In Proceedings of HLT-NAACL 2003, pp. 252-259.
+Kristina Toutanova, Dan Klein, Christopher Manning, and Yoram Singer. 2003. Feature-Rich Part-of-Speech Tagging with a Cyclic Dependency Network. In Proceedings of HLT-NAACL 2003, pp. 252-259.
 
-## Named Entity Recognition:
+### Named Entity Recognition
 
-Jenny Rose Finkel, Trond Grenager, and Christopher Manning. 2005. Incorporating Non-local Information into Information Extraction Systems by Gibbs Sampling. Proceedings of the 43nd Annual Meeting of the Association for Computational Linguistics (ACL 2005), pp. 363-370. http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf
+Jenny Rose Finkel, Trond Grenager, and Christopher Manning. 2005. Incorporating Non-local Information into Information Extraction Systems by Gibbs Sampling. Proceedings of the 43rd Annual Meeting of the Association for Computational Linguistics (ACL 2005), pp. 363-370. http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf
 
-CSV utility library OpenCSV: http://opencsv.sourceforge.net
-
-Apache Lucene Website: https://lucene.apache.org
-
-WordNet
+## WordNet
 
 Website: https://wordnet.princeton.edu/wordnet/
 
@@ -70,15 +78,11 @@ George A. Miller (1995). WordNet: A Lexical Database for English. Communications
 
 Christiane Fellbaum (1998, ed.) WordNet: An Electronic Lexical Database. Cambridge, MA: MIT Press.
 
-FrameNet
+## FrameNet
 
-Website: https://framenet.icsi.berkeley.edu/fndrupal/ The Berkeley FrameNet Project: Authors:
+Website: https://framenet.icsi.berkeley.edu/fndrupal/
 
-• Collin F. Baker
-
-• Charles J. Fillmore
-
-• John B. Lowe CiteWeb id: 19980000533 CiteWeb score: 2047 DOI: 10.3115/980845.980860
+Baker, Collin F., Charles J. Fillmore, and John B. Lowe. 1998. The Berkeley FrameNet Project. In COLING-ACL 1998. DOI: 10.3115/980845.980860
 
 ## Gephi
 
@@ -86,20 +90,18 @@ Website: https://gephi.org
 
 Bastian M., Heymann S., Jacomy M. (2009). Gephi: an open source software for exploring and manipulating networks. International AAAI Conference on Weblogs and Social Media.
 
-JGraph
+## CLAS
 
-JGraph— A Java Based System for Drawing Graphs and Running Graph Algorithms (inbook)
+Computerized Linguistic Analysis System (CLAS). Website: http://rxinformatics.umn.edu/clas.html. Copyright 2010 University of Minnesota. All rights reserved.
 
-Publisher Springer Berlin Heidelberg Year 2002 Editor Mutzel, Petra and Jünger, Michael and Leipert, Sebastian Author Bagga, Jay and Heinz, Adrian Type 10.1007/3-540-45848-4_45 Address Berlin, Heidelberg %@ 978-3-540-45848-7 Pages 459-460 Booktitle Graph Drawing: 9th International Symposium, GD 2001 Vienna, Austria, September 23– 26, 2001 Revised Papers Caption Bagga2002 Date 2002 Date-Added 2016-11-07 15:52:27 +0000 Date-Modified 2016-11-07 15:52:27 +0000 Url http://dx.doi.org/10.1007/3-540-45848-4_45 Local Files Remote URLs http://dx.doi.org/10.1007/3-540-45848-4_45 Computerized Linguistic Analysis System (CLAS) Website: http://rxinformatics.umn.edu/clas.html Copyright 2010 University of Minnesota All rights reserved.
-
-MALLET
+## MALLET
 
 Website: http://mallet.cs.umass.edu/index.php
 
-McCallum, Andrew Kachites.  "MALLET: A Machine Learning for Language Toolkit." http://mallet.cs.umass.edu. 2002.
+McCallum, Andrew Kachites. 2002. “MALLET: A Machine Learning for Language Toolkit.” http://mallet.cs.umass.edu.
 
-Word2Vec (Deeplearning4j) Website: https://deeplearning4j.org/index.html Deeplearning4j Development Team. Deeplearning4j: Open-source distributed deep learning for the JVM, Apache Software Foundation License 2.0. http://deeplearning4j.org
+## Gensim (Word2Vec)
 
-## DependenSee
+Website: https://radimrehurek.com/gensim/
 
-Website: http://chaoticity.com/dependensee-a-dependency-parse-visualisation-tool/
+Řehůřek, Radim, and Petr Sojka. 2010. Software Framework for Topic Modelling with Large Corpora. In Proceedings of the LREC 2010 Workshop on New Challenges for NLP Frameworks, pp. 45–50.

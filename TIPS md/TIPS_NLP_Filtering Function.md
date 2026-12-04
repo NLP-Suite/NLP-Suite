@@ -4,7 +4,7 @@ title: "Filtering Function"
 
 # Filtering Data
 
-This function allows you to filter rows in a table, you can do this by:
+This TIPS describes the filtering function of PC-ACE. In PC-ACE you can filter rows in a table in three ways:
 
 1. Select a lower and higher threshold for your data (numeric fields only)
 
@@ -14,7 +14,7 @@ This function allows you to filter rows in a table, you can do this by:
 
 ## Filtering by numeric threshold
 
-You can select a numeric field and choose a lower or an higher threshold for the data. The rows where the value in that field is below the lower or above the higher threshold will be removed from the table via an SQL query.
+You can select a numeric field and choose a lower or a higher threshold for the data. The rows where the value in that field is below the lower or above the higher threshold will be removed from the table via an SQL query.
 
 ## Filtering by values
 
@@ -24,77 +24,12 @@ To filter the rows in the table according to a value in one of the fields you wi
 
 PC-ACE can recognize a list of stop words. Stop words are in information retrieval, a set of words that do not bring a lot of information and therefore can be removed. PC-ACE recognizes the following words as stop words:
 
-|"a"|"anyway"|"eight"|"get"|
-|---|---|---|---|
-|"about"|"anywhere"|"either"|"he"|
-|"above"|"are"|"eleven"|"hence"|
-|"across"|"around"|"else"|"her"|
-|"after"|"as"|"elsewhere"|"here"|
-|"afterwards"|"at"|"empty"|"hereafter"|
-|"again"|"back"|"enough"|"hereby"|
-|"against"|"because"|"etc"|"herein"|
-|"all"|"before"|"even"|"hereupon"|
-|"almost"|"beforehand"|"ever"|"hers"|
-|"alone"|"behind"|"every"|"herself"|
-|"along"|"below"|"everything"|"him"|
-|"already"|"beside"|"everywhere"|"himself"|
-|"also"|"besides"|"except"|"his"|
-|"although"|"between"|"fifteen"|"how"|
-|"always"|"beyond"|"fifty"|"however"|
-|"among"|"both"|"first"|"hundred"|
-|"amongst"|"bottom"|"five"|"i"|
-|"amoungst"|"but"|"for"|"ie"|
-|"amount"|"by"|"former"|"if"|
-|"an"|"co"|"formerly"|"in"|
-|"and"|"con"|"forty"|"inc"|
-|"another"|"de"|"four"|"indeed"|
-|"any"|"down"|"from"|"into"|
-|"anyhow"|"during"|"front"|"it"|
-|"anyone"|"each"|"full"|"last"|
-|"anything"|"eg"|"further"|"latter"|
-|"latterly"|"other"|"them"|"us"|
-|"least"|"others"|"themselves"|"via"|
-|"less"|"otherwise"|"then"|"we"|
-|"ltd"|"our"|"thence"|"well"|
-|"me"|"ours"|"there"|"what"|
-|"meanwhile"|"out"|"thereafter"|"whatever"|
-|"mine"|"over"|"thereby"|"when"|
-|"more"|"own"|"therefore"|"whence"|
-|"moreover"|"part"|"therein"|"whenever"|
-|"most"|"per"|"thereupon"|"where"|
-|"mostly"|"perhaps"|"these"|"whereafter"|
-|"much"|"please"|"they"|"whereas"|
-|"my"|"rather"|"thick"|"whereby"|
-|"myself"|"same"|"thin"|"wherein"|
-|"namely"|"she"|"third"|"whereupon"|
-|"neither"|"side"|"this"|"wherever"|
-|"never"|"since"|"those"|"whether"|
-|"nevertheless"|"sincere"|"though"|"which"|
-|"next"|"six"|"three"|"while"|
-|"nine"|"sixty"|"through"|"whither"|
-|"no"|"so"|"throughout"|"who"|
-|"nor"|"some"|"thru"|"whoever"|
-|"not"|"somehow"|"thus"|"whole"|
-|"nothing"|"someone"|"to"|"whom"|
-|"now"|"something"|"too"|"whose"|
-|"nowhere"|"sometime"|"toward"|"why"|
-|"of"|"sometimes"|"towards"|"with"|
-|"off"|"somewhere"|"twelve"|"within"|
-|"often"|"still"|"twenty"|"without"|
-|"on"|"such"|"two"|"yet"|
-|"once"|"system"|"un"|"you"|
-|"one"|"ten"|"under"|"your"|
-|"only"|"that"|"until"|"yours"|
-|"onto"|"the"|"up"|"yourself"|
-|"or"|"their"|"upon"|"yourselves"|
-|The following list of|auxiliaries:|||
-|"am"|"do"|“don’t”|"were"|
-|"be"|"done"|"have"|“isn’t”|
-|"been"|"had"|"is"|“wasn’t”|
-|"being"|"has"|"was"|“weren’t”|
-|"hasnt" The following list of|modal verbs:|||
-|"can"|"can’t"|"may"|"should"|
-|"cannot"|"could"|"must"|"will"|
-||"couldn’t"|"shall"|"would"|
+a, about, above, across, after, afterwards, again, against, all, almost, alone, along, already, also, although, always, among, amongst, amoungst, amount, an, and, another, any, anyhow, anyone, anything, anyway, anywhere, are, around, as, at, back, because, before, beforehand, behind, below, beside, besides, between, beyond, both, bottom, but, by, co, con, de, down, during, each, eg, eight, either, eleven, else, elsewhere, empty, enough, etc, even, ever, every, everything, everywhere, except, fifteen, fifty, first, five, for, former, formerly, forty, four, from, front, full, further, get, he, hence, her, here, hereafter, hereby, herein, hereupon, hers, herself, him, himself, his, how, however, hundred, i, ie, if, in, inc, indeed, into, it, last, latter, latterly, least, less, ltd, me, meanwhile, mine, more, moreover, most, mostly, much, my, myself, namely, neither, never, nevertheless, next, nine, no, nor, not, nothing, now, nowhere, of, off, often, on, once, one, only, onto, or, other, others, otherwise, our, ours, out, over, own, part, per, perhaps, please, rather, same, she, side, since, sincere, six, sixty, so, some, somehow, someone, something, sometime, sometimes, somewhere, still, such, system, ten, that, the, their, them, themselves, then, thence, there, thereafter, thereby, therefore, therein, thereupon, these, they, thick, thin, third, this, those, though, three, through, throughout, thru, thus, to, too, toward, towards, twelve, twenty, two, un, under, until, up, upon, us, via, we, well, what, whatever, when, whence, whenever, where, whereafter, whereas, whereby, wherein, whereupon, wherever, whether, which, while, whither, who, whoever, whole, whom, whose, why, with, within, without, yet, you, your, yours, yourself, yourselves.
+
+PC-ACE also recognizes the following auxiliaries: am, be, been, being, do, done, don’t, had, has, hasn’t, have, is, isn’t, was, wasn’t, were, weren’t.
+
+And the following modal verbs: can, can’t, cannot, could, couldn’t, may, must, shall, should, will, would.
 
 You can choose to filter only the words belonging to one or all of the lists.
+
+In the NLP Suite's Data manipulation GUI, filter rows with the Drop or Extract operation (in the operations menu) and a WHERE clause instead (e.g., DROP the rows where Stopword = the; EXTRACT the rows where Year >= 1997).

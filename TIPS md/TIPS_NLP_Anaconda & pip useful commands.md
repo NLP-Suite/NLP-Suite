@@ -4,6 +4,8 @@ title: "Anaconda & pip useful commands"
 
 # Anaconda, NLP Environment, pip
 
+**These commands are for running the NLP Suite from source code. The downloaded NLP Suite (the zip) brings its own Python (python-env) and needs no conda or pip.**
+
 ## _Useful conda commands_
 
 _Change/activate environment_
@@ -14,19 +16,19 @@ will place you in a specific environment (e.g., NLP)
 
 _Create a new environment_
 
-_conda create -n NLP -y_
+_conda create -n NLP python=3.11 -y_
 
-will re-create the NLP environment that you may have accidentally deleted. You will then need to run _conda activate NLP_ and _CD_ to the NLP folder then _python -m pip install -r requirements.txt_ or _python3 -m pip install -r requirements.txt_ to reinstall all packages and be back to where you were before deleting the NLP environment.
+will re-create the NLP environment that you may have accidentally deleted. You will then need to run _conda activate NLP_ and _CD_ to the NLP folder then _python -m pip install -r requirements.txt_ followed by _python -m pip install -r requirements-windows.txt_ (on a Mac, _requirements-mac.txt_) to reinstall all packages and be back to where you were before deleting the NLP environment.
 
 _Delete an environment_
 
-_conda env remove --name NLP Suite_
+_conda env remove --name NLP_
 
-will delete an environment (i.e., NLP Suite) wrongly created or no longer necessary.
+will delete an environment (e.g., NLP) wrongly created or no longer necessary.
 
 _List all environments_
 
-_conda info --envs conda env list_
+_conda info --envs_ or _conda env list_
 
 either command will give you a list of the environments on your machine; you will see at least two environments, base and NLP.
 
@@ -36,11 +38,11 @@ _conda list_
 
 will give you a list of all Python packages installed in a specific environment; make sure to be in the right environment by using conda activate.
 
-**If you run the command conda list from the anaconda prompt, rather than from a specific environment, you will list all installed packages in all environments.**
+**If you run the command conda list from the Anaconda prompt without activating NLP, you will list the packages of the base environment, not those of the NLP Suite.**
 
-Pip
+## _Useful pip commands: requirements_
 
-_pip install – r requirements.txt_
+_pip install -r requirements.txt_
 
 _Permission error_
 
@@ -50,9 +52,9 @@ _pip install pdfminer.six --user_
 
 ## _pip command does not work_
 
-You have installed the pandas package using the pip install command. But when you run the NLP Suite gives you the error that pandas was not installed. Yet, you have done that a number of times following the instructions given by the NLP Suite. **What is going on?**
+You have installed the pandas package using the pip install command. But when you run the NLP Suite, it gives you the error that pandas was not installed. Yet, you have done that a number of times following the instructions given by the NLP Suite. **What is going on?**
 
-**All packages in Python are installed in specific Anaconda environments** . The NLP Suite is setup in the NLP environment. If you open a command line/terminal most likely it will open the _base_ environment.
+**All packages in Python are installed in specific Anaconda environments**. The NLP Suite is set up in the NLP environment. If you open a command line/terminal most likely it will open the _base_ environment.
 
 ![](media/TIPS_NLP_Anaconda_pip_useful_commands/0002-15.png)
 
@@ -70,9 +72,13 @@ _pip install a Python package version_
 
 To install a specific version of a package run the command
 
-_pip install pandas~=1.2.1_
+_pip install pandas==2.2.3_
 
-will install a specific version of a package (e.g., pandas 1.2.1) in the selected environment _pip uninstall pandas_
+will install a specific version of a package (e.g., pandas 2.2.3) in the selected environment
+
+_Uninstall a Python package_
+
+_pip uninstall pandas_
 
 will uninstall a package (e.g., pandas) in the selected environment
 

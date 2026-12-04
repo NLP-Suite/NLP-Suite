@@ -2,7 +2,7 @@
 title: "How can I change the style of the pins?"
 ---
 
-Double click on the displayed current pin under QGIS
+Double-click the pin symbol of the layer in the QGIS Layers panel.
 
 ![](media/TIPS_NLP_QGIS_Change_pin_style/0001-02.png)
 

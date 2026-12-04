@@ -10,38 +10,36 @@ Once the selected Shape of Story algorithm starts running, it will ask you for p
 
 ## _Window Size_
 
-First, it will ask you for the “Window Size” which is the number of sentences the algorithm will use to output a Sentiment Score of a point in the story arc. This has a huge impact on precision but at the same time it can drastically increase running time when too large. A lower Window Size means more points generated for each text but also less sentences incorporated in a single point, meaning that each point will be highly sensitive to the sentiment score of a single sentence.
+First, it will ask you for the “Window Size” which is the number of sentences the algorithm will use to output a Sentiment Score of a point in the story arc. This has a huge impact on precision but at the same time it can drastically increase running time when too large. A lower Window Size means more points generated for each text but also fewer sentences incorporated in a single point, meaning that each point will be highly sensitive to the sentiment score of a single sentence.
 
 ![](media/TIPS_NLP_Data_reduction_algorithms_Parameters_formulae/0001-06.png)
 
 ## _Sentiment Vector Size_
 
-Second, it will ask you for the “Sentiment Vector Size” which is the number points or “length” of the vector that is computed for each text. A large vector size can lead to overfitting and bad results.
+Second, it will ask you for the “Sentiment Vector Size” which is the number of points or “length” of the vector that is computed for each text. A large vector size can lead to overfitting and bad results.
 
 ![](media/TIPS_NLP_Data_reduction_algorithms_Parameters_formulae/0001-09.png)
 
 ## _Number of Clusters_
 
-Finally, it will ask for the number of clusters created by the algorithm. The more clusters you get the more precise your clusters. Too much precision will prevent you from highlighting common
+Finally, it will ask for the number of clusters created by the algorithm. The more clusters you get the more precise your clusters. Too much precision will prevent you from highlighting common trends in your corpus while not enough will only give you superficial results. If you would like to experiment with the number of clusters k, please tick the Best topic estimation checkbox.
 
-trends in your corpus while not enough will only give you superficial results. If you would like to experiment with the number of clusters k, please use the Best Topic Estimation Function.
-
-To learn more about the Best Topic Estimation function, read the TIPS_NLP_Best Topic Estimation.
+To learn more about Best topic estimation, read the TIPS_NLP_Shape of stories_Best topic estimation.pdf.
 
 ![](media/TIPS_NLP_Data_reduction_algorithms_Parameters_formulae/0002-02.png)
 
 **References**
 
-Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative Style.” _Literary and Linguistic Computing_ , Vol. 2, No. 2, pp. 61-70.
+Burrows, J.F. 1987. “Word-Patterns and Story-Shapes: The Statistical Analysis of Narrative Style.” _Literary and Linguistic Computing_, Vol. 2, No. 2, pp. 61-70.
 
-Franzosi, Roberto. 2004. _From Words to Numbers_ . Cambridge, UK: Cambridge University Press.
+Franzosi, Roberto. 2004. _From Words to Numbers_. Cambridge, UK: Cambridge University Press.
 
-Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_ . Thousand Oaks, CA: Sage. Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan
+Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: Sage.
 
-Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_ , Vol. 5, No. 31, pp. 1-12.
+Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes.” _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
 Vonnegut, Kurt. https://www.youtube.com/watch?v=oP3c1h8v2ZQ
 
 Vonnegut, Kurt. https://www.youtube.com/watch?v=GOGru_4z1Vc
 
-Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
+Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country_, edited by Daniel Simon. New York: Seven Stories Press.

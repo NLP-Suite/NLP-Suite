@@ -8,16 +8,14 @@ The routine can automatically detect newspaper titles (the “leads”), add a p
 
 ## INPUT
 
-## In input
-
-The routine will ask you to type in a number for the expected maximum-length title in **number of characters** in your corpus; this will help the routine detect titles with higher accuracy. The default number is 20. For example, the title “MAN SHOT DEAD” will have length 13.
+The routine will ask you to set, with a slider, the expected maximum length of a title in **number of characters** in your corpus (from 1 to 1000); this will help the routine detect titles with higher accuracy. The suggested value is 20. For example, the title “MAN SHOT DEAD” will have length 13.
 
 ## OUTPUT
 
 In output, the routine will create a subfolder named ExtractTitles under the default output directory. Under the ExtractTitles folder the routine will create three subfolders: articlesWithoutTitles, articlesWithTitles, titles.
 
-The folder ‘articlesWithoutTitles’ contains the original articles files excluding the titles. Only the article corpus is preserved.
+The folder ‘articlesWithoutTitles’ contains the original article files excluding the titles. Only the article corpus is preserved.
 
 The folder ‘articlesWithTitles’ contains the original files with a period added at the end of each title and subtitle.
 
-The folder ‘titles’ contains one file called titles.txt, in which titles extracted for each input file are listed in numerical order.
+The folder ‘titles’ contains titles.txt, which lists the titles extracted from each input file under that file’s number and name, and NLP_titles.csv, the same titles as a table (Document ID, Document, Title ID, Title, Title punctuated).

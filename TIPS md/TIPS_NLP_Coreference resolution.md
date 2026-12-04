@@ -14,7 +14,7 @@ Coreference resolution is the process of linking references to the same entity i
 
 The red expressions (I, my, and she) refer to the same entity, and the blue expressions (Nader and he) refer to a different entity. It is necessary to determine which expressions refer to which entities for many different NLP tasks, such as summarization, question answering, and information extraction.
 
-Coreference resolution is art of a general problem known in English grammar as **anaphora** , the use of a pronoun or other linguistic unit to refer back to another word or phrase. A word (a pronoun in the case of coreference pronominal resolution) that gets its meaning from a preceding word or phrase is called an **anaphor** . The preceding word or phrase is called the **antecedent** , **referent, or head** . Anaphora comes from the Greek word meaning “carrying up or back.”
+Coreference resolution is part of a general problem known in English grammar as **anaphora**, the use of a pronoun or other linguistic unit to refer back to another word or phrase. A word (a pronoun in the case of coreference pronominal resolution) that gets its meaning from a preceding word or phrase is called an **anaphor**. The preceding word or phrase is called the **antecedent**, **referent, or head**. Anaphora comes from the Greek word meaning “carrying up or back.”
 
 ## And why is it important?
 
@@ -22,7 +22,7 @@ Coreference resolution is an important first step for the accuracy of other NLP 
 
 ## Coreference Resolution in the NLP Suite
 
-The NLP Suite offers different packages of coreference resolution: spaCy, Stanza, Stanford CoreNLP, all based on neural network, and BERT, based on large language models. Stanford CoreNLP further offers three different approaches to coreference:
+The NLP Suite offers three packages for coreference resolution: Stanza (the default; Stanford CoreNLP for Chinese, the only other language with coreference) and Stanford CoreNLP, both based on neural networks, and BERT (fastcoref, English only; its first run downloads a model of about 500 MB), based on a large language model. Stanford CoreNLP itself offers three different approaches to coreference:
 
 1. Deterministic (fast rule based)
 
@@ -30,23 +30,23 @@ The NLP Suite offers different packages of coreference resolution: spaCy, Stanza
 
 3. Neural network (most accurate and slowest)
 
-## The NLP Suite relies on the neural network approach.
+## With Stanford CoreNLP, the NLP Suite uses the neural network approach
 
 The script replaces all expressions referring to the same entity in a text with one representative expression.
 
 For example, the following sentence:
 
-<mark>“Bill Cato</mark> attempted to assault <mark>Mrs. Vickers</mark> , but <mark>her husband</mark> stopped <mark>him</mark> .”
+“**Bill Cato** attempted to assault **Mrs. Vickers**, but **her husband** stopped **him**.”
 
 Would become:
 
-<mark>“Bill Cato</mark> attempted to assault <mark>Mrs. Vickers</mark> , but <mark>Mrs. Vickers’s husband</mark> stopped <mark>Bill Cato</mark> .”
+“**Bill Cato** attempted to assault **Mrs. Vickers**, but **Mrs. Vickers’s husband** stopped **Bill Cato**.”
 
 ## _Two types of coreference: nominal & pronominal_
 
-CoreNLP approaches implement both **pronominal** (i.e., pronouns referring to nouns, e.g., Barack Obama came to Boston; _he_ said that…”) and **nominal** (i.e., nouns referring to other nouns, e.g., Barack Obama came to Boston; _the President_ said that…”) coreference resolution. The algorithms do NOT resolve adverbial coreference (i.e., adverbs referring to nouns, e.g., Barack Obama came to Boston; _there_ Obama said that…”).
+CoreNLP approaches implement both **pronominal** (i.e., pronouns referring to nouns, e.g., “Barack Obama came to Boston; _he_ said that…”) and **nominal** (i.e., nouns referring to other nouns, e.g., “Barack Obama came to Boston; _the President_ said that…”) coreference resolution. The algorithms do NOT resolve adverbial coreference (i.e., adverbs referring to nouns, e.g., “Barack Obama came to Boston; _there_ Obama said that…”).
 
-The NLP Suite implementation of coreference filters out the nominal coreference and focuses on the **pronominal coreference** . Too many errors otherwise.
+The NLP Suite implementation of coreference filters out the nominal coreference and focuses on the **pronominal coreference**. Too many errors otherwise.
 
 **Coreference resolution is still far from accurate, with perhaps 65% success.**
 
@@ -78,23 +78,25 @@ Due to the relatively low success rate of coreference resolution, the NLP Suite 
 
 _Blue and red: What do these colors mean?_
 
-On the **left-hand side** ,
+On the **left-hand side**,
 
-pronouns cross-referenced by CoreNLP are tagged in **RED** .
+pronouns resolved by the coreference package are tagged in **RED**.
 
-pronouns **NOT** cross-referenced by CoreNLP are tagged in **BLUE** .
+pronouns **NOT** resolved by the coreference package are tagged in **BLUE**.
 
-On the **right-hand side** ,
+On the **right-hand side**,
 
-pronouns cross-referenced by CoreNLP are tagged in **RED** , with the pronouns replaced by the referenced nouns.
+pronouns resolved by the coreference package are tagged in **RED**, with the pronouns replaced by the referenced nouns.
 
 Although the highlighting is not perfect, it does provide the user an immediate visual tool of comparison.
 
 _Edit on the right-hand side_
 
-**The user can edit any unresolved or wrongly resolved pronominal cases directly on the right panel, as if it were any text editor and then save the changes.** **_Reminders_**
+**The user can edit any unresolved or wrongly resolved pronominal cases directly on the right panel, as if it were any text editor and then save the changes.**
 
-**Since the function works in memory, for large files memory this may not be an option. If that is the case, the script will warn the user.**
+_Reminders_
+
+**Since the function works in memory, for large files this may not be an option. If that is the case, the script will warn the user.**
 
 ![](media/TIPS_NLP_Coreference_resolution/0005-01.png)
 
@@ -102,10 +104,10 @@ _Edit on the right-hand side_
 
 ## References
 
-- Lee, Heeyoung, Angel Chang, Yves Peirsman, Nathanael Chambers, Mihai Surdeanu, and Dan Jurafsky. 2013. “Deterministic coreference resolution based on entity-centric, precisionranked rules.” _Computational Linguistics_ , 39(4).
+- Lee, Heeyoung, Angel Chang, Yves Peirsman, Nathanael Chambers, Mihai Surdeanu, and Dan Jurafsky. 2013. “Deterministic coreference resolution based on entity-centric, precision-ranked rules.” _Computational Linguistics_, 39(4).
 
-- Clark, Kevin and Christopher D. Manning. 2015. “Entity-Centric Coreference Resolution with Model Stacking.” In _Proceedings of the ACL_ .
+- Clark, Kevin and Christopher D. Manning. 2015. “Entity-Centric Coreference Resolution with Model Stacking.” In _Proceedings of the ACL_.
 
-- Clark, Kevin and Christopher D. Manning. 2016. “Deep Reinforcement Learning for MentionRanking Coreference Models.” In _Proceedings of EMNLP_ .
+- Clark, Kevin and Christopher D. Manning. 2016. “Deep Reinforcement Learning for Mention-Ranking Coreference Models.” In _Proceedings of EMNLP_.
 
-- Clark, Kevin and Christopher D. Manning. 2016. “Improving Coreference Resolution by Learning Entity-Level Distributed Representations.” In _Proceedings of the ACL_ .
+- Clark, Kevin and Christopher D. Manning. 2016. “Improving Coreference Resolution by Learning Entity-Level Distributed Representations.” In _Proceedings of the ACL_.

@@ -35,6 +35,22 @@ function Inlines(inlines)
   return wrap(inlines)
 end
 
+-- pandoc writes a curly apostrophe/closing quote (’) to Typst as a straight ', which Typst's smart quotes then
+-- turn the wrong way after a space, ) _ % or . ("the genitive ‘s"). Pass it through as the literal character.
+function Str(el)
+  if not el.text:find("’", 1, true) then return nil end
+  local out, rest = pandoc.List(), el.text
+  while true do
+    local s, e = rest:find("’", 1, true)
+    if not s then break end
+    if s > 1 then out:insert(pandoc.Str(rest:sub(1, s - 1))) end
+    out:insert(pandoc.RawInline("typst", "’"))
+    rest = rest:sub(e + 1)
+  end
+  if #rest > 0 then out:insert(pandoc.Str(rest)) end
+  return out
+end
+
 -- Table columns without an alignment in the .md file are left-aligned (pandoc centres them in Typst)
 function Table(tbl)
   for i, spec in ipairs(tbl.colspecs) do

@@ -4,25 +4,23 @@ title: "Topic modeling Mallet"
 
 # Topic Modeling: Mallet
 
-Table of contents
-
 ## What is Mallet
 
 Mallet is a Java-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm that aims to provide a simple way to analyze large volumes of unlabeled text (http://mallet.cs.umass.edu/topics.php). Different from other topic modeling tools like Gensim, Mallet uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
 
-## _Installing Mallet (Environment variable)_
+## _Installing Mallet_
 
-Read carefully the Mallet installation TIPS file.
+Read carefully the Mallet installation TIPS file. You do not need to set the MALLET_HOME environment variable: the NLP Suite sets it each time it runs MALLET.
 
-_File path with blanks_
+## _File path with blanks_
 
-## Wherever you install Mallet, remember that Mallet will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause Mallet to fail. But not C:\Mallet_Installation\Mallet.
+Wherever you install Mallet, remember that Mallet will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause Mallet to fail. But not C:\Mallet_Installation\Mallet.
 
 The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the Mallet subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause Mallet to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
 
 ## _Installing JAVA_
 
-Mallet also requires JAVA. Read carefully the JAVA installation TIPS file.
+Mallet also requires Java. The NLP Suite downloaded as a zip (Windows or Mac) includes Java and runs MALLET with it; only when running from source code do you need to install Java (read the Java installation TIPS file).
 
 ## Topic modeling and LDA
 
@@ -40,7 +38,7 @@ How do you know the number of topics to use? Is there a natural number of topics
 
 **It is important to note that MALLET includes an element of randomness, so the keyword lists will look different every time the program is run, even if on the same dataset.**
 
-## _Keys File (NLP-Mallet_Output_Keys.csv) and visualization (NLP__input.xlsm)_
+## _Keys File (NLP-MALLET_Output_Keys.csv) and its chart_
 
 Using the sample-data EN in Mallet, this is what the keys file output looks like.
 
@@ -50,30 +48,30 @@ Using the sample-data EN in Mallet, this is what the keys file output looks like
 
 - Column 2: gives an indication of the weight of that topic across all the documents analyzed; it is the Dirichlet parameter for the topic;
 
-Column 3: The list of words in column 3 are key words that belong to each topic, one topic per line.
+- Column 3: the key words that belong to each topic, one topic per line.
 
-In NLP__input.xlsm, an Excel bar chart visualization of weights is provided.
+The NLP Suite also draws a bar chart of the topic weights (Excel or Plotly, as selected in the GUI).
 
 ![](media/TIPS_NLP_Topic_modeling_Mallet/0003-02.png)
 
-## _Composition File (NLP-Mallet_Output_Composition.csv)_
+## _Composition File (NLP-MALLET_Output_Composition.csv)_
 
-The composition file has as many lines as documents imported (one document per line) and several columns, column 1, document number, column 2, document name and directory path, column 3, the topic number corresponding to the number in column 1 in the keys file followed by a column of numbers with the proportion of words in the document corresponding to that topic. Pairs of columns follow on each row for each computed topic: topic, proportion, topic, proportion, topic, proportion, topic, proportion, …
+The composition file has as many lines as documents imported (one document per line): column 1, Document ID; column 2, Document (name and directory path); then one column per topic (Topic #0 Weight in Document, Topic #1 Weight in Document, …), each giving the proportion of words in the document attributed to that topic (the topic number corresponds to column 1 of the keys file).
 
 ![](media/TIPS_NLP_Topic_modeling_Mallet/0003-05.png)
 
-Document # 0 (the first document loaded into MALLET), elizabeth_needham.txt has topic 5 as its principal topic, with 22.7%; topic 7 with 16.7%, topic 6 at 14.5% and so on in decreasing weight; equipartition_theorem.txt (document # 1) and zinta.txt (document # 11) also have topic 5 as their largest topic, at 26.4% and 23% respectively. The topic model suggests a connection between these three documents that you might not at first have suspected.
+In the example above, made with an earlier version that listed each document’s topics as topic-number and proportion pairs sorted by weight (today each topic has its own column), document # 0 (the first document loaded into MALLET), elizabeth_needham.txt, has topic 5 as its principal topic, with 22.7%; topic 7 with 16.7%, topic 6 at 14.5% and so on in decreasing weight; equipartition_theorem.txt (document # 1) and zinta.txt (document # 11) also have topic 5 as their largest topic, at 26.4% and 23% respectively. The topic model suggests a connection between these three documents that you might not at first have suspected.
 
 ## Gensim vs. Mallet
 
-The Python package Gensim has an LDA topic modeling implementation available in the NLP Suite. Genism has excellent visualization of topics. The Mallet LDA algorithm, however, typically gives a better quality of topics; Mallet is also faster. Mallet has no visualization options. The NLP Suite builds this visualization using Excel charts.
+The Python package Gensim has an LDA topic modeling implementation available in the NLP Suite. Gensim has excellent visualization of topics. The Mallet LDA algorithm, however, typically gives a better quality of topics; Mallet is also faster. Mallet has no visualization options of its own; the NLP Suite charts the topic weights, draws a heatmap of the topics by document, and shows the MALLET topics in the same pyLDAvis view as Gensim (NLP-MALLET_topics_pyLDAvis.html).
 
 ## References
 
-- Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2002. “Latent Dirichlet Allocation.” _Advances in Neural Information Processing Systems_ , 14.
+- Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2002. “Latent Dirichlet Allocation.” _Advances in Neural Information Processing Systems_, 14.
 
-- Griffiths, T. L. and M. Steyvers. 2004. “Finding scientific topics”. _Proceedings of the National Academy of Science_ , 101, 5228-5235.
+- Griffiths, T. L. and M. Steyvers. 2004. “Finding scientific topics”. _Proceedings of the National Academy of Science_, 101, 5228-5235.
 
 - Sievert, Carson and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing and Interpreting Topics.” Pp. 63–70 in Proceedings of the Workshop on Interactive Language Learning, Visualization, and Interfaces. Baltimore, Maryland, USA: Association for Computational Linguistics.
 
-TIPS_NLP_Topic modeling Mallet installation.pdf TIPS_NLP_Topic modeling Gensim.pdf
+See also the TIPS files TIPS_NLP_Topic modeling Mallet installation.pdf and TIPS_NLP_Topic modeling Gensim.pdf.

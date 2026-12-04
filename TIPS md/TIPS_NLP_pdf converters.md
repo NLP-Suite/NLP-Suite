@@ -1,5 +1,5 @@
 ---
-title: "TIPS: pdf converters (including OCR)"
+title: "pdf converters (including OCR)"
 ---
 
 *NLP Suite: File content checker & converter & cleaner*
@@ -34,7 +34,7 @@ The standard converter. It reads the text that is already stored inside the pdf,
 
 - Full-page newspaper articles, with several columns, headings and pictures mixed together, are unlikely to convert cleanly. Simpler layouts and books convert very well.
 
-- The pdf breaks its lines wherever the page ran out of room, and those breaks are kept in the txt output. See "After converting" below.
+- The pdf breaks its lines wherever the page ran out of room, and those breaks are kept in the txt output. See “After converting” below.
 
 - ALWAYS check the converted file. Before parsing it, consider removing copyright notices and bibliographies: they are not made of complete sentences and will distort your results.
 
@@ -70,7 +70,7 @@ pip install pytesseract pdf2image
 
 <https://github.com/UB-Mannheim/tesseract/wiki>
 
-and install it in the default location, C:\Program Files\Tesseract-OCR. During the installation, under "Additional language data", tick every language you work with (e.g., Italian) - see "Languages" below.
+and install it in the default location, C:\Program Files\Tesseract-OCR. During the installation, under “Additional language data”, tick every language you work with (e.g., Italian) - see “Languages” below.
 
 3. Download poppler from
 
@@ -106,13 +106,13 @@ brew install tesseract-lang
 
 ## Languages
 
-OCR must know which language it is reading: the same shapes are read differently in different languages, and accented characters will be missed if the wrong language is used. The NLP Suite passes the corpus language you selected in the Setup "NLP package and language" GUI straight to Tesseract.
+OCR must know which language it is reading: the same shapes are read differently in different languages, and accented characters will be missed if the wrong language is used. The NLP Suite passes the corpus language you selected in the “Setup NLP package (parsers & annotators) and corpus language” GUI straight to Tesseract.
 
 If the language pack for your corpus language is not installed on your machine, the NLP Suite warns you, names the pack that is missing and carries on with what IS installed, rather than aborting the run. If you see that warning, install the missing pack (see the installation steps above) and run the conversion again.
 
 ## SEVERAL languages at once
 
-Tesseract can read more than one language in a single pass, which is what you want for a corpus that mixes languages, or for documents with quotations in another language. The "Corpus language" setting of the NLP Suite is a LANGUAGE(S) field: select every language your corpus uses and the NLP Suite passes them all to Tesseract, joined as, for instance, eng+ita. The first language is the primary one.
+Tesseract can read more than one language in a single pass, which is what you want for a corpus that mixes languages, or for documents with quotations in another language. The Language field of that setup GUI takes more than one language: add every language your corpus uses with its + button (available when the package is Stanza) and the NLP Suite passes them all to Tesseract, joined as, for instance, eng+ita. The first language is the primary one.
 
 **Do not, however, ask for languages you do not actually need.** Every additional language slows the recognition down and, for languages that do not share the same alphabet, can make the result WORSE, not better.
 
@@ -134,7 +134,7 @@ The NLP Suite tells you which files produced no text at all. The usual causes ar
 
 - the language pack does not match the language of the document.
 
-# Document converter (pdf --\> docx) (text & images)
+# Document converter (pdf --\> docx) (text & images via pdfminer & pypdf)
 
 This converter keeps BOTH the text and the images embedded in your pdf files in a single Word document. Use it when you want to preserve the whole document rather than analyze its words - a txt file cannot hold a picture.
 
@@ -158,7 +158,7 @@ None of the three converters treats a table as a table: in a txt file, and in th
 
 The NLP Suite does not do this for you. It is a specialised need, and the library that does the job well would add a compiled component to every installation for the sake of a minority of users. It is, however, a five-minute job to do it yourself, and the library is free and open source (MIT licence).
 
-1. Install the library in any Python 3 on your computer (it does not need to be the NLP Suite's own). In command prompt/terminal:
+1. Install the library in any Python 3 on your computer (it does not need to be the NLP Suite’s own). In command prompt/terminal:
 
 ```
 pip install pdfplumber
@@ -189,7 +189,7 @@ with pdfplumber.open(pdf_file) as pdf:
 python extract_tables.py "C:\my corpus\report.pdf" "C:\my output"
 ```
 
-You get one csv file per table, named after the page it came from (table_page1_1.csv, table_page1_2.csv, ...). From there, every csv tool of the NLP Suite applies: the csv to txt converter of this same GUI, the statistical tools, the data manipulation tools.
+You get one csv file per table, named after the page it came from (table_page1_1.csv, table_page1_2.csv, ...). From there, every csv tool of the NLP Suite applies: the statistical tools, the data manipulation tools.
 
 **Check the csv files.** Table extraction works well on tables that are ruled, or whose columns are cleanly aligned. Tables held together only by white space, and tables with merged or nested cells, come out imperfectly and may need hand correction. As always, the cleaner the original, the better the result.
 
@@ -205,7 +205,7 @@ You get one csv file per table, named after the page it came from (table_page1_1
 
 # After converting: cleaning the txt output
 
-A pdf breaks its lines wherever the page ran out of room. In a txt file those breaks become real line breaks, sometimes in the middle of a word. Before parsing, use the "Clean Files" options of this same GUI:
+A pdf breaks its lines wherever the page ran out of room. In a txt file those breaks become real line breaks, sometimes in the middle of a word. Before parsing, use the “Clean Files” options of this same GUI:
 
 - Remove end-of-line typesetting hyphenation and join split parts - joins a word split across two lines. Note that it will ask you first: an end-of-line hyphen can also be a legitimate compound (pretty-smart), which no algorithm can tell apart.
 

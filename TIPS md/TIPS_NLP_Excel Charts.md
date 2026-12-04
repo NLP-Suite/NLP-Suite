@@ -1,22 +1,22 @@
 ---
-title: "1"
+title: "Excel Charts"
 ---
 
 # Excel Charts
 
-*Images and information consolidated from Microsoft Office’s support website, with some additional information added.
+_Images and information consolidated from Microsoft Office’s support website, with some additional information added._
 
-How to create an Excel chart from the Excel_charts GUI
+## How to create an Excel chart from the Excel charts GUI
 
-You can easily create Excel charts from any available csv file using the Excel_charts GUI. Here are some notes on the types of available Excel charts and how to edit the charts once Excel opens.
+You can easily create Excel charts from any available csv file using the Excel charts GUI. The GUI’s Chart type menu offers six types: bar, bubble, line, pie, radar and scatter. The other types described below (area, column, doughnut, surface) are not made by the NLP Suite; you can switch a chart to one of them in Excel (Change Chart Type) once it opens. Here are some notes on the types of Excel charts and how to edit the charts once Excel opens.
 
 # Axes in Excel
 
-You can read about how to modify axes in Excel here: https://support.office.com/en- us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559
+You can read about how to modify axes in Excel here: <https://support.office.com/en-us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559>
 
-Axes will change depending on the type of chart. The NLP Suite tools generally consider the vertical (value) axis to be the Y-axis and the horizontal (category) axis to be the X-axis, and will automatically label them as such. If you wish to change these labels, you will have to do so manually in Excel.
+Axes will change depending on the type of chart. The NLP Suite tools generally consider the vertical (value) axis to be the Y-axis and the horizontal (category) axis to be the X-axis, and title each axis with the label of the column plotted on it. If you wish to change these labels, you will have to do so manually in Excel.
 
-Scatter charts and bubble charts will display numeric values on both values; if you have 2 columns in a table, the first column will be the Y-values and the second column will be the X- values.
+Scatter charts and bubble charts display numeric values on both axes; if you have 2 columns in a table, the first column will be the Y-values and the second column will be the X-values.
 
 Pie, doughnut, and radar charts do not have axes.
 
@@ -24,7 +24,7 @@ All other charts have a regular X-axis and Y-axis.
 
 # Chart types
 
-A line chart plotted from that data, with data series X, Y, and Z with label fields Label 1, Label 2, and Label 3, in that order, will look like this:
+A line chart with data series X, Y, and Z with label fields Label 1, Label 2, and Label 3, in that order, will look like this:
 
 ![](media/TIPS_NLP_Excel_Charts/0002-03.png)
 
@@ -52,7 +52,7 @@ Stacked area charts display the trend of the contribution of each value over tim
 
 100% stacked area charts display the trend of the percentage that each value contributes over time or other category data. Like 3D stacked area charts, 3D 100% stacked area charts use a 3D perspective, but are not truly 3D.
 
-You can find more information on area charts and more formatting options in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766be07-3b61d2e77d39>
+You can find more information on area charts and more formatting options in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766-be07-3b61d2e77d39>
 
 # Bar
 
@@ -84,11 +84,11 @@ These charts are available in the same clustered, stacked, and 100% stacked char
 
 ![](media/TIPS_NLP_Excel_Charts/0004-07.png)
 
-You can find more information on bar charts here: https://support.office.com/en- us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89
+You can find more information on bar charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89>
 
 # Bubble
 
-A bubble chart is a variation of a scatter chart in which the data points are replaced with bubbles, and an additional dimension of the data is represented in the size of the bubbles. Like a scatter chart, a bubble chart does not use a category axis — both horizontal and vertical axes are value axes. In addition to the x values and y values that are plotted in a scatter chart, a bubble chart plots X values, Y values, and Z (size) values. **This means that for each series you want to plot, you should have 3 columns of data – one for X values, one for Y values, and one for Z values** . If you do not do this, you may not receive the desired output.
+A bubble chart is a variation of a scatter chart in which the data points are replaced with bubbles, and an additional dimension of the data is represented in the size of the bubbles. Like a scatter chart, a bubble chart does not use a category axis — both horizontal and vertical axes are value axes. In addition to the x values and y values that are plotted in a scatter chart, a bubble chart plots X values, Y values, and Z (size) values. **This means that for each series you want to plot, you should have 3 columns of data – one for X values, one for Y values, and one for Z values**. If you do not do this, you may not receive the desired output.
 
 Types of bubble charts:
 
@@ -98,7 +98,7 @@ Both bubble chart types compare sets of three values instead of two. The third v
 
 ![](media/TIPS_NLP_Excel_Charts/0005-02.png)
 
-You can find more information on bubble charts here: https://support.office.com/en- us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9
+You can find more information on bubble charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9>
 
 # Column
 
@@ -110,7 +110,7 @@ Types of column charts:
 
 ## Clustered column and clustered column in 3-D
 
-Clustered column charts compare values across categories. A clustered column chart displays values in 2-D vertical rectangles. A clustered column in 3-D chart displays the data by using a 3- D perspective only. A third value axis (depth axis) is not used.
+Clustered column charts compare values across categories. A clustered column chart displays values in 2-D vertical rectangles. A clustered column in 3-D chart displays the data by using a 3-D perspective only. A third value axis (depth axis) is not used.
 
 ![](media/TIPS_NLP_Excel_Charts/0005-10.png)
 
@@ -122,13 +122,11 @@ You can use a clustered column chart type when you have categories that represen
 
 - Names that are not in any specific order (for example, item names, geographic names, or the names of people).
 
-NOTE   To present data in a 3-D format that uses three axes (a horizontal axis, a vertical axis, and a depth axis) that you can modify, use a 3-D column chart subtype instead.
+**Note:** To present data in a 3-D format that uses three axes (a horizontal axis, a vertical axis, and a depth axis) that you can modify, use a 3-D column chart subtype instead.
 
 ## Stacked column and stacked column in 3-D
 
-Stacked column charts show the relationship of individual items to the whole, comparing the contribution of each value to a total across categories. A stacked column chart displays values in
-
-2-D vertical stacked rectangles. A 3-D stacked column chart displays the data by using a 3-D perspective only. A third value axis (depth axis) is not used.
+Stacked column charts show the relationship of individual items to the whole, comparing the contribution of each value to a total across categories. A stacked column chart displays values in 2-D vertical stacked rectangles. A 3-D stacked column chart displays the data by using a 3-D perspective only. A third value axis (depth axis) is not used.
 
 ![](media/TIPS_NLP_Excel_Charts/0006-02.png)
 
@@ -156,7 +154,7 @@ Cylinder, cone, and pyramid charts are available in the same clustered, stacked,
 
 ![](media/TIPS_NLP_Excel_Charts/0007-01.png)
 
-You can find more information on column charts here: https://support.office.com/en- us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00
+You can find more information on column charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00>
 
 # Doughnut
 
@@ -176,13 +174,11 @@ Much like exploded pie charts, exploded doughnut charts display the contribution
 
 ![](media/TIPS_NLP_Excel_Charts/0007-11.png)
 
-You can find more information on doughnut charts and directions for more complex formatting here: https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde- 34e2-4dc6-9b7f-ac93d1783353
+You can find more information on doughnut charts and directions for more complex formatting here: <https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde-34e2-4dc6-9b7f-ac93d1783353>
 
 # Line
 
-A line chart distributes category data evenly along a horizontal (category) axis, and distributes all numerical value data along a vertical (value) axis. It differs from scatter charts in that a line chart
-
-only has **one** value axis; if fed two columns of data, it will plot them as two separate series (with the data in the columns serving as the values) with automatically generated categories.
+A line chart distributes category data evenly along a horizontal (category) axis, and distributes all numerical value data along a vertical (value) axis. It differs from scatter charts in that a line chart only has **one** value axis; if fed two columns of data, it will plot them as two separate series (with the data in the columns serving as the values) with automatically generated categories.
 
 Types of line charts:
 
@@ -210,7 +206,7 @@ Displayed with markers to indicate individual data values, or without, 100% stac
 
 ![](media/TIPS_NLP_Excel_Charts/0009-01.png)
 
-You can find more information on line charts here: https://support.office.com/en- us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155104a9018b86e
+You can find more information on line charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e>
 
 # Pie
 
@@ -236,7 +232,7 @@ Exploded pie charts display the contribution of each value to a total while emph
 
 ![](media/TIPS_NLP_Excel_Charts/0010-01.png)
 
-You can find more information on pie charts here: https://support.office.com/en- gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863
+You can find more information on pie charts here: <https://support.office.com/en-gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863>
 
 # Radar
 
@@ -256,7 +252,7 @@ In a filled radar chart, the area covered by a data series is filled with a colo
 
 ![](media/TIPS_NLP_Excel_Charts/0010-11.png)
 
-You can find more information on radar charts here: https://support.office.com/en- us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d
+You can find more information on radar charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d>
 
 # Scatter
 
@@ -276,13 +272,13 @@ This type of chart displays a smooth curve that connects the data points. Smooth
 
 ![](media/TIPS_NLP_Excel_Charts/0011-07.png)
 
-**Scatter with lines and scatter with lines and markers**
+## Scatter with lines and scatter with lines and markers
 
 This type of chart displays straight connecting lines between data points. Straight lines can be displayed with or without markers.
 
 ![](media/TIPS_NLP_Excel_Charts/0011-10.png)
 
-You can find more information on scatter charts here: https://support.office.com/en- us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155104a9018b86e
+You can find more information on scatter charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e>
 
 # Surface
 
@@ -298,7 +294,7 @@ To create a surface chart, both categories and data series should contain numeri
 
 ## Wireframe 3-D surface
 
-When displayed without color on the surface, a 3-D surface chart is called a wireframe 3-D surface chart. This chart shows only the lines. A 3-D surface chart that is displayed without color bands on any surface is called a wireframe 3-D surface chart. This chart shows only the lines.
+When displayed without color bands on the surface, a 3-D surface chart is called a wireframe 3-D surface chart. This chart shows only the lines.
 
 ![](media/TIPS_NLP_Excel_Charts/0012-06.png)
 
@@ -314,4 +310,4 @@ Wireframe contour charts are also surface charts viewed from above. Without colo
 
 ![](media/TIPS_NLP_Excel_Charts/0013-01.png)
 
-You can find more information on what you can do with Surface charts in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-61434ee7-82b3-421bea88a1e8>
+You can find more information on what you can do with Surface charts in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-6143-4ee7-82b3-421bea88a1e8>
