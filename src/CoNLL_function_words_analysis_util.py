@@ -551,10 +551,16 @@ def stats_auxiliaries_output(data, data_divided_sents):
     auxiliaries_deprel_stats = [
         ["AUXILIARY ANALYSIS", "FREQUENCY"],
         ["Auxiliary (AUX)", deprel_counter["aux"]],
-        ["Passive auxiliary (AUXPASS)", deprel_counter["auxpass"]],
+        # the parsers write the UD label aux:pass; auxpass is the old Stanford label, in older tables (#1823)
+        ["Passive auxiliary (AUXPASS)", deprel_counter["aux:pass"] + deprel_counter["auxpass"]],
     ]
 
-    auxiliaries_data = data_preperation(data, ["aux", "auxpass"], ["Auxiliary (AUX)", "Passive auxiliary (AUXPASS)"], 6)
+    auxiliaries_data = data_preperation(
+        data,
+        ["aux", "aux:pass", "auxpass"],
+        ["Auxiliary (AUX)", "Passive auxiliary (AUXPASS)", "Passive auxiliary (AUXPASS)"],
+        6,
+    )
 
     return list_auxiliaries_deprel, auxiliaries_deprel_stats, auxiliaries_data
 
