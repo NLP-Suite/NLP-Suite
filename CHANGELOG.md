@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Data visualization: Colormap/heatmap no longer greys out the search fields it needs, so it can be run directly (#1827).
 - File merger: Embed filename in separators works; filenames were always wrapped in the begin/end strings once Save filename in output was ticked (#1826).
 - File merger: the I/O configuration file is passed on, so the input files are those of the GUI-specific configuration when one is set (#1825).
 - GIS: View Google API key opens the key chosen in the menu beside it (Maps or geocoding); it always opened the Maps key (#1824).

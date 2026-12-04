@@ -2252,8 +2252,9 @@ def activate_all_options(*args):
     is_comparative = "Comparative" in cat_sel
     is_sunburst_treemap = "Sunburst" in cat_sel or "Treemap" in cat_sel
 
-    # Search field row — needed for all except Colormap (which uses its own row)
-    search_state = "normal" if (not is_colormap or is_all) else "disabled"
+    # Search field row: every chart reads it, Colormap included (its GroupBy, WHERE and displayed fields;
+    # greying it out for Colormap left RUN asking for fields that could not be entered: #1827)
+    search_state = "normal"
     csv_field_categorical_menu.configure(state=search_state)
     case_sensitive_checkbox.configure(state=search_state)
     search_values_categorical.configure(state=search_state)
