@@ -2,8 +2,6 @@
 title: "Characters moving in time and space"
 ---
 
-# Characters moving in time and space
-
 _Who was where, and when: tracking each character’s movement through the places a narrative names, as an animated map._
 
 ## The question

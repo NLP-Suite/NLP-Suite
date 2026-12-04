@@ -16,7 +16,7 @@ Follow these steps to run sentiment analysis using BERT in the NLP Suite:
 
 1. Pick an input text file or directory of text files, and a valid output directory
 
-2. In the NLP Suite main menu, click the ‘Corpus / document’ category (or type ‘sentiment’ in the search box) and select ‘Sentiment analysis’
+2. In the NLP Suite main menu, click the ‘Corpus / document’ category (or type ‘sentiment’ in the search box) and select ‘Sentiment analysis with neural models (BERT, spaCy, CoreNLP, Stanza)’
 
 ![](media/TIPS_NLP_BERT_Sentiment_Analysis/0002-00.png)
 
@@ -26,7 +26,7 @@ Follow these steps to run sentiment analysis using BERT in the NLP Suite:
 
 4. In the ‘Select sentiment analysis algorithm’ dropdown menu, select ‘BERT (Multilingual model)’ (or ‘BERT (English model)’ for English texts) and click RUN
 
-_Output_
+### Output
 
 You will get three output files:
 

@@ -22,7 +22,7 @@ The NLP Suite provides a number of Python 3 scripts for annotating a text in HTM
 
 Both dictionary and DBpedia annotators create HTML files in output. Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser.
 
-_HTML file: What does it look like in a web browser?_
+### HTML file: What does it look like in a web browser?
 
 Depending upon the ontology classes you choose to annotate (e.g., Thing, the top DBpedia class) and the color you choose for the annotations (blue, the default), this is what the beginning of Faulkner’s short story _Dry September_ looks like (annotated with DBpedia option).
 
@@ -51,7 +51,7 @@ The words annotated via a dictionary (e.g., annotating all NER PERSON in the tex
 You can recognize a file that has been annotated by specific tags:
 
 - `NLP_DBpedia_annotated_Faulkner_Dry September.html`
-- `NLP_dict_annotated__Faulkner_Dry September.html`
+- `NLP_dict_annotated_Faulkner_Dry September.html`
 
 In the first case, the filename tells me that Faulkner’s _Dry September_ was annotated via DBpedia.
 
@@ -61,7 +61,7 @@ HTML files that have undergone multiple dictionary annotations are similarly mar
 
 - `NLP_DBpedia_annotated_dict_annotated_Faulkner_Dry September.html`
 - `NLP_DBpedia_annotated_multiDict_annotated_Faulkner_Dry September.html`
-- `NLP_multiDict_annotated__Faulkner_Dry September.html`
+- `NLP_multiDict_annotated_Faulkner_Dry September.html`
 
 In the first case, the filename tells me that the DBpedia-annotated HTML file of Faulkner’s _Dry September_ has been re-annotated via a dictionary.
 

@@ -42,19 +42,15 @@ The combination of QNA and PC-ACE allowed users to collect far richer, more reli
 
 Franzosi used PC-ACE on two different large-scale socio-historical projects: the rise of Italian fascism (1919-1922) (5 newspapers and over 50,000 semantic triplets) and lynchings in Georgia (1875-1930) (over 5,000 newspapers and 7,000 semantic triplets). In this chapter, as a way of illustration, we focus on the Georgia lynchings project.
 
-Unfortunately, PC-ACE is no longer supported and the domain name (www.pc-ace.com) has been lost. In recent years, Franzosi has shifted his focus on developing automatic, rather than computer-assisted, approaches to textual analysis based on Natural Language Processing (NLP) tools: the NLP Suite, an open-source, freeware Python package publicly available on GitHub (https://github.com/NLP-Suite/NLP-Suite/wiki) (see Fig. 2).
-
-![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0005-03.png)
-
-Figure 2 – The welcome screen of earlier versions of the NLP Suite (the current version opens directly on the main menu)
+Unfortunately, PC-ACE is no longer supported and the domain name (www.pc-ace.com) has been lost. In recent years, Franzosi has shifted his focus on developing automatic, rather than computer-assisted, approaches to textual analysis based on Natural Language Processing (NLP) tools: the NLP Suite, an open-source, freeware Python package publicly available on GitHub (https://github.com/NLP-Suite/NLP-Suite/wiki).
 
 The NLP Suite contains not just NLP tools (annotators, parsers, coreference resolution, sentiment analysis in BERT, spaCy, Stanford CoreNLP, Stanza), but a variety of data handling and data visualization tools (e.g., standard charts such as bar, line and pie charts, but also wordclouds, sunburst, treemap, colormap, and Sankey charts, network graphs, geographic maps in Google Earth Pro and Google Maps and Python folium maps).
 
-In the NLP Suite main menu, the Data & files category lists ‘PC-ACE database (via Pandas)’ (Fig. 3), a set of functions to analyze and visualize the database data collected with PC-ACE (via Pandas).
+In the NLP Suite main menu, the Data & files category lists ‘PC-ACE database (pandas)’ (Fig. 2), a set of functions to analyze and visualize the database data collected with PC-ACE (via Pandas).
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0006-01.png)
 
-Figure 3 – The main menu GUI (Graphical User Interface) of the NLP Suite
+Figure 2 – The main menu GUI (Graphical User Interface) of the NLP Suite
 
 ## The PC-ACE Tables Analyzer GUI
 
@@ -64,77 +60,77 @@ Being built on a Microsoft ACCESS relational database, “you can use PC-ACE for
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0007-01.png)
 
-Figure 4 – The PC-ACE Tables Analyzer GUI (Graphical User Interface) of the NLP Suite
+Figure 3 – The PC-ACE Tables Analyzer GUI (Graphical User Interface) of the NLP Suite
 
-The widgets in the GUI allow the user to explore different aspects of the data collected. Users can explore the setup structure of the grammar, finding parents and children of any object. The GUI now has four tabs (Fig. 4 shows an earlier, single-page version): Grammar (view and update the grammar and the table relations), Cross-complex query (export complex objects and their parents, children, sources and comments; export simplex values with charts, a time chart or a GIS map), Data look up, and Data validation (spell-check and lemmatization of simplex values). Users can obtain frequency distributions and bar charts of any complex and simplex object, such as the social actors involved in the events (individuals, collective actors, organizations), time and space.
+The widgets in the GUI allow the user to explore different aspects of the data collected. Users can explore the setup structure of the grammar, finding parents and children of any object. The GUI now has four tabs (Fig. 3 shows an earlier, single-page version): Grammar (view and update the grammar and the table relations), Cross-complex query (export complex objects and their parents, children, sources and comments; export simplex values with charts, a time chart or a GIS map), Data look up, and Data validation (spell-check and lemmatization of simplex values). Users can obtain frequency distributions and bar charts of any complex and simplex object, such as the social actors involved in the events (individuals, collective actors, organizations), time and space.
 
 ## Actors
 
-Fig. 5 and Fig. 6 provide the frequency distributions of the most frequent social actors (individual and collective) found in the Georgia lynching PC-ACE database (1875-1935). Among the individuals, negros, in the newspaper language of the times, are the most frequent actors at 3 times the frequency of white men. White women, women, and girls also appear as the most frequent individual actors. Some 50% of all lynchings occur over violence of gender norms where even looking at a white woman may be a violation of such norms. And mobs and posse are among the most frequent collective actors (Fig. 6) along with men (white men) and crowds.
+Fig. 4 and Fig. 5 provide the frequency distributions of the most frequent social actors (individual and collective) found in the Georgia lynching PC-ACE database (1875-1935). Among the individuals, negros, in the newspaper language of the times, are the most frequent actors at 3 times the frequency of white men. White women, women, and girls also appear as the most frequent individual actors. Some 50% of all lynchings occur over violence of gender norms where even looking at a white woman may be a violation of such norms. And mobs and posse are among the most frequent collective actors (Fig. 5) along with men (white men) and crowds.
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0008-01.png)
 
-Figure 5 – Bar chart of the most frequent individuals mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 4 – Bar chart of the most frequent individuals mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0008-03.png)
 
-Figure 6 – Bar chart of the most frequent collective actors mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 5 – Bar chart of the most frequent collective actors mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ## Time of day
 
-Figure 7 displays a bar chart of the most frequent times of day (with more than 100 mentions) in the Georgia lynching (1875-1935) PC-ACE database. Most actions occur at night. Certainly, lynchings as the SVO results of Who does What would confirm.
+Figure 6 displays a bar chart of the most frequent times of day (with more than 100 mentions) in the Georgia lynching (1875-1935) PC-ACE database. Most actions occur at night. Certainly, lynchings as the SVO results of Who does What would confirm.
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0009-01.png)
 
-Figure 7 – Bar chart of the most frequent times of day mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 6 – Bar chart of the most frequent times of day mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ## Space
 
-The GIS map option of the Simplex row (Cross-complex query tab), applied to a location simplex such as City name, extracts and visualizes all locations mentioned in a PC-ACE database. In the Georgia lynchings PC-ACE database, there are over 300 locations. Most locations have very low frequencies (in fact, a frequency of 1 for some 50 locations), but some, like Macon, Athens, East Point have very high frequencies (see Fig. 8).
+The GIS map option of the Simplex row (Cross-complex query tab), applied to a location simplex such as City name, extracts and visualizes all locations mentioned in a PC-ACE database. In the Georgia lynchings PC-ACE database, there are over 300 locations. Most locations have very low frequencies (in fact, a frequency of 1 for some 50 locations), but some, like Macon, Athens, East Point have very high frequencies (see Fig. 7).
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0009-06.png)
 
-Figure 8 – Bar chart of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database (with frequencies greater than 20)
+Figure 7 – Bar chart of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database (with frequencies greater than 20)
 
-There are also several mentions of countries in the database (see, Fig. 9) with 6,000 references to the United States and Canada trailing at a distant 176 frequency.
+There are also several mentions of countries in the database (see, Fig. 8) with 6,000 references to the United States and Canada trailing at a distant 176 frequency.
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0010-02.png)
 
-Figure 9 – Most frequent countries mentioned in the Georgia lynching (1875-1935) PC-ACE database (with frequencies greater than 5)
+Figure 8 – Most frequent countries mentioned in the Georgia lynching (1875-1935) PC-ACE database (with frequencies greater than 5)
 
-The distinct advantage of working with the NLP Suite is that the Space algorithms can take advantage of several functions available in the Suite: geocoding of location names via Nominatim (i.e., getting the latitude and longitude waypoints indispensable for mapping) and mapping in Google Earth Pro (pin map, Fig. 10) and Google Maps (heat map, Fig. 11).
+The distinct advantage of working with the NLP Suite is that the Space algorithms can take advantage of several functions available in the Suite: geocoding of location names via Nominatim (i.e., getting the latitude and longitude waypoints indispensable for mapping) and mapping in Google Earth Pro (pin map, Fig. 9) and Google Maps (heat map, Fig. 10).
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0011-00.png)
 
-Figure 10 – Google Earth Pro pin map of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 9 – Google Earth Pro pin map of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0011-02.png)
 
-Figure 11 – Google Maps heat map of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 10 – Google Maps heat map of locations mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 Both pin and heat maps show how far-reaching the news of lynching events was.
 
 # Semantic Triplet: SVO
 
-The semantic triplet (or SVO, Subject, Verb, Object) is at the heart of QNA (see Franzosi, 2010: 25-27). Earlier versions of the GUI extracted all the triplets in a PC-ACE database and visualized them in Sankey flowcharts, Gephi network graphs, and wordclouds, as in the figures below; the current GUI shows each triplet’s Subject, Verb and Object in the story form exported from the Complex row. Sankey and Gephi charts are interactive: by hovering over any actor, the chart will highlight the action (Verb) and Object of the action for the selected actor. Unfortunately, in print, these interactive effects are lost. The Sankey flowchart of Fig. 12 visualizes the top 5 most frequent Subjects (sheriff, crowd, mob, posse, negro, in the newspaper language of the time). The Gephi network graphs of Fig. 13 and Fig. 14 (with the actor mob highlighted) display the wide set of relations coded as semantic triplets.
+The semantic triplet (or SVO, Subject, Verb, Object) is at the heart of QNA (see Franzosi, 2010: 25-27). Earlier versions of the GUI extracted all the triplets in a PC-ACE database and visualized them in Sankey flowcharts, Gephi network graphs, and wordclouds, as in the figures below; the current GUI shows each triplet’s Subject, Verb and Object in the story form exported from the Complex row. Sankey and Gephi charts are interactive: by hovering over any actor, the chart will highlight the action (Verb) and Object of the action for the selected actor. Unfortunately, in print, these interactive effects are lost. The Sankey flowchart of Fig. 11 visualizes the top 5 most frequent Subjects (sheriff, crowd, mob, posse, negro, in the newspaper language of the time). The Gephi network graphs of Fig. 12 and Fig. 13 (with the actor mob highlighted) display the wide set of relations coded as semantic triplets.
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0012-04.png)
 
-Figure 12 – Sankey flowchart of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 11 – Sankey flowchart of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0013-00.png)
 
-Figure 13 – Gephi network graph of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database
+Figure 12 – Gephi network graph of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0014-00.png)
 
-Figure 14 – Gephi network graph of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database (hovering over mob)
+Figure 13 – Gephi network graph of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database (hovering over mob)
 
-The wordcloud of Fig. 15 provides a succinct summary of all semantic triplets, with Subjects in red, Verbs in blue, and Objects in green.
+The wordcloud of Fig. 14 provides a succinct summary of all semantic triplets, with Subjects in red, Verbs in blue, and Objects in green.
 
 ![](media/TIPS_NLP_PC_ACE_Access_DB_Analyzer/0015-00.png)
 
-Figure 15 – Wordcloud of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database: Subject (red), Verb (blue), Object (green)
+Figure 14 – Wordcloud of semantic triplets (SVOs – Subject-Verb-Object) relationships mentioned in the Georgia lynching (1875-1935) PC-ACE database: Subject (red), Verb (blue), Object (green)
 
 # Conclusions
 

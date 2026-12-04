@@ -32,6 +32,6 @@ The tools under this label are the largest set of NLP tools in the Suite. At the
 
 ## _Sentence_
 
-This category holds one entry, Sentence analysis (ALL options GUI), which opens a GUI gathering the tools that allow you to go deeper into the analysis of texts. Instead of broad, sweeping views of your corpus afforded by Topic modeling tools or the Co-Occurrences VIEWER, the sentence-level tools act more like a microscope rather than a telescope. By visualizing the behavior of various textual indicators by sentence index, the tools give you a way to explore the tempo of writing.
+This category holds one entry, Sentence analysis (all options), which opens a GUI gathering the tools that allow you to go deeper into the analysis of texts. Instead of broad, sweeping views of your corpus afforded by Topic modeling tools or the Co-Occurrences VIEWER, the sentence-level tools act more like a microscope rather than a telescope. By visualizing the behavior of various textual indicators by sentence index, the tools give you a way to explore the tempo of writing.
 
 ![](media/TIPS_NLP_NLP_Suite_Tools_of_linguistic_analysis/0003-02.png)

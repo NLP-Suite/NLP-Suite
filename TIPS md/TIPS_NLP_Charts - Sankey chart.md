@@ -8,7 +8,7 @@ The Sankey flowchart allows you to visualize the logical flow between either two
 
 ![](media/TIPS_NLP_Charts_Sankey_chart/0002-00.png)
 
-# _The Sankey GUI_
+## The Sankey GUI
 
 In the Data Visualization GUI (data_visualization_main), open the Relational tab and select Sankey from the ‘Visualize relations’ dropdown menu. Select a ‘csv file field’ and click the + button to add it; do the same for a second field, and for a third one for a 3-way flowchart (click + after the last field too).
 
@@ -16,7 +16,7 @@ You can also specify the number of the most frequent values for each CSV file fi
 
 ![](media/TIPS_NLP_Charts_Sankey_chart/0003-01.png)
 
-# _Sankey interactive graph_
+## Sankey interactive graph
 
 The Sankey chart is displayed as an html, interactive file. You can run your mouse over the boxes or the lines for more information. For example, by hovering over the value “we,” the number of values available will be displayed (1.82k, i.e., 1820), the number of elements to the left (0) and to the right (10) in the flowchart. The lines connecting the selected element (“we”) to other elements in the chart will also be highlighted.
 
@@ -38,6 +38,6 @@ To better visualize relations between elements in the chart, when you hover over
 
 The problem is that when you release the mouse, the element goes back to its original position in the chart.
 
-_Locking elements in a new position in the chart area_
+### Locking elements in a new position in the chart area
 
 To ensure that the new position for an element is saved, while holding the mouse down on a moved element, hit the fn key+any key to save the new position.

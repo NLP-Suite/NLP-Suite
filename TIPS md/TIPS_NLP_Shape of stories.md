@@ -18,13 +18,13 @@ A narrative, true or presumed to be true, relating to important events and celeb
 
 A recital of events that have or are alleged to have happened; a series of events that are or might be narrated.
 
-_And what is an event?_
+### And what is an event?
 
 We seem to be facing here an infinite regress. Franzosi continues (2010:17): But what is an event? Despite the central role of this concept in any definition of narrative, story, and plot, you will be hard-pressed to find a rigorous definition of event in the vast body of literature on narrative. The event almost seems to be taken as a given, as a commonsensical element of the language that does not need to be defined.
 
 … what narrative theorists have in mind when they talk about events is _human action_. Other types of events (and characters) can be part of narrative but only in a subordinate position (e.g., a heat wave and the effect that global warming may have on the probability of this type of event). They don’t play a leading role but only a supportive one (e.g., in a story of older people having to be hospitalized during the heat wave).
 
-_5 Ws + H_
+### 5 Ws + H
 
 **A story, then, involves characters (typically, human) who act in time and space, the** **_scene_ of the action, a text structure that can be summed up in the Who, What, When, Where, Why, and How, or the 5 Ws of journalism + H.**
 
@@ -34,11 +34,11 @@ A good answer would be: it’s complicated. So, let’s turn, once again, to the
 
 “External form or contour; that quality of a material object (or geometrical figure) which depends on constant relations of position and proportionate distance among all the points composing its outline or its external surface; a particular variety of this quality.”
 
-_Visual and beautiful_
+### Visual and beautiful
 
 Nearly all OED definitions of shape have this in common: a focus on the visual, perhaps on the beautiful. **So… however we define shape of a story, it must be visual, perhaps beautiful. We must be able to represent it.**
 
-_Story & plot_
+### Story & plot
 
 There is another OED definition, albeit obsolete, that is of particular interest in this context: “Form, order and arrangement (of words, etc.); course, order (of a story). Obsolete.” The order of a story? There is an old distinction in narrative theory between story and plot. In his _From Words to Numbers,_ Franzosi (2004: 56) thus introduces the distinction between story and plot: It is the Russian formalists who introduced the distinction between story versus plot in narrative (_fabula_ versus _sjužet_). Building upon Aristotle’s idea of plot-structure – mythos, in the master’s own words: “[B]y this term ‘plot-structure’ I mean the organisation of the events” – Tomashevski (1965, p. 67) wrote: “Plot is distinct from story. Both include the same events, but in the plot the events are arranged and connected according to the orderly sequence in which they were presented in the work. [Continued in a note; the story is] “the action itself, … [the plot] how the reader learns of the action.” A story, in other words, refers to a skeletal description of the fundamental events in their natural logical and chronological order (perhaps, with an equally skeletal listing of the roles of the characters in the story).
 
@@ -50,13 +50,13 @@ How would you visualize the differences between story and plot? A question for a
 
 For Aristotle, a story has a beginning, a middle, and an end. What happens in the middle determines whether the story is happy ending (a _comedy_) or unhappy ending (a _tragedy_). A tragedy no doubt is Oedipus’s story who, after much tribulations, ends up unwittingly killing his father and marrying his mother (only the Greeks can think of such horrible stories, with Oedipus’ mother ending up killing herself when she finds out the truth about her new relationship).
 
-_Sentiment analysis_
+### Sentiment analysis
 
 Killing your father is not a good thing. Neither is sleeping with your mother. And we frown upon suicide. That is how we react to these events, _negatively_. Modern computational tools allow us to measure these reactions, to put a number to them. We can use those numbers to plot the unfolding of events, the ups and downs of stories. The technique is called **sentiment analysis**. To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
 
 Our “shape of stories” algorithm is fundamentally based on sentiment scores, computed via a variety of algorithms.
 
-_Story shapes at last!_
+### Story shapes at last!
 
 “There is no reason why the simple shape of stories can’t be fed into a computer. They are beautiful shapes.” says Kurt Vonnegut on a widely viewed video available on YouTube. Vonnegut draws three different types of curves that he calls: “man in a hole”, “boy gets girl”, “Cinderella”.
 
@@ -96,7 +96,7 @@ The NLP Suite GUI for the “Shape of Stories” tool is designed in the followi
 
 First, like other NLP Suite pipelines, it contains ‘? HELP’ buttons that will give you access to helpful tips on the use and results of a specific script. Second, you will find scroll down menus on the lower part of the pipelines that will allow you to access any TIPS files, reminders, or videos helpful for the effective use of the tool of unexperienced users.
 
-_Sentiment Analysis_
+### Sentiment Analysis
 
 The first tick box available to the user is Sentiment Analysis. Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level— whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive, negative, or neutral. Advanced, “beyond polarity” sentiment classification looks, for instance, at emotional states such as “angry”, “sad”, and “happy”. (Wikipedia)
 
@@ -106,7 +106,7 @@ Once you have your sentiment score computed, if you wish to re-use the “Shape 
 
 To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
 
-_Compute & Visualize Corpus Statistics_
+### Compute & Visualize Corpus Statistics
 
 The second script available entitled “Compute & Visualize Corpus Statistics” gives you basic statistics about your corpus such as sentence and word count per text throughout your corpus. The script outputs 2 distinct excel files with word and sentence count gathered below in the excel graph.
 
@@ -132,13 +132,13 @@ Non-Negative Matrix Factorization (NMF) is the third “Shape of Stories” Algo
 
 To learn more about Non-Negative Matrix Factorization, read the TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).
 
-_Parameters GUIs_
+### Parameters GUIs
 
 The NLP Suite allows you to tune parameters of the algorithms in order to get personalized results answering best to your needs and type of Analysis.
 
 To learn more about Parameter Tuning, read the TIPS_NLP_Data reduction algorithms Parameters formulae.
 
-_Best Topic Estimation_
+### Best Topic Estimation
 
 The Best Topic Estimation script is used to find the optimal number of clusters (k) to run the Shape of Stories tool.
 

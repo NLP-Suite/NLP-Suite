@@ -90,11 +90,11 @@ pronouns resolved by the coreference package are tagged in **RED**, with the pro
 
 Although the highlighting is not perfect, it does provide the user an immediate visual tool of comparison.
 
-_Edit on the right-hand side_
+### Edit on the right-hand side
 
 **The user can edit any unresolved or wrongly resolved pronominal cases directly on the right panel, as if it were any text editor and then save the changes.**
 
-_Reminders_
+### Reminders
 
 **Since the function works in memory, for large files this may not be an option. If that is the case, the script will warn the user.**
 

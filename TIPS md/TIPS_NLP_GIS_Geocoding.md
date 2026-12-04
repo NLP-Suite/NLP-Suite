@@ -164,7 +164,7 @@ You can then export this data to various formats:
 
 You can also use a combination of CARTO (formerly CartoDB; a paid service, with a free trial) and QGIS (free software) to geocode placenames and export coordinates, respectively. CARTO is a web-based map-making and GIS analysis platform.
 
-_Geocoding in CartoDB_
+#### Geocoding in CartoDB
 
 Open the CARTO website (https://carto.com/) in your default browser. Create a free account and you will enter a page similar to this:
 
@@ -202,7 +202,7 @@ Go back to the **Data View** at the top of the screen to view the actual dataset
 
 Alternatively, if you would prefer not to use QGIS, you can export the data as a KML file and convert the KML to an Excel spreadsheet. This process is described in the TIPS file TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf.
 
-_Geocoding in QGIS_
+#### Geocoding in QGIS
 
 QGIS is a free, open-source GIS software that is an alternative to ArcGIS. It is useable on Windows, Macs and Linux. You can download QGIS from https://qgis.org/download/.
 
@@ -212,7 +212,7 @@ You have the option of using either Google Maps or OpenStreetMap as the web serv
 
 **Warning!!! Geocoding is VERY slow. Be patient!!! Most importantly, don’t give up thinking that QGIS has frozen up.**
 
-_QGIS – Exporting the Longitude/Latitude file from the Shapefile_
+#### QGIS – Exporting the Longitude/Latitude file from the Shapefile
 
 Once you have QGIS installed, open it. You should enter a blank home screen. Select **Add Vector Layer** from the left panel (highlighted in red)
 

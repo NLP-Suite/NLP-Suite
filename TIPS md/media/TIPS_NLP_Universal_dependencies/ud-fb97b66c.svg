@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="dc2267f68d0c43dbaac37bbef91a79f4-0" class="displacy" width="276" height="155.5" direction="ltr" style="max-width: none; height: 155.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="107.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">1</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="107.5">
+    <tspan class="displacy-word" fill="currentColor" x="112">December</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="112"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="107.5">
+    <tspan class="displacy-word" fill="currentColor" x="194">2016</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="194"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-dc2267f68d0c43dbaac37bbef91a79f4-0-0" stroke-width="1.5px" d="M40,83.5 40,69.83333333333333 109.5,69.83333333333333 109.5,83.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-dc2267f68d0c43dbaac37bbef91a79f4-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">flat</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M109.5,85.5 L113.5,77.5 105.5,77.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-dc2267f68d0c43dbaac37bbef91a79f4-0-1" stroke-width="1.5px" d="M40,83.5 40,56.16666666666667 194.0,56.16666666666667 194.0,83.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-dc2267f68d0c43dbaac37bbef91a79f4-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">flat</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M194.0,85.5 L198.0,77.5 190.0,77.5" fill="currentColor"/>
+</g>
+</svg>

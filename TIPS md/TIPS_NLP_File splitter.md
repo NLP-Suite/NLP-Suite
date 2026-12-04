@@ -4,7 +4,7 @@ title: "File splitter"
 
 # A file splitter GUI
 
-In the NLP Suite main menu, type File splitter in the search box and select File splitter (file content) to open the File splitter GUI; or open File handler (all options) under GENERAL UTILITY, Data & files, and click File splitter (Open GUI).
+In the NLP Suite main menu, under GENERAL UTILITY, Pre-processing, select File splitter (file content) to open the File splitter GUI; or open File handler (all options), under Data & files or Pre-processing, and click File splitter (Open GUI).
 
 ![](media/TIPS_NLP_File_splitter/0001-05.png)
 
@@ -16,11 +16,11 @@ When running from source code, you can also open the same GUI with python src/fi
 
 It takes a text file and splits it into a set of smaller subfiles using a variety of criteria.
 
-# _Split options_
+## Split options
 
 The GUI provides several options for splitting.
 
-_Split a merged file with filename embedded in separator strings_
+### Split a merged file with filename embedded in separator strings
 
 You can split a previously merged file with filenames embedded in start/end strings (e.g., \<@#The New York Times_11-02-1992_4_1#@>). **You can only split a merged file if the merged file contains special start/end strings. The algorithm uses these strings to split the file.**
 
@@ -36,7 +36,7 @@ In INPUT the splitter script expects two types of txt-type files
 
 In OUTPUT, the script will split the main file into sub-documents, one document for each of the headings listed in the TOC file.
 
-_Split by number of words_
+### Split by number of words
 
 You can split a txt file into separate files using a maximum number of words as the criterion for splitting.
 
@@ -52,11 +52,11 @@ You also have the option to split a file by the **First occurrence** of the expr
 
 THE SCRIPT CAN EITHER SEARCH IN A CONLL TABLE OR IN TEXT FILE.
 
-_Split by string_
+### Split by string
 
 You can split a text file into separate files using special string values as the criterion for splitting. **The option is currently under generalizing and testing.**
 
-_Split by an empty blank line_
+### Split by an empty blank line
 
 Splits a txt file at every blank line.
 
@@ -68,7 +68,7 @@ _Split by Beginning-Middle-End K-sentences and Split by word(s) (extract sentenc
 
 Extract sentences rather than split the whole file.
 
-_Split csv merged file into separate files by Document ID_
+### Split csv merged file into separate files by Document ID
 
 Splits a csv file into one csv per Document ID.
 

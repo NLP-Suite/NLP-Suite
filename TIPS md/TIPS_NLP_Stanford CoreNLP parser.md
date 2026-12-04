@@ -10,7 +10,7 @@ In Natural Language Processing (NLP) a parser is used to determine the syntactic
 
 As we read on the Stanford CoreNLP website (<https://nlp.stanford.edu/software/lex-parser.shtml>) parsers’ “development was one of the biggest breakthroughs in natural language processing in the 1990s.”
 
-# _Freeware open-source parsers_
+## Freeware open-source parsers
 
 There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), https://gate.ac.uk/;  Apache OpenNLP, https://opennlp.apache.org/; NLTK (Natural Language Toolkit) http://www.nltk.org/). See the TIPS file TIPS_NLP_NLP software options.pdf.
 
@@ -28,11 +28,11 @@ The NLP Suite implements two types of CoreNLP parsers:
 
 The parsers are constantly updated (https://stanfordnlp.github.io/CoreNLP/parse.html).
 
-# _System requirements_
+## System requirements
 
 The parser requires a reasonable amount of memory (at least 100MB to run as a PCFG parser on sentences up to 40 words in length; typically around 500MB of memory to be able to parse similarly long typical-of-newswire sentences using the factored model).
 
-_Java_
+### Java
 
 Stanford CoreNLP is an NLP package written in Java. The NLP Suite downloaded as a zip (Windows or Mac) includes Java, so you need nothing more. Only when running the NLP Suite from source code do you need to install the **freeware** Java on your machine (see the TIPS file TIPS_NLP_Java download install run.pdf).
 
@@ -50,11 +50,11 @@ Here is what the output CoNLL table for the story of _The Three Little Pigs_ in 
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_parser/0003-02.png)
 
-# _The neural-network dependency parser and clausal tags_
+## The neural-network dependency parser and clausal tags
 
 The neural-network parser does not produce clausal tags. The column will be empty in the CoNLL table.
 
-# _Faulty results?_
+## Faulty results?
 
 NLP parsers are far from perfect, although they are getting better and better at 95% accuracy.
 

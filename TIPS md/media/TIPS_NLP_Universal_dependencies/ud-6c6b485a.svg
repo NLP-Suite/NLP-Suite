@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="1c73d2e80b3e477b9fa40e2113ccea05-0" class="displacy" width="378" height="189.5" direction="ltr" style="max-width: none; height: 189.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="141.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">jmenovat</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">to-appoint</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="141.5">
+    <tspan class="displacy-word" fill="currentColor" x="146">někoho</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="146">someone</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="141.5">
+    <tspan class="displacy-word" fill="currentColor" x="262">generálem</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="262">as-a-general</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-1c73d2e80b3e477b9fa40e2113ccea05-0-0" stroke-width="1.5px" d="M40,117.5 40,98.16666666666667 143.5,98.16666666666667 143.5,117.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-1c73d2e80b3e477b9fa40e2113ccea05-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">obj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M143.5,119.5 L147.5,111.5 139.5,111.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-1c73d2e80b3e477b9fa40e2113ccea05-0-1" stroke-width="1.5px" d="M40,117.5 40,78.83333333333334 262.0,78.83333333333334 262.0,117.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-1c73d2e80b3e477b9fa40e2113ccea05-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">xcomp</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M262.0,119.5 L266.0,111.5 258.0,111.5" fill="currentColor"/>
+</g>
+</svg>

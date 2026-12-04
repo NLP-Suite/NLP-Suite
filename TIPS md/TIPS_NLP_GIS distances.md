@@ -20,8 +20,6 @@ Each option reports both geodesic and great-circle distances, in miles and kilom
 
 ![](media/TIPS_NLP_GIS_distances/0001-06.png)
 
-(Older version of the GUI: the geocoder and the two location-column menus are gone; the tool now forms the pairs itself.)
-
 ## _Why computing distances?_
 
 The three types of distance computed by the GIS distance algorithms provide answers to different questions.

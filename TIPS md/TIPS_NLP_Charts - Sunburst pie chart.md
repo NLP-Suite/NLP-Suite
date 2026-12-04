@@ -8,7 +8,7 @@ The Sunburst pie chart, known by multiple names such as **ring chart** and **rad
 
 ![](media/TIPS_NLP_Charts_Sunburst_pie_chart/0002-00.png)
 
-# _The Sunburst pie chart GUI and input csv file_
+## The Sunburst pie chart GUI and input csv file
 
 Suppose that you want to visualize the values of the NER PERSON for the corpus of Chinese Government Work Reports (CGWR). The filenames in the corpus (e.g., 1954_Mao_Zhou.txt) contain the year of the report (e.g., 1954), the name of the President (e.g., Mao), and the name of the Premier (e.g., Zhou).
 
@@ -34,7 +34,7 @@ The display tells you that you have selected the files with the following embedd
 
 Now you hit RUN to display the following chart.
 
-# _The Sunburst pie chart output_
+## The Sunburst pie chart output
 
 And here is the output, the fully interactive html Sunburst pie chart.
 
@@ -50,7 +50,7 @@ Hovering over any part of the chart will display information about that slice.
 
 Click repeatedly at the center core of the pie to return to the original display.
 
-# _The Filtering options_
+## The Filtering options
 
 By default, the Filtering options is set to **No filtering**. This option allows for all values in the selected variables (i.e., slices in the circles) potentially resulting in very dense circles, depending on the number of values in each slice.
 

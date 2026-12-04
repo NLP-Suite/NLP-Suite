@@ -10,7 +10,7 @@ In the Stanford CoreNLP GitHub website we read (https://stanfordnlp.github.io/Co
 
 See also Christopher Manning’s advice at https://stackoverflow.com/questions/29352149/stanford-parser-out-of-memory
 
-# _Where does all the memory go when using Stanford CoreNLP?_
+## Where does all the memory go when using Stanford CoreNLP?
 
 There are three big places that memory goes:
 
@@ -20,7 +20,7 @@ There are three big places that memory goes:
 
 3. Very large data structures in memory that are used by some NLP algorithms (**sentence size matters!**)
 
-## Secret number 1 for memory problems: The annotator you choose matters
+### Secret number 1 for memory problems: The annotator you choose matters
 
 **“How slow and memory intensive CoreNLP is depends on the annotators you choose.** This is the first rule. … Of course, sometimes the choices that are fast and memory efficient aren’t the choices that produce the highest quality annotations. Sometimes you have to make trade-offs.”
 
@@ -36,11 +36,11 @@ The shift-reduce constituency parser also has very large models. If you run with
 
 **Java is the main culprit in gobbling up memory.** “Strings are internally memory-expensive in Java. Each token is represented as an Object, which stores various token attributes, such as token offsets, which are themselves represented as Objects.” **These Java tasks use up plenty of memory.**
 
-## Secret number 2 for memory problems: Limit document size
+### Secret number 2 for memory problems: Limit document size
 
 “A whole “document” is represented in memory while processing it. Therefore, if you have a large file, like a novel, the next secret to reducing memory usage is to not treat the whole file as a “document”. **Process a large file a piece, say a chapter, at a time, not all at once.”**
 
-## Secret number 3 for memory problems: Limit sentence size
+### Secret number 3 for memory problems: Limit sentence size
 
 The Stanford CoreNLP traditional englishPCFG.ser.gz constituency parsing takes memory space proportional to the square of the longest sentence length, with a large constant factor. “Parsing sentences that are hundreds of words long will take additional gigabytes of memory just for the parser data structures. **The easiest fix for that is just to not parse super-long sentences.** You can do that with a property like: **-parse.maxlen** 70. This can be a fine solution for something like web pages or newswire, where anything over 70 words is likely a table or list or something that isn’t a real sentence. However, it is unappealing for James Joyce: Several of the sentences in Chapter 13 are over 100 words but are well-formed, proper sentences. For example, here is one of the longer sentences in the chapter:
 
@@ -52,9 +52,9 @@ Nevertheless, in general, very long sentences blow out processing time and memor
 
 **The NLP Suite automatically checks the memory installed on your computer when you run Stanford CoreNLP, and warns you if it is under 10 GB.** The memory CoreNLP may use is set with the Memory slider in the Parser & language setup GUI (1 to 16 GB; 4 GB by default). You can check your computer’s memory yourself following these instructions. **8GB of memory may not be enough to run some of the more resource-demanding annotators (e.g., parser) on large files.**
 
-# _Mac_
+## Mac
 
-_Via command line_
+### Via command line
 
 Open command line and type:
 
@@ -68,9 +68,9 @@ _Via About This Mac pane_
 
 2. Select About This Mac. The window shows the Memory installed (e.g., 16 GB).
 
-# _Windows_
+## Windows
 
-_Via command line_
+### Via command line
 
 In command line type:
 
@@ -80,7 +80,7 @@ In command line type:
 
 16,243 MB is about 15.9 GB (16,243 ÷ 1,024), i.e., a computer sold as 16 GB.
 
-_Via Windows Start menu_
+### Via Windows Start menu
 
 Click on the Windows Start menu and type in System Information. A list of search results pops up, among which is the System Information utility. Click on it. Scroll down to Installed Physical Memory (RAM) and see how much memory is installed on your computer.
 
@@ -134,7 +134,7 @@ In the NLP Suite you do not need to do this: set the maximum memory for Stanford
 
 (-Xms the minimum, -Xmx the maximum; replace M, megabytes, with G for gigabytes).
 
-# _Recommendations about heap size_
+## Recommendations about heap size
 
 It is recommended to increase the Java heap space only up to one-half of the total RAM available on the server. Increasing the Java heap space beyond that value can cause performance problems. For example, if your server has 16 GB of RAM available, then the maximum heap space you should use is 8 GB.
 

@@ -8,31 +8,31 @@ title: "Anaconda & pip useful commands"
 
 ## _Useful conda commands_
 
-_Change/activate environment_
+### Change/activate environment
 
 _conda activate NLP_
 
 will place you in a specific environment (e.g., NLP)
 
-_Create a new environment_
+### Create a new environment
 
 _conda create -n NLP python=3.11 -y_
 
 will re-create the NLP environment that you may have accidentally deleted. You will then need to run _conda activate NLP_ and _CD_ to the NLP folder then _python -m pip install -r requirements.txt_ followed by _python -m pip install -r requirements-windows.txt_ (on a Mac, _requirements-mac.txt_) to reinstall all packages and be back to where you were before deleting the NLP environment.
 
-_Delete an environment_
+### Delete an environment
 
 _conda env remove --name NLP_
 
 will delete an environment (e.g., NLP) wrongly created or no longer necessary.
 
-_List all environments_
+### List all environments
 
 _conda info --envs_ or _conda env list_
 
 either command will give you a list of the environments on your machine; you will see at least two environments, base and NLP.
 
-_List all Python packages_
+### List all Python packages
 
 _conda list_
 
@@ -44,7 +44,7 @@ will give you a list of all Python packages installed in a specific environment;
 
 _pip install -r requirements.txt_
 
-_Permission error_
+### Permission error
 
 The installation of some packages (e.g., pdfminer.six) may give you a permission error. In that case, add --user to the pip command, for instance,
 
@@ -62,7 +62,7 @@ _conda activate NLP_
 
 ## _Useful pip commands_
 
-_Install a Python package_
+### Install a Python package
 
 _pip install pandas_
 
@@ -76,13 +76,13 @@ _pip install pandas==2.2.3_
 
 will install a specific version of a package (e.g., pandas 2.2.3) in the selected environment
 
-_Uninstall a Python package_
+### Uninstall a Python package
 
 _pip uninstall pandas_
 
 will uninstall a package (e.g., pandas) in the selected environment
 
-_Show the version of Python package_
+### Show the version of Python package
 
 _pip show pandas_
 

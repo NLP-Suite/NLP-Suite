@@ -36,7 +36,7 @@ _Homoioteleuton, Polysyndeton_
 
 ### Separation
 
-_Articulus, Membrum, Paronomasia, Taxis_
+#### Articulus, Membrum, Paronomasia, Taxis
 
 **Figures of words** are not just embellishments and ornaments. They can serve specific persuasive functions by appealing, for instance, to **pathos**: such can be some figures of repetition (e.g., symploce, epizeuxis, diacope) and of separation (e.g., articulus).
 

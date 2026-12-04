@@ -32,7 +32,7 @@ _An Excel chart opened with macros disabled: the chart area is blank._
 
 ## _Windows OS_
 
-_Step 1: Enabling macros_
+### Step 1: Enabling macros
 
 In order to display in a text box point-by-point information for a data series in an Excel chart, you need first to do the following:
 
@@ -74,7 +74,7 @@ And here is what you see.
 
 ## _Mac OS: Enabling Excel macros_
 
-_Step 1: Enabling macros_
+### Step 1: Enabling macros
 
 1. Open Excel.
 

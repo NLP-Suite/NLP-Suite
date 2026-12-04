@@ -14,7 +14,7 @@ If you select a field in the Date field dropdown, that field is used. Otherwise 
 
 ![](media/TIPS_NLP_Charts_Time_mapper/0001-08.png)
 
-# _Time mapper GUI and input_
+## Time mapper GUI and input
 
 ![](media/TIPS_NLP_Charts_Time_mapper/0002-00.png)
 
@@ -28,7 +28,7 @@ On the Temporal tab of the Data visualization GUI, select Time mapper in the Vis
 
 4. whether the output displayed by the visualization algorithm should be cumulative (the Cumulative checkbox).
 
-# _Time mapper output_
+## Time mapper output
 
 The following example is **yearly cumulative data of the NER variable from the CoNLL table** using the POTUS inaugural addresses and State of the Union speeches.
 

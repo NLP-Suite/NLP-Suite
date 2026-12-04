@@ -6,7 +6,7 @@ title: "Setup INPUT-OUTPUT options"
 
 The computational linguistic tools in the NLP-Suite by and large require txt files in **input** for analysis, whether a single file or a set of files in a directory (the _corpus_). Occasionally, a specific tool may expect a pdf file in input (e.g., the pdf converter tools) or csv files (e.g., the Excel charts tool or the GIS – Geographic Information System – tools). But unless otherwise specified, the typical file type in input is txt. In **output**, the typical file type produced by the NLP-Suite tools is csv, but could also be txt (e.g., pdf file converter or co-reference resolution tools), HTML (e.g., the various annotators), KML (e.g., the GIS tools that produce files to be displayed in Google Earth Pro or Google Maps).
 
-# _The default I/O configuration_
+## The default I/O configuration
 
 Typically, a researcher will analyze the same corpus through various NLP tools. It is convenient to have a **default set of Input/Output, I/O, options**. These I/O configuration options will be used by every GUI (Graphical User Interface) NLP tool. You can setup the default I/O configuration in the opening GUI, the NLP_menu_main.
 
@@ -22,19 +22,19 @@ If any I/O values are missing (as in the GUI displayed here), a warning message 
 
 ![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0003-00.png)
 
-## Select INPUT TXT file
+### Select INPUT TXT file
 
 Click on the _Select INPUT TXT file_ button if you wish to process a single txt file.
 
-## Select INPUT files directory
+### Select INPUT files directory
 
 Click on the _Select INPUT files directory_ button if you wish to process all the txt files contained in a directory.
 
-## The INPUT/OUTPUT options are mutually exclusive
+### The INPUT/OUTPUT options are mutually exclusive
 
 The two I/O options _Select INPUT TXT file_ and _Select INPUT files directory_ are mutually exclusive, i.e., you can only enter one or the other. If you have selected a txt file (as displayed on the I/O widgets) and would rather select a txt file directory, simply click the _Select INPUT files directory_ button and select a directory. The option associated with the _Select INPUT TXT file_ button will be cleared and the next directory option will be displayed.
 
-## Select OUTPUT files directory
+### Select OUTPUT files directory
 
 Click on the _Select OUTPUT files directory_ button to select the directory where all the files produced by the NLP Suite tools (csv, txt, html, kml, jpg) will be saved.
 
@@ -42,11 +42,11 @@ Values saved in the _NLP_default_IO_config.csv_ file will be used for all GUIs i
 
 Until a default I/O configuration has been saved, the RUN button of every tool is disabled, and you will not be able to run any algorithm.
 
-# _The alternative, GUI-specific I/O configuration_
+## The alternative, GUI-specific I/O configuration
 
 As a data analyst, it is very likely that you will analyze a single corpus with a variety of NLP tools. In this case, the default I/O configuration will be ideal. You will not need to enter a new configuration for the different tools you use. However, for a specific tool accessed via a specific GUI (e.g., GIS_main) you may need different I/O options. For instance, the tool may require a csv or an html file in input, or you may wish to run a test on a sample txt file rather than the default options. Whatever the reasons…
 
-## How do you set up a GUI-specific I/O configuration?
+### How do you set up a GUI-specific I/O configuration?
 
 When you run any NLP-Suite tool, e.g., Stanford CoreNLP, the GUI will display at the top the standard, default configuration (the dropdown menu is set to Default I/O configuration).
 
@@ -59,8 +59,6 @@ But, by clicking on the dropdown menu, you can also choose the option _Select an
 ![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0004-06.png)
 
 Select a GUI-specific config csv file in the dialog that opens, or press Cancel to set up new I/O options for this GUI.
-
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0004-08.png)
 
 The setup window at the top of the GUI will now display a different set of available options. How do you enter these options, or change them, if none are available?
 

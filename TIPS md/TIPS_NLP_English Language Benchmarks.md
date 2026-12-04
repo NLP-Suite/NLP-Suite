@@ -38,15 +38,15 @@ See Biber’s claim of ‘involvement-informational’ dichotomy of females’ (
 
 For a brilliant analysis of the use of gerundives, see Moretti and Pestre (2015).
 
-# _Active and passive forms_
+## Active and passive forms
 
 On the distribution of active and passive forms in large corpora of modern English, see Francis and Kučera (1982:554–555).
 
-# _Nominalization_
+## Nominalization
 
 Nominalization: turning verbs into nouns (e.g., “The _scolding_ of the child was inappropriate.”). Biber (1988: 14–19 and Chapter 7) shows passive syntactic sentence structures and nominalization always go hand-in-hand in a variety of text genres.
 
-# _“Junk” words/Stop words_
+## “Junk” words/Stop words
 
 Fewer than 400 function words account for over half of the words we use in daily speech, considering that the average native English speaker has a vocabulary of over 100,000 words (e.g., Pennebaker et al. 2003: 570; Chung and Pennebaker 2007: 347)
 
@@ -76,7 +76,7 @@ Moretti, Franco and Dominique Pestre. 2015. “BANKSPEAK: The Language of World 
 
 Pennebaker, J.W., Mehl, M.R., Niederhoffer, K.G. 2003. “Psychological aspects of natural language use: our words, our selves.” _Annu. Rev. Psychol._ 54, 547–577.
 
-# _TIPS_
+## TIPS
 
 - TIPS_NLP_Style analysis.pdf
 - TIPS_NLP_Clause analysis.pdf

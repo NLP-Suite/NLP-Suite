@@ -54,11 +54,11 @@ A text is utf-8 compliant when all of the characters in the text are valid utf-8
 
 There are at least two good reasons for making sure that a text is utf-8 compliant.
 
-_First good reason: The NLP Suite and Stanford CoreNLP_
+### First good reason: The NLP Suite and Stanford CoreNLP
 
 All NLP Suite scripts read, process, and save data in utf-8 encoding standard. In particular, the Stanford CoreNLP algorithms which form the basis of many of the NLP Suite algorithms will break with non utf-8 text data.
 
-_Second good reason: The encoding standard of the world’s websites_
+### Second good reason: The encoding standard of the world’s websites
 
 **UTF-8 is by far the most common encoding for the World Wide Web**, accounting for 95% (global average), up to 100% for some languages, of all web pages as of 2020. **No encoding other than UTF-8 is very popular on the web for any country.**
 

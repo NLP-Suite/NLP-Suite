@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="8d29d118ef574e0aba0d016d253bfed7-0" class="displacy" width="300" height="163.5" direction="ltr" style="max-width: none; height: 163.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="115.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">Ludwig</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="115.5">
+    <tspan class="displacy-word" fill="currentColor" x="120">van</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="120"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="115.5">
+    <tspan class="displacy-word" fill="currentColor" x="210">Beethoven</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="210"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-8d29d118ef574e0aba0d016d253bfed7-0-0" stroke-width="1.5px" d="M130,91.5 130,76.5 207.5,76.5 207.5,91.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-8d29d118ef574e0aba0d016d253bfed7-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">case</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M130,93.5 L126,85.5 134,85.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-8d29d118ef574e0aba0d016d253bfed7-0-1" stroke-width="1.5px" d="M40,91.5 40,61.5 210.0,61.5 210.0,91.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-8d29d118ef574e0aba0d016d253bfed7-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">nmod</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M210.0,93.5 L214.0,85.5 206.0,85.5" fill="currentColor"/>
+</g>
+</svg>

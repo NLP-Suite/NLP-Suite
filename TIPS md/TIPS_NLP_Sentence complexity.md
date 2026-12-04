@@ -52,7 +52,7 @@ The NLP Suite sentence complexity algorithm writes a csv file with, for each sen
 
 We recommend several other useful tools for understanding how complex a text is.
 
-_Visualizing the parse tree_
+### Visualizing the parse tree
 
 Do try visualizing the parse tree with the checkbox “Visualize sentence structure (via dependency tree)” in the Sentence analysis GUI, which draws one tree per sentence.
 
@@ -62,11 +62,11 @@ _Clausal analysis_
 
 Sentence complexity fundamentally depends upon how a sentence is structured in clauses. Run Clause analysis in the CoNLL table analyzer to see how a text organizes its sentences.
 
-_Text readability_
+### Text readability
 
 The option Sentence/text readability (via textstat) provides several measures of readability, in terms of how many years of formal education it takes to understand a text, starting from grade 1 (of the American education system).
 
-_Unusual words_
+### Unusual words
 
 Unusual words (and not just because a word is misspelled) do not contribute to sentence complexity at the syntactical level but they do contribute to text readability at the semantic level. Run Unusual words (via NLTK) to get a list of unusual words in your documents.
 

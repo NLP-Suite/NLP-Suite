@@ -2,8 +2,6 @@
 title: "Excel Charts"
 ---
 
-# Excel Charts
-
 _Images and information consolidated from Microsoft Office’s support website, with some additional information added._
 
 ## How to create an Excel chart from the Excel charts GUI

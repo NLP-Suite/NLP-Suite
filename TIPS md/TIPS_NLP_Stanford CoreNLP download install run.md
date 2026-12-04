@@ -14,7 +14,7 @@ You can download the latest release of the Java CoreNLP at
 
 The screenshots show version 4.1.0; download whatever release is current. Click the download link of the latest release. You will find a zip file in your Downloads folder; it takes several minutes to download, since it is very large.
 
-# _Stanford CoreNLP installation_
+## Stanford CoreNLP installation
 
 Once download is complete, unzip CoreNLP.
 

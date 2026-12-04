@@ -30,15 +30,15 @@ There are two architectures of training Word2Vec:  CBOW (Continuous Bag-of-Words
 
 There are dozens of parameters that can be used to train Word2Vec; the NLP Suite allows the user to set up the following four parameters: the training model architecture (Skip-Gram, the default, or CBOW; see above), vector size, window size, and minimum count.
 
-# _Vector size_
+## Vector size
 
 The dimensionality of the resulting word vectors; if you have a large corpus (> few billion tokens) you can go up to 300 dimensions. Generally, word vectors with more dimensions give better result. Word2Vec guidance is vague of this. The standard Word2Vec model pre-trained with Google News has 300 dimensions, and therefore, usually use 200 or fewer under the rationale that our corpus and vocabulary are much smaller than Google News (default: 100).
 
-# _Window size_
+## Window size
 
 Maximum distance between the current and predicted word within a sentence; in other words, how many words come before and after your given word. This distance varies depending on what you are interested in (between 2-10 in general). Larger windows tend to capture more topic/domain information – what other words are used in related discussions. However, smaller windows tend to capture more about the word itself – what other words are functionally similar. Therefore, if you are more interested in semantic meaning, smaller window sizes work better (default: 5).
 
-# _Minimum count_
+## Minimum count
 
 Ignores all words with total frequency lower than this; if all the frequencies of each word are lower than this, an error is raised; cannot train the model. Therefore, when dealing with single text file with low frequency of words, you should set this very low (default: 5).
 
@@ -54,7 +54,7 @@ The resulting vectors for each word will be displayed in a two-dimensional (2D, 
 
 With “Plot word vectors” selected (the default), the NLP Suite reduces the word vectors with t-SNE and plots them in 2D or 3D; “Do not plot word vectors” skips the plot.
 
-# _What is t-SNE?_
+## What is t-SNE?
 
 T-SNE is a machine learning algorithm for visualization based on nonlinear dimensionality reduction technique. The basic idea of t-SNE is to reduce dimensional space keeping relative pairwise distance between points, so points which were initially far from each other are also located far away, and close points are also converted to close ones. However, the t-SNE has a non-convex objective function, which is minimized using a gradient descent optimization with random initiation, so different runs produce slightly different results.
 

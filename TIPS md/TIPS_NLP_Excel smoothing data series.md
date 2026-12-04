@@ -48,7 +48,7 @@ Both Exponential smoothing and Moving average options will be displayed among th
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0005-00.png)
 
-# _Exponential smoothing_
+## Exponential smoothing
 
 Let’s now focus on Exponential smoothing by considering an example.
 
@@ -84,11 +84,11 @@ Explanation: because we set alpha to 0.1, the previous data point is given a rel
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0008-00.png)
 
-## Conclusion
+### Conclusion
 
 The smaller alpha (larger the damping factor), the more the peaks and valleys are smoothed out. The larger alpha (smaller the damping factor), the closer the smoothed values are to the actual data points.
 
-# _Moving average_
+## Moving average
 
 Let’s now consider another example based on sentiment analysis for the Moving average option.
 
@@ -106,7 +106,7 @@ Enter the appropriate values: the range of values in the column input. Click the
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0010-00.png)
 
-## Two things to notice
+### Two things to notice
 
 1. The #N/A values indicate that values are Not Available since with an interval of 10 the first available value would be at 11.
 

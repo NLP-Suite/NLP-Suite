@@ -4,7 +4,7 @@ title: "File checker & converter & cleaner"
 
 # A file checker & converter & cleaner GUI
 
-In the NLP Suite main menu you will find two options – File checker (file content) and File-type converter (csv, docx, pdf, rtf --> txt) – that open the GUI with several options to check the content of files and convert the type of files.
+In the NLP Suite main menu you will find, under GENERAL UTILITY, Pre-processing, two options – Check file content and Convert csv, docx, pdf and rtf files to txt – that open the GUI with several options to check the content of files and convert the type of files.
 
 ![](media/TIPS_NLP_File_checker_converter_cleaner/0001-05.png)
 

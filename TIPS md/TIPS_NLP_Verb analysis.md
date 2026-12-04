@@ -32,7 +32,7 @@ Passive voice example:  The apple was eaten by John.
 
 In the CoNLL table verb voice is found in a combination of DEPREL  (Dependency Relation) and POSTAG (Part of Speech Tags) values. A verb with POSTAG value “VBN” (past participle) is counted as passive when it follows a word with DEPREL value “aux:pass” (passive auxiliary, e.g., “was” in “was eaten”). All other verbs (POSTAG values starting with VB) are counted as active.
 
-_Passive voice and agency_
+### Passive voice and agency
 
 Together with nominalization (i.e., the turning of a verb into a noun, e.g., the lynching, the attack, the rape), passive voices can be taken as a sign of **denial of agency**. In an active sentence, syntactic subject and semantic role of agent overlap and the agent is marked (“the police charged the demonstrators”, the police is both subject and agent); in a passive voice (“the demonstrators were charged by the police”), the subject is now the demonstrators and the agent is unmarked. Furthermore, the agent can be omitted altogether in a passive sentence and still produce a grammatically correct sentence (“the demonstrators were charged”). You may also run noun analysis on the use of passive nouns. Which nouns, particularly social actors, are used in the passive form?
 
@@ -52,7 +52,7 @@ Each modal is counted in one class only. Can/May groups possibility, ability and
 
 ## _Modality Values_
 
-Halliday (1985, pp. 358, 362) classified modals into three degrees of _value_: high, median and low. High-value modal verbs are “must”, “ought to”, and “have to;” median-value modal verbs are “will”, “shall”, and “should;” low-value modal verbs are “can”, “could”, “may”, and “might”. The verb analysis counts as high-value the modals (POSTAG MD) must and need, as median-value will, would, shall and should, and as low-value can, could, may and might. The three sets of modality values are associated with different levels of probability of an action (certain, probable, possible), of usuality (always, usually, sometimes), obligation (required, supposed, allowed), and inclination (determined, keen, willing).
+Halliday (1985, pp. 358, 362) classified modals into three degrees of _value_: high, median and low. High-value modal verbs are “must”, “ought to”, and “have to;” median-value modal verbs are “will”, “shall”, and “should;” low-value modal verbs are “can”, “could”, “may”, and “might”. The verb analysis counts as high-value the modals (POSTAG MD) must, ought and need, plus have to and be to followed by a verb (“have to go”, “is to leave”); as median-value will, would, shall, should, ’ll and ’d; and as low-value can, could, may and might. Upper and lower case count the same (Must, must). The three sets of modality values are associated with different levels of probability of an action (certain, probable, possible), of usuality (always, usually, sometimes), obligation (required, supposed, allowed), and inclination (determined, keen, willing).
 
 ## _Mood_
 

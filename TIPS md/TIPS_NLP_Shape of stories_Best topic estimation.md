@@ -36,7 +36,7 @@ The **Average Number of Empty Topics** is computed using the number of topics le
 
 Using the two coefficients described above, the script creates two scatterplots (dispersion coefficient vs topic number.png and avg. number of empty clusters over total.png) and one CSV file (best_topic_estimation_stats.csv).
 
-_Average Number of Blank Topics Plot_
+### Average Number of Blank Topics Plot
 
 Below is the graph showing, for each value of k (the number of clusters), the average number of empty clusters as a share of k. The _x axis_ is the value of k (2 to 149) and the _y axis_ is that share, from 0 to 1.
 

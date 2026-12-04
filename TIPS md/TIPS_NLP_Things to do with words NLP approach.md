@@ -94,11 +94,11 @@ These types of apostrophes and quotes ‘ “ can give visualization problems in
 
 The TIPS will explain how/why these Windows symbols can be problematic.
 
-_Find & Replace String_
+#### Find & Replace String
 
 If there are some weird characters or words dispersed through your corpus, the Find & Replace function will change them in all the files in your corpus.
 
-_Run spell checking_
+#### Run spell checking
 
 Open the spell check GUI from the NLP Suite main menu: Spelling checkers.
 
@@ -112,15 +112,15 @@ Run any of the many available options for spell checking and automatically corre
 
 Let’s look at the tools that can provide a general overview of the corpus.
 
-_What’s in your corpus?_
+#### What’s in your corpus?
 
 From the NLP Suite main menu, open CORPUS PROFILER. WHAT'S IN YOUR CORPUS? A SWEEPING VIEW. The Corpus Profiler runs a battery of analyses (how big and how varied the corpus is; who said what, and when; where it all happens; grammar and structure; what the words mean; what it is about; who did what to whom; how it feels) and gives you an HTML report and a paper-style summary of the main characteristics of your corpus.
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-00.png)
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-01.png)
-
 The _Compute corpus statistics_ option of the Corpus/document(s) statistics (Sentences, words, lines) GUI will give you basic corpus statistics: number of documents, sentences, and words per document, and frequency of top 20 words, and all visualized in Excel charts. Documents in the output csv file have hyperlinks that can open each document directly from the csv file.
+
+![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-01.png)
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-03.png)
 
@@ -143,8 +143,6 @@ Try out the NLP Suite Topic modeling GUI (main menu: Topic modeling (via MALLET 
 - TIPS_NLP_Topic modeling Gensim.pdf
 - TIPS_NLP_Topic modeling Mallet.pdf
 - TIPS_NLP_Topic modeling and corpus size.pdf
-
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0007-07.png)
 
 The Corpus Profiler’s other options (Who said what, and when?; What do the words mean?; Where does it all happen?) answer a series of questions about your corpus:
 
@@ -174,7 +172,7 @@ Try out the many word cloud options in the NLP Suite tool **wordclouds_main.py.*
 
 TIPS_NLP_Wordclouds Visualizing word clouds.pdf
 
-_n-grams, co-occurrences and the Viewer_
+#### n-grams, co-occurrences and the Viewer
 
 You can compute the frequency of words (or even characters in words) that occur alone (1gram or unigram), in pairs (2-gram or bigram), in sets of 3 (3-gram or trigram), 4… and so on. These will be visualized in Excel charts. You may even visualize them by sentence ID, i.e., plotting them in relation to where each type of n-gram occurs in the text. Some authors claim that n-grams, both characters and words, can be good indicators of an author’s style.
 
@@ -206,7 +204,7 @@ Parsers produce in output a file called CoNLL table that, for each word, registe
 - TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf
 - TIPS_NLP_NER (Named Entity Recognition).pdf
 
-_Search the CoNLL table_
+#### Search the CoNLL table
 
 Try the **CoNLL_table_analyzer_main.py** to explore relationships between words by their syntactical roles.
 
@@ -218,19 +216,19 @@ Frequency of adjectives linked to the noun “development” in the annual Chine
 
 TIPS_NLP_NLP searches.pdf
 
-_Clausal analysis_
+#### Clausal analysis
 
 What type of clauses are used in your corpus? Find an answer by using the NLP Suite tool **CoNLL_table_analyzer_main.py.**
 
 TIPS_NLP_Clause analysis.pdf
 
-_Noun analysis_
+#### Noun analysis
 
 What types of nouns are used in your corpus? Proper nouns, like Chicago, or common nouns, like city? How many such different nouns are used? Find the answers with **CoNLL_table_analyzer_main.py**.
 
 TIPS_NLP_Noun analysis.pdf
 
-_Verb analysis_
+#### Verb analysis
 
 Verbs are even more complicated than nouns. They have _voice_ (active or passive), they express _modality_ (e.g., can, will, must), _tense_ (e.g., present or past). Find out how verbs behave in your corpus running **CoNLL_table_analyzer_main.py**.
 
@@ -240,7 +238,7 @@ The interesting question about verbs is: do they change with specific authors, s
 
 TIPS_NLP_Verb analysis.pdf
 
-_Function words analysis_
+#### Function words analysis
 
 Function words are pretty amazing little guys, such as articles (e.g., the, a), pronouns (e.g., she, they), auxiliaries (e.g., have, be). They constitute the vast majority of words in a text. Typically, they are called “stop words,” because normally they are “stopped” from being processed. They are simply thrown out from the analyses of texts. Yet, some scholars believe that these function words provide important clues about authors’ style, their gender, their mental state. Definitely worth exploring what these guys have to offer via **CoNLL_table_analyzer_main.py**.
 
@@ -325,7 +323,7 @@ TIPS_NLP_WordNet.pdf
 
 ## The web and flow, the tempo of writing: Sentence dynamic
 
-Writing, particularly good writing, is not as flat as a billiard table. It has a tempo that comes and goes, sentence after sentence, reflected in each sentence’s properties, from sentence length, sentence complexity, its sentiment, concreteness, characters, time and locations. Every aspect of a sentence contributes to the overall tempo of writing. Zoom in at that level and visualize each sentence in the dynamic context of other sentences. In the NLP Suite main menu, under LINGUISTIC ANALYSIS, Sentence, you will find the many available options to visualize the tempo of writing. Try out Sentence analysis (ALL options GUI).
+Writing, particularly good writing, is not as flat as a billiard table. It has a tempo that comes and goes, sentence after sentence, reflected in each sentence’s properties, from sentence length, sentence complexity, its sentiment, concreteness, characters, time and locations. Every aspect of a sentence contributes to the overall tempo of writing. Zoom in at that level and visualize each sentence in the dynamic context of other sentences. In the NLP Suite main menu, under LINGUISTIC ANALYSIS, Sentence, you will find the many available options to visualize the tempo of writing. Try out Sentence analysis (all options).
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0016-00.png)
 

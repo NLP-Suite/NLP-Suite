@@ -1160,14 +1160,6 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "The N-grams VIEWER option requires in input file(s) with a date embedded in the filename",
 )
-# Hidden until it works again: RUN only answered "temporarily disconnected". It keeps
-# its place in the layout, so the widgets around it do not move.
-_forget = {"grid": "grid_remove", "place": "place_forget", "pack": "pack_forget"}.get(
-    Ngrams_viewer_checkbox.winfo_manager()
-)
-if _forget:
-    getattr(Ngrams_viewer_checkbox, _forget)()
-
 CoOcc_Viewer_var.set(0)
 CoOcc_viewer_checkbox = tk.Checkbutton(
     window,

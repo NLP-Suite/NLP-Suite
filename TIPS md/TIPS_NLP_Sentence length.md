@@ -12,11 +12,11 @@ Sentence length is measured in number of tokens: words, punctuation marks, numbe
 
 ## Other useful tools
 
-_Sentence complexity_
+### Sentence complexity
 
 You can compute measures of sentence complexity with the Sentence complexity option of the Sentence analysis GUI.
 
-_Visualizing the parse tree_
+### Visualizing the parse tree
 
 Do try visualizing the parse tree with the option “Visualize sentence structure (via dependency tree)” of the Sentence analysis GUI.
 

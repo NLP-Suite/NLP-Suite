@@ -10,13 +10,13 @@ WordNet® is a large lexical database of English. Nouns, verbs, adjectives and a
 
 WordNet superficially resembles a **thesaurus**, in that it groups words together based on their meanings. However, there are some important distinctions. First, WordNet interlinks not just word forms—strings of letters—but specific senses of words. As a result, words that are found in close proximity to one another in the network are semantically disambiguated. Second, WordNet labels the semantic relations among words, whereas the groupings of words in a thesaurus does not follow any explicit pattern other than meaning similarity.
 
-# _Single words & collocations_
+## Single words & collocations
 
 The WordNet database comprises both single words and combinations of two or more words that typically come together with a specific meaning (_collocations_, e.g., coming out, shut down, thumbs up, stand in line, customs duty). Over 80% of terms in the WordNet database are collocations, at least at the time of Miller et al.’s _Introduction to WordNet_ manual (1993, p. 2). For the English language (but WordNet is available for some 200 languages) the database contains a very large set of terms. The most **up-to-date numbers of terms** are given in <https://WordNet.princeton.edu/documentation/wnstats7wn>
 
 ![](media/TIPS_NLP_WordNet/0002-03.png)
 
-# _Limitations_
+## Limitations
 
 1. WordNet includes the lexical categories nouns, verbs, adjectives and adverbs but **WordNet ignores prepositions, determiners and other function words**.
 
@@ -24,7 +24,7 @@ The WordNet database comprises both single words and combinations of two or more
 
 3. **The NLP Suite implementation of WordNet does not include adjectives and adverbs.**
 
-# _WordNet online search_
+## WordNet online search
 
 You can search WordNet online at <http://wordnetweb.princeton.edu/perl/webwn>.
 
@@ -48,7 +48,7 @@ There are two main functions you can perform with the NLP Suite WordNet script: 
 
 2. **Aggregate.** Conversely, given a list of words, nouns or verbs, you can find out how WordNet would aggregate them in larger categories (e.g., run, walk, amble classified as verbs of _motion_).
 
-# _The engine behind the GUI_
+## The engine behind the GUI
 
 The NLP Suite searches WordNet with the NLTK WordNet interface in Python. The ZOOM IN/DOWN and ZOOM OUT/UP options let you search the WordNet database either by top synsets (25 Nouns and 15 Verbs) or by one or more words (or collocations) of your choice. For each search word, the NLP Suite takes its most frequent sense in WordNet and collects every hyponym below it, level by level, until there are none left. Thus, a search based on the noun ‘person’ exports a list of tens of thousands of proper and improper names of individuals, groups, and organizations.
 
@@ -56,7 +56,7 @@ The NLP Suite searches WordNet with the NLTK WordNet interface in Python. The ZO
 
 Let’s take a look in detail how these options can be implemented by focusing on the various GUI widgets.
 
-# _WordNet category (synset): Nouns & Verbs_
+## WordNet category (synset): Nouns & Verbs
 
 The NLP Suite implementation of WordNet focuses on two of the four synset types (Noun and Verb, at the exclusion of adjectives and adverbs).
 
@@ -70,21 +70,21 @@ The 15 top verb synsets are: **body, change, cognition, communication, competiti
 
 Both IN/DOWN and OUT/UP use the NLTK WordNet interface in Python.
 
-# _Zoom IN/DOWN option: Disaggregate_
+## Zoom IN/DOWN option: Disaggregate
 
 This option allows you to find **disaggregated lists of values**, like using a microscope to zoom in on something.
 
-# _Keyword (synset)_
+## Keyword (synset)
 
 The script uses the WordNet lexicon database to provide a list of terms associated to a starting keyword (synset) in a lexical hierarchy. From that starting point, the algorithm will navigate down into all the subcategories of a synset.
 
 The NLP Suite uses hyponymy to go DOWN the hierarchy to find items in categories (WordNet also records meronymy, defined below for reference).
 
-_Hyponym_
+### Hyponym
 
 **Hyponym** is the specific term used to designate a member of a class. X is a hyponym of Y if X is a (kind of) Y.
 
-_Meronym_
+### Meronym
 
 **Meronym** is the name of a constituent part of, the substance of, or a member of something. X is a meronym of Y if X is a part of Y.
 
@@ -92,17 +92,17 @@ Using the dropdown menu of the set of WordNet synsets for nouns and verbs, you w
 
 Thus, you can construct a list of **social actors** (i.e., human characters, groups, or organizations) by selecting **person** as starting point. However, if your research deals with **fairy tales** or **folk tales** (e.g., the story of _The Three Little Pigs_), animals may also be characters (e.g., a talking fox), so the starting keyword can be **animal**, with both **person** and **animal** as your combined keywords.
 
-# _+ Reset Show_
+## + Reset Show
 
 Pick a category, or type your own, in **Pick or type a category**. Press the **+ button** for multiple selections, the **Reset** button (or ESCape) to delete all values entered and start fresh, and **Show** to display all selected values.
 
 Typing your own terms is particularly helpful if you want to restrict your search at a lower level, e.g. **ethnic group** instead of **person** to obtain a much shorter list of terms. Press **OK** when finished entering YOUR own values.
 
-_Input_
+### Input
 
 **No input**. All that is required for this option is the starting keywords that you will have selected or entered.
 
-_Output_
+### Output
 
 In OUTPUT the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), frequency of senses of lemma that are ranked according to their frequency of occurrence in semantic concordance texts (column 4), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
 
@@ -112,31 +112,31 @@ The other csv file lists the terms found (Term) and the category searched (WordN
 
 ![](media/TIPS_NLP_WordNet/0007-02.png)
 
-# _Zoom OUT/UP option: Aggregate_
+## Zoom OUT/UP option: Aggregate
 
 The Zoom OUT/UP option takes the opposite direction: the script uses the WordNet lexicon database to aggregate a list of terms (NOUNS or VERBS) contained in an input csv file into top-level synsets (e.g., run, flee, walk, ... aggregated as verbs of motion).
 
 The algorithm uses hypernymy to go UP the hierarchy (WordNet also records holonymy, defined below for reference).
 
-_Hypernymy_
+### Hypernymy
 
 **Hypernym** is the generic term used to designate a whole class of specific instances. Y is a hypernym of X if X is a (kind of) Y.
 
-_Holonym_
+### Holonym
 
 Holonym is the name of the whole of which the meronym names is a part. Y is a holonym of X if X is a part of Y.
 
-# _Caveats_
+## Caveats
 
 1. Unfortunately, there is no easy way to aggregate at levels lower than the top synsets. WordNet is a linked graph where each node is a synset and synsets are interlinked by means of conceptual-semantic and lexical relations. In other words, it is not a simple tree structure: there is no way to tell at which level the synset is located at. For example, the synset “anger” can be traced from top level synset “feeling” and follows the path: feeling -> emotion ->anger. But it can also be traced from top level synset “state” and follows the path: state -> condition -> physiological condition -> arousal -> emotional arousal -> anger. In the first case, “anger” is at level 3 (assuming “feeling” and or other top synsets are level 1). In the second case, “anger” is at level 6. Programmatically, if one gives users more freedom to control the level of aggregating up, it is hard to build a user-friendly communication protocol. If the user wants to aggregate up to level 3 (two levels below the top synset), then should “anger” be considered as a level 3 synset? Does the user want “anger” to be considered as a level 3 synset? Since there is no clear definition of how far away a synset is from the root (top synsets), our algorithm aggregates all the way up to root.
 
 2. For VERBS, the “stative” category includes the auxiliary “be” probably making up the vast majority of stative verbs. Similarly, the category “possession” include the auxiliary “have” (and “get”). You may wish to exclude these auxiliary verbs from frequencies. The NLP Suite provides frequencies for WordNet verb aggregated with and without auxiliaries.
 
-# _Input_
+## Input
 
 In **INPUT**, the Zoom OUT/UP (classify/aggregate lemmatized words in csv file) option expects a **csv file** whose first column lists the lemmatized NOUNS or VERBS to be aggregated; the Zoom OUT/UP (aggregate nouns & verbs from input text document(s) into WordNet, VerbNet, FrameNet categories) option takes your txt files directly. The question is: where do you get a list of nouns and words that you wish to aggregate? A good start is your CoNLL table, obtained from running the Parsers & annotators GUI, which builds the table with the NLP package you selected in the NLP Suite setup (Stanford CoreNLP, Stanza, or spaCy).
 
-_Nouns & verbs from the CoNLL table_
+### Nouns & verbs from the CoNLL table
 
 In a Stanford CoreNLP table nouns have POSTAG values NN* and verbs VB*; in a Stanza or spaCy table, which use the Universal tags, NOUN or PROPN and VERB or AUX. Below, is the list of verbs obtained this way from Murphy’s story of _Miracles Thicker than Fog._
 
@@ -144,13 +144,13 @@ In a Stanford CoreNLP table nouns have POSTAG values NN* and verbs VB*; in a Sta
 
 What kind of verbs are they? Can we aggregate them into a smaller set of verb classes? Indeed. We can do that by using the Zoom OUT/UP option.
 
-# _Output_
+## Output
 
 In **OUTPUT** the script will create a csv file (NLP_WordNet_UP_NOUN_… or NLP_WordNet_UP_VERB_…) with the original nouns/verbs, their aggregate WordNet category, and the intermediate synsets on the way up, as shown in the figure below (first two columns), plus a …_frequency.csv file with the number of words in each category.
 
 ![](media/TIPS_NLP_WordNet/0010-00.png)
 
-# _Limitations and further work_
+## Limitations and further work
 
 The DBpedia ontology classes (http://mappings.dbpedia.org/server/ontology/classes/) or Schema ontology classes (https://schema.org/docs/full.html) may provide ways to aggregate the data in a way that it is more meaningful for your work.
 
@@ -168,21 +168,21 @@ So… do get a broad distribution of verbs and nouns by WordNet high-level synse
 
 **So… use WordNet by all means to get a first distribution**
 
-# _Zoom OUT/UP by Sentence Index_
+## Zoom OUT/UP by Sentence Index
 
 This option is in the CoNLL table analyzer GUI, under Advanced CoNLL analyses. It allows you to plot the aggregate WordNet categories for nouns or verbs by sentence index to give you a more fine-grained linguistic view of your text.
 
-_Input_
+### Input
 
 In INPUT, the script expects a csv CoNLL table, which you select in the IO widgets at the top of the GUI. It builds the WordNet classification of the table’s lemmas itself (a Zoom OUT/UP run for the selected Knowledge base and NOUN/VERB) and asks you for a dictionary csv only if that yields nothing.
 
-_Output_
+### Output
 
 In OUTPUT, the script produces a csv file and an Excel line plot of the aggregate WordNet categories by sentence index. Here is an example of the line plot based on Murphy’s text.
 
 ![](media/TIPS_NLP_WordNet/0012-00.png)
 
-# _Proper/improper nouns_
+## Proper/improper nouns
 
 WordNet exports values with a lowercase or uppercase first letter depending on whether they are improper or proper names. Thus, the list you obtain from running the Zoom IN/DOWN option with ‘person’ as synset for nouns looks like this (you will find that list in the lib/wordLists subdirectory of the NLP Suite with the name social-actor-list.csv). To keep only proper or only improper nouns, sort the csv file by its first column or filter it in the Data manipulation GUI.
 

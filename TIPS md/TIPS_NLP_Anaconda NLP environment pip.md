@@ -46,7 +46,7 @@ _pip install pandas_
 
 Anaconda keeps different projects in separate environments. The NLP Suite runs in the environment called NLP that you created in STEP1.
 
-_Permission error_
+### Permission error
 
 The installation of some packages (e.g., pdfminer.six) may give you a permission error. In that case, add `--user` to the pip command, for instance,
 
@@ -82,7 +82,7 @@ You are in the right NLP environment, you run the pip install pandas command and
 
 Since macOS 10.15 (Catalina) the default macOS shell has been switched from bash to zsh. If you encounter errors with the installation of some Python packages (e.g., spaCy), most likely you are running bash. To ensure that you are running zsh, open a command line/terminal and type
 
-_chsh -s /bin/zsh_
+### chsh -s /bin/zsh
 
 If you are running bash, type
 

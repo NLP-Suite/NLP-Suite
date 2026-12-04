@@ -2,7 +2,7 @@
 title: "Universal Dependencies"
 ---
 
-This TIPS file is a copy, made on 6 October 2020, of the relations pages of the Universal Dependencies website, <https://universaldependencies.org/u/dep/>, which has the current version. Some of the website’s examples are interactive and could not be copied: where a sentence below ends with a colon and no example follows, the example is on that relation’s own page of the website (for instance <https://universaldependencies.org/u/dep/appos.html> for appos).
+This TIPS file is a copy, made on 6 October 2020, of the relations pages of the Universal Dependencies website, <https://universaldependencies.org/u/dep/>, which has the current version. The example diagrams were redrawn on 4 December 2026 from the website’s current examples (its source, <https://github.com/UniversalDependencies/docs>); where the website has changed since 2020, a few examples may differ from the text around them.
 
 The following table lists the 37 universal syntactic relations used in UD v2. It is a revised version of the relations originally described in
 [Universal Stanford Dependencies: A cross-linguistic typology (de Marneffe et al. 2014).](http://nlp.stanford.edu/pubs/USD_LREC14_paper_camera_ready.pdf)
@@ -44,18 +44,30 @@ The lower part of the table lists relations that are not dependency relations in
 
 `acl` stands for finite and non-finite clauses that modify a nominal. The `acl` relation contrasts with the `advcl` relation, which is used for adverbial clauses that modify a predicate. The head of the `acl` relation is the noun that is modified, and the dependent is the head of the clause that modifies the noun.
 
-![](media/TIPS_NLP_Universal_dependencies/1-1.png)
+![the issues as he sees them](media/TIPS_NLP_Universal_dependencies/ud-4ace3c67.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/1-2.png)
+![There are many online sites offering booking facilities .](media/TIPS_NLP_Universal_dependencies/ud-5293ab2d.svg)
+
+![I have a parakeet named cookie .](media/TIPS_NLP_Universal_dependencies/ud-931c1faa.svg)
+
+![A president certain that they are correct is dangerous .](media/TIPS_NLP_Universal_dependencies/ud-bc15a095.svg)
+
+![I just want a simple way to get my discount .](media/TIPS_NLP_Universal_dependencies/ud-a374b7eb.svg)
+
+![Cette affaire à suivre](media/TIPS_NLP_Universal_dependencies/ud-0659f25e.svg)
 
 This relation is also used for optional depictives. The adjective is taken to modify the nominal of which it provides a secondary predication.
 See `xcomp` for further discussion of resultatives and depictives.
 
 A relative clause is an instance of `acl`, characterized by finiteness and usually omission of the modified noun in the embedded clause. Some languages use a language-particular subtype `acl:relcl` for the traditional class of relative clauses.
 
+![I saw the man you love](media/TIPS_NLP_Universal_dependencies/ud-81990c76.svg)
+
 Some languages allow finite clausal complements for nouns with a subset of nouns like fact or report. These look roughly like relative clauses,
 but do not have any omitted role in the dependent clause. This is the class of “content clauses” in Huddleston and Pullum 2002). These are
 also analyzed as `acl`.
+
+![the fact that nobody cares](media/TIPS_NLP_Universal_dependencies/ud-37365dde.svg)
 
 ## advcl: adverbial clause modifier
 
@@ -63,9 +75,19 @@ An adverbial clause modifier is a clause which modifies a verb or other predicat
 This includes things such as a temporal clause, consequence, conditional clause, purpose clause, etc. The dependent must be clausal (or else
 it is an `advmod`) and the dependent is the main predicate of the clause.
 
-![](media/TIPS_NLP_Universal_dependencies/1-7.png)
+![The accident happened as night was falling](media/TIPS_NLP_Universal_dependencies/ud-14e02bb0.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/1-8.png)
+![If you know who did it, you should tell the teacher](media/TIPS_NLP_Universal_dependencies/ud-e057bd43.svg)
+
+![He talked to him in order to secure the account](media/TIPS_NLP_Universal_dependencies/ud-f0777edf.svg)
+
+![He was upset when I talked to him](media/TIPS_NLP_Universal_dependencies/ud-459d20c7.svg)
+
+![They heard about you missing classes.](media/TIPS_NLP_Universal_dependencies/ud-9396603e.svg)
+
+![With the kids in school , I have plenty of free time](media/TIPS_NLP_Universal_dependencies/ud-5b86698c.svg)
+
+![She entered the room while sad](media/TIPS_NLP_Universal_dependencies/ud-6c1ae73c.svg)
 
 ## advmod: adverbial modifier
 
@@ -76,7 +98,19 @@ are realized by adverbs, adpositional phrases, or nouns in particular morphologi
 (advmod) and adverbials realized by noun phrases or adpositional phrases (`obl`). However, we do not differentiate between modifiers of predicates (adverbials in a narrow sense) and modifiers of other modifier words like adjectives or adverbs (sometime called qualifiers). These
 functions are all subsumed under `advmod`.
 
-![](media/TIPS_NLP_Universal_dependencies/2-1.png)
+![Genetically modified food](media/TIPS_NLP_Universal_dependencies/ud-befa3f12.svg)
+
+![less often](media/TIPS_NLP_Universal_dependencies/ud-f9599878.svg)
+
+```
+Where/ADV do/AUX you/PRON want/VERB to/ADP go/VERB later/ADV ?/PUNCT
+advmod(go, Where)
+advmod(go, later)
+```
+
+![This is where/ADV I lived when/ADV I was born](media/TIPS_NLP_Universal_dependencies/ud-acc667a2.svg)
+
+![About 200 people came to the party](media/TIPS_NLP_Universal_dependencies/ud-285a848d.svg)
 
 ## amod: adjectival modifier
 
@@ -89,7 +123,11 @@ An adjectival modifier of a noun (or pronoun) is any adjectival phrase that serv
 An appositional modifier of a noun is a nominal immediately following the first noun that serves to define, modify, name, or describe that
 noun. It includes parenthesized examples, as well as defining abbreviations in one of these structures.
 
-![](media/TIPS_NLP_Universal_dependencies/2-7.png)
+![Sam , my brother , arrived](media/TIPS_NLP_Universal_dependencies/ud-096fa295.svg)
+
+![Bill ( John 's cousin )](media/TIPS_NLP_Universal_dependencies/ud-ee26c0f8.svg)
+
+![The Australian Broadcasting Corporation ( ABC )](media/TIPS_NLP_Universal_dependencies/ud-f957ade3.svg)
 
 `appos` is intended to be used between two nominals. In general, modulo punctuation, the two halves of an apposition can be switched. For example, you could also say My brother, Sam, arrived. There are somewhat similar constructions with titles where the title is less than a full
 nominal, such as state senator Paul Mnuchin, where reversal is impossible or would require insertion of a determiner to make a full nominal.
@@ -108,24 +146,40 @@ state senator Paul Mnuchin
 `appos` should not be used in such cases. However, the examples can usually be rendered in a fuller form, corresponding to “loose (or wide)
 apposition” in the Latin tradition, where there are two full phrases. Then the relation `appos` is appropriate, for example:
 
+![Paul Mnuchin , the senior Oregon state senator](media/TIPS_NLP_Universal_dependencies/ud-37ae37cf.svg)
+
 As is often the case, there are borderline cases. In formal writing, punctuation is usually a good signal of apposition, but there are certainly
 cases of apposition where no punctuation is used:
+
+![the leader of the militant Lebanese Shiite group Hassan Nasrallah](media/TIPS_NLP_Universal_dependencies/ud-d83f6d0d.svg)
 
 Good tests include to ask whether the two halves are full nominals, whether the two halves can be swapped or not, and whether there is case
 or agreement concord (in a language with rich morphology). So we have:
 
-![](media/TIPS_NLP_Universal_dependencies/3-3.png)
+![I met the French actor Gaspard Ulliel](media/TIPS_NLP_Universal_dependencies/ud-9032cfcc.svg)
+
+![I met Gaspard Ulliel the French actor](media/TIPS_NLP_Universal_dependencies/ud-a6a32302.svg)
+
+![I met Gaspard Ulliel , the French actor](media/TIPS_NLP_Universal_dependencies/ud-c10f8443.svg)
+
+![I met French actor Gaspard Ulliel](media/TIPS_NLP_Universal_dependencies/ud-e9fa5bdd.svg)
 
 While items like abbreviations are generally reversible, the determiner test suggested above doesn’t quite work there, since the determiner
 seems to belong with the main item:
 
+![The ABC ( Australian Broadcasting Corporation )](media/TIPS_NLP_Universal_dependencies/ud-301ed197.svg)
+
 In the rare cases of more than one appositive nominal, all nouns should be marked as modifying the first noun, rather than being chained:
+
+![Sam , my brother , John 's cousin , arrived](media/TIPS_NLP_Universal_dependencies/ud-3bb29911.svg)
 
 Note however that nested apposition cannot be completely excluded. It may occur in combination with coordination:
 
-![](media/TIPS_NLP_Universal_dependencies/3-7.png)
+![You can choose between four subjects , language ( German or French ) , economy , technology and art .](media/TIPS_NLP_Universal_dependencies/ud-02b38044.svg)
 
 `appos` is also used to link key-value pairs in addresses, signature blocs, etc. (see also the `list` label):
+
+![Steve Jones Phone: 555-9814 Email: jones@abc.edf](media/TIPS_NLP_Universal_dependencies/ud-e544d85b.svg)
 
 ## aux: auxiliary
 
@@ -143,15 +197,17 @@ The `case` relation is used for any case-marking element which is treated as a s
 abandons treating a preposition as a mediator between a modified word and its object.) The `case` relation aims at providing a more uniform analysis of nominal elements, prepositions and case in morphologically rich languages: a nominal in an oblique case will receive the same
 dependency structure as a nominal introduced by an adposition.
 
-![](media/TIPS_NLP_Universal_dependencies/4-2.png)
+![the Chair 's office](media/TIPS_NLP_Universal_dependencies/ud-ee3fe38b.svg)
+
+![the office of the Chair](media/TIPS_NLP_Universal_dependencies/ud-b7d110ef.svg)
 
 French:
 
-![](media/TIPS_NLP_Universal_dependencies/4-3.png)
+![le bureau de le président](media/TIPS_NLP_Universal_dependencies/ud-970ac782.svg)
 
 Hebrew:
 
-![](media/TIPS_NLP_Universal_dependencies/4-4.png)
+![hwa/PRON rah/VERB at/PART(Case=Acc) h/DET klb/NOUN](media/TIPS_NLP_Universal_dependencies/ud-d1ce132c.svg)
 
 When case markers are morphemes, they are not divided off the noun as a separate case dependent, but the noun as a whole is analyzed as `obl` (if dependent on a predicate) or `nmod` (if dependent on noun). To overtly mark case, [POS tags and](https://universaldependencies.org/u/pos/index.html) [features are included in the](https://universaldependencies.org/u/feat/index.html) representation (see the Russian example on the case page of the website, https://universaldependencies.org/u/dep/case.html).
 
@@ -159,28 +215,44 @@ This treatment provides parallelism between different constructions across and w
 parallelism between prepositional phrases and subordinate clauses, which are often introduced by a preposition in some languages (but
 note that the relation should be `mark` in those cases):
 
+![Sue left after the rehearsal](media/TIPS_NLP_Universal_dependencies/ud-e974e810.svg)
+
+![Sue left after we did](media/TIPS_NLP_Universal_dependencies/ud-8c6f3337.svg)
+
 We also obtain parallel constructions for the possessive alternation
 
-![](media/TIPS_NLP_Universal_dependencies/5-2.png)
+![the Chair 's office](media/TIPS_NLP_Universal_dependencies/ud-ee3fe38b.svg)
+
+![the office of the Chair](media/TIPS_NLP_Universal_dependencies/ud-b7d110ef.svg)
 
 variant forms with case, a preposition or a postposition in Finnish
 
-![](media/TIPS_NLP_Universal_dependencies/5-3.png)
+![etsiä ilman johtolankaa](media/TIPS_NLP_Universal_dependencies/ud-2b4c6885.svg)
+
+![etsiä taskulampun kanssa](media/TIPS_NLP_Universal_dependencies/ud-0e4a96de.svg)
+
+![etsiä johtolangatta](media/TIPS_NLP_Universal_dependencies/ud-138dffba.svg)
 
 the dative alternation where the prepositional construction gets a similar analysis to the double object construction
 
-![](media/TIPS_NLP_Universal_dependencies/5-5.png)
+![give the children the toys](media/TIPS_NLP_Universal_dependencies/ud-293965cb.svg)
+
+![give the toys to the children](media/TIPS_NLP_Universal_dependencies/ud-587d1487.svg)
 
 Another advantage of this new analysis is that it provides a treatment of prepositional phrases that are predicative complements of “be” that
 is consistent with the treatment of nominal predicative complements:
 
+![Sue is in shape](media/TIPS_NLP_Universal_dependencies/ud-fb0bc489.svg)
+
 When prepositions are stacked (that is, there is a sequence of prepositions), there are two possible analyses. If the sequence is a frozen
 combination with a specific meaning, then the best analysis is as `fixed`. An English example of this is out of:
+
+![Out of all this , something good will come .](media/TIPS_NLP_Universal_dependencies/ud-74156fa2.svg)
 
 However, if various combinations of prepositions can be used to express different meaning combinations or nuances, then each preposition
 is independently analyzed as a case dependent. Examples of this in English include up beside (which can alternate with down beside or up near) or except during which can alternate with as during or except after:
 
-![](media/TIPS_NLP_Universal_dependencies/6-0.png)
+![The cafe up beside the lookout](media/TIPS_NLP_Universal_dependencies/ud-be6d0124.svg)
 
 ## cc: coordinating conjunction
 
@@ -195,10 +267,16 @@ A coordinating conjunction may also appear at the beginning of a sentence. This 
 A clausal complement of a verb or adjective is a dependent clause which is a core argument. That is, it functions like an object of the verb, or
 adjective.
 
-![](media/TIPS_NLP_Universal_dependencies/6-4.png)
+![He says that you like to swim](media/TIPS_NLP_Universal_dependencies/ud-77b88322.svg)
+
+![He says you like to swim](media/TIPS_NLP_Universal_dependencies/ud-d7633f91.svg)
 
 Such clausal complements may be finite or nonfinite. However, if the subject of the clausal complement is controlled (that is, must be the
 same as the higher subject or object, with no other possible interpretation) the appropriate relation is `xcomp`.
+
+![The boss said to start digging](media/TIPS_NLP_Universal_dependencies/ud-beece1e1.svg)
+
+![We started digging](media/TIPS_NLP_Universal_dependencies/ud-c18eab15.svg)
 
 The key difference here is that, while it is possible to interpret the first sentence to mean that the boss will not be doing any digging, in the
 second sentence it is clear that the subject of _digging_ can only be _we_. This is what distinguishes `ccomp` and `xcomp`.
@@ -236,11 +314,29 @@ Syntactically, the classifier groups with the numeral rather than the noun and w
 numerals (or possessives) using the new `clf` relation. (This is one of Greenberg’s universals and is true in almost all cases. A couple of exceptions are noted in Aikhenvald (2000: 105) Classifiers, OUP, but it is noticeable that in those languages the putative head noun is in the
 genitive case.)
 
-![](media/TIPS_NLP_Universal_dependencies/7-0.png)
+```
+三/NUM 个/NOUN 学生/NOUN \n sān gè xuéshēng \n three CLF student
+nummod(学生, 三)
+clf(三, 个)
+nummod(xuéshēng, sān)
+clf(sān, gè)
+nummod(student, three)
+clf(three, CLF)
+```
+
+```
+แมว/NOUN สาม/NUM ตัว/NOUN \n mæːw saːm tuaː \n cat three CLF
+nummod(แมว, สาม)
+clf(สาม, ตัว)
+nummod(mæːw, saːm)
+clf(saːm, tuaː)
+nummod(cat, three)
+clf(three, CLF)
+```
 
 Sometimes a classifier is inserted between a demonstrative and a noun (instead of numeral and noun) [zh]:
 
-![](media/TIPS_NLP_Universal_dependencies/7-1.png)
+![乘坐 這 輛 巴士](media/TIPS_NLP_Universal_dependencies/ud-33f1bb90.svg)
 
 Classifier words also occur in various other constructions, and so it is important to distinguish the word in a particular language from the
 universal classifier function proposed in UD. We go through here some further examples with Chinese classifiers.
@@ -248,15 +344,19 @@ universal classifier function proposed in UD. We go through here some further ex
 No noun may appear with the number and classifier. In this case, the classifier takes the role of the missing noun, and we promote the
 classifier to be the head. So 我 買 兩 本 “I am buying two” is regarded as “I am buying two [books-CLF]”.
 
-![](media/TIPS_NLP_Universal_dependencies/7-2.png)
+![我 買 兩 本](media/TIPS_NLP_Universal_dependencies/ud-3a4ee1cd.svg)
 
 In some languages, including Chinese, a classifier can also appear without a number, and frequently then has some sort of determinative
 function. We use the relation `det` for such uses of a classifier. For instance, in Cantonese ‘She bought a/the book’:
 
-![](media/TIPS_NLP_Universal_dependencies/8-0.png)
+![佢 買 咗 本 書](media/TIPS_NLP_Universal_dependencies/ud-a27c6d42.svg)
 
 For languages without highly grammaticalized classifier systems, standard nominal modification relationships are used even when things are
 being counted in groups (with “massifiers”). For example, in English:
+
+![three cups of rolled oats](media/TIPS_NLP_Universal_dependencies/ud-ba481baf.svg)
+
+![three cups rolled oats](media/TIPS_NLP_Universal_dependencies/ud-bb3da578.svg)
 
 ## compound: compound
 
@@ -281,23 +381,33 @@ asymmetrically: The head of the relation is the first conjunct and all the other
 
 Coordinated clauses are treated the same way as coordination of other constituent types:
 
+![He came home , took a shower and immediately went to bed .](media/TIPS_NLP_Universal_dependencies/ud-d3b9afd4.svg)
+
 Coordination may be asyndetic, which means that the coordinating conjunction is omitted. Commas or other punctuation symbols will
 delimit the conjuncts in the typical case. Asyndetic coordination may be more frequent in some languages, while in others, conjunction will
 appear between every two conjuncts (John and Mary and Bill).
 
+![Veni , vidi , vici .](media/TIPS_NLP_Universal_dependencies/ud-bd000545.svg)
+
 Note that the current basic annotation scheme cannot distinguish between a dependent of the first conjunct and a shared dependent of the
 whole coordination:
 
+![He met her at the station and kissed her .](media/TIPS_NLP_Universal_dependencies/ud-5c1693ae.svg)
+
 vs.
+
+![He met her at the station and she kissed him .](media/TIPS_NLP_Universal_dependencies/ud-6a5bd139.svg)
 
 In contrast, the additional dependencies in the enhanced representation can be used to encode the fact that in the first case, he is also
 subject of kissed:
+
+![He met her at the station and kissed her .](media/TIPS_NLP_Universal_dependencies/ud-cbccc336.svg)
 
 Furthermore, the enhanced representation can also capture the relation of each conjunct to the parent of the coordination. Nevertheless, the
 effective parents can be found algorithmically and showing them explicitly is for convenience only, while the information about shared
 dependents is otherwise not available.
 
-![](media/TIPS_NLP_Universal_dependencies/9-5.png)
+![I saw that he met her at the station and kissed her .](media/TIPS_NLP_Universal_dependencies/ud-dd528953.svg)
 
 If a dependent is shared among conjuncts, the basic representation always links it to the first conjunct (coordination head), while the
 enhanced representation shows all dependencies. In the following example, relations that are only part of the enhanced representation are
@@ -316,6 +426,8 @@ The first two cases, i.e. (A, B, C) and ((A, B), C), lead to the same tree:
 
 Only the right-nesting case (A, (B, C)) can be distinguished because its tree is different:
 
+![A B C](media/TIPS_NLP_Universal_dependencies/ud-1b11b4e9.svg)
+
 ## cop: copula
 
 A `cop` (copula) is the relation of a function word used to link a subject to a nonverbal predicate. It is often a verb but nonverbal (pronominal) copulas are also frequent in the world’s languages. Verbal copulas are tagged [`AUX`](https://universaldependencies.org/u/pos/AUX_.html), not `VERB`. Pronominal copulas are tagged [`PRON`](https://universaldependencies.org/u/pos/PRON.html) or [`DET`](https://universaldependencies.org/u/pos/DET.html).
@@ -329,7 +441,9 @@ treated as derivational in these languages). In contrast, the equivalents of to 
 grammar may label them as such. Existential to be can be copula only if it is the same verb as in equivalence clauses (John is a teacher). If a
 language uses two different verbs, then the existential one is not a copula. Some more discussion of the topic is archived [here.](https://universaldependencies.org/v2/copula.html#guidelines-for-udv2)
 
-![](media/TIPS_NLP_Universal_dependencies/10-2.png)
+![Bill is honest](media/TIPS_NLP_Universal_dependencies/ud-2056eced.svg)
+
+![Ivan is the best dancer](media/TIPS_NLP_Universal_dependencies/ud-8ab7ed21.svg)
 
 The copula be is not treated as the head of a clause, but rather the nonverbal predicate, as exemplified above.
 
@@ -340,15 +454,23 @@ following Russian example:
 
 In informal English, this may also arise.
 
+![Email usually free if you have Wifi.](media/TIPS_NLP_Universal_dependencies/ud-27ffd745.svg)
+
 This analysis is adopted also when the predicate is a prepositional phrase, provided that the same copula (or absence thereof) is used here,
 in which case the nominal part of the prepositional phrase is the head of the clause.
+
+![Sue is in shape](media/TIPS_NLP_Universal_dependencies/ud-a3994526.svg)
 
 If the copula is accompanied by other verbal auxiliaries for tense, aspect, etc., then they are also given a flat structure, and taken as
 dependents of the lexical predicate:
 
+![Sue has been helpful](media/TIPS_NLP_Universal_dependencies/ud-2bf68f16.svg)
+
 The motivation for this choice is that this structure is parallel to the flat structure which we give to auxiliary verbs accompanying verbs. In
 particular, in languages such as English, it is often very difficult to decide whether to regard a participle as a verb or an adjective. Perhaps the
 following sentence is such a case:
+
+![The presence of troops will be destabilizing .](media/TIPS_NLP_Universal_dependencies/ud-43d376f3.svg)
 
 While a part of speech (and associated deprel: `cop` vs. `aux`) has to be decided in such cases, it would be unfortunate if the choice of part of speech also changed the dependency structure. Note, however, that the exact distribution of the copula construction is subject to language-specific variation.
 
@@ -367,6 +489,10 @@ verb: when the verb is a copular verb, the root of the clause is the complement 
 other predicate of the subject clause. In the following examples, what she said (that is, said) is the clausal subject of makes and interesting,
 respectively.
 
+![That he lied surprised me .](media/TIPS_NLP_Universal_dependencies/ud-577acacf.svg)
+
+![Whether he lied is unknown .](media/TIPS_NLP_Universal_dependencies/ud-1bb48c50.svg)
+
 The `csubj` relation is also used for the clausal subject of a passive verb or verb group. For languages that have a grammaticalized passive transformation, it is strongly recommended to use the subtype `csubj:pass` in such cases.
 
 ![](media/TIPS_NLP_Universal_dependencies/11-2.png)
@@ -376,6 +502,8 @@ The `csubj` relation is also used for the clausal subject of a passive verb or v
 A dependency can be labeled as `dep` when it is impossible to determine a more precise relation. This may be because of a weird
 grammatical construction, or a limitation in conversion or parsing software. The use of `dep` should be avoided as much as possible.
 
+![my dad does nt really not that good](media/TIPS_NLP_Universal_dependencies/ud-9a23809a.svg)
+
 ## det: determiner
 
 The relation determiner (`det`) holds between a nominal head and its [determiner. Most commonly, a word of POS](https://universaldependencies.org/u/pos/DET.html) `DET` will have the relation `det` and vice versa. The known exceptions at present are:
@@ -383,7 +511,9 @@ The relation determiner (`det`) holds between a nominal head and its [determiner
 In some of the datasets, a possessive determiner like [en] my is currently given the POS tag `DET` but the relation `nmod`, so that it is parallel with other possessive constructions. This is not yet completely parallel across languages; in some languages, it is much more
 clear than in English how possessive determiners relate to adjectives, and the `nmod` relation is out of question.
 
-![](media/TIPS_NLP_Universal_dependencies/11-4.png)
+![The man is here](media/TIPS_NLP_Universal_dependencies/ud-2226947c.svg)
+
+![Which book do you prefer ?](media/TIPS_NLP_Universal_dependencies/ud-0f5be480.svg)
 
 ## discourse: discourse element
 
@@ -403,14 +533,18 @@ These elements often appear to be in the periphery of the sentence, and may be s
 It is used for fronted elements that introduce the topic of a sentence, as in the following Japanese and Greek examples. The dislocated
 element attaches to the head of the clause to which it belongs:
 
-![](media/TIPS_NLP_Universal_dependencies/12-1.png)
+![象 は 鼻 が 長い](media/TIPS_NLP_Universal_dependencies/ud-b69497d9.svg)
+
+![to jani ton kserume poli kala](media/TIPS_NLP_Universal_dependencies/ud-c6346546.svg)
 
 However, it would not be used for a topic-marked noun that is also the subject of the sentence; this would be an `nsubj`.
 
 It is also used for postposed elements. The dislocated elements attach to the same governor as the dependent that they double for. Right
 dislocated elements are frequent in spoken languages. French and Greek examples follow.
 
-![](media/TIPS_NLP_Universal_dependencies/12-2.png)
+![Il faut pas la manger , la plasticine](media/TIPS_NLP_Universal_dependencies/ud-9636f902.svg)
+
+![ton kserume oli mas edho poli kala, to jani](media/TIPS_NLP_Universal_dependencies/ud-f4692731.svg)
 
 ## expl: expletive
 
@@ -419,14 +553,24 @@ not themselves satisfy any of the semantic roles of the predicate. The main pred
 the governor. In English, this is the case for some uses of it and there: the existential there, and it when used in extraposition constructions.
 (Note that both it and there also have non-expletive uses.)
 
+![There is a ghost in the room](media/TIPS_NLP_Universal_dependencies/ud-999cee02.svg)
+
+![It is clear that we should decline .](media/TIPS_NLP_Universal_dependencies/ud-04bb11a2.svg)
+
 Some languages do not have expletives of the English sort, including most languages with free pro-drop (the ability to use zero anaphora
 rather than overt pronouns). In languages with expletives of this sort, they can be positioned where normally a core argument appears: the
 subject and direct object (and even indirect object) slots, as in the examples below. Note that in the analysis of these examples, we treat the
 postposed subject or clausal argument as a regular core argument, and mark the expletive with `expl`.
 
-![](media/TIPS_NLP_Universal_dependencies/13-2.png)
+![There is a ghost in the room](media/TIPS_NLP_Universal_dependencies/ud-083dbbf5.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/13-3.png)
+![I believe there to be a ghost in the room](media/TIPS_NLP_Universal_dependencies/ud-981f0daf.svg)
+
+![It is clear that we should decline .](media/TIPS_NLP_Universal_dependencies/ud-9caa5b57.svg)
+
+![That we should decline is clear .](media/TIPS_NLP_Universal_dependencies/ud-76ea0d23.svg)
+
+![I mentioned it to Mary that Sue is leaving](media/TIPS_NLP_Universal_dependencies/ud-05087c2c.svg)
 
 A second, related, use of the `expl` relation is for cases of true clitic doubling. For languages in which clitics and lexical nominals are usually in complementary distribution – languages, such as French, which obey “Kayne’s generalization” – then whichever of a clitic or a lexical
 nominal occurs will get the appropriate role, such as `obj` or `iobj`. In such languages, when doubling does occur, such as in spoken French,
@@ -435,7 +579,9 @@ Greek and Bulgarian, standardly allow doubling of a lexical nominal and a pronom
 as an argument of the predicate. In these cases, if only one of the lexical nominal and the clitic appear in a clause, then whichever appears
 will be given the grammatical role of `obj`, `iobj`, etc. – parallel to the treatment of lexical nominals and pronouns in other languages, modulo the clitic pronoun having a different position in the sentence. However, if both occur, the lexical nominal will be given the grammatical role of `obj`, `iobj`, etc., and the clitic will be treated as a pronominal copy, which does not receive its own semantic role, and hence will get the role `expl`. Modulo the different word order, this is fairly parallel to the treatment of it and there in English mentioned above, where another phrase satisfies the semantic role of the predicate. Examples from Greek and Bulgarian follow:
 
-![](media/TIPS_NLP_Universal_dependencies/13-4.png)
+![Της τον έδωσε της Καίτης τον αναπτήρα](media/TIPS_NLP_Universal_dependencies/ud-ccc7fdb3.svg)
+
+![Marija mu izprati pismo na rabotnika](media/TIPS_NLP_Universal_dependencies/ud-717cebaf.svg)
 
 The expletive relation is also used for reflexive pronouns (see the feature [`Reflex`](https://universaldependencies.org/u/feat/Reflex.html)) attached to inherently reflexive verbs, i.e. verbs that cannot occur without the reflexive pronoun and thus the pronoun does not play the role of a normal object (otherwise it would be possible to
 substitute it with an irreflexive pronoun or other nominal).
@@ -449,7 +595,11 @@ UD recognizes several functions of reflexive pronouns (clitics) that are usually
 
 A Czech example:
 
-![](media/TIPS_NLP_Universal_dependencies/14-0.png)
+![Martin se bojí zvířat .](media/TIPS_NLP_Universal_dependencies/ud-c6f1957a.svg)
+
+![jmenovat někoho generálem](media/TIPS_NLP_Universal_dependencies/ud-6c6b485a.svg)
+
+![Vstoupila do místnosti smutná .](media/TIPS_NLP_Universal_dependencies/ud-412e7e35.svg)
 
 Further general discussion of expletives can be found in Postal, P. M., and G. K. Pullum (1988) “Expletive Noun Phrases in Subcategorized
 Positions,” Linguistic Inquiry 19(4): 635–670. The status of clitic doubling, and arguments for the lexical nominal being an argument with the
@@ -501,22 +651,30 @@ annotated with regular syntactic relations.
 For organization names with clear syntactic modification structure, the dependencies should also reflect the syntactic modification structure
 using regular syntactic relations, as in:
 
+![Natural Resources Conservation Service](media/TIPS_NLP_Universal_dependencies/ud-397befef.svg)
+
 In addition, regular syntactic relations are used: (i) for a modifying determiner or similar function word and (ii) to connect together the words
 of a description or name which involve embedded prepositional phrases, sentences, etc., when these relations are (i) recognized in the
 language being annotated (i.e., the analyses below are for French, German, and Spanish, not English) and (ii) deemed not to be
 grammaticalized to the extent that the original role of the function words has been lost.
 
-![](media/TIPS_NLP_Universal_dependencies/15-7.png)
+![Le Japon](media/TIPS_NLP_Universal_dependencies/ud-e97dc31e.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/15-8.png)
+![Ludwig van Beethoven](media/TIPS_NLP_Universal_dependencies/ud-b621ba90.svg)
+
+![Miguel de Cervantes y Saavedra](media/TIPS_NLP_Universal_dependencies/ud-fd42952a.svg)
+
+![Río de la Plata](media/TIPS_NLP_Universal_dependencies/ud-b30ab1f9.svg)
 
 The above analyses of Ludwig van Beethoven and Miguel de Cervantes y Saavedra assume that van resp. de are prepositions. This is true in
 the languages of the names’ origin, but it can be expected to change when the name is used in foreign text or when sufficient
 grammaticalization has taken place. For example, when names like this are annotated in English, the appropriate analysis is as a `flat` name:
 
-![](media/TIPS_NLP_Universal_dependencies/16-0.png)
+![Ludwig van Beethoven was a famous German composer .](media/TIPS_NLP_Universal_dependencies/ud-19e0d7af.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/16-1.png)
+![Río de la Plata](media/TIPS_NLP_Universal_dependencies/ud-fde3cf74.svg)
+
+![Al Arabiya is a Saudi-owned news organization](media/TIPS_NLP_Universal_dependencies/ud-e6135bc4.svg)
 
 And in Modern German or French, these prepositions have generally just become a fossilized part of a family name and regularly appear
 without the given name. Again, here, analysis as `flat` seems correct:
@@ -524,6 +682,8 @@ without the given name. Again, here, analysis as `flat` seems correct:
 ![](media/TIPS_NLP_Universal_dependencies/16-2.png)
 
 In the case of proper entities named after people, e.g. Leland Stanford Jr. University, the `flat` relation should only be used inside the person name, with the rest of the construction analyzed compositionally using normal syntactic relations:
+
+![Leland Stanford Jr. University](media/TIPS_NLP_Universal_dependencies/ud-d0282679.svg)
 
 This paragraph briefly records some of the arguments that have been made in the past on relations for name structure. It is an issue over
 which there has historically been variation and about which there is some continuing debate. Examples like French actor Gaspard Ulliel:
@@ -538,7 +698,13 @@ Date expressions come in many shapes and forms across languages. In some cases, 
 July, and should be annotated with regular dependency relations. In other cases, they have a flat structure with no clearly discernible head, as
 in 1 December 2016, in which case the `flat` relation should be used.
 
+![the 4th of July](media/TIPS_NLP_Universal_dependencies/ud-46f8e9c8.svg)
+
+![1 December 2016](media/TIPS_NLP_Universal_dependencies/ud-fb97b66c.svg)
+
 The `flat` relation can also be used for other numerals and other numerical expressions that lack phrasal structure.
+
+![four thousand](media/TIPS_NLP_Universal_dependencies/ud-a08a795c.svg)
 
 The `flat` relation, with the optional subtype `flat:foreign` should also be used when a foreign phrase cannot be given a compositional
 analysis. In this case, it replaces the `foreign` relation, which was used in v1 but is no longer part of the relation taxonomy.
@@ -555,11 +721,13 @@ one word according to the orthographic rules of a given language. The head is al
 The indirect object of a verb is any nominal phrase that is a core argument of the verb but is not its subject or (direct) object. The prototypical
 example is the recipient of ditransitive verbs of exchange:
 
+![She gave me a raise](media/TIPS_NLP_Universal_dependencies/ud-68713655.svg)
+
 However, many languages allow other semantic roles as additional objects. The most common case is allowing benefactives, but some
 languages allow other roles. Examples include instruments, such as in the Kinyarwanda example below, or comitatives. At the other extreme,
 some languages lack all indirect objects.
 
-![](media/TIPS_NLP_Universal_dependencies/17-3.png)
+![Umukoóbwa a-ra-andik-iish-a íbárúwa íkárámu](media/TIPS_NLP_Universal_dependencies/ud-53a82d78.svg)
 
 In languages distinguishing morphological [cases, the indirect object will often be marked by the dative case. However, verb valency may](https://universaldependencies.org/u/feat/Case.html)
 occasionally dictate that the direct object is in dative, or that the indirect objects shall take various other forms.
@@ -583,10 +751,12 @@ The `list` relation is used for chains of comparable items. In lists with more t
 Informal and web text often contains passages which are meant to be interpreted as lists but are parsed as single sentences. Email
 signatures often contain these structures, in the form of contact information: the different contact information items are labeled as `list`; the key-value pair relations are labeled as `appos`.
 
+![Steve Jones sj@abc.xyz University of Arizona](media/TIPS_NLP_Universal_dependencies/ud-d9657ad4.svg)
+
 Another place where `list` has been used is for a sequence of attributes or descriptive terms used as the title line of a review (such as
 product or restaurant reviews, etc.:
 
-![](media/TIPS_NLP_Universal_dependencies/18-2.png)
+![Long Lines , Silly Rules , Rude Staff , Ok Food](media/TIPS_NLP_Universal_dependencies/ud-26ffb380.svg)
 
 However, `list` should not be over-used. If a construction can be easily analyzed using the grammatical relations of standard sentences, such as when there is overt coordination, then it should be analyzed with these more standard relations, even if it is laid out as a list
 typographically.
@@ -598,11 +768,13 @@ an adverbial clause, the marker is typically a [subordinating conjunction](https
 subordinate clause head. In a [relative clause, it is a normally uninflected word, which simply introduces a relative clause, such as [he] še. (In](https://universaldependencies.org/u/overview/complex-syntax.html)
 this last use, one needs to distinguish between relative clause markers, which are `mark`, from relative pronouns such as [en] who or that, which fill a regular verbal argument or modifier grammatical relation.)
 
-![](media/TIPS_NLP_Universal_dependencies/18-3.png)
+![Forces engaged in fighting after insurgents attacked](media/TIPS_NLP_Universal_dependencies/ud-ffdd1d37.svg)
+
+![He says that you like to swim](media/TIPS_NLP_Universal_dependencies/ud-a0cf3f27.svg)
 
 Infinitive markers (e.g. English to, German zu) in infinitival clauses are also attached as `mark`:
 
-![](media/TIPS_NLP_Universal_dependencies/18-4.png)
+![Er kam wieder , um das Werk zu Ende zu bringen](media/TIPS_NLP_Universal_dependencies/ud-f472fc24.svg)
 
 ## nmod: nominal modifier
 
@@ -611,6 +783,10 @@ The `nmod` relation is used for nominal dependents of another noun or noun phras
 The `nmod` relation was previously used also for nominal dependents of verbs, adjectives, and adverbs. The latter are now covered by the new `obl` relation.
 
 In conjunction with the `case` relation, `nmod` provides a uniform analysis for the possessive alternation (with the option of a subtype like `nmod:poss` to distinguish non-adpositional case):
+
+![the office of the Chair](media/TIPS_NLP_Universal_dependencies/ud-b7d110ef.svg)
+
+![the Chair 's office](media/TIPS_NLP_Universal_dependencies/ud-d15075a9.svg)
 
 ## nsubj: nominal subject
 
@@ -624,26 +800,42 @@ The governor of the `nsubj` relation might not always be a verb: when the verb i
 
 The `nsubj` role is only applied to semantic arguments of a predicate. When there is an empty argument in a grammatical subject position (sometimes called a pleonastic or expletive), it is labeled as `expl`. If there is then a displaced subject in the clause, as in the English existential there construction, it will be labeled as `nsubj`.)
 
-![](media/TIPS_NLP_Universal_dependencies/19-2.png)
+![Clinton defeated Dole](media/TIPS_NLP_Universal_dependencies/ud-f53469c6.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/19-3.png)
+![Dole was defeated by Clinton](media/TIPS_NLP_Universal_dependencies/ud-7740f35b.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/19-4.png)
+![The car is red .](media/TIPS_NLP_Universal_dependencies/ud-11f390ba.svg)
 
-![](media/TIPS_NLP_Universal_dependencies/19-5.png)
+![Sue is a true patriot .](media/TIPS_NLP_Universal_dependencies/ud-85ca0230.svg)
+
+![We are in the barn .](media/TIPS_NLP_Universal_dependencies/ud-2036eb93.svg)
+
+![Agatha is in trouble .](media/TIPS_NLP_Universal_dependencies/ud-f0b07f1c.svg)
+
+![There is a ghost in the room .](media/TIPS_NLP_Universal_dependencies/ud-87a0cf49.svg)
+
+![These links present the many viewpoints that existed .](media/TIPS_NLP_Universal_dependencies/ud-f4f79da8.svg)
 
 ## nummod: numeric modifier
 
 A numeric modifier of a noun is any [number phrase that serves to modify the meaning of the noun with a quantity.](https://universaldependencies.org/u/pos/NUM.html)
 
-![](media/TIPS_NLP_Universal_dependencies/20-1.png)
+![Sam ate 3 sheep](media/TIPS_NLP_Universal_dependencies/ud-d459d89c.svg)
+
+![Sam spent forty dollars](media/TIPS_NLP_Universal_dependencies/ud-751deb77.svg)
+
+![Sam spent $ 40](media/TIPS_NLP_Universal_dependencies/ud-bc977247.svg)
 
 Note that indefinite quantifiers such as few, many are tagged [`DET`](https://universaldependencies.org/u/pos/DET.html) rather than [`NUM`](https://universaldependencies.org/u/pos/NUM.html). Therefore their relation to the quantified noun is not `nummod` but `det`:
+
+![Sam ate many sheep](media/TIPS_NLP_Universal_dependencies/ud-9abb4d1b.svg)
 
 ## obj: object
 
 The object of a verb is the second most core argument of a verb after the subject. Typically, it is the noun phrase that denotes the entity
 acted upon or which undergoes a change of state or motion (the proto-patient).
+
+![She gave me a raise](media/TIPS_NLP_Universal_dependencies/ud-fada8403.svg)
 
 In languages distinguishing morphological [cases, the object will often be marked by the accusative case. However, verb valency may](https://universaldependencies.org/u/feat/Case.html)
 occasionally dictate a different form, such as the dative case in the following German example:
@@ -680,6 +872,8 @@ and for the agent of a passive verb (with the optional subtype obl:agent):
 The ‘orphan’ relation is used in cases of head [ellipsis](http://universaldependencies.org/u/overview/specific-syntax.html#ellipsis) where simple promotion would result in an unnatural and misleading dependency
 relation. The typical case is predicate ellipsis where one of the core arguments has to be promoted to clausal head.
 
+![Marie won gold and Peter bronze](media/TIPS_NLP_Universal_dependencies/ud-a2570e62.svg)
+
 In this example, the subject Peter is promoted to the head position in the second conjunct. Attaching the object bronze to the subject is
 necessary to preserve the integrity of the clause, but using the standard relation `obj` would be misleading because bronze is not the object
 of Peter. Therefore, the `orphan` relation is used to indicate that this is a non-standard attachment. By contrast, the coordinating conjunction and performs essentially the same function as in the non-elliptical case and therefore retains its normal relation `cc`.
@@ -694,7 +888,9 @@ or argument relation with the head word. Parataxis is a discourse-like equivalen
 Hence it is normal for the first part of a sentence to be the head and the second part to be the parataxis dependent, regardless of the
 headedness properties of the language. But things do get more complicated, such as cases of parentheticals, which appear medially.
 
-![](media/TIPS_NLP_Universal_dependencies/21-6.png)
+![Let 's face it we 're annoyed](media/TIPS_NLP_Universal_dependencies/ud-8ed510ae.svg)
+
+![The guy , John said , left early in the morning](media/TIPS_NLP_Universal_dependencies/ud-ab8322cf.svg)
 
 The relation parataxis is used for a pair of what could have been standalone sentences, but which are being treated together as a single
 sentence. This may happen because sentence segmentation of the sentence was done primarily following the presence of sentence-final
@@ -704,7 +900,11 @@ sentence division, it may happen because there seems to be a clear discourse rel
 two sentences joined in this way. In this case we make all the later sentences dependents of the first one, to maximize similarity to the
 analysis used for conjunction.
 
+![Bearded dragons are sight hunters , they need to see the food to move .](media/TIPS_NLP_Universal_dependencies/ud-6302dc49.svg)
+
 This relation may happen with units that are smaller than sentences:
+
+![Divided world the CIA](media/TIPS_NLP_Universal_dependencies/ud-2aa45323.svg)
 
 For this reported speech example:
 
@@ -727,19 +927,27 @@ when the guy left early this morning, John said.).
 
 We have used the parataxis relation to connect the parts of a news article byline. There does not seem to be a better relation to use.
 
+![Washington ( CNN ) :](media/TIPS_NLP_Universal_dependencies/ud-834aec55.svg)
+
 Single word or phrase interjections are analyzed as `discourse`, but when a whole clause is interjected, we use the relation parataxis.
 
-![](media/TIPS_NLP_Universal_dependencies/23-1.png)
+![Calafia has great fries ( they are to die for ! )](media/TIPS_NLP_Universal_dependencies/ud-686df6a8.svg)
+
+![Just to let you all know Matt has confirmed the booking for 3rd Dec is OK .](media/TIPS_NLP_Universal_dependencies/ud-4105dff8.svg)
 
 In the second example, we treat the second half as the head of the dependency because the first half feels like a whole clause interjection,
 not like the main clause of the utterance.
 
 We also use the parataxis relation for tag questions such as isn’t it? or haven’t you?.
 
+![It 's not me , is it ?](media/TIPS_NLP_Universal_dependencies/ud-bdf323c1.svg)
+
 ## punct: punctuation
 
 This is used for any piece of [punctuation in a clause, if punctuation is being retained in the typed dependencies. Note that symbols tagged](https://universaldependencies.org/u/pos/PUNCT.html)
 [SYM](https://universaldependencies.org/u/pos/SYM.html) are not punctuation and cannot be attached via the `punct` relation.
+
+![Go home !](media/TIPS_NLP_Universal_dependencies/ud-6c12bae9.svg)
 
 Tokens with the relation `punct` always attach to content words (except in cases of ellipsis) and can never have dependents. Since `punct` is not a normal dependency relation, the usual criteria for determining the head word do not apply. Instead, we use the following principles:
 
@@ -759,22 +967,28 @@ See also examples at `parataxis`.
 
 We use `reparandum` to indicate disfluencies overridden in a speech repair. The disfluency is the dependent of the repair.
 
-![](media/TIPS_NLP_Universal_dependencies/24-0.png)
+![Go to the righ- to the left .](media/TIPS_NLP_Universal_dependencies/ud-c98d1342.svg)
 
 ## root: root
 
 The `root` grammatical relation points to the root of the sentence. A fake node `ROOT` is used as the governor. The `ROOT` node is indexed with 0, since the indexing of real words in the sentence starts at 1. (The `ROOT` node is not represented explicitly in CoNLL-U.)
 
+![ROOT I love French fries .](media/TIPS_NLP_Universal_dependencies/ud-d0301f5c.svg)
+
 There should be just one node with the `root` dependency relation in every tree. If the main predicate is not present (due to ellipsis) and there are multiple orphaned dependents, one of these is promoted to the head (root) position and the other orphans are
 attached to it. (This rule has in practice been followed since release v1.2 but was not explicitly stated in the original v1 guidelines.)
 
-![](media/TIPS_NLP_Universal_dependencies/24-2.png)
+![ROOT And Robert the fourth place .](media/TIPS_NLP_Universal_dependencies/ud-c5508704.svg)
 
 ## vocative: vocative
 
 The vocative relation is used to mark a dialogue participant addressed in a text (common in conversations, dialogue, emails, newsgroup
 postings, etc.). The relation links the addressee’s name to its host sentence. A vocative commonly co-occurs with a null subject, as in the first
 example below. If the nominal is clearly vocative in intent, the preference is to use the vocative relation.
+
+![Guys , take it easy!](media/TIPS_NLP_Universal_dependencies/ud-55f57748.svg)
+
+![Marie , comment vas - tu ?](media/TIPS_NLP_Universal_dependencies/ud-d9f6813d.svg)
 
 ## xcomp: open clausal complement
 
@@ -805,7 +1019,11 @@ We could paraphrase the sentence using a subordinate clause: She declared that t
 one clause: 1. she declared something, and 2. the cake was beautiful (according to her opinion). The secondary predicate will be attached to
 the main predicate as an `xcomp`:
 
+![She declared the cake beautiful .](media/TIPS_NLP_Universal_dependencies/ud-d7a8607c.svg)
+
 In the enhanced representation, there is an additional subject link showing the secondary predication:
+
+![She declared the cake beautiful .](media/TIPS_NLP_Universal_dependencies/ud-9a330d21.svg)
 
 A Czech example:
 

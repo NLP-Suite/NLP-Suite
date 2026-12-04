@@ -2,8 +2,6 @@
 title: "Stanford CoreNLP OpenIE"
 ---
 
-# Stanford CoreNLP OpenIE
-
 # What is OpenIE?
 
 From the Stanford CoreNLP website (https://nlp.stanford.edu/software/openie.html) we read:
@@ -16,7 +14,7 @@ The system first splits each sentence into a set of entailed clauses. Each claus
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_OpenIE/0001-07.png)
 
-# _System requirements_
+## System requirements
 
 OpenIE requires Java 8+ to be installed, and generally requires around 50MB of memory in addition to the memory used by the part of speech tagger and dependency parser (and optional named entity recognizer). Stanford CoreNLP recommends running java with around 1gb of memory (2gb if using NER) to be safe (i.e., java -mx1g).
 
@@ -26,7 +24,7 @@ The downloaded NLP Suite brings its own Java. Only if you run the NLP Suite from
 
 The Stanford CoreNLP OpenIE takes in input a single text file or a set of text files in a directory.
 
-# _Passive sentences_
+## Passive sentences
 
 When you pick Stanford CoreNLP (not OpenIE) in the SVO GUI, the SVO script converts passive sentences to active ones; OpenIE triples are kept as OpenIE produces them. When the passive subject (the agent) of the sentence is not available, the script will insert the default unknown subject as **Inferred_Subject_Passive** (e.g., “A beautiful car was bought” gives Subject: Inferred_Subject_Passive, Verb: bought, Object: car).
 

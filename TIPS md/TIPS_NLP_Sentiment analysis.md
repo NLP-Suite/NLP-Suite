@@ -6,7 +6,7 @@ title: "Sentiment analysis"
 
 Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level—whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive, negative, or neutral. Advanced, “beyond polarity” sentiment classification looks, for instance, at emotional states such as “angry,” “sad,” and “happy” (Wikipedia).
 
-# _The Sentiment Analysis GUI_
+## The Sentiment Analysis GUI
 
 The NLP Suite Sentiment Analysis GUI groups its algorithms in four families: large language models (BERT, with an English and a multilingual model), dictionary approaches (ANEW, hedonometer, NRC emotion wheel, VADER), a character-level approach (Character Emotion Arcs, NER + NRC), and legacy models kept for comparison (Stanford CoreNLP, Stanza, spaCy (TextBlob), SentiWordNet). “*” runs them all except Character Emotion Arcs. For BERT, see the TIPS “BERT Sentiment Analysis”.
 
@@ -40,7 +40,7 @@ For a comparative evaluation of different algorithms, see Ribeiro et al. (2016) 
 
 For a comparative evaluation of different sentiment lexicons, see Jagdale et al. (2018).
 
-# _Sentiment Analysis with ANEW (Affective Norms for English Words)_
+## Sentiment Analysis with ANEW (Affective Norms for English Words)
 
 The NLP Suite Python script – sentiment_analysis_ANEW_util.py – is based on dictionary approach ANEW (Affective Norms for English Words) ratings for SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL) by Bradley and Lang (2017).
 
@@ -54,19 +54,19 @@ DOMINANCE or CONTROL measures how _dominated/in control_ a word makes us feel.
 
 Each word rating can have a total of maximum 9 points.
 
-# _Sentiment Analysis with hedonometer_
+## Sentiment Analysis with hedonometer
 
 The NLP Suite Python script – sentiment_analysis_hedonometer_util.py – uses the hedonometer.org sentiment analysis function (https://hedonometer.org/index.html). The script has been shown to work best with social media texts (e.g., Twitter), New York Times editorials, movie reviews, and product reviews.
 
 The hedonometer word scores (hedonometer.json) ship with the NLP Suite, in lib/sentimentLib.
 
-# _Sentiment Analysis with SentiWordNet (Legacy)_
+## Sentiment Analysis with SentiWordNet (Legacy)
 
 The NLP Suite script – sentiment_analysis_SentiWordNet_util.py – uses the NLTK’s SentiWordNet sentiment analysis function. The routine relies on the WordNet dictionary.
 
 For each sentence, the SentiWordNet algorithm adds up the positive minus the negative scores of each word’s most common WordNet sense and outputs a Sentiment score of 1, 2 or 3 with its Sentiment label: negative, neutral or positive.
 
-# _Sentiment Analysis with VADER (Valence Aware Dictionary and sEntiment Reasoner)_
+## Sentiment Analysis with VADER (Valence Aware Dictionary and sEntiment Reasoner)
 
 The NLP Suite Python script – sentiment_analysis_VADER_util.py – uses the NLTK VADER sentiment analysis function (VADER, Valence Aware Dictionary and sEntiment Reasoner). VADER has been found to be quite successful when dealing with tweets.
 

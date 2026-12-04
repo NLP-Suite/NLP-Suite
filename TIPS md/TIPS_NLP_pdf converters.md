@@ -2,7 +2,7 @@
 title: "pdf converters (including OCR)"
 ---
 
-*NLP Suite: File content checker & converter & cleaner*
+## NLP Suite: File content checker & converter & cleaner
 
 The NLP Suite offers three different ways of converting a pdf file. They are NOT interchangeable: which one you need depends on how your pdf was made and on what you want to do with the result. This TIPS file explains how to choose, and how to install the extra software the OCR option requires.
 

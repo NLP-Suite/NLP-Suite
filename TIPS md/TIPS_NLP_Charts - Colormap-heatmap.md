@@ -20,7 +20,7 @@ When you select Colormap/heatmap in the Visualize categorical data menu of the C
 
 The colormap/heatmap option also allows you to set a limit to the number of rows you want to display not to clutter the chart with too many, perhaps, small values. **The rows displayed will contain the most frequent values.**
 
-Suppose that you select the Document field (the search field row is greyed out while Colormap/heatmap is selected, so add the fields with another chart type, or * (all), selected, then switch to Colormap/heatmap; your fields are kept), leaving blank the search values for all documents, then add the POS (Part of Speech) tag value of NNP (i.e., Proper noun), NER (Named Entity Recognition) tag of PERSON, and Lemma, leaving blank the search values for all Lemma values.
+Suppose that you select the Document field, leaving blank the search values for all documents, then add the POS (Part of Speech) tag value of NNP (i.e., Proper noun), NER (Named Entity Recognition) tag of PERSON, and Lemma, leaving blank the search values for all Lemma values.
 
 Upon clicking RUN, the algorithm will summarize your selection telling you how it will use your selection.
 

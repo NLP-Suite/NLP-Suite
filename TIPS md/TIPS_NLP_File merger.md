@@ -30,7 +30,7 @@ The command will create a file merged_files.txt in the same directory that conta
 
 # Merging files in the NLP Suite: A file merger GUI
 
-In the NLP Suite menu, type “merger” in the search box and select File merger (file content) to open the File merger GUI; or open File handler (all options), under GENERAL UTILITY, Pre-processing, and click File merger (Open GUI).
+In the NLP Suite main menu, under GENERAL UTILITY, Pre-processing, select File merger (file content) to open the File merger GUI; or open File handler (all options), under Data & files or Pre-processing, and click File merger (Open GUI).
 
 If you run the NLP Suite from source code, you can also open the same GUI with `python src/file_merger_main.py`. Once active, the file merger GUI provides several options for merging files.
 
@@ -40,7 +40,7 @@ If you run the NLP Suite from source code, you can also open the same GUI with `
 
 It takes a set of text files in input, as found in the INPUT files directory and merges them together in a single output file.
 
-# _Merge options_
+## Merge options
 
 The GUI provides several options for merging.
 
@@ -48,7 +48,7 @@ The GUI provides several options for merging.
 
 2. In the output file, along with the text of each file, you can also include the filename.
 
-   a. When saving the filename, it is always embedded in special symbols (default `<@#` and `#@>`). This makes it easy to find where each file starts by searching for `<@#`.
+   a. When Embed filename in separators is also ticked, the filename is embedded in special symbols (default `<@#` and `#@>`). This makes it easy to find where each file starts by searching for `<@#`. Otherwise the filename is written on a line of its own.
 
    b. You can save in output, along with the filename, the name of the subdirectory of the file; filename and subdirectory are separated by a special symbol (default `__`).
 
@@ -56,7 +56,7 @@ The GUI provides several options for merging.
 
    d. When the subdirectory name is saved, it is appended to the filename after the separator (`<@#C:\Users\Myself\Desktop\CORPUS DATA\Sample text\1\Atlanta Constitution_02-09-1888_2__1.txt#@>`).
 
-# _What does a merged file look like?_
+## What does a merged file look like?
 
 When saving files with their filenames embedded in the default strings, this is what the output will look like using two of the sample newspaper articles.
 

@@ -2,8 +2,6 @@
 title: "Nominalization"
 ---
 
-# Nominalization
-
 ## Nominalization: Definition
 
 Nominalization, from the Latin _nomen_, noun, is the process of transformation of verbs into nouns (e.g., the lynching, the attack, the rape, the development, the construction).

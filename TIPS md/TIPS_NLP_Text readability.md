@@ -88,7 +88,17 @@ The script produces three types of output:
 
 ## _Example of csv file results_
 
-![](media/TIPS_NLP_Text_readability/0002-11.png)
+| Sentence ID | Sentence | Flesch Reading Ease | Flesch-Kincaid | Fog | SMOG | Consensus |
+|---|---|---|---|---|---|---|
+| 1 | Miracles thicker than fog on flight No 10607. | 82.4 | 3.8 | 8.2 | 8.8 | 3rd and 4th grade |
+| 2 | It was the day after Christmas. | 87.9 | 2.5 | 2.4 | 3.1 | 1st and 2nd grade |
+| 3 | As I was wheeled backward through the glaring hospital … | 42.7 | 18.5 | 19.8 | 15.9 | 9th and 10th grade |
+| 4 | The miracles that had come just after Christmas so … | 72.6 | 5.9 | 8.0 | 8.8 | 5th and 6th grade |
+| 5 | The anesthetist had warned me that the operating room … | 67.8 | 6.8 | 11.5 | 11.2 | 6th and 7th grade |
+| 6 | He came to introduce himself to me in the little … | 70.1 | 7.7 | 11.5 | 11.2 | 6th and 7th grade |
+| 7 | My wife, Kathleen, held my hand and tried to look calm. | 103.4 | 1.6 | 4.4 | 3.1 | 3rd and 4th grade |
+
+The first sentences of Murphy - Miracles thicker than fog.txt, with some of the columns (the csv file also has the Automated Readability, Coleman-Liau, Linsear Write and Dale-Chall scores, the grade level, and the Document ID and Document).
 
 ## _Example of txt file results_
 

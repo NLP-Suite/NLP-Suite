@@ -12,11 +12,11 @@ title: "Style analysis"
 
 There is a wide range of measures that are used in computational linguistics to assess issues of style.
 
-_Hapax legomena, n-grams, Yule’s K, shorter words, vowel words_
+### Hapax legomena, n-grams, Yule’s K, shorter words, vowel words
 
 Computational measures of style have ranged from a focus on unique features of a text, such as _hapax legomena_ **or once-occurring words**, punctuation, word case (upper or lower), word, sentence, and paragraph length (and indentation), to a focus on more, rather than less, frequent features such as _n-grams_ (of both words and individual characters: Kjell et al. 1994; Sarawgi et al. 2011; Stamatatos 2013; Kestemont 2014; Kestemont et al. 2016), _vocabulary richness measures_ **or word type/token ratio** (Holmes 1992: 92-94; Zheng et al. 2006; Holmes 1992: 94, _Yule’s Characteristic K_), frequency of _“shorter words”_ (i.e., two- or three-letter words) and _“vowel words”_ (i.e., words beginning with a vowel) (Holmes 1998), and, especially, frequency of _function words_, the set of words represented by pronouns (e.g., I, you, we, mine), articles (e.g., a, the), conjunctions (e.g., and, or), prepositions  (e.g., after, in, to, on, with), and auxiliary verbs (e.g., can, would). These words are also known as “junk” words, as opposed to content words represented by nouns, verbs, adjectives.
 
-_POS & DEPREL tags, phrasal & clausal tags, sentence complexity_
+### POS & DEPREL tags, phrasal & clausal tags, sentence complexity
 
 In recent years, computer scientists have expanded the range of stylistic measures. Using the **POS tags** (Part of Speech tags) and **DEPREL** (Dependency Relations) values obtained from the output of modern parsers, they have focused on the frequency distribution of POS tags (Koppel and Schler 2003; Ashok et al. 2013), of the POS tags of function words (Zheng et al. 2006), of POS tags in conjunction with n-grams as a way to capture syntactic properties or function words and POS tags together (Koppel et al. 2002: 404, 408; Mukherjee and Liu 2010), on the frequency of various measures of **sentence complexity** (Pakhomov et al. 2011; Feng et al. 2012; Jautze et al. 2013), including the percentage of sentences **by phrasal and clausal tags** (Ashok et al. 2013; Feng et al. 2012), on verb voice (passive and active; Argamon et al. 2003b) and verb tense (e.g., past, present) using the DEPREL values for verbs and nominalization as a way to capture issues of agency.
 
@@ -30,7 +30,7 @@ Algorithmic sophistication does not necessarily mean better results. At least fo
 
 Kestemont (2014: 60), in a “position paper … on the use of function words in computational authorship attribution” recommends moving “away from a language’s low-frequency features to a language’s high-frequency features, which often tend to be function words” or N-grams. Pennebaker, who has championed the use of function words, writes: “In the English language there are fewer than 200 commonly used particles [function words], yet they account for over half of the words we use.” (Pennebaker et al. 2003: 570; Chung and Pennebaker 2007: 347) Function words are typically included in lists of “stop words.”
 
-_No agreed-upon list of stop words_
+### No agreed-upon list of stop words
 
 There isn’t an agreed-upon list of stop words, but many computational linguistic tools exclude some 300 to 400 stop words from processing and text corpora are routinely pre-processed to remove them. Yet, Pennebaker has shown how function words, rather than content words, are closely associated to a wide range of variables (Chung and Pennebaker 2007: 355; Pennebaker et al. 2003).
 
@@ -58,25 +58,25 @@ Pennebaker’s work on function words confirms computer scientists’ findings o
 
 Computer scientists have also tackled Chong’s question: “How do we know whether a novel is good or bad?” (Chong 2011: 64) with automatic algorithms that can pin down the linguistic markers of style of successful novels and poetry (Ashok et al. 2013; Jautze et al. 2013; Kao and Jurafsky 2012). Ashok et al. (2013: 1757) apply a variety of NLP techniques – PCFG parser, Phrasal and Clausal tags, POS tags, sentiment and lexical analysis, SVM, Support Vector Machine classifier – to 100 award-winning novels. They conclude: “prepositions, nouns, pronouns, determiners and adjectives are predictive of highly successful books whereas less successful books are characterized by higher percentage of verbs, adverbs, and foreign words.”
 
-_Sentence complexity: Literary novels vs chick lit_
+### Sentence complexity: Literary novels vs chick lit
 
 Furthermore, “more successful books involve more clausal tags that are necessary for **complex sentence structure and inverted sentence structure** (SBAR, SBARQ and SQ) whereas less successful books rely more on simple sentence structure (S).” (Ashok et al. 2013: 1758) Jautze et al. (2013) reach similar conclusions whereby sentence complexity is the discriminant feature between literary novels and chick lit. Zooming into the sentence parse tree, Jautze et al. (2013: 77, 79) show that literary novels vs chick lit have a higher number of relative clauses, of prepositional phrases (PPs), especially PP-adjuncts, and of noun phrases (NPs), which are indicative of the descriptive language more typical of literary novels. Literary novels make lesser use of diminutives.
 
-_Abstract/concrete language_
+### Abstract/concrete language
 
 Brysbaert et al. (2014) have provided measures of abstract/concrete measures of English words. Please, see the TIPS file **TIPS_NLP_Language concreteness analysis.pdf**
 
-_Iconic language_
+### Iconic language
 
 Winter et al. (2024) have provided iconicity measures of English words. Please, see the TIPS file **TIPS_NLP_Iconic language.pdf**
 
-_Objective/subjective language_
+### Objective/subjective language
 
 Please, see the TIPS file **TIPS_NLP_Objectivity_subjectivity (via spaCy and TextBlob).pdf**
 
 Kao and Jurafsky ask a question similar to Chong’s: “What makes a poem beautiful?” (2012: 8) To address the question, they “combine computational linguistics with computational aesthetics” and “compare the stylistic and content features employed by award winning poets and amateur poets.” (Kao and Jurafsky 2012: 9, 8) They use _PoetryAnalyzer_ to study alliteration, assonance, and sound in rhymes along with other more traditional word and sentence based measures and sentiment analysis (e.g., type/token ratio as a measure of vocabulary richness and word frequency as found in Davies’s list of top 500,000 most frequent words from the Corpus of Contemporary American English (COCA) (Davies, 2011) as a measure of readability. Jurafsky found a number of stylistic markers that separate out the 100 award-winning poems from the 100 amateur poems they studied: Professional poems have a richer and more concrete vocabulary and fewer rhymes and negative emotional words, but the single “most important indicator of high-quality poetry ... was the frequency of references to concrete objects, their emphasis on “imagery” (Kao and Jurafsky 2012: 8).
 
-_Six dimensions of writing style_
+### Six dimensions of writing style
 
 Coming from a different scholarly tradition, that of corpus linguistics, and closer to Chong’s concern with fiction writing, Egbert (2012) analyzed 391 works of fiction for style using Multi-Dimensional analysis on 78 different linguistic features. The methodology involves obtaining frequency counts for each of the linguistic features under consideration (be it 78 or 67) in each text and applying factor analysis to find the factor loadings (Biber’s dimensions) that account for the stylistic variance in the texts. Biber (1988: 115) suggests six dimensions: Informational versus Involved Production, Narrative versus Non-Narrative Concerns, Explicit versus Situation-Dependent Reference, Overt Expression of Persuasion, Abstract Non-Abstract Information, Online Informational Elaboration.
 

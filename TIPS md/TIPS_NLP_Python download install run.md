@@ -57,7 +57,7 @@ pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
 
 You may want to share your environment with someone else, so they can re-create a test that you have done. To allow them to quickly reproduce your environment, with all of its packages and versions, give them a copy of your environment.yml file.
 
-_Exporting an environment via the environment file environment.yml_
+### Exporting an environment via the environment file environment.yml
 
 activate myenv
 
@@ -83,7 +83,7 @@ _Note_
 
 If you already have an environment.yml file in your current directory, it will be overwritten during this task.
 
-_Creating a new environment via the environment file environment.yml_
+### Creating a new environment via the environment file environment.yml
 
 Use the terminal or an Anaconda Prompt for the following steps
 
@@ -127,13 +127,13 @@ pip install unidecode
 
 You do not need to download the NLTK stopwords or other NLTK data yourself: the NLP Suite downloads what it needs the first time a tool uses it.
 
-_Installing libraries via requirements.txt_
+### Installing libraries via requirements.txt
 
 Python scripts are VERY sensitive to the library version used to create the script. To ensure that the library will work on your computer, use the following command to install the required library version.
 
 pip install -r requirements.txt
 
-_Checking a library version_
+### Checking a library version
 
 You can check the version of any library (e.g., unidecode) via the pip command
 
@@ -143,7 +143,7 @@ You can install a single library from the command line:
 
 **pip install numpy** (or any of the required libraries)
 
-_Listing libraries_
+### Listing libraries
 
 Listing all libraries installed in an environment
 

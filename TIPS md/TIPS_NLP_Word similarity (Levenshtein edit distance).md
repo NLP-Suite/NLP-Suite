@@ -10,7 +10,7 @@ The algorithm uses two different sets of tools (a NER, Named Entity Recognition,
 
 ![](media/TIPS_NLP_Word_similarity_Levenshtein_edit_distance/0001-05.png)
 
-In the Spelling Checker GUI (the screenshot above shows an older version of it, with different labels and a word-length value), tick “Run Levensthein' distance algorithm” (so spelled in the GUI), then “Check words by their NER tag”, pick the tags under “Select NER tag for computing word similarity”, and set the similarity threshold in “Enter word length for computing similarity” (default 80, on a scale from 0 to 100, where 100 means identical).
+In the Spelling Checker GUI, tick “Run Levensthein' distance algorithm” (so spelled in the GUI), then “Check words by their NER tag”, pick the tags under “Select NER tag for computing word similarity”, and set the similarity threshold in “Enter word length for computing similarity” (default 80, on a scale from 0 to 100, where 100 means identical).
 
 ## NER (Named Entity Recognition) annotator
 

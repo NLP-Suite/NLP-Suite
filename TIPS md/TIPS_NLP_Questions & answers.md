@@ -95,7 +95,7 @@ Besides these powerful NLP tools of syntactic and semantic analysis, are there *
 
 **In the NLP Suite:** under the *Corpus / document* category select:
 
-- Search (ALL options GUI)
+- Search (all options)
 
 ### Search words in documents
 
@@ -127,11 +127,11 @@ Which **sentiments and emotions** do writers express in their writing? Positive,
 
 **In the NLP Suite:** there are several options to address these questions. To find all the options, under the *Corpus / document* category select:
 
-- Sentiments/emotions (ALL options GUI)
+- Sentiments & emotions (all options)
 
 The GUI will give you access to all the various options available in the NLP Suite to find answers to those questions. You can also select:
 
-- Style analysis (ALL options GUI)
+- Style analysis (all options)
 
 Then tick the Vocabulary analysis option and select: Punctuation as figures of pathos (? !), or the Repetition tools (repetition is also a figure of pathos).
 
@@ -154,7 +154,7 @@ Which **style** do different authors use in their writing? Can the NLP Suite hel
 
 **In the NLP Suite:** there is a wide range of options to find answers to these questions. Under the *Corpus / document* category select:
 
-- Style analysis (ALL options GUI)
+- Style analysis (all options)
 
 ## N-grams, Co-occurrences, N-grams/co-occurrences viewer
 
@@ -193,7 +193,7 @@ The Vocabulary analysis covers: unusual words/misspelled words; short/long words
 
 **In the NLP Suite:** under the *Corpus / document* category select:
 
-- Style analysis (ALL options GUI)
+- Style analysis (all options)
 
 Then tick the Vocabulary analysis option and explore the many options available.
 
@@ -221,7 +221,7 @@ How can I get those **pretty pictures of words** in different colors and sizes?
 
 **In the NLP Suite:** this type of image is called a wordcloud, easily done in the NLP Suite and with a wide range of options. Under the *Corpus / document* category select:
 
-- Wordclouds (ALL options GUI)
+- Word clouds (all options)
 
 ## Sankey plot
 

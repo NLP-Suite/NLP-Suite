@@ -54,11 +54,11 @@ A similar situation when a default subject/object within a sentence is set for v
 
 Verbs can change their meaning depending upon their wider collocations or combinations of words, namely, prepositions they are linked to (e.g., “sit up” and “sit down”) and combinations of verb+noun+preposition (e.g., “take care of” which has a different meaning from simply “take”).
 
-# _Verb and Preposition_
+## Verb and Preposition
 
 In a verb-preposition-object collocation (for example: “he puts on the cover”), the object’s dep is “obl:preposition” (in “he puts on the cover,” the dep of “cover” would be “obl:on”). When multiple tokens governed by the verb have the dep of “obl:preposition”, we use the txt file verb_prep_json.txt in the lib/CoreNLP_enhanced_dependencies folder, which is based on common verb-preposition collocations (https://7esl.com/verb-preposition-combinations/; https://eslgold.com/grammar/verb_preposition_collocations/), to extract the correct object: if the verb’s lemma is in the keys of the json and the preposition precedes one “obl” token is in that key’s value (a list of prepositions), that token would be selected as the object.
 
-# _Light Verb Constructions (LVCs)_
+## Light Verb Constructions (LVCs)
 
 The NLP Suite SVO extraction algorithm accounts for LVCs, thus providing more robust SVOs.
 
@@ -66,11 +66,11 @@ Light verb constructions (LVCs) are verb and noun combinations that, together, p
 
 **Computer scientists involved in NLP are increasingly looking at ways of dealing with LVCs (Nagy et al. 2020; Calzolari et al. 2002; Sag et al. 2002).**
 
-# _Multi-Word Expressions (MWEs)_
+## Multi-Word Expressions (MWEs)
 
 LVCs are part of more general forms of multiword expressions (MWEs) where a combination of words provides new meaning (e.g., compound nouns such as “kitchen knife,” “operating room”).
 
-# _Collocations_
+## Collocations
 
 LVCs and MWEs are also generically referred to as _collocations_, i.e., noticeable arrangements or conjoining of words that have specific meaning (e.g., “to save time” and “make the bed” are common collocations).
 

@@ -12,7 +12,7 @@ When you start the NLP Suite (NLP_Suite.exe on Windows, “Launch NLP Suite (Mac
 
 As the GUI makes clear, the NLP Suite provides two sets of tools: General utility tools and tools for linguistic analysis of texts via Natural Language Processing (NLP). This TIPS file provides a brief introduction to the General utility tools. Read the TIPS_NLP_NLP Suite Tools of linguistic analysis.pdf.
 
-The screenshot above shows an older version of the menu, with dropdown lists. In the current menu, pick a category on the left (or type in the search box), select a tool, and click Open to open its more specialized GUI. The menu is only a front end to all the things you can do with the NLP Suite.
+In the menu, pick a category on the left (or type in the search box), select a tool, and click Open to open its more specialized GUI. The menu is only a front end to all the things you can do with the NLP Suite.
 
 ## General utility tools
 
@@ -26,7 +26,7 @@ The scripts provide multiple ways of dealing with data and files. The **Data man
 
 ## _Pre-processing_
 
-Once again, among the file checker tools, the **File checker (file content utf-8 encoding)** is of special importance since most NLP algorithms expect in input txt files that are utf-8 encoded. Other tools, listed under the Corpus and Corpus / document categories (or found by typing in the search box), offer specialized options, like checking the **Similarities between words (Levenshtein distance)** in a document or **Similarities between documents (via TF-IDF)** in all the documents in your corpus, or the **Spelling checkers**.
+Once again, among the file checker tools, the **File checker (file content utf-8 encoding)** is of special importance since most NLP algorithms expect in input txt files that are utf-8 encoded. Other tools in the Pre-processing list offer specialized options, like checking the **Similarities between words (Levenshtein distance)** in a document or **Similarities between documents (via TF-IDF)** in all the documents in your corpus, or the **Spelling checkers**.
 
 ![](media/TIPS_NLP_NLP_Suite_General_tools/0002-05.png)
 

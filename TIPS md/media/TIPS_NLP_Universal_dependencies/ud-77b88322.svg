@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="ee88f52a61cb4980acd119181da6f266-0" class="displacy" width="394" height="125.5" direction="ltr" style="max-width: none; height: 125.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">He</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="82">says</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="82"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="134">that</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="134"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="186">you</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="186"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="238">like</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="238"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="290">to</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="290"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="77.5">
+    <tspan class="displacy-word" fill="currentColor" x="342">swim</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="342"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-ee88f52a61cb4980acd119181da6f266-0-0" stroke-width="1.5px" d="M92,53.5 92,36.16666666666667 238.0,36.16666666666667 238.0,53.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-ee88f52a61cb4980acd119181da6f266-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">ccomp</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M238.0,55.5 L242.0,47.5 234.0,47.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-ee88f52a61cb4980acd119181da6f266-0-1" stroke-width="1.5px" d="M144,53.5 144,44.833333333333336 235.5,44.833333333333336 235.5,53.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-ee88f52a61cb4980acd119181da6f266-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">mark</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M144,55.5 L140,47.5 148,47.5" fill="currentColor"/>
+</g>
+</svg>

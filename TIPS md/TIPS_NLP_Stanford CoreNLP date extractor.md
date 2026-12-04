@@ -67,7 +67,17 @@ In INPUT the routine expects a text file or a set of text files in a directory.
 
 In output the script produces a csv file containing all normalized temporal expressions, with the columns Date expression, Normalized date, tid, Date type, Sentence ID, Sentence, Document ID and Document.
 
-![](media/TIPS_NLP_Stanford_CoreNLP_date_extractor/0004-02.png)
+| Date expression | Normalized date | tid | Date type | Sentence ID | Sentence |
+|---|---|---|---|---|---|
+| the day after Christmas | XXXX-12-26 | t1 | DATE | 2 | It was the day after Christmas. |
+| this day | THIS P1D | t2 | PRESENT | 3 | As I was wheeled backward through the glaring hospital corridor, rows … |
+| 45 years since the day | THIS P1D OFFSET P45Y | t3 | FUTURE | 3 | As I was wheeled backward through the glaring hospital corridor, rows … |
+| Christmas | XXXX-12-25 | t4 | DATE | 4 | The miracles that had come just after Christmas so |
+| Tuesday | XXXX-WXX-2TMO | t6 | DAY | 12 | I remembered the lucky accident that brought me to this rolling … |
+| Christmas | XXXX-12-25 | t7 | DATE | 15 | I recalled Kathleen 's marvelous calm as Christmas approached |
+| Christmas Day | XXXX-12-25 | t8 | DATE | 19 | I remembered Christmas Day, |
+
+The first rows of the csv file for Murphy - Miracles thicker than fog.txt (the Document ID and Document columns are left out here).
 
 ## _Excel charts_
 

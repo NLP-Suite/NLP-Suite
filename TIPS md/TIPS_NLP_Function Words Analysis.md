@@ -18,7 +18,7 @@ Stanford CoreNLP tags function words with the Penn treebank tags (https://www.li
 - Prepositions (POStag = IN)
 - Articles (POStag = DT)
 - Conjunctions (POStag = CC, IN)
-- Auxiliary verbs (DEPREL = aux, auxpass)
+- Auxiliary verbs (DEPREL = aux, aux:pass; auxpass in tables made by older parsers)
 
 ## _Pronouns_
 

@@ -18,7 +18,7 @@ To improve the readability of multi-word expressions (MWE), the SVO algorithm ha
 
 According to _The Oxford Learners’ Dictionary_ a linking verb is “a verb such as _be_ or _become_ that connects a subject with the adjective or noun (called the complement) that describes it.” According to the _Merriam-Webster Dictionary_, a linking verb is “an intransitive verb that connects a subject with a word or words in the predicate. The words ‘look’ in ‘you look tired’ and ‘are’ in ‘my favourite fruits are apples and oranges’ are linking verbs.” The _Cambridge Dictionary_ defines a linking verb as “a verb that connects the qualities of an object or person to that object or person.” Thus, in the sentence “My bags weigh 45 kg,” “weigh” is a linking verb.
 
-# _Examples of Linking Verbs_
+## Examples of Linking Verbs
 
 **Common linking verbs include “be,” “become,” “seem,” “appear,” “look,” “feel,” “smell,” “sound,” “taste,” “stay,” “grow,” “turn,” “prove,” and “remain.”**
 
@@ -28,7 +28,7 @@ In linguistics, a **light verb is a verb that has little semantic content of its
 
 Light verbs are a subclass of multi-word expressions (MWE). Most light verb constructions in English include a noun and are sometimes called stretched verbs.
 
-# _Examples of LVCs_
+## Examples of LVCs
 
 Some light verb constructions also include a preposition, e.g.
 
@@ -42,7 +42,7 @@ These files provide basic JSON templates to process special verb MWE.
 
 **Notice**: while manually editing the JSON txt files, pay attention to the commas between each item in the dictionary and the indentation of “{}” and “[]” (indent = 4 when the json was created by code).
 
-# _Verb + preposition_
+## Verb + preposition
 
 File: lib/CoreNLP_enhanced_dependencies/verb_prep_json.txt
 
@@ -68,7 +68,7 @@ In this case, the verb-preposition collocation “step over” can be added in t
 
 ![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0005-00.png)
 
-# _Verb + pseudo object + real object_
+## Verb + pseudo object + real object
 
 File: lib/CoreNLP_enhanced_dependencies/LVC_verb_obj_obl_json.txt
 
@@ -106,7 +106,7 @@ In this case, the syntactical head of the real object “stage” is the pseudo 
 
 ![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0007-00.png)
 
-# _LVCs that start with a linking verb_
+## LVCs that start with a linking verb
 
 File: lib/CoreNLP_enhanced_dependencies/linking_verb_LVC_json.txt
 

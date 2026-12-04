@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="87e98594360e4a0eba3bc2b0250c5435-0" class="displacy" width="842" height="131.5" direction="ltr" style="max-width: none; height: 131.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">The</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="146">Australian</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="146"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="262">Broadcasting</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="262"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="378">Corporation</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="378"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="494">(</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="494"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="610">ABC</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="610"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="83.5">
+    <tspan class="displacy-word" fill="currentColor" x="726">)</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="726"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-87e98594360e4a0eba3bc2b0250c5435-0-0" stroke-width="1.5px" d="M388,59.5 388,40.16666666666667 610.0,40.16666666666667 610.0,59.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-87e98594360e4a0eba3bc2b0250c5435-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">appos</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M610.0,61.5 L614.0,53.5 606.0,53.5" fill="currentColor"/>
+</g>
+</svg>

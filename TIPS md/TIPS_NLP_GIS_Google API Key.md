@@ -16,7 +16,7 @@ Google requires an API key to geocode with Google and to map with Google Maps. Y
 
 This process involves rectifying the API settings, enabling the APIs, obtaining API keys, and adding billing information.
 
-_Rectifying API settings so heatmap displays correctly_
+### Rectifying API settings so heatmap displays correctly
 
 Follow the subsequent steps:
 
@@ -90,9 +90,7 @@ In order to run the Google Maps feature in GIS_main GUI in NLP Suite, we need to
 
 ![](media/TIPS_NLP_GIS_Google_API_Key/0007-06.png)
 
-4. This pop-up should appear. But don’t get too excited yet, first we must restrict the key to the two APIs we need. Click on “Restrict Key.”
-
-![](media/TIPS_NLP_GIS_Google_API_Key/0008-01.png)
+4. A pop-up shows your new key. Before you use it, restrict it to the two APIs the NLP Suite needs: click “Restrict Key.”
 
 5. It should take you to this page. Click the circle next to “Restrict key,” then open up the “Select APIs” dropdown menu…
 
@@ -108,18 +106,16 @@ In order to run the Google Maps feature in GIS_main GUI in NLP Suite, we need to
 
 8. Now, in the GIS GUI, select Google as the geocoder or Google Maps as the map package. The NLP Suite asks for the key in a popup (once for the Google geocoder, once for Google Maps; the key you just made works for both) and saves it, so it is read automatically next time. To view or change a saved key, choose Google Maps or Google geocoding next to View Google API key and click the button beside it.
 
-_Adding Billing information so heatmap displays correctly_
+## Adding billing information so the heatmap displays correctly
 
 The last step for completing this process is inputting your Billing information into Google. While this step is not mandatory, it is recommended. Google offers you a free trial for 90 days and at the end of which, you are manually supposed to upgrade to a premium plan. While fulfilling this billing information process (and starting your 90 days trial plan), you will be charged a small nominal amount to check if you have inputted a valid card and to confirm that you are not a robot. This amount is refunded within 72 hours to your card.
-## Steps to complete Billing information:
+### Steps to complete billing information
 
 1. At the top of your Google Cloud Console page, there should be a bar that looks like this. Click on the blue ACTIVATE button.
 
 ![](media/TIPS_NLP_GIS_Google_API_Key/0010-06.png)
 
-2. It should bring you to the billing page (shown below). Follow the steps and your billing account should be set up! As it states on the right-hand side, your card won’t be charged after the free trial period is over.
-
-![](media/TIPS_NLP_GIS_Google_API_Key/0011-00.png)
+2. It should bring you to the billing page (its second step is shown below). Follow the steps and your billing account should be set up! As it states on the right-hand side, your card won’t be charged after the free trial period is over.
 
 ![](media/TIPS_NLP_GIS_Google_API_Key/0011-01.png)
 
