@@ -327,6 +327,14 @@ def compute_dispersion_coeff(consensus_matrix):
     return float(np.sum(4 * (consensus_matrix - 0.5) ** 2)) / (n**2)
 
 
+def best_k_candidates(arc_length, sample_sizes, ceiling=149):
+    """The numbers of clusters best k tries: 2 up to the arc length (the points per story, rows of the matrix NMF
+    factors), the smallest sample of documents, and the old ceiling of 149. Above the arc length NMF has no more
+    independent shapes to find, and the fits only added time."""
+    top = min([ceiling, arc_length, *sample_sizes])
+    return range(2, top + 1)
+
+
 def estimate_best_k(document_matrix, output_dir, filesToOpen):
     document_matrix = np.array(document_matrix)
     max_iter_nmf = 2000
@@ -348,7 +356,7 @@ def estimate_best_k(document_matrix, output_dir, filesToOpen):
 
     disp_coeff_by_top_num = {}
     avg_n_empty_clust_by_top_num = {}
-    for groups_number in tqdm(range(2, 150)):
+    for groups_number in tqdm(best_k_candidates(A.shape[0], [len(s) for s in samples])):
         C_t = np.zeros(shape=(len(document_matrix), len(document_matrix)))
         S_t = np.zeros(shape=(len(document_matrix), len(document_matrix)))
         n_empty_clust = 0
