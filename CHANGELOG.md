@@ -6,7 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
-- **The words None, NA, null and nan are no longer lost.** When a tool read back a table (CoNLL tables, n-grams, word frequencies, NER, SVO, the charts and the corpus profiler's steps), these words were read as empty cells, so "None of them came" lost its first word, a count of "none" was missing from the frequency table, and the grandmother "Nan" vanished from a list of names. All tables are now read keeping them as words. In a column of numbers, NA, null and None still mean a missing number (as R writes them), and empty cells are missing as before. If a csv of your own writes NA for a missing *label* (not a number), it now shows up as the label "NA".
+- **The words None, NA, null and nan are no longer lost.** When a tool read back a table (CoNLL tables, n-grams, word frequencies, NER, SVO, the charts and the corpus profiler's steps), these words were read as empty cells, so "None of them came" lost its first word, and the lower-case "none" and "null" were missing from word-frequency tables. All tables are now read keeping them as words. In a column of numbers, NA, null and None still mean a missing number (as R writes them), and empty cells are missing as before. If a csv of your own writes NA for a missing *label* (not a number), it now shows up as the label "NA".
 
 ## Unreleased (1.6.52)
 

@@ -1,7 +1,7 @@
 """Read a csv without losing the words pandas takes for missing values.
 
 pandas' read_csv turns the cells None, NA, null, NULL, nan and NaN into missing values. In the NLP Suite's tables
-those are often words: the token "None" in a CoNLL table, "null" in a noun list, "Nan" as a name. read_csv here
+those are often words: the token "None" in a CoNLL table, "null" in a noun list, "nan" (grandmother). read_csv here
 keeps them as text in a column of words, and still reads them as missing in a column whose other values are all
 numbers (an R export writes NA for a missing number). Empty cells are missing, as before, and so are spreadsheet
 codes that are never words (#N/A, N/A, n/a, <NA>...).
