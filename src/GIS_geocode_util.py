@@ -230,6 +230,21 @@ def get_geolocator(geocoder, Google_API=""):
 
 
 # Country specification; uses 2-digit lowercase ISO_3166 country codes
+# Nominatim usage policy: at most 1 request a second. Wait only for what is left of the second since the previous
+# request started; sleeping a full second after each request added the request's own time on top.
+_NOMINATIM_INTERVAL = 1.0
+_nominatim_last_request = [None]
+
+
+def _nominatim_wait():
+    now = time.monotonic()
+    last = _nominatim_last_request[0]
+    if last is not None and now - last < _NOMINATIM_INTERVAL:
+        time.sleep(_NOMINATIM_INTERVAL - (now - last))
+        now = time.monotonic()
+    _nominatim_last_request[0] = now
+
+
 def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=False, timeout=4, featuretype=None):
     # https://geopy.readthedocs.io/en/stable/#geopy.geocoders.options
     # this will renew the SSL certificate indefinitely
@@ -278,6 +293,7 @@ def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=F
         # 					30.770444751951388, -81.5219744485591 (lower right)
 
     try:
+        _nominatim_wait()
         return geolocator.geocode(
             loc,
             language="en",
@@ -316,13 +332,11 @@ def nominatim_geocode_any_type(geolocator, loc, *, country_bias, box_tuple, rest
     location = nominatim_geocode(
         geolocator, loc=loc, country_bias=country_bias, box_tuple=box_tuple, restrict=restrict, featuretype=featuretype
     )
-    # Nominatim usage policy: max 1 request/second
-    time.sleep(1.0)
+    # nominatim_geocode keeps requests a second apart (Nominatim usage policy)
     if location is None and featuretype:
         location = nominatim_geocode(
             geolocator, loc=loc, country_bias=country_bias, box_tuple=box_tuple, restrict=restrict
         )
-        time.sleep(1.0)
     return location
 
 
