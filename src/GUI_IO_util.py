@@ -668,6 +668,10 @@ def finalize_grid_layout(window):
             window.grid_columnconfigure(i + 1, minsize=gap)
         # the last column has no following x to measure against: let its content decide
         window.grid_columnconfigure(len(x_values), minsize=0)
+        # an empty column after it takes whatever width the window has beyond the grid's, so the centred rows
+        # (the welcome text) are centred on the window: centred on the columns alone, they sat up to 120 px
+        # left of centre in the tools whose window is wider than their columns (Cora, 4 Dec)
+        window.grid_columnconfigure(last_column, weight=1)
     except Exception:
         pass  # a minimum is an optimisation; the layout still works without it
 
@@ -693,7 +697,7 @@ def finalize_grid_layout(window):
                 pass  # a GUI may have destroyed or re-placed the widget since; layout is cosmetic
     for row, widget in _grid_centered:
         try:
-            widget.grid_configure(row=row, column=0, columnspan=max(last_column, 1))
+            widget.grid_configure(row=row, column=0, columnspan=last_column + 1)
         except Exception:
             pass
 

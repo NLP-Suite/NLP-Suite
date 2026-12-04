@@ -247,7 +247,6 @@ setup_IO_menu = tk.OptionMenu(window, setup_IO_menu_var, "Default I/O configurat
 
 IO_setup_var = tk.StringVar()
 IO_setup_brief_display_area = None
-_io_box_frame = None  # the frame holding the I/O text and open buttons (_io_box)
 
 select_inputFilename_button = tk.Button()
 select_input_main_dir_button = tk.Button()
@@ -519,7 +518,7 @@ def display_release():
 
     local_shown = str(release_version_var.get().replace("\n", ""))
     # the release on GitHub is checked on a thread (below): until it answers, the label says it is checking
-    # two centred lines (version, status), a size smaller than the window's text: about the logo's width
+    # one line without the word "Version", a size smaller than the window's text
     release_lb = tk.Label(
         window,
         text=window_header_util.label(local_shown),
@@ -530,9 +529,9 @@ def display_release():
     # Kept OUT of the grid flow, like the .place'd logo, so it floats under the logo at the top-left in both layouts
     # (the old fixed layout is shifted to the same left margin, GUI_IO_util.legacy_x). display_release() runs at
     # the END (GUI_bottom, after finalize_grid_layout): gridding it dropped it into a row below the intro, and its
-    # width forced the narrow left column wide. Centred under the logo's mark (the logo is 85 px wide with ~12 px
-    # of white on its left), y high enough that its second line clears a first row that starts under the intro.
-    release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN + 35, y=56, anchor="n")
+    # width forced the narrow left column wide. One line, its left edge under the logo's mark (the logo has ~12 px
+    # of white on its left): centred, the longer texts ran off the window's left edge.
+    release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN - 2, y=58, anchor="nw")
     GUI_IO_util.hover_over_widget(
         window,
         None,
@@ -1006,10 +1005,21 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
             pass
 
     # re-lay the widget to display the correct hover-over info
-    io_box, IO_setup_brief_display_area = _io_box(window, date_hover_over_label)
+    IO_setup_brief_display_area = tk.Text(width=60, height=2)
+    # place widget with hover-over info
     y_multiplier_integer = 0
     y_multiplier_integer = GUI_IO_util.placeWidget(
-        window, GUI_IO_util.setup_IO_brief_coordinate, y_multiplier_integer, io_box, False, True
+        window,
+        GUI_IO_util.setup_IO_brief_coordinate,
+        y_multiplier_integer,
+        IO_setup_brief_display_area,
+        False,
+        False,
+        False,
+        False,
+        90,
+        GUI_IO_util.setup_IO_brief_coordinate,
+        date_hover_over_label,
     )
     update_display_area(IO_setup_display_string, IO_setup_brief_display_area)
     # update_display_area(IO_setup_display_string)
@@ -1182,57 +1192,60 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         date_hover_over_label, IO_setup_display_string, config_input_output_alphabetic_options, missing_IO = (
             set_IO_brief_values(config_filename, y_multiplier_integer)
         )
-    io_box, IO_setup_brief_display_area = _io_box(window, date_hover_over_label)
-    # the hover is on the text and on each button (_io_box): a frame has no text to colour
+    IO_setup_brief_display_area = tk.Text(width=60, height=2)
+    # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
-        window, GUI_IO_util.setup_IO_brief_coordinate, y_multiplier_integer, io_box, True, True
+        window,
+        GUI_IO_util.setup_IO_brief_coordinate,
+        y_multiplier_integer,
+        IO_setup_brief_display_area,
+        True,
+        False,
+        False,
+        False,
+        90,
+        GUI_IO_util.setup_IO_brief_coordinate,
+        date_hover_over_label,
     )
     update_display_area(IO_setup_display_string, IO_setup_brief_display_area)
 
-
-def _io_box(window, hover_text):
-    """The I/O display text with, under it, labelled buttons to open the input file or folder, the output folder and
-    the config file (Cora, 4 Dec: buttons, not a menu). They were four blank buttons whose purpose showed only on
-    hover, and the last one ran off the window (6.2 #3). In one frame, in the I/O row's own grid cell: the row has
-    no room for them beside the text (69-241 px over), and a new grid row would shift every GUI's help icons.
-    Only the buttons the tool uses (window_header_util.open_buttons). Returns (frame, text).
-    The box is built twice when a GUI opens (set_IO_brief_values, then IO_config_setup_brief): the earlier one is
-    destroyed, so only one sits in the cell."""
-    global _io_box_frame
-    if _io_box_frame is not None:
-        try:
-            _io_box_frame.destroy()
-        except tk.TclError:
-            pass  # already gone with its window
-    box = _io_box_frame = tk.Frame(window)
-    # grid: the buttons under the text, in the row's own cell. The old fixed layout (GUI_IO_util.grid_opt_out) places
-    # rows by hand, so a taller cell would run into the next row: there they go beside the text, one word each.
-    stacked = GUI_IO_util.grid_layout_enabled
-    text = tk.Text(box, width=60 if stacked else 54, height=2)
-    text.pack(side=tk.TOP if stacked else tk.LEFT, anchor="w")
-    GUI_IO_util.hover_over_widget(window, None, None, text, False, False, None, hover_text)
-    commands = {
-        "input_file": lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
-        "input_dir": lambda: IO_files_util.open_directory_removing_date_from_directory(
+    # One "Open" menu for the input file, the input and output folders and the config file: they were four
+    # blank buttons whose purpose showed only on hover, and the last one ran off the window (6.2 #3).
+    open_menubutton = tk.Menubutton(window, text="Open", relief="raised", indicatoron=True, padx=8)
+    open_menu = tk.Menu(open_menubutton, tearoff=0)
+    open_menu.add_command(
+        label="INPUT file",
+        command=lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
+    )
+    open_menu.add_command(
+        label="INPUT files directory",
+        command=lambda: IO_files_util.open_directory_removing_date_from_directory(
             window, input_main_dir_path.get(), True
         ),
-        "output_dir": lambda: IO_files_util.openExplorer(window, output_dir_path.get()),
-        "config": lambda: openConfigFile(config_filename_selected_config.get()),
-    }
-    hover = {
-        "input_file": "Open the INPUT file",
-        "input_dir": "Open the INPUT files directory",
-        "output_dir": "Open the OUTPUT files directory",
-        "config": "Open the csv file that stores this I/O configuration\n"
-        "All config files are stored in the config subdirectory where you installed the NLP Suite.",
-    }
-    buttons = tk.Frame(box)
-    buttons.pack(side=tk.TOP, anchor="w", pady=(3, 0)) if stacked else buttons.pack(side=tk.LEFT, padx=(6, 0))
-    for key, label in window_header_util.open_buttons(config_input_output_numeric_options, short=not stacked):
-        button = tk.Button(buttons, text=label, padx=4, command=commands[key])
-        button.pack(side=tk.LEFT, padx=(0, 4))
-        GUI_IO_util.hover_over_widget(window, None, None, button, False, False, None, hover[key])
-    return box, text
+    )
+    open_menu.add_command(
+        label="OUTPUT files directory", command=lambda: IO_files_util.openExplorer(window, output_dir_path.get())
+    )
+    open_menu.add_separator()
+    open_menu.add_command(
+        label="I/O config file (csv)", command=lambda: openConfigFile(config_filename_selected_config.get())
+    )
+    open_menubutton["menu"] = open_menu
+    # place widget with hover-over info
+    y_multiplier_integer = GUI_IO_util.placeWidget(
+        window,
+        GUI_IO_util.IO_configuration_menu + GUI_IO_util.open_file_button_brief,
+        y_multiplier_integer,
+        open_menubutton,
+        True,
+        False,
+        True,
+        False,
+        90,
+        GUI_IO_util.open_reminders_x_coordinate,
+        "Open the INPUT file, the INPUT or OUTPUT files directory, or the csv file that stores this I/O configuration"
+        "\nAll config files are stored in the config subdirectory where you installed the NLP Suite.",
+    )
 
 
 def update_display_area(IO_setup_display_string, IO_setup_brief_display_area):

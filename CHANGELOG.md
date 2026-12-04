@@ -6,9 +6,10 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.55): the look of every window
 
-- The release label says what it means, on two lines centred under the logo: "Version 1.6.55" and, under it, "up to date", or "1.6.56 available" in red when there is an update, in place of "Release 1.6.55/1.6.56"; "checking…" while GitHub is asked, "offline" without internet.
+- The release label says what it means, on one line under the logo: "1.6.55 (up to date)", or "1.6.55 (1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56"; "(checking…)" while GitHub is asked, "(offline)" without internet.
 - Window titles are the tool's name, without "Graphical User Interface (GUI) for" in front, and the folder in use follows in parentheses: "Wordclouds (newspaperArticles)".
-- The four blank buttons at the right of the INPUT/OUTPUT row are labelled buttons under the INPUT/OUTPUT box, only those the tool uses: "Input file" and/or "Input folder", "Output folder", "Config file" (beside the box, one word each, in the few tools on the old fixed layout). The paste button is labelled "Paste text" ("Paste" in the few tools on the old fixed layout, where there is no room). Wordclouds no longer runs 71 px past the right edge of its window.
+- The welcome text is centred on the window; in tools whose window is wider than their rows it sat to the left.
+- The four blank buttons at the right of the INPUT/OUTPUT row are one "Open" menu: INPUT file, INPUT files directory, OUTPUT files directory, I/O config file. The paste button is labelled "Paste text" ("Paste" in the few tools on the old fixed layout, where there is no room). Wordclouds no longer runs 71 px past the right edge of its window.
 - The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.
 - The "? HELP" button that started every row is an ⓘ: point at it to read the row's help, or click it to open the help in a window as before. Every window's content moves left into the room it frees, the tools on the old fixed layout too.
 - When RUN is disabled, a red line under it says why ("RUN is disabled: set the Input files directory (Setup INPUT/OUTPUT configuration)."); click it, or RUN, for the full message. The warnings that popped up when a tool opened with the wrong or missing INPUT are gone (the main menu keeps its own).
