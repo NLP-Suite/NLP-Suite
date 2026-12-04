@@ -35,6 +35,7 @@ Releases can be large: the aim is to clear the backlog and have the suite in sha
 
 Little output should change: the sweep compare against 1.6.51 is the check, and any change it shows needs a CHANGELOG line or a fix.
 
+- **Python 3.13** (`spike/py313`): the download's Python from 3.11.18 to 3.13.18; pytest passes on 3.13; the release checks on the built zips are the check. The unreachable MALLET-through-gensim code removed.
 - **vocd-D changes on every run:** `statistics_corpus_lexical_diversity_util` samples tokens with an unseeded `np.random.choice`, so the corpus profiler's vocd-D moves by up to 4 points between two runs of the same corpus. Seed it so a run can be repeated.
 - **The spec trim** (2): done (`_internal/` 144 → 60 MB on the Mac, `bundle_gate.py` clean on a local build). The release checks confirm it on both zips.
 - **Kept on purpose** (Cora, 3 Dec): spaCy (TextBlob) and SentiWordNet sentiment, BERTopic and its stack, gensim (LGPL with compiled extensions: not vendorable; maintained).
@@ -62,7 +63,7 @@ Order (Cora, 3 Dec): the analyses students would use most come before the UI ove
 - **1.6.54, networks without Gephi:** an interactive network in the browser (pyvis or Plotly) for every tool that writes a Gephi file: SVO, co-occurrences, the knowledge graphs (#566). Same output files plus an HTML viewer, as folium did for maps; Gephi stays an option.
 - **1.6.54, characters:** character co-occurrence networks from NER and coreference, drawn with the viewer above (#1496); quote attribution, who says what, from quotation marks, coreference and speech verbs (#736). Check against a hand-coded chapter of the sample stories.
 - **1.6.55, a text classifier** (#946, #737): label some documents in a csv, train scikit-learn (TF-IDF + logistic regression; the configurable embeddings as an option), report cross-validated precision and recall, label the rest. Pairs with the course's LLM unit: hand labels, the classifier and the student's own chat model on the same documents.
-- **Deadlines in 2027:** Google Earth Pro out before June 2027 (4.1). Python 3.14 before fall 2027, since 3.11's support ends in October 2027 (3.4): build gensim from source on both runners in the spring, so there is time to replace it if that fails.
+- **Deadlines in 2027:** Google Earth Pro out before June 2027 (4.1). Python: 3.13 from 1.6.52 (supported to October 2029), not 3.14, because gensim has no 3.14 release and has not released since October 2025 (3.4). Before 3.14: replace Gensim LDA with scikit-learn's, and build gensim from source for Word2Vec or drop it (3.4 lists both).
 - **Why RUN is disabled, said next to RUN** (6.2 #8–9), before January if time allows: the one piece of the overhaul that students hit on day one (14 GUIs open with a popup first). The rest of the overhaul waits.
 - **The UI overhaul** (6) as its own releases, after the above, with the first-run experience (#580) and running-time estimates in the reminders (#883, #547).
 - **SRL** (12.1, 1; #129); CoreNLP no longer the default parser (12.1, 9).

@@ -9,8 +9,8 @@ exclude = [
 
 line-length = 120
 
-# Python 3.11 runtime (1.6.47)
-target-version = "py311"
+# Python 3.13 runtime (1.6.52; 3.11 from 1.6.47)
+target-version = "py313"
 
 
 [tool.ruff.lint]
