@@ -121,3 +121,16 @@ def test_document_ids_keep_the_inputs_ids(pd):
 def test_document_ids_without_ids_follow_reading_order(pd):
     data = pd.DataFrame({"Document": ["b.txt", "c.txt", "c.txt", "a.txt", "b.txt"]})
     assert shape.document_ids(data, "Document") == {"b.txt": 1, "c.txt": 2, "a.txt": 3}
+
+
+# #1566: the Excel step sorted every by-document table by its first column. For the chart table that column is the
+# document's name, so the documents came out alphabetical after choose_grouped_chart had put them in reading order.
+def test_chart_table_keeps_reading_order(pd):
+    data = pd.DataFrame({"Document": ["/c/b.txt", "/c/c.txt", "/c/a.txt"], "modals": [1, 2, 3]})
+    assert list(shape.sort_by_document_id(data, "modals")["Document"]) == ["/c/b.txt", "/c/c.txt", "/c/a.txt"]
+
+
+def test_long_table_sorted_by_document_id_then_value(pd):
+    data = pd.DataFrame({"Document ID": [2, 1, 1], "Document": ["b", "a", "a"], "Lemma": ["x", "z", "y"]})
+    out = shape.sort_by_document_id(data, "Lemma")
+    assert list(out["Document ID"]) == [1, 1, 2] and list(out["Lemma"]) == ["y", "z", "x"]

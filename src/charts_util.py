@@ -33,6 +33,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import chart_shape_util
 import charts_Excel_util
 import charts_Plotly_util
 import csv_words_util
@@ -98,9 +99,9 @@ def prepare_data_to_be_plotted_inExcel(
     if len(headers) > 0:
         withHeader_var = True
     if ("byDoc" in inputFilename and "hyperlinks" in inputFilename) and ("group" not in inputFilename):
-        # sort by document ID and relevant column in headers[columns_to_be_plotted[0][0]]
-        #   use [0][1] if saving with Index=False
-        data = data.sort_values([headers[0], headers[columns_to_be_plotted[0][0]]])
+        # sort a long table by Document ID and the charted column; a chart table (Document first) keeps its
+        #   reading order (#1566: sorting it by name made the documents alphabetical)
+        data = chart_shape_util.sort_by_document_id(data, headers[columns_to_be_plotted[0][0]])
         # save sorted data to inputFilename for later use
         data.to_csv(inputFilename, index=False)
 

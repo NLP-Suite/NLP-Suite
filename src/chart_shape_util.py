@@ -97,3 +97,15 @@ def choose_grouped_chart(data_final, grp, fld, freq_fld, *, series_max=SERIES_MA
         "grouped": False,
         "too_big": D > 1 and (smaller > series_max or larger > x_max),
     }
+
+
+def sort_by_document_id(data, value_column):
+    """A by-document table in reading order for the Excel chart (#1566).
+
+    A long table (Document ID first) is sorted by Document ID, then by the charted value. A chart table whose first
+    column is the document's name is already in reading order (choose_grouped_chart) and is returned unchanged:
+    sorting it by name put the documents in alphabetical order."""
+    if len(data.columns) == 0 or data.columns[0] != "Document ID":
+        return data
+    keys = ["Document ID"] + ([value_column] if value_column in data.columns and value_column != "Document ID" else [])
+    return data.sort_values(keys, kind="mergesort")
