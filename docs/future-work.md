@@ -247,8 +247,6 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 | 2 | One configurable embedding model: done for BERTopic, semantic similarity and word embeddings (1.6.53, `embedding_model_util`; unset keeps each tool's model). WSI keeps `bert-base-uncased` on purpose (decided 3 Dec): its method (Lucy & Bamman) clusters the last four layers of that model's word pieces; the setting's models are sentence encoders tuned for similarity, which would change what WSI measures | `WSI_util.py` | Done |
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
 | 4 | Maverick as a coreference option (licence: Roberto's call, 12.3); fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
-| 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |
-| 8 | Open English WordNet via `wn` (already a requirement) | 7 files import `nltk.corpus.wordnet`; SentiWordNet must stay on WordNet 3.0 | Low |
 | 9 | CoreNLP no longer the default parser | `NLP_setup_package_language_main.py`; first give OpenIE, enhanced dependencies and clauses a non-CoreNLP path | High |
 
 ### 12.2 Parsers
