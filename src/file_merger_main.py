@@ -42,19 +42,20 @@ def run():
         GUI_util.window, 2000, "Analysis start", "Started running 'File Merger' at", True, "", True, "", True
     )
 
+    # by keyword: config_filename went by position into writeRootDirectory (#1825)
     file_merger_util.file_merger(
         GUI_util.window,
         input_main_dir_path,
         output_dir_path,
         openOutputFiles,
-        merge_processSubdir,
-        merge_saveFilenameInOutput,
-        merge_embed_filenames_inStringSeparators,
-        merge_separator_entry_begin,
-        merge_separator_entry_end,
-        merge_embed_subdir_name,
-        merge_character_separator,
-        config_filename,
+        processSubdir=merge_processSubdir,
+        saveFilenameInOutput=merge_saveFilenameInOutput,
+        merge_separator=merge_embed_filenames_inStringSeparators,
+        startString=merge_separator_entry_begin,
+        endString=merge_separator_entry_end,
+        embedSubdir=merge_embed_subdir_name,
+        separator=merge_character_separator,
+        configFileName=config_filename,
     )
 
     IO_user_interface_util.timed_alert(
