@@ -44,7 +44,6 @@ import spacy
 # load the backend, so a try/except around it never falls back; in the zip's python-env (python-build-standalone)
 # the first figure then failed with "Failed to import tkagg backend" (MALLET topic modeling).
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 # enable logging for gensim
 import logging
@@ -54,10 +53,8 @@ import warnings
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-import charts_util
 import IO_files_util
 import IO_user_interface_util
-import reminders_util
 
 # whether stopwordst were already downloaded can be tested, see stackoverflow
 # https://stackoverflow.com/questions/23704510/how-do-i-test-whether-an-nltk-resource-is-already-installed-on-the-machine-runni
@@ -92,273 +89,6 @@ except Exception:
     sys.exit(0)
 
 
-# find the optimal number of topics for LDA
-def compute_coherence_values(MalletDir, dictionary, corpus, texts, start, limit, step):
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Started computing the coherence value for each topic"
-    )
-    coherence_values = []
-    model_list = []
-    for num_topics in range(start, limit, step):
-        startTime = IO_user_interface_util.timed_alert(
-            GUI_util.window, 2000, "Analysis start", "Computing coherence value for topic number " + str(num_topics)
-        )
-        model = gensim.models.wrappers.LdaMallet(MalletDir, corpus=corpus, num_topics=num_topics, id2word=dictionary)
-        model_list.append(model)
-        coherencemodel = CoherenceModel(model=model, texts=texts, dictionary=dictionary, coherence="c_v")
-        coherence_values.append(coherencemodel.get_coherence())
-    IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis end", "Finished computing the coherence value for each topic"
-    )
-    return model_list, coherence_values
-
-
-# Finding the Dominance Topic in each sentence
-def format_topics_sentences(ldamodel, corpus, texts):
-    rows = []
-    for i, row in enumerate(ldamodel[corpus]):
-        row = sorted(row, key=lambda x: x[1], reverse=True)
-        for j, (topic_num, prop_topic) in enumerate(row):
-            if j == 0:
-                wp = ldamodel.show_topic(topic_num)
-                topic_keywords = ", ".join([word for word, prop in wp])
-                rows.append(
-                    {
-                        "Dominant topic": int(topic_num),
-                        "% contribution": round(prop_topic, 4),
-                        "Topic keywords": topic_keywords,
-                    }
-                )
-            else:
-                break
-    sent_topics_df = pd.DataFrame(rows)
-
-    # Add original text to the end of the output
-    # 	    print("Type of texts: ",type(texts))
-    contents = pd.Series(texts)
-    sent_topics_df = pd.concat([sent_topics_df, contents], axis=1)
-    return sent_topics_df
-
-
-def malletModelling(MalletDir, outputDir, corpus, num_topics, id2word, data_lemmatized, lda_model, data):
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Started running Mallet LDA topic modeling at", True
-    )
-    config_filename = "topic_modeling_gensim_config.csv"
-    try:
-        ldamallet = gensim.models.wrappers.LdaMallet(MalletDir, corpus=corpus, num_topics=num_topics, id2word=id2word)
-    except Exception:
-        head, scriptName = os.path.split(os.path.basename(__file__))
-        routine_options = reminders_util.getReminders_list(scriptName)
-        reminders_util.checkReminder(
-            scriptName, reminders_util.title_options_gensim_release, reminders_util.message_gensim_release, True
-        )
-        routine_options = reminders_util.getReminders_list(scriptName)
-        return
-
-    # Show Topics
-    pprint(ldamallet.show_topics(formatted=False))
-
-    if num_topics > 40:
-        limit = 40
-    else:
-        limit = num_topics
-
-    # Compute Coherence value
-    coherence_model_ldamallet = CoherenceModel(
-        model=ldamallet, texts=data_lemmatized, dictionary=id2word, coherence="c_v"
-    )
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window,
-        2000,
-        "Analysis start",
-        "Compute Mallet LDA coherence values for each topic.\n\nPlease, be patient...",
-    )
-    coherence_ldamallet = coherence_model_ldamallet.get_coherence()
-    print("\nCoherence value: ", coherence_ldamallet)
-    model_list, coherence_values = compute_coherence_values(
-        MalletDir, dictionary=id2word, corpus=corpus, texts=data_lemmatized, start=2, limit=limit, step=6
-    )
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Compute graph of optimal topics number."
-    )
-    start = 2
-    step = 6
-    x = range(start, limit, step)
-    plt.plot(x, coherence_values)
-    plt.xlabel("Number of topics")
-    plt.ylabel("Coherence value")
-    plt.legend(("coherence_values"), loc="best")
-    # plt.show()
-    fileName = os.path.join(outputDir, "NLP_Gensim_optimal_topics_number.jpg")
-    plt.savefig(fileName)
-    filesToOpen.append(fileName)
-
-    # Print the coherence values
-    optimal_coherence = float("-inf")
-    index = 0
-    optimal_index = -1
-    for m, cv in zip(x, coherence_values):
-        coherence_value = round(cv, 4)
-        if coherence_value > optimal_coherence:
-            optimal_coherence = coherence_value
-            optimal_index = index
-        print("Topic number", m, "has coherence value ", coherence_value)
-        index += 1
-    # Select the model and print the topics
-
-    optimal_model = model_list[optimal_index]
-    model_topics = optimal_model.show_topics(formatted=False)
-    pprint(optimal_model.print_topics(num_words=10))
-
-    # When you include a corpus that has \n symbol, the \n symbol, as stated by the csv standard, is treated as a "start a new row" symbol.
-    # As a result, the corpus text takes up many rows and corrupts the csv file.
-    # Note that \n symbol does not correspond to a new sentence. It is just a line breaker that makes the text easier to read.
-    text: str
-    for index, text in enumerate(data):
-        data[index] = text.replace("\n", " ")
-
-    df_topic_sents_keywords = format_topics_sentences(ldamodel=optimal_model, corpus=corpus, texts=data)
-
-    # Format
-    df_dominant_topic = df_topic_sents_keywords.reset_index()
-    df_dominant_topic.columns = ["Document ID", "Dominant topic", "Topic % contribution", "Topic keywords", "Text"]
-
-    # Save csv file
-    fileName = os.path.join(outputDir, "NLP_Gensim_dominant_topic.csv")
-    df_dominant_topic.to_csv(fileName, encoding="utf-8", index=False)
-    filesToOpen.append(fileName)
-
-    # columns_to_be_plotted_xAxis=[], columns_to_be_plotted_yAxis=[[1, 3]]
-    # hover_label = 'Topic_Keywords'
-    # inputFilename = fileName
-    # outputFiles = charts_util.run_all(columns_to_be_plotted, inputFilename, outputDir,
-    #                                           outputFileLabel='TM_Gensim',
-    #                                           chart_type_list=["bar"],
-    #                                           chart_title='Number of Documents per Topic',
-    #                                           column_xAxis_label_var='Topic number',
-    #                                           hover_info_column_list=hover_label)
-    #
-    # if outputFiles!=None:
-    #     filesToOpen.append(chart_outputFilename)
-
-    sent_topics_outdf_grpd = df_topic_sents_keywords.groupby("Dominant topic")
-
-    top_per_group = []
-    for i, grp in sent_topics_outdf_grpd:
-        top_per_group.append(grp.sort_values(["% contribution"], ascending=[0]).head(1))
-    sent_topics_sorteddf_mallet = pd.concat(top_per_group, axis=0)
-
-    # Reset Index
-    sent_topics_sorteddf_mallet.reset_index(drop=True, inplace=True)
-
-    # Format
-    sent_topics_sorteddf_mallet.columns = ["Topic number", "Topic % contribution", "Topic keywords", "Text"]
-
-    # Save csv file
-    fileName = os.path.join(outputDir, "NLP_Gensim_representative_document.csv")
-    sent_topics_sorteddf_mallet.to_csv(fileName, encoding="utf-8", index=False)
-    filesToOpen.append(fileName)
-
-    columns_to_be_plotted_xAxis = []
-    columns_to_be_plotted_yAxis = [[1, 2]]
-    hover_label = "Topic keywords"
-    inputFilename = fileName
-    outputFiles = charts_util.run_all(
-        columns_to_be_plotted_yAxis,
-        inputFilename,
-        outputDir,
-        outputFileLabel="TM_Gensim",
-        chart_type_list=["bar"],
-        chart_title="Percentage Contribution of Each Topic",
-        column_xAxis_label_var="Topic number",
-        hover_info_column_list=hover_label,
-    )
-
-    if outputFiles != None:
-        if isinstance(outputFiles, str):
-            filesToOpen.append(outputFiles)
-        else:
-            filesToOpen.extend(outputFiles)
-
-    # Topic distribution across documents
-    # Number of Documents for Each Topic
-    topic_counts = df_topic_sents_keywords["Dominant topic"].value_counts()
-    print("Topic counts: ")
-    print(topic_counts)
-    print("Type of topic count: ")
-    print(type(topic_counts))
-    print()
-
-    # Percentage of Documents for Each Topic
-    topic_contribution = round(topic_counts / topic_counts.sum(), 4)
-    print("Topic contribution: ")
-    print(topic_contribution)
-    print("Type of topic contribution: ")
-    print(type(topic_contribution))
-    print()
-
-    # Topic Number and Keywords
-    topic_num_keywords = df_topic_sents_keywords[["Dominant topic", "Topic keywords"]]
-
-    # Concatenate Column wise
-    # 	df_dominant_topics = pd.concat([topic_num_keywords, topic_counts, topic_contribution], axis=1)
-
-    # Change Column names
-
-    df_dominant_topics = topic_num_keywords
-
-    num_row = df_dominant_topics.shape[0]
-    topic_order_list = df_dominant_topics["Dominant topic"]
-    # 	print(topic_order_list)
-    # 	print(type(topic_order_list))
-    num_docs = []
-    perc_documents = []
-    # 	print()
-    for i in range(num_row):
-        topic = topic_order_list.get(i)
-        num_docs.append(topic_counts.get(topic))
-        perc_documents.append(topic_contribution.get(topic))
-    df_dominant_topics["Number of documents"] = num_docs
-    df_dominant_topics["% documents"] = perc_documents
-    df_dominant_topics.columns = ["Dominant topic", "Topic keywords", "Number of documents", "% documents"]
-
-    # dominant_topics seems to create duplicate records; the .drop_duplicates() method will solve the problem
-    df_dominant_topics.columns = ["Dominant topic", "Topic keywords", "Number of documents", "% documents"]
-    df_dominant_topics = df_dominant_topics.drop_duplicates()
-
-    print("Number of rows of topic_distribution.csv: ", df_dominant_topics.shape[0])
-    print("Number of columns of topic_distribution.csv: ", df_dominant_topics.shape[1])
-    # Save csv file
-    fileName = os.path.join(outputDir, "NLP_Gensim_topic_distribution.csv")
-    df_dominant_topics.to_csv(fileName, encoding="utf-8", index=False)
-    filesToOpen.append(fileName)
-
-    # columns_to_be_plotted_xAxis=[], columns_to_be_plotted_yAxis=[[1, 2]]
-    # hover_label = 'Topic keywords'
-    # inputFilename = fileName
-    # outputFiles = charts_util.run_all(columns_to_be_plotted, inputFilename, outputDir,
-    #                                           outputFileLabel='TM_Gensim',
-    #                                           chart_type_list=["bar"],
-    #                                           chart_title='Percentage Contribution of Each Topic',
-    #                                           column_xAxis_label_var='Topic number',
-    #                                           hover_info_column_list=hover_label)
-    #
-    # if outputFiles!=None:
-    #     filesToOpen.append(chart_outputFilename)
-
-    IO_user_interface_util.timed_alert(
-        GUI_util.window,
-        2000,
-        "Analysis end",
-        "Finished running Mallet LDA topic modeling at",
-        True,
-        "",
-        True,
-        startTime,
-    )
-
-
 # corpus_size_advice moved to topic_modeling_corpus_size_util so MALLET can share it without importing
 # gensim/spaCy; re-exported here for existing callers.
 from topic_modeling_corpus_size_util import _FEW_DOCUMENTS, corpus_size_advice  # noqa: E402,F401
@@ -389,7 +119,6 @@ def run_Gensim(
     remove_stopwords_var,
     lemmatize,
     nounsOnly,
-    run_Mallet,
     openOutputFiles,
     chartPackage,
     dataTransformation,
@@ -637,20 +366,6 @@ def run_Gensim(
         import webbrowser
 
         webbrowser.open(pathlib.Path(outputFilename).resolve().as_uri())
-
-    if run_Mallet == True:
-        # check that the CoreNLPdir as been setup
-        MalletDir, existing_software_config, errorFound = IO_libraries_util.external_software_install(
-            "topic_modeling_gensim_util", "MALLET", "", silent=False, errorFound=False
-        )
-
-        if MalletDir == None or MalletDir == "":
-            return
-
-        MalletDir = os.path.join(MalletDir, "bin/mallet")
-
-        # building LDA Mallet Model
-        malletModelling(MalletDir, outputDir, corpus, num_topics, id2word, data_lemmatized, lda_model, data)
 
     if openOutputFiles == True:
         IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)

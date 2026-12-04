@@ -78,7 +78,7 @@ jobs:
           cp lib/config_defaults/*.csv config/
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install pyinstaller
 
       - name: A 1920x1080 screen on Windows (the runner's 1024x768 squeezes every 1350 px window)
@@ -228,7 +228,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install openpyxl
 
       - name: Sweep
@@ -265,7 +265,7 @@ jobs:
           merge-multiple: true
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install openpyxl
       - name: Compare
         run: |
@@ -306,7 +306,7 @@ jobs:
         run: mkdir -p base_zip && curl -fSL -o "base_zip/${{ matrix.artifact }}.zip" "https://github.com/NLP-Suite/NLP-Suite/releases/download/v$BASE/${{ matrix.artifact }}.zip"
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - name: Update ${{ env.BASE }} to the candidate with ${{ env.BASE }}'s own updater
         run: |
           set -o pipefail

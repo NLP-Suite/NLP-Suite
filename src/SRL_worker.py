@@ -14,7 +14,7 @@ import sys
 import urllib.parse
 
 # NOTE: transformer_srl is imported LAZILY inside main() (not at module top), so this script stays
-# importable under the Suite's Python 3.11 bundle (e.g. a PyInstaller import audit). transformer_srl
+# importable under the Suite's Python 3.13 bundle (e.g. a PyInstaller import audit). transformer_srl
 # only loads when the worker is actually RUN as a subprocess in the isolated Python 3.8 SRL env.
 
 # Fallback only; SRL_util passes the resolved model path as argv[3]. Default to <NLP-Suite>/lib/SRL/.

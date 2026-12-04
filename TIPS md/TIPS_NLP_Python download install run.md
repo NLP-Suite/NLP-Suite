@@ -32,9 +32,9 @@ Once Anaconda is installed, you will need to run Python through Anaconda by runn
 
 **myenv** below can be any name you want, e.g., NLP
 
-conda create -n myenv python=3.7
+conda create -n myenv python=3.13
 
-## Use the flag python=3.7 otherwise, with the standard command conda create -n myenv, the pip command is not recognized.
+## Use the flag python=3.13 (the Python the NLP Suite is built on) otherwise, with the standard command conda create -n myenv, the pip command is not recognized.
 
 After creating an environment you will need to activate the environment.
 
