@@ -32,7 +32,24 @@ import reminders_util
 IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/wordnet", "wordnet")
 from nltk.corpus import wordnet as wn
 
+import wordnet_version_util
+
 filesToOpen = []
+
+
+def _use_configured_wordnet():
+    """Point wn at the WordNet chosen in the Parser & language setup: WordNet 3.0 (default) or Open English
+    WordNet (NLTK's english_wordnet, downloaded the first time). Same reader, so the code below is unchanged."""
+    global wn
+    corpus = wordnet_version_util.nltk_corpus()
+    if corpus == "english_wordnet":
+        IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/english_wordnet", "english_wordnet")
+        from nltk.corpus import english_wordnet as chosen
+    else:
+        from nltk.corpus import wordnet as chosen
+    wn = chosen
+    print("WordNet used:", "Open English WordNet" if corpus == "english_wordnet" else "WordNet 3.0")  # noqa: T201 (in the run log)
+
 
 NOUN_TOP_SYNSETS = {
     "act",
@@ -170,6 +187,7 @@ def _climb_to_target(synset, target_synsets, top_synsets):
 
 
 def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_verb):
+    _use_configured_wordnet()
     filesToOpen = []
     pos = _get_wn_pos(noun_verb)
 
@@ -271,6 +289,7 @@ def aggregate_GoingUP(
     language_var="",
     target_terms=None,
 ):
+    _use_configured_wordnet()
     filesToOpen = []
 
     head, scriptName = os.path.split(os.path.basename(__file__))

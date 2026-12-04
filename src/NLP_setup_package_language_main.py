@@ -8,6 +8,7 @@ import embedding_model_util
 import GUI_IO_util
 import GUI_util
 import reminders_util
+import wordnet_version_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -19,8 +20,8 @@ IO_setup_display_brief = True
 GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
     IO_setup_display_brief,
     GUI_width=GUI_IO_util.get_GUI_width(1),
-    GUI_height_brief=520,  # height at brief display
-    GUI_height_full=560,  # height at full display
+    GUI_height_brief=560,  # height at brief display
+    GUI_height_full=600,  # height at full display
     y_multiplier_integer=GUI_util.y_multiplier_integer,
     y_multiplier_integer_add=1,  # to be added for full display
     increment=1,
@@ -588,6 +589,44 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     "A model is downloaded the first time a tool uses it",
 )
 
+wordnet_lb = tk.Label(window, text="WordNet")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, wordnet_lb, True
+)
+
+wordnet_var = tk.StringVar()
+wordnet_var.set(wordnet_version_util.label_for(wordnet_version_util.read_choice(GUI_IO_util.configPath)))
+wordnet_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=wordnet_var,
+    values=wordnet_version_util.labels(),
+    state="readonly",
+)
+
+
+def save_wordnet_version(*args):
+    # saved at once, in its own file (config/NLP_wordnet_config.csv), not with CLOSE
+    wordnet_version_util.save_choice(GUI_IO_util.configPath, wordnet_var.get())
+
+
+wordnet_menu.bind("<<ComboboxSelected>>", save_wordnet_version)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    wordnet_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The WordNet used by the WordNet aggregation tools (zoom in, zoom out), also from SVO and the corpus profiler\n"
+    "Open English WordNet continues WordNet 3.0 (2006) with newer words and revised hierarchies (see HELP); SentiWordNet always uses 3.0",
+)
+
 
 def save_NLP_config(parsers):
     encoding = encoding_var.get()
@@ -920,6 +959,17 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "You can also type the ID of any Hugging Face sentence-transformers model. A model is downloaded the first time a tool uses it.\n\n"
         "Word sense induction (WSI) is not affected: it needs a BERT model and keeps bert-base-uncased.\n\n"
         "The choice is saved as soon as you make it, in config/NLP_embedding_model_config.csv." + GUI_IO_util.msg_Esc,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the WordNet used by the WordNet aggregation tools (zoom in to the words under a category, zoom out from words to their categories), which SVO and the corpus profiler also use.\n\n"
+        "WordNet 3.0 (Princeton, 2006) is the default: your results do not change.\n\n"
+        "Open English WordNet (2025) continues WordNet 3.0 with about 3,000 more synsets, words 3.0 does not have (e.g., emoji, hashtag) and revised hierarchies. Two differences change the results: many roles (worker, protester, the professions) are no longer under person but under actor (someone who acts), so zooming in from person finds far fewer words; and a word's senses are not ordered by how common they are, so the first sense, which zoom out uses, can be a rare one (the first doctor is a Doctor of the Church). It is downloaded (about 11 MB) the first time a tool uses it.\n\n"
+        "SentiWordNet sentiment always uses WordNet 3.0, whose synsets its scores belong to.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_wordnet_config.csv." + GUI_IO_util.msg_Esc,
     )
     return y_multiplier_integer
 
