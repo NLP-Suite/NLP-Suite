@@ -2757,7 +2757,7 @@ def parse_archive_date(value):
         return pd.Timestamp(year=year, month=1, day=1)
 
 
-def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=None, top_n_per_role=15):
+def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=None, top_n_per_role=15, gexf=True):
     """Build an interactive vis.js network graph from three relational CSV columns.
 
     Parameters
@@ -2767,6 +2767,7 @@ def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=Non
     col1, col2, col3 : str   Column names for node1, edge, node2 (e.g. S, V, O).
     date_col : str or None   Optional date column for time-slider animation.
     top_n_per_role : int     Max values per role column to keep the graph readable.
+    gexf : bool   Also write a Gephi .gexf (False when the tool already wrote its own, #566).
 
     Returns
     -------
@@ -3246,6 +3247,9 @@ network.on("click", function(params) {{
         fh.write(html)
     output_files.append(network_file)
     print(f"  Network saved: {network_file}")
+
+    if not gexf:  # the tool wrote its own Gephi file (#566)
+        return output_files
 
     # Gephi .gexf export
     try:

@@ -658,6 +658,17 @@ def search_CoNLL_table(
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+        # the same network in the browser, no Gephi needed (#566)
+        filesToOpen.extend(
+            charts_util.network_graph_visjs(
+                outputFilename,
+                outputDir,
+                "Searched Token_Word",
+                "POS Tag of Searched Token_Word",
+                "Co-occurring Token_Word",
+                gexf=False,
+            )
+        )
 
         # wordclouds graphs _________________________________________________
 

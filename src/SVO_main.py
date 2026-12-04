@@ -742,6 +742,12 @@ def run(package=None):
                         )
                         if gexf_file != None and gexf_file != "":
                             filesToOpen.append(gexf_file)
+                        # the same network in the browser, no Gephi needed (#566)
+                        filesToOpen.extend(
+                            charts_util.network_graph_visjs(
+                                inputFilename, tempOutputDir, "Subject (S)", "Verb (V)", "Object (O)", gexf=False
+                            )
+                        )
                     else:
                         nRecords, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(svo_result_list[0])
                         if nRecords > 1:  # including headers; file is empty
@@ -757,6 +763,17 @@ def run(package=None):
                             )
                             if gexf_file != None and gexf_file != "":
                                 filesToOpen.append(gexf_file)
+                            # the same network in the browser, no Gephi needed (#566)
+                            filesToOpen.extend(
+                                charts_util.network_graph_visjs(
+                                    svo_result_list[0],
+                                    tempOutputDir,
+                                    "Subject (S)",
+                                    "Verb (V)",
+                                    "Object (O)",
+                                    gexf=False,
+                                )
+                            )
 
                     Sankey_limit1_var = 5
                     Sankey_limit2_var = 10
@@ -812,6 +829,13 @@ def run(package=None):
                         if "CoreNLP" in f or "spaCy" in f or "Stanza" in f:
                             if gexf_file != None and gexf_file != "":
                                 filesToOpen.append(gexf_file)
+                            # the same network in the browser, no Gephi needed (#566)
+                            filesToOpen.extend(
+                                charts_util.network_graph_visjs(
+                                    f, tempOutputDir, "Subject (S)", "Verb (V)", "Object (O)", gexf=False
+                                )
+                            )
+
                         if not save_intermediate_file:
                             inputDocs = IO_files_util.getFileList(
                                 inputFilename, inputDir, fileType=".txt", silent=False, configFileName=config_filename

@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.54)
+
+- **Networks you can open in the browser** (#566). SVO and the CoNLL table search wrote their networks only as Gephi files, which need Gephi installed. Each now also writes an interactive network (_network.html) beside the Gephi file: drag the nodes, zoom, hover for the counts.
+
 ## Unreleased (1.6.53)
 
 - **Every sentence's words, not only the last sentence's** (a bug in the Stanza word splitter several tools share). Given a paragraph or a document, it returned only the words of its last sentence. Fixed: the spell checkers now check the whole text (they checked one sentence per document); line length in words counts the whole line; ANEW and hedonometer score all the words of a sentence that Stanza splits in two; the file cleaner keeps every sentence of a paragraph. The document-level word search no longer runs Stanza over each document for nothing (5 s to 1 s on the sample articles, #1507).
