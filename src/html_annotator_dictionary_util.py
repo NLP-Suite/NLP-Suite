@@ -304,12 +304,18 @@ def dictionary_annotate(
     elif inputDir != "":
         outputFilename = os.path.join(
             outputDir,
-            "NLP_dict_annotated_" + fileSubc + "_" + os.path.basename(os.path.normpath(inputDir)) + ".html",
+            "NLP_dict_annotated_"
+            + (fileSubc + "_" if fileSubc else "")
+            + os.path.basename(os.path.normpath(inputDir))
+            + ".html",
         )
     else:
         outputFilename = os.path.join(
             outputDir,
-            "NLP_dict_annotated_" + fileSubc + "_" + os.path.basename(os.path.normpath(file))[:-4] + ".html",
+            "NLP_dict_annotated_"
+            + (fileSubc + "_" if fileSubc else "")
+            + os.path.basename(os.path.normpath(file))[:-4]
+            + ".html",
         )
     filesToOpen.append(outputFilename)
     with open(outputFilename, "w+", encoding="utf-8", errors="ignore") as f:

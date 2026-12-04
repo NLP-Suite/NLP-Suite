@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- Dictionary annotator: output files are named NLP_dict_annotated_<file>.html (and NLP_multiDict_annotated_<file>.html), without the double underscore (#1828).
 - Data visualization: Colormap/heatmap no longer greys out the search fields it needs, so it can be run directly (#1827).
 - File merger: Embed filename in separators works; filenames were always wrapped in the begin/end strings once Save filename in output was ticked (#1826).
 - File merger: the I/O configuration file is passed on, so the input files are those of the GUI-specific configuration when one is set (#1825).
