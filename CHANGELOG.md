@@ -6,6 +6,8 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.54)
 
+- **Character network** (#1496), in the CoNLL Table Analyzer's advanced analyses: which characters are named in the same sentence, and within 5 words of each other, from the table's PERSON names (Minnie and Minnie Cooper count as one character, Mr. and possessives dropped). Writes the pairs, the characters with their name variants, an edge list for Gephi, and an interactive network.
+- **Quote attribution** (#736), also in the advanced analyses: every quotation in the text and who says it, from the subject of a speech verb beside it ("Hawkshaw said", "said the barber"), the last character the narration was about for he or she, or the speaker going on after an attribution between two quotations. A Method column says which rule found the speaker, so the guesses can be checked; a second table counts each speaker's quotations and words.
 - **Networks you can open in the browser** (#566). SVO and the CoNLL table search wrote their networks only as Gephi files, which need Gephi installed. Each now also writes an interactive network (_network.html) beside the Gephi file: drag the nodes, zoom, hover for the counts.
 
 ## Unreleased (1.6.53)

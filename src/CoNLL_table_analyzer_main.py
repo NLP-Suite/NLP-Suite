@@ -32,6 +32,10 @@ import Stanford_CoreNLP_tags_util
 
 
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
+CHARACTER_NETWORK = "Character network (characters named in the same sentence)"
+QUOTE_ATTRIBUTION = "Quote attribution (who says what)"
+
+
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
     import CoNLL_k_sentences_util
@@ -488,6 +492,40 @@ def run():
                         filesToOpen.append(outFiles)
                     else:
                         filesToOpen.extend(outFiles)
+        if sel == "*" or sel == CHARACTER_NETWORK:
+            # characters named in the same sentence, with the network in the browser (#1496); also the pairs
+            # within five words of each other, the window of Hutchinson, Datla and Louwerse (2012)
+            import character_network_util
+            import charts_util
+
+            try:
+                pairs, characters, edges = character_network_util.run(
+                    inputFilename, adv_outputDir, character_network_util.SENTENCE
+                )
+                pairs5, _, _ = character_network_util.run(
+                    inputFilename, adv_outputDir, character_network_util.WORDS, 5, base="NLP_character_network_5_words"
+                )
+            except ValueError as e:
+                mb.showwarning(
+                    "Character network", "The CoNLL table cannot be used for a character network:\n\n" + str(e)
+                )
+            else:
+                filesToOpen.extend([pairs, characters, pairs5])
+                filesToOpen.extend(
+                    charts_util.network_graph_visjs(
+                        edges, adv_outputDir, "Character 1", "Co-occurs with", "Character 2", top_n_per_role=30
+                    )
+                )
+        if sel == "*" or sel == QUOTE_ATTRIBUTION:
+            # quotations and their speakers from the table's quotation marks, speech verbs and their subjects (#736)
+            import quote_attribution_util
+
+            try:
+                filesToOpen.extend(quote_attribution_util.run(inputFilename, adv_outputDir))
+            except ValueError as e:
+                mb.showwarning(
+                    "Quote attribution", "The CoNLL table cannot be used for quote attribution:\n\n" + str(e)
+                )
         if sel == "*" or sel == "Beginning-End K sentences analyzer (repetition finder)":
             # Begin K / End K come from the GUI entry fields (shown when the repetition finder is
             # selected; default 2/2). Guard against an empty/0 field by falling back to 2.
@@ -1047,6 +1085,8 @@ advanced_analyses_menu = tk.OptionMenu(
     "Beginning-End K sentences analyzer (repetition finder)",
     "Word Sense Disambiguation (WSD)",
     "Zoom OUT/UP by Sentence Index",
+    CHARACTER_NETWORK,
+    QUOTE_ATTRIBUTION,
 )
 advanced_analyses_menu.configure(state="disabled")
 # sameY=True: keep the dropdown on the Advanced-analyses checkbox row and let the repetition-finder
@@ -1700,7 +1740,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick 'Advanced CoNLL analyses' and pick an option from the dropdown:\n\n- Classification of Nouns & Verbs: aggregate the nouns/verbs in the CoNLL table into FrameNet, VerbNet, and WordNet categories.\n- Word Sense Disambiguation (WSD): disambiguate each noun/verb in its sentence context (Lesk algorithm) and aggregate to the context-correct WordNet category.\n- Zoom OUT/UP by Sentence Index: using an aggregation dictionary (a Zoom OUT/UP output mapping words to categories), plot where those WordNet/VerbNet/FrameNet categories occur across the sentences.\n- Beginning-End K sentences (repetition finder): content words that repeat in BOTH the first K and the last K sentences of a document (bookend repetition), plus counts/proportions of word classes in those sentences.\n\nBoth nouns and verbs are processed by default; use the NOUN/VERB selector to restrict to one.\n\nCAVEAT: For VERBS, the WordNet 'stative' category includes the auxiliary 'be' and 'possession' includes 'have'/'get'; you may wish to exclude these auxiliaries from frequencies."
+        "Please, tick 'Advanced CoNLL analyses' and pick an option from the dropdown:\n\n- Classification of Nouns & Verbs: aggregate the nouns/verbs in the CoNLL table into FrameNet, VerbNet, and WordNet categories.\n- Word Sense Disambiguation (WSD): disambiguate each noun/verb in its sentence context (Lesk algorithm) and aggregate to the context-correct WordNet category.\n- Zoom OUT/UP by Sentence Index: using an aggregation dictionary (a Zoom OUT/UP output mapping words to categories), plot where those WordNet/VerbNet/FrameNet categories occur across the sentences.\n- Beginning-End K sentences (repetition finder): content words that repeat in BOTH the first K and the last K sentences of a document (bookend repetition), plus counts/proportions of word classes in those sentences.\n- Character network: the characters (PERSON names, with variants such as Harry, Mr. Potter and Harry Potter folded into one) named in the same sentence, as an interactive network in your browser and a Gephi file, with tables of the pairs and of the characters and their name variants; also the pairs named within five words of each other (Hutchinson, Datla and Louwerse 2012). The CoNLL table must have NER tags.\n- Quote attribution: the quotations in the text and who says them, from the subject of a speech verb next to the quotation (\"Hawkshaw said\", \"said the barber\"), the last subject of the narration for he or she, or the previous speaker when the attribution sits between two quotations; the Method column says which, so the guesses can be checked. A table of the speakers and how much each says goes with it.\n\nBoth nouns and verbs are processed by default; use the NOUN/VERB selector to restrict to one.\n\nCAVEAT: For VERBS, the WordNet 'stative' category includes the auxiliary 'be' and 'possession' includes 'have'/'get'; you may wish to exclude these auxiliaries from frequencies."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(

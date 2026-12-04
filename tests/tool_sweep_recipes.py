@@ -359,6 +359,22 @@ add(
         set={**CONLL_OFF, "advanced_analyses_var": 1, "advanced_analyses": "*"},
     ),
     R(
+        "CoNLL_character_network",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={
+            **CONLL_OFF,
+            "advanced_analyses_var": 1,
+            "advanced_analyses": "Character network (characters named in the same sentence)",
+        },
+    ),
+    R(
+        "CoNLL_quote_attribution",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={**CONLL_OFF, "advanced_analyses_var": 1, "advanced_analyses": "Quote attribution (who says what)"},
+    ),
+    R(
         "CoNLL_search_token",
         "CoNLL_table_analyzer_main",
         input=CONLL_STANZA,
@@ -957,6 +973,16 @@ add(
         set=dict(knowledge_graphs_var="Wikipedia"),
         needs=("internet",),
     ),
+)
+
+add(
+    R(
+        "text_classifier",
+        "text_classifier_main",
+        input="stories",
+        set={"labels_csv_var": "{lib}/sampleData/classifier_labels_sample.csv", "template_var": 0},
+    ),
+    R("text_classifier_template", "text_classifier_main", input="stories", set={"template_var": 1}),
 )
 
 # Tools without a recipe yet, and why. test_tool_sweep.py fails when a *_main.py is in neither list.
