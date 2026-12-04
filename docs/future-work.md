@@ -188,10 +188,8 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 - Speed: pandas instead of per-record loops (#1507). Goes with the profiling item (5.2).
 
 **1.6.54 and on: larger features.**
-- Networks in Python (pyvis or Plotly) beside Gephi, which would drop a Java install for students (#566).
-- A text classifier (#946, #737).
 - SRL (#129, already planned).
-- Quote attribution (#736); character co-occurrence networks (#1496); imperatives (#1494); nominalization (#288, #312).
+- Imperatives (#1494); nominalization (#288, #312).
 - Dates from a Date column, not only filenames (#1173).
 - A documentation site (Docusaurus, GitHub Pages) from the TIPS Markdown and `docs/wiki/`, in place of the wiki.
 - Expected running time in reminders (#883, #547); first-run experience (#580, with the UI overhaul).
