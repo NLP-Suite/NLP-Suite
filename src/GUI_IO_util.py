@@ -19,7 +19,7 @@ tk9_fonts_util.apply()  # its popups are built at Tk 8.6 font sizes too (macOS +
 NLP_Suite_website_name = "NLP Suite GitHub"
 # HELP messages
 
-introduction_main = 'Set the INPUT and OUTPUT, choose the options, then click RUN (it stays disabled until the INPUT/OUTPUT is set). Point at or click ⓘ for help on a row; "Read Me" and "Open TIPS files" explain the tool.'
+introduction_main = 'Welcome to this Python 3 script.\nFor brief general information about this script, click on the "Read Me" button.\nFor brief information on specific lines, point at or click any ⓘ.\nFor longer information on various aspects of the script, click on the "Open TIPS files" button and select the pdf help file to view.\nAfter selecting an option, click on "RUN" (the RUN button is disabled until all I/O information has been entered).   Click on "CLOSE" to exit.'
 # msg_fileButtonDisabled="\n\nIf the Select INPUT file button is greyed out because you previously selected an INPUT directory but you now wish to use a file as input, click on the Select INPUT directory button and press ESCape to make all INPUT options available."
 # msg_dirButtonDisabled="\n\nIf the Select INPUT directory button is greyed out because you previously selected an INPUT file but you now wish to use a directory as input, click on the Select INPUT file button and press ESCape to make all INPUT options available."
 msg_openExplorer = "\n\nA small button appears next to the select directory button. Click on the button to open the directory displayed in File Explorer (Finder on a Mac), if one is displayed, or on the directory where the NLP script is saved."

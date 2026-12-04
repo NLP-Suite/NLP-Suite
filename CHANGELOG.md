@@ -6,8 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.55): the look of every window
 
-- The five-line welcome text at the top of every tool is now one line, and the release number sits beside the logo, so each window is about 40 px shorter.
-- The release label says what it means: "Version 1.6.55 (up to date)", or "(1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56".
+- The release label says what it means: "Version 1.6.55 (up to date)", or "(1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56"; "(checking…)" while GitHub is asked, "(offline)" without internet.
 - Window titles are the tool's name, without "Graphical User Interface (GUI) for" in front, and the folder in use follows in parentheses: "Wordclouds (newspaperArticles)".
 - The four blank buttons at the right of the INPUT/OUTPUT row are one "Open" menu: INPUT file, INPUT files directory, OUTPUT files directory, I/O config file. The paste button is labelled "Paste text" ("Paste" in the few tools on the old fixed layout, where there is no room). Wordclouds no longer runs 71 px past the right edge of its window.
 - The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.

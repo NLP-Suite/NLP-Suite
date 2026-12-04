@@ -10,11 +10,11 @@ def test_parse_release_version():
 
 
 def test_while_checking():
-    assert r.label("1.6.54\n") == "Version 1.6.54 (checking for updates…)"
+    assert r.label("1.6.54\n") == "Version 1.6.54 (checking…)"
 
 
 def test_offline():
-    assert r.label("1.6.54", "0.0.0") == "Version 1.6.54 (could not check for updates)"
+    assert r.label("1.6.54", "0.0.0") == "Version 1.6.54 (offline)"
 
 
 def test_newer_on_GitHub():

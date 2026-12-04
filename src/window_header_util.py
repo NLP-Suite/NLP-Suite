@@ -37,10 +37,10 @@ def label(local, GitHub=None):
     local = str(local or "").strip()
     shown = "Version " + local
     if GitHub is None:
-        return shown + " (checking for updates…)"
+        return shown + " (checking…)"
     GitHub = str(GitHub).strip()
     if GitHub == "0.0.0":
-        return shown + " (could not check for updates)"
+        return shown + " (offline)"
     local_parsed, GitHub_parsed = parse_release_version(local), parse_release_version(GitHub)
     if (0, 0, 0) in (local_parsed, GitHub_parsed):
         return shown
