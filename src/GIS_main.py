@@ -1062,16 +1062,18 @@ def _view_Google_API_key(config_file):
     GIS_pipeline_util.getGoogleAPIkey(window, config_file, True)
 
 
-open_API_config_button = tk.Button()
-if "Maps" in open_API_config_var.get():
-    config_file = "Google-Maps-API_config.csv"
-else:
-    config_file = "Google-geocode-API_config.csv"
+def _selected_API_config_file():
+    # read at click time: the key file follows the menu beside the button (#1824)
+    if "Maps" in open_API_config_var.get():
+        return "Google-Maps-API_config.csv"
+    return "Google-geocode-API_config.csv"
+
+
 open_API_config_button = tk.Button(
     window,
     width=GUI_IO_util.open_file_directory_button_width,
     text="",
-    command=lambda: _view_Google_API_key(config_file),
+    command=lambda: _view_Google_API_key(_selected_API_config_file()),
 )
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
