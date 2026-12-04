@@ -1409,9 +1409,9 @@ if __name__ == "__main__":
 
     if (GUI_util.input_main_dir_path.get() != "") or (os.path.basename(GUI_util.inputFilename.get())[-4:] != ".csv"):
         GUI_util.run_button.configure(state="disabled")
-        mb.showwarning(
-            title="Input file",
-            message="The Data manipulation scripts require in input a csv file.\n\nAll options and RUN button are disabled until the expected csv file is seleted in input.\n\nPlease, select in input a csv file and try again.",
+        # said in the red line under RUN (GUI_util.show_run_status), not in a popup when the window opens (6.2 #9)
+        GUI_util.last_input_problem = (
+            "the Data manipulation tools need a csv FILE in INPUT (Setup INPUT/OUTPUT configuration)"
         )
         error = True
     else:

@@ -2474,7 +2474,7 @@ def GUI_bottom(
         90,
         GUI_IO_util.read_button_x_coordinate,
         "Press the Read Me button to get general information about what the algorithms behind this GUI are meant to do.\n"
-        "Press individual ?HELP buttons to get more specific information about what you can do at each line of the GUI.",
+        "Point at or click any ⓘ to get more specific information about what you can do at each line of the GUI.",
     )
 
     # GUI_IO_util.placeWidget(window,GUI_IO_util.read_button_x_coordinate,y_multiplier_integer,readme_button,True,False,True)

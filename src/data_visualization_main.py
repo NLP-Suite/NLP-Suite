@@ -1828,7 +1828,7 @@ tab_help(
     "Geographic visualization: map where your corpus's entities are, and how they move.\n\n"
     "Geocodable space (real map coordinates) via the GIS / Google Earth GUIs; non-geocodable\n"
     "space (house, field, forest - no coordinates) via the Symbolic Space GUI. Use the per-row\n"
-    "? HELP buttons for each option below.",
+    "ⓘ for each option below.",
 )
 tab_help(
     tab_geographic,
@@ -1991,7 +1991,7 @@ tab_help(
     10,
     "Build an interactive hierarchical tree from a csv with parent-child columns - family\n"
     "trees / genealogy, org charts, PC-ACE grammar hierarchies, narrative structure, dependency\n"
-    "trees. Map the columns below and click RUN. Use the per-row ? HELP for each column.",
+    "trees. Map the columns below and click RUN. Use the per-row ⓘ for each column.",
 )
 tab_help(
     tab_tree,

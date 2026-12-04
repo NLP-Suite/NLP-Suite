@@ -12,7 +12,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - The paste button at the INPUT/OUTPUT row is labelled "Paste text" ("Paste" in the few tools on the old fixed layout, where the longer label was cut off).
 - The chart menus (Excel/Plotly, chart type, data transformation) are gone from the nine tools that make no chart, among them Wordclouds, the Text classifier and the file tools; "Data tools" stays.
 - The "? HELP" button that started every row is an ⓘ: point at it to read the row's help, or click it to open the help in a window as before. Every window's content moves left into the room it frees, the tools on the old fixed layout too.
-- When RUN is disabled, a red line under it says why ("RUN is disabled: set the Input files directory (Setup INPUT/OUTPUT configuration)."); click it, or RUN, for the full message. The warnings that popped up when a tool opened with the wrong or missing INPUT are gone (the main menu keeps its own).
+- When RUN is disabled, a red line under it says why ("RUN is disabled: set the Input files directory (Setup INPUT/OUTPUT configuration)."); click it, or RUN, for the full message. The warnings that popped up when a tool opened with the wrong or missing INPUT are gone, the csv-file warnings of the CoNLL table analyzer, Data manipulation and Excel charts included (the main menu keeps its own). Read Me and setup texts that still said "? HELP" now say ⓘ.
 
 ## Unreleased (1.6.54)
 

@@ -1831,9 +1831,9 @@ if conll_from_argv:
     GUI_util.run_button.configure(state="normal")
 elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inputFilename.get())[-4:] != ".csv"):
     GUI_util.run_button.configure(state="disabled")
-    mb.showwarning(
-        title="Input file",
-        message="The CoNLL Table Analyzer scripts require in input a csv CoNLL table created by Stanford CoreNLP, Stanza, or spaCy.\n\nAll options and RUN button are disabled until a valid CoNLL file is selected in input.\n\nPlease, click on the button Setup INPUT/OUTPUT configuration to select a CoNLL file in input.",
+    # said in the red line under RUN (GUI_util.show_run_status), not in a popup when the window opens (6.2 #9)
+    GUI_util.last_input_problem = (
+        "the CoNLL table analyzer needs a CoNLL table (csv, from Stanford CoreNLP, Stanza or spaCy) in INPUT"
     )
     error = True
     activate_all_options()
