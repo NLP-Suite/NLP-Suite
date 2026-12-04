@@ -32,23 +32,35 @@ import reminders_util
 IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/wordnet", "wordnet")
 from nltk.corpus import wordnet as wn
 
+import wordnet_language_util
 import wordnet_version_util
 
 filesToOpen = []
+_lang = wordnet_language_util.ENGLISH  # the OMW language words are read and listed in (wordnet_language_util)
 
 
 def _use_configured_wordnet():
     """Point wn at the WordNet chosen in the Parser & language setup: WordNet 3.0 (default) or Open English
-    WordNet (NLTK's english_wordnet, downloaded the first time). Same reader, so the code below is unchanged."""
-    global wn
+    WordNet (NLTK's english_wordnet, downloaded the first time). Same reader, so the code below is unchanged.
+    A corpus in another language reads its words through the Open Multilingual WordNet (#722, #948), which is
+    linked to WordNet 3.0, so it always uses 3.0."""
+    global wn, _lang
+    _lang, language = wordnet_language_util.wordnet_language()
     corpus = wordnet_version_util.nltk_corpus()
+    if _lang != wordnet_language_util.ENGLISH:
+        IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/omw-2.0", "omw-2.0")
+        if corpus == "english_wordnet":
+            print("Open Multilingual WordNet (" + language + ") is linked to WordNet 3.0: using WordNet 3.0.")  # noqa: T201
+        corpus = "wordnet"
+    elif language.lower() != "english":
+        print("No wordnet for " + language + " in the Open Multilingual WordNet: using English WordNet.")  # noqa: T201
     if corpus == "english_wordnet":
         IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/english_wordnet", "english_wordnet")
         from nltk.corpus import english_wordnet as chosen
     else:
         from nltk.corpus import wordnet as chosen
     wn = chosen
-    print("WordNet used:", "Open English WordNet" if corpus == "english_wordnet" else "WordNet 3.0")  # noqa: T201 (in the run log)
+    print("WordNet used:", "Open English WordNet" if corpus == "english_wordnet" else "WordNet 3.0", "language:", _lang)  # noqa: T201 (in the run log)
 
 
 NOUN_TOP_SYNSETS = {
@@ -98,6 +110,13 @@ VERB_TOP_SYNSETS = {
 }
 
 
+def _synsets(term, pos):
+    """A category or keyword's synsets: in the corpus language, else in English (WordNet's category names, such
+    as person or motion, are English)."""
+    found = wn.synsets(term, pos=pos, lang=_lang) if _lang != wordnet_language_util.ENGLISH else []
+    return found or wn.synsets(term, pos=pos)
+
+
 def _get_wn_pos(noun_verb):
     return wn.VERB if noun_verb == "VERB" else wn.NOUN
 
@@ -119,8 +138,12 @@ def _get_all_hyponyms(synset):
         if s in seen:
             continue
         seen.add(s)
-        for lemma in s.lemmas():
-            result.append((lemma.name().replace("_", " "), s))
+        # the synset's words: its lemmas, or its words in the corpus language (Open Multilingual WordNet)
+        names = (
+            [lemma.name() for lemma in s.lemmas()] if _lang == wordnet_language_util.ENGLISH else s.lemma_names(_lang)
+        )
+        for name in names:
+            result.append((name.replace("_", " "), s))
         queue.extend(_by_name(s.hyponyms()))
     return result
 
@@ -159,7 +182,7 @@ def _resolve_anchor_synsets(anchor_terms, pos):
             except Exception:
                 unresolved.append(term)
                 continue
-        syns = wn.synsets(key, pos=pos)
+        syns = _synsets(key, pos)
         if syns:
             anchors.add(syns[0])  # first (most frequent) sense
         else:
@@ -212,7 +235,7 @@ def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_ver
     not_found = []
 
     for keyword in wordNet_keyword_list:
-        synsets = wn.synsets(keyword, pos=pos)
+        synsets = _synsets(keyword, pos)
         if not synsets:
             not_found.append(keyword)
             continue
@@ -293,7 +316,10 @@ def aggregate_GoingUP(
     filesToOpen = []
 
     head, scriptName = os.path.split(os.path.basename(__file__))
-    if language_var == "" or language_var != "English":
+    # a language the Open Multilingual WordNet covers is read in that language (wordnet_language_util)
+    if language_var == "" or (
+        language_var != "English" and wordnet_language_util.omw_code(language_var.split(",")[0]) is None
+    ):
         reminders_util.checkReminder(
             scriptName,
             reminders_util.title_options_English_language_WordNet,
@@ -367,7 +393,7 @@ def aggregate_GoingUP(
 
     for word in words:
         word_clean = str(word).strip().lower()
-        synsets = wn.synsets(word_clean, pos=pos)
+        synsets = wn.synsets(word_clean, pos=pos, lang=_lang)
         if not synsets:
             not_found_count += 1
             rows.append({"Word": word_clean, "WordNet Category": "Not found", "Intermediate synset 1": ""})

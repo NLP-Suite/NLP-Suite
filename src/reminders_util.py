@@ -20,7 +20,7 @@ import GUI_IO_util
 
 
 title_options_English_language_WordNet = ["English language & WordNet"]
-message_English_language_WordNet = "WordNet is only available for texts in the English language."
+message_English_language_WordNet = "WordNet is available for English texts and, through the Open Multilingual WordNet, for about 30 other languages (Italian, French, Spanish, Portuguese, Japanese, Chinese and others; not German or Russian). The corpus language set in the Parser & language setup has no wordnet."
 
 title_options_English_language_Gensim = ["English language & Gensim topic modeling"]
 message_English_language_Gensim = "Gensim topic modeling is only available for texts in the English language."

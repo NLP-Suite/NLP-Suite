@@ -19,9 +19,11 @@ import csv
 import importlib
 import os
 
+import corpus_language_util
+
 CONFIG_FILE = "NLP_stopwords_config.csv"
 HEADER = "Stopword file"
-LANGUAGE_CONFIG_FILE = "NLP_default_package_language_config.csv"
+LANGUAGE_CONFIG_FILE = corpus_language_util.LANGUAGE_CONFIG_FILE
 
 DEFAULT_LABEL = "Default (the corpus language's list)"
 OWN_FILE_LABEL = "My own file..."
@@ -31,11 +33,7 @@ _cache = {}
 
 
 def _config_dir():
-    """The NLP Suite's config folder (GUI_IO_util.configPath); None where it is not known (a test's stub)."""
-    import GUI_IO_util
-
-    path = getattr(GUI_IO_util, "configPath", None)
-    return path if isinstance(path, str) else None
+    return corpus_language_util.config_dir()
 
 
 def read_choice(config_dir=None):
@@ -64,23 +62,11 @@ def label_for(path):
 
 
 def corpus_language(config_dir=None):
-    """The first corpus language in the Parser & language setup ("English" when unset)."""
-    config_dir = _config_dir() if config_dir is None else config_dir
-    try:
-        with open(os.path.join(config_dir or "", LANGUAGE_CONFIG_FILE), encoding="utf-8", newline="") as f:
-            rows = list(csv.DictReader(f))
-    except OSError:
-        return "English"
-    value = (rows[0].get("Corpus language") or "").strip() if rows else ""
-    return value.split(",")[0].strip() or "English"
+    return corpus_language_util.corpus_language(config_dir)
 
 
 def language_code(language):
-    """ISO 639-1 code of a language name ("Italian" -> "it"); None if unknown."""
-    import constants_util
-
-    names = {name.lower(): code for code, name in constants_util.languages}
-    return names.get(str(language).strip().lower())
+    return corpus_language_util.language_code(language)
 
 
 def read_file(path):
