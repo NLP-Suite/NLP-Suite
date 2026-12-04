@@ -228,7 +228,6 @@ def word_embeddings_BERT(
     # the model chosen in the Parser & language setup, or all-distilroberta-v1, the one word embeddings always used
     model_id = embedding_model_util.model_for("word embeddings")
     _bert_first_download_alert(model_id)
-    model = SentenceTransformer(model_id)
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
@@ -326,12 +325,21 @@ def word_embeddings_BERT(
         f"\nStarted running BERT Word2Vec model on {len(_unique_words)} distinct words "
         f"({len(words_to_embed)} tokens) at {time.asctime(time.localtime(time.time()))}"
     )
-    word_vectors = model.encode(_unique_words)
+    # In context (#1671): each word's vector is the mean of its vectors in the corpus's own sentences, so it
+    # describes how this corpus uses the word (it used to be the word encoded alone: general English).
+    import bert_context_embeddings_util
 
-    # Creates key-value pairs of words and their corresponding vectors to be added to csv file output
-    # showing words and their corresponding multidimensional vectors
-    for w, e in zip(_unique_words, word_vectors):
-        word_embeddings[w] = e
+    word_embeddings, _ = bert_context_embeddings_util.contextual_word_vectors(
+        [words for _doc, sentence_words in doc_sentences for _s, words in sentence_words], set(_unique_words), model_id
+    )
+    # a word that only occurs past the model's length limit: encoded alone, as before
+    _alone = [w for w in _unique_words if w not in word_embeddings]
+    if _alone:
+        model = SentenceTransformer(model_id)
+        for w, e in zip(_alone, model.encode(_alone), strict=True):
+            word_embeddings[w] = e
+    word_embeddings = {w: word_embeddings[w] for w in _unique_words}  # first-occurrence order, as before
+    word_vectors = [word_embeddings[w] for w in _unique_words]  # the distances step takes them in this order
 
     # progress note (NOT the finish -- the real "Finished running BERT word embeddings at HH:MM
     # taking ..." timed_alert fires at the end of this function). Reworded off the old raw-asctime
