@@ -42,7 +42,7 @@ from tqdm import tqdm
 from transformers import BertModel, BertTokenizer
 
 import IO_files_util
-from WSI_classes import Clusterer, Matcher
+from WSI_classes import Clusterer, Matcher, TooFewOccurrences
 import WSI_senses_util
 
 SEED = 0
@@ -224,7 +224,8 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
     c_path = f"{Word2Vec_Dir}/output/centroids"
     if not os.path.exists(c_path):
         os.makedirs(c_path)
-    # get centroids
+    # get centroids; a keyword too rare to cluster is skipped (it used to stop the whole run)
+    too_few = []
     for w in tqdm(all_vocab, total=len(all_vocab), desc="Generating sense centroids..."):
         if sample is None:
             seq = [tpl for tpl in all_sent if w in tpl[1].split()]
@@ -233,10 +234,22 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
         batched_data, batched_words, batched_masks, batched_users = model.get_batches(seq, batch_size)
         embeddings, do_wordpiece = model.get_embeddings(batched_data, batched_words, batched_masks, batched_users, w)
         data = model.group_wordpiece(embeddings, w, do_wordpiece)
-        centroids = model.cluster_embeddings(data, k_range, w, lamb=10000)
+        try:
+            centroids = model.cluster_embeddings(data, k_range, w, lamb=10000)
+        except TooFewOccurrences as e:
+            too_few.append(e)
+            continue
         np.save(f"{c_path}/{w}.npy", centroids)
-
-    return all_vocab
+    if too_few:
+        mb.showwarning(
+            title="Keywords too rare",
+            message="Word sense induction needs a keyword to occur at least as often as the smallest number of "
+            "sense clusters, so these keywords are skipped:\n\n"
+            + "\n".join(f'"{e.word}": {e.occurrences} occurrence(s), {e.needed} needed' for e in too_few)
+            + "\n\nLower the range of sense clusters, choose more frequent words, or use a larger corpus.",
+        )
+    skipped = {e.word for e in too_few}
+    return [w for w in all_vocab if w not in skipped]
 
 
 def match_embeddings(all_sent, all_vocab, Word2Vec_Dir):
