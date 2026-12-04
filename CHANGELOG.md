@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- The corpus profiler annotates each document with Stanza once instead of five times (once per section): annotated documents are kept, up to about 300,000 words, and reused.
 - GIS geocoding with Nominatim waits only for what is left of the one second its usage policy requires between requests, instead of a full second after each one.
 - Sentiment (hedonometer, ANEW, VADER): sentences are tokenized in one Stanza call instead of one call per sentence, and hedonometer looks each word up instead of scanning its whole word list. The results are unchanged.
 - Shape of Stories' best-k estimate tries up to as many clusters as each story arc has points (10 by default), not 149: a 10-point arc has no more than 10 shapes to find. On 100 stories it takes 3 seconds instead of 3 minutes, with the same results for the numbers it still tries.

@@ -90,3 +90,28 @@ def test_hedonometer_looks_words_up_not_scans():
     """Each word was compared with all 10,222 lexicon records (17.8 s of the tool's own time on 100 documents)."""
     source = open(os.path.join(_SRC, "sentiment_analysis_hedonometer_util.py"), encoding="utf-8").read()
     assert 'for record in parsed_data["objects"]:' not in source
+
+
+def test_a_document_is_annotated_once(sfu):
+    """The corpus profiler sent each document's text through the same tokenize+lemma pipeline 5 times (once per
+    section; counted on 20 documents, 4 Dec 2026). The documents are kept up to a word budget and reused."""
+    calls = []
+
+    def build():
+        def pipeline(text):
+            calls.append(text)
+            return SimpleNamespace(num_words=len(text.split()), text=text)
+
+        return pipeline
+
+    cached = sfu.CachedPipeline(build, max_words=10)
+    a, b = "one two three four", "five six seven eight"
+    first = cached(a)
+    assert cached(a) is first and cached(b) is cached(b)
+    assert calls == [a, b]
+    cached("nine ten eleven")  # past the budget: the oldest document is dropped
+    cached(a)
+    assert calls == [a, b, "nine ten eleven", a]
+    cached("x")  # one word: not kept (single words have their own lemma cache)
+    cached("x")
+    assert calls.count("x") == 2

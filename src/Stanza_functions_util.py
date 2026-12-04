@@ -16,6 +16,7 @@ Examples of Usage:
     lemma = lemmatize_stanza_word(stanzaPipeLine(word))
 """
 
+import collections
 import functools
 import sys
 
@@ -42,9 +43,53 @@ def _build_stanza_pipeline():
     return IO_internet_util.stanza_pipeline(lang="en", processors="tokenize, lemma")
 
 
-stanzaPipeLine = IO_internet_util.LazyModel(
+class CachedPipeline:
+    """A pipeline that keeps the documents it annotated, up to max_words words, and returns the kept document when
+    the same text comes again. The corpus profiler ran each document's text through this pipeline 5 times, once per
+    section. A kept document costs about 740 bytes a word (measured), so the default budget of 300,000 words is
+    about 220 MB; past it the oldest documents are dropped. Single words are not kept: they have their own lemma
+    cache. Callers read the documents and do not change them."""
+
+    def __init__(self, build, max_words=300_000):
+        self._build = build
+        self._pipeline = None
+        self._max_words = max_words
+        self._docs = collections.OrderedDict()
+        self._words = 0
+
+    def _get(self):
+        if self._pipeline is None:
+            self._pipeline = self._build()
+        return self._pipeline
+
+    def __call__(self, text, *args, **kwargs):
+        if args or kwargs or not isinstance(text, str) or len(text.split(None, 1)) < 2:
+            return self._get()(text, *args, **kwargs)
+        doc = self._docs.get(text)
+        if doc is not None:
+            self._docs.move_to_end(text)
+            return doc
+        doc = self._get()(text)
+        words = getattr(doc, "num_words", 0) or len(text.split())
+        if words <= self._max_words:
+            self._docs[text] = doc
+            self._words += words
+            while self._words > self._max_words:
+                _, old = self._docs.popitem(last=False)
+                self._words -= getattr(old, "num_words", 0) or len(old.text.split())
+        return doc
+
+    def __getattr__(self, name):
+        # bulk_process and the rest of the real pipeline
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(self._get(), name)
+
+
+_stanza_model = IO_internet_util.LazyModel(
     _build_stanza_pipeline, "Stanza_functions_util.py", "the Stanza English language model"
 )
+stanzaPipeLine = CachedPipeline(lambda: _stanza_model)
 
 # in INPUT the function takes a document or sentence or even word as string
 #   e.g., "Robert went to Italy on vacation"
