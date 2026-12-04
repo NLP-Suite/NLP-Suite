@@ -2,7 +2,7 @@
   "include": ["src"],
   "exclude": ["**/node_modules", "**/__pycache__", "**/.venv", "**/venv"],
   "typeCheckingMode": "standard",
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.13",
   "reportMissingImports": "none",
   "reportMissingModuleSource": "none"
 }

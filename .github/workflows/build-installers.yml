@@ -125,10 +125,10 @@ jobs:
         include:
           - os: windows-latest
             artifact: NLP-Suite-windows-x64
-            python-version: '3.11'
+            python-version: '3.13'
           - os: macos-15          # Apple Silicon (M1+); macos-14 was retired by GitHub on 2 Nov 2026
             artifact: NLP-Suite-mac-arm64
-            python-version: '3.11'
+            python-version: '3.13'
 
     runs-on: ${{ matrix.os }}
 
@@ -176,13 +176,14 @@ jobs:
         run: |
           set -euo pipefail
           DIST="dist/NLP_Suite/python-env"
-          # From 20260113 on, python-build-standalone's Mac 3.11 builds carry Tcl/Tk 9 (20261124: 3.11.18, Tcl 9.0.4);
-          # its Windows 3.11 builds keep Tcl/Tk 8.6 (20261124: 8.6.15). Windows gets Tk 9 only with Python 3.14.
+          # Python 3.13 since 1.6.52 (3.11's support ends October 2027, 3.13's October 2029). Not 3.14: gensim's last
+          # release (4.4.0, October 2025) has wheels up to 3.13 only. python-build-standalone's Mac builds carry
+          # Tcl/Tk 9 (20261124: 3.13.18); its Windows 3.13 builds keep Tcl/Tk 8.6. Windows gets Tk 9 only with 3.14.
           # Tcl 9 removed `trace variable`; src/ uses trace_add since 1.6.49 (tests/test_tk9_compat.py), so the
           # GUIs run on 9. 1.6.47-1.6.48 stayed on 20251217 (3.11.14, the last with 8.6). The check below
           # enforces Tcl 9, so a PBS_TAG change cannot slip back to 8.6 unnoticed.
           PBS_TAG="20261124"
-          PY_VER="3.11.18"
+          PY_VER="3.13.18"
 
           if [ "$RUNNER_OS" = "macOS" ]; then
             ARCH=$(uname -m)
@@ -199,8 +200,8 @@ jobs:
           # https://github.com/astral-sh/python-build-standalone/releases/download/<PBS_TAG>/SHA256SUMS
           PBS_FILE="$(basename "$PBS_URL")"
           case "$PBS_FILE" in
-            cpython-3.11.18+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz)  PBS_SHA=e9840948169972436f80241773458cdb95923a639f652c01bdc3f1066e45f113 ;;
-            cpython-3.11.18+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz) PBS_SHA=ae1f5a86e700982f23eefec97fd71622a5719b5b7b952c0a43bad94c63a47825 ;;
+            cpython-3.13.18+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz)  PBS_SHA=296f0903cccda15a5c9d3d8393cd2204718aeffd9b095a00f812d75c7b1c0967 ;;
+            cpython-3.13.18+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz) PBS_SHA=a455077dd29dd8637b3ab6d745fc0a210d3504a0dd6bd31195ce1e11a81ec9ae ;;
             *) echo "::error::No SHA256 listed for $PBS_FILE. Add it to this step from the release's SHA256SUMS."; exit 1 ;;
           esac
 
@@ -225,7 +226,7 @@ jobs:
           fi
 
           # The tools' GUIs run on this Python's tkinter, checked on Tcl/Tk 9 (see PBS_TAG above)
-          # python-build-standalone 20261124: the Mac CPython 3.11.18 carries Tcl/Tk 9, the Windows one Tcl/Tk 8.6.15
+          # python-build-standalone 20261124: the Mac CPython 3.13.18 carries Tcl/Tk 9, the Windows one Tcl/Tk 8.6
           if [ "$RUNNER_OS" = "macOS" ]; then WANT_TK="9."; else WANT_TK="8.6."; fi
           "$PYTHON" -c "import sys, tkinter; v = tkinter.Tcl().eval('info patchlevel'); print('python-env Tcl/Tk', v); sys.exit(0 if v.startswith('$WANT_TK') else 'python-env has Tcl/Tk ' + v + ', expected $WANT_TK on $RUNNER_OS')"
           "$PYTHON" -m pip install --upgrade pip
@@ -241,10 +242,37 @@ jobs:
           "$PYTHON" -m spacy download en_core_web_sm
           # Verify (including that the spaCy English model actually loads)
           "$PYTHON" -c "import pandas, requests, numpy, matplotlib, scipy, sklearn, stanza, spacy, nltk, plotly, seaborn, folium, gensim, wordcloud, transformers, sentence_transformers, bertopic, PIL; spacy.load('en_core_web_sm'); print('All critical packages + en_core_web_sm OK')"
-          # pyLDAvis 3.4.1's wheel carries a stray virtualenv (pyLDAvis/lib/python3.11/site-packages: its own
+          # pyLDAvis 3.4.1's wheel carries a stray virtualenv (pyLDAvis/lib/python3.11/site-packages, whatever the Python: its own
           # pip and setuptools, 1,421 files, 20 MB) that it never imports; it held the zip's longest paths (#1653)
           "$PYTHON" -c "import os, shutil, pyLDAvis; d = os.path.join(os.path.dirname(pyLDAvis.__file__), 'lib'); shutil.rmtree(d, ignore_errors=True); print('removed', d)"
           "$PYTHON" -c "import pyLDAvis, pyLDAvis.gensim_models; print('pyLDAvis OK')"
+          # The packages' own test suites (folders named tests or test: pandas, gensim, scipy, sympy, numpy...) and
+          # torch's C++ headers (torch/include, for compiling extensions) are never used by the NLP Suite: about
+          # 240 MB unpacked, 78 MB of the zip (measured on the 1.6.52 Mac candidate, 3 Dec). Nothing imports them
+          # at run time (numexpr imports its tests only inside numexpr.test(); numba only in a help command);
+          # bundle_gate.py and the tool sweep in the release checks are the check.
+          "$PYTHON" - <<'PY'
+          import os, shutil, sysconfig
+          site = sysconfig.get_paths()["purelib"]
+          removed = 0
+          def drop(path):
+              global removed
+              for root, _dirs, files in os.walk(path):
+                  removed += sum(os.path.getsize(os.path.join(root, f)) for f in files)
+              shutil.rmtree(path)
+          for top in os.listdir(site):
+              pkg = os.path.join(site, top)
+              if not os.path.isdir(pkg) or top.endswith((".dist-info", ".data")):
+                  continue
+              for root, dirs, _files in os.walk(pkg):
+                  for d in [d for d in dirs if d in ("tests", "test")]:
+                      drop(os.path.join(root, d))
+                      dirs.remove(d)
+          if os.path.isdir(os.path.join(site, "torch", "include")):
+              drop(os.path.join(site, "torch", "include"))
+          print(f"removed the packages' test suites and torch's headers: {removed / 2**20:.0f} MB")
+          PY
+          "$PYTHON" -c "import pandas, numpy, scipy, sklearn, gensim, nltk, torch, transformers, spacy, stanza, bertopic, numba, joblib, sympy; print('imports OK after removing tests')"
           echo "Bundled portable Python environment"
 
       - name: Bundle Java runtime (JRE) for Stanford CoreNLP tools

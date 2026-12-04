@@ -1321,11 +1321,10 @@ def _run_topics(c):
             _analysis_dir(c, "topics_Gensim"),
             c["config_filename"],
             10,
-            True,
-            True,
-            False,
-            False,
-            False,
+            True,  # remove stopwords
+            True,  # lemmatize
+            False,  # nouns only
+            False,  # open output files
             c["chartPackage"],
             c["dataTransformation"],
             force=True,

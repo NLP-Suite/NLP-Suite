@@ -129,7 +129,7 @@ If you want to modify the NLP Suite source code or contribute to development:
 
 ### Prerequisites
 
-- [Anaconda](https://www.anaconda.com/download) (the NLP Suite is built and tested on Python 3.11)
+- [Anaconda](https://www.anaconda.com/download) (the NLP Suite is built and tested on Python 3.13)
 - [Git](https://git-scm.com/downloads)
 
 ### Steps
@@ -140,7 +140,7 @@ git clone https://github.com/NLP-Suite/NLP-Suite.git
 cd NLP-Suite
 
 # Create a conda environment
-conda create -n NLP python=3.10 -y
+conda create -n NLP python=3.13 -y
 conda activate NLP
 
 # Install dependencies (the file pins the versions the NLP Suite needs)
