@@ -1145,7 +1145,10 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
     # else:
     #     config_filename = config_filename_selected_config.get()
     # setup button to open a pop-up text entry widget where users can paste text to be used instead of an input file
-    openTextWidget_button = tk.Button(window, text="Paste text", command=open_paste_text_popup)
+    # the old .place layout leaves this button only its old blank button's width: "Paste text" would be cut off
+    openTextWidget_button = tk.Button(
+        window, text="Paste text" if GUI_IO_util.grid_layout_enabled else "Paste", command=open_paste_text_popup
+    )
     # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
         window,
