@@ -43,6 +43,7 @@ import IO_csv_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
+import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import Stanford_CoreNLP_clause_util
@@ -677,62 +678,24 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
 
         i = 0
         sidx = 1
-        max_idx = len(out_df) - 1
         for row in out_df.iterrows():
             if i != 0 and row[1]["ID"] == 1:
                 sidx += 1
             out_df.at[i, "Record ID"] = i + 1
             out_df.at[i, "Sentence ID"] = sidx
-            if "NER" in annotator_params and language == "la":
-                open_Stanza_website(
-                    "Stanza does not currently support the NER annotator for Latin."
-                    + '\n\nYou can change the selected language using the Setup dropdown menu at the bottom of this GUI, select the "Setup NLP package (parsers & annotators) and corpus language" to open the GUI where you can change the language option.'
-                )
-            if ("NER" in annotator_params or "depparse" in str(annotator_params)) and language != "la":
-                curr_ner = str(out_df.at[i, "NER"])
-                # process each  NER tag based on BIOES representation
-                if curr_ner.startswith("S"):
-                    # print(out_df.at[i, 'Form'])
-                    out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                elif curr_ner.startswith("B"):
-                    tmp_ner = curr_ner
-                    tmp_idx = i
-                    # find the final index that starts with E
-                    # if tmp_ner=='B-Time':
-                    #     print('@@@ 1')
-                    while str(tmp_ner).startswith("E") is False:
-                        tmp_ner = out_df.at[tmp_idx, "NER"]
-                        tmp_idx += 1
-                    tmp_idx += 1
-                    # handle possible edge case where the next NER tag starts with S or current tag is a single tag
-                    if tmp_idx == i + 1 or (i <= max_idx and str(out_df.at[i + 1, "NER"]).startswith("S")):
-                        out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                    else:
-                        # reversely iterate through the MWE from final index to current index, and update MWE accordingly
-                        for j in reversed(range(i, tmp_idx - 1)):
-                            if j == tmp_idx - 2:
-                                out_df.at[j, "Multi-Word Expression"] = (
-                                    out_df.at[j - 1, "Form"] + " " + out_df.at[j, "Form"]
-                                )
-                            elif str(out_df.at[j, "NER"]).startswith("B") or str(out_df.at[j, "NER"]).startswith("S"):
-                                out_df.at[j, "Multi-Word Expression"] = out_df.at[j + 1, "Multi-Word Expression"]
-                                # when finally reach the first tag (B), update existing MWE with complete MWE
-                                for k in reversed(range(i, tmp_idx - 1)):
-                                    if k == i:
-                                        out_df.at[k, "Multi-Word Expression"] = out_df.at[j, "Multi-Word Expression"]
-                                    else:
-                                        out_df.at[k, "Multi-Word Expression"] = ""
-                            elif str(out_df.at[j, "NER"]).startswith("I"):
-                                if (out_df.at[j + 1, "Multi-Word Expression"]) is None:
-                                    out_df.at[j, "Multi-Word Expression"] = out_df.at[j - 1, "Form"] + " "
-                                else:
-                                    try:
-                                        out_df.at[j, "Multi-Word Expression"] = (
-                                            out_df.at[j - 1, "Form"] + " " + out_df.at[j + 1, "Multi-Word Expression"]
-                                        )
-                                    except Exception:
-                                        print()
             i += 1
+        if "NER" in annotator_params and language == "la":
+            open_Stanza_website(
+                "Stanza does not currently support the NER annotator for Latin."
+                + '\n\nYou can change the selected language using the Setup dropdown menu at the bottom of this GUI, select the "Setup NLP package (parsers & annotators) and corpus language" to open the GUI where you can change the language option.'
+            )
+        if ("NER" in annotator_params or "depparse" in str(annotator_params)) and language != "la":
+            # each entity's full text on its first token (Stanza's NER tags are BIOES): ner_spans_util
+            out_df["Multi-Word Expression"] = ner_spans_util.entity_spans(
+                list(out_df["Form"]),
+                list(out_df["NER"]) if "NER" in out_df.columns else [None] * len(out_df),
+                skip_untagged=True,  # the words of a multi-word token ("Kuntaw's": Kuntaw, 's) have no NER
+            )
 
         if "Language" in out_df.columns:
             out_df = out_df[[col for col in out_df.columns if col != "Language"] + ["Language"]]

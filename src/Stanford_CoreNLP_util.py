@@ -57,6 +57,7 @@ import file_splitter_ByLength_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import ner_spans_util
 import parsers_annotators_visualization_util
 import reminders_util
 import Stanford_CoreNLP_clause_util
@@ -1275,6 +1276,9 @@ def CoreNLP_annotate(
                 if extract_date_from_text_var or filename_embeds_date_var:
                     # 'Date' added at the end of the column list for SVO, for instance
                     output_format.append("Date")
+                if annotator_chosen in ("parser (pcfg)", "parser (nn)"):
+                    # each named entity's full text on its first token, last so no column moves (#1450)
+                    output_format = output_format + ["Multi-Word Expression"]
                 # save csv file with the expected header (i.e., output_format)
                 df = pd.DataFrame(run_output, columns=output_format)
                 IO_csv_util.df_to_csv(GUI_util.window, df, outputFilename, headers=output_format, index=False)
@@ -3113,7 +3117,11 @@ def process_json_parser(config_filename, documentID, document, sentenceID, recor
 
             keys.append(item["dependent"])
         depID = 1
-        for row in tokens:
+        # CoreNLP tags one entity type per token; consecutive tokens of one type are one entity (#1450)
+        entity_spans = ner_spans_util.entity_spans(
+            [row["word"] for row in tokens], ner_spans_util.tags_from_types([row.get("ner", "O") for row in tokens])
+        )
+        for token_index, row in enumerate(tokens):
             recordID += 1
             # if row["ner"]=="DATE":
             #     print("NER normalized DATE ",row["normalizedNER"])
@@ -3153,6 +3161,7 @@ def process_json_parser(config_filename, documentID, document, sentenceID, recor
             temp.append(IO_csv_util.dressFilenameForCSVHyperlink(document))
             if filename_embeds_date_var:
                 temp.append(date_str)
+            temp.append(entity_spans[token_index])
             result.append(temp)
 
     return result, subtree_string, recordID

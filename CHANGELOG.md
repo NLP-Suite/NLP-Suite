@@ -6,6 +6,8 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- **CoNLL Table Analyzer: NER and DepRel analysis** from a CoNLL table already made, by any parser: one row per named entity, the whole name (New York, not New and York), with its type, and one row per dependency relation with its description, each with frequency charts. A new choice in the analyses menu, also run by "*" (#1479, #816).
+- **Whole named entities in every CoNLL table** (the Multi-Word Expression column, #701, #1329, #1450): Stanford CoreNLP tables now have it too, as the last column, so no column moves. Stanza and spaCy tables share one way of building it, which fixes entities it lost: two entities side by side (Kuntaw's Micmac was blank), titles with quotation marks (" The Cuckoo's Calling " was cut to " The).
 - Gender annotator help: the gender file is named in the CoreNLP models jar of the installed version, not the 3.5.2 jar (#1831).
 - DB SQL: the SQL duplicates template is valid SQL (its inner SELECT had no FROM) (#1829).
 - Dictionary annotator: output files are named NLP_dict_annotated_<file>.html (and NLP_multiDict_annotated_<file>.html), without the double underscore (#1828).

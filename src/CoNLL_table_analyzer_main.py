@@ -133,6 +133,8 @@ def run():
     # Detect source package and normalize columns to canonical (CoreNLP) order
     # so all downstream positional indexing works regardless of package
     source_package = CoNLL_util.detect_CoNLL_package(header)
+    # the table as read, before normalization drops the columns that are not canonical (Multi-Word Expression)
+    raw_header, raw_data = list(header), data
     # normalize_to_canonical also maps Universal POS (Stanza/spaCy) -> Penn tags, so every parser's
     # table works with the Penn-based analyses below.
     header, data = CoNLL_util.normalize_to_canonical(header, data)
@@ -273,6 +275,21 @@ def run():
             )
             if outputFiles != None:
                 filesToOpen.extend(outputFiles)
+
+        if all_analyses.get() == "*" or all_analyses.get() == "NER and DepRel analysis":
+            # named entities (whole: New York) and dependency relations from the table, any parser (#1479, #816)
+            outputDir_temp = IO_files_util.make_output_subdirectory(
+                inputFilename, "", outputDirSV, label="CoNLL_NER_DepRel", silent=True
+            )
+            if outputDir_temp == "":
+                return
+            outputDir = outputDir_temp
+            import CoNLL_NER_DepRel_analysis_util
+
+            outputFiles = CoNLL_NER_DepRel_analysis_util.NER_DepRel_stats(
+                inputFilename, outputDir, raw_header, raw_data, openOutputFiles, chartPackage, dataTransformation
+            )
+            filesToOpen.extend(outputFiles)
 
         if all_analyses.get() == "*" or all_analyses.get() == "Adverb analysis":
             # create a subdirectory of the output directory; should create a subdir with increasing number to avoid writing ver
@@ -1001,6 +1018,7 @@ all_analyses_menu = tk.OptionMenu(
     "Adverb analysis",
     "Function (junk/stop) words analysis",
     "Content/Function ratio analysis",
+    "NER and DepRel analysis",
 )
 all_analyses_menu.configure(state="disabled")
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1674,7 +1692,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick the checkbox to analyze the CoNLL table for different types of clauses (e.g., noun-phrase, NP, verb phrase, VP), nouns (singular, plural, proper nouns, subject and object), verbs (modality, tense, voice), functions words (or junk/stop words) (e.g., articles/determinants, auxiliaries, conjunctions, prepositions, pronouns), adjectives, adverbs, and ratios of word classes (e.g., content words vs. junk words).\n\nThe CoNLL table analyzer works with CoNLL tables produced by any parser (spaCy, Stanford CoreNLP, Stanza).\n\nDEPENDENCY vs. CONSTITUENCY PARSING\nAll parsers (spaCy, Stanza, Stanford CoreNLP) produce dependency parse trees, which represent word-to-word grammatical relations (e.g., nsubj, obj, advmod). These relations power noun, verb, function word, and search analyses.\n\nConstituency parsing produces phrase-structure trees that group words into nested phrases (NP, VP, S, SBAR, PP, etc.). ONLY the Stanford CoreNLP PCFG parser and the Stanza constituency parser produce clause tags. No other parser provides clause tags. Without clause tags, the Clause analysis option will be skipped.\n\nCLAUSE TAGS\nClause tags label each token with its lowest enclosing phrase type (e.g., S for main clause, SBAR for subordinate clause, NP for noun phrase, VP for verb phrase). These tags enable analysis of clause types, clause length, and clause distribution across a text.\n\nTHE 'feats' COLUMN (Stanza only)\nStanza exports morphological features in the 'feats' column (e.g., Mood=Ind, Tense=Past, VerbForm=Fin, Number=Sing). This enables analysis of verb mood (indicative, imperative, subjunctive), verb tense (past, present, future), verb form (finite, infinitive, participle, gerund), and noun number (singular, plural). Neither spaCy nor Stanford CoreNLP export this information. These features are especially valuable for languages with rich morphology (e.g., Italian, German, French).\n\nNote: The Stanford CoreNLP neural network parser does NOT produce clause tags (only the PCFG parser - Probabilistic Context Free Grammar). spaCy does not support constituency parsing."
+        "Please, tick the checkbox to analyze the CoNLL table for different types of clauses (e.g., noun-phrase, NP, verb phrase, VP), nouns (singular, plural, proper nouns, subject and object), verbs (modality, tense, voice), functions words (or junk/stop words) (e.g., articles/determinants, auxiliaries, conjunctions, prepositions, pronouns), adjectives, adverbs, and ratios of word classes (e.g., content words vs. junk words), named entities (whole names: New York, not New and York) and dependency relations (DepRel), without running the parser or the NER GUI again.\n\nThe CoNLL table analyzer works with CoNLL tables produced by any parser (spaCy, Stanford CoreNLP, Stanza).\n\nDEPENDENCY vs. CONSTITUENCY PARSING\nAll parsers (spaCy, Stanza, Stanford CoreNLP) produce dependency parse trees, which represent word-to-word grammatical relations (e.g., nsubj, obj, advmod). These relations power noun, verb, function word, and search analyses.\n\nConstituency parsing produces phrase-structure trees that group words into nested phrases (NP, VP, S, SBAR, PP, etc.). ONLY the Stanford CoreNLP PCFG parser and the Stanza constituency parser produce clause tags. No other parser provides clause tags. Without clause tags, the Clause analysis option will be skipped.\n\nCLAUSE TAGS\nClause tags label each token with its lowest enclosing phrase type (e.g., S for main clause, SBAR for subordinate clause, NP for noun phrase, VP for verb phrase). These tags enable analysis of clause types, clause length, and clause distribution across a text.\n\nTHE 'feats' COLUMN (Stanza only)\nStanza exports morphological features in the 'feats' column (e.g., Mood=Ind, Tense=Past, VerbForm=Fin, Number=Sing). This enables analysis of verb mood (indicative, imperative, subjunctive), verb tense (past, present, future), verb form (finite, infinitive, participle, gerund), and noun number (singular, plural). Neither spaCy nor Stanford CoreNLP export this information. These features are especially valuable for languages with rich morphology (e.g., Italian, German, French).\n\nNote: The Stanford CoreNLP neural network parser does NOT produce clause tags (only the PCFG parser - Probabilistic Context Free Grammar). spaCy does not support constituency parsing."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(

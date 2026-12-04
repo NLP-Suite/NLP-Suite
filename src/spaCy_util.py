@@ -37,6 +37,7 @@ import GUI_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import reminders_util
@@ -363,53 +364,15 @@ def spaCy_annotate(
 
 
 def get_mwe(out_df):
-    # enter Record and Sentence IDs
-    i = 0
-    sidx = 1
-    max_idx = len(out_df) - 1
-    for row in out_df.iterrows():
-        # if i != 0 and row[1]['is_sent_start'] == True:
-        #     sidx+=1
-        # # out_df.at[i, 'Record ID'] = int(row[1]['id'])
-        # out_df.at[i, 'Sentence ID'] = int(sidx)
-
-        # process IOB tags for Multi-Word Expression column
-        mwe = out_df.at[i, "Multi-Word Expression"]
-        if mwe == "B":
-            tmp = mwe
-            tmp_idx = i
-            # find the last index of this MWE
-            while tmp != "O" and tmp_idx < max_idx:
-                tmp = out_df.at[tmp_idx, "Multi-Word Expression"]
-                tmp_idx += 1
-            # if the tag of the next token is B or if it's a single tag with one B, MWE is itself
-            if i == max_idx and out_df.at[i, "Multi-Word Expression"] == "B":
-                out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                # out_df.at[i, 'Multi-Word Expression'] = out_df.at[i, 'Word']
-            elif tmp_idx == i + 2 or (i <= max_idx and out_df.at[i + 1, "Multi-Word Expression"] == "B"):
-                out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                # out_df.at[i, 'Multi-Word Expression'] = out_df.at[i, 'Word']
-            else:
-                # iterate reversely from the last tag to the first tag, and update the MWE
-                for j in reversed(range(i, tmp_idx - 1)):
-                    if j == tmp_idx - 2:
-                        out_df.at[j, "Multi-Word Expression"] = out_df.at[j - 1, "Form"] + " " + out_df.at[j, "Form"]
-                        # out_df.at[j, 'Multi-Word Expression'] = out_df.at[j - 1, 'Word'] + ' ' + out_df.at[j, 'Word']
-                    elif out_df.at[j, "Multi-Word Expression"] == "B":
-                        out_df.at[j, "Multi-Word Expression"] = out_df.at[j + 1, "Multi-Word Expression"]
-                        # when finally reach the first tag (B), update existing MWE with complete MWE
-                        for k in reversed(range(i, tmp_idx - 1)):
-                            if k == i:
-                                out_df.at[k, "Multi-Word Expression"] = out_df.at[j, "Multi-Word Expression"]
-                            else:
-                                out_df.at[k, "Multi-Word Expression"] = "O"
-                    elif out_df.at[j, "Multi-Word Expression"] == "I":
-                        out_df.at[j, "Multi-Word Expression"] = (
-                            out_df.at[j - 1, "Form"] + " " + out_df.at[j + 1, "Multi-Word Expression"]
-                        )
-                        # out_df.at[j, 'Multi-Word Expression'] = out_df.at[j - 1, 'Word'] + ' ' + out_df.at[
-                        #     j + 1, 'Multi-Word Expression']
-        i += 1
+    # The Multi-Word Expression column arrives holding spaCy's IOB tags (token.ent_iob_); it leaves with each
+    # entity's full text on its first token and "O" on the other tokens (ner_spans_util; "" stays "" where spaCy
+    # gave no IOB tag)
+    iobs = list(out_df["Multi-Word Expression"])
+    tags = ner_spans_util.iob_tags(iobs, list(out_df["NER"]))
+    spans = ner_spans_util.entity_spans(list(out_df["Form"]), tags, blank="O")
+    out_df["Multi-Word Expression"] = [
+        "" if (span == "O" and not (isinstance(iob, str) and iob)) else span for span, iob in zip(spans, iobs)
+    ]
     # drop 'is_sent_start' column
     out_df = out_df.drop(columns=["is_sent_start"])
     return out_df
