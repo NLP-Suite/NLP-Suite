@@ -272,19 +272,10 @@ def search_in_document(
     all_found_csv_words_records_oneDoc = []
     all_found_csv_words_minusK_plusK_records_oneDoc = []
 
-    from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text
-    # SIMON cache
-    # import hashfile
-
     search_keywords_NOT_found = []
     search_keywords_found = False
 
-    words_ = tokenize_stanza_text(stanzaPipeLine(docText))
-    # hashmap[hashfile.calculate_checksum(file)+"case"+str(case_sensitive)] = words_
-    # hashfile.writehash(hashmap, hashOutputDir)
-    # print("   Building cache...")
-
-    # wordCounter = collections.Counter(words_)
+    # the keywords are counted in docText below: no Stanza run over the whole document (its words were unused, #1507)
 
     # @@@@@
     # if exact_word_match:

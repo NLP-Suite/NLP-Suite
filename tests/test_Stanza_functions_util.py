@@ -2,6 +2,10 @@
 
 lemmatize_stanza_word_cached gives the same lemma as lemmatize_stanza_word(stanzaPipeLine(word)) and runs the pipeline
 once per distinct word, not once per occurrence.
+
+tokenize_stanza_text returns the words of every sentence, not only the last one's: it reassigned its list for each
+sentence, so a paragraph or document came back as its last sentence's words (the file cleaner rewrote each paragraph as
+its last sentence, the spell checkers checked only the last sentence, line statistics counted only its words).
 """
 
 import importlib.util
@@ -48,3 +52,16 @@ def test_sentiment_dictionaries_use_the_cached_lemma(tool):
     source = open(os.path.join(_SRC, f"sentiment_analysis_{tool}_util.py"), encoding="utf-8").read()
     assert "lemmatize_stanza_word(stanzaPipeLine(" not in source
     assert "lemmatize_stanza_word_cached(" in source
+
+
+def _doc(*sentences):
+    return SimpleNamespace(
+        sentences=[SimpleNamespace(text=" ".join(s), words=[SimpleNamespace(text=w) for w in s]) for s in sentences]
+    )
+
+
+def test_tokenize_returns_every_sentences_words(sfu):
+    doc = _doc(["Robert", "went", "to", "Italy", "."], ["He", "stayed", "."])
+    assert sfu.tokenize_stanza_text(doc) == ["Robert", "went", "to", "Italy", ".", "He", "stayed", "."]
+    assert sfu.tokenize_stanza_text(_doc(["police"])) == ["police"]
+    assert sfu.tokenize_stanza_text(_doc()) == []

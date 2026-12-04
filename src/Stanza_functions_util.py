@@ -55,12 +55,9 @@ stanzaPipeLine = IO_internet_util.LazyModel(
 # similar to lemmatized_stanza_doc except that in this one the list items are lemmatized words
 # same as nltk.tokenize.sent_tokenize()
 def tokenize_stanza_text(text_to_process):
-    tokenized_text_to_process = []
-    for sentence in text_to_process.sentences:
-        tokenized_text_to_process = [word.text for word in sentence.words]
-        # you get the same result by using tokens instead or words
-        # tokenized_text_to_process = [token.text for token in sentence.tokens]
-    return tokenized_text_to_process
+    """The words of every sentence of a Stanza document, in order (the list was replaced at each sentence, so a
+    paragraph or document came back as its last sentence's words)."""
+    return [word.text for sentence in text_to_process.sentences for word in sentence.words]
 
 
 def sentence_split_stanza_text(text_to_process, return_text=True):
