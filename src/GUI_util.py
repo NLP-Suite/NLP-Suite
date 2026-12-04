@@ -523,7 +523,8 @@ def display_release():
         # so gridding it dropped it into a row BELOW the tall intro (far-left, y~94), and its ~107px width
         # also forced the narrow left column wide. .place touches no column and reproduces the classic
         # .place header exactly: release tucked under the logo.
-        release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN, y=62)
+        # beside the logo, below the one-line intro, so the header row is only as tall as the logo
+        release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN + 85, y=40)
     else:
         # place widget with hover-over info
         y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1913,7 +1914,9 @@ def GUI_top(config_input_output_numeric_options, config_filename, IO_setup_displ
             # intro goes into the reserved top grid row (spanning all columns, so its width is distributed
             # and forces no single content column wide). The logo stays .place'd in the top-left corner.
             intro = tk.Label(window, text=GUI_IO_util.introduction_main, wraplength=1100, justify="center")
-            intro.grid(row=0, column=0, columnspan=GUI_IO_util._GRID_TOTAL_COLUMNS, padx=6, pady=(6, 4), sticky="")
+            intro.grid(row=0, column=0, columnspan=GUI_IO_util._GRID_TOTAL_COLUMNS, padx=6, pady=(6, 4), sticky="n")
+            # the .place'd logo (y 10-60) and release label sit in this row: keep it as tall as the logo
+            window.grid_rowconfigure(0, minsize=66)
         else:
             # Opted-out GUI: the body is absolutely .place'd, so the intro packs at the top as it always did.
             intro = tk.Label(window, text=GUI_IO_util.introduction_main)

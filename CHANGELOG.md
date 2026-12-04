@@ -4,6 +4,10 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.55): the look of every window
+
+- The five-line welcome text at the top of every tool is now one line, and the release number sits beside the logo, so each window is about 40 px shorter.
+
 ## Unreleased (1.6.54)
 
 - **Time mapper: dates from a Date column, and dates that are read right** (#1173). The dates come from the column picked, a Date column, or the filenames in the Document column, in the date format chosen; years, blank cells and dates in another format no longer stop the chart. Rows without a date are left out, and a message says how many. The dates in a table's hyperlinked filenames (the NLP Suite's own tables) were misread, which collapsed the chart to one frame; each date is its own frame again.
