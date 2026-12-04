@@ -12,6 +12,8 @@ The Time mapper is an animated bar chart that shows the evolution of the frequen
 
 If you select a field in the Date field dropdown, that field is used. Otherwise a field with header ‘Date’ takes precedence over the Document field, even if the filename embeds a date.
 
+In each value, the Time mapper looks for a date written in the format you select (separators may be -, /, . or _), taking the last one when there are several, as at the end of a filename. The NLP Suite's hyperlinked Document columns work as they are. A row with no date in that format (a blank cell, a date written another way, a month above 12) is left out of the chart, and a message says how many rows were left out. A column of years only works with the yyyy format; with yyyy or yyyy-mm, a Daily timeline falls back to years or months.
+
 ![](media/TIPS_NLP_Charts_Time_mapper/0001-08.png)
 
 ## Time mapper GUI and input
