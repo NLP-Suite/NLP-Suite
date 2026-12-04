@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- PC-ACE's lemmatizer no longer downloads Stanza files on every run; it works offline once the model is there.
 - BERT sentiment (also behind Shape of Stories) loads its model once per run, not once per file. On 100 files it loaded the model 100 times and asked huggingface.co about it each time, until Hugging Face refused (HTTP 429) and the run sat waiting minutes.
 - spaCy works in every language it offers: German, Spanish, French and the others asked for models that do not exist (de_core_web_sm instead of de_core_news_sm), so their download failed.
 - "spaCy (transformer)" in the Parser & language setup works: the parser and SVO ran nothing with it, and every tool loaded the small model. It now uses spaCy's transformer model (en_core_web_trf; also Catalan, Chinese, Danish, Japanese, Slovenian and Ukrainian, the small model elsewhere), downloaded the first time.
