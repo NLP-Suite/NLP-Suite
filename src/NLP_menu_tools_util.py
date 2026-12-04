@@ -141,6 +141,7 @@ TOOL_DESCRIPTIONS = {
     "N-grams search": "Search texts for specific word sequences.",
     "N-grams/Co-Occurrences VIEWER": "Chart how often word sequences and co-occurrences appear over time.",
     "Nominalization": "Find nouns made from verbs ('the lynching' instead of 'they lynched').",
+    "Text classifier (label some documents, classify the rest)": "Learn your labels from some documents and label the rest.",
     "Sentence complexity": "Measure how complex each sentence is and chart it across the text.",
     "Sentence/text readability (via textstat)": "Score how easy each sentence and text is to read.",
     "Similarities between words (Levenshtein distance)": "Find words spelled almost alike, by edit distance.",

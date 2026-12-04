@@ -1041,6 +1041,7 @@ NLP_Suite_corpus_tools_menu = (
     "Shape of stories",
     "Similarities between documents (via Python difflib)",
     "Similarities between documents (via TF-IDF)",
+    "Text classifier (label some documents, classify the rest)",
     "Topic modeling (via MALLET & Gensim)",
 )
 
