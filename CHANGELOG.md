@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.53)
 
+- File merger: Embed filename in separators works; filenames were always wrapped in the begin/end strings once Save filename in output was ticked (#1826).
 - File merger: the I/O configuration file is passed on, so the input files are those of the GUI-specific configuration when one is set (#1825).
 - GIS: View Google API key opens the key chosen in the menu beside it (Maps or geocoding); it always opened the Maps key (#1824).
 - Verb analysis, modality: modals are matched whatever their case (sentence-initial Must, Can, Will), with the contractions 'll and 'd (straight or curly apostrophe); the semi-modals have to and be to count as high-value modals when a verb follows; "form" is no longer an obligation modal (#1830).
