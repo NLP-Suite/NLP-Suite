@@ -1,6 +1,6 @@
-"""The release label beside the logo says what its numbers are (docs/future-work.md 6.2 #4)."""
+"""The window header: the release label says what its numbers are, the title is the tool's name (6.2 #4, #6)."""
 
-import release_label_util as r
+import window_header_util as r
 
 
 def test_parse_release_version():
@@ -36,3 +36,20 @@ def test_red_only_when_an_update_is_waiting():
     assert r.colour("1.6.54", "1.6.54") != "red"
     assert r.colour("1.6.54") != "red"
     assert r.colour("1.6.54", "0.0.0") != "red"
+
+
+def test_window_title_drops_the_GUI_prefix():
+    assert r.window_title("Graphical User Interface (GUI) for Wordclouds") == "Wordclouds"
+    assert r.window_title("Graphical User Interface (GUI) for the Corpus checker (PC-ACE data)") == (
+        "Corpus checker (PC-ACE data)"
+    )
+    assert r.window_title("Graphical User Interface (GUI) for a suite of tools") == "Suite of tools"
+    # GUI_label = ("..." "...") concatenations can carry doubled spaces or a newline
+    assert r.window_title("Graphical User Interface (GUI) for  NER\n(Named Entity Recognition)") == (
+        "NER (Named Entity Recognition)"
+    )
+
+
+def test_window_title_keeps_other_labels():
+    assert r.window_title("License agreement for suite of NLP tools") == "License agreement for suite of NLP tools"
+    assert r.window_title("") == ""

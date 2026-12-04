@@ -1,8 +1,8 @@
-"""The release label beside the logo of every window (GUI_util.display_release).
+"""The window title and the release label beside the logo, in every window (GUI_util).
 
-It showed "Release 1.6.49/1.6.54" with no word on what the two numbers were (docs/future-work.md 6.2 #4); the
+The release label showed "Release 1.6.49/1.6.54" with no word on what the two numbers were (docs/future-work.md 6.2 #4); the
 hover text that explained them was lost in the grid layout. No third-party imports; tested in
-tests/test_release_label_util.py.
+tests/test_window_header_util.py.
 """
 
 
@@ -57,3 +57,23 @@ def update_available(local, GitHub):
 
 def colour(local, GitHub=None):
     return "red" if update_available(local, GitHub) else "gray40"
+
+
+_TITLE_PREFIX = "graphical user interface (gui) for "
+
+
+def window_title(label):
+    """The window title: the tool's name, without the "Graphical User Interface (GUI) for" every GUI_label starts with.
+
+    "Graphical User Interface (GUI) for the Corpus checker (PC-ACE data)" -> "Corpus checker (PC-ACE data)".
+    A label without the prefix is returned as it is.
+    """
+    label = " ".join(str(label or "").split())
+    if not label.lower().startswith(_TITLE_PREFIX):
+        return label
+    name = label[len(_TITLE_PREFIX) :]
+    for article in ("a ", "an ", "the "):
+        if name.lower().startswith(article):
+            name = name[len(article) :]
+            break
+    return name[:1].upper() + name[1:]

@@ -90,9 +90,7 @@ GUI_height = 630  # height of GUI with full I/O display
 GUI_size = str(GUI_width) + "x" + str(GUI_height)
 
 # GUI_size='1150x670'
-GUI_label = (
-    "Graphical User Interface (GUI) for a suite of tools of Natural Language Processing (NLP) & Data Visualization"
-)
+GUI_label = "NLP Suite: Natural Language Processing (NLP) & Data Visualization tools"
 # there is currently NO way to setup a specific I/O config for the NLP_menu_main; it can only have the default setup
 # config_filename='NLP_config.csv'
 # overwrite the standard way of setting up config_filename, since NLP_menu_main saves to default_config

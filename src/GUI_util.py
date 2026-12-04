@@ -122,7 +122,7 @@ import config_util
 import GUI_IO_util
 import IO_files_util
 import IO_internet_util
-import release_label_util
+import window_header_util
 import reminders_util
 import run_disabled_reason_util
 import run_script_util
@@ -163,6 +163,7 @@ except KeyError:
 def set_window(size, label, config, config_option):
     global GUI_size, GUI_label, config_filename, config_input_output_numeric_options
 
+    label = window_header_util.window_title(label)
     GUI_size, GUI_label, config_filename, config_input_output_numeric_options = size, label, config, config_option
     # window.geometry(GUI_size)
     # window.title(GUI_label)
@@ -436,7 +437,7 @@ def get_GitHub_release_version(silent=True):
     return GitHub_newest_release
 
 
-parse_release_version = release_label_util.parse_release_version
+parse_release_version = window_header_util.parse_release_version
 
 
 def check_GitHub_release(local_release_version: str, silent=False, GitHub_newest_release=None):
@@ -498,7 +499,7 @@ def display_release():
     local_shown = str(release_version_var.get().replace("\n", ""))
     # the release on GitHub is checked on a thread (below): until it answers, the label says it is checking
     release_lb = tk.Label(
-        window, text=release_label_util.label(local_shown), foreground=release_label_util.colour(local_shown)
+        window, text=window_header_util.label(local_shown), foreground=window_header_util.colour(local_shown)
     )
     if GUI_IO_util.grid_layout_enabled:
         # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats beside the
@@ -540,8 +541,8 @@ def display_release():
         GitHub_newest_release = answer.get("release", "0.0.0")
         try:
             release_lb.config(
-                text=release_label_util.label(local_shown, GitHub_newest_release),
-                foreground=release_label_util.colour(local_shown, GitHub_newest_release),
+                text=window_header_util.label(local_shown, GitHub_newest_release),
+                foreground=window_header_util.colour(local_shown, GitHub_newest_release),
             )
         except tk.TclError:  # the window was closed before GitHub answered
             return
