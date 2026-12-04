@@ -136,7 +136,7 @@ HELP_MARK = "\u24d8"  # ⓘ, in place of the "? HELP" button that started every 
 
 def help_mark(parent, text_title, text_info):
     """The ⓘ that opens a row's help in a window when clicked; the caller places it."""
-    mark = tk.Label(parent, text=HELP_MARK, foreground="#1a5fb4", cursor="hand2", font=("TkDefaultFont", 18))
+    mark = tk.Label(parent, text=HELP_MARK, foreground="gray40", cursor="hand2", font=("TkDefaultFont", 18))
     mark.bind("<Button-1>", lambda e: display_help_button_info(text_title, text_info))
     return mark
 
