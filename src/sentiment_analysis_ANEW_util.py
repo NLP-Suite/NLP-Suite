@@ -104,8 +104,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
     from Stanza_functions_util import (
         lemmatize_stanza_word_cached,
         sentence_split_stanza_text,
+        tokenize_stanza_sentences,
         stanzaPipeLine,
-        tokenize_stanza_text,
     )
 
     # otherwise, split into sentences
@@ -115,7 +115,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
 
     # analyze each sentence for sentiment
     i = 1
-    for s in sentences:
+    # every sentence tokenized in one Stanza call, not one call per sentence
+    for s, words in zip(sentences, tokenize_stanza_sentences(s.lower() for s in sentences)):
         # print("S" + str(i) +": " + s)
         found_words = []
         total_words = 0
@@ -125,7 +126,6 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
 
         # search for each valid word's sentiment in ANEW
         # words = word_tokenize(s.lower())
-        words = tokenize_stanza_text(stanzaPipeLine(s.lower()))
         filtered_words = [word for word in words if word.isalpha()]  # strip out words with punctuation
         for index, w in enumerate(filtered_words):
             # don't process stops

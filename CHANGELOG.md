@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- Sentiment (hedonometer, ANEW, VADER): sentences are tokenized in one Stanza call instead of one call per sentence, and hedonometer looks each word up instead of scanning its whole word list. The results are unchanged.
 - Shape of Stories' best-k estimate tries up to as many clusters as each story arc has points (10 by default), not 149: a 10-point arc has no more than 10 shapes to find. On 100 stories it takes 3 seconds instead of 3 minutes, with the same results for the numbers it still tries.
 - Word sense induction skips a keyword too rare to cluster and goes on with the others, naming the skipped ones in one message; one rare keyword used to stop the run with an error.
 - Coreference preselects BERT (fastcoref) for English: on 100 documents it took 28 seconds where Stanza took 13 to 34 minutes. Stanza stays in the menu.

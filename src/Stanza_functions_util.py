@@ -60,6 +60,16 @@ def tokenize_stanza_text(text_to_process):
     return [word.text for sentence in text_to_process.sentences for word in sentence.words]
 
 
+def tokenize_stanza_sentences(texts):
+    """The words of each text, one list per text, from one bulk_process call: the sentiment dictionaries ran the
+    whole pipeline once per sentence to tokenize it. bulk_process makes each text its own Document, so the
+    tokens are the same as calling the pipeline on each text."""
+    texts = list(texts)
+    if not texts:
+        return []
+    return [tokenize_stanza_text(doc) for doc in stanzaPipeLine.bulk_process(texts)]
+
+
 def sentence_split_stanza_text(text_to_process, return_text=True):
     if return_text is False:
         return [sentence for sentence in text_to_process.sentences]
