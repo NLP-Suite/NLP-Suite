@@ -30,6 +30,7 @@ import shutil  # for copy of files
 import tkinter.messagebox as mb
 
 import charts_util
+import csv_hyperlink_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
@@ -171,6 +172,75 @@ def search_word_totals(rows):
         total[1] += int(frequency) > 0
     header = ["Search Word in Document", "Frequency of occurrence", "Documents with the search word"]
     return [header] + [[word, n, docs] for word, (n, docs) in totals.items()]
+
+
+def search_word_by_document(header, rows):
+    """Each search word's frequency in each document (#1564): [Document ID, Document, Search word, Frequency] rows
+    with a header, by Document ID then word. Documents are plain paths (hyperlinks undressed) for the chart.
+    header, rows: a search csv (document or sentence search), with a search-word column, 'Frequency of
+    occurrence', 'Document ID' and 'Document'."""
+    word_i = next(i for i, h in enumerate(header) if h.startswith("Search Word in"))
+    freq_i, id_i, doc_i = (header.index(h) for h in ("Frequency of occurrence", "Document ID", "Document"))
+    totals = {}
+    for row in rows:
+        doc = csv_hyperlink_util.undress(row[doc_i])
+        key = (int(row[id_i]), doc, row[word_i])
+        totals[key] = totals.get(key, 0) + int(float(row[freq_i] or 0))
+    body = [[i, d, w, n] for (i, d, w), n in sorted(totals.items(), key=lambda kv: (kv[0][0], kv[0][2]))]
+    return [["Document ID", "Document", "Search word", "Frequency"]] + body
+
+
+def _search_word_by_document_files(
+    search_csv, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, label
+):
+    """NLP_search_word_byDoc csv (documents as hyperlinks) and a chart of each word's frequency by document,
+    grouped bars with a legend naming the words, or word totals when there are too many to read (#1564)."""
+    files = []
+    with open(search_csv, encoding="utf-8", errors="ignore", newline="") as f:
+        records = list(csv.reader(f))
+    if len(records) < 2:
+        return files
+    table = search_word_by_document(records[0], records[1:])
+    outputFilename = IO_files_util.generate_output_file_name(
+        inputFilename, inputDir, outputDir, ".csv", "search_word_byDoc_" + label
+    )
+    with open(outputFilename, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(
+            [table[0]] + [[i, IO_csv_util.dressFilenameForCSVHyperlink(d), w, n] for i, d, w, n in table[1:]]
+        )
+    files.append(outputFilename)
+    if chartPackage == "No charts" or len({row[0] for row in table[1:]}) < 2:
+        return files
+    import pandas as pd
+
+    import chart_shape_util
+    import statistics_csv_util
+
+    data = pd.DataFrame(table[1:], columns=table[0])
+    shape = chart_shape_util.choose_grouped_chart(data, "Document", "Search word", "Frequency")
+    chart_file = outputFilename[:-4] + "_chart.csv"
+    chart_data = shape["chart_data"]
+    if shape["x_field"] == "Document":
+        chart_data = chart_data.assign(
+            Document=[os.path.splitext(os.path.basename(str(d)))[0] for d in chart_data["Document"]]
+        )
+    chart_data.to_csv(chart_file, encoding="utf-8", index=False)
+    outputFiles = charts_util.run_all(
+        statistics_csv_util.get_columns_to_be_plotted(chart_file, shape["columns_list"]),
+        chart_file,
+        outputDir,
+        outputFileLabel="search_word_byDoc",
+        chartPackage=chartPackage,
+        dataTransformation=dataTransformation,
+        chart_type_list=["bar"],
+        chart_title="Frequency of Each Search Word by Document",
+        column_xAxis_label_var=shape["x_field"],
+        column_yAxis_label_var="Frequency of occurrence",
+        count_var=0,
+    )
+    if outputFiles:
+        files.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
+    return files
 
 
 def keywords_not_found(searched, found):
@@ -808,6 +878,11 @@ def search_sentences_documents(
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+        filesToOpen.extend(
+            _search_word_by_document_files(
+                outputFilename_csv_word, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, "doc"
+            )
+        )
 
     # visualize results for within sentence searches ---------------------------------------------------------------
 
@@ -832,6 +907,11 @@ def search_sentences_documents(
             df = csv_words_util.read_csv(outputFilename_csv_word, encoding="ISO-8859-1")
         # except UnicodeEncodeError:
         #     print('   Filename ' + outputFilename_csv_word + ' is not utf-8')
+        filesToOpen.extend(
+            _search_word_by_document_files(
+                outputFilename_csv_word, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, "sent"
+            )
+        )
         unique_words = df["Search Word in Sentence"].unique()
         # Save separate CSVs for each unique search word
         file_paths = []
@@ -843,9 +923,10 @@ def search_sentences_documents(
             )
             filtered_df.to_csv(output_path, index=False)
             file_paths.append(output_path)
-        for outputFilename_csv_word in file_paths:
+        for word, outputFilename_csv_word in zip(unique_words, file_paths, strict=True):
             # bar charts ----------------------------------------------------------------------
-            chart_title = "Frequency Distribution of Search Words\n" + search_keywords_str
+            # each file holds one search word: the chart names it (#1564)
+            chart_title = "Frequency Distribution of the Search Word " + str(word)
             outputFiles = charts_util.visualize_chart(
                 chartPackage,
                 dataTransformation,
@@ -857,7 +938,7 @@ def search_sentences_documents(
                 count_var=1,  # 1 for alphabetic fields that need to be coounted;  1 for numeric fields (e.g., frequencies, scorers)
                 hover_label=[],
                 outputFileNameType="",
-                column_xAxis_label=search_keywords_str,
+                column_xAxis_label=str(word),
                 groupByList=["Document"],
                 plotList=[],
                 chart_title_label="",

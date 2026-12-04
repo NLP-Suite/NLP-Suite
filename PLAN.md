@@ -54,7 +54,7 @@ Output changes by design: each change gets a CHANGELOG line saying what moves, a
 - **The first open after unzipping** (5.1; Cora, 3 Dec): after an install or update, import the heavy libraries once in a background process while the welcome screen shows, so a student's first BERTopic or spaCy run is not the 40 s one.
 - **A sentiment model for narrative text**: measured 4 Dec, no change: the English Cardiff model already in use is the best licensed model on annotated fairy tales (future-work 12.4, `tests/sentiment_model_eval.py`).
 - **GLiNER in the course** (Cora, 3 Dec): a TIPS page with a worked example (entity types the student names, e.g. "protest", "weapon", "newspaper") and a sample-corpus recipe, so the NER week can teach it.
-- **Enhancements from 8.1:** #1575 (done), #1566 (done: reading order, hyperlinks), #1573 (done), #1564, #1523 (done).
+- **Enhancements from 8.1:** #1575 (done), #1566 (done: reading order, hyperlinks), #1573 (done), #1564 (done), #1523 (done).
 
 ## 1.6.54 and on
 

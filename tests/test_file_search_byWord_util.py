@@ -115,3 +115,22 @@ def test_sentence_search_header_keeps_the_K0_columns_whatever_the_K_values():
     assert plain[0] == "Search Word in Sentence" and plain[-1] == "Document"
     assert sentence_search_header(2, 0) == [*plain, "Minus K words (2)", "Plus K words (0)"]
     assert sentence_search_header(0, 3)[: len(plain)] == plain
+
+
+# #1564: the by-document chart summed every search word together, so it did not say which word it measured
+def test_search_word_by_document_one_row_per_document_and_word():
+    from file_search_byWord_util import search_word_by_document
+
+    header = ["Search Word in Sentence", "Frequency of occurrence", "Document ID", "Document"]
+    rows = [
+        ["kitchen", "1", "2", '=hyperlink("/c/b.txt")'],
+        ["women", "1", "1", '=hyperlink("/c/a.txt")'],
+        ["kitchen", "1", "2", '=hyperlink("/c/b.txt")'],
+        ["kitchen", "3", "1", '=hyperlink("/c/a.txt")'],
+    ]
+    assert search_word_by_document(header, rows) == [
+        ["Document ID", "Document", "Search word", "Frequency"],
+        [1, "/c/a.txt", "kitchen", 3],
+        [1, "/c/a.txt", "women", 1],
+        [2, "/c/b.txt", "kitchen", 2],
+    ]

@@ -31,3 +31,8 @@ def test_no_document_column_no_change(tmp_path):
     p.write_text("Lemma,Count\nmay,2\n", encoding="utf-8")
     assert not hl.hyperlink_documents(str(p))
     assert p.read_text(encoding="utf-8") == "Lemma,Count\nmay,2\n"
+
+
+def test_undress():
+    assert hl.undress('=hyperlink("/c/a b.txt")') == "/c/a b.txt"
+    assert hl.undress("/c/a.txt") == "/c/a.txt"

@@ -22,6 +22,14 @@ def dress(value):
     return dressed if len(dressed) <= MAX_LENGTH else value
 
 
+def undress(value):
+    """'=hyperlink("path")' -> 'path'; anything else unchanged."""
+    value = "" if value is None else str(value)
+    if value.lower().startswith('=hyperlink("') and value.endswith('")'):
+        return value[len('=hyperlink("') : -2]
+    return value
+
+
 def hyperlink_documents(csv_path, column="Document"):
     """Rewrite csv_path with its Document column as hyperlinks. Returns True when the file had that column."""
     with open(csv_path, encoding="utf-8", newline="") as f:
