@@ -44,23 +44,27 @@ T-SNE is a machine learning algorithm for visualization based on nonlinear dimen
 
 ### The html files
 
-![](media/TIPS_NLP_BERT_word_embeddings/0003-01.png)
+The NLP Suite writes two html files for the plot, one with the words as points (NLP_Word2Vec_vector_ALL_words.html) and one with the words written out (NLP_Word2Vec_vector_ALL_words_words.html). Here they are for the five sample newspaper articles:
 
-![](media/TIPS_NLP_BERT_word_embeddings/0003-02.png)
+![](media/TIPS_NLP_BERT_word_embeddings/vectors_points.png)
+
+![](media/TIPS_NLP_BERT_word_embeddings/vectors_words.png)
 
 ### Zooming in on the chart area
 
 Unfortunately, these visual outputs look pretty messy. **Hard to tell which words come together**. Fortunately, there is an easy solution to that problem. With your mouse, just select an area of the chart you are interested in. It will zoom into the words in the selected area. Things start to look better (and the smaller the area you draw with your mouse and the easier it will be to read the words in the new selected chart area).
 
-![](media/TIPS_NLP_BERT_word_embeddings/0004-00.png)
+![](media/TIPS_NLP_BERT_word_embeddings/vectors_zoom1.png)
 
 And you can repeat the same operation on the new chart to zoom in further. You can do that to your heart’s fill.
 
-![](media/TIPS_NLP_BERT_word_embeddings/0004-02.png)
+![](media/TIPS_NLP_BERT_word_embeddings/vectors_zoom2.png)
+
+In the closer zoom, _work_, _job_ and _career_ sit together.
 
 **_How do I get back to the original chart?_**
 
-Click on the Refresh button to reload the page and display the original image.
+Click your browser’s Reload button to reload the page and display the original chart (or double-click the chart area).
 
 ### X-Y axes: What do they mean?
 

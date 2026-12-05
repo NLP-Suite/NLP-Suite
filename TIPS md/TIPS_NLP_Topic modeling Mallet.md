@@ -40,9 +40,15 @@ How do you know the number of topics to use? Is there a natural number of topics
 
 ## _Keys File (NLP-MALLET_Output_Keys.csv) and its chart_
 
-Using the sample-data EN in Mallet, this is what the keys file output looks like.
+With the five sample newspaper articles and 5 topics, this is what the keys file looks like (the first 12 keywords of each topic):
 
-![](media/TIPS_NLP_Topic_modeling_Mallet/0002-09.png)
+| Topic # | Weight | Keywords |
+|---|---|---|
+| 0 | 0.00361 | chef tess it's danler back york book restaurant kitchen young waiters written … |
+| 1 | 0.00345 | forest barkskins proulx duke duquet forests good micmac sel trees wife line … |
+| 2 | 0.00328 | rowling robin strike career evil it's book robin's galbraith harry cedric death … |
+| 3 | 0.00489 | rick finder money career father's fixer number relieved found author suspicion finder's … |
+| 4 | 0.00329 | family abby denny red house tyler children son place it's he's i'm … |
 
 - Column 1: contains the topic number, as many as specified in the parameter “Number of Topics” (topic 0, 1, 2, …);
 
@@ -52,15 +58,21 @@ Using the sample-data EN in Mallet, this is what the keys file output looks like
 
 The NLP Suite also draws a bar chart of the topic weights (Excel or Plotly, as selected in the GUI).
 
-![](media/TIPS_NLP_Topic_modeling_Mallet/0003-02.png)
+![](media/TIPS_NLP_Topic_modeling_Mallet/topic_weights.png)
 
 ## _Composition File (NLP-MALLET_Output_Composition.csv)_
 
 The composition file has as many lines as documents imported (one document per line): column 1, Document ID; column 2, Document (name and directory path); then one column per topic (Topic #0 Weight in Document, Topic #1 Weight in Document, …), each giving the proportion of words in the document attributed to that topic (the topic number corresponds to column 1 of the keys file).
 
-![](media/TIPS_NLP_Topic_modeling_Mallet/0003-05.png)
+| Document ID | Document | Topic #0 | Topic #1 | Topic #2 | Topic #3 | Topic #4 |
+|---|---|---|---|---|---|---|
+| 0 | A Spool of Blue Thread.txt | 0.001% | 0.001% | 0.001% | 0.001% | 99.997% |
+| 1 | Sweetbitter.txt | 99.998% | 0.001% | 0.001% | 0.001% | 0.001% |
+| 2 | The Fixer.txt | 0.001% | 0.001% | 0.001% | 99.995% | 0.001% |
+| 3 | Career of Evil.txt | 0.001% | 0.001% | 99.997% | 0.001% | 0.001% |
+| 4 | Barkskins.txt | 0.001% | 99.997% | 0.001% | 0.001% | 0.001% |
 
-In the example above, made with an earlier version that listed each document’s topics as topic-number and proportion pairs sorted by weight (today each topic has its own column), document # 0 (the first document loaded into MALLET), elizabeth_needham.txt, has topic 5 as its principal topic, with 22.7%; topic 7 with 16.7%, topic 6 at 14.5% and so on in decreasing weight; equipartition_theorem.txt (document # 1) and zinta.txt (document # 11) also have topic 5 as their largest topic, at 26.4% and 23% respectively. The topic model suggests a connection between these three documents that you might not at first have suspected.
+With five reviews and five topics, each review takes almost all of its words from one topic of its own: _A Spool of Blue Thread_ (document # 0) from topic 4 (family abby denny red …); _Sweetbitter_ (document # 1) from topic 0 (chef tess it's danler …); _The Fixer_ (document # 2) from topic 3 (rick finder money career …); _Career of Evil_ (document # 3) from topic 2 (rowling robin strike career …); _Barkskins_ (document # 4) from topic 1 (forest barkskins proulx duke …). On a corpus this small, LDA mostly rediscovers the documents; on a larger corpus, documents share topics in varying proportions, and the composition file shows which documents a topic connects.
 
 ## Gensim vs. Mallet
 

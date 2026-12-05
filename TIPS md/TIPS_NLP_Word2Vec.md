@@ -62,7 +62,9 @@ T-SNE is a machine learning algorithm for visualization based on nonlinear dimen
 
 “Plot word vectors” literally plots all the words in your corpus in order to see the whole picture. It is very helpful to get some sense of what keywords to enter for the word distances (see below). **Which words come together in the semantic space?**
 
-![](media/TIPS_NLP_Word2Vec/0004-09.png)
+The plot for the five sample newspaper articles (Gensim):
+
+![](media/TIPS_NLP_Word2Vec/vectors_all.png)
 
 # Keywords and word distances
 
@@ -72,17 +74,15 @@ With Compute word distances ticked, the NLP Suite lists the closest words, by co
 
 Unfortunately, these visual outputs look pretty messy. **Hard to tell which words come together**. Fortunately, there is an easy solution to that problem. With your mouse, just select an area of the chart you are interested in. It will zoom into the words in the selected area. Things start to look better (and the smaller the area you draw with your mouse, the easier it will be to read the words in the new selected chart area).
 
-![](media/TIPS_NLP_Word2Vec/0005-04.png)
+![](media/TIPS_NLP_Word2Vec/vectors_zoom1.png)
 
 And you can repeat the same operation on the new chart to zoom in further. You can do that to your heart’s fill.
 
-![](media/TIPS_NLP_Word2Vec/0006-01.png)
+![](media/TIPS_NLP_Word2Vec/vectors_zoom2.png)
 
 # How do I get back to the original chart?
 
-Click on the Refresh button to reload the page and display the original image.
-
-![](media/TIPS_NLP_Word2Vec/0006-04.png)
+Click your browser’s Reload button to reload the page and display the original chart (or double-click the chart area).
 
 # X-Y axes: What do they mean?
 

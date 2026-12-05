@@ -20,9 +20,9 @@ Topic Modeling and LDA are often cited together. But LDA is a special case of to
 
 Gensim will display dynamic and interactive topic results as an html file using pyLDAvis.
 
-An example of Gensim output looks like the following, using the corpus of US Presidents State of the Union speeches and 5 topics, selected for minimum overlap:
+An example of Gensim output looks like the following, using the five sample newspaper articles and 5 topics:
 
-![](media/TIPS_NLP_Topic_modeling_Gensim/0002-02.png)
+![](media/TIPS_NLP_Topic_modeling_Gensim/ldavis.png)
 
 ## _Intertopic distance map_
 
@@ -30,7 +30,9 @@ The **left panel** is a two-dimensional projection by implementing multidimensio
 
 On the **right panel**, the horizontal bar charts represent individual terms that can best represent the currently selected topic on the left. Selecting a topic on the left shows its most relevant terms on the right; hovering over a term on the right reveals the conditional distribution over topics for that term. The **blue bars** represent the “overall term frequency” in the entire corpus, while the **red bars** represent the “estimated term frequency within the selected topic.”
 
-![](media/TIPS_NLP_Topic_modeling_Gensim/0003-00.png)
+Topic 1 selected (λ = 1):
+
+![](media/TIPS_NLP_Topic_modeling_Gensim/ldavis_topic1.png)
 
 ## _Relevance metric, λ value_
 
@@ -38,7 +40,9 @@ By adjusting the value of λ, we can adjust the relevance metric, which is calcu
 
 Change the value of λ to adjust the term rankings – small values of **λ (near 0)** highlight potentially **rare, but exclusive terms for the selected topic**, and large values of **λ (near 1)** highlight **frequent, but not necessarily exclusive, terms for the selected topic**.
 
-![](media/TIPS_NLP_Topic_modeling_Gensim/0003-04.png)
+The same topic with λ = 0.2: common words such as _go_, _new_ and _know_ drop out, and words particular to the topic (_finder_, _waiter_, _restaurant_) move up.
+
+![](media/TIPS_NLP_Topic_modeling_Gensim/ldavis_topic1_lambda02.png)
 
 “Setting λ = 1 results in the familiar ranking of terms in decreasing order of their topic-specific probability, and setting λ = 0 ranks terms solely by their lift,” where the lift is the ratio of reds to grays/blues; **high reds, high lift**.
 

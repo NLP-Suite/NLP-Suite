@@ -20,7 +20,7 @@ Going from text to maps _automatically_ involves three steps.
 
 The script GIS_main provides a complete pipeline to go from text to maps.
 
-![](media/TIPS_NLP_GIS_Geographic_Information_System/0001-10.png)
+![](media/TIPS_NLP_GIS_Geographic_Information_System/gis_gui.png)
 
 Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main) also have geocoding capabilities. They geocode with Google when a Google geocoder API key is set up, and with Nominatim otherwise. To choose the geocoder yourself, use the GIS_main script.
 
@@ -32,7 +32,18 @@ Given a text, you will need to find all the locations mentioned in the text. The
 
 The GIS pipeline produces in output, besides the maps, csv files with the extracted NER locations, so that they can be checked for accuracy.
 
-![](media/TIPS_NLP_GIS_Geographic_Information_System/0002-05.png)
+The first lines of the NER file for the five sample newspaper articles (Stanza):
+
+| Location | NER | Sentence ID | Document ID | Document |
+|---|---|---|---|---|
+| Baltimore | LOCATION | 12 | 1 | A Spool of Blue Thread |
+| Baltimore | LOCATION | 24 | 1 | A Spool of Blue Thread |
+| Flushing | LOCATION | 10 | 2 | Sweetbitter |
+| New York | LOCATION | 21 | 2 | Sweetbitter |
+| New York | LOCATION | 32 | 2 | Sweetbitter |
+| New York | LOCATION | 55 | 2 | Sweetbitter |
+| New York | LOCATION | 64 | 2 | Sweetbitter |
+| Boston | LOCATION | 3 | 3 | The Fixer |
 
 ## _Geocoding locations_
 
@@ -42,7 +53,20 @@ The NLP Suite offers two options for geocoding: Nominatim and Google. Nominatim 
 
 **The GIS pipeline produces in output, besides the maps, csv files with the geocoded locations, so that they can be checked for accuracy.**
 
-![](media/TIPS_NLP_GIS_Geographic_Information_System/0003-00.png)
+The first locations geocoded with Nominatim:
+
+| Location | Latitude | Longitude | Address | Document |
+|---|---|---|---|---|
+| Baltimore | 39.2909 | -76.6108 | Baltimore, Maryland, United States | A Spool of Blue Thread |
+| Flushing | 51.4943 | 3.415 | Vlissingen, Zeeland, Netherlands | Sweetbitter |
+| New York | 40.7127 | -74.006 | New York, United States | Sweetbitter |
+| Boston | 42.3588 | -71.0578 | Boston, Suffolk County, Massachusetts, United States | The Fixer |
+| Wyoming | 43.17 | -107.5685 | Wyoming, United States | Barkskins |
+| Maine | 45.7091 | -68.859 | Maine, United States | Barkskins |
+| Canada | 61.0667 | -107.9917 | Canada | Barkskins |
+| New Zealand | -41.5001 | 172.8344 | New Zealand | Barkskins |
+
+Note Flushing: the Queens neighborhood of _Sweetbitter_ was geocoded to Vlissingen (Flushing in English), in the Netherlands. Errors like this are why the geocoded csv file is there to be checked.
 
 On geocoding, please read the following TIPS files.
 
@@ -53,6 +77,10 @@ TIPS_NLP_GIS_Geocoding Nominatim.pdf
 ## _Mapping locations_
 
 The NLP Suite displays maps with Python folium (the default), Google Earth Pro or Google Maps, as pin maps (where each location is mapped with a specific pin) or heat maps, where most frequent locations are shown with different colors (from green, less frequent, to red, the “hottest”, most frequent locations). Heat maps are particularly useful to visualize instantly the “hottest” spots of a text.
+
+_Python folium (Pin Map)_, the sample articles' locations
+
+![](media/TIPS_NLP_GIS_Geographic_Information_System/folium_pin.png)
 
 _Google Earth Pro (Pin Map)_
 
