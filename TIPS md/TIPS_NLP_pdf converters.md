@@ -62,7 +62,7 @@ The NLP Suite checks all four when you select the OCR option and tells you exact
 
 1. The two Python modules come with the downloaded NLP Suite: nothing to do. Only if you run the NLP Suite from source code, install them in its Python environment:
 
-```
+```bash
 pip install pytesseract pdf2image
 ```
 
@@ -84,19 +84,19 @@ and unzip it to C:\Program Files\poppler.
 
 1. The two Python modules come with the downloaded NLP Suite: nothing to do. Only if you run the NLP Suite from source code, install them in its Python environment:
 
-```
+```bash
 pip install pytesseract pdf2image
 ```
 
 2. Still in terminal, install the two programs with Homebrew:
 
-```
+```bash
 brew install tesseract poppler
 ```
 
 If you also work in a language other than English, install every language pack with:
 
-```
+```bash
 brew install tesseract-lang
 ```
 
@@ -146,7 +146,7 @@ You get the original text and images, in reading order, in a single column. You 
 
 This option uses the Python module pypdf, which decodes the images; it comes with the downloaded NLP Suite. If you run the NLP Suite from source code and pypdf is missing, the NLP Suite tells you the command to install it:
 
-```
+```bash
 pip install pypdf
 ```
 
@@ -160,7 +160,7 @@ The NLP Suite does not do this for you. It is a specialised need, and the librar
 
 1. Install the library in any Python 3 on your computer (it does not need to be the NLP Suite’s own). In command prompt/terminal:
 
-```
+```bash
 pip install pdfplumber
 ```
 

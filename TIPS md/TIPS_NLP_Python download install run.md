@@ -12,7 +12,7 @@ On Windows, run Python from the **Anaconda Prompt** (in the Start menu), not the
 
 # Create the NLP environment
 
-```
+```bash
 conda create -n NLP python=3.11
 conda activate NLP
 ```
@@ -21,7 +21,7 @@ Give the `python=3.11` flag: without it, the new environment has no pip. `conda 
 
 Then, from the main NLP Suite folder, install all the libraries at once, not one by one (installing them one at a time can lead to version conflicts):
 
-```
+```bash
 pip install -r requirements.txt
 pip install -r requirements-windows.txt    # on a Mac: requirements-mac.txt
 ```
@@ -30,7 +30,7 @@ Python scripts are sensitive to library versions, and the requirements files pin
 
 # Run the NLP Suite
 
-```
+```bash
 conda activate NLP
 cd <your NLP Suite folder>
 python src/NLP_menu_main.py
@@ -46,14 +46,14 @@ If `python` is not recognized in the environment, try `py` instead.
 
 To let someone reproduce your environment with all its packages and versions, export it to a file, `environment.yml`, in the current folder (an existing file of that name is overwritten):
 
-```
+```bash
 conda activate NLP
 conda env export > environment.yml
 ```
 
 The other person creates the environment from it; its first line, `name:`, sets the environment's name:
 
-```
+```bash
 conda env create -f environment.yml
 conda activate NLP
 ```

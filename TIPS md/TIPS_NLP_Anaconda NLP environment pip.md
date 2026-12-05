@@ -8,7 +8,7 @@ title: "Running from source: the NLP environment"
 
 Nearly all NLP routines are written in Python. Download and install Anaconda from [anaconda.com/download](https://www.anaconda.com/download). Then, in a terminal (Mac) or the Anaconda Prompt (Windows), create an environment called NLP with Python 3.11 and switch to it:
 
-```
+```bash
 conda create -n NLP python=3.11 -y
 conda activate NLP
 ```
@@ -17,7 +17,7 @@ conda activate NLP
 
 From the main NLP Suite folder, still in the NLP environment, install everything the NLP Suite needs:
 
-```
+```bash
 pip install -r requirements.txt
 pip install -r requirements-windows.txt    # on a Mac: requirements-mac.txt
 python -m spacy download en_core_web_sm
@@ -29,7 +29,7 @@ python -m spacy download en_core_web_sm
 
 **pip** installs Python packages. For instance,
 
-```
+```bash
 pip install pandas
 ```
 
@@ -41,7 +41,7 @@ New tools sometimes need a package that was not in `requirements.txt` when you r
 
 If the installation of a package (e.g., pdfminer.six) gives a permission error, add `--user`:
 
-```
+```bash
 pip install pdfminer.six --user
 ```
 
@@ -55,7 +55,7 @@ Packages are installed in one Anaconda environment at a time, and the NLP Suite 
 
 A package installed there is invisible to the NLP Suite. Switch to the NLP environment first, then install:
 
-```
+```bash
 conda activate NLP
 pip install pandas
 ```
@@ -66,13 +66,13 @@ The prompt now starts with `(NLP)`.
 
 Since macOS 10.15 (Catalina) the default shell is zsh. If packages (e.g., spaCy) still fail to install, you may be running the older bash shell. Switch to zsh:
 
-```
+```bash
 chsh -s /bin/zsh
 ```
 
 or, to stay with bash, let conda set it up, then run step 2 again:
 
-```
+```bash
 conda init bash
 ```
 

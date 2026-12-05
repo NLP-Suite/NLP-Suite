@@ -21,7 +21,7 @@ Run them in a terminal (Mac) or the Anaconda Prompt (Windows). Every pip command
 
 After re-creating the NLP environment, reinstall its packages from the main NLP Suite folder:
 
-```
+```bash
 conda activate NLP
 pip install -r requirements.txt
 pip install -r requirements-windows.txt    # on a Mac: requirements-mac.txt
@@ -42,7 +42,7 @@ pip install -r requirements-windows.txt    # on a Mac: requirements-mac.txt
 
 You most likely installed it in the *base* environment. Switch to NLP and install it again:
 
-```
+```bash
 conda activate NLP
 pip install pandas
 ```

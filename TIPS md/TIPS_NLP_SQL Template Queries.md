@@ -30,7 +30,7 @@ The most basic and commonly used SQL query. Retrieves specific columns from a ta
 
 #### Syntax:
 
-```
+```sql
 SELECT [Field1], [Field2], [Field3]
   FROM [table]
   WHERE [field2] = "string value"
@@ -51,7 +51,7 @@ Counts how many times each unique value appears in a column. Essential for under
 
 #### Syntax:
 
-```
+```sql
 SELECT [field1], COUNT([field1]) AS FREQUENCY
   FROM [table]
   GROUP BY [field1]
@@ -72,7 +72,7 @@ Identifies records that share the same value in a key field. Useful for data qua
 
 #### Syntax:
 
-```
+```sql
 SELECT [1].[field1], [1].[field2], [1].[field3]
   FROM [table] AS [1]
   INNER JOIN (
@@ -98,7 +98,7 @@ Combines rows from two tables where a shared field matches. Only rows with a mat
 
 #### Syntax:
 
-```
+```sql
 SELECT [Table1_Field1], [Table1_Field2]
   FROM [Table1]
   JOIN [Table2]
@@ -119,7 +119,7 @@ Like an inner join, but keeps ALL rows from the left (first) table even when the
 
 #### Syntax:
 
-```
+```sql
 SELECT [Table1].[field1], [Table2].[field2]
   FROM [Table1]
   LEFT JOIN [Table2]
@@ -140,7 +140,7 @@ Finds records in Table1 that have no corresponding match in Table2. This is a LE
 
 #### Syntax:
 
-```
+```sql
 SELECT [Table1].[field1], [Table1].[field2]
   FROM [Table1]
   LEFT JOIN [Table2]
@@ -162,7 +162,7 @@ Stacks the results of two SELECT queries vertically into a single result set. Bo
 
 #### Syntax:
 
-```
+```sql
 SELECT [Table1_Field] AS Field1
   FROM [Table1]
 
@@ -187,7 +187,7 @@ Changes existing values in a table. The SET clause specifies the new value; the 
 
 #### Syntax:
 
-```
+```sql
 UPDATE [table]
   SET [field] = "new value"
   WHERE [field2] = "condition";
@@ -209,7 +209,7 @@ Uses a nested SELECT inside a WHERE clause to filter rows based on values found 
 
 #### Syntax:
 
-```
+```sql
 SELECT [field1], [field2]
   FROM [Table1]
   WHERE [field1] IN (
@@ -231,7 +231,7 @@ Collects multiple values from different rows and concatenates them into a single
 
 #### Syntax:
 
-```
+```sql
 SELECT [field1],
   GROUP_CONCAT([field2], '; ') AS Combined
   FROM [table]
@@ -253,7 +253,7 @@ Applies if-then-else logic inside a query to recode or categorize values. Create
 
 #### Syntax:
 
-```
+```sql
 SELECT [field1],
   CASE
     WHEN [field2] = 'value1' THEN 'Category A'

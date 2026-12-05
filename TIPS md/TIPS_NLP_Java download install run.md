@@ -2,48 +2,26 @@
 title: "Installing Java"
 ---
 
-# Java JDK
+**If you downloaded the NLP Suite zip (Windows or Mac), skip this page.** Java comes with it: a Java 17 runtime in the `jre` folder of the NLP Suite, which Stanford CoreNLP and MALLET use (Gephi ships its own Java). This page is for running the NLP Suite from source code.
 
-**From the zip (the NLP Suite downloaded for Windows or Mac), skip this TIPS: Java comes with it** (a Java 17 runtime in the `jre` folder of the NLP Suite), and CoreNLP and MALLET use that one (Gephi ships its own Java). What follows is for running the NLP Suite from source code.
+Stanford CoreNLP and several other NLP tools are written in Java, so you need Java 17, the version the NLP Suite zip ships with. Get it free from Eclipse Temurin: [adoptium.net/temurin/releases](https://adoptium.net/temurin/releases/?version=17).
 
-Stanford CoreNLP and many other NLP routines are written in Java. You will need to download and install Java 17 (the version the downloaded NLP Suite ships with) from Eclipse Temurin: [adoptium.net/temurin/releases/](https://adoptium.net/temurin/releases/?version=17). Choose the installer for your machine (Windows, Mac, Linux). No account is needed.
+# Windows
 
-# Windows OS: Download Java JDK
+1. On the Temurin page choose **Windows**, **x64** and the **.msi** installer.
+2. Double-click the downloaded .msi file and follow the installer.
 
-You can download Java 17 at
+# Mac
 
-[adoptium.net/temurin/releases/](https://adoptium.net/temurin/releases/?version=17)
+1. On the Temurin page choose **macOS** and your processor: **aarch64** for Apple silicon (M1 and later), **x64** for Intel. Download the **.pkg** installer.
+2. Double-click the .pkg file in your Downloads folder and follow the installer. It ends with "The installation was successful."
 
-(choose Windows, x64, the .msi installer).
+# Check that it worked
 
-# Windows OS: Install Java JDK
+Open a new terminal (Mac) or Command Prompt (Windows) and type:
 
-The Java downloaded file is a Windows installer (.msi extension). Double-click the file name (the screenshot shows an older Oracle .exe installer; the Temurin .msi works the same way):
+```bash
+java -version
+```
 
-![](media/TIPS_NLP_Java_download_install_run/0003-00.png)
-
-The executable file will do everything else, installing the software.
-
-# Mac OS: Download Java JDK
-
-![](media/TIPS_NLP_Java_download_install_run/0003-03.png)
-
-On the Temurin page choose macOS and your processor (aarch64 for Apple silicon, x64 for Intel) and download the .pkg installer. (The screenshots above and below show an older Oracle JDK 14; the steps are the same.)
-
-![](media/TIPS_NLP_Java_download_install_run/0003-05.png)
-
-# Mac OS: Install Java JDK
-
-Once you’ve downloaded the file, it should be in your Downloads.
-
-![](media/TIPS_NLP_Java_download_install_run/0004-00.png)
-
-Double-click the .pkg file to start the installer. (The older Oracle download shown here was a .dmg: double-clicking it first opened the window below, where you then double-clicked the pkg.)
-
-![](media/TIPS_NLP_Java_download_install_run/0004-02.png)
-
-![](media/TIPS_NLP_Java_download_install_run/0004-04.png)
-
-You should get this installer and please follow the instructions. If the installation is successful, you should get the following prompt:
-
-![](media/TIPS_NLP_Java_download_install_run/0005-00.png)
+The first line of the answer should name version 17 (for example, `openjdk version "17.0.13"`). If the command is not found, close the terminal, open a new one and try again; on Windows, restart the computer if it is still not found.

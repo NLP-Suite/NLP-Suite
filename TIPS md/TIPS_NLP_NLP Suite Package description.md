@@ -116,7 +116,7 @@ _TIPS_NLP_Java download install run.pdf_
 
 There is an important file inside your NLP directory: requirements.txt (on the function of a requirements.txt file, see TIPS_NLP_Python download install run.pdf). The file contains all the Python libraries used by the various scripts of the NLP suite. Run it, to install automatically all the libraries once and for all.
 
-```
+```bash
 pip install -r requirements.txt
 pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
 ```
@@ -143,7 +143,7 @@ Go to command line
 
 change directory to your NLP Suite folder and type
 
-```
+```bash
 python src/NLP_menu_main.py
 ```
 
@@ -153,13 +153,13 @@ hit return and the NLP Suite menu opens:
 
 This GUI (Graphical User Interface) will give you access to all NLP tools available in the NLP suite (see all sections below). You can run any of the scripts that have an embedded GUI directly, without accessing first the NLP GUI. Just type, for instance,
 
-```
+```bash
 python src/parsers_annotators_main.py
 ```
 
 Or
 
-```
+```bash
 python src/GIS_main.py
 ```
 
