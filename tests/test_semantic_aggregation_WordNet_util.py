@@ -7,12 +7,13 @@ sense-tagged corpus). Fake synsets stand in for WordNet, which CI does not insta
 
 import ast
 import os
+from typing import Any
 
 _SRC = os.path.join(os.path.dirname(__file__), "..", "src", "semantic_aggregation_WordNet_util.py")
 
 # conftest stubs the GUI modules this file imports at top; the helper needs nothing
 _tree = ast.parse(open(_SRC, encoding="utf-8").read())
-_ns = {}
+_ns: dict[str, Any] = {}
 exec(
     compile(ast.Module([n for n in _tree.body if getattr(n, "name", "") == "_get_all_hyponyms"], []), _SRC, "exec"),
     _ns,
