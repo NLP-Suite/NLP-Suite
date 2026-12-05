@@ -88,6 +88,14 @@ Built from Markdown since 1.6.51 (`TIPS md/`, `build_tips.py`). `Universal depen
 
 - The Google Earth TIPS go with 4.1.
 
+### 4.3 App text left after the 1.6.56 cleanup
+
+From a UX audit written in July and never committed (recovered 5 Dec), checked against `spike/1.6.56-final`:
+
+- Typos users see: "currrently" (`NLP_menu_main` two I/O warnings, `statistics_csv_main` help), "Setup NPUT/OUTPUT configuration" (`GUI_util` I/O help), "Square rooot" (`GUI_util`, the data-transformation dropdown on every charting GUI; safe to fix, `apply_transformation` matches on "Square"), "subdirecory" (`shape_of_stories_main` help).
+- The menu's five missing-input warnings are titled "Fatal error" (`NLP_menu_main`); nothing fatal happens, the user picks a file and tries again: "Warning".
+- "N-grams & Co-occurrences" and "N-grams & Co-Occurrences" are both menu labels (`constants_util`, `NLP_menu_main`); one spelling, one tool.
+
 ## 5. Performance
 
 ### 5.1 Opening a GUI
@@ -133,6 +141,10 @@ Most of these are about content and chrome, not the widget toolkit; CTk alone fi
 | 13 | Every window is 1350 px wide (Wordclouds 1450, File search by word 1418) on a 1470 px screen, though most use the left half. None is taller than this screen | `get_GUI_width` |
 | 14 | The menu mixes the CTk tool browser with the Tk header and footer; its footer still has RUN beside the browser's own Open button | `NLP_menu_main` |
 | 15 | Old-style Tk sliders (`tk.Scale`) | Setup package & language, Semantic analysis (WSI) |
+| 16 | **Bug:** the menu greys out two tools that exist as "(not available yet)": "Spelling checker cleaner (file content) (Find & Replace string)" (its `pydict` key lacks "(file content)") and "WordNet" (no key; Semantic aggregation is the tool). "Hedge/uncertainty annotator" is listed with no tool behind it. A test that every label in the `constants_util` menus has a `pydict` key would stop this recurring; `tests/test_NLP_menu_tools_util.py` reads `pydict` line by line and misses multi-line values, so read it with `ast` | `constants_util`, `NLP_menu_main` |
+| 17 | 41 GUIs show a full-size "No videos available" dropdown whose only action is a popup saying so; the Watch videos, TIPS and reminders tooltips still say the widget "is red, otherwise black". Proposal: no widget (or a dim label) when the list is empty, a button when it has one entry, and no colour code in the text | `GUI_util.GUI_bottom` |
+| 18 | The bottom bar's chart dropdown opens the GIS or Wordclouds GUI when an entry is picked, below a "_________________ Open GUI" separator entry: selecting should select, a button should launch | `GUI_util` chart row |
+| 19 | The I/O paths are long plain strings (`/Users/…/Documents/…/corpus`). Proposal: one read-only path widget for both I/O layouts, the folder name in bold and the rest dimmed, middle ellipsis, the full path on hover, click to open the folder | `GUI_util.IO_config_setup_full`, `_brief` |
 
 ### 6.3 Proposed order (its own releases)
 
