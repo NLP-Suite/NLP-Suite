@@ -68,7 +68,10 @@ In the last sentence of Faulkner’s _Dry September_ “The dark world seemed to
 
 If your output file only contains the following message, don’t worry. The DBpedia server was having a bad moment. This happens to the best of us, including DBpedia. Don’t get discouraged. Simply repeat your query.
 
-![](media/TIPS_NLP_Annotator_DBpedia/0006-00.png)
+```
+Forbidden
+You don't have permission to access this resource.
+```
 
 ## _Output filenames_
 

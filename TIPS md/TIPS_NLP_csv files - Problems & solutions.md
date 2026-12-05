@@ -12,13 +12,26 @@ A csv file is a plain text formatted file in which values are separated by comma
 
 As a plain text file, you can open a csv file with any text editor (e.g., Notepad, Notepad++, TextEdit, VScode). But… the opened file will look a little messy, quite unreadable with the information in the various (comma separated) fields all bunched together.
 
-The CoNLL table of _The Three Little Pigs_ file will look like this when opened in Notepad++:
+The CoNLL table of a sample newspaper article will look like this when opened in a text editor such as Notepad++ (the first lines):
 
-![](media/TIPS_NLP_csv_files_Problems_solutions/0001-07.png)
+```
+ID,Form,Lemma,POS,NER,Head,DepRel,Deps,Clause Tag,Record ID,Sentence ID,Document ID,Document,Date,Multi-Word Expression
+1,Picture,picture,VB,O,0,ROOT,0:ROOT,,1,1,1,"=hyperlink(""C:/Users/you/NLP-Suite/lib/sampleData/newspaperArticles/A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt"")",02-13-2015,
+2,a,a,DT,O,7,det,7:det,,2,1,1,"=hyperlink(""C:/Users/you/NLP-Suite/lib/sampleData/newspaperArticles/A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt"")",02-13-2015,
+3,middle,middle,NN,IDEOLOGY,5,compound,5:compound,,3,1,1,"=hyperlink(""C:/Users/you/NLP-Suite/lib/sampleData/newspaperArticles/A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt"")",02-13-2015,middle - class
+4,-,-,HYPH,IDEOLOGY,5,punct,5:punct,,4,1,1,"=hyperlink(""C:/Users/you/NLP-Suite/lib/sampleData/newspaperArticles/A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt"")",02-13-2015,
+5,class,class,NN,IDEOLOGY,7,compound,7:compound,,5,1,1,"=hyperlink(""C:/Users/you/NLP-Suite/lib/sampleData/newspaperArticles/A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt"")",02-13-2015,
+```
 
 The same file opened in Excel is far more readable.
 
-![](media/TIPS_NLP_csv_files_Problems_solutions/0002-00.png)
+| ID | Form | Lemma | POS | NER | Head | DepRel | Record ID | Sentence ID | Document ID | Document |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Picture | picture | VB | O | 0 | ROOT | 1 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 2 | a | a | DT | O | 7 | det | 2 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 3 | middle | middle | NN | IDEOLOGY | 5 | compound | 3 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 4 | - | - | HYPH | IDEOLOGY | 5 | punct | 4 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 5 | class | class | NN | IDEOLOGY | 7 | compound | 5 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 
 ## _Opening a csv file in Excel (recommended) or Numbers_
 

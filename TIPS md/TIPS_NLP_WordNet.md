@@ -14,7 +14,13 @@ WordNet superficially resembles a **thesaurus**, in that it groups words togethe
 
 The WordNet database comprises both single words and combinations of two or more words that typically come together with a specific meaning (_collocations_, e.g., coming out, shut down, thumbs up, stand in line, customs duty). Over 80% of terms in the WordNet database are collocations, at least at the time of Miller et al.’s _Introduction to WordNet_ manual (1993, p. 2). For the English language (but WordNet is available for some 200 languages) the database contains a very large set of terms. The most **up-to-date numbers of terms** are given in [WordNet.princeton.edu/…/wnstats7wn](https://WordNet.princeton.edu/documentation/wnstats7wn)
 
-![](media/TIPS_NLP_WordNet/0002-03.png)
+| POS | Unique strings | Synsets | Total word-sense pairs |
+|---|---|---|---|
+| Noun | 117,798 | 82,115 | 146,312 |
+| Verb | 11,529 | 13,767 | 25,047 |
+| Adjective | 21,479 | 18,156 | 30,002 |
+| Adverb | 4,481 | 3,621 | 5,580 |
+| Totals | 155,287 | 117,659 | 206,941 |
 
 ## Limitations
 
@@ -34,7 +40,7 @@ You can search WordNet online at [wordnetweb.princeton.edu/perl/webwn](http://wo
 
 In the NLP Suite main menu, select Semantic aggregation (WordNet, VerbNet, FrameNet) to open the GUI, and choose WordNet in its Knowledge base menu.
 
-![](media/TIPS_NLP_WordNet/0004-00.png)
+![](media/TIPS_NLP_WordNet/semantic_aggregation_gui.png)
 
 When running from source code, you can also open it with python src/semantic_aggregation_main.py.
 
@@ -106,11 +112,24 @@ Typing your own terms is particularly helpful if you want to restrict your searc
 
 In OUTPUT the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), frequency of senses of lemma that are ranked according to their frequency of occurrence in semantic concordance texts (column 4), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
 
-![](media/TIPS_NLP_WordNet/0007-00.png)
+| Term | WordNet Category | Definition | Frequency | Examples |
+|---|---|---|---|---|
+| person | person | a human being | 6909 | there was too much for one person to do |
+| individual | person | a human being | 6909 | there was too much for one person to do |
+| someone | person | a human being | 6909 | there was too much for one person to do |
+| somebody | person | a human being | 6909 | there was too much for one person to do |
+| mortal | person | a human being | 6909 | there was too much for one person to do |
 
 The other csv file lists the terms found (Term) and the category searched (WordNet Category).
 
-![](media/TIPS_NLP_WordNet/0007-02.png)
+| Term | WordNet Category |
+|---|---|
+| person | person |
+| individual | person |
+| someone | person |
+| somebody | person |
+| mortal | person |
+| soul | person |
 
 ## Zoom OUT/UP option: Aggregate
 
@@ -138,9 +157,20 @@ In **INPUT**, the Zoom OUT/UP (classify/aggregate lemmatized words in csv file) 
 
 ### Nouns & verbs from the CoNLL table
 
-In a Stanford CoreNLP table nouns have POSTAG values NN* and verbs VB*; in a Stanza or spaCy table, which use the Universal tags, NOUN or PROPN and VERB or AUX. Below, is the list of verbs obtained this way from Murphy’s story of _Miracles Thicker than Fog._
+In a Stanford CoreNLP table nouns have POSTAG values NN* and verbs VB*; in a Stanza or spaCy table, which use the Universal tags, NOUN or PROPN and VERB or AUX. Below are the first verbs obtained this way from the five sample newspaper articles in lib/sampleData.
 
-![](media/TIPS_NLP_WordNet/0009-00.png)
+| Verbs |
+|---|
+| abandon |
+| abduct |
+| accompany |
+| accord |
+| accrue |
+| achieve |
+| acquire |
+| adapt |
+| adduce |
+| allow |
 
 What kind of verbs are they? Can we aggregate them into a smaller set of verb classes? Indeed. We can do that by using the Zoom OUT/UP option.
 
@@ -148,7 +178,18 @@ What kind of verbs are they? Can we aggregate them into a smaller set of verb cl
 
 In **OUTPUT** the script will create a csv file (NLP_WordNet_UP_NOUN_… or NLP_WordNet_UP_VERB_…) with the original nouns/verbs, their aggregate WordNet category, and the intermediate synsets on the way up, as shown in the figure below (first two columns), plus a …_frequency.csv file with the number of words in each category.
 
-![](media/TIPS_NLP_WordNet/0010-00.png)
+| Word | WordNet Category | Intermediate synset 1 |
+|---|---|---|
+| 1750s | time | 1750s.n.01 |
+| afghanistan | location | afghanistan.n.01 |
+| alfred | person | alfred.n.01 |
+| amsterdam | location | amsterdam.n.01 |
+| anne | person | anne.n.01 |
+| anthony | person | antony.n.01 |
+| antichrist | person | antichrist.n.01 |
+| baltimore | location | baltimore.n.01 |
+| bar | artifact | barroom.n.01 |
+| beethoven | person | beethoven.n.01 |
 
 ## Limitations and further work
 
@@ -178,15 +219,26 @@ In INPUT, the script expects a csv CoNLL table, which you select in the IO widge
 
 ### Output
 
-In OUTPUT, the script produces a csv file and an Excel line plot of the aggregate WordNet categories by sentence index. Here is an example of the line plot based on Murphy’s text.
+In OUTPUT, the script produces a csv file and an Excel line plot of the aggregate WordNet categories by sentence index. Here is an example of the line plot (drawn with Plotly) for the four most frequent noun categories in the first sample article.
 
-![](media/TIPS_NLP_WordNet/0012-00.png)
+![](media/TIPS_NLP_WordNet/wordnet_by_sentence.png)
 
 ## Proper/improper nouns
 
 WordNet exports values with a lowercase or uppercase first letter depending on whether they are improper or proper names. Thus, the list you obtain from running the Zoom IN/DOWN option with ‘person’ as synset for nouns looks like this (you will find that list in the lib/wordLists subdirectory of the NLP Suite with the name social-actor-list.csv). To keep only proper or only improper nouns, sort the csv file by its first column or filter it in the Data manipulation GUI.
 
-![](media/TIPS_NLP_WordNet/0013-00.png)
+| Term |
+|---|
+| 1st\_Baron\_Beaverbrook |
+| 1st\_Baron\_Verulam |
+| 1st\_Earl\_Attlee |
+| 1st\_Earl\_Baldwin\_of\_Bewdley |
+| 1st\_Earl\_of\_Balfour |
+| 1st\_lieutenant |
+| 1st\_Viscount\_Montgomery\_of\_Alamein |
+| 2nd\_lieutenant |
+| A.\_A.\_Michelson |
+| A.\_A.\_Milne |
 
 # References
 

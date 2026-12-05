@@ -54,11 +54,11 @@ In the menu, click a category on the left (for example, Data & files) to list it
 
 And here is a sample of a TIPS file, opened directly from the NLP Suite.
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0006-03.png)
+![](media/TIPS_NLP_NLP_Suite_Package_description/tips_sample.png)
 
 Some TIPS have more elaborate structures complete with Table of Contents.
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0007-00.png)
+![](media/TIPS_NLP_NLP_Suite_Package_description/tips_sample_toc.png)
 
 ## ? HELP and ReadMe messages
 
@@ -68,9 +68,13 @@ This is a typical help message for a ? HELP button.
 
 ## Reminder messages
 
-And here is a typical reminder you get when you fire up the Stanford CoreNLP scripts.
+And here is a typical reminder, the one you get the first time you run VADER sentiment analysis:
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0008-02.png)
+> **VADER Sentiment Analysis system requirements**
+>
+> VADER relies on the NLTK resource vader_lexicon, which the NLP Suite downloads automatically the first time you run VADER (you must be connected to the internet).
+>
+> If VADER fails to run, check your internet connection and run it again.
 
 # Specialized GUIs
 
@@ -90,19 +94,60 @@ There are two ways: the zip, which most users want, and the source code.
 
 Wherever you unzip or clone it, your NLP Suite folder will look like this (the zip adds `python-env` and `jre`).
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0024-06.png)
+```
+NLP-Suite/
+    config/            your settings (created the first time you run the NLP Suite)
+    lib/               word lists, dictionaries, sample data, images
+    reminders/         the reminders and whether you asked to see them again
+    src/               the Python code: one *_main.py per GUI, *_util.py for the work
+    TIPS/              these help files, as pdf
+    python-env/        Python and every library (zip only)
+    jre/               Java, for Stanford CoreNLP and MALLET (zip only)
+    requirements.txt   the Python libraries (for running from source)
+```
 
-The **config subdirectory** contains csv files with your settings, e.g., NLP_default_IO_config.csv (the default input and output options) and NLP_default_package_language_config.csv (the parser and corpus language chosen in the setup). The screenshot below shows an older release, whose config files were txt files, one per tool.
+The **config subdirectory** contains csv files with your settings, e.g., NLP_default_IO_config.csv (the default input and output options) and NLP_default_package_language_config.csv (the parser and corpus language chosen in the setup).
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0025-00.png)
+```
+config/
+    GIS_geocode_cache.json
+    license_config.csv
+    NLP_appearance_config.csv
+    NLP_default_IO_config.csv
+    NLP_default_package_language_config.csv
+    NLP_setup_external_software_config.csv
+    shape_of_stories_config.csv
+```
 
 The **lib subdirectory** will contain a set of files used by various scripts.
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0025-02.png)
+```
+lib/
+    concretenessLib/
+    config_defaults/
+    CoreNLP_enhanced_dependencies/
+    iconicityLib/
+    images/
+    namesGender/
+    sampleData/
+    sentimentLib/
+    wordLists/
+    FrameNet_frames.csv
+    VerbNet_classes.csv
+    release_version.txt
+    ...
+```
 
 The **TIPS subdirectory** contains some 170 pdf help files for the various NLP tools.
 
-![](media/TIPS_NLP_NLP_Suite_Package_description/0026-00.png)
+```
+TIPS/
+    TIPS_NLP_Acknowledgments External Programs.pdf
+    TIPS_NLP_Anaconda & pip useful commands.pdf
+    TIPS_NLP_Anaconda NLP environment pip.pdf
+    TIPS_NLP_Annotator DBpedia.pdf
+    ...
+```
 
 ## Download and install Python and Java (from source code only)
 
@@ -137,11 +182,7 @@ The NLP Suite draws maps with Python folium by default, which needs nothing inst
 
 ## Run the NLP Suite from source code
 
-Go to command line
-
-![](media/TIPS_NLP_NLP_Suite_Package_description/0028-00.png)
-
-change directory to your NLP Suite folder and type
+Open a terminal (Mac) or the Anaconda Prompt (Windows), change directory to your NLP Suite folder and type
 
 ```bash
 python src/NLP_menu_main.py
