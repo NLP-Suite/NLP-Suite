@@ -17,6 +17,7 @@ if (
 
 from collections import Counter
 import csv
+import math
 import os
 import tkinter as tk
 import tkinter.messagebox as mb
@@ -175,6 +176,39 @@ def compute_statistics_CoreNLP_CoNLL_tag(data_list, column_to_be_counted, column
 #       or on a specific field passed
 
 
+def _plain(value):
+    """A statistic as a plain Python number, or "" when it could not be computed (NaN)."""
+    if hasattr(value, "item"):  # numpy scalars: np.int64(5) -> 5
+        value = value.item()
+    if isinstance(value, float) and math.isnan(value):
+        return ""
+    return value
+
+
+def ungrouped_stats_row(series, nDocs):
+    """The statistics of one numeric column, in the order of the *_ungroup_stats.csv headers after "Column header":
+    documents, count (the column's sum), mean, mode, median, standard deviation, minimum, maximum, skewness,
+    kurtosis, 25%, 50% and 75% quantiles. Values are plain numbers; several modes share one cell ("1.5; 4.0").
+    Skewness and kurtosis are empty when there are too few values (3 and 4 needed). (#1837)"""
+    modes = [_plain(m) for m in series.mode()]
+    mode = modes[0] if len(modes) == 1 else "; ".join(str(m) for m in modes)
+    return [
+        _plain(nDocs),
+        _plain(series.sum()),
+        _plain(series.mean()),
+        mode,
+        _plain(series.median()),
+        _plain(series.std()),
+        _plain(series.min()),
+        _plain(series.max()),
+        _plain(series.skew()),
+        _plain(series.kurt()),
+        _plain(series.quantile(0.25)),
+        _plain(series.quantile(0.50)),
+        _plain(series.quantile(0.75)),
+    ]
+
+
 def compute_csv_column_statistics_NoGroupBy(
     window, inputFilename, outputDir, openOutputFiles, chartPackage, dataTransformation, columnNumber=[]
 ):
@@ -246,31 +280,7 @@ def compute_csv_column_statistics_NoGroupBy(
                 nDocs = df.iloc[:, docIDColumn].max()
             else:
                 nDocs = 1
-            # need at least 3 values to compute skewness and kurtosis
-            # mode always returns a series and t must be processed lambda x: stats.mode(x, keepdims=False)[0]
-            # df.iloc[:, currentColumn].mode(), \
-
-            currentStats = (
-                nDocs,
-                df.iloc[:, currentColumn].sum(),
-                df.iloc[:, currentColumn].mean(),
-                df.iloc[:, currentColumn].mode(),
-                df.iloc[:, currentColumn].median(),
-                df.iloc[:, currentColumn].std(),
-                df.iloc[:, currentColumn].min(),
-                df.iloc[:, currentColumn].max(),
-                df.iloc[:, currentColumn].skew(),
-                df.iloc[:, currentColumn].kurt(),
-                df.iloc[:, currentColumn].quantile(0.25),
-                df.iloc[:, currentColumn].quantile(0.50),
-                df.iloc[:, currentColumn].quantile(0.75),
-            )
-            currentLine = []
-            currentLine.append(currentName)
-            for i in str(currentStats).replace("(", "").replace(")", "").split(","):
-                if "dtype" not in i:
-                    currentLine.append(i)
-
+            currentLine = [currentName] + ungrouped_stats_row(df.iloc[:, currentColumn], nDocs)
             stats.append(currentLine)
         # stats.to_csv(outputFilename, encoding='utf-8')
     if len(stats) > 0:
