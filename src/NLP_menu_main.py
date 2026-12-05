@@ -154,18 +154,18 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a filename; check filename
         if IO_values_local == 1 and inputFilename == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename. The filename is currrently blank.\n\nPlease, select a valid INPUT filename and try again.",
+                + " requires a valid INPUT filename. The filename is currently blank.\n\nPlease, select a valid INPUT filename and try again.",
             )
             return False
         if IO_values_local == 3 and inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currrently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
             )
         # RF return False
         # check file extension
@@ -173,7 +173,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
             fExtension = inputFilename.split(".")[-1]
             if fExtension not in fileExtension:
                 mb.showwarning(
-                    title="Fatal error",
+                    title="Warning",
                     message="The script "
                     + script
                     + " requires a valid INPUT file with extension "
@@ -187,10 +187,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a directory; check directory
         if input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT directory. The directory is currrently blank.\n\nPlease, select a valid INPUT directory and try again.",
+                + " requires a valid INPUT directory. The directory is currently blank.\n\nPlease, select a valid INPUT directory and try again.",
             )
             return False
 
@@ -198,10 +198,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # already checked above
         if inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currrently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
             )
             return False
 
@@ -247,7 +247,6 @@ pydict["HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All optio
     1,
 ]
 pydict["HTML annotator extractor"] = ["html_annotator_main.py", 1]
-pydict["Annotator - hedge/uncertainty"] = ["", 0]
 pydict["CoNLL table analyzer - Search the CoNLL table"] = ["CoNLL_table_analyzer_main.py", 1]
 pydict["CoNLL table analyzer - Clause, noun, verb, function words frequencies"] = ["CoNLL_table_analyzer_main.py", 1]
 pydict["Statistics (csv files)"] = ["statistics_csv_main.py", 1]
