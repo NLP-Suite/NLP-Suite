@@ -8,7 +8,7 @@ title: "The NLP approach"
 
 A corpus (from the Latin _corpus_, body; plural _corpora_) is a collection of texts that you wish to analyze via NLP (e.g., the corpus of J.K. Rowling’s Harry Potter novels).
 
-### _Corpus of txt type files_
+### Corpus of txt type files
 
 In order to be processed by NLP tools, the **documents of your corpus must be in txt format** (not doc, docx, rtf, pdf…). If they are not txt, you can use one of the document type converters that the NLP Suite offers to convert the documents.
 
@@ -16,13 +16,13 @@ In order to be processed by NLP tools, the **documents of your corpus must be in
 
 Let’s start with a definition first, then move to a list of questions for a corpus.
 
-### _What is “Distant reading?”_
+### What is “Distant reading?”
 
 The idea of a “distant reading” goes back to Franco Moretti in his 2013 seminal work. It basically means, let the computer, rather than you (via “close reading”) do the reading; let computer algorithms figure out what is going on in your corpus, particularly useful when dealing with very large corpora. Although…
 
 _My recommendation would be: Try a combination of close and distant reading!_
 
-### _A list of questions_
+### A list of questions
 
 And here is a list of questions you may wish to pose to your corpus.
 
@@ -74,7 +74,7 @@ And here is a list of questions you may wish to pose to your corpus.
 
 ## A recommended sequence of analyses
 
-### _Check the quality of input documents first!_
+### Check the quality of input documents first!
 
 Run the script file_checker_converter_cleaner_main.py
 
@@ -82,13 +82,13 @@ Run the script file_checker_converter_cleaner_main.py
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0004-01.png)
 
-_Check utf-8 compliance_
+#### Check utf-8 compliance
 
 Check your corpus for utf-8 compliance. To understand why this is important read [Text encoding](<TIPS_NLP_Text encoding.pdf>), [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>), and [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>).
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0004-04.png)
 
-_Change to ASCII non-ASCII apostrophes & quotes and % to percent_
+#### Change to ASCII non-ASCII apostrophes & quotes and % to percent
 
 These types of apostrophes and quotes ‘ “ can give visualization problems in a csv file under Windows. Convert them to standard ASCII ' ".
 
@@ -108,7 +108,7 @@ Run any of the many available options for spell checking and automatically corre
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0005-02.png)
 
-### _Get the lay of the land_
+### Get the lay of the land
 
 Let’s look at the tools that can provide a general overview of the corpus.
 
@@ -197,7 +197,7 @@ Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 
 ## Taking a closer look
 
-### _Parse your corpus via Stanford CoreNLP_
+### Parse your corpus via Stanford CoreNLP
 
 Natural language **parsers** are computer programs that work out the grammatical structure of sentences: which words in a text are nouns, verbs, adjectives? Which words are the subject or object of a verb? Stanford CoreNLP is one of the best freeware, open source parsers; the NLP Suite also offers spaCy and Stanza. Try out what they can do for you in the Parsers & annotators (CoreNLP, spaCy, Stanza) GUI.
 
@@ -205,7 +205,7 @@ Natural language **parsers** are computer programs that work out the grammatical
 - [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>)
 - [Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP OpenIE.pdf>)
 
-### _Become familiar with the CoNLL table: What is it?_
+### Become familiar with the CoNLL table: What is it?
 
 Parsers produce in output a file called CoNLL table that, for each word, registers its syntactical role and much more. The NLP Suite provides various tools for inspecting the information available in the CoNLL table.
 
@@ -278,9 +278,9 @@ The NLP Suite tool that makes possible the seamless flow from texts to maps is G
 
 ## Annotate your corpus
 
-Annotators of various kinds are available in the NLP Suite to give you further visual tools to aid you figure out what’s going on in your corpus. An annotator will tag specific words or expressions in different colors or weight (e.g., bold). You can annotate using DBpedia, basically Wikipedia or using a dictionary list of some kind (e.g., aggregate values taken from Wordnet or location names or by sentiment analysis values). You can also annotate the first names of people in the corpus by the gender, male or female, of the name.
+Annotators of various kinds are available in the NLP Suite to give you further visual tools to aid you figure out what’s going on in your corpus. An annotator will tag specific words or expressions in different colors or weight (e.g., bold). You can annotate using DBpedia, basically Wikipedia or using a dictionary list of some kind (e.g., aggregate values taken from WordNet or location names or by sentiment analysis values). You can also annotate the first names of people in the corpus by the gender, male or female, of the name.
 
-### _What’s in your corpus? Try DBpedia & YAGO for answers_
+### What’s in your corpus? Try DBpedia & YAGO for answers
 
 You can use such knowledge-based databases as DBpedia or YAGO to annotate anything of general value expressed in the corpus. Most likely, DBpedia or YAGO will use Wikipedia entries to figure out if there is anything worthwhile annotating in your corpus. William Faulkner’s short story _Dry September_ annotated using the default classes will look like this:
 
@@ -297,7 +297,7 @@ Clicking on any of the annotated entries, for example on WILLIAM FAULKNER, will 
 - [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)
 - [Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
 
-### _Using a dictionary file_
+### Using a dictionary file
 
 Suppose that you have a listing of people in a University department of computer science. That is your dictionary. Now, you have a corpus of scholarly articles and you want to see who gets cited in those articles using your list. Or, you have a list of cities, of students, of prime ministers in a country. Or you simply have your corpus, you extract all the locations mentioned in the corpus (NER location values) and then you use these values to tag your corpus.
 
@@ -305,7 +305,7 @@ Suppose that you have a listing of people in a University department of computer
 - [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)
 - [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)
 
-### _Are there people in your corpus and who are they, male or female? Gender annotator_
+### Are there people in your corpus and who are they, male or female? Gender annotator
 
 The NLP Suite provides two different approaches to gender annotation, that is, to annotating text based on the mentions  of people by their gender: 1. The Stanford CoreNLP gender annotator; 2. A dictionary-based annotator using several different kind of lists (e.g., US census names, US Social Security, or Carnegie Mellon lists). The tool further allows you to visualize where names are used: do all male names cluster together on one part of the document and female names in another or do they mix together? Do certain names come up at different points in the text?
 
@@ -315,11 +315,11 @@ Line plots of frequency of personal nouns by sentence index (blue/red/yellow for
 
 [Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
 
-### _Where exactly do annotations occur? At what point in each document?_
+### Where exactly do annotations occur? At what point in each document?
 
 You can annotate (tag) a text and then display it to see what is going on. But you can then extract the tags to provide both raw statistics and visual charts of their use.
 
-### _WordNet_
+### WordNet
 
 WordNet is a huge lexical database developed at Princeton University of over 100,000 words (nouns, verbs, adjectives, and adverbs) and widely used in NLP projects. You can use WordNet verb categories, for instance, to find out how the verbs in a document broadly classify. For instance, most verbs in the Murphy _Six Miracles_ sample text distributed with the NLP Suite come under the heading of verbs of motion.
 

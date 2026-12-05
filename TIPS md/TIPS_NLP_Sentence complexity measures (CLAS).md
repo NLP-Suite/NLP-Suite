@@ -68,7 +68,7 @@ The output files can be read into R statistical software package using the follo
 
 `data <- read.table("./example/output/001.txt.dat", header=TRUE, sep="|")`
 
-To view the results you should import the “.dat” file in excel selecting File, Open and following the steps below.
+To view the results you should import the “.dat” file in Excel selecting File, Open and following the steps below.
 
 First choose to import the data from delimited file. Then select the delimiter used, the pipe character in this case “|”.
 

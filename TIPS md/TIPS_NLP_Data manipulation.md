@@ -30,7 +30,7 @@ Pick what to do from the **operation dropdown menu**. The widgets on the same ro
 |**DEDUPLICATE rows**|1 csv, optionally a key field|csv with duplicate rows removed|
 |**RENAME field**|1 csv, a field, a new name|csv with the column header renamed|
 
-SPLIT is the inverse of CONCATENATE — both use the _Character separator_ box (one to join fields, the other to cut a field apart). RENAME uses the same box for the new field name.
+SPLIT is the inverse of CONCATENATE: both use the _Character separator_ box (one to join fields, the other to cut a field apart). RENAME uses the same box for the new field name.
 
 ## 3. The WHERE clause (DROP and EXTRACT only)
 
@@ -65,16 +65,16 @@ Every operation here has a Structured Query Language (SQL) equivalent. If you wo
 |Frequency / group counts|`SELECT author, COUNT(*) FROM mytable GROUP BY author`|
 |MERGE files|`SELECT ... FROM a JOIN b ON a.key = b.key`|
 
-Note: the DB SQL GUI works on a **folder**, not a single file — it builds a small SQLite database from every csv/xlsx in the folder (one file becomes one table, the header row becomes the column names). See the TIPS _DB SQL GUI_ for the full workflow.
+Note: the DB SQL GUI works on a **folder**, not a single file: it builds a small SQLite database from every csv/xlsx in the folder (one file becomes one table, the header row becomes the column names). See the TIPS _DB SQL GUI_ for the full workflow.
 
 ## 6. When to leave this GUI
 
 The Data manipulation GUI handles the everyday cleaning and reshaping operations. For heavier, analytical work, use the companion tools in the “GUIs available for more analyses” dropdown:
 
-- **CSV data manipulation with SQL** — full SQL queries and joins on a folder of csv/xlsx files (DB SQL).
+- **CSV data manipulation with SQL**: full SQL queries and joins on a folder of csv/xlsx files (DB SQL).
 
-- **Statistics on csv files** — frequencies, GROUP-BY counts, cross-tabulations (contingency tables), and statistical tests.
+- **Statistics on csv files**: frequencies, GROUP-BY counts, cross-tabulations (contingency tables), and statistical tests.
 
-- **CSV data visualization** — charts of your data in a variety of Plotly formats.
+- **CSV data visualization**: charts of your data in a variety of Plotly formats.
 
 _See also: TIPS — DB SQL GUI; TIPS — SQL template queries; TIPS — Statistical tools._

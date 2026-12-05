@@ -12,7 +12,7 @@ For Named Entity Recognition the NLP Suite uses the RoBERTa model djagatiya/ner-
 
 Because it is trained on OntoNotes, BERT returns the same 18 entity types as spaCy and Stanza (English) — see the spaCy table below for a plain-language description of each: PERSON, NORP, ORG, GPE, LOC, FAC, PRODUCT, EVENT, WORK_OF_ART, LAW, LANGUAGE, DATE, TIME, PERCENT, MONEY, QUANTITY, ORDINAL, CARDINAL
 
-_(An earlier BERT model used a smaller, coarser tag set — geo, org, per, gpe, tim, art, eve, nat. It has been replaced; those tags no longer apply.)_
+_(An earlier BERT model used a smaller, coarser tag set: geo, org, per, gpe, tim, art, eve, nat. It has been replaced; those tags no longer apply.)_
 
 ## GLiNER
 
@@ -53,25 +53,25 @@ PERSON, ORGANIZATION, MISC, MONEY, NUMBER, ORDINAL, PERCENT, DATE, TIME, DURATIO
 
 [stanfordnlp.github.io/…/ner\_models.html](https://stanfordnlp.github.io/stanza/ner_models.html)
 
-Stanza's English model uses the same 18 OntoNotes entity types as spaCy — see the spaCy table above for a plain-language description of each (PERSON, GPE, LOC, FAC, NORP, ORG, DATE, and so on).
+Stanza's English model uses the same 18 OntoNotes entity types as spaCy: see the spaCy table above for a plain-language description of each (PERSON, GPE, LOC, FAC, NORP, ORG, DATE, and so on).
 
 Important: Stanza tags cities, states, and countries all as GPE. Unlike Stanford CoreNLP, it does NOT separate CITY, STATE_OR_PROVINCE, and COUNTRY. Stanza's other (non-English) languages use a smaller set of tags. The most common ones mean:
 
-PER / PERS / PERSON — a person.
+PER / PERS / PERSON: a person.
 
-LOC / LOCATION — a place (city, country, region, or natural feature). In languages such as Italian, French, German and Spanish, every place is tagged LOC.
+LOC / LOCATION: a place (city, country, region, or natural feature). In languages such as Italian, French, German and Spanish, every place is tagged LOC.
 
-ORG / ORGANIZATION — an organization (company, agency, institution).
+ORG / ORGANIZATION: an organization (company, agency, institution).
 
-MISC / MISCELLANEOUS — a named thing that does not fit the other groups.
+MISC / MISCELLANEOUS: a named thing that does not fit the other groups.
 
-EVT / EVENT — a named event.
+EVT / EVENT: a named event.
 
-PRO / PRODUCT — a product or object.
+PRO / PRODUCT: a product or object.
 
-DATE / TIME — a date / a time.
+DATE / TIME: a date / a time.
 
-NE, NUM, PNAME, RACE (Burmese) — named entity, number, person name, and ethnic/national group. The full per-language tag lists:
+NE, NUM, PNAME, RACE (Burmese): named entity, number, person name, and ethnic/national group. The full per-language tag lists:
 
 |Language|Tags|
 |---|---|

@@ -18,7 +18,7 @@ Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main), also have geoco
 
 **Whichever option is chosen for geocoding (Nominatim, Google) the NLP Suite will carry out the geocoding automatically. But… other options are available. See below.**
 
-### _Nominatim_
+### Nominatim
 
 Nominatim is an open-source, freeware geocoding tool. Nominatim uses OpenStreetMap data to find locations on Earth by name and address (geocoding) (see below for additional information on OpenStreetMap). Nominatim can also do the reverse, find an address for any location on the planet.
 
@@ -26,11 +26,11 @@ Nominatim is the default geocoding option when running the GIS_main script.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0002-05.png)
 
-### _Nominatim limitations_
+### Nominatim limitations
 
 If the Nominatim geocoder service exits with the error “**too many requests**,” simply run again later: places already geocoded are remembered between runs and are not looked up again. You can also break up the csv location file and process each subfile as a normal csv file.
 
-### _Google_
+### Google
 
 When you select Google in the Geocoder menu, the NLP Suite looks for your Google geocoder API key in the file Google-geocode-API_config.csv of the config subfolder. If there is none, it tells you so, offers [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>) on how to get a key, and then asks you to enter the key; without a key, geocoding stays with Nominatim. With Google, the Area and Restrict options are switched off.
 
@@ -40,11 +40,11 @@ You will need to enter the API key only once. From then on, the Suite will use t
 
 ![](media/TIPS_NLP_GIS_Geocoding/0002-12.png)
 
-### _Google limitations_
+### Google limitations
 
 With the basic Google Earth or Google Maps, you can find only one location at a time by typing its physical address or geographic coordinates (latitude and longitude) into the search box. **Google Earth Pro lets you import up to 2,500 locations at a time**. For larger datasets, you can break up the location data into batches of 2,500 items or less, then import each batch separately. To perform batch geocoding, you need to have the addresses or coordinates in one or more .csv (comma separated values) or .txt (plain text) files. You can export such files from Microsoft Excel and other spreadsheets. Check the “Importing Addresses” section of the Google Earth help documentation for information about formatting these files.
 
-### _Faulty geocoding results and how to deal with it_
+### Faulty geocoding results and how to deal with it
 
 Whether you use Google or Nominatim as your geocoding tool, after the geocoding and mapping is done, please, check carefully the results. If you are geocoding locations such as Athens or Rome in Georgia, most likely they will be geocoded in Greece and Italy. If you specify the United States as the country bias, the geocoder may select Rome, New York, or Indiana, or Illinois, rather than Georgia. To make sure the geocoded Rome is in Georgia, you may need to edit the geocoded csv file, adding Georgia as the state, e.g., Rome, Georgia.
 
@@ -52,29 +52,29 @@ Whether you use Google or Nominatim as your geocoding tool, after the geocoding 
 
 There are also freeware available databases that one can download and then search for waypoints or build an application that can read an Excel file and batch geocode. The problem with these databases is that waypoints are given in decimal degrees and these will need to be converted since most GIS programs do not work with decimal waypoints. You are better off using the applications listed above and that, in any case, rely on the databases listed here.
 
-### _OpenStreetMap_
+### OpenStreetMap
 
 [openstreetmap.org/about](http://www.openstreetmap.org/about)
 
 OpenStreetMap is the database used by **Nominatim**, the NLP Suite’s default geocoder, and many other applications.
 
-### _GeoNames_
+### GeoNames
 
 The **GeoNames** geographical database covers all countries and contains over eight million placenames that are available for download free of charge. See the GeoNames website at [geonames.org](http://www.geonames.org/)
 
-### _Who’s On First_
+### Who’s On First
 
 **Who’s On First** is an online system for developers that is attempting to eliminate some of the errors in the previous two databases ([whosonfirst.org](https://whosonfirst.org/)).
 
 ## Further geocoding options
 
-### _Google Maps_
+### Google Maps
 
 **Google Maps** provides an API that will do geocoding for you via an HTTP request, where an API is an Application Programming Interface, i.e., a set of routines, protocols, and tools for building software applications.
 
 [developers.google.com/…/overview](https://developers.google.com/maps/documentation/geocoding/overview)
 
-### _Google Earth Pro_
+### Google Earth Pro
 
 **Google Earth Pro** ([google.com/earth](http://www.google.com/earth/))
 
@@ -104,9 +104,9 @@ The table below compares the features of Google Earth and Google Earth Pro.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0005-03.png)
 
-### _OpenRefine_
+### OpenRefine
 
-OpenRefine ([openrefine.org](http://openrefine.org/)) allows you to geocode using the Google Geocoding API.
+[OpenRefine](http://openrefine.org/) allows you to geocode using the Google Geocoding API.
 
 To do so, first import a file with at least the list of addresses you wish to geocode. OpenRefine supports the following file formats: TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents.
 
@@ -160,7 +160,7 @@ You can then export this data to various formats:
 
 ![](media/TIPS_NLP_GIS_Geocoding/0008-05.png)
 
-### _CartoDB & QGIS_
+### CartoDB & QGIS
 
 You can also use a combination of CARTO (formerly CartoDB; a paid service, with a free trial) and QGIS (free software) to geocode placenames and export coordinates, respectively. CARTO is a web-based map-making and GIS analysis platform.
 

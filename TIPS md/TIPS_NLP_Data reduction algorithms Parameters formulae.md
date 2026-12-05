@@ -8,19 +8,19 @@ title: "Data reduction: parameters and formulae"
 
 Once the selected Shape of Story algorithm starts running, it will ask you for parameter preferences in order to have maximized results depending on your corpus characteristics (Size & Type). Each one of the 3 parameters will give you recommended values computed by the NLP Suite that best suits your corpus. However, you are free to adjust parameters to your convenience if you wish to experiment.
 
-## _Window Size_
+## Window Size
 
 First, it will ask you for the “Window Size” which is the number of sentences the algorithm will use to output a Sentiment Score of a point in the story arc. This has a huge impact on precision but at the same time it can drastically increase running time when too large. A lower Window Size means more points generated for each text but also fewer sentences incorporated in a single point, meaning that each point will be highly sensitive to the sentiment score of a single sentence.
 
 A window with a slider asks you to select the window size, the number of sentences averaged to obtain one point of the story arc. The slider starts at the recommended value, which the message gives; click OK to accept it or move the slider first.
 
-## _Sentiment Vector Size_
+## Sentiment Vector Size
 
 Second, it will ask you for the “Sentiment Vector Size” which is the number of points or “length” of the vector that is computed for each text. A large vector size can lead to overfitting and bad results.
 
 A window with a slider asks you to select the sentiment vector size, the number of values each document will be represented with, again starting at the recommended value.
 
-## _Number of Clusters_
+## Number of Clusters
 
 Finally, it will ask for the number of clusters created by the algorithm. The more clusters you get the more precise your clusters. Too much precision will prevent you from highlighting common trends in your corpus while not enough will only give you superficial results. If you would like to experiment with the number of clusters k, please tick the Best topic estimation checkbox.
 

@@ -8,7 +8,7 @@ title: "Data reduction: non-negative matrix factorization (NMF)"
 
 Non-negative matrix factorization (NMF) is a group of algorithms in multivariate analysis and linear algebra where a matrix V is factorized into two matrices W and H, with the property that all three matrices have no negative elements. This non-negativity makes the resulting matrices easier to inspect.
 
-## _Clustering in NMF_
+## Clustering in NMF
 
 Non-Negative Matrix Factorization (NMF) is an unsupervised technique which means that there are no labeling of clusters that the model will be trained on. The way it works is that, NMF decomposes high-dimensional vectors into a lower-dimensional representation. These lower-dimensional vectors are non-negative which also means their coefficients are non-negative. Using the original matrix V, NMF will give you two matrices (W and H). W gathers the clusters found and H is the coefficients (weights) for those clusters. In other words, V is the table of sentiment scores (computed with the package selected in the Shape of Stories GUI, BERT by default), W holds the clusters and H the weight of each cluster in each text.
 
@@ -20,7 +20,7 @@ where $V_{(:,j)}$ is the $j$-th document, $W_{(:,i)}$ the $i$-th cluster (a typi
 
 The NLP Suite produces 2 different output graphs for each cluster: a main plot showing NMF sentiment score throughout each cluster and a more precise subplot that shows distinct sentiment score for each text in each cluster.
 
-## _NMF Clusters plots_
+## NMF Clusters plots
 
 NMF Clusters are displayed in the NLP Suite by line plots. Each Blue line represents a single text while the red line represents the general trend of the cluster.
 
@@ -28,7 +28,7 @@ NMF Clusters are displayed in the NLP Suite by line plots. Each Blue line repres
 
 It is important to notice that the x-axis corresponds to the vector size set up by the user before running the algorithm and the y-axis is the sentiment score. One graph will be created for each cluster.
 
-## _NMF Clusters Subplots_
+## NMF Clusters Subplots
 
 The subplots generated let you have separated graphs for each text in your cluster. These subplots are ideal if you want to do closer reading onto a single text.
 
@@ -36,7 +36,7 @@ The subplots generated let you have separated graphs for each text in your clust
 
 (The first four of the cluster's five texts.)
 
-## _CSV_
+## CSV
 
 In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in _NMF_Documents.csv_ (in the NMF_cluster subfolder of the output directory)
 

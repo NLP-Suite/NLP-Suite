@@ -8,7 +8,7 @@ title: "Shape of stories"
 
 The question begets two further questions.
 
-## _What is a story?_
+## What is a story?
 
 In his _Quantitative Narrative Analysis_ (2010:11) Franzosi asks:
 
@@ -28,7 +28,7 @@ We seem to be facing here an infinite regress. Franzosi continues (2010:17): But
 
 **A story, then, involves characters (typically, human) who act in time and space, the** **_scene_ of the action, a text structure that can be summed up in the Who, What, When, Where, Why, and How, or the 5 Ws of journalism + H.**
 
-## _So… What is a story shape?_
+## So… What is a story shape?
 
 A good answer would be: it’s complicated. So, let’s turn, once again, to the Oxford English Dictionary (OED) for help.
 
@@ -46,7 +46,7 @@ A _story_ then moves the events chronologically; a _plot_ scrambles them for rhe
 
 How would you visualize the differences between story and plot? A question for a different time… But, just to give you a hint on a possible answer, it would involve a focus on the changing scenes (time & space), on the changing actors.
 
-## _The consequences of action_
+## The consequences of action
 
 For Aristotle, a story has a beginning, a middle, and an end. What happens in the middle determines whether the story is happy ending (a _comedy_) or unhappy ending (a _tragedy_). A tragedy no doubt is Oedipus’s story who, after much tribulations, ends up unwittingly killing his father and marrying his mother (only the Greeks can think of such horrible stories, with Oedipus’ mother ending up killing herself when she finds out the truth about her new relationship).
 
@@ -108,7 +108,7 @@ To learn more about sentiment analysis, read [Sentiment analysis](<TIPS_NLP_Sent
 
 ### Compute & Visualize Corpus Statistics
 
-The second script available entitled “Compute & Visualize Corpus Statistics” gives you basic statistics about your corpus such as sentence and word count per text throughout your corpus. The script outputs 2 distinct excel files with word and sentence count gathered below in the excel graph.
+The second script available entitled “Compute & Visualize Corpus Statistics” gives you basic statistics about your corpus such as sentence and word count per text throughout your corpus. The script outputs 2 distinct Excel files with word and sentence count gathered below in the Excel graph.
 
 The chart, here for the five sample newspaper articles:
 
@@ -144,7 +144,7 @@ The Best Topic Estimation script is used to find the optimal number of clusters 
 
 To learn more about the Best Topic Estimation function, read [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>).
 
-## _Output_
+## Output
 
 The pipeline provides a number of tabular (csv files) and visual tools to help the user to identify common story shapes. Please look at specific script sections for specific details.
 

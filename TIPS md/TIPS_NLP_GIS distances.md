@@ -20,21 +20,21 @@ Each option reports both geodesic and great-circle distances, in miles and kilom
 
 ![](media/TIPS_NLP_GIS_distances/0001-06.png)
 
-## _Why computing distances?_
+## Why computing distances?
 
 The three types of distance computed by the GIS distance algorithms provide answers to different questions.
 
-## _Pairwise distances_
+## Pairwise distances
 
 In a project on marriages celebrated in the city of Turin, in Northern Italy, in the second half of the 19<sup>th</sup> century, knowing brides’ and grooms’ locations of residence would allow you to answer such questions as: were bride and groom coming from the same villages? How far apart did they come from? With each marriage record saved as a document, the per-document pairwise option gives the distance between the places named in that record. Similarly, knowing the location of birth and current residence, would allow to answer questions about an individual’s geographical mobility.
 
 ![](media/TIPS_NLP_GIS_distances/0002-01.png)
 
-## _Baseline distances_
+## Baseline distances
 
 Knowing the distance from a specific location may help to find answers to questions such as: Did US presidents stay close to home (e.g., DC) in mentioning locations in the earlier days of the republic? When did they start mentioning locations far and wide?
 
-## _Movement distances_
+## Movement distances
 
 The distance between each location and the next one in the same document measures how far a narrative moves from place to place, for instance how far the characters of a novel travel from chapter to chapter.
 
@@ -46,7 +46,7 @@ Distances are computed in kilometers and miles along the surface of the earth, b
 
 The two types of distances – geodesic and great circle – are typically used as synonyms, but geopy keeps them separate.
 
-## _Geodesic & great-circle distance in miles & kilometers_
+## Geodesic & great-circle distance in miles & kilometers
 
 Geodesic distance provides the shortest path along the surface of an ellipsoid between two points on the surface.
 

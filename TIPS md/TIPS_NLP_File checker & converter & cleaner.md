@@ -8,7 +8,7 @@ In the NLP Suite main menu you will find, under GENERAL UTILITY, Pre-processing,
 
 ![](media/TIPS_NLP_File_checker_converter_cleaner/0001-05.png)
 
-If you run the NLP Suite from source, you can also open that same GUI with python file_checker_converter_cleaner_main.py. Once active, the file checker & converter GUI provides several options for each task.
+If you run the NLP Suite from source, you can also open that same GUI with `python file_checker_converter_cleaner_main.py`. Once active, the file checker & converter GUI provides several options for each task.
 
 ![](media/TIPS_NLP_File_checker_converter_cleaner/0002-00.png)
 
@@ -31,7 +31,7 @@ Please, using the dropdown menu, select one of the options available for convert
 
 In INPUT, when a directory is selected, all files in a directory and its subdirectories can be converted. The script will ask users whether they want to convert files in subdirectories.
 
-**_docx to txt converter_**. The NLP Suite relies on the Python package Python-docx ([python-docx.readthedocs.io/en/latest](https://python-docx.readthedocs.io/en/latest/)) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
+**_docx to txt converter_**. The NLP Suite relies on the Python package [Python-docx](https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
 
 **_rtf to txt converter_**. The NLP Suite relies on the Python package striprtf to convert rtf files into txt files, on Windows and Mac.
 
@@ -39,7 +39,7 @@ In INPUT, when a directory is selected, all files in a directory and its subdire
 
 The script provides several options for cleaning the content of a file. Two options are particularly helpful.
 
-**_Change to ASCII non-ASCII apostrophes & quotes and % to percent_**
+## Change to ASCII non-ASCII apostrophes & quotes and % to percent
 
 The option provides a solution to a nagging display format in csv files on Windows machines (see also [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)).
 
@@ -59,7 +59,7 @@ While quotation marks and apostrophes seem innocuous, they can cause problems wh
 
 A **solution** is to replace all curly quote marks to straight ones before saving a csv file (see [help.shotfarm.com](https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-oddcharacters-when-I-open-a-CSV-in-Excel-)).
 
-**_Find & Replace string_**
+### Find & Replace string
 
 The option will allow you to automatically replace any string in a file or set of files. With “Find & Replace string (via csv file)” you can replace many strings at once, listed in a csv file with two columns: old string, new string.
 

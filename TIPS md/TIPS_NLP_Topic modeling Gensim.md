@@ -8,7 +8,7 @@ title: "Topic modeling with Gensim"
 
 Gensim is a Python-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). It is designed to automatically identify high quality semantic topics from a large number of documents.
 
-## _Topic modeling and LDA_
+## Topic modeling and LDA
 
 A topic-modeling tool takes a text corpus and looks for patterns in the use of words. For large amounts of text, topic modeling provides a quick way to get “the lay of the land”, to get a sense of what the corpus is all about. This “**distant reading**” of a corpus is not a substitute for “**close reading**”, but it is a good start, like statistics’ EDA (Exploratory Data Analysis).
 
@@ -24,7 +24,7 @@ An example of Gensim output looks like the following, using the five sample news
 
 ![](media/TIPS_NLP_Topic_modeling_Gensim/ldavis.png)
 
-## _Intertopic distance map_
+## Intertopic distance map
 
 The **left panel** is a two-dimensional projection by implementing multidimensional scaling. Each circle on the left represents a topic and is sorted in the decreasing order of prevalence. Circles that are nearer are more similar to each other. Meanwhile, the larger the circle is, the more prevalent the topic is among the input files. In general, **we would desire an output with nonoverlapping and big bubbles scattered throughout the chart, instead of small bubbles clustering together.**
 
@@ -34,7 +34,7 @@ Topic 1 selected (λ = 1):
 
 ![](media/TIPS_NLP_Topic_modeling_Gensim/ldavis_topic1.png)
 
-## _Relevance metric, λ value_
+## Relevance metric, λ value
 
 By adjusting the value of λ, we can adjust the relevance metric, which is calculated by relevance (term w | topic t) = λ × log p(w | t) + (1 − λ) × log(p(w | t)/p(w)).  (Sievert and Shirley 2014)
 
@@ -46,7 +46,7 @@ The same topic with λ = 0.2: common words such as _go_, _new_ and _know_ drop o
 
 “Setting λ = 1 results in the familiar ranking of terms in decreasing order of their topic-specific probability, and setting λ = 0 ranks terms solely by their lift,” where the lift is the ratio of reds to grays/blues; **high reds, high lift**.
 
-## _Coherence value (and number of topics)_
+## Coherence value (and number of topics)
 
 How should you select the appropriate number of topics (k) to run your model? One way to finding the optimal number of topics is to build several LDA models using different values of number of topics and pick the one that gives the **highest coherence value**.
 
@@ -54,9 +54,9 @@ Choosing a ‘k’ that marks the end of a rapid growth of topic coherence usual
 
 **If you see the same keywords being repeated in multiple topics, it’s probably a sign that the ‘k’ is too large.**
 
-## Gensim vs. Mallet
+## Gensim vs. MALLET
 
-Mallet LDA algorithm typically gives a better quality of topics, and it is also faster. Mallet has no visualization of its own: the NLP Suite shows its topics in the same interactive pyLDAvis view as Gensim (NLP-MALLET_topics_pyLDAvis.html), plus Excel charts.
+MALLET LDA algorithm typically gives a better quality of topics, and it is also faster. MALLET has no visualization of its own: the NLP Suite shows its topics in the same interactive pyLDAvis view as Gensim (NLP-MALLET_topics_pyLDAvis.html), plus Excel charts.
 
 ## References
 

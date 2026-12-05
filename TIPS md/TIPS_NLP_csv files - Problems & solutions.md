@@ -33,7 +33,7 @@ The same file opened in Excel is far more readable.
 | 4 | - | - | HYPH | IDEOLOGY | 5 | punct | 4 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 | 5 | class | class | NN | IDEOLOGY | 7 | compound | 5 | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 
-## _Opening a csv file in Excel (recommended) or Numbers_
+## Opening a csv file in Excel (recommended) or Numbers
 
 ### Windows
 
@@ -47,7 +47,7 @@ The same file opened in Excel is far more readable.
 3. Choose Microsoft Excel from the dropdown menu.
 4. Click Change All…, then Continue when the Finder asks if you are sure.
 
-## _What is the difference between a csv file and an Excel file?_
+## What is the difference between a csv file and an Excel file?
 
 The difference between CSV and Excel (XLSX) file formats is that CSV is a plain text format in which values are separated by commas (Comma Separated Values), while XLSX is an Excel workbook format which holds information about all the worksheets in a file, including both content and formatting.
 

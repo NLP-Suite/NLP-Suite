@@ -6,7 +6,7 @@ title: "Stanford CoreNLP: speed and accuracy"
 
 ## Comparative analysis of NLP packages
 
-### _Analyses based on tokenization and POS tagging_
+### Analyses based on tokenization and POS tagging
 
 Al Omran and Treude (2017) carried out a systematic analysis of some 232 software engineering conference papers between 2011 and 2015 that contained the words “natural language.” Only 33 papers mentioned the specific library/package used. Of those, the majority use the Stanford CoreNLP library, but “not a single paper … included a thorough justification … of … their choice of NLP library.”
 
@@ -14,13 +14,13 @@ Their analyses are based on **tokenization and POS tagging for different collect
 
 Al Omran and Treude (2017) conclude: “the choice of the best NLP library depends on the task and the source.” “spaCy provides the best overall performance on the data that we used in our experiments,” “the best choice of an NLP library depends on which part of the NLP pipeline [i.e., which specific tool] is going to be employed.”
 
-### _Analyses based on parsers_
+### Analyses based on parsers
 
 In a comparative analysis of different parsers, Choi et al. (2015) argue that different parsers achieve different levels of accuracy depending upon sentence well-formedness, average sentence length and standard deviation, and different types of “noisy text.” Al Omran and Treude (2017), in their comparative analysis of different NLP packages, argue that different NLP packages perform differently for different NLP tasks depending upon the corpus to be analyzed.
 
 spaCy is substantially faster than many other libraries; a conclusion also supported by Choi et al. 2015.
 
-## _Why Stanford CoreNLP_
+## Why Stanford CoreNLP
 
 We first chose the Stanford CoreNLP package for the following reasons.
 
@@ -54,7 +54,7 @@ In a comparative analysis of the performance of ten different dependency parsers
 
 Comparative analyses of coreference resolution approaches show that the Stanford CoreNLP coreference resolution algorithm performs among the best (e.g., Beheshti et al. 2017).
 
-## _New kids on the block_
+## New kids on the block
 
 ### spaCy (2015)
 

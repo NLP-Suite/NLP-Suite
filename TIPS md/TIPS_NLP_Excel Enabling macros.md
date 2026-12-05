@@ -30,7 +30,7 @@ _An Excel chart opened with macros disabled: the chart area is blank._
 
 **Enabling Excel macros. How do you do that?**
 
-## _Windows OS_
+## Windows OS
 
 ### Step 1: Enabling macros
 
@@ -58,7 +58,7 @@ In order to display in a text box point-by-point information for a data series i
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0005-01.png)
 
-_Step 2: Copy the VBA code for chart macro_
+#### Step 2: Copy the VBA code for chart macro
 
 The charts the NLP Suite writes already carry this macro. Only if Chart 1’s code window is empty do you need to copy the VBA code. So, at the top, click on the tab **Developer** and then **View Code**
 
@@ -72,7 +72,7 @@ And here is what you see.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0007-00.png)
 
-## _Mac OS: Enabling Excel macros_
+## Mac OS: Enabling Excel macros
 
 ### Step 1: Enabling macros
 
@@ -90,15 +90,15 @@ And here is what you see.
 
 7. Click the check mark for ‘Developer’ under “Main Tabs”
 
-8. Return to your excel sheet and click on the developer tab on the top toolbar, then click on “visual basic” in the leftmost part of the toolbar.
+8. Return to your Excel sheet and click on the developer tab on the top toolbar, then click on “visual basic” in the leftmost part of the toolbar.
 
 9. Double click on “chart1” on the left hand side. The charts the NLP Suite writes already carry the macro; the code window is empty only if your chart is not working properly.
 
 10. Only if the code window is empty, paste in the VBA code below.
 
-11. SAVE the excel sheet.
+11. SAVE the Excel sheet.
 
-12. Close the excel sheet and reopen. Your chart should now be visible.
+12. Close the Excel sheet and reopen. Your chart should now be visible.
 
 The same steps, with screenshots:
 
@@ -118,7 +118,7 @@ The same steps, with screenshots:
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0009-03.png)
 
-_Step 2: Copy the VBA code for chart macro_
+#### Step 2: Copy the VBA code for chart macro
 
 The charts the NLP Suite writes already carry this macro. Only if chart1’s code window is empty, double click on chart1 on the left side and paste the following code into it. NO SPACES BETWEEN LINES.
 
@@ -225,7 +225,7 @@ End Sub
 
 ## FAQ
 
-**_My Excel chart is empty: Why?_**
+### My Excel chart is empty: Why?
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0013-00.png)
 
@@ -235,7 +235,7 @@ Two reasons.
 
 2. **Even after enabling the macros, when Excel opens on a chart, you need to hover the mouse over the chart area to display the content properly.**
 
-**_My Excel chart has no title: Why?_**
+#### My Excel chart has no title: Why?
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0014-00.png)
 

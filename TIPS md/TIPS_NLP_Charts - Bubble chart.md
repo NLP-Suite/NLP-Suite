@@ -16,13 +16,13 @@ Use a bubble chart when you want to compare items on two measures and, at the sa
 
 The bubble chart is available in the **Data visualization** GUI (on the **Numeric** tab, select **Bubble chart** from the Visualization options dropdown). It reads a csv file and expects:
 
-- **X-axis** — a csv field you select for the horizontal position.
+- **X-axis**: a csv field you select for the horizontal position.
 
-- **Y-axis** — the csv field you select in “csv file field for visualization (Y-axis)” for the vertical position.
+- **Y-axis**: the csv field you select in “csv file field for visualization (Y-axis)” for the vertical position.
 
-- **Bubble size** — the frequency of each value (how many times it occurs); larger counts make larger bubbles.
+- **Bubble size**: the frequency of each value (how many times it occurs); larger counts make larger bubbles.
 
-- **Color (optional)** — tick **Color** and enter an RGB value (e.g. 135, 207, 236) to set the bubble color.
+- **Color (optional)**: tick **Color** and enter an RGB value (e.g. 135, 207, 236) to set the bubble color.
 
 **INPUT:** a csv file containing the fields you want on the two axes.
 
@@ -44,18 +44,18 @@ _The same chart with a single user-chosen bubble color (RGB 135, 207, 236)._
 
 ## How to read it
 
-- **Position (x, y)** — the two measures you chose.
+- **Position (x, y)**: the two measures you chose.
 
-- **Size** — frequency: a bigger bubble means a more frequent value.
+- **Size** is frequency: a bigger bubble means a more frequent value.
 
-- **Color** — the single color you set, or the automatic color-coding by Y value.
+- **Color**: the single color you set, or the automatic color-coding by Y value.
 
 Look for bubbles that are unusually large (very frequent) or that sit far from the crowd (outliers on your two measures).
 
 ## Tip
 
-Because bubble size encodes frequency, a bubble chart is most useful when values repeat — word counts, category counts, and the like. If every row is unique (frequency 1), all bubbles are the same size and a plain scatter plot is clearer.
+Because bubble size encodes frequency, a bubble chart is most useful when values repeat: word counts, category counts, and the like. If every row is unique (frequency 1), all bubbles are the same size and a plain scatter plot is clearer.
 
-## Further readings — more TIPS files
+## Further readings: more TIPS files
 
 [Sankey charts](<TIPS_NLP_Charts - Sankey chart.pdf>)  ·  [Treemaps](<TIPS_NLP_Charts - Treemap chart.pdf>)  ·  [Statistical measures: centrality, spread and shape](<TIPS_NLP_Statistical measures.pdf>)

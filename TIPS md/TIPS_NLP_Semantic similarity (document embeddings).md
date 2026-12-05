@@ -36,7 +36,7 @@ Given a corpus (a directory of at least two .txt files), it produces:
 
 Word embeddings (BERT) / Word2Vec — vectors for words, not documents. WordNet/VerbNet/FrameNet aggregation & WSD — map words to lexical categories/senses from a dictionary; here nothing is mapped to a dictionary — similarity comes straight from the neural embedding.
 
-Topic modelling (LDA) — discovers topics as word distributions; this instead measures document-to-document distance directly and clusters on it.
+Topic modelling (LDA): discovers topics as word distributions; this instead measures document-to-document distance directly and clusters on it.
 
 # How to run it in NLP Suite
 

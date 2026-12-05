@@ -20,7 +20,7 @@ Take the following example from Gupta (2020):
 
 ![](media/TIPS_NLP_BERT_word_embeddings/0002-00.png)
 
-<mark>“The word</mark> _<mark>bank</mark>_ <mark>is being used in two different contexts — a) financial entity b) land along the river (geography). Word2Vec will generate the same single vector for the word</mark> _<mark>bank</mark>_ <mark>for both the sentences.</mark> <mark>Whereas BERT will generate two different vectors for the word</mark> _<mark>bank</mark>_ <mark>being used in two different contexts. One vector will be similar to words like money, cash etc. The other vector would be similar to vectors like beach, coast etc.”</mark>
+<mark>“The word</mark> _<mark>bank</mark>_ <mark>is being used in two different contexts: a) financial entity b) land along the river (geography). Word2Vec will generate the same single vector for the word</mark> _<mark>bank</mark>_ <mark>for both the sentences.</mark> <mark>Whereas BERT will generate two different vectors for the word</mark> _<mark>bank</mark>_ <mark>being used in two different contexts. One vector will be similar to words like money, cash etc. The other vector would be similar to vectors like beach, coast etc.”</mark>
 
 ## How the NLP Suite computes them
 
@@ -62,7 +62,7 @@ And you can repeat the same operation on the new chart to zoom in further. You c
 
 In the closer zoom, _work_, _job_ and _career_ sit together.
 
-**_How do I get back to the original chart?_**
+#### How do I get back to the original chart?
 
 Click your browser’s Reload button to reload the page and display the original chart (or double-click the chart area).
 

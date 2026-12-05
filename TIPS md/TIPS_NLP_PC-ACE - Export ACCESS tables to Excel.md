@@ -28,7 +28,7 @@ The _userlog_ database is composed of 2 tables.
 
 ## Exporting the tables: How to do it?
 
-## _Data database_
+## Data database
 
 Click on data.mdb database to open it.
 
@@ -52,7 +52,7 @@ If you open the Excel file for the data:Complex table it will look something lik
 
 **You will need to export to Excel all 18 data tables and 6 setup tables. Of the 4 utility tables you will need to export the utility:Security table.** Save all the exported files in one folder, keeping the names Access proposes (data:Complex becomes data_Complex.xlsx), and select that folder as the INPUT directory in the NLP Suite’s PC-ACE data analysis GUI.
 
-## _Userlog database_
+## Userlog database
 
 To open the _Userlog_ database, repeat the same operations as for the data database. The Userlog database password is **pcaceuserlogbackend**.
 

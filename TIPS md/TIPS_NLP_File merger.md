@@ -16,11 +16,11 @@ A directory that contains the set of United States’ presidents’ inaugural sp
 
 ![](media/TIPS_NLP_File_merger/0002-00.png)
 
-**_Mac_**
+## Mac
 
 Type: `cat *.txt >> merged_files.txt`
 
-**_Windows_**
+### Windows
 
 Type: `type *.txt >> merged_files.txt`
 
@@ -73,7 +73,7 @@ Root directory processed C:\Users\Myself\Sample text.
 
 The answer to that question depends upon the NLP tools you are planning to use to analyze your corpus.
 
-1. Some NLP algorithms require in input a set of files, rather than an individual file. Such are Gensim or Mallet topic modelling tools, the NGrams_CoOccurrences tool, or the Shape of Stories tool. **Merging a set of files into a single file will not do you any good if you are planning to use one of these algorithms.** But most tools in the NLP Suite can process indifferently a single file or a set of files.
+1. Some NLP algorithms require in input a set of files, rather than an individual file. Such are Gensim or MALLET topic modelling tools, the NGrams_CoOccurrences tool, or the Shape of Stories tool. **Merging a set of files into a single file will not do you any good if you are planning to use one of these algorithms.** But most tools in the NLP Suite can process indifferently a single file or a set of files.
 
 2. Some NLP tools when processing a set of files in an input directory produce a single output file with clearly marked document ID and document names for each document. Such are, for instance, the Stanford CoreNLP parser or the Python wordcloud tool that will produce images for individual files and the merged file. **Again, no point merging files in these cases.**
 

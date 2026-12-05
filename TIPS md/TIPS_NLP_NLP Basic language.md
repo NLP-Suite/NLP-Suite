@@ -170,7 +170,7 @@ Good **freeware programs** for topic modeling are MALLET, Gensim and BERTopic, a
 
 **Topic modeling programs require software training.  But already trained models may also be available.**
 
-For more information, see the TIPS files Topic modeling, Topic modeling Mallet and Topic modeling Gensim.
+For more information, see the TIPS files Topic modeling, Topic modeling MALLET and Topic modeling Gensim.
 
 ## Machine learning and Neural network approaches
 

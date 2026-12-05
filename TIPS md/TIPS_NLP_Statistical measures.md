@@ -2,7 +2,7 @@
 title: "Statistical measures: centrality, spread and shape"
 ---
 
-# Brief Explanation of Statistical Descriptive Measures: _Centrality_, _Spread_, and _Shape_
+# Brief Explanation of Statistical Descriptive Measures: Centrality, Spread, and Shape
 
 # Centrality
 

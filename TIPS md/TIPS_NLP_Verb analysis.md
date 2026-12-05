@@ -14,7 +14,7 @@ Verbs are perhaps the most important words in sentences. Four different aspects 
 
 There is evidence of a differential use of nouns versus verbs and of verb tenses. Females use more verbs (especially auxiliary verbs), while men use more nouns, especially concrete nouns. Paradoxically, the analysis of auxiliary verbs shows that _older people_ use more future tense and less past tense the older they get (see Chung and Pennebaker 2007).
 
-## _Tense_
+## Tense
 
 Tense refers to a measure of **time:** past, present, and future, although not all actions fit precisely into those three categories.  Sometimes actions start in the past and continue into the present, and they may go on into the future (gerundive).
 
@@ -22,7 +22,7 @@ In the CoNLL table verb tenses are found in these POSTAG (Part of Speech Tags): 
 
 How does a text use verb tense? Is there a consistent use of time, i.e., does a text start in one time and stays in it or does it jump back and forth between tenses?
 
-## _Voice_
+## Voice
 
 A verb voice tells us whether the subject of a sentence is the actor (agent or sender) or is acted upon (patient or receiver). While agency (who does something) is _always_ present in a sentence constructed with an active verb, with passive verbs agency can be denied. For example, in the sentence “the police attacked the demonstrators” the syntactical subject and semantic role coincide (police); in the passive form of the sentence, “the demonstrators were attacked by the police”, subject (the demonstrators) and the semantic role of agent (the police) are different. In a passive voice, agency can be altogether omitted and still have a syntactically correct sentence (“the demonstrators were attacked”).
 
@@ -38,7 +38,7 @@ Together with nominalization (i.e., the turning of a verb into a noun, e.g., the
 
 See Franzosi et al. (2012).
 
-## _Modality_
+## Modality
 
 Modality refers to verbs expressing ability, possibility, permission and obligation. Examples of modal verbs in English are: can/could, may/might, must/need, will/would and shall/should/ought. Modality is about a speaker's or a writer's attitude towards the world. A speaker or writer can express certainty, possibility, willingness, obligation, necessity and ability by using modal words and expressions.
 
@@ -50,11 +50,11 @@ In the CoNLL table verb modality is found in the POSTAG (Part of Speech Tags) fi
 
 Each modal is counted in one class only. Can/May groups possibility, ability and permission, which only context can tell apart.
 
-## _Modality Values_
+## Modality Values
 
 Halliday (1985, pp. 358, 362) classified modals into three degrees of _value_: high, median and low. High-value modal verbs are “must”, “ought to”, and “have to;” median-value modal verbs are “will”, “shall”, and “should;” low-value modal verbs are “can”, “could”, “may”, and “might”. The verb analysis counts as high-value the modals (POSTAG MD) must, ought and need, plus have to and be to followed by a verb (“have to go”, “is to leave”); as median-value will, would, shall, should, ’ll and ’d; and as low-value can, could, may and might. Upper and lower case count the same (Must, must). The three sets of modality values are associated with different levels of probability of an action (certain, probable, possible), of usuality (always, usually, sometimes), obligation (required, supposed, allowed), and inclination (determined, keen, willing).
 
-## _Mood_
+## Mood
 
 Verbs have several moods:
 

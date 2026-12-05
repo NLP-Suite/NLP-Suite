@@ -4,7 +4,7 @@ title: "Maps: narrative and symbolic space"
 
 # Narrative / Symbolic Space Analyzer
 
-_Characters in non-geocodable space: the kitchen, the field, the threshold — and WHO is in each._
+_Characters in non-geocodable space (the kitchen, the field, the threshold) and WHO is in each._
 
 ## What is non-geocodable (symbolic) space?
 
@@ -29,13 +29,13 @@ Every place word is classified into one of these. The names are what you will se
 
 A place word the typology does not recognise is left unclassified and takes no part in the analyses.
 
-## _How a word is classified_
+## How a word is classified
 
 1. An exact lookup in lib/symbolic_space_typology.csv — a curated list you can edit.
 
 2. Failing that, a WordNet hypernym climb: the word’s ancestors are followed upwards, and if an anchor synset for a space type is on the path, that type is assigned. So “scullery” reaches domestic_interior without anybody listing it.
 
-**EDIT THE CSV to add your own domain’s words — jail, courthouse, porch, cotton field. It is a plain three-column file (term, category, source) and the tool reads it at every run.**
+**EDIT THE CSV to add your own domain’s words: jail, courthouse, porch, cotton field. It is a plain three-column file (term, category, source) and the tool reads it at every run.**
 
 ## The twelve social-actor types
 
@@ -86,7 +86,7 @@ actor_type says what kind of person somebody is. It does not say their gender, r
 
 - **Race, class:** there is no annotator. Code the list of DISTINCT actors once — a few hundred rows, not a few hundred thousand — and join it on the actor column.
 
-## _A note on DBpedia and YAGO_
+## A note on DBpedia and YAGO
 
 For named REAL people, a knowledge graph can supply an occupation or a class. Measured against realistic corpora, though, the coverage is narrow: famous figures resolve (Mussolini → Politician, Du Bois → Scientist), fictional characters resolve only as “FictionalCharacter”, and the local names that fill a historical newspaper corpus mostly do not resolve at all — and a common name can match the wrong entity entirely. Useful for a corpus of public figures; not a substitute for coding your own actors.
 

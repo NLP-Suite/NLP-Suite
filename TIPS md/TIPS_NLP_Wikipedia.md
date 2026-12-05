@@ -24,9 +24,9 @@ Wikipedia has no ontology, so annotating against Wikipedia asks a simpler questi
 
 Wikipedia has no ontology classes, so the **Ontology class** dropdown offers instead a choice of WHAT to annotate:
 
-- **Proper nouns only (people, places, organizations)** — the default. Single words and multi-word sequences alike, so Jim Cobb and The Atlanta Constitution are each treated as one name.
+- **Proper nouns only (people, places, organizations)**: the default. Single words and multi-word sequences alike, so Jim Cobb and The Atlanta Constitution are each treated as one name.
 
-- **All content words (also common nouns)** — nouns, adjectives and adverbs as well as names. Neither setting annotates verbs. In fact **none of the knowledge-graph annotators tags verbs**: DBpedia and YAGO exclude them too, along with determiners, prepositions, pronouns and auxiliaries.
+- **All content words (also common nouns)**: nouns, adjectives and adverbs as well as names. Neither setting annotates verbs. In fact **none of the knowledge-graph annotators tags verbs**: DBpedia and YAGO exclude them too, along with determiners, prepositions, pronouns and auxiliaries.
 
 ### Which to choose
 
@@ -34,7 +34,7 @@ The default exists because Wikipedia carries articles for common nouns as readil
 
 Choose **proper nouns only** for ENTITY linking: which name refers to which person, place or organization. This is what a knowledge graph is usually wanted for, and it is the setting to use when you intend to count or map the people and places a corpus names.
 
-Choose **all content words** when the question is about CONCEPTS rather than names — whether _lynching_, _mob_ or _due process_ themselves have an encyclopaedic presence, and which of a period’s vocabulary the encyclopaedia records. Expect many more links, and expect to read them critically: a common noun links to the general article, so _jail_ arrives at the article on _Prison_.
+Choose **all content words** when the question is about CONCEPTS rather than names: whether _lynching_, _mob_ or _due process_ themselves have an encyclopaedic presence, and which of a period’s vocabulary the encyclopaedia records. Expect many more links, and expect to read them critically: a common noun links to the general article, so _jail_ arrives at the article on _Prison_.
 
 The point worth keeping in view is that this is a _scholarly_ decision, not a technical one. Neither setting is more correct; they answer different questions, and the NLP Suite leaves the choice to you rather than making it on your behalf.
 
@@ -68,7 +68,7 @@ Coverage is uneven in exactly the way that matters for historical work: national
 
 As with every knowledge base, the annotation is a judgment made by software. Treat the output as a first pass to be inspected, not as a finished classification.
 
-### Further readings — more TIPS files
+### Further readings: more TIPS files
 
 [YAGO](<TIPS_NLP_YAGO.pdf>) · [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>) · [HTML annotators](<TIPS_NLP_Annotator.pdf>) · [W3C, OWL, RDF and SPARQL](<TIPS_NLP_W3C OWL RDF SPARQL.pdf>)
 

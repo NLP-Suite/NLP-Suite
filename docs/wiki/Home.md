@@ -6,7 +6,7 @@ The NLP Suite provides humanists and social scientists a wide range of computati
 
 ## Get Started
 
-**[Download and install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
+**Download [and install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
 
 Available for:
 - **Windows** 10/11 (64-bit)

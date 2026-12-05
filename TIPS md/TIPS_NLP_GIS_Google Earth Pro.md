@@ -26,25 +26,25 @@ And where do you get those numbers? Well, a Google search for Atlanta latitude w
 
 Easy! Not so easy if you have a hundred or a thousand names to geocode. Thankfully, there are computational tools that make that process easy for bulk location data.
 
-The geocoding NLP tool provides two different approaches to geocoding: Nominatim ([nominatim.org](https://nominatim.org/)) and Google (the Google geocoding API). Nominatim in turn relies on the gazetteer OpenStreetMap ([openstreetmap.org/about](https://www.openstreetmap.org/about)) a huge freeware database with the world’s locations and information about those locations).
+The geocoding NLP tool provides two different approaches to geocoding: [Nominatim](https://nominatim.org/) and Google (the Google geocoding API). Nominatim in turn relies on the gazetteer [OpenStreetMap](https://www.openstreetmap.org/about) a huge freeware database with the world’s locations and information about those locations).
 
 Both Nominatim and Google are global (i.e., they have data for all locations on earth). Nominatim is free; Google requires an API key.
 
-## _Geocoding with Nominatim_
+## Geocoding with Nominatim
 
 **Nominatim** is a global (i.e., it has data for all locations on earth), freeware tool. However, Nominatim is somewhat spotty in its ability to geocode. Its usage policy allows about one request per second, so the NLP Suite geocodes one location a second and a long list takes a while; locations already geocoded are saved and not looked up again.
 
-## _Geocoding with Google_
+## Geocoding with Google
 
 **Google** is a global (i.e., it has data for all locations on earth) tool. It requires an API key, and when you apply for the key you must enter billing information, although you are very unlikely to be charged for the number of locations a research project geocodes. Google may be a better option. [developers.google.com/…/get-api-key](https://developers.google.com/maps/documentation/embed/get-api-key)
 
 ## Displaying locations on a map: The second step
 
-## _KML: Keyhole Markup Language_
+## KML: Keyhole Markup Language
 
 Google Earth Pro creates a type of output file called KML (Keyhole Markup Language), an XML-based (Extensible Markup Language) format. KML was specifically created to display geographic data in an Earth browser such as Google Earth.
 
-## _Customizing your map: ICON, NAME, DESCRIPTION_
+## Customizing your map: ICON, NAME, DESCRIPTION
 
 The NLP Suite Google Earth Pro GUI has several widgets (NOTE: in the current release the ICON, group-icon, NAME and Color options are not used yet: every place is drawn as a red pushpin, and RUN lists the unused options you set and asks whether to go on; DESCRIPTION works) that allow the user to customize the way a map looks via the following GEP settings:
 
@@ -54,7 +54,7 @@ The NLP Suite Google Earth Pro GUI has several widgets (NOTE: in the current rel
 
 3. The **description** to be displayed when clicking on any icon.
 
-## _ICON_
+## ICON
 
 The _icon_ setting allows you to choose from a number of icons, which will mark the coordinates you are plotting on the map. The default icon is the red pushpin. There are 6 types of icons available: directions, paddles (teardrop), paddles (square), pushpins, shapes, and other icons. Clicking on one of the types will bring you to a list of all the icons available for that type, which you can then select. To see all of the icons, you can check this website: [kml4earth.appspot.com/icons.html](http://kml4earth.appspot.com/icons.html)
 
@@ -62,7 +62,7 @@ The _icon_ setting allows you to choose from a number of icons, which will mark 
 
 The figure above displays yellow pins for lynching events that occurred in Georgia, USA, between 1875 and 1935.
 
-## _Dynamic maps_
+## Dynamic maps
 
 Notice the bar on the top, left-hand side of the figure. If your data contains a time stamp, you can slide the time bar left-right to move back and forth in time. By 1935 (previous figure) lynching events had just about covered the entire map of Georgia. They were still relatively rare in 1889.
 
@@ -76,7 +76,7 @@ Even far more impressive the display of conflict and violent events in Rome duri
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0005-03.png)
 
-## _Different pins for different types of events_
+## Different pins for different types of events
 
 When the icon options are connected (they are not used yet in the current release), the NLP GUI will allow you to use different pins for different types of events (as found in the values of a field in the input csv file). Thus, you could use the following icons to map events for the rise of Italian fascism:
 
@@ -87,7 +87,7 @@ When the icon options are connected (they are not used yet in the current releas
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0006-02.png)
 
-## _Drawing paths_
+## Drawing paths
 
 OPTION NOT CURRENTLY AVAILABLE!
 
@@ -95,7 +95,7 @@ You can draw paths (lines that appear on the map linking points) between any two
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0007-00.png)
 
-## _NAME_
+## NAME
 
 The _name_ setting allows you to give labels to each point in the set of coordinates you are plotting, which will appear on the map.
 
@@ -105,7 +105,7 @@ If you only have a handful of pins on a map, it is convenient to have the locati
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0008-00.png)
 
-## _DESCRIPTION_
+## DESCRIPTION
 
 The _description_ setting allows you to format descriptions, which will appear in a balloon upon clicking a point on the map. You can choose what you want to display and whether or not to bold or italicize the text.
 

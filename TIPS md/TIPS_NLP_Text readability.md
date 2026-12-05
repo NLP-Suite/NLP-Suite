@@ -86,7 +86,7 @@ The script produces three types of output:
 
 3. A set of charts (Excel or Plotly, as selected in the GUI)
 
-## _Example of csv file results_
+## Example of csv file results
 
 | Sentence ID | Sentence | Flesch Reading Ease | Flesch-Kincaid | Fog | SMOG | Consensus |
 |---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ The script produces three types of output:
 
 The first sentences of Murphy - Miracles thicker than fog.txt, with some of the columns (the csv file also has the Automated Readability, Coleman-Liau, Linsear Write and Dale-Chall scores, the grade level, and the Document ID and Document).
 
-## _Example of txt file results_
+## Example of txt file results
 
 ```
 Syllable count 1029
@@ -118,7 +118,7 @@ Dale-Chall Readability Score 1.6
 
 Readability Consensus Level based upon all the above tests: 8th and 9th grade.
 
-## _Example of Excel charts_
+## Example of Excel charts
 
 The script produces three charts, in Excel or Plotly as selected in the GUI:
 

@@ -10,7 +10,7 @@ The NLP Suite itself parses and annotates with Stanford CoreNLP, Stanza or spaCy
 
 ### Topic modeling
 
-A good **freeware topic modeling** program for the English language is Mallet ([mallet.cs.umass.edu](http://mallet.cs.umass.edu/)), although it is no longer supported. Gensim is a good Python implementation of topic modeling ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)).
+A good **freeware topic modeling** program for the English language is [MALLET](http://mallet.cs.umass.edu/), although it is no longer supported. Gensim is a good Python implementation of topic modeling ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)).
 
 ### Lemmatizers
 
@@ -64,7 +64,12 @@ Klein, Dan and Christopher D. Manning. 2003. â€œAccurate Unlexicalized Parsing.â
 
 If Java stops with the error below, CoreNLP was given more memory than Java can use; see [Stanford CoreNLP: memory problems](<TIPS_NLP_Stanford CoreNLP memory issues.pdf>).
 
-![](media/TIPS_NLP_NLP_software_options/0003-05.png)
+```
+Invalid maximum heap size: -Xmx4g
+The specified size exceeds the maximum representable size.
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+```
 
 ## CoreNLP and its multiple NLP tools
 
@@ -160,7 +165,7 @@ Tausczik, Y.R., & Pennebaker, J.W. (2010). The psychological meaning of words: L
 
 ## SEANCE (Sentiment Analysis and Cognition Engine)
 
-SEANCE (Sentiment Analysis and Cognition Engine) is not part of the NLP Suite. You can download it at [kristopherkyle.com/seance.html](http://www.kristopherkyle.com/seance.html).
+SEANCE (Sentiment Analysis and Cognition Engine) is not part of the NLP Suite. You can download it at [kristopherkyle.com/seance.html](https://www.linguisticanalysistools.org/seance.html).
 
 From the SEANCE website:
 

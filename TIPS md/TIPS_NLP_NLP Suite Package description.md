@@ -8,7 +8,7 @@ title: "About the NLP Suite package"
 
 In an age of BIG DATA, the purpose of the suite is rather to provide humanists and social scientists a wide range of **computational tools for the analysis and visualization of smaller datasets**, the more typical datasets humanists and social scientists use (e.g., the works of one Nobel Prize winner, a handful of in-depth interviews, a few thousand newspaper articles).
 
-Furthermore, the NLP suite is designed for non-specialists, for scholars with **no knowledge or little knowledge of Natural Language Processing**.
+Furthermore, the NLP Suite is designed for non-specialists, for scholars with **no knowledge or little knowledge of Natural Language Processing**.
 
 # GNU license agreement
 
@@ -32,7 +32,7 @@ __main files: the GUIs_
 
 _main files are the only ones that you can run in command line independently of others; they will call both GUI and util files.
 
-The NLP suite provides a set of user-friendly GUIs (Graphical User Interface) scripts to make complex tasks available to non-specialists. Each GUI comes with a set of ?HELP buttons that provide minimal help for a specific line in the GUI, a ReadMe button for overall help on the tools available for the GUI, a set of pdf TIPS files for detailed help, and reminders for the novice. Some 170 (and growing) TIPS files accompany the NLP suite.
+The NLP Suite provides a set of user-friendly GUIs (Graphical User Interface) scripts to make complex tasks available to non-specialists. Each GUI comes with a set of ?HELP buttons that provide minimal help for a specific line in the GUI, a ReadMe button for overall help on the tools available for the GUI, a set of pdf TIPS files for detailed help, and reminders for the novice. Some 170 (and growing) TIPS files accompany the NLP Suite.
 
 __util files_
 
@@ -40,11 +40,11 @@ The _util files do all the computational heavy lifting behind each _main script.
 
 ### Filename suffixes and prefixes
 
-All scripts suffixed by main can be run independently of NLP_menu_main.py. Thus on command line you can type, for instance, python src/html_annotator_main.py and it will open the annotator GUI without the menu. Filename prefixes cluster together scripts used for the same purpose. Thus annotator identifies all files dealing with html annotation.
+All scripts suffixed by main can be run independently of NLP_menu_main.py. Thus on command line you can type, for instance, `python src/html_annotator_main.py` and it will open the annotator GUI without the menu. Filename prefixes cluster together scripts used for the same purpose. Thus annotator identifies all files dealing with html annotation.
 
 # What the NLP GUI can do: An overview
 
-When you start the NLP Suite (or type python src/NLP_menu_main.py in command line), this is what you see. A GUI (Graphical User Interface) that provides access to all tools available in the NLP Suite.
+When you start the NLP Suite (or type `python src/NLP_menu_main.py` in command line), this is what you see. A GUI (Graphical User Interface) that provides access to all tools available in the NLP Suite.
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0004-08.png)
 
@@ -80,9 +80,9 @@ And here is a typical reminder, the one you get the first time you run VADER sen
 
 You can run the tools in the NLP Suite via the menu (NLP_menu_main.py), or you can also run each separately, for as long as it is a _main type file. One of the core tools is parsers_annotators_main (Parsers & annotators). It runs the parser selected in the setup (Stanford CoreNLP, Stanza or spaCy), and many other tools rely on its output, the CoNLL table.
 
-The Stanford CoreNLP ([stanfordnlp.github.io/CoreNLP](https://stanfordnlp.github.io/CoreNLP/)) provides a wide range of open source, freeware natural language processing tools (originally in Java and more recently also in Python). The parser is at the core of their tools; it produces the CoNLL table used for many subsequent analyses.
+[The Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/) provides a wide range of open source, freeware natural language processing tools (originally in Java and more recently also in Python). The parser is at the core of their tools; it produces the CoNLL table used for many subsequent analyses.
 
-# How to run the NLP suite
+# How to run the NLP Suite
 
 There are two ways: the zip, which most users want, and the source code.
 
@@ -159,7 +159,7 @@ From source code, to run the Python and Java NLP tools you will also need to ins
 
 ## Install Python libraries (from source code only)
 
-There is an important file inside your NLP directory: requirements.txt (on the function of a requirements.txt file, see [Installing Python (Anaconda)](<TIPS_NLP_Python download install run.pdf>)). The file contains all the Python libraries used by the various scripts of the NLP suite. Run it, to install automatically all the libraries once and for all.
+There is an important file inside your NLP directory: requirements.txt (on the function of a requirements.txt file, see [Installing Python (Anaconda)](<TIPS_NLP_Python download install run.pdf>)). The file contains all the Python libraries used by the various scripts of the NLP Suite. Run it, to install automatically all the libraries once and for all.
 
 ```bash
 pip install -r requirements.txt
@@ -168,7 +168,7 @@ pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
 
 ## Download and install Stanford CoreNLP: A language parser and more
 
-Depending upon which tools you use you will also need to install various other **freeware** tools. One such fundamental tool is the suite of NLP tools by Stanford CoreNLP ([stanfordnlp.github.io/…/download.html](https://stanfordnlp.github.io/CoreNLP/download.html)). Read the TIPS file
+Depending upon which tools you use you will also need to install various other **freeware** tools. One such fundamental tool is the suite of NLP tools by [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/download.html). Read the TIPS file
 
 [Installing Stanford CoreNLP](<TIPS_NLP_Stanford CoreNLP download install run.pdf>)
 
@@ -192,7 +192,7 @@ hit return and the NLP Suite menu opens:
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/0028-06.png)
 
-This GUI (Graphical User Interface) will give you access to all NLP tools available in the NLP suite (see all sections below). You can run any of the scripts that have an embedded GUI directly, without accessing first the NLP GUI. Just type, for instance,
+This GUI (Graphical User Interface) will give you access to all NLP tools available in the NLP Suite (see all sections below). You can run any of the scripts that have an embedded GUI directly, without accessing first the NLP GUI. Just type, for instance,
 
 ```bash
 python src/parsers_annotators_main.py

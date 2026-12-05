@@ -24,7 +24,7 @@ This document describes each template, shows its syntax, and explains when to us
 
 ## Template Details
 
-### SQL standard — Standard SELECT query
+### SQL standard: Standard SELECT query
 
 The most basic and commonly used SQL query. Retrieves specific columns from a table, filters rows with a WHERE condition, and sorts the output. This is the starting point for most data exploration tasks.
 
@@ -45,7 +45,7 @@ SELECT [Field1], [Field2], [Field3]
 
 - Sort results alphabetically or numerically for review
 
-### SQL count — Frequency COUNT query
+### SQL count: Frequency COUNT query
 
 Counts how many times each unique value appears in a column. Essential for understanding the distribution of values in your data — which categories are most common, which are rare.
 
@@ -66,7 +66,7 @@ SELECT [field1], COUNT([field1]) AS FREQUENCY
 
 - Identify rare or potentially misspelled values (frequency = 1)
 
-### SQL duplicates — Find DUPLICATE records
+### SQL duplicates: Find DUPLICATE records
 
 Identifies records that share the same value in a key field. Useful for data quality checks — finding entries that may have been coded twice or values that should be unique but are not.
 
@@ -134,7 +134,7 @@ SELECT [Table1].[field1], [Table2].[field2]
 
 - Preserve all source records while optionally enriching with data from another table
 
-### SQL unmatched — Find UNMATCHED records
+### SQL unmatched: Find UNMATCHED records
 
 Finds records in Table1 that have no corresponding match in Table2. This is a LEFT JOIN with a NULL check — it returns only the orphaned rows. Essential for finding missing links in the data.
 
@@ -289,10 +289,10 @@ All template queries use [brackets] around placeholder names. When you position 
 
 The cross-complex query generator includes a WHERE filter row that lets you restrict results by simplex values. The filter has three parts:
 
-- Simplex — select which simplex attribute to filter on (e.g., Type of actor)
+- Simplex: select which simplex attribute to filter on (e.g., Type of actor)
 
-- Operator — choose LIKE (pattern match), = (exact match), != (exclude), or NOT LIKE
+- Operator: choose LIKE (pattern match), = (exact match), != (exclude), or NOT LIKE
 
-- Value — enter the filter value; for LIKE, use % as wildcard (e.g., %woman% matches any value containing ‘woman’)
+- Value: enter the filter value; for LIKE, use % as wildcard (e.g., %woman% matches any value containing ‘woman’)
 
 The WHERE filter is optional. When left empty, the generated query returns all instances without filtering.

@@ -22,11 +22,11 @@ Do try visualizing the parse tree with the option “Visualize sentence structur
 
 ![](media/TIPS_NLP_Sentence_length/0002-00.png)
 
-## _Text readability_
+## Text readability
 
 The Sentence/text readability (via textstat) option provides several measures of readability, in terms of how many years of formal education it takes to understand a text, starting from grade 1 (of the American education system).
 
-## _Unusual words_
+## Unusual words
 
 Unusual words (and not just because a word is misspelled) do not contribute to sentence complexity at the syntactical level but they do contribute to text readability at the semantic level. Run Vocabulary (via NLTK unusual words) in the Style analysis GUI to get a list of unusual words in your documents.
 

@@ -107,7 +107,7 @@ You can search the CoNLL table, finding, perhaps, all the adjectives used to cha
 
 ### Search documents for n-grams and co-occurrences
 
-The NLP Suite has an n-grams/co-occurrences viewer, similar to Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams/)) but applied to your own corpus, rather than Google books. The viewer can search for words or combinations of words (e.g., “love letter”) and plot them over time if filenames embed a date (e.g., The New York Times_12-01-1992).
+The NLP Suite has an n-grams/co-occurrences viewer, similar to [Google Ngram Viewer](https://books.google.com/ngrams/) but applied to your own corpus, rather than Google books. The viewer can search for words or combinations of words (e.g., “love letter”) and plot them over time if filenames embed a date (e.g., The New York Times_12-01-1992).
 
 ### Search with knowledge-graph tools: DBpedia, YAGO, WordNet
 

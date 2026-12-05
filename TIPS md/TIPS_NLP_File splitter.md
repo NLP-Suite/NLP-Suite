@@ -8,7 +8,7 @@ In the NLP Suite main menu, under GENERAL UTILITY, Pre-processing, select File s
 
 ![](media/TIPS_NLP_File_splitter/0001-05.png)
 
-When running from source code, you can also open the same GUI with python src/file_splitter_main.py. Once active, the file splitter GUI provides several options for splitting files.
+When running from source code, you can also open the same GUI with `python src/file_splitter_main.py`. Once active, the file splitter GUI provides several options for splitting files.
 
 ![](media/TIPS_NLP_File_splitter/0002-00.png)
 
@@ -50,7 +50,7 @@ You have the option to **lemmatize** the expression you entered (thus, the expre
 
 You also have the option to split a file by the **First occurrence** of the expression entered (which would always result in two txt output files) or of splitting the file at every occurrence of the expression entered (thus leading to multiple output txt files, one for each occurrence of the expression).
 
-THE SCRIPT CAN EITHER SEARCH IN A CONLL TABLE OR IN TEXT FILE.
+THE SCRIPT CAN EITHER SEARCH IN A CoNLL TABLE OR IN TEXT FILE.
 
 ### Split by string
 

@@ -30,15 +30,15 @@ DBpedia offers an online demo at [dbpedia-spotlight.org/demo](https://www.dbpedi
 
 The DBpedia Spotlight demo offers 2 parameters: **confidence** and **n-best candidates**. What are they?
 
-## _Confidence_
+## Confidence
 
 The slider widget allows you to choose a Confidence value between 0 and 1. Assigning the value 0 to this parameter means that DBpedia detects every possible mention of any word in the text, while the value 1 keeps only mentions for which DBpedia is sure of the correctness of the linked entity. To determine which mentions are retained, DBpedia Spotlight computes the difference between the score of the best candidate entity e1 and the second-best candidate entity e2 for the same mention m. If their scores are close, DBpedia Spotlight returns the annotation m → e1 only if the value assigned to the confidence parameter is low. Put simply, the bigger the confidence value, the greater the score difference must be in order to keep the best candidate. In practice, **the higher the Confidence value, the lower the probability that DBpedia will actually annotate your text. The recommended value is 0.5.**
 
-## _n-best candidates_
+## n-best candidates
 
 If an item in your text can be found in more than one ontology class (e.g., Berlin being both in Germany and other locations). When DBpedia annotates Berlin with the n-best candidates ticked, Berlin will be annotated with a down arrow. When you click on the arrow DBpedia will display all the ontology classes that it found for Berlin (or any other annotated expression).
 
-## _Spotlight is VERY spotty…_
+## Spotlight is VERY spotty…
 
 **Don’t be surprised if you run the DBpedia Spotlight demo and you get nothing in return even when using their demo text and selecting all annotations with confidence value 0 and n-best candidates ticked.** That is unfortunately a common problem with DBpedia regardless of the browser you use.
 
@@ -52,7 +52,7 @@ Clicking on any of the annotated entries, for example on WILLIAM FAULKNER, will 
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0004-05.png)
 
-## _Why isn’t ‘moon’ annotated?_
+## Why isn’t ‘moon’ annotated?
 
 In the last sentence of Faulkner’s _Dry September_ “The dark world seemed to lie stricken beneath the cold moon and the lidless stars.” ‘moon’ is not annotated, regardless of confidence level. That is the case even when I just enter the class ‘Planet’. Why?
 
@@ -64,7 +64,7 @@ In the last sentence of Faulkner’s _Dry September_ “The dark world seemed to
 
 **Notice how ‘Moon’ is capitalized in the DBpedia database under the Entity of Type planet. If you capitalize moon it will be annotated.**
 
-## _Forbidden/Permission denied: Why do I get this?_
+## Forbidden/Permission denied: Why do I get this?
 
 If your output file only contains the following message, don’t worry. The DBpedia server was having a bad moment. This happens to the best of us, including DBpedia. Don’t get discouraged. Simply repeat your query.
 
@@ -73,7 +73,7 @@ Forbidden
 You don't have permission to access this resource.
 ```
 
-## _Output filenames_
+## Output filenames
 
 You can recognize a file that has been annotated via DBpedia by a specific tag:
 

@@ -4,7 +4,7 @@ title: "Setting up INPUT and OUTPUT"
 
 # Setting up I/O configuration options
 
-The computational linguistic tools in the NLP-Suite by and large require txt files in **input** for analysis, whether a single file or a set of files in a directory (the _corpus_). Occasionally, a specific tool may expect a pdf file in input (e.g., the pdf converter tools) or csv files (e.g., the Excel charts tool or the GIS – Geographic Information System – tools). But unless otherwise specified, the typical file type in input is txt. In **output**, the typical file type produced by the NLP-Suite tools is csv, but could also be txt (e.g., pdf file converter or co-reference resolution tools), HTML (e.g., the various annotators), KML (e.g., the GIS tools that produce files to be displayed in Google Earth Pro or Google Maps).
+The computational linguistic tools in the NLP Suite by and large require txt files in **input** for analysis, whether a single file or a set of files in a directory (the _corpus_). Occasionally, a specific tool may expect a pdf file in input (e.g., the pdf converter tools) or csv files (e.g., the Excel charts tool or the GIS – Geographic Information System – tools). But unless otherwise specified, the typical file type in input is txt. In **output**, the typical file type produced by the NLP Suite tools is csv, but could also be txt (e.g., pdf file converter or co-reference resolution tools), HTML (e.g., the various annotators), KML (e.g., the GIS tools that produce files to be displayed in Google Earth Pro or Google Maps).
 
 ## The default I/O configuration
 
@@ -38,7 +38,7 @@ The two I/O options _Select INPUT TXT file_ and _Select INPUT files directory_ a
 
 Click on the _Select OUTPUT files directory_ button to select the directory where all the files produced by the NLP Suite tools (csv, txt, html, kml, jpg) will be saved.
 
-Values saved in the _NLP_default_IO_config.csv_ file will be used for all GUIs in the NLP-Suite, unless otherwise specified for a specific GUI.
+Values saved in the _NLP_default_IO_config.csv_ file will be used for all GUIs in the NLP Suite, unless otherwise specified for a specific GUI.
 
 Until a default I/O configuration has been saved, the RUN button of every tool is disabled, and you will not be able to run any algorithm.
 
@@ -48,7 +48,7 @@ As a data analyst, it is very likely that you will analyze a single corpus with 
 
 ### How do you set up a GUI-specific I/O configuration?
 
-When you run any NLP-Suite tool, e.g., Stanford CoreNLP, the GUI will display at the top the standard, default configuration (the dropdown menu is set to Default I/O configuration).
+When you run any NLP Suite tool, e.g., Stanford CoreNLP, the GUI will display at the top the standard, default configuration (the dropdown menu is set to Default I/O configuration).
 
 ![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0004-03.png)
 

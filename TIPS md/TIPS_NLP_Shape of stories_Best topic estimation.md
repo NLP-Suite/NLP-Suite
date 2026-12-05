@@ -42,13 +42,13 @@ Below is the graph showing, for each value of k (the number of clusters), the av
 
 ![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/empty_clusters.png)
 
-_Dispersion Coefficient Plot_
+#### Dispersion Coefficient Plot
 
 Below is the graph showing the dispersion coefficient for each value of k (the number of clusters). The _x axis_ is the value of k and the _y axis_ is the dispersion coefficient (0 to 1).
 
 ![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/dispersion.png)
 
-_CSV File_
+#### CSV File
 
 Below is a short part of the table displaying the results from the Best Topic Estimation script.
 

@@ -58,7 +58,7 @@ Do try visualizing the parse tree with the checkbox “Visualize sentence struct
 
 ![](media/TIPS_NLP_Sentence_complexity/0006-05.png)
 
-_Clausal analysis_
+#### Clausal analysis
 
 Sentence complexity fundamentally depends upon how a sentence is structured in clauses. Run Clause analysis in the CoNLL table analyzer to see how a text organizes its sentences.
 

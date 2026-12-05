@@ -20,7 +20,7 @@ Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main), also have geoco
 
 **Whichever option is chosen for geocoding (Nominatim, Google) the NLP Suite will carry out the geocoding automatically. But… other options are available. See below.**
 
-## _Nominatim_
+## Nominatim
 
 Nominatim is an open-source, freeware geocoding tool. Nominatim uses **OpenStreetMap** (OSM) data to find locations on Earth by name and address (geocoding).
 
@@ -52,7 +52,7 @@ Now, Athens is mapped in Georgia and Rome in New York State.
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0003-00.png)
 
-## _Country bias widget_
+## Country bias widget
 
 You obtain the same result with the same sentence without the country specification, the United States, but with the United States of America selected as the Country bias:
 
@@ -64,7 +64,7 @@ _When I visited Athens, I thought it was a beautiful city. But Rome was really i
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0003-06.png)
 
-## _Area widget_
+## Area widget
 
 What if the Rome you want to geocode and map is the one in Georgia? Let’s go back to the sentence:
 
@@ -80,7 +80,7 @@ Now, both Athens and Rome will be mapped in the state of Georgia, U.S. regardles
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0004-03.png)
 
-## _Restrict checkbox_
+## Restrict checkbox
 
 The Country bias and Area widgets tell Nominatim to use the selected Country bias and Area rectangle as _preferred_ locations.
 

@@ -8,7 +8,7 @@ title: "Text encoding"
 
 A character encoding is used in computation, data storage, and transmission of **textual data**.
 
-From Wikipedia ([en.wikipedia.org/wiki/Character\_encoding](https://en.wikipedia.org/wiki/Character_encoding)) we read:
+From [Wikipedia](https://en.wikipedia.org/wiki/Character_encoding) we read:
 
 Early character codes associated with the optical or electrical telegraph could only represent a subset of the characters used in written languages, sometimes restricted to upper case letters, numerals and some punctuation only. The low cost of digital representation of data in modern computer systems allows more elaborate character codes (such as Unicode) which represent most of the characters used in many written languages. Character encoding using internationally accepted standards permits worldwide interchange of text in electronic form.
 
@@ -16,7 +16,7 @@ Early character codes associated with the optical or electrical telegraph could 
 
 Most character encodings bear acronyms such as ISO/IEC 8859-1:1998.
 
-ISO, for International Organization for Standardization, “is an independent, non-governmental international organization with a membership of 164 national standards bodies” located in Geneva, Switzerland ([iso.org/about-us.html](https://www.iso.org/about-us.html)). It was founded in 1947 and promotes worldwide industrial and commercial standards.
+ISO, for International Organization for Standardization, “is an independent, non-governmental international organization with a membership of 164 national standards bodies” located in Geneva, [Switzerland](https://www.iso.org/about-us.html). It was founded in 1947 and promotes worldwide industrial and commercial standards.
 
 IEC, the International Electrotechnical Commission, is a nonprofit organization that develops and publishes standards concerning electrical technologies, of which a truly wide variety exists in today's modern world. Headquartered in Geneva, Switzerland, IEC standards reach over 150 countries. [iec.ch](https://www.iec.ch)
 
@@ -38,7 +38,7 @@ There are several different variations of the 8-bit ASCII table. The extended Wi
 
 ## utf-8 code (Unicode Transformation Format)
 
-From Wikipedia ([en.wikipedia.org/wiki/UTF-8](https://en.wikipedia.org/wiki/UTF-8)) we read:
+From [Wikipedia](https://en.wikipedia.org/wiki/UTF-8) we read:
 
 UTF-8 (8-bit Unicode Transformation Format) is a variable width character encoding capable of encoding all 1,112,064 valid character code points in Unicode using one to four one-byte (8-bit) code units. The encoding is defined by the Unicode Standard, and was originally designed by Ken Thompson and Rob Pike [in 1992/3]. The name is derived from Unicode (or Universal Coded Character Set) Transformation Format – 8-bit.
 

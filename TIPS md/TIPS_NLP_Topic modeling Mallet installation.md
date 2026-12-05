@@ -2,7 +2,7 @@
 title: "Installing MALLET"
 ---
 
-# Topic Modeling: Mallet Installation
+# Topic Modeling: MALLET Installation
 
 **From the zip (the NLP Suite downloaded for Windows or Mac), MALLET needs no Java of its own:** the NLP Suite comes with Java and runs MALLET with it. You only download MALLET, unpack it in a folder whose path has no blanks (see below), and select that folder in the menu's Setup for external software. The Java steps below are for running the NLP Suite from source code.
 
@@ -10,11 +10,11 @@ title: "Installing MALLET"
 
 The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
 
-## _JAVA installation (from source code only)_
+## JAVA installation (from source code only)
 
 From source code, you will also need to install the Java Development Kit.
 
-## _Environment variable_
+## Environment variable
 
 MALLET installation also requires modifying an environment variable (essentially, setting up a short-cut so that your computer always knows where to find the MALLET program).
 
@@ -30,7 +30,7 @@ Click on the first entry and click on NEW.
 
 ![](media/TIPS_NLP_Topic_modeling_Mallet_installation/0002-01.png)
 
-Enter MALLET_HOME under Variable name and the full Mallet installation directory path (e.g., C:\Installation_path\Mallet) under Variable value. Then click OK. And OK again in the previous form.
+Enter MALLET_HOME under Variable name and the full MALLET installation directory path (e.g., C:\Installation_path\Mallet) under Variable value. Then click OK. And OK again in the previous form.
 
 ![](media/TIPS_NLP_Topic_modeling_Mallet_installation/0002-03.png)
 
@@ -38,19 +38,19 @@ Enter MALLET_HOME under Variable name and the full Mallet installation directory
 
 ## Mac Instructions
 
-Comparing to Windows, the installation of MALLET on MacOS is similar yet easier.
+Comparing to Windows, the installation of MALLET on macOS is similar yet easier.
 
 The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
 
-## _JAVA installation (from source code only)_
+## JAVA installation (from source code only)
 
 From source code, you will also need to install the Java Development Kit.
 
 ## File path with blanks
 
-**Wherever you install Mallet, remember that Mallet will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause Mallet to fail. But not C:\Mallet_Installation\Mallet.**
+**Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause MALLET to fail. But not C:\Mallet_Installation\Mallet.**
 
-The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the Mallet subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause Mallet to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
+The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause MALLET to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
 
 ## References
 

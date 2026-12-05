@@ -30,7 +30,7 @@ Fix it by selecting an input directory that contains data files, or by selecting
 
 ## 2. Where the database is built and saved
 
-When you change the input directory, the GUI builds the SQLite database automatically — you do not need to press anything. The database is saved INSIDE the input directory (not the output directory), named after that folder:
+When you change the input directory, the GUI builds the SQLite database automatically: you do not need to press anything. The database is saved INSIDE the input directory (not the output directory), named after that folder:
 
 ```
 <input directory>\<input directory name>.sqlite
@@ -86,4 +86,4 @@ If a query fails, the GUI reports the SQLite error. The most frequent cause is a
 |Database seems out of date|Delete the .sqlite file in the input directory and re-select the folder to force a clean rebuild.|
 |Build takes a long time|Normal for a large set of tables. The title bar shows “Loading …” while it works; it is reused (not rebuilt) next time.|
 
-_NLP Suite — see the Read Me button and the ?HELP buttons in the GUI for line-by-line help._
+_NLP Suite: see the Read Me button and the ?HELP buttons in the GUI for line-by-line help._

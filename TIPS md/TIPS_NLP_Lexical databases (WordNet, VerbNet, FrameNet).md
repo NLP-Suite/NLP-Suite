@@ -4,7 +4,7 @@ title: "Lexical databases (WordNet, VerbNet, FrameNet)"
 
 # What is semantic aggregation?
 
-Semantic aggregation means grouping words into higher-level meaning categories — and the reverse, expanding a category into its member words. The NLP Suite’s Semantic Aggregation GUI does both, against three complementary lexical resources (WordNet and FrameNet describe themselves as lexical databases, VerbNet as a verb lexicon), chosen from the Knowledge base dropdown (WordNet, VerbNet, FrameNet, or \* = all applicable):
+Semantic aggregation means grouping words into higher-level meaning categories: and the reverse, expanding a category into its member words. The NLP Suite’s Semantic Aggregation GUI does both, against three complementary lexical resources (WordNet and FrameNet describe themselves as lexical databases, VerbNet as a verb lexicon), chosen from the Knowledge base dropdown (WordNet, VerbNet, FrameNet, or \* = all applicable):
 
 - Zoom OUT/UP (aggregate): given a list of words, find the categories they belong to (e.g., run, walk, flee → a ‘motion’ category).
 
@@ -59,7 +59,7 @@ In short: WordNet is genuinely, deeply hierarchical; VerbNet has a thin class→
 
 # Disambiguation: why the SRL route matters (Palmer / SemLink)
 
-A bare verb is polysemous — hang belongs to several VerbNet classes, and lynch may be missing from a class entirely. Looking up a lemma in isolation therefore gives noisy results (the GUI’s list-based VerbNet/FrameNet look-ups take the first / most basic class or frame and warn about this).
+A bare verb is polysemous: hang belongs to several VerbNet classes, and lynch may be missing from a class entirely. Looking up a lemma in isolation therefore gives noisy results (the GUI’s list-based VerbNet/FrameNet look-ups take the first / most basic class or frame and warn about this).
 
 The accurate path starts from a disambiguated predicate SENSE, obtained through Semantic Role Labeling (SRL; it runs only when the NLP Suite runs from source code, not in the downloaded zip). This is made possible by Martha Palmer’s work:
 
@@ -71,13 +71,13 @@ So once SRL tags a predicate with its PropBank sense, SemLink resolves the CORRE
 
 # Using the GUI
 
-- Knowledge base — choose WordNet, VerbNet, FrameNet, or \* (every applicable resource; VerbNet is skipped for NOUN).
+- Knowledge base: choose WordNet, VerbNet, FrameNet, or \* (every applicable resource; VerbNet is skipped for NOUN).
 
-- Lexical categories — NOUN or VERB. VerbNet is VERB-only; WordNet and FrameNet handle both.
+- Lexical categories: NOUN or VERB. VerbNet is VERB-only; WordNet and FrameNet handle both.
 
-## Zoom IN/DOWN — build a word list from a category
+## Zoom IN/DOWN: build a word list from a category
 
-Pick (or type) the category in the category field — for WordNet you can also pick from the top-synset dropdown:
+Pick (or type) the category in the category field. For WordNet you can also pick from the top-synset dropdown:
 
 - WordNet: a synset (e.g., person, or a lower-level ethnic group) → its hyponyms/meronyms.
 
@@ -85,7 +85,7 @@ Pick (or type) the category in the category field — for WordNet you can also p
 
 - FrameNet: a frame (Killing) or a word → the frame lexical units.
 
-## Zoom OUT/UP — aggregate a word list into categories
+## Zoom OUT/UP: aggregate a word list into categories
 
 Select the lemma csv:
 
@@ -101,11 +101,11 @@ Zoom IN/DOWN needs no corpus (just the category). Zoom OUT/UP (classify/aggregat
 
 # When to use which
 
-- WordNet — conceptual, hierarchical grouping of nouns or verbs (social actors from person; motion verbs).
+- WordNet: conceptual, hierarchical grouping of nouns or verbs (social actors from person; motion verbs).
 
-- VerbNet — verb classes grounded in syntactic behaviour (Levin); good for argument-structure / role analysis.
+- VerbNet: verb classes grounded in syntactic behaviour (Levin); good for argument-structure / role analysis.
 
-- FrameNet — situational frames and their roles; good for ‘what kind of event/scene’ analysis, and the only one with rich event-noun coverage.
+- FrameNet: situational frames and their roles; good for ‘what kind of event/scene’ analysis, and the only one with rich event-noun coverage.
 
 # References
 

@@ -38,7 +38,7 @@ The lib/namesGender subdirectory of the NLP Suite comes with four csv files (Cen
 
 For more name lists not explicitly used here (e.g., African American names), see [mbejda.github.io](http://mbejda.github.io/)
 
-## _US Census names_
+## US Census names
 
 The 1990 United States Census provided data on the distribution of first names in America, with statistics about the likelihood of a first name being male or female.
 
@@ -60,7 +60,7 @@ What do these values mean? Let’s unpack the information: the last name MOORE (
 
 For a methodological explanation of the US Census gender files, see [www2.census.gov/…/nam\_meth.txt](https://www2.census.gov/topics/genealogy/1990surnames/nam_meth.txt?#)
 
-## _US Social Security_
+## US Social Security
 
 The United States Social Security provides three different files with thousands of first names classified as F (Female), M (Male) and the frequency of occurrences of the name. The SS Readme file states: “Each file is sorted first on sex and then on number of occurrences in descending order. When there is a tie on the number of occurrences, names are listed in alphabetical order. This sorting makes it easy to determine a name’s rank. The first record for each sex has rank 1, the second record for each sex has rank 2, and so forth. To safeguard privacy, we restrict our list of names to those with at least 5 occurrences.”
 
@@ -72,11 +72,11 @@ In the SS database, names are classified by year (year of birth, yob) giving use
 
 The NLP Suite’s copy (lib/namesGender/SS_yearOfBirth.csv) covers the years of birth 1880 to 2021. To bring it up to date, download the latest files from the SSA and use “Generate new US Social Security files” in the gender annotator GUI.
 
-## _Carnegie Mellon_
+## Carnegie Mellon
 
-Mark Kantrowitz, at Carnegie Mellon, developed a list of first names by gender ([www-cgi.cs.cmu.edu/…/0.html](http://www-cgi.cs.cmu.edu/Groups/AI/util/areas/nlp/corpora/names/0.html)): 4987 female names and 2940 male names.
+Mark Kantrowitz, at Carnegie Mellon, developed a list of first names by gender ([www-cgi.cs.cmu.edu/…/0.html](https://www.cs.cmu.edu/Groups/AI/areas/nlp/corpora/names/0.html)): 4987 female names and 2940 male names.
 
-## _Proper noun first names_
+## Proper noun first names
 
 The algorithm runs the NER (named entity recognition) of the NLP package selected in the setup (Stanford CoreNLP, Stanza or spaCy) and looks up only the words it tags **PERSON**, where they occur. Within each person’s name, the first word found in the selected list is taken as the first name: “Mr. Steve Jones” gives Steve. That word is coloured red when the list gives it as female and blue when it gives it as male.
 
@@ -84,7 +84,7 @@ Words that are not tagged PERSON are never coloured, even when they are in a lis
 
 A name listed under both genders takes the gender with the larger frequency in the list (the Census percentages, the Social Security counts, the number of entries for Carnegie Mellon and NLTK). A name with equal frequency under both genders is not coloured.
 
-## _Personal pronouns_
+## Personal pronouns
 
 Personal pronouns (“he”, “she” and so on) are not coloured, even when NER tags them PERSON (Stanford CoreNLP does).
 

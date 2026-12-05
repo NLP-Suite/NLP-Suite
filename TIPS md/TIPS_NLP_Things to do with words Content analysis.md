@@ -48,7 +48,7 @@ Quantification may not necessarily be part of any formal definition of content a
 
 **Inter-coder reliability.** In content analysis issues of reliability (i.e., of the repeatability of measurement) are known as “inter-coder reliability.” The question is: would different coders, confronted with the same text, and using the same coding scheme, “tick off” the same coding categories? The answer to that question partly depends upon the design of the coding scheme and coding categories: the more abstract and theoretically defined the categories, the more likely it is that different coders will come up with different results. It is good practice to test the reliability of each coding category by having different coders code the same material.
 
-## _An Example_
+## An Example
 
 Content analysis can be applied to a variety of texts (e.g. newspaper editorials, speeches, documents, letters, ethnographic field notes, transcripts from in-depth interviews or FOCUS GROUPS) or images (e.g. advertisements, photographs). Below is a transcript of a focus group of young British-born Pakistani women who married men from Pakistan. The participants are: Nadia (N), Laila (L), Ayesha (A), and the Moderator (M: Maria Zubair, to whom I am grateful for the transcripts).
 

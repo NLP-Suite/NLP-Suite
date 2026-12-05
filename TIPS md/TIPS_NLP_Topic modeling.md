@@ -8,15 +8,15 @@ A topic-modeling tool takes a text corpus and looks for patterns in the use of w
 
 Topic models are computer programs that extract topics from texts. A **topic**, for these computer programs, is a list of words that occur in statistically meaningful ways. A **text** can be anything: a novel, a university mission statement, a newspaper editorial, an email, a blog post, a book chapter, a journal article, a diary entry. This text is unstructured, i.e., it does not contain any computer-readable annotations (tags) that tell the computer the semantic meaning of the words in the text.
 
-There are many different topic-modeling programs available; Mallet, written in Java, is one of the best known ones, albeit its development has now been abandoned by its developers, for a different approach. Gensim is a Python-based topic-modeling tool. BERTopic builds topics from BERT sentence embeddings rather than word counts; the NLP Suite offers all three (via BERTopic, via MALLET, via Gensim).
+There are many different topic-modeling programs available; MALLET, written in Java, is one of the best known ones, albeit its development has now been abandoned by its developers, for a different approach. Gensim is a Python-based topic-modeling tool. BERTopic builds topics from BERT sentence embeddings rather than word counts; the NLP Suite offers all three (via BERTopic, via MALLET, via Gensim).
 
 Topic Modeling and LDA are often cited together. But LDA is a special case of topic modeling created by David Blei et al. in 2002. Among the many topic modeling approaches, LDA is by far the most popular. The myriad variations of topic modeling have resulted in an alphabet soup of techniques and programs to implement them that might be confusing or overwhelming to the uninitiated; ignore them for now. They all work in much the same way. Both MALLET and Gensim use LDA.
 
-Mallet also uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
+MALLET also uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
 
 ## Your Corpus
 
-You want to put everything you wish to topic model into a single folder. This folder needs NOT be inside the Mallet directory (e.g., c:\mallet\mydata). But, wherever you put it, the full directory path of your corpus data should **NOT contain any blanks** or MALLET will fail; the NLP Suite checks your input and output paths and warns you if they contain a space.
+You want to put everything you wish to topic model into a single folder. This folder needs NOT be inside the MALLET directory (e.g., c:\mallet\mydata). But, wherever you put it, the full directory path of your corpus data should **NOT contain any blanks** or MALLET will fail; the NLP Suite checks your input and output paths and warns you if they contain a space.
 
 Your texts should be in **.txt format** (that is, you create them with Notepad, or in Word choose Save As → Plain Text).
 
@@ -48,7 +48,7 @@ The Stanford Topic Modeling Toolbox (TMT) ([nlp.stanford.edu/software/tmt/tmt-0.
 
 - Generate rich Excel-compatible outputs for tracking word usage across topics, time, and other groupings of data.
 
-**Like Mallet, “TMT was written during 2009-10 in what is now a very old version of Scala, using a linear algebra library that is also no longer developed or maintained.”**
+**Like MALLET, “TMT was written during 2009-10 in what is now a very old version of Scala, using a linear algebra library that is also no longer developed or maintained.”**
 
 ### Gensim
 
@@ -56,23 +56,23 @@ Gensim is a Python-based topic-modeling LDA algorithm ([machinelearningplus.com]
 
 ![](media/TIPS_NLP_Topic_modeling/ldavis.png)
 
-### Mallet
+### MALLET
 
-For an easy tutorial on Mallet, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan [programminghistorian.org](http://programminghistorian.org/lessons/topic-modeling-and-mallet) from which some of this documentation was taken.
+For an easy tutorial on MALLET, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan [programminghistorian.org](http://programminghistorian.org/lessons/topic-modeling-and-mallet) from which some of this documentation was taken.
 
-### Mallet Installation
+### MALLET Installation
 
 Download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
 
-**Wherever you install Mallet, remember that Mallet will bomb if the full installation file path contains blanks. Thus, `C:\Program files\Mallet` will cause Mallet to fail. But not `C:\Mallet_Installation\Mallet`.**
+**Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, `C:\Program files\Mallet` will cause MALLET to fail. But not `C:\Mallet_Installation\Mallet`.**
 
-**The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the Mallet subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, `C:\My Text Corpus\` will cause Mallet to fail. But not `C:\MyTextCorpus\` or `C:\My_Text_Corpus\`.**
+**The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, `C:\My Text Corpus\` will cause MALLET to fail. But not `C:\MyTextCorpus\` or `C:\My_Text_Corpus\`.**
 
 You do not need to set the MALLET_HOME environment variable or use the command line: the NLP Suite sets MALLET_HOME itself from the MALLET folder you selected in Setup.
 
-## Mallet Options
+## MALLET Options
 
-You can specify a number of different options in Mallet. The NLP Suite runs MALLET with its default options (plus stopword removal and a fixed random seed), except for the two you can set in the GUI: Number of topics (default 20) and Optimize topic intervals (on by default). To set other options, run MALLET from the command prompt.
+You can specify a number of different options in MALLET. The NLP Suite runs MALLET with its default options (plus stopword removal and a fixed random seed), except for the two you can set in the GUI: Number of topics (default 20) and Optimize topic intervals (on by default). To set other options, run MALLET from the command prompt.
 
 ### Number of Topics
 
@@ -86,7 +86,7 @@ In general, including `--optimize-interval` leads to better identification of to
 
 The hlda parameter may help you identify the “best” number of topics in your corpus.
 
-## What Mallet Output Looks Like
+## What MALLET Output Looks Like
 
 **MALLET’s sampler is random, but the NLP Suite starts it from a fixed seed, so the same corpus gives the same keyword lists on every run. Change the documents or the number of topics and the lists change.**
 

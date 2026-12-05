@@ -78,7 +78,7 @@ There are many options in the Layout. You can select one of the following option
 
 ![](media/TIPS_NLP_Gephi_network_graphs/0006-01.png)
 
-**_Example 1: Force Atlas_**
+#### Example 1: Force Atlas
 
 You can use the default settings provided and click the “Run” button. You also can adjust the options to improve your graph.
 
@@ -192,4 +192,4 @@ For your preference, you can also change the settings such as speed and display 
 
 ## References
 
-Gephi Github Page. [github.com/gephi/gephi/wiki](https://github.com/gephi/gephi/wiki)
+Gephi GitHub Page. [github.com/gephi/gephi/wiki](https://github.com/gephi/gephi/wiki)

@@ -40,7 +40,7 @@ A number of tools deal with file content rather than file name. Each tool has it
 
 These tools allow users to:
 
-## _Convert & check file content_
+## Convert & check file content
 
 [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>)
 
@@ -50,7 +50,7 @@ The **converter tools** convert docx, pdf (also scanned pdf, via OCR) and rtf fi
 
 _pdf to txt converter_. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files ([pypi.org/project/pdfminer.six](https://pypi.org/project/pdfminer.six/)). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
 
-_docx to txt converter_. The NLP Suite relies on the Python package Python-docx ([python-docx.readthedocs.io/en/latest](https://python-docx.readthedocs.io/en/latest/)) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
+_docx to txt converter_. The NLP Suite relies on the Python package [Python-docx](https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
 
 The **checker tools** (the Check Files dropdown) check txt files for **utf-8 encoding**, **end-of-line typesetting hyphenation**, **empty files**, **sentence length**, the **language** of a text, the **predicted encoding** (via chardet), **unusual words** (via NLTK), and **spelling** (via SpellChecker).
 

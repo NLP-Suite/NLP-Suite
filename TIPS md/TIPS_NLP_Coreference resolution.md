@@ -42,7 +42,7 @@ Would become:
 
 “**Bill Cato** attempted to assault **Mrs. Vickers**, but **Mrs. Vickers’s husband** stopped **Bill Cato**.”
 
-## _Two types of coreference: nominal & pronominal_
+## Two types of coreference: nominal & pronominal
 
 CoreNLP approaches implement both **pronominal** (i.e., pronouns referring to nouns, e.g., “Barack Obama came to Boston; _he_ said that…”) and **nominal** (i.e., nouns referring to other nouns, e.g., “Barack Obama came to Boston; _the President_ said that…”) coreference resolution. The algorithms do NOT resolve adverbial coreference (i.e., adverbs referring to nouns, e.g., “Barack Obama came to Boston; _there_ Obama said that…”).
 
@@ -50,7 +50,7 @@ The NLP Suite implementation of coreference filters out the nominal coreference 
 
 **Coreference resolution is still far from accurate, with perhaps 65% success.**
 
-## _Four types of pronouns_
+## Four types of pronouns
 
 Pronominal resolution resolves four types of pronouns for the four different cases: nominative, possessive, objective, and reflexive.
 
@@ -76,7 +76,7 @@ Due to the relatively low success rate of coreference resolution, the NLP Suite 
 
 ![](media/TIPS_NLP_Coreference_resolution/0003-11.png)
 
-_Blue and red: What do these colors mean?_
+### Blue and red: What do these colors mean?
 
 On the **left-hand side**,
 

@@ -27,7 +27,7 @@ About nominalization, Moretti and Pestre write (2015:89):
 
 > Opacity is hard to understand, so we will break it down into smaller units, beginning with its movement ‘away from concreteness’. In the passage from 2008, the terms action and cooperation belong to a class of words usually known as ‘nominalizations’, or ‘derived abstract nouns’; derived, in this case, from verbs: to ‘act’, to ‘cooperate’. In English, such terms are recognizable by their typical ending in -tion, -sion and -ment (implementation, extension, development . . . ); so, we extracted from the Reports all the words with such an ending and hand-checked the top 600 (to eliminate ‘station’, ‘cement’, and the like). … According to corpus linguistics, in academic prose the average frequency of nominalizations derived from verbs is 1.3 per cent. In the World Bank Reports, the frequency is near 3 per cent from the start, with a higher peak around 1950, and it keeps growing, slowly but steadily, plateauing at 4 per cent between 1980 and 2005, and dropping slightly thereafter.
 
-## _Nominalization, passive voice, and agency_
+## Nominalization, passive voice, and agency
 
 Together with verb passive voices nominalization can be taken as a sign of **denial of agency**. In an active sentence, syntactic subject and semantic role of agent overlap and the agent is marked (“the police charged the demonstrators”, the police is both subject and agent); in a passive voice (“the demonstrators were charged by the police”), the subject is now the demonstrators and the agent is unmarked. Furthermore, the agent can be omitted altogether in a passive sentence and still produce a grammatically correct sentence (“the demonstrators were charged”).
 

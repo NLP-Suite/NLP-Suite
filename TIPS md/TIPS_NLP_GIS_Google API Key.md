@@ -8,11 +8,11 @@ title: "Google API key"
 
 API (or Application Programming Interface) <mark>is a software intermediary that allows two applications to talk to each other. Each time you use an app like Facebook, send an instant message, or check the weather on your phone, you’re using an API.</mark>
 
-## _Google API_
+## Google API
 
 Google requires an API key to geocode with Google and to map with Google Maps. You do not need one to use the NLP Suite’s GIS tools: without a key, locations are geocoded with Nominatim and mapped with Python folium (pin map and heatmap, the default).
 
-## _How do you get a Google API key?_
+## How do you get a Google API key?
 
 This process involves rectifying the API settings, enabling the APIs, obtaining API keys, and adding billing information.
 
@@ -76,7 +76,7 @@ _Enabling APIs_ We need to enable the following APIs: Maps JavaScript API and Ge
 
 ![](media/TIPS_NLP_GIS_Google_API_Key/0006-03.png)
 
-## _Obtaining API keys_
+## Obtaining API keys
 
 In order to run the Google Maps feature in GIS_main GUI in NLP Suite, we need to have the API keys for both the Maps JavaScript API and the Geocoding API that we just enabled. Follow these steps to obtain these API keys.
 

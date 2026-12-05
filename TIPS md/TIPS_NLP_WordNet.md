@@ -42,7 +42,7 @@ In the NLP Suite main menu, select Semantic aggregation (WordNet, VerbNet, Frame
 
 ![](media/TIPS_NLP_WordNet/semantic_aggregation_gui.png)
 
-When running from source code, you can also open it with python src/semantic_aggregation_main.py.
+When running from source code, you can also open it with `python src/semantic_aggregation_main.py`.
 
 Once active, the WordNet GUI provides several options.
 

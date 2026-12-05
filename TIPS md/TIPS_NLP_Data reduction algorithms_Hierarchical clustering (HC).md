@@ -18,7 +18,7 @@ Images from Tim Bock, Displayr (see References).
 
 ## Output
 
-### _Dendrogram_
+### Dendrogram
 
 The first plot produced by the HC algorithm is the Dendrogram which shows hierarchies between clusters. It allows you to judge which clusters have strong links between themselves and which are far away in terms of sentiment analysis.
 
@@ -28,7 +28,7 @@ The first plot produced by the HC algorithm is the Dendrogram which shows hierar
 
 One issue with the dendrogram is that it is very hard to read when you have a large corpus.
 
-### _HC Clusters graphs_
+### HC Clusters graphs
 
 HC Clusters are displayed in the NLP Suite by line plots. Each Blue line represents a single text while the red line represents the general trend of the cluster.
 
@@ -36,13 +36,13 @@ HC Clusters are displayed in the NLP Suite by line plots. Each Blue line represe
 
 It is important to notice that the x-axis corresponds to the vector size set up by the user before running the algorithm and the y-axis is the sentiment score. One graph will be created for each cluster.
 
-### _HC Clusters Subplots_
+### HC Clusters Subplots
 
 The subplots generated let you have separated graphs for each text in your cluster. These subplots are ideal if you want to do closer reading onto a single text.
 
 ![](media/TIPS_NLP_Data_reduction_algorithms_Hierarchical_clustering_HC/hc_cluster_1_subplot.png)
 
-### _CSV_
+### CSV
 
 In addition to the 3 above graphs, you can use the csv file _Hierarchical Clustering Documents.csv_ (in the HC_cluster subfolder of your output directory) to find the content of each cluster.
 

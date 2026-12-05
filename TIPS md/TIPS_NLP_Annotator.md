@@ -28,7 +28,7 @@ Depending upon the ontology classes you choose to annotate (e.g., Thing, the top
 
 ![](media/TIPS_NLP_Annotator/0002-05.png)
 
-_HTML file: What does it look like in a text editor?_
+#### HTML file: What does it look like in a text editor?
 
 You can open an html file in a text editor to reveal the code behind it. Here is what it looks like:
 

@@ -8,7 +8,7 @@ The NLP Suite provides several corpus-level text analysis tools accessible from 
 
 ## TF-IDF (Term Frequency–Inverse Document Frequency)
 
-TF-IDF identifies the most **distinctive** words in each document — words that are frequent in one document but rare across the rest of the corpus. This makes it fundamentally different from simple word frequency counts, which are dominated by common words.
+TF-IDF identifies the most **distinctive** words in each document: words that are frequent in one document but rare across the rest of the corpus. This makes it fundamentally different from simple word frequency counts, which are dominated by common words.
 
 ### How it works
 
@@ -68,11 +68,11 @@ This tool computes the complete rank-frequency distribution of all words in the 
 
 - Three-panel chart (png):
 
-   - Top 50 words bar chart — the most frequent words.
+   - Top 50 words bar chart: the most frequent words.
 
-   - Log-log rank-frequency scatter — with Zipf’s ideal slope = −1 line for comparison. Natural language texts closely follow this line; deviations indicate unusual vocabulary distributions.
+   - Log-log rank-frequency scatter: with Zipf’s ideal slope = −1 line for comparison. Natural language texts closely follow this line; deviations indicate unusual vocabulary distributions.
 
-   - Cumulative coverage curve — how many unique words cover 50% and 90% of all tokens. Typical English text: about 100 words cover 50% of tokens; about 5000 words cover 90%.
+   - Cumulative coverage curve: how many unique words cover 50% and 90% of all tokens. Typical English text: about 100 words cover 50% of tokens; about 5000 words cover 90%.
 
 - Summary statistics (csv): total tokens, total types, hapax legomena count (words appearing exactly once), and the 50% / 90% coverage thresholds.
 

@@ -32,7 +32,7 @@ The shift-reduce constituency parser also has very large models. If you run with
 
 **So… if a parser blows up your memory, a better way to lessen memory use is to use a different parser.**
 
-**_The Java memory grabber_**
+#### The Java memory grabber
 
 **Java is the main culprit in gobbling up memory.** “Strings are internally memory-expensive in Java. Each token is represented as an Object, which stores various token attributes, such as token offsets, which are themselves represented as Objects.” **These Java tasks use up plenty of memory.**
 
@@ -56,13 +56,19 @@ Nevertheless, in general, very long sentences blow out processing time and memor
 
 ### Via command line
 
-Open command line and type:
+Open the Terminal and type:
 
-    system_profiler -detailLevel mini -xml > ~/Desktop/system_report_mini.spx
+```bash
+system_profiler SPHardwareDataType | grep "Memory:"
+```
 
-![](media/TIPS_NLP_Stanford_CoreNLP_memory_issues/0004-01.png)
+The answer is the memory installed:
 
-_Via About This Mac pane_
+```
+      Memory: 8 GB
+```
+
+#### Via About This Mac pane
 
 1. Click the Apple menu in the top left corner of the screen.
 
@@ -72,11 +78,17 @@ _Via About This Mac pane_
 
 ### Via command line
 
-In command line type:
+In the command prompt type:
 
-    systeminfo | findstr /C:"Total Physical Memory"
+```
+systeminfo | findstr /C:"Total Physical Memory"
+```
 
-![](media/TIPS_NLP_Stanford_CoreNLP_memory_issues/0005-06.png)
+The answer looks like this:
+
+```
+Total Physical Memory:     16,243 MB
+```
 
 16,243 MB is about 15.9 GB (16,243 ÷ 1,024), i.e., a computer sold as 16 GB.
 
@@ -86,9 +98,15 @@ Click on the Windows Start menu and type in System Information. A list of search
 
 You will see in a long list of items:
 
-![](media/TIPS_NLP_Stanford_CoreNLP_memory_issues/0006-02.png)
+| Item | Value |
+|---|---|
+| Installed Physical Memory (RAM) | 16.0 GB |
+| Total Physical Memory | 15.9 GB |
+| Available Physical Memory | 2.98 GB |
+| Total Virtual Memory | 19.2 GB |
+| Available Virtual Memory | 2.66 GB |
 
-# JAVA
+# Java
 
 **From the zip (the NLP Suite downloaded for Windows or Mac), skip this section: the NLP Suite comes with its own 64-bit Java runtime. What follows is for running from source code.**
 
@@ -114,7 +132,7 @@ You will see in a long list of items:
 
 and download the 64-bit version from [adoptium.net](https://adoptium.net)
 
-**_Display heap size settings_**
+## Display heap size settings
 
 Go to command line and type
 
@@ -126,7 +144,7 @@ Windows:
 
     java -XX:+PrintFlagsFinal -version | findstr HeapSize
 
-**_Setup Java heap size options_**
+### Setup Java heap size options
 
 In the NLP Suite you do not need to do this: set the maximum memory for Stanford CoreNLP with the Memory slider in the Parser & language setup GUI. For other Java programs:
 

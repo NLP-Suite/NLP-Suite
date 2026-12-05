@@ -92,4 +92,4 @@ The distribution of words in the Cartesian plane, negative-positive axes does no
 
 - Mikolov, Tomas, Kai Chen, Greg Corrado, Jeffrey Dean. 2013. _Efficient Estimation of Word Representations in Vector Space_. CoRR. abs/1301.3781
 
-- Gensim API Reference: Word2vec embeddings, [radimrehurek.com/…/word2vec.html](https://radimrehurek.com/gensim/models/word2vec.html)
+- Gensim API Reference: Word2Vec embeddings, [radimrehurek.com/…/word2vec.html](https://radimrehurek.com/gensim/models/word2vec.html)

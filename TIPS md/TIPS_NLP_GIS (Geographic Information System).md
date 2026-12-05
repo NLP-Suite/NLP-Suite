@@ -26,7 +26,7 @@ Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main) also have geocod
 
 Whichever option is chosen for geocoding (Nominatim or Google), the NLP Suite will carry out the geocoding automatically.
 
-## _Finding locations (via NER)_
+## Finding locations (via NER)
 
 Given a text, you will need to find all the locations mentioned in the text. The NLP Suite relies on the NER (Named Entity Recognition) annotator of the package selected in the setup (Stanford CoreNLP, Stanza or spaCy). This annotator will extract automatically from texts, continents, countries, cities, provinces/states, and more generic locations.
 
@@ -45,7 +45,7 @@ The first lines of the NER file for the five sample newspaper articles (Stanza):
 | New York | LOCATION | 64 | 2 | Sweetbitter |
 | Boston | LOCATION | 3 | 3 | The Fixer |
 
-## _Geocoding locations_
+## Geocoding locations
 
 Geocoding is the process of converting addresses (e.g., “Chicago, Illinois” or “1600 Amphitheatre Parkway, Mountain View, CA”) into geographic coordinates (like latitude 37.423021 and longitude -122.083739 for 1600 Amphitheatre Parkway, Mountain View, CA), which you can use to place markers on a map or position the map.
 
@@ -74,7 +74,7 @@ On geocoding, please read the following TIPS files.
 
 [Geocoding with Nominatim](<TIPS_NLP_GIS_Geocoding Nominatim.pdf>)
 
-## _Mapping locations_
+## Mapping locations
 
 The NLP Suite displays maps with Python folium (the default), Google Earth Pro or Google Maps, as pin maps (where each location is mapped with a specific pin) or heat maps, where most frequent locations are shown with different colors (from green, less frequent, to red, the “hottest”, most frequent locations). Heat maps are particularly useful to visualize instantly the “hottest” spots of a text.
 

@@ -2,7 +2,7 @@
 title: "Corpus checker (PC-ACE data)"
 ---
 
-_The PC-ACE data-reliability pipeline — an overview of all eight checks_
+_The PC-ACE data-reliability pipeline: an overview of all eight checks_
 
 ## 1. What this GUI is
 

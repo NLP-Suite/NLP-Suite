@@ -16,7 +16,7 @@ Thus, suppose you have downloaded WordNet. You now need to select the directory 
 
 ![](media/TIPS_NLP_Setup_external_software/0002-00.png)
 
-If, after installation, you move the WordNet directory, the NLP-Suite will give you the following warning, asking you to reselect the WordNet directory (or any of the external software for that matter).
+If, after installation, you move the WordNet directory, the NLP Suite will give you the following warning, asking you to reselect the WordNet directory (or any of the external software for that matter).
 
 ![](media/TIPS_NLP_Setup_external_software/0002-02.png)
 

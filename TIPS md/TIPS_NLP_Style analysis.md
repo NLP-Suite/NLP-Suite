@@ -26,7 +26,7 @@ Machine learning techniques, such as **neural network** or Support Vector Machin
 
 Algorithmic sophistication does not necessarily mean better results. At least for now, function words and standard character-based or word-based within-sentence N-grams approaches perform nearly equally well as more sophisticated approaches that come with the price tag of much greater computing resources (for example, having to solve problems of coreference resolution and dependency parsing or having to train machine learning algorithms) (see Sarawgi et al.’s candid admission, 2011: 82). In fact, function words and N-grams are the typical performance benchmarks of new algorithms.
 
-## _Function words & stop words (vs. content words)_
+## Function words & stop words (vs. content words)
 
 Kestemont (2014: 60), in a “position paper … on the use of function words in computational authorship attribution” recommends moving “away from a language’s low-frequency features to a language’s high-frequency features, which often tend to be function words” or N-grams. Pennebaker, who has championed the use of function words, writes: “In the English language there are fewer than 200 commonly used particles [function words], yet they account for over half of the words we use.” (Pennebaker et al. 2003: 570; Chung and Pennebaker 2007: 347) Function words are typically included in lists of “stop words.”
 
@@ -38,23 +38,23 @@ There isn’t an agreed-upon list of stop words, but many computational linguist
 
 Stylometry has been highly successful in the three main areas of its application: authorship attribution, verification, and profiling (Neal et al 2017:86:3).
 
-## _Authorship attribution_
+## Authorship attribution
 
 Authorship attribution has tackled a number of media-grabbing cases, followed by much controversy, among them, the authorship of _The Book of Mormon_ (whether Sidney Rigdon or Joseph Smith is the author) (e.g., Jockers et al. 2008), of _The Cuckoo’s Calling_ a detective novel published in 2013 (was Robert Galbraith the author or J.K. Rowling under the pseudonym of Robert Galbraith? (e.g., Juola 2015), not to mention the authorship of the Federalist Papers, the 84 papers published anonymously between 1787 and 1788 in support of the Constitution of the United States (who was/were the author(s) among Alexander Hamilton, John Jay, and James Madison? e.g., Kjell et al. 1994; Tweedie et al. 1996).
 
-## _Males/females: Do men and women use language differently?_
+## Males/females: Do men and women use language differently?
 
 Authorship profiling has been a most fruitful area of investigation for stylometry, tackling such questions as: what is the age, gender, or psychological state of the unknown author of a text? Can a computer algorithm produce valid answers? Empirical findings, by whatever algorithmic method, consistently show a differential use of language by men and women. Males and females differ in their use of pronouns, certain types of noun modifiers. **Females use more verbs (especially auxiliary verbs), while men use more nouns, especially concrete nouns**. Computer scientists use big data to confirm earlier research on gender language carried out by linguists and literary scholars working with corpus databases (e.g., Palander-Collin 1999) and by psychologists working with small ad-hoc sample data typically analyzed with content analysis (e.g., Colley and Todd, 2002, content analysis of emails about travel by 12 male and 15 female undergraduates or Janssen and Murachver 2004, sample of 37 female and 36 male).
 
-## _Argamon’s work_
+## Argamon’s work
 
 Argamon, working with different groups, has produced impressive evidence on gendered writing style using different types of big data: a large subset of the British National Corpus (BNC) covering a range of different genres (Koppel et al. 2002; Argamon et al. 2003a), a large database of electronic messages of newsgroups postings on different topics (Argamon et al. 2003b), tens of thousands of blogs (Schler et al. 2006; Argamon et al. 2007). The findings are very consistent across methods and data. **Male style** is characterized by a more frequent use of noun specifiers (determiners – a, the, that, these – numbers – one, two, more, some – modifiers, preposition _of_, and pronoun _its_), while **female style** uses more negations, pronouns – I, you, she, her, their, myself, yourself, herself – prepositions _for_ and _with_, and conjunction _and_, auxiliary verbs, and quotations, thus introducing other people’s voices. As for bloggers, “male and female bloggers blog about different thing and use different blogging styles.” (Schler et al. 2006) Male bloggers talk more about politics, technology, and business than female bloggers, who tend to discuss their personal lives, using a more personal writing style, home, religion, romance, fun. Regardless of gender, however, writing style grows increasingly “male” with age.
 
-## _Pennebaker’s work_
+## Pennebaker’s work
 
 Pennebaker’s work on function words confirms computer scientists’ findings on writing style associated with age and gender. “The ways people use function words reflects their linguistic style” (Chung and Pennebaker 2007: 347). Using a data archive of some 100,000 text files of different kinds of writing of some 80,000 people and for nearly 70 million words, Pennebaker shows that **males’ writing** contains higher rates of articles and nouns, particularly concrete nouns, while **females** use more verbs (especially auxiliary verbs) and first person singular pronouns (Chung and Pennebaker 2007: 353-354). **Age** also affects style, older people displaying greater cognitive complexity and, “interestingly,” using “more future tense and less past tense the older they get” (Chung and Pennebaker 2007: 354). But Pennebaker extends the analysis of function words beyond demographics, arguing that **function words “carry an array of psychological meanings”** (Chung and Pennebaker 2007: 355; See also Pennebaker and King 1999) and where “pronouns are among the most revealing” since they “may provide insight into people’s level of social integration as well as self-focus.” (Pennebaker et al. 2003: 570, 569) Depressed people use more “I” references than non-depressed people. “Too much attention to the self [through the use of “I”] is associated with highly negative emotional states such as depression,” as shown even by the writing of suicidal poets (Chung and Pennebaker 2007: 352, 351) Yarkoni (2012), on the basis of a small sample of 694 blogs and the LIWC software, also shows the high correlation between personality and language use, choice of words clearly associated to the Big Five factors of personality: neuroticism, extraversion, openness, agreeableness, and conscientiousness.
 
-## _NLP and good/bad novels: How do you know when/what is good?_
+## NLP and good/bad novels: How do you know when/what is good?
 
 Computer scientists have also tackled Chong’s question: “How do we know whether a novel is good or bad?” (Chong 2011: 64) with automatic algorithms that can pin down the linguistic markers of style of successful novels and poetry (Ashok et al. 2013; Jautze et al. 2013; Kao and Jurafsky 2012). Ashok et al. (2013: 1757) apply a variety of NLP techniques – PCFG parser, Phrasal and Clausal tags, POS tags, sentiment and lexical analysis, SVM, Support Vector Machine classifier – to 100 award-winning novels. They conclude: “prepositions, nouns, pronouns, determiners and adjectives are predictive of highly successful books whereas less successful books are characterized by higher percentage of verbs, adverbs, and foreign words.”
 
@@ -92,17 +92,17 @@ Reducing style to a handful of “junk” words or even to character N-grams is 
 
 The NLP Suite offers a wide range of computational measures of styles. The Style Analysis GUI conveniently brings them all together. The options in this GUI open more specialized GUIs where different arguments can be set for each option.
 
-## _Clausal analysis_
+## Clausal analysis
 
 You can run clause analysis from the CoNLL table analyzer GUI (Clause analysis). See also [Clause analysis](<TIPS_NLP_Clause analysis.pdf>)
 
-## _Function/junk words analysis_
+## Function/junk words analysis
 
 You can run function words analysis from the CoNLL table analyzer GUI (Function (junk/stop) words analysis).
 
 See also [Function words analysis](<TIPS_NLP_Function Words Analysis.pdf>)
 
-## _Noun & verb analysis_
+## Noun & verb analysis
 
 You can run noun and verb analysis from the CoNLL table analyzer GUI (Noun analysis, Verb analysis).
 
@@ -112,39 +112,39 @@ You can open the CoNLL table analyzer from the Style analysis GUI (“GUIs avail
 
 ![](media/TIPS_NLP_Style_analysis/0008-00.png)
 
-## _Visualize sentence structure (via dependency tree)_
+## Visualize sentence structure (via dependency tree)
 
 You can visualize each sentence’s dependency tree from the Sentence Analysis GUI.
 
 See also [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)
 
-## _Sentence complexity_
+## Sentence complexity
 
 You can compute sentence complexity from the Style analysis GUI (Complexity/readability analysis, Sentence complexity).
 
 See also [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)
 
-## _Text readability_
+## Text readability
 
 You can run the Python package textstat ([pypi.org/project/textstat](https://pypi.org/project/textstat/)) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
 
 See also [Text readability](<TIPS_NLP_Text readability.pdf>)
 
-## _N-grams (word & character)_
+## N-grams (word & character)
 
-You can compute n-grams from the N-grams & Co-Occurrences GUI (open it from the Style analysis GUI, “N-grams & Co-Occurrences (Open GUI)”). Its N-grams VIEWER, which works much like the Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams)), is hidden for now, until it works again; the Co-Occurrences VIEWER is available.
+You can compute n-grams from the N-grams & Co-Occurrences GUI (open it from the Style analysis GUI, “N-grams & Co-Occurrences (Open GUI)”). Its N-grams VIEWER, which works much like the [Google Ngram Viewer](https://books.google.com/ngrams), is hidden for now, until it works again; the Co-Occurrences VIEWER is available.
 
 See also [N-grams (words and characters)](<TIPS_NLP_Ngram (word & character).pdf>), [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>) and [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)
 
-## _Hapax legomena (once-occurring words)_
+## Hapax legomena (once-occurring words)
 
 Hapax legomena are the once occurring words (or collocations, combination of words, such as “coming out”). To obtain a list of these words, select “Vocabulary (via Hapax legomena, once-occurring words)” in the Style analysis GUI’s Vocabulary analysis menu.
 
-## _Vocabulary richness (word type/token ratio or Yule’s K)_
+## Vocabulary richness (word type/token ratio or Yule’s K)
 
 You can compute vocabulary richness from the Style analysis GUI (Vocabulary analysis, “Vocabulary richness (word type/token ratio or Yule’s K)”). See also [Vocabulary richness (Yule)](<TIPS_NLP_Yule - Measures of vocabulary richness.pdf>)
 
-## _Unusual words (via NLTK)_
+## Unusual words (via NLTK)
 
 You can run the NLTK algorithm for unusual words (or spelling checker) ([nltk.org/book/ch02.html](https://www.nltk.org/book/ch02.html)) from the Style analysis GUI (Vocabulary analysis, “Vocabulary (via NLTK unusual words)”). This will give you a csv list of unusual/misspelled words.
 
@@ -156,7 +156,7 @@ There are various reasons for words being listed as unusual. **Please, check the
 
 3. Finally, words may be capitalized differently in the NLTK corpus and your input corpus.
 
-## _Vowel words (words beginning with a vowel)_
+## Vowel words (words beginning with a vowel)
 
 You can list vowel words (i.e., words beginning with a vowel) from the Style analysis GUI (Vocabulary analysis, “Vowel words”).
 

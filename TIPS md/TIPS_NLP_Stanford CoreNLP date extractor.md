@@ -41,11 +41,11 @@ Thus, expressions such as Christmas or Christmas days are converted to XXXX-12-2
 
 There are several things you can do with normalized dates.
 
-## _Analyzing the subfiles separately with NLP tools_
+## Analyzing the subfiles separately with NLP tools
 
 If you split a text into subfiles by date (e.g., by hand, using the normalized dates as guides), you could analyze separately the different subfiles with any of the NLP tools to investigate, for instance, the appearance of different actors, actions, locations.
 
-## _Studying narrative strategies: story and plot_
+## Studying narrative strategies: story and plot
 
 When properly parsed, these normalized dates can be used to study a story in terms of the narrative difference between story and plot. And what are these?
 
@@ -63,7 +63,7 @@ In INPUT the routine expects a text file or a set of text files in a directory.
 
 ## Output
 
-## _csv file_
+## csv file
 
 In output the script produces a csv file containing all normalized temporal expressions, with the columns Date expression, Normalized date, tid, Date type, Sentence ID, Sentence, Document ID and Document.
 
@@ -79,7 +79,7 @@ In output the script produces a csv file containing all normalized temporal expr
 
 The first rows of the csv file for Murphy - Miracles thicker than fog.txt (the Document ID and Document columns are left out here).
 
-## _Excel charts_
+## Excel charts
 
 Unless No charts is selected in the charts dropdown at the bottom of the GUI (the default is Excel; Plotly is also offered), the script will also produce in output two different types of charts:
 

@@ -56,7 +56,7 @@ Using the GUI widgets you can select the csv file to use as annotation dictionar
 
 You can use the GUI option “Add annotations to a previously annotated HTML file using csv dictionary” to annotate a previously annotated html file, whether annotated via DBpedia or via dictionary. Using different dictionaries repeatedly using different colors each time on the same annotated file, you can achieve the same result as using the _Select csv field 1_ and _Select csv field 2_ widgets described above. The advantage of this option is that you can annotate a DBpedia annotated html file a second time around (or third, or fourth…) using dictionary values.
 
-## _What you cannot do…_
+## What you cannot do…
 
 1. You cannot use the _Select csv field 1_ and _Select csv field 2_ widgets on an html file.
 

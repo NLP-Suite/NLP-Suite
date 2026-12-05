@@ -42,7 +42,7 @@ The combination of QNA and PC-ACE allowed users to collect far richer, more reli
 
 Franzosi used PC-ACE on two different large-scale socio-historical projects: the rise of Italian fascism (1919-1922) (5 newspapers and over 50,000 semantic triplets) and lynchings in Georgia (1875-1930) (over 5,000 newspapers and 7,000 semantic triplets). In this chapter, as a way of illustration, we focus on the Georgia lynchings project.
 
-Unfortunately, PC-ACE is no longer supported and the domain name (www.pc-ace.com) has been lost. In recent years, Franzosi has shifted his focus on developing automatic, rather than computer-assisted, approaches to textual analysis based on Natural Language Processing (NLP) tools: the NLP Suite, an open-source, freeware Python package publicly available on GitHub ([github.com/NLP-Suite/NLP-Suite/wiki](https://github.com/NLP-Suite/NLP-Suite/wiki)).
+Unfortunately, PC-ACE is no longer supported and the domain name (www.pc-ace.com) has been lost. In recent years, Franzosi has shifted his focus on developing automatic, rather than computer-assisted, approaches to textual analysis based on Natural Language Processing (NLP) tools: the NLP Suite, an open-source, freeware Python package publicly available on [GitHub](https://github.com/NLP-Suite/NLP-Suite/wiki).
 
 The NLP Suite contains not just NLP tools (annotators, parsers, coreference resolution, sentiment analysis in BERT, spaCy, Stanford CoreNLP, Stanza), but a variety of data handling and data visualization tools (e.g., standard charts such as bar, line and pie charts, but also wordclouds, sunburst, treemap, colormap, and Sankey charts, network graphs, geographic maps in Google Earth Pro and Google Maps and Python folium maps).
 
@@ -134,7 +134,7 @@ Figure 14 – Wordcloud of semantic triplets (SVOs – Subject-Verb-Object) rela
 
 # Conclusions
 
-In this chapter, we have shown how to convert the tables of a PC-ACE Microsoft ACCESS database into Python Pandas files, extract the information, and analyze it with a variety of statistical and visualization tools available in the Python package NLP Suite, publicly available on GitHub ([github.com/NLP-Suite/NLP-Suite/wiki](https://github.com/NLP-Suite/NLP-Suite/wiki)). The question is: Why bother? There are two good reasons.
+In this chapter, we have shown how to convert the tables of a PC-ACE Microsoft ACCESS database into Python Pandas files, extract the information, and analyze it with a variety of statistical and visualization tools available in the Python package NLP Suite, publicly available on [GitHub](https://github.com/NLP-Suite/NLP-Suite/wiki). The question is: Why bother? There are two good reasons.
 
 First, PC-ACE is no longer available and supported. But you may have data stored in a PC-ACE database that you need to analyze. PC-ACE, unfortunately, has very limited data analysis and visualization options. To carry out more sophisticated analyses beyond frequency distributions, you need to be able to export your database tables so that you can analyze the data in a different environment.
 

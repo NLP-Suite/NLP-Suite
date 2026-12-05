@@ -8,7 +8,7 @@ _Sentiment and emotion arcs by character: how the emotional register around each
 
 ## What an emotion arc is
 
-An emotion arc traces the emotional register of a text against narrative position — the shape of the story, rather than its content. The idea is Kurt Vonnegut's: he argued in a rejected anthropology thesis that stories have simple shapes that can be drawn on graph paper (“Man in Hole”, “Boy Meets Girl”, “Cinderella”). Reagan et al. (2016) tested the claim computationally on 1,327 Project Gutenberg texts and found that emotional arcs are dominated by six basic shapes.
+An emotion arc traces the emotional register of a text against narrative position: the shape of the story, rather than its content. The idea is Kurt Vonnegut's: he argued in a rejected anthropology thesis that stories have simple shapes that can be drawn on graph paper (“Man in Hole”, “Boy Meets Girl”, “Cinderella”). Reagan et al. (2016) tested the claim computationally on 1,327 Project Gutenberg texts and found that emotional arcs are dominated by six basic shapes.
 
 The NLP Suite's Character Emotion Arcs takes that one step further, and asks the question a reader of a novel would ask: not “what shape is this story?” but “what shape is this story FOR THIS CHARACTER?” — whose fortunes rise, whose fall, who is surrounded by fear while someone else is surrounded by joy, and where the arcs cross.
 
@@ -18,13 +18,13 @@ Three steps, in this order:
 
 1. Stanza's named-entity recogniser reads the corpus sentence by sentence and picks out every PERSON it finds. A sentence naming two characters belongs to both of them; a sentence naming none is filed under \_NARRATOR/UNATTRIBUTED\_, so nothing is thrown away.
 
-2. Every sentence is scored on the eight NRC emotions with the NRCLex lexicon — anger, anticipation, disgust, fear, joy, sadness, surprise and trust. The eight scores are normalised to sum to 1, so what is plotted is the SHARE of a sentence's emotion words carried by each emotion, not a raw count.
+2. Every sentence is scored on the eight NRC emotions with the NRCLex lexicon: anger, anticipation, disgust, fear, joy, sadness, surprise and trust. The eight scores are normalised to sum to 1, so what is plotted is the SHARE of a sentence's emotion words carried by each emotion, not a raw count.
 
 3. Each character's sentences are put in narrative order and smoothed with a centred rolling mean (over 5 sentences, or one two-hundredth of the character's appearances when that is larger); a character with more than 400 appearances is instead drawn as the means of 120 equal-count stretches. That is what turns a scatter of sentence scores into a readable arc.
 
 **English only. The tool uses an English NER model and an English lexicon, and it says so and stops if the corpus language is set to anything else.**
 
-## How characters are identified — and merged
+## How characters are identified: and merged
 
 Names are normalised across the whole corpus. The first form of a name encountered becomes the canonical one, and any later name whose WORDS (titles such as Mr. or Professor aside) all appear in it, or that contains all of its words, is folded into it; a name that could belong to two characters already seen is left separate. So “Harry”, “Harry Potter” and “Mr. Potter” collapse sensibly — and so, less sensibly, do “Anna” and “Anna Maria”. Check the Character column of the output CSV before you trust a character's arc: it is the one place where you can see exactly who has been merged with whom.
 
@@ -55,7 +55,7 @@ The leading five, by number of sentences they are named in, among those named in
 
 ## Reading the charts
 
-- **The x axis is narrative position:** the character's sentences in order — the 1st, 2nd, 3rd sentence they are named in. It is NOT time, and it is not the sentence number in the text: a character absent for fifty pages leaves no gap on their own chart.
+- **The x axis is narrative position:** the character's sentences in order (the 1st, 2nd, 3rd sentence they are named in). It is NOT time, and it is not the sentence number in the text: a character absent for fifty pages leaves no gap on their own chart.
 
 - **The y axis is intensity:** the share of that sentence's emotion words carrying that emotion, smoothed (the chart's x-axis label says over how many sentences, or into how many stretches). Values sum to 1 across the eight emotions before smoothing, so a rise in one emotion is always a fall in others. Read the SHAPE, not the height.
 

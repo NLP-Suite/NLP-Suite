@@ -32,7 +32,7 @@ YAGO is annotated from the same GUI as DBpedia (Knowledge graphs: DBpedia, YAGO 
 
 - OUTPUT: annotated .html files, plus a .csv of the words matched to each class.
 
-# Further readings — more TIPS files
+# Further readings: more TIPS files
 
 - [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>) · [YAGO (schema.org) ontology classes](<TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf>) · [YAGO classes (reduced schema.org list)](<TIPS_NLP_Annotator YAGO (schema reduced).pdf>) · [W3C, OWL, RDF and SPARQL](<TIPS_NLP_W3C OWL RDF SPARQL.pdf>)
 

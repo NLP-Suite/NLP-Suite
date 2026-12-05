@@ -16,7 +16,7 @@ The system first splits each sentence into a set of entailed clauses. Each claus
 
 ## System requirements
 
-OpenIE requires Java 8+ to be installed, and generally requires around 50MB of memory in addition to the memory used by the part of speech tagger and dependency parser (and optional named entity recognizer). Stanford CoreNLP recommends running java with around 1gb of memory (2gb if using NER) to be safe (i.e., java -mx1g).
+OpenIE requires Java 8+ to be installed, and generally requires around 50MB of memory in addition to the memory used by the part of speech tagger and dependency parser (and optional named entity recognizer). Stanford CoreNLP recommends running Java with around 1gb of memory (2gb if using NER) to be safe (i.e., Java -mx1g).
 
 The downloaded NLP Suite brings its own Java. Only if you run the NLP Suite from source code do you need to download and install Java yourself; see [Installing Java](<TIPS_NLP_Java download install run.pdf>).
 

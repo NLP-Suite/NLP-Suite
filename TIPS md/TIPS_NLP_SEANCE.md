@@ -4,7 +4,7 @@ title: "SEANCE (sentiment and emotion)"
 
 # SEANCE: Sentiment Analysis Program (By Kristopher Kyle)
 
-**[kristopherkyle.com/seance.html](http://www.kristopherkyle.com/seance.html)**
+**[kristopherkyle.com/seance.html](https://www.linguisticanalysistools.org/seance.html)**
 
 # Taken from SEANCE 1.04 User Manual
 
@@ -95,7 +95,7 @@ For inclusion into a component, we set a conservative cut off for the eigenvalue
 |1|Negative adjectives|18|NRC negative adjectives, NRC disgust adjectives, NRC anger adjectives, GI negative adjectives, Lu Hui negative adjectives|
 |2|Social order|11|RC ethics verbs, GI need verbs, RC rectitude words|
 |3|Action|9|GI ought verbs, GI try verbs, GI travel verbs, GI descriptive action verbs|
-|4|Positive adjectives|9|Lu Hui positive adjectives, Vader positive, GI positive adjectives, Laswell positive affect adjectives|
+|4|Positive adjectives|9|Lu Hui positive adjectives, VADER positive, GI positive adjectives, Laswell positive affect adjectives|
 |5|Joy|8|NRC joy adjectives, NRC anticipation adjectives, NRC surprise adjectives|
 |6|Affect for friends and family|9|Lasswell affect nouns, Laswell participant affect, GI kin noun, GI affiliation nouns|
 |7|Fear and disgust|8|NRC disgust nouns, NRC negative nouns, NRC fear, NRC anger|

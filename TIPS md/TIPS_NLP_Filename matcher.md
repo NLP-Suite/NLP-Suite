@@ -22,7 +22,7 @@ You can also use a csv file that contains a list of filenames to be used for fin
 
 For a partial match without a csv list, untick **Exact match** (it then reads **Partial match (by number of embedded items)**), enter the **Separator character(s)** (e.g., _) and the **Number of items** (e.g., 2), and tick **Include first # items only**: Alexandria Gazette_04-16-1910_3_1 is then matched on Alexandria Gazette_04-16-1910.
 
-## _Creating the csv list_
+## Creating the csv list
 
 You can create the csv list with the File manager (in the NLP Suite menu, Data & files, File manager), ticking **List** and any filter you wish to apply. **To generate a csv file for partial matches, use the filter “By number of embedded items.”**
 

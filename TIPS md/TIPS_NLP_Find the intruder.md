@@ -4,11 +4,11 @@ title: "Find the intruder"
 
 # Find the Intruder
 
-## _The Problem_
+## The Problem
 
 The 1,300 newspaper articles on Georgia lynchings were manually entered into a database<sup>i</sup>, cross-referencing each of the 392 Georgia lynching events to the appropriate newspaper articles. A further 4,000 newspaper articles published across America were added to the database. Upon close inspection of the cross-references between newspaper articles and lynching events, several errors were discovered, with some newspaper articles “intruding” into the wrong story (i.e., lynching event). As different lists of errors were compiled, the question was raised: Is there a way to check automatically for cross-referencing errors? A way to obtain a list of newspaper articles that have nothing to do with the event to which they were cross-referenced as data sources for the event?
 
-## _The Computational Solution_
+## The Computational Solution
 
 **_Find the intruder_** (Corpus checker (PC-ACE data) GUI) – To understand that question, suppose that you have n documents in a cluster (e.g., a lynching event). You want to search through all n documents to see whether they talk about the same event on the basis of social actors and NER values for Location, Date, Person, Organization. The logic is similar to the summary checker (file_summary_checker_util.py), but contrary to the summary checker, the script does not check each document against a standard document (the “compilation”). Rather, to identify the intruder, the script checks each of the n documents in an event against each of all other n-1 documents in the event. And for each document it builds an index of relativity to be used comparatively with all the documents in the cluster. The relativity index is the cosine similarity between the counts of social actors and NER values in the current document and those in the other documents of the folder. Documents whose index falls below the ‘Relativity index threshold’ set in the GUI (default 0.2; the recommended range is below 0.4, since higher values flag too many documents) are signaled as not likely to belong to the cluster.
 

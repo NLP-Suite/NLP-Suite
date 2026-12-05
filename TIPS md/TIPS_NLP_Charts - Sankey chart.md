@@ -24,13 +24,13 @@ The Sankey chart is displayed as an html, interactive file. You can run your mou
 
 ![](media/TIPS_NLP_Charts_Sankey_chart/0004-00.png)
 
-_Question: Why don’t the lines highlight?_
+### Question: Why don’t the lines highlight?
 
 You click on “it” and none of the lines connecting “it” to other elements are highlighted. The reason is that the number of values for “it,” 17, is very small, compared to “we,” and the connecting lines are too thin to be visualized.
 
 ![](media/TIPS_NLP_Charts_Sankey_chart/0005-00.png)
 
-_Moving elements around in the chart area_
+#### Moving elements around in the chart area
 
 To better visualize relations between elements in the chart, when you hover over an element, e.g., “it,” you can grab it with the mouse and move it around in the chart area.
 
