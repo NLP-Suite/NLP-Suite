@@ -9,6 +9,7 @@ had several modes. The row now comes from the values themselves.
 import ast
 import math
 import os
+from typing import Any
 
 import _real_pandas
 import pytest
@@ -19,7 +20,7 @@ _SRC = os.path.join(os.path.dirname(__file__), "..", "src", "statistics_csv_util
 
 
 _tree = ast.parse(open(_SRC, encoding="utf-8").read())
-_ns = {"math": math}
+_ns: dict[str, Any] = {"math": math}
 exec(
     compile(
         ast.Module([n for n in _tree.body if getattr(n, "name", "") in ("_plain", "ungrouped_stats_row")], []),
@@ -37,6 +38,7 @@ def real_pd():
         pd, saved = _real_pandas.swap_in()
     except ImportError as exc:
         pytest.skip(f"real pandas not available: {exc}")
+        return
     yield pd
     _real_pandas.swap_out(saved)
 
