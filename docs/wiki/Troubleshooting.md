@@ -51,7 +51,7 @@ If you are running the NLP Suite from source code rather than the standalone bui
 ### Verify your environment
 
 ```bash
-# Check Python version (the NLP Suite is built and tested on 3.10)
+# Check Python version (the NLP Suite is built and tested on 3.11)
 python --version
 
 # Check that key packages are installed

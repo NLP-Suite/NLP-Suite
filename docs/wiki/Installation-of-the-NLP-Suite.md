@@ -140,7 +140,7 @@ git clone https://github.com/NLP-Suite/NLP-Suite.git
 cd NLP-Suite
 
 # Create a conda environment
-conda create -n NLP python=3.10 -y
+conda create -n NLP python=3.11 -y
 conda activate NLP
 
 # Install dependencies (the file pins the versions the NLP Suite needs)
