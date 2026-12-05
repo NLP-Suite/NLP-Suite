@@ -1,0 +1,64 @@
+"""#1837: the rows of *_ungroup_stats.csv.
+
+compute_csv_column_statistics_NoGroupBy built each row by printing a tuple of statistics and splitting the text
+on commas. Under NumPy 2 the scalars print as np.int64(5), so the cells read "np.int645", and mode() is a whole
+Series whose printout (index, values, Name, dtype) went into one cell, shifting the cells after it when a column
+had several modes. The row now comes from the values themselves.
+"""
+
+import ast
+import math
+import os
+
+import _real_pandas
+import pytest
+
+# conftest stubs statistics_csv_util, and loading the real one drags in scipy, which cannot be imported twice
+# beside the swapped numpy. The helpers need only math, so they are taken from the source and run on their own.
+_SRC = os.path.join(os.path.dirname(__file__), "..", "src", "statistics_csv_util.py")
+
+
+_tree = ast.parse(open(_SRC, encoding="utf-8").read())
+_ns = {"math": math}
+exec(
+    compile(
+        ast.Module([n for n in _tree.body if getattr(n, "name", "") in ("_plain", "ungrouped_stats_row")], []),
+        _SRC,
+        "exec",
+    ),
+    _ns,
+)
+ungrouped_stats_row = _ns["ungrouped_stats_row"]
+
+
+@pytest.fixture
+def real_pd():
+    try:
+        pd, saved = _real_pandas.swap_in()
+    except ImportError as exc:
+        pytest.skip(f"real pandas not available: {exc}")
+    yield pd
+    _real_pandas.swap_out(saved)
+
+
+def test_a_row_has_one_plain_number_per_statistic(real_pd):
+    s = real_pd.Series([1, 2, 2, 3, 7], name="Words")
+    row = ungrouped_stats_row(s, 3)
+    assert len(row) == 13
+    assert row[:5] == [3, 15, 3.0, 2, 2.0]  # documents, count (sum), mean, mode, median
+    assert row[6:8] == [1, 7]  # minimum, maximum
+    assert all(type(v) in (int, float, str) for v in row)
+    assert not any("np." in str(v) or "dtype" in str(v) for v in row)
+
+
+def test_several_modes_share_one_cell(real_pd):
+    s = real_pd.Series([1.5, 1.5, 4.0, 4.0, 9.0])
+    row = ungrouped_stats_row(s, 1)
+    assert len(row) == 13
+    assert row[3] == "1.5; 4.0"
+
+
+def test_too_few_values_for_skewness_give_empty_cells_not_nan_text(real_pd):
+    row = ungrouped_stats_row(real_pd.Series([5, 5]), 1)
+    assert len(row) == 13
+    assert row[8] == "" and row[9] == ""  # skewness, kurtosis need 3 and 4 values
