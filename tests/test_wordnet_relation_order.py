@@ -35,7 +35,7 @@ class _Syn:
         return self._name
 
     def lemmas(self):
-        return [types.SimpleNamespace(name=lambda n=self._name: n.split(".")[0])]
+        return [types.SimpleNamespace(name=lambda n=self._name: n.split(".")[0], count=lambda: 0)]
 
     def lexname(self):
         return "noun.Tops"
@@ -87,7 +87,7 @@ class TestSemanticAggregation:
     def test_zoom_down_lists_hyponyms_in_name_order_every_time(self):
         kids = [_Syn("zebra.n.01"), _Syn("ant.n.01"), _Syn("moth.n.01")]
         root = _Syn("animal.n.01", children=kids)
-        runs = _both_orders(lambda: [t for t, _ in self.sem._get_all_hyponyms(root)])
+        runs = _both_orders(lambda: [t for t, _, _ in self.sem._get_all_hyponyms(root)])
         assert runs[0] == runs[1] == ["animal", "ant", "moth", "zebra"]
 
     def test_zoom_up_to_anchors_takes_the_same_anchor_every_time(self):
