@@ -10,12 +10,13 @@ import datetime
 import glob
 import os
 import time
+from typing import Any
 
 _SRC = os.path.join(os.path.dirname(__file__), "..", "src", "GUI_util.py")
 
 # conftest stubs GUI_util (it opens a Tk window at import); the helper needs only glob, os and datetime
 _tree = ast.parse(open(_SRC, encoding="utf-8").read())
-_ns = {"glob": glob, "os": os, "datetime": datetime}
+_ns: dict[str, Any] = {"glob": glob, "os": os, "datetime": datetime}
 exec(
     compile(ast.Module([n for n in _tree.body if getattr(n, "name", "") == "config_after_setup"], []), _SRC, "exec"),
     _ns,
