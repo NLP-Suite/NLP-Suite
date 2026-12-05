@@ -370,7 +370,7 @@ for serial verbs (with the subtype `compound:svc`):
 ![](media/TIPS_NLP_Universal_dependencies/8-5.png)
 
 The `compound` relation (nor any subtype thereof) is not used to link an inherently reflexive verb with the reflexive morpheme, despite the
-similarity of this construction to particle verbs. The current UD guideline is to use an appropriate [subtype](https://universaldependencies.org/2015-08-23-uppsala/clitics.html) of the `expl` relation.
+similarity of this construction to particle verbs. The current UD guideline is to use an appropriate [subtype](https://universaldependencies.org/workgroups/2015-08-23-uppsala/clitics.html) of the `expl` relation.
 
 ## conj: conjunct
 
