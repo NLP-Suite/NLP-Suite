@@ -1,5 +1,5 @@
 ---
-title: "SQL Template Queries"
+title: "SQL template queries"
 ---
 
 The SQL GUI provides a set of template queries accessible from the Templates dropdown menu. Each template is a ready-made SQL pattern with placeholder fields in [brackets]. When you click inside a placeholder and select a table or field from the dropdown menus, the placeholder is replaced — and if the same placeholder appears multiple times (e.g., [field1] in a COUNT query), all occurrences are replaced at once.

@@ -1,5 +1,5 @@
 ---
-title: "Ngram Google Ngram Viewer"
+title: "Google Ngram Viewer"
 ---
 
 # Google Ngram Viewer
@@ -8,7 +8,7 @@ title: "Ngram Google Ngram Viewer"
 
 Google’s Ngram Viewer allows users to search the Google books database for word frequencies over a period of time. The books used are scanned in different languages from public libraries all over the world. Ngram Viewer therefore allows users to search word frequencies in any language over any period of time.
 
-See https://books.google.com/ngrams/info
+See [books.google.com/ngrams/info](https://books.google.com/ngrams/info)
 
 ## Culturomics
 
@@ -92,7 +92,7 @@ If you searched in Google Ngram Viewer the following three ngrams from 1950 to 2
 
 - Michel, Jean-Baptiste, Yuan Kui Shen, Aviva Presser Aiden, Adrian Veres, Matthew K. Gray, The Google Books Team, Joseph P. Pickett, Dale Hoiberg, Dan Clancy, Peter Norvig, Jon Orwant, Steven Pinker, Martin A. Nowak, and Erez Lieberman Aiden. 2011. “Quantitative Analysis of Culture Using Millions of Digitized Books.” _Science_, 14 January 2011, Vol. 331, pp. 176-182.
 
-- Michel, Jean-Baptiste and Erez Lieberman Aiden. 2011. “What we learned from 5 million books”. <https://www.ted.com/talks/what_we_learned_from_5_million_books?language=en>
+- Michel, Jean-Baptiste and Erez Lieberman Aiden. 2011. “What we learned from 5 million books”. [ted.com/…/what\_we\_learned\_from\_5\_million\_books](https://www.ted.com/talks/what_we_learned_from_5_million_books?language=en)
 
 - Letcher, David W. 2011. “Culturomics: A New Way to See Temporal Changes in the Prevalence of Words and Phrases.” _American Institute of Higher Education 6th International Conference Proceedings_. Vol. 4, No.1, pp. 228-236.
 

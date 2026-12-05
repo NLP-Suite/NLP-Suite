@@ -1,5 +1,5 @@
 ---
-title: "SVO extraction and visualization"
+title: "Subject-verb-object (SVO) extraction"
 ---
 
 # The 5 Ws of narrative: Who, What, Where, When, and Why

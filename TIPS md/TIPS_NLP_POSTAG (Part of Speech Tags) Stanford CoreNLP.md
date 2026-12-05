@@ -1,5 +1,5 @@
 ---
-title: "POSTAG (Part of Speech Tags) Stanford CoreNLP"
+title: "Part-of-speech tags (POSTAG)"
 ---
 
 ## Part of Speech Tags (POSTAG)
@@ -50,7 +50,7 @@ The most common part of speech (POS) tag schemes are those developed for the Pen
 |WP$|possessive wh-pronoun|whose|
 |WRB|wh-adverb|where, when|
 
-The official annotation guidelines, including full descriptions, are in Santorini, B. (1990), _Part-of-Speech Tagging Guidelines for the Penn Treebank Project_: <https://repository.upenn.edu/cis_reports/570/>. This includes confusing parts of speech, capitalization, and other conventions.
+The official annotation guidelines, including full descriptions, are in Santorini, B. (1990), _Part-of-Speech Tagging Guidelines for the Penn Treebank Project_: [repository.upenn.edu/cis\_reports/570](https://repository.upenn.edu/cis_reports/570/). This includes confusing parts of speech, capitalization, and other conventions.
 
 ### Brown Corpus POS Tags
 

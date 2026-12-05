@@ -1,5 +1,5 @@
 ---
-title: "Stanford CoreNLP CoNLL table"
+title: "The CoNLL table"
 ---
 
 # CoNLL Table

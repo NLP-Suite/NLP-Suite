@@ -1,5 +1,5 @@
 ---
-title: "PC-ACE - Export ACCESS tables to Excel"
+title: "PC-ACE: export Access tables to Excel"
 ---
 
 # Export PC-ACE ACCESS Tables to Excel

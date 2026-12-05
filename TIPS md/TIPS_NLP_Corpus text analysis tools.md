@@ -1,5 +1,5 @@
 ---
-title: "Corpus text analysis tools"
+title: "Corpus text analysis tools (TF-IDF and more)"
 ---
 
 ## Corpus Text Analysis Tools

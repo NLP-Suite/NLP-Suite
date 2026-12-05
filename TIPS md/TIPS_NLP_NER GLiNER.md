@@ -1,5 +1,5 @@
 ---
-title: "NER GLiNER"
+title: "Named entities with GLiNER"
 ---
 
 # NER with GLiNER

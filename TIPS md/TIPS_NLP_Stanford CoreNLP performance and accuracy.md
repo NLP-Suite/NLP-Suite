@@ -1,5 +1,5 @@
 ---
-title: "Stanford CoreNLP performance and accuracy"
+title: "Stanford CoreNLP: speed and accuracy"
 ---
 
 # Stanford CoreNLP Performance and Accuracy in Comparative Perspective

@@ -1,5 +1,5 @@
 ---
-title: "Annotator dictionary"
+title: "Dictionary annotator"
 ---
 
 # Annotation via Dictionary

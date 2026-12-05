@@ -1,5 +1,5 @@
 ---
-title: "NLP Suite General tools"
+title: "General utility tools"
 ---
 
 # NLP Suite General Tools

@@ -1,10 +1,10 @@
 ---
-title: "Setup external software"
+title: "Setting up external software"
 ---
 
 # Setup External Software Options
 
-Some tools in the NLP Suite rely on external software packages: Stanford CoreNLP, a parser and annotator (https://stanfordnlp.github.io/CoreNLP/; optional, since Stanza and spaCy come with the NLP Suite, but needed for a few options such as the CoreNLP gender annotator, quote extraction and normalized dates); Gephi, for network graphs (https://gephi.org); Google Earth Pro, for maps; MALLET, a topic modeling tool (http://mallet.cs.umass.edu/); WordNet, a lexical database for the English language (https://wordnet.princeton.edu/); and Java (JDK), which CoreNLP, Gephi and MALLET need. The downloaded NLP Suite brings its own Java, so Java is listed only when you run the NLP Suite from source code.
+Some tools in the NLP Suite rely on external software packages: Stanford CoreNLP, a parser and annotator ([stanfordnlp.github.io/CoreNLP](https://stanfordnlp.github.io/CoreNLP/); optional, since Stanza and spaCy come with the NLP Suite, but needed for a few options such as the CoreNLP gender annotator, quote extraction and normalized dates); Gephi, for network graphs ([gephi.org](https://gephi.org)); Google Earth Pro, for maps; MALLET, a topic modeling tool ([mallet.cs.umass.edu](http://mallet.cs.umass.edu/)); WordNet, a lexical database for the English language ([wordnet.princeton.edu](https://wordnet.princeton.edu/)); and Java (JDK), which CoreNLP, Gephi and MALLET need. The downloaded NLP Suite brings its own Java, so Java is listed only when you run the NLP Suite from source code.
 
 When using these tools, the NLP Suite needs to know where to find them on your computer. In the NLP Suite menu, the Setup panel’s ‘External software’ row has a ‘Set up’ button that opens the setup GUI where you save these locations.
 

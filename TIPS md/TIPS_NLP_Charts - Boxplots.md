@@ -1,5 +1,5 @@
 ---
-title: "Charts - Boxplots"
+title: "Box plots"
 ---
 
 # Boxplots

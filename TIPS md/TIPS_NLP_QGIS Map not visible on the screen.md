@@ -1,5 +1,5 @@
 ---
-title: "QGIS Map not visible on the screen"
+title: "QGIS: map not visible"
 ---
 
 # Why has the map disappeared from the screen?

@@ -1,5 +1,5 @@
 ---
-title: "File classifier (By date)"
+title: "File classifier: by date"
 ---
 
 # The file structure expected by the algorithm

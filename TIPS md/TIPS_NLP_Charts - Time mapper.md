@@ -1,5 +1,5 @@
 ---
-title: "Charts - Time mapper"
+title: "Time mapper"
 ---
 
 # Time mapper

@@ -1,5 +1,5 @@
 ---
-title: "HTML: Introductory Notes"
+title: "Google Earth Pro: HTML in descriptions"
 ---
 
 HTML (**H**yper**T**ext **M**arkup **L**anguage) is the standard markup language used to create webpages, user interfaces, and so on. It can be used to insert images, define text structure, etc. In the NLP Suite, you will most likely see it in the GIS tools, which use HTML to format the descriptions of places in Google Earth Pro.

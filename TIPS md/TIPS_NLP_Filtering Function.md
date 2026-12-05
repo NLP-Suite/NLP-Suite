@@ -1,5 +1,5 @@
 ---
-title: "Filtering Function"
+title: "Filtering a csv file"
 ---
 
 # Filtering Data

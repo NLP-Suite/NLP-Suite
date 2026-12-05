@@ -1,5 +1,5 @@
 ---
-title: "QGIS Frequency map (graduated color map choropleth)"
+title: "QGIS: choropleth maps"
 ---
 
 How can I construct a graduated color map (choropleth), a map where counties (or regions, or states) display different characteristics (e.g., type of event by different time period)?

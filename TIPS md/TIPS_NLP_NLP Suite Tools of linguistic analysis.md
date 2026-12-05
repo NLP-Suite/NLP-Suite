@@ -1,5 +1,5 @@
 ---
-title: "NLP Suite Tools of linguistic analysis"
+title: "Tools of linguistic analysis"
 ---
 
 # NLP Suite Tools of Linguistic Analysis

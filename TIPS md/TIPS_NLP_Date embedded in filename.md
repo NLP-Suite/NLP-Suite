@@ -1,5 +1,5 @@
 ---
-title: "Date Embedded in Filename"
+title: "Dates embedded in file names"
 ---
 
 # Dates and the NLP Suite
@@ -26,7 +26,7 @@ Figure 2 – Gephi dynamic network graph (as indicated by the Enable timeline wi
 
 Figure 3 – Google Earth Pro dynamic map (as indicated by the slider widget on the top left-hand side of the map)
 
-The NLP Suite Ngram VIEWER can build time plots for user-selected words similar to the Google Ngram Viewer (https://books.google.com/ngrams/) but applied to your specific corpus rather than Google books (see Figure 4 below). The Time mapper in the Data visualization GUI can use the embedded date to build dynamic time charts.
+The NLP Suite Ngram VIEWER can build time plots for user-selected words similar to the Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams/)) but applied to your specific corpus rather than Google books (see Figure 4 below). The Time mapper in the Data visualization GUI can use the embedded date to build dynamic time charts.
 
 ![](media/TIPS_NLP_Date_embedded_in_filename/0003-03.png)
 

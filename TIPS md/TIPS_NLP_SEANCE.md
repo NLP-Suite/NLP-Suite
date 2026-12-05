@@ -1,10 +1,10 @@
 ---
-title: "SEANCE"
+title: "SEANCE (sentiment and emotion)"
 ---
 
 # SEANCE: Sentiment Analysis Program (By Kristopher Kyle)
 
-**<http://www.kristopherkyle.com/seance.html>**
+**[kristopherkyle.com/seance.html](http://www.kristopherkyle.com/seance.html)**
 
 # Taken from SEANCE 1.04 User Manual
 
@@ -66,9 +66,9 @@ SEANCE contains a number of pre-developed word vectors developed to measure sent
 
 **General inquirer.** SEANCE includes the Harvard IV-4 dictionary lists used by The General Inquirer (GI; Stone et al., 1966). The GI lists are the oldest manually constructed lists still in widespread use and include 119 word lists organized into 17 semantic categories containing over 11,000 words. These categories include semantic dimensions, pleasure, overstatements, institutions, roles, social categories, references to places, references to objects, communication, motivation, cognition, pronouns, assent and negation, and verb and adjective types. The lists were developed for content analysis by social, political, and psychological scientists. Greater detail on the categories and available word lists is available at
 
-http://www.wjh.harvard.edu/~inquirer/homecat.htm.
+[wjh.harvard.edu/~inquirer/homecat.htm](http://www.wjh.harvard.edu/~inquirer/homecat.htm).
 
-**Lasswell.** SEANCE also includes the Lasswell dictionary lists (Lasswell & Namenwirth, 1969; Namenwirth & Weber, 1987), which are included in the GI. Included are 63 word lists organized into 9 semantic categories. These categories include power, rectitude, respect, affection, wealth, well-being, enlightenment, and skill. Additional information on these categories and their supporting word lists is available at http://www.wjh.harvard.edu/~inquirer/homecat.htm.
+**Lasswell.** SEANCE also includes the Lasswell dictionary lists (Lasswell & Namenwirth, 1969; Namenwirth & Weber, 1987), which are included in the GI. Included are 63 word lists organized into 9 semantic categories. These categories include power, rectitude, respect, affection, wealth, well-being, enlightenment, and skill. Additional information on these categories and their supporting word lists is available at [wjh.harvard.edu/~inquirer/homecat.htm](http://www.wjh.harvard.edu/~inquirer/homecat.htm).
 
 **Geneva affect label coder.** The Geneva Affect Label Coder (GALC) is a database that is comprised of lists of words pertaining to 36 specific emotions and 2 general emotional states (positive and negative; Scherer, 2005). The specific emotion lists include anger, guilt, hatred, hope, joy, and humility. In practice, many of these word lists are quite small and should be used only on larger texts that provide greater linguistic coverage (in order to avoid non-normal distributions of data).
 

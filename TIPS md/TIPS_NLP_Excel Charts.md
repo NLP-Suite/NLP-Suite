@@ -1,5 +1,5 @@
 ---
-title: "Excel Charts"
+title: "Excel charts"
 ---
 
 _Images and information consolidated from Microsoft Office’s support website, with some additional information added._
@@ -10,7 +10,7 @@ You can easily create Excel charts from any available csv file using the Excel c
 
 # Axes in Excel
 
-You can read about how to modify axes in Excel here: <https://support.office.com/en-us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559>
+You can read about how to modify axes in Excel here: [support.office.com](https://support.office.com/en-us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559)
 
 Axes will change depending on the type of chart. The NLP Suite tools generally consider the vertical (value) axis to be the Y-axis and the horizontal (category) axis to be the X-axis, and title each axis with the label of the column plotted on it. If you wish to change these labels, you will have to do so manually in Excel.
 
@@ -50,7 +50,7 @@ Stacked area charts display the trend of the contribution of each value over tim
 
 100% stacked area charts display the trend of the percentage that each value contributes over time or other category data. Like 3D stacked area charts, 3D 100% stacked area charts use a 3D perspective, but are not truly 3D.
 
-You can find more information on area charts and more formatting options in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766-be07-3b61d2e77d39>
+You can find more information on area charts and more formatting options in Excel here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766-be07-3b61d2e77d39)
 
 # Bar
 
@@ -82,7 +82,7 @@ These charts are available in the same clustered, stacked, and 100% stacked char
 
 ![](media/TIPS_NLP_Excel_Charts/0004-07.png)
 
-You can find more information on bar charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89>
+You can find more information on bar charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89)
 
 # Bubble
 
@@ -96,7 +96,7 @@ Both bubble chart types compare sets of three values instead of two. The third v
 
 ![](media/TIPS_NLP_Excel_Charts/0005-02.png)
 
-You can find more information on bubble charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9>
+You can find more information on bubble charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9)
 
 # Column
 
@@ -152,7 +152,7 @@ Cylinder, cone, and pyramid charts are available in the same clustered, stacked,
 
 ![](media/TIPS_NLP_Excel_Charts/0007-01.png)
 
-You can find more information on column charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00>
+You can find more information on column charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00)
 
 # Doughnut
 
@@ -172,7 +172,7 @@ Much like exploded pie charts, exploded doughnut charts display the contribution
 
 ![](media/TIPS_NLP_Excel_Charts/0007-11.png)
 
-You can find more information on doughnut charts and directions for more complex formatting here: <https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde-34e2-4dc6-9b7f-ac93d1783353>
+You can find more information on doughnut charts and directions for more complex formatting here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde-34e2-4dc6-9b7f-ac93d1783353)
 
 # Line
 
@@ -204,7 +204,7 @@ Displayed with markers to indicate individual data values, or without, 100% stac
 
 ![](media/TIPS_NLP_Excel_Charts/0009-01.png)
 
-You can find more information on line charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e>
+You can find more information on line charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
 
 # Pie
 
@@ -230,7 +230,7 @@ Exploded pie charts display the contribution of each value to a total while emph
 
 ![](media/TIPS_NLP_Excel_Charts/0010-01.png)
 
-You can find more information on pie charts here: <https://support.office.com/en-gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863>
+You can find more information on pie charts here: [support.office.com](https://support.office.com/en-gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863)
 
 # Radar
 
@@ -250,7 +250,7 @@ In a filled radar chart, the area covered by a data series is filled with a colo
 
 ![](media/TIPS_NLP_Excel_Charts/0010-11.png)
 
-You can find more information on radar charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d>
+You can find more information on radar charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d)
 
 # Scatter
 
@@ -276,7 +276,7 @@ This type of chart displays straight connecting lines between data points. Strai
 
 ![](media/TIPS_NLP_Excel_Charts/0011-10.png)
 
-You can find more information on scatter charts here: <https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e>
+You can find more information on scatter charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
 
 # Surface
 
@@ -308,4 +308,4 @@ Wireframe contour charts are also surface charts viewed from above. Without colo
 
 ![](media/TIPS_NLP_Excel_Charts/0013-01.png)
 
-You can find more information on what you can do with Surface charts in Excel here: <https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-6143-4ee7-82b3-421bea88a1e8>
+You can find more information on what you can do with Surface charts in Excel here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-6143-4ee7-82b3-421bea88a1e8)

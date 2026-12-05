@@ -1,5 +1,5 @@
 ---
-title: "QGIS Shapefile error"
+title: "QGIS: shapefile error"
 ---
 
 # Why do I get this screen when QGIS fires up?

@@ -1,5 +1,5 @@
 ---
-title: "QGIS Frequency map (proportional symbol)"
+title: "QGIS: proportional symbol maps"
 ---
 
 How can I construct a proportional symbol map, a map, in other words, where symbols are proportional to the frequency of events (as given in Description or one of the attributes)?

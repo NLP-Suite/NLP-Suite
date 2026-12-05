@@ -18,7 +18,7 @@ The NLP Suite Gensim Word2Vec works with either a single file or a set of docume
 
 However, it is possible to squeeze useful results out of smaller datasets with smaller vector dimensionality and more training epochs. Take a look at this.
 
-<https://stackoverflow.com/questions/66267818/minimum-number-of-words-in-the-vocabulary-for-word2vec-models>
+[stackoverflow.com](https://stackoverflow.com/questions/66267818/minimum-number-of-words-in-the-vocabulary-for-word2vec-models)
 
 # Two model architectures
 
@@ -92,4 +92,4 @@ The distribution of words in the Cartesian plane, negative-positive axes does no
 
 - Mikolov, Tomas, Kai Chen, Greg Corrado, Jeffrey Dean. 2013. _Efficient Estimation of Word Representations in Vector Space_. CoRR. abs/1301.3781
 
-- Gensim API Reference: Word2vec embeddings, <https://radimrehurek.com/gensim/models/word2vec.html>
+- Gensim API Reference: Word2vec embeddings, [radimrehurek.com/…/word2vec.html](https://radimrehurek.com/gensim/models/word2vec.html)

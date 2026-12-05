@@ -1,5 +1,5 @@
 ---
-title: "GIS_Google API Key"
+title: "Google API key"
 ---
 
 # Google API Key
@@ -20,7 +20,7 @@ This process involves rectifying the API settings, enabling the APIs, obtaining 
 
 Follow the subsequent steps:
 
-1. Head to https://cloud.google.com/maps-platform/ and click Get Started.
+1. Head to [cloud.google.com/maps-platform](https://cloud.google.com/maps-platform/) and click Get Started.
 
 2. As long as you are signed in on your Google Account, you should be greeted with Fig. 1 (below). Choose your _Country_, agree to the _Terms of Service_ and click _AGREE AND CONTINUE_
 

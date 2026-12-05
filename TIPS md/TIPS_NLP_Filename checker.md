@@ -1,5 +1,5 @@
 ---
-title: "Filename checker"
+title: "File name checker"
 ---
 
 # Filename Well-formedness Checker

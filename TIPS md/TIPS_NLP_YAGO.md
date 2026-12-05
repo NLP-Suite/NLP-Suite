@@ -36,4 +36,4 @@ YAGO is annotated from the same GUI as DBpedia (Knowledge graphs: DBpedia, YAGO 
 
 - TIPS_NLP_Annotator DBpedia.pdf · TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf · TIPS_NLP_Annotator YAGO (schema reduced).pdf · TIPS_NLP_W3C OWL RDF SPARQL.pdf
 
-Links: https://yago-knowledge.org/ · http://yago.r2.enst.fr/
+Links: [yago-knowledge.org](https://yago-knowledge.org/) · [yago.r2.enst.fr](http://yago.r2.enst.fr/)

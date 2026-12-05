@@ -10,7 +10,7 @@ Readability is a measure of how easy a text is to read, based on complexity, fam
 
 ## textstat Python library
 
-The readability scores of the NLP Suite are based on the textstat Python library (https://pypi.org/project/textstat/#files).
+The readability scores of the NLP Suite are based on the textstat Python library ([pypi.org/project/textstat](https://pypi.org/project/textstat/#files)).
 
 **The NLP Suite implementation of textstat provides separate readability scores for an entire document and for each sentence in the document.**
 

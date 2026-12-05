@@ -1,5 +1,5 @@
 ---
-title: "QGIS Import data from Excel in QGIS"
+title: "QGIS: importing data from Excel"
 ---
 
 # Import data from Excel in QGIS
@@ -16,7 +16,7 @@ Then you will be able to choose the file that you wish to import by clicking on 
 
 If your file contains any geographic coordinates, latitude and longitude for example, you can select those fields in the X field (longitude for example) and in the Y field (latitude). Then QGIS will ask you to select the type of coordinates used, if you use latitude and longitude then you can choose the WGS84 format for example.
 
-For more information, you can have a look at the tutorial page of QGIS: <http://www.qgistutorials.com/en/docs/importing_spreadsheets_csv.html>.
+For more information, you can have a look at the tutorial page of QGIS: [qgistutorials.com](http://www.qgistutorials.com/en/docs/importing_spreadsheets_csv.html).
 
 If your file does not contain any of those fields then you should check the circle “No geometry (attribute only table)” and your data will be imported in the QGIS project without adding any points in the map.
 

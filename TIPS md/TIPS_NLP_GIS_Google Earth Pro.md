@@ -1,5 +1,5 @@
 ---
-title: "GIS_Google Earth Pro"
+title: "Google Earth Pro"
 ---
 
 # Google Earth Pro
@@ -8,7 +8,7 @@ title: "GIS_Google Earth Pro"
 
 Google Earth Pro (GEP) is a program created by Google that displays geographic data on a map. It can be downloaded for free from the following link:
 
-https://www.google.com/earth/versions/#download-pro. It is free and needs no license key.
+[google.com/earth/versions](https://www.google.com/earth/versions/#download-pro). It is free and needs no license key.
 
 ## The Google Earth Pro GUI
 
@@ -26,7 +26,7 @@ And where do you get those numbers? Well, a Google search for Atlanta latitude w
 
 Easy! Not so easy if you have a hundred or a thousand names to geocode. Thankfully, there are computational tools that make that process easy for bulk location data.
 
-The geocoding NLP tool provides two different approaches to geocoding: Nominatim (https://nominatim.org/) and Google (the Google geocoding API). Nominatim in turn relies on the gazetteer OpenStreetMap (https://www.openstreetmap.org/about) a huge freeware database with the world’s locations and information about those locations).
+The geocoding NLP tool provides two different approaches to geocoding: Nominatim ([nominatim.org](https://nominatim.org/)) and Google (the Google geocoding API). Nominatim in turn relies on the gazetteer OpenStreetMap ([openstreetmap.org/about](https://www.openstreetmap.org/about)) a huge freeware database with the world’s locations and information about those locations).
 
 Both Nominatim and Google are global (i.e., they have data for all locations on earth). Nominatim is free; Google requires an API key.
 
@@ -36,7 +36,7 @@ Both Nominatim and Google are global (i.e., they have data for all locations on 
 
 ## _Geocoding with Google_
 
-**Google** is a global (i.e., it has data for all locations on earth) tool. It requires an API key, and when you apply for the key you must enter billing information, although you are very unlikely to be charged for the number of locations a research project geocodes. Google may be a better option. <https://developers.google.com/maps/documentation/embed/get-api-key>
+**Google** is a global (i.e., it has data for all locations on earth) tool. It requires an API key, and when you apply for the key you must enter billing information, although you are very unlikely to be charged for the number of locations a research project geocodes. Google may be a better option. [developers.google.com/…/get-api-key](https://developers.google.com/maps/documentation/embed/get-api-key)
 
 ## Displaying locations on a map: The second step
 
@@ -56,7 +56,7 @@ The NLP Suite Google Earth Pro GUI has several widgets (NOTE: in the current rel
 
 ## _ICON_
 
-The _icon_ setting allows you to choose from a number of icons, which will mark the coordinates you are plotting on the map. The default icon is the red pushpin. There are 6 types of icons available: directions, paddles (teardrop), paddles (square), pushpins, shapes, and other icons. Clicking on one of the types will bring you to a list of all the icons available for that type, which you can then select. To see all of the icons, you can check this website: <http://kml4earth.appspot.com/icons.html>
+The _icon_ setting allows you to choose from a number of icons, which will mark the coordinates you are plotting on the map. The default icon is the red pushpin. There are 6 types of icons available: directions, paddles (teardrop), paddles (square), pushpins, shapes, and other icons. Clicking on one of the types will bring you to a list of all the icons available for that type, which you can then select. To see all of the icons, you can check this website: [kml4earth.appspot.com/icons.html](http://kml4earth.appspot.com/icons.html)
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0004-00.png)
 
@@ -80,10 +80,10 @@ Even far more impressive the display of conflict and violent events in Rome duri
 
 When the icon options are connected (they are not used yet in the current release), the NLP GUI will allow you to use different pins for different types of events (as found in the values of a field in the input csv file). Thus, you could use the following icons to map events for the rise of Italian fascism:
 
-- <http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png> to mark conflict by fascists
-- <http://maps.google.com/mapfiles/kml/paddle/wht-circle.png> to mark violence by fascists
-- <http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png> to mark violence by socialists
-- <http://maps.google.com/mapfiles/kml/paddle/red-circle.png> to mark conflict by workers
+- [maps.google.com/…/red-pushpin.png](http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png) to mark conflict by fascists
+- [maps.google.com/…/wht-circle.png](http://maps.google.com/mapfiles/kml/paddle/wht-circle.png) to mark violence by fascists
+- [maps.google.com/…/ylw-pushpin.png](http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png) to mark violence by socialists
+- [maps.google.com/…/red-circle.png](http://maps.google.com/mapfiles/kml/paddle/red-circle.png) to mark conflict by workers
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0006-02.png)
 
@@ -115,7 +115,7 @@ The _description_ setting allows you to format descriptions, which will appear i
 
 The GIS distances GUI allows you to compute distances between locations. Distances can also be computed from a fixed location (e.g., the distance from Paris of all locations listed in a csv file). Distances are computed in kilometers and miles along the surface of the earth, by either _geodesic_ distance or by _great circle distance_. The two types of distances – geodesic and great circle – are typically used as synonyms, but geopy keeps them separate.
 
-The NLP Suite uses the Python geopy library for computing distances (https://geopy.readthedocs.io/en/stable/#module-geopy.distance).
+The NLP Suite uses the Python geopy library for computing distances ([geopy.readthedocs.io/en/stable](https://geopy.readthedocs.io/en/stable/#module-geopy.distance)).
 
 Geodesic distance provides the shortest path along the surface of an ellipsoid between two points on the surface.
 
@@ -123,4 +123,4 @@ Great-circle distance uses a spherical model of the earth, using the mean earth 
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0009-05.png)
 
-Great-circle distance between point P and Q (illustration taken from <https://en.wikipedia.org/wiki/Great-circle_distance>).
+Great-circle distance between point P and Q (illustration taken from [en.wikipedia.org/…/Great-circle\_distance](https://en.wikipedia.org/wiki/Great-circle_distance)).

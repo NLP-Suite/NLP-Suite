@@ -1,5 +1,5 @@
 ---
-title: "pdf converters (including OCR)"
+title: "Converting pdf files (with OCR)"
 ---
 
 ## NLP Suite: File content checker & converter & cleaner
@@ -68,13 +68,13 @@ pip install pytesseract pdf2image
 
 2. Download the Tesseract installer from
 
-<https://github.com/UB-Mannheim/tesseract/wiki>
+[github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
 
 and install it in the default location, C:\Program Files\Tesseract-OCR. During the installation, under “Additional language data”, tick every language you work with (e.g., Italian) - see “Languages” below.
 
 3. Download poppler from
 
-<https://github.com/oschwartz10612/poppler-windows/releases>
+[github.com/…/releases](https://github.com/oschwartz10612/poppler-windows/releases)
 
 and unzip it to C:\Program Files\poppler.
 

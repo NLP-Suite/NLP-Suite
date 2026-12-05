@@ -1,5 +1,5 @@
 ---
-title: "How can I change the style of the pins?"
+title: "QGIS: pin style"
 ---
 
 Double-click the pin symbol of the layer in the QGIS Layers panel.

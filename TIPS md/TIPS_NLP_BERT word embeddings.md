@@ -1,5 +1,5 @@
 ---
-title: "BERT word embeddings"
+title: "Word embeddings with BERT"
 ---
 
 ## What are word embeddings?
@@ -68,8 +68,8 @@ The distribution of words in the Cartesian plane, negative-positive axes does no
 
 ## References
 
-Gupta, Lavanya. 2020. “Differences Between Word2Vec and BERT.” <https://medium.com/swlh/differences-between-word2vec-and-bert-c08a3326b5d1>
+Gupta, Lavanya. 2020. “Differences Between Word2Vec and BERT.” [medium.com](https://medium.com/swlh/differences-between-word2vec-and-bert-c08a3326b5d1)
 
-Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. “Efficient Estimation of Word Representations in Vector Space.” _arXiv_. <https://arxiv.org/abs/1301.3781>
+Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. “Efficient Estimation of Word Representations in Vector Space.” _arXiv_. [arxiv.org/abs/1301.3781](https://arxiv.org/abs/1301.3781)
 
 See also TIPS_NLP_Word2Vec.pdf.

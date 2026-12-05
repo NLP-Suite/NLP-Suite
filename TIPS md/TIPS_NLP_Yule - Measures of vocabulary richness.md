@@ -1,5 +1,5 @@
 ---
-title: "Yule - Measures of vocabulary richness"
+title: "Vocabulary richness (Yule)"
 ---
 
 # Vocabulary Richness: Word Type/Token Ratio or Yule’s K

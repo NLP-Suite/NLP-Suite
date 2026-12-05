@@ -1,5 +1,5 @@
 ---
-title: "NLP Suite Package description"
+title: "About the NLP Suite package"
 ---
 
 # NLP Suite
@@ -12,7 +12,7 @@ Furthermore, the NLP suite is designed for non-specialists, for scholars with **
 
 # GNU license agreement
 
-The suite of Python NLP (Natural Language Processing) tools made available here have been developed by Roberto Franzosi and a team of collaborators at Emory University. The Suite is distributed freely under a **GNU License Agreement** (https://www.gnu.org/licenses/gpl-3.0.en.html).
+The suite of Python NLP (Natural Language Processing) tools made available here have been developed by Roberto Franzosi and a team of collaborators at Emory University. The Suite is distributed freely under a **GNU License Agreement** ([gnu.org/licenses/gpl-3.0.en.html](https://www.gnu.org/licenses/gpl-3.0.en.html)).
 
 # Introduction to the suite of NLP tools
 
@@ -76,7 +76,7 @@ And here is a typical reminder you get when you fire up the Stanford CoreNLP scr
 
 You can run the tools in the NLP Suite via the menu (NLP_menu_main.py), or you can also run each separately, for as long as it is a _main type file. One of the core tools is parsers_annotators_main (Parsers & annotators). It runs the parser selected in the setup (Stanford CoreNLP, Stanza or spaCy), and many other tools rely on its output, the CoNLL table.
 
-The Stanford CoreNLP (https://stanfordnlp.github.io/CoreNLP/) provides a wide range of open source, freeware natural language processing tools (originally in Java and more recently also in Python). The parser is at the core of their tools; it produces the CoNLL table used for many subsequent analyses.
+The Stanford CoreNLP ([stanfordnlp.github.io/CoreNLP](https://stanfordnlp.github.io/CoreNLP/)) provides a wide range of open source, freeware natural language processing tools (originally in Java and more recently also in Python). The parser is at the core of their tools; it produces the CoNLL table used for many subsequent analyses.
 
 # How to run the NLP suite
 
@@ -123,17 +123,17 @@ pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
 
 ## Download and install Stanford CoreNLP: A language parser and more
 
-Depending upon which tools you use you will also need to install various other **freeware** tools. One such fundamental tool is the suite of NLP tools by Stanford CoreNLP (https://stanfordnlp.github.io/CoreNLP/download.html). Read the TIPS file
+Depending upon which tools you use you will also need to install various other **freeware** tools. One such fundamental tool is the suite of NLP tools by Stanford CoreNLP ([stanfordnlp.github.io/…/download.html](https://stanfordnlp.github.io/CoreNLP/download.html)). Read the TIPS file
 
 _TIPS_NLP_Stanford CoreNLP download install run.pdf_
 
 ## Download and install Gephi: A network software
 
-You will also want to download and install Gephi, a freeware network software (https://gephi.org/users/download/).
+You will also want to download and install Gephi, a freeware network software ([gephi.org/users/download](https://gephi.org/users/download/)).
 
 ## Download and install Google Earth Pro: A Geographic Information System (GIS) software
 
-The NLP Suite draws maps with Python folium by default, which needs nothing installed. If you want maps in Google Earth Pro, a freeware Geographic Information System (GIS) software, download and install it (https://www.google.com/earth/versions/).
+The NLP Suite draws maps with Python folium by default, which needs nothing installed. If you want maps in Google Earth Pro, a freeware Geographic Information System (GIS) software, download and install it ([google.com/earth/versions](https://www.google.com/earth/versions/)).
 
 ## Run the NLP Suite from source code
 

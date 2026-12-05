@@ -1,5 +1,5 @@
 ---
-title: "BERT Brief introduction"
+title: "BERT: a brief introduction"
 ---
 
 # What is BERT?

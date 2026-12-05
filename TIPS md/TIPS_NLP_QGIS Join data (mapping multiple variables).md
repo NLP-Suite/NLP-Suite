@@ -1,5 +1,5 @@
 ---
-title: "QGIS Join data (mapping multiple variables)"
+title: "QGIS: joining data"
 ---
 
 If you want to link the data from different layers into a single layer, this is the function that you want to use.

@@ -1,5 +1,5 @@
 ---
-title: "Semantic similarity (document embeddings)"
+title: "Semantic similarity between documents"
 ---
 
 # Semantic similarity & clustering (document embeddings)

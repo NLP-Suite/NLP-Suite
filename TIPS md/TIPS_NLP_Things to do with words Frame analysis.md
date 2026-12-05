@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words Frame analysis"
+title: "Frame analysis"
 ---
 
 # Frames: What a text makes salient

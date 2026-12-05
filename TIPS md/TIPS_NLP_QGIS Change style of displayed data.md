@@ -1,5 +1,5 @@
 ---
-title: "QGIS Change style of displayed data"
+title: "QGIS: style of displayed data"
 ---
 
 # Change style of displayed data

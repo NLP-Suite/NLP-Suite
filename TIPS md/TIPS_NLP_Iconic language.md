@@ -40,6 +40,6 @@ Users can enter the preferred minimum rating and maximum standard deviation valu
 
 - Waugh, Linda R. 1994. “Degrees of iconicity in the lexicon.” _Journal of Pragmatics_, Vol. 22, pp. 55-70.
 
-- Winter, B., Lupyan, G., Perry, L.K., Dingemanse, M., and Perlman, M. 2024. “Iconicity ratings for 14,000+ English words.” _Behavior Research Methods_, Vol. 56, pp. 1640–1655. https://doi.org/10.3758/s13428-023-02112-6
+- Winter, B., Lupyan, G., Perry, L.K., Dingemanse, M., and Perlman, M. 2024. “Iconicity ratings for 14,000+ English words.” _Behavior Research Methods_, Vol. 56, pp. 1640–1655. [doi.org/10.3758/s13428-023-02112-6](https://doi.org/10.3758/s13428-023-02112-6)
 
-- Winter, B., Perlman, M., Perry, L., and Lupyan, G. 2017, “Which words are most iconic? Iconicity in English sensory words”, _Interaction Studies_, vol. 18, no. 3, pp. 433–454. https://doi.org/10.1075/is.18.3.07win
+- Winter, B., Perlman, M., Perry, L., and Lupyan, G. 2017, “Which words are most iconic? Iconicity in English sensory words”, _Interaction Studies_, vol. 18, no. 3, pp. 433–454. [doi.org/10.1075/is.18.3.07win](https://doi.org/10.1075/is.18.3.07win)

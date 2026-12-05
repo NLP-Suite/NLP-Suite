@@ -1,5 +1,5 @@
 ---
-title: "GIS Narrative non-geocodable symbolic space"
+title: "Maps: narrative and symbolic space"
 ---
 
 # Narrative / Symbolic Space Analyzer

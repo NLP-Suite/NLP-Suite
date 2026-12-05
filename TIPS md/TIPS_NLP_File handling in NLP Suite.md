@@ -1,5 +1,5 @@
 ---
-title: "File handling in NLP Suite"
+title: "How the NLP Suite handles files"
 ---
 
 # File Handling in the NLP Suite
@@ -48,9 +48,9 @@ _TIPS_NLP_File checker & converter & cleaner.pdf_
 
 The **converter tools** convert docx, pdf (also scanned pdf, via OCR) and rtf files to txt so that the files can be analysed via NLP tools, and pdf files to docx when you want to keep their images (see TIPS_NLP_pdf converters.pdf). Txt type files are the only ones that these tools handle.
 
-_pdf to txt converter_. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files (https://pypi.org/project/pdfminer.six/). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
+_pdf to txt converter_. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files ([pypi.org/project/pdfminer.six](https://pypi.org/project/pdfminer.six/)). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
 
-_docx to txt converter_. The NLP Suite relies on the Python package Python-docx (https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files (https://www.geeksforgeeks.org/python-working-with-docx-module/).
+_docx to txt converter_. The NLP Suite relies on the Python package Python-docx ([python-docx.readthedocs.io/en/latest](https://python-docx.readthedocs.io/en/latest/)) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
 
 The **checker tools** (the Check Files dropdown) check txt files for **utf-8 encoding**, **end-of-line typesetting hyphenation**, **empty files**, **sentence length**, the **language** of a text, the **predicted encoding** (via chardet), **unusual words** (via NLTK), and **spelling** (via SpellChecker).
 

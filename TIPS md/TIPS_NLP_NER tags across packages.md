@@ -51,7 +51,7 @@ PERSON, ORGANIZATION, MISC, MONEY, NUMBER, ORDINAL, PERCENT, DATE, TIME, DURATIO
 
 ## Stanza
 
-<https://stanfordnlp.github.io/stanza/ner_models.html>
+[stanfordnlp.github.io/…/ner\_models.html](https://stanfordnlp.github.io/stanza/ner_models.html)
 
 Stanza's English model uses the same 18 OntoNotes entity types as spaCy — see the spaCy table above for a plain-language description of each (PERSON, GPE, LOC, FAC, NORP, ORG, DATE, and so on).
 

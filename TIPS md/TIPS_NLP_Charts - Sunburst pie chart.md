@@ -1,5 +1,5 @@
 ---
-title: "Charts - Sunburst pie chart"
+title: "Sunburst charts"
 ---
 
 # Sunburst Pie Chart

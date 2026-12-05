@@ -1,5 +1,5 @@
 ---
-title: "Charts - Colormap-heatmap"
+title: "Heat maps (color maps)"
 ---
 
 # The Colormap/heatmap chart

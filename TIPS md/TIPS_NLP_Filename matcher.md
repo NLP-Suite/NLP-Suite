@@ -1,5 +1,5 @@
 ---
-title: "Filename matcher"
+title: "File name matcher"
 ---
 
 ## Filename matcher script. What is it?

@@ -24,7 +24,7 @@ Stanford CoreNLP sentiment analysis annotator uses a neural network approach to 
 
 - 4: very positive
 
-From the Stanford Sentiment Analysis website (http://nlp.stanford.edu/sentiment/) we read:
+From the Stanford Sentiment Analysis website ([nlp.stanford.edu/sentiment](http://nlp.stanford.edu/sentiment/)) we read:
 
 > Most sentiment prediction systems work just by looking at words in isolation, giving positive points for positive words and negative points for negative words and then summing up these points. That way, the order of words is ignored and important information is lost. In contrast, our new deep learning model actually builds up a representation of whole sentences based on the sentence structure. It computes the sentiment based on how words compose the meaning of longer phrases. This way, the model is not as easily fooled as previous models. ... [the model] is based on a new type of Recursive Neural Network that builds on top of grammatical structures.
 
@@ -56,7 +56,7 @@ Each word rating can have a total of maximum 9 points.
 
 ## Sentiment Analysis with hedonometer
 
-The NLP Suite Python script – sentiment_analysis_hedonometer_util.py – uses the hedonometer.org sentiment analysis function (https://hedonometer.org/index.html). The script has been shown to work best with social media texts (e.g., Twitter), New York Times editorials, movie reviews, and product reviews.
+The NLP Suite Python script – sentiment_analysis_hedonometer_util.py – uses the hedonometer.org sentiment analysis function ([hedonometer.org/index.html](https://hedonometer.org/index.html)). The script has been shown to work best with social media texts (e.g., Twitter), New York Times editorials, movie reviews, and product reviews.
 
 The hedonometer word scores (hedonometer.json) ship with the NLP Suite, in lib/sentimentLib.
 
@@ -84,7 +84,7 @@ The results of any of the sentiment analysis algorithms are displayed in pie cha
 
 - Jagdale, R. S., V. S. Shirsat, and S. N. Deshmukh. 2018. Review on sentiment lexicons. In 2018 3rd International Conference on Communication and Electronics Systems (ICCES).
 
-- Reagan, Andrew J., Christopher M. Danforth, Brian Tivnan, Jake Ryland Williams, Peter Sheridan Dodds. 2016. “Benchmarking sentiment analysis methods for large-scale texts: A case for using continuum-scored words and word shift graphs.” Download from https://arxiv.org/abs/1512.00531.
+- Reagan, Andrew J., Christopher M. Danforth, Brian Tivnan, Jake Ryland Williams, Peter Sheridan Dodds. 2016. “Benchmarking sentiment analysis methods for large-scale texts: A case for using continuum-scored words and word shift graphs.” Download from [arxiv.org/abs/1512.00531](https://arxiv.org/abs/1512.00531).
 
 - Ribeiro, Filipe N., Matheus Araújo, Pollyanna Gonçalves, Marcos André Gonçalves, and Fabrício Benevenuto. 2016. “Sentibench-A Benchmark Comparison of State-of-the-Practice Sentiment Analysis Methods.” _EPJ Data Science_, Vol. 5, No. 1, pp. 1-29.
 

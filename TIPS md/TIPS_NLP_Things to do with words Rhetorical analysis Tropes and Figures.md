@@ -1,10 +1,10 @@
 ---
-title: "Things to do with words Rhetorical analysis Tropes and Figures"
+title: "Rhetorical analysis: tropes and figures"
 ---
 
 # Things to Do with Words: Rhetorical Analysis, Tropes and Figures
 
-An excellent source of definitions of rhetorical terms and their relation is the website Silva Rhetoricae by Dr. Gideon Burton of Brigham Young University at http://rhetoric.byu.edu
+An excellent source of definitions of rhetorical terms and their relation is the website Silva Rhetoricae by Dr. Gideon Burton of Brigham Young University at [rhetoric.byu.edu](http://rhetoric.byu.edu)
 
 Tropes and figures provide the building blocks of communication. They involve artful deviation from the ordinary or principal use of words. Often discredited as sheer linguistic embellishments and ornaments, in reality, there can be no language-based communication without tropes and figures.
 

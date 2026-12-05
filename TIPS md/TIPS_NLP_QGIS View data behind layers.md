@@ -1,5 +1,5 @@
 ---
-title: "QGIS View data behind layers"
+title: "QGIS: viewing the data behind a layer"
 ---
 
 # View data behind layers

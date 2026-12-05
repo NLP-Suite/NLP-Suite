@@ -1,5 +1,5 @@
 ---
-title: "How can I display the attributes attached to a data point?"
+title: "QGIS: showing a point's attributes"
 ---
 
 **Attributes are displayed only if they have been passed to QGIS in the fields DESCRIPTION and NAME.**

@@ -1,10 +1,10 @@
 ---
-title: "English Language Benchmarks"
+title: "English language benchmarks"
 ---
 
 # The COCA dataset
 
-From the website of _Corpus of Contemporary American English (COCA)_ <https://www.wordfrequency.info/intro.asp> we read: “The Corpus of Contemporary American English (COCA) is the most widely-used corpus in the world. In March 2020 it was updated for the last time (with data up through Dec 2019), and the word frequency data from the corpus was updated in April 2020. The following are the major changes and improvements in the word frequency data. … This site contains what is probably the most accurate word frequency data for English. The data is based on the one billion word Corpus of Contemporary American English (COCA) — the only corpus of English that is large, up-to-date, and balanced between many genres.”
+From the website of _Corpus of Contemporary American English (COCA)_ [wordfrequency.info/intro.asp](https://www.wordfrequency.info/intro.asp) we read: “The Corpus of Contemporary American English (COCA) is the most widely-used corpus in the world. In March 2020 it was updated for the last time (with data up through Dec 2019), and the word frequency data from the corpus was updated in April 2020. The following are the major changes and improvements in the word frequency data. … This site contains what is probably the most accurate word frequency data for English. The data is based on the one billion word Corpus of Contemporary American English (COCA) — the only corpus of English that is large, up-to-date, and balanced between many genres.”
 
 Basically, the COCA corpus, provides a frequency distribution of thousands of English-language lemmatized words by their POS tag value (Part of Speech tag), namely, verb, noun, adjective,…, and genre of text.
 

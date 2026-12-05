@@ -1,5 +1,5 @@
 ---
-title: "Excel Enabling macros"
+title: "Excel: enabling macros"
 ---
 
 # Enabling Excel Macros for Point-by-Point Series Labels in a Text Box

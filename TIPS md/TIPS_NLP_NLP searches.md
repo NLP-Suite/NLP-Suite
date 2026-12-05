@@ -1,5 +1,5 @@
 ---
-title: "NLP searches"
+title: "Searching your texts"
 ---
 
 # NLP Searches
@@ -50,7 +50,7 @@ The user can specify a filter on each of the search terms based on the POSTAG an
 
 ## N-grams searches
 
-The N-Grams search is a Python routine that allows searches for Ngrams, i.e., key words, e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram), that occur in different documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see <https://books.google.com/ngrams/info>).
+The N-Grams search is a Python routine that allows searches for Ngrams, i.e., key words, e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram), that occur in different documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see [books.google.com/ngrams/info](https://books.google.com/ngrams/info)).
 
 When you select the lemmatize option, the routine lemmatizes words with Stanza.
 

@@ -1,5 +1,5 @@
 ---
-title: "DB SQL GUI"
+title: "SQL queries on databases"
 ---
 
 # The DB SQL GUI

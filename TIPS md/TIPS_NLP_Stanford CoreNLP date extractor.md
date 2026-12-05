@@ -1,5 +1,5 @@
 ---
-title: "Stanford CoreNLP date extractor"
+title: "Dates (CoreNLP SUTime)"
 ---
 
 # Stanford CoreNLP Date Extractor

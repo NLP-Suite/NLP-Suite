@@ -1,5 +1,5 @@
 ---
-title: "QGIS: Getting started (KML files, coordinate systems and project files)"
+title: "QGIS: getting started"
 ---
 
 # Project files

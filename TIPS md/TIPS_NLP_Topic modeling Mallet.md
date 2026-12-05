@@ -1,12 +1,12 @@
 ---
-title: "Topic modeling Mallet"
+title: "Topic modeling with MALLET"
 ---
 
 # Topic Modeling: Mallet
 
 ## What is Mallet
 
-Mallet is a Java-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm that aims to provide a simple way to analyze large volumes of unlabeled text (http://mallet.cs.umass.edu/topics.php). Different from other topic modeling tools like Gensim, Mallet uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
+Mallet is a Java-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm that aims to provide a simple way to analyze large volumes of unlabeled text ([mallet.cs.umass.edu/topics.php](http://mallet.cs.umass.edu/topics.php)). Different from other topic modeling tools like Gensim, Mallet uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
 
 ## _Installing Mallet_
 

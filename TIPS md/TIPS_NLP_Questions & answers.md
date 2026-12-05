@@ -1,5 +1,5 @@
 ---
-title: "Questions & answers"
+title: "Questions and the tools that answer them"
 ---
 
 What questions can humanists and social scientists find answers to with the computational tools in the NLP Suite? Each question below, as humanists and social scientists ask it, is followed by the computer scientists’ answer: the NLP Suite tools that address it.
@@ -107,7 +107,7 @@ You can search the CoNLL table, finding, perhaps, all the adjectives used to cha
 
 ### Search documents for n-grams and co-occurrences
 
-The NLP Suite has an n-grams/co-occurrences viewer, similar to Google Ngram Viewer (<https://books.google.com/ngrams/>) but applied to your own corpus, rather than Google books. The viewer can search for words or combinations of words (e.g., “love letter”) and plot them over time if filenames embed a date (e.g., The New York Times_12-01-1992).
+The NLP Suite has an n-grams/co-occurrences viewer, similar to Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams/)) but applied to your own corpus, rather than Google books. The viewer can search for words or combinations of words (e.g., “love letter”) and plot them over time if filenames embed a date (e.g., The New York Times_12-01-1992).
 
 ### Search with knowledge-graph tools: DBpedia, YAGO, WordNet
 
@@ -253,7 +253,7 @@ Is it possible to visualize **gendered names** (male or female) in different col
 
 - HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)
 
-## Pin maps heat maps
+## Pin maps and heat maps
 
 Is there a way to visualize **locations** mentioned in texts as **geographic maps**?
 
@@ -283,11 +283,11 @@ I have seen presentations with fancy charts like this that move around when you 
 
 ## Treemap
 
-How can I produce a map of this kind (from a comparative analysis of folktales across 6 different countries)?
+How can I show how categories nest inside one another, each sized by how often it occurs? (Below: positive, neutral and negative sentences in each document of the sample corpus.)
 
 ![](media/TIPS_NLP_Questions_answers/p11-2.png)
 
-**In the NLP Suite:** this type of map is called a treemap and you can easily create one in the NLP Suite. Under the *Visualization* category select:
+**In the NLP Suite:** this type of chart is called a treemap and you can easily create one in the NLP Suite. Under the *Visualization* category select:
 
 - Treemap (Plotly)
 

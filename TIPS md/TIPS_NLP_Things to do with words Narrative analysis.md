@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words Narrative analysis"
+title: "Narrative analysis"
 ---
 
 # Things to Do with Words: Narrative Analysis

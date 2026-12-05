@@ -1,5 +1,5 @@
 ---
-title: "How can I construct a map where by clicking on a pin selected information is displayed in Google Earth?"
+title: "Google Earth Pro: pop-up descriptions"
 ---
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro_Description/0001-01.png)

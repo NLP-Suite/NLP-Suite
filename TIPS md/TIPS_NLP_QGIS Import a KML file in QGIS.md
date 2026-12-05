@@ -1,5 +1,5 @@
 ---
-title: "QGIS Import a KML file in QGIS"
+title: "QGIS: importing a KML file"
 ---
 
 # Import a KML file in QGIS

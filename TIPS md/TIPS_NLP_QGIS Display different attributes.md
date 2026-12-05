@@ -1,5 +1,5 @@
 ---
-title: "QGIS Display different attributes"
+title: "QGIS: showing different attributes"
 ---
 
 How can I construct a map where counties (or regions, or states) display different characteristics (e.g., type of event by different time period)?

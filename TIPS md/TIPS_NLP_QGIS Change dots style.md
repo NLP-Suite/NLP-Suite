@@ -1,5 +1,5 @@
 ---
-title: "QGIS Change dots style"
+title: "QGIS: dot style"
 ---
 
 # Change dots style

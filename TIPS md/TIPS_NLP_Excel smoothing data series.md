@@ -1,5 +1,5 @@
 ---
-title: "Excel smoothing data series"
+title: "Excel: smoothing a data series"
 ---
 
 # Options for smoothing data series in Excel
@@ -124,4 +124,4 @@ The same chart with a moving average based on an interval of 20 gives you an eve
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0011-02.png)
 
-For a good video of various options, watch <https://www.youtube.com/watch?v=cP7VTj9xFqM>
+For a good video of various options, watch [youtube.com/watch](https://www.youtube.com/watch?v=cP7VTj9xFqM)

@@ -1,12 +1,12 @@
 ---
-title: "DEPREL (Dependency Relations) Stanford CoreNLP"
+title: "Dependency relations (DEPREL tags)"
 ---
 
 # Stanford Dependency Relations (DEPREL)
 
 **These notes provide a list of the Stanford Dependency Relations (DEPREL), with their acronym (as found in the DEPREL field of the CoNLL table), extended name, and longer definition.**
 
-The notes are taken from the _Stanford typed dependencies manual_ by Marie-Catherine de Marneffe and Christopher D. Manning, September 2008, Revised for the Stanford Parser v. 3.5.2 in April 2015. Note that the CoNLL tables the NLP Suite produces today use the Universal Dependencies (UD) v2 labels, not the older Stanford Dependencies described here: dobj is now obj, nsubjpass is nsubj:pass, auxpass is aux:pass, csubjpass is csubj:pass, nn is compound, prep and pobj are replaced by obl, nmod and case, and vmod by acl or advcl. For the UD relations see the TIPS Universal dependencies and https://universaldependencies.org/u/dep/all.html.
+The notes are taken from the _Stanford typed dependencies manual_ by Marie-Catherine de Marneffe and Christopher D. Manning, September 2008, Revised for the Stanford Parser v. 3.5.2 in April 2015. Note that the CoNLL tables the NLP Suite produces today use the Universal Dependencies (UD) v2 labels, not the older Stanford Dependencies described here: dobj is now obj, nsubjpass is nsubj:pass, auxpass is aux:pass, csubjpass is csubj:pass, nn is compound, prep and pobj are replaced by obl, nmod and case, and vmod by acl or advcl. For the UD relations see the TIPS Universal dependencies and [universaldependencies.org/u/dep/all.html](https://universaldependencies.org/u/dep/all.html).
 
 # 1. Introduction
 

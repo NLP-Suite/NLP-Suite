@@ -1,18 +1,18 @@
 ---
-title: "Java JDK: Download, Install, and Run"
+title: "Installing Java"
 ---
 
 # Java JDK
 
 **From the zip (the NLP Suite downloaded for Windows or Mac), skip this TIPS: Java comes with it** (a Java 17 runtime in the `jre` folder of the NLP Suite), and CoreNLP and MALLET use that one (Gephi ships its own Java). What follows is for running the NLP Suite from source code.
 
-Stanford CoreNLP and many other NLP routines are written in Java. You will need to download and install Java 17 (the version the downloaded NLP Suite ships with) from Eclipse Temurin: <https://adoptium.net/temurin/releases/?version=17>. Choose the installer for your machine (Windows, Mac, Linux). No account is needed.
+Stanford CoreNLP and many other NLP routines are written in Java. You will need to download and install Java 17 (the version the downloaded NLP Suite ships with) from Eclipse Temurin: [adoptium.net/temurin/releases/](https://adoptium.net/temurin/releases/?version=17). Choose the installer for your machine (Windows, Mac, Linux). No account is needed.
 
 # Windows OS: Download Java JDK
 
 You can download Java 17 at
 
-<https://adoptium.net/temurin/releases/?version=17>
+[adoptium.net/temurin/releases/](https://adoptium.net/temurin/releases/?version=17)
 
 (choose Windows, x64, the .msi installer).
 

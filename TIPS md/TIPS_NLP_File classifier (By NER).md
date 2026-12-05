@@ -1,5 +1,5 @@
 ---
-title: "File classifier (By NER)"
+title: "File classifier: by named entities"
 ---
 
 # The file structure expected by the algorithm

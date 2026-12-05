@@ -1,5 +1,5 @@
 ---
-title: "QGIS Finishing touches in producing a map"
+title: "QGIS: finishing a map"
 ---
 
 # Finishing Touches in Producing a Map

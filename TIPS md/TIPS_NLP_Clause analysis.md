@@ -1,5 +1,5 @@
 ---
-title: "Clausal Analysis"
+title: "Clause analysis"
 ---
 
 # Clausal analysis: Definition
@@ -12,7 +12,7 @@ Clausal analysis is based on the CoNLL table produced by the selected NLP parser
 
 Note: The Stanford CoreNLP neural network parser does NOT produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
 
-The clausal tags used by the parsers are based on the Penn Treebank Project (https://web.archive.org/web/19970614160127/http://www.cis.upenn.edu/~treebank/)
+The clausal tags used by the parsers are based on the Penn Treebank Project ([web.archive.org/web/19970614160127](https://web.archive.org/web/19970614160127/)[cis.upenn.edu/~treebank](http://www.cis.upenn.edu/~treebank/))
 
 # Sentence Level Tags
 
@@ -53,7 +53,7 @@ The clausal tags used by the parsers are based on the Penn Treebank Project (htt
 
 ## Prepositional Phrases (PP)
 
-The Britannica Dictionary (<https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases>) provides the following definition and examples of prepositional phrases.
+The Britannica Dictionary ([britannica.com](https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases)) provides the following definition and examples of prepositional phrases.
 
 **A prepositional phrase is a group of words that begins with a preposition and ends with a noun, pronoun, or noun phrase (this noun, pronoun, or noun phrase is the object of the preposition).**
 

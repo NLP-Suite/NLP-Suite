@@ -1,5 +1,5 @@
 ---
-title: "File checker & converter & cleaner"
+title: "File checker, converter and cleaner"
 ---
 
 # A file checker & converter & cleaner GUI
@@ -27,11 +27,11 @@ The Check Files dropdown menu provides several options. Please, refer to the fol
 
 Please, using the dropdown menu, select one of the options available for converting the file type: docx (NOT doc) to txt, pdf to txt, scanned pdf to txt (via pytesseract OCR), pdf to docx, and rtf to txt.
 
-**_pdf to txt converter_**. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files (https://pypi.org/project/pdfminer.six/). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
+**_pdf to txt converter_**. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files ([pypi.org/project/pdfminer.six](https://pypi.org/project/pdfminer.six/)). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
 
 In INPUT, when a directory is selected, all files in a directory and its subdirectories can be converted. The script will ask users whether they want to convert files in subdirectories.
 
-**_docx to txt converter_**. The NLP Suite relies on the Python package Python-docx (https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files (https://www.geeksforgeeks.org/python-working-with-docx-module/).
+**_docx to txt converter_**. The NLP Suite relies on the Python package Python-docx ([python-docx.readthedocs.io/en/latest](https://python-docx.readthedocs.io/en/latest/)) to convert docx (not doc!) files into txt files ([geeksforgeeks.org](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
 
 **_rtf to txt converter_**. The NLP Suite relies on the Python package striprtf to convert rtf files into txt files, on Windows and Mac.
 
@@ -57,7 +57,7 @@ The weird character â€œ seems to be a csv display of the character “.
 
 While quotation marks and apostrophes seem innocuous, they can cause problems when the CSV is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly “, some are straight ". It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions.
 
-A **solution** is to replace all curly quote marks to straight ones before saving a csv file (see <https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-oddcharacters-when-I-open-a-CSV-in-Excel->).
+A **solution** is to replace all curly quote marks to straight ones before saving a csv file (see [help.shotfarm.com](https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-oddcharacters-when-I-open-a-CSV-in-Excel-)).
 
 **_Find & Replace string_**
 

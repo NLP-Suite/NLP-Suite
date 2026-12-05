@@ -1,5 +1,5 @@
 ---
-title: "Word Sense Induction (WSI)"
+title: "Word sense induction (WSI)"
 ---
 
 # Word Sense Induction using BERT

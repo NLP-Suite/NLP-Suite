@@ -1,5 +1,5 @@
 ---
-title: "Stanford CoreNLP parser"
+title: "The Stanford CoreNLP parser"
 ---
 
 # What is a parser?
@@ -8,25 +8,25 @@ In Natural Language Processing (NLP) a parser is used to determine the syntactic
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_parser/0001-04.png)
 
-As we read on the Stanford CoreNLP website (<https://nlp.stanford.edu/software/lex-parser.shtml>) parsers’ “development was one of the biggest breakthroughs in natural language processing in the 1990s.”
+As we read on the Stanford CoreNLP website ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)) parsers’ “development was one of the biggest breakthroughs in natural language processing in the 1990s.”
 
 ## Freeware open-source parsers
 
-There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), https://gate.ac.uk/;  Apache OpenNLP, https://opennlp.apache.org/; NLTK (Natural Language Toolkit) http://www.nltk.org/). See the TIPS file TIPS_NLP_NLP software options.pdf.
+There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), [gate.ac.uk](https://gate.ac.uk/);  Apache OpenNLP, [opennlp.apache.org](https://opennlp.apache.org/); NLTK (Natural Language Toolkit) [nltk.org](http://www.nltk.org/)). See the TIPS file TIPS_NLP_NLP software options.pdf.
 
-Stanford CoreNLP is a leader in freeware, open source NLP tools (<https://nlp.stanford.edu/software/lex-parser.shtml>).
+Stanford CoreNLP is a leader in freeware, open source NLP tools ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)).
 
 # The Stanford CoreNLP parsers
 
-Stanford CoreNLP provides different parsing options depending upon the users’ needs: Probabilistic Context Free Grammar (PCFG), the recommended default for English, Shiftreduce constituency parser, Neural-network dependency parser (https://nlp.stanford.edu/software/lex-parser.shtml).
+Stanford CoreNLP provides different parsing options depending upon the users’ needs: Probabilistic Context Free Grammar (PCFG), the recommended default for English, Shiftreduce constituency parser, Neural-network dependency parser ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)).
 
 The NLP Suite implements two types of CoreNLP parsers:
 
 1. _Probabilistic Context Free Grammar_ (PCFG), the recommended default parser for the English language, first described in Klein and Manning (2003)
 
-2. _Neural-network dependency parser_, a high-performance dependency parser powered by a neural network, first described in Chen and Manning (2014) (https://nlp.stanford.edu/software/nndep.html).
+2. _Neural-network dependency parser_, a high-performance dependency parser powered by a neural network, first described in Chen and Manning (2014) ([nlp.stanford.edu/software/nndep.html](https://nlp.stanford.edu/software/nndep.html)).
 
-The parsers are constantly updated (https://stanfordnlp.github.io/CoreNLP/parse.html).
+The parsers are constantly updated ([stanfordnlp.github.io/CoreNLP/parse.html](https://stanfordnlp.github.io/CoreNLP/parse.html)).
 
 ## System requirements
 
@@ -36,7 +36,7 @@ The parser requires a reasonable amount of memory (at least 100MB to run as a PC
 
 Stanford CoreNLP is an NLP package written in Java. The NLP Suite downloaded as a zip (Windows or Mac) includes Java, so you need nothing more. Only when running the NLP Suite from source code do you need to install the **freeware** Java on your machine (see the TIPS file TIPS_NLP_Java download install run.pdf).
 
-When running from source code, install Java 17, for instance from <https://adoptium.net>. If Java cannot be started, the NLP Suite tells you so when you run Stanford CoreNLP.
+When running from source code, install Java 17, for instance from [adoptium.net](https://adoptium.net). If Java cannot be started, the NLP Suite tells you so when you run Stanford CoreNLP.
 
 # Input
 
@@ -58,7 +58,7 @@ The neural-network parser does not produce clausal tags. The column will be empt
 
 NLP parsers are far from perfect, although they are getting better and better at 95% accuracy.
 
-**But… if you suspect that the NLP Suite implementation of Stanford CoreNLP may have given faulty results for some sentences, you can test those sentences directly on the Stanford CoreNLP demo website at https://corenlp.run.**
+**But… if you suspect that the NLP Suite implementation of Stanford CoreNLP may have given faulty results for some sentences, you can test those sentences directly on the Stanford CoreNLP demo website at [corenlp.run](https://corenlp.run).**
 
 # References
 

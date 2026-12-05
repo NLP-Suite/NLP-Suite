@@ -1,5 +1,5 @@
 ---
-title: "QGIS Dot map"
+title: "QGIS: dot maps"
 ---
 
 # How can I construct a dot density map?

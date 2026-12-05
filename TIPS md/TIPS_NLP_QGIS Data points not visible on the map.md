@@ -1,5 +1,5 @@
 ---
-title: "QGIS Data points not visible on the map"
+title: "QGIS: data points not visible"
 ---
 
 # Why don’t the data points appear on the map?

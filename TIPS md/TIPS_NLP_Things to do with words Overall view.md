@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words Overall view"
+title: "Things to do with words: an overview"
 ---
 
 # Things to Do with Words: Overall View

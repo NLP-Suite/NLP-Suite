@@ -8,7 +8,7 @@ Sometimes, stopwords are also called **junk words** or **function words**, as op
 
 **Caveat.** Pennebaker’s work on function words show the importance these words have in detecting people’s writing style and psychological state (Pennebaker and King 1999; Pennebaker et al. 2003; Chung and Pennebaker 2007).
 
-For more information, history, and scholarly references, see the good **Wikipedia** page <https://en.wikipedia.org/wiki/Stop_word>.
+For more information, history, and scholarly references, see the good **Wikipedia** page [en.wikipedia.org/wiki/Stop\_word](https://en.wikipedia.org/wiki/Stop_word).
 
 You will find a list of common stopwords in the lib\wordLists subdirectory: stopwords.txt.
 

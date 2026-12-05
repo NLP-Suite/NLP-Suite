@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words Rhetorical analysis Arguments"
+title: "Rhetorical analysis: arguments"
 ---
 
 # Things to Do with Words: Rhetorical Analysis, Argumentation
@@ -52,7 +52,7 @@ Both **figures** and **topics** can help to set up a non-formal rhetorical analy
 
 ## Rhetorical figures
 
-An excellent source of definitions of rhetorical terms and their relation is the website Silva Rhetoricae by Dr. Gideon Burton of Brigham Young University at http://rhetoric.byu.edu
+An excellent source of definitions of rhetorical terms and their relation is the website Silva Rhetoricae by Dr. Gideon Burton of Brigham Young University at [rhetoric.byu.edu](http://rhetoric.byu.edu)
 
 **Rhetorical figures are not just embellishments and ornaments** (see **TIPS file** on tropes and figures). They are often used in arguments, appealing to one or more of the rhetorical basis of persuasion (pathos, logos, ethos). Second-order figures, or figures of sentences, are clearly grouped by these various functions (e.g., Aporia, Asyndeton, Exclamatio, Prosopopeia, Question for pathos or Parrhesia, Eucharistia, Syngnome, Threnos for ethos). Even quintessential stylistic figures – the figures of words – can serve specific persuasive functions by appealing, for instance, to pathos: such can be some figures of repetition (e.g., symploce, epizeuxis, diacope) and of separation (e.g., articulus). And quintessential third-order figures of logos, figures of amplification, can serve the function of pathos by arousing people’s emotions (e.g., auxesis, climax, congeries, exuscitatio, synonymia).
 

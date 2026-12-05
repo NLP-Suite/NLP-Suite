@@ -1,8 +1,8 @@
 ---
-title: "DBpedia Ontology Classes"
+title: "DBpedia ontology classes"
 ---
 
-Source: DBpedia ontology class hierarchy, http://mappings.dbpedia.org/server/ontology/classes/ (captured 7 July 2020).
+Source: DBpedia ontology class hierarchy, [mappings.dbpedia.org/…/classes](http://mappings.dbpedia.org/server/ontology/classes/) (captured 7 July 2020).
 
 owl:Thing
 

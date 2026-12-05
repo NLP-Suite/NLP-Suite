@@ -1,5 +1,5 @@
 ---
-title: "Charts - Treemap chart"
+title: "Treemaps"
 ---
 
 # The Treemap chart

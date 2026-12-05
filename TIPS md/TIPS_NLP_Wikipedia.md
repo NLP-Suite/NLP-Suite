@@ -72,4 +72,4 @@ As with every knowledge base, the annotation is a judgment made by software. Tre
 
 TIPS_NLP_YAGO.pdf · TIPS_NLP_Annotator DBpedia.pdf · TIPS_NLP_Annotator.pdf · TIPS_NLP_W3C OWL RDF SPARQL.pdf
 
-Links: https://en.wikipedia.org/ · https://www.mediawiki.org/wiki/API:Main_page
+Links: [en.wikipedia.org](https://en.wikipedia.org/) · [mediawiki.org/wiki/API:Main\_page](https://www.mediawiki.org/wiki/API:Main_page)

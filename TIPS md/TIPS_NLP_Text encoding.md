@@ -8,7 +8,7 @@ title: "Text encoding"
 
 A character encoding is used in computation, data storage, and transmission of **textual data**.
 
-From Wikipedia (https://en.wikipedia.org/wiki/Character_encoding) we read:
+From Wikipedia ([en.wikipedia.org/wiki/Character\_encoding](https://en.wikipedia.org/wiki/Character_encoding)) we read:
 
 Early character codes associated with the optical or electrical telegraph could only represent a subset of the characters used in written languages, sometimes restricted to upper case letters, numerals and some punctuation only. The low cost of digital representation of data in modern computer systems allows more elaborate character codes (such as Unicode) which represent most of the characters used in many written languages. Character encoding using internationally accepted standards permits worldwide interchange of text in electronic form.
 
@@ -16,13 +16,13 @@ Early character codes associated with the optical or electrical telegraph could 
 
 Most character encodings bear acronyms such as ISO/IEC 8859-1:1998.
 
-ISO, for International Organization for Standardization, “is an independent, non-governmental international organization with a membership of 164 national standards bodies” located in Geneva, Switzerland (https://www.iso.org/about-us.html). It was founded in 1947 and promotes worldwide industrial and commercial standards.
+ISO, for International Organization for Standardization, “is an independent, non-governmental international organization with a membership of 164 national standards bodies” located in Geneva, Switzerland ([iso.org/about-us.html](https://www.iso.org/about-us.html)). It was founded in 1947 and promotes worldwide industrial and commercial standards.
 
-IEC, the International Electrotechnical Commission, is a nonprofit organization that develops and publishes standards concerning electrical technologies, of which a truly wide variety exists in today's modern world. Headquartered in Geneva, Switzerland, IEC standards reach over 150 countries. <https://www.iec.ch>
+IEC, the International Electrotechnical Commission, is a nonprofit organization that develops and publishes standards concerning electrical technologies, of which a truly wide variety exists in today's modern world. Headquartered in Geneva, Switzerland, IEC standards reach over 150 countries. [iec.ch](https://www.iec.ch)
 
 ## ASCII codes
 
-From the ASCII website (https://www.ascii-code.com/) we read:
+From the ASCII website ([ascii-code.com](https://www.ascii-code.com/)) we read:
 
 ASCII (American Standard Code for Information Interchange) is a 7-bit character code where every single bit represents a unique character. On this webpage you will find 8 bits, 256 characters, ASCII table according to Windows-1252 (code page 1252) which is a superset of ISO 8859-1 in terms of printable characters. In the range 128 to 159 (hex 80 to 9F), ISO/IEC 8859-1 has invisible control characters, while Windows-1252 has writable characters. Windows-1252 is probably the most-used 8-bit character encoding in the world.
 
@@ -38,7 +38,7 @@ There are several different variations of the 8-bit ASCII table. The extended Wi
 
 ## utf-8 code (Unicode Transformation Format)
 
-From Wikipedia (https://en.wikipedia.org/wiki/UTF-8) we read:
+From Wikipedia ([en.wikipedia.org/wiki/UTF-8](https://en.wikipedia.org/wiki/UTF-8)) we read:
 
 UTF-8 (8-bit Unicode Transformation Format) is a variable width character encoding capable of encoding all 1,112,064 valid character code points in Unicode using one to four one-byte (8-bit) code units. The encoding is defined by the Unicode Standard, and was originally designed by Ken Thompson and Rob Pike [in 1992/3]. The name is derived from Unicode (or Universal Coded Character Set) Transformation Format – 8-bit.
 
@@ -70,7 +70,7 @@ Use of the main encodings on the web from 2001 to 2012 as recorded by Google, wi
 
 ## Unicode (or Universal Coded Character Set)
 
-Unicode is a character set standard established by the _Unicode Consortium_, which describes the standard as follows (see http://unicode.org):
+Unicode is a character set standard established by the _Unicode Consortium_, which describes the standard as follows (see [unicode.org](http://unicode.org)):
 
 The Unicode Standard encodes a single, very large set of characters, encompassing all the characters needed for worldwide use. This single repertoire is intended to be universal in coverage, containing all the characters for **textual representation in all modern writing systems, in most historic writing systems**, and for symbols used in plain text.
 
@@ -86,7 +86,7 @@ Unicode is not an encoding. Unicode is a standard for representing text, and enc
 
 ## Windows Character Map
 
-<https://support.office.com/en-us/article/insert-ascii-or-unicode-latin-based-symbols-and-characters-d13f58d3-7bcb-44a7-a4d5-972ee12e50e0#bmcharactermap>
+[support.office.com](https://support.office.com/en-us/article/insert-ascii-or-unicode-latin-based-symbols-and-characters-d13f58d3-7bcb-44a7-a4d5-972ee12e50e0#bmcharactermap)
 
 Character Map is a program built into Microsoft Windows that enables you to view the characters that are available in a selected font.
 
@@ -120,4 +120,4 @@ The weird character â€œ seems to be a csv display of the character “.
 
 While quotation marks and apostrophes seem innocuous, they can cause problems when the CSV is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly (`“`), some are straight (`"`). It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions.
 
-A **solution** is to replace all curly quote marks to straight ones before saving a csv file (see <https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel->).
+A **solution** is to replace all curly quote marks to straight ones before saving a csv file (see [help.shotfarm.com](https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-)).

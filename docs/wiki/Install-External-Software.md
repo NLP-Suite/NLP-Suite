@@ -12,17 +12,7 @@ The standalone NLP Suite build bundles most of what you need. The tools listed b
 | **Gephi** | For interactive network graph exploration | **vis.js** (bundled) produces interactive HTML network graphs | [gephi.org](https://gephi.org/users/download/) |
 | **MALLET** | For LDA topic modeling via MALLET | **Gensim LDA** (bundled) provides topic modeling without external software | [mallet.cs.umass.edu](http://mallet.cs.umass.edu/download.php) |
 
-## No Longer Required
-
-The following tools were previously required but are now bundled or replaced:
-
-| Tool | Status |
-|------|--------|
-| **Java** | A Java runtime is bundled in the standalone build for the Stanford CoreNLP tools. Install Java yourself only when running from source |
-| **WordNet** | Downloaded automatically via NLTK the first time it is needed; no separate install |
-| **Anaconda / Python** | Bundled in the standalone build |
-| **Git** | Only needed for developer setup (running from source) |
-| **Microsoft C++ Redistributable** | Usually pre-installed on Windows 10/11. Install only if you get a DLL error (see [Troubleshooting](https://github.com/NLP-Suite/NLP-Suite/wiki/Troubleshooting)) |
+Everything else (Python, Java for CoreNLP, WordNet) comes with the NLP Suite or downloads itself when first needed. On Windows, if a tool fails with a DLL error, install the Microsoft C++ Redistributable (see [Troubleshooting](Troubleshooting)).
 
 ## When the NLP Suite Prompts You
 

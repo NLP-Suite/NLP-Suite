@@ -1,5 +1,5 @@
 ---
-title: "Charts - Bubble chart"
+title: "Bubble charts"
 ---
 
 # Bubble Chart

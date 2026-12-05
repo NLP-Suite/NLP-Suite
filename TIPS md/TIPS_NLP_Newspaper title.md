@@ -1,5 +1,5 @@
 ---
-title: "Newspaper title"
+title: "Newspaper titles in file names"
 ---
 
 # Newspaper Title Routine

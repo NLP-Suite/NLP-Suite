@@ -1,5 +1,5 @@
 ---
-title: "Function Words Analysis"
+title: "Function words analysis"
 ---
 
 # Function Words and Content Words
@@ -12,7 +12,7 @@ _Function words & stop words (vs. content words)_
 
 Pennebaker recommends focusing one’s attention on function words rather than content words in analyzing text. These words can tell us a great deal about a speaker’s/writer’s style, about gender differences in style, and about the psychological state of speakers/writers. Kestemont (2014: 60) also recommends moving “away from a language’s low-frequency features to a language’s high-frequency features, which often tend to be function words.”
 
-Stanford CoreNLP tags function words with the Penn treebank tags (https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html):
+Stanford CoreNLP tags function words with the Penn treebank tags ([ling.upenn.edu/…/penn\_treebank\_pos.html](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html)):
 
 - Pronouns (POStag = PRP, PRP\$, WP, WP\$)
 - Prepositions (POStag = IN)

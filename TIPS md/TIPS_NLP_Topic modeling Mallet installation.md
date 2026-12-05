@@ -1,5 +1,5 @@
 ---
-title: "Topic modeling Mallet installation"
+title: "Installing MALLET"
 ---
 
 # Topic Modeling: Mallet Installation
@@ -8,7 +8,7 @@ title: "Topic modeling Mallet installation"
 
 ## Windows Instructions
 
-The project page of MALLET is http://mallet.cs.umass.edu/. You can download MALLET from http://mallet.cs.umass.edu/download.php.
+The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
 
 ## _JAVA installation (from source code only)_
 
@@ -40,7 +40,7 @@ Enter MALLET_HOME under Variable name and the full Mallet installation directory
 
 Comparing to Windows, the installation of MALLET on MacOS is similar yet easier.
 
-The project page of MALLET is http://mallet.cs.umass.edu/. You can download MALLET from http://mallet.cs.umass.edu/download.php.
+The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
 
 ## _JAVA installation (from source code only)_
 

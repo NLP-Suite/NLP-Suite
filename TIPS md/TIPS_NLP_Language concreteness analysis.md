@@ -1,5 +1,5 @@
 ---
-title: "Language concreteness analysis"
+title: "Concreteness of language"
 ---
 
 # Language Concreteness

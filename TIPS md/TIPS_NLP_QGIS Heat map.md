@@ -1,5 +1,5 @@
 ---
-title: "QGIS Heat map"
+title: "QGIS: heat maps"
 ---
 
 # Heatmaps

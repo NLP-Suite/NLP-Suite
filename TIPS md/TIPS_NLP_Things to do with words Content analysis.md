@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words Content analysis"
+title: "Content analysis"
 ---
 
 # Things to Do with Words: Content Analysis

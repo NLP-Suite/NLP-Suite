@@ -1,5 +1,5 @@
 ---
-title: "Statistical measures"
+title: "Statistical measures: centrality, spread and shape"
 ---
 
 # Brief Explanation of Statistical Descriptive Measures: _Centrality_, _Spread_, and _Shape_

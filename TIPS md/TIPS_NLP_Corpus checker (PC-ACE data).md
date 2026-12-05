@@ -65,6 +65,6 @@ The checks that parse text (_Find the missing character_ and _Find the intruder_
 
 These tools, and the lynching data used to develop them (Georgia, 1875–1935; some 1,000 newspaper articles), are described in full in:
 
-Franzosi, R., Dong, W., & Dong, Y. (2021). “Qualitative and quantitative research in the humanities and social sciences: how natural language processing (NLP) can help.” _Quality & Quantity_. <https://doi.org/10.1007/s11135-021-01235-2>
+Franzosi, R., Dong, W., & Dong, Y. (2021). “Qualitative and quantitative research in the humanities and social sciences: how natural language processing (NLP) can help.” _Quality & Quantity_. [doi.org/10.1007/s11135-021-01235-2](https://doi.org/10.1007/s11135-021-01235-2)
 
 _See also: the individual TIPS for each check, and the PC-ACE tools (PC-ACE Tables Analyzer, PC-ACE Data Validation & Cleaning)._

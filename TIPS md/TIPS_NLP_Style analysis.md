@@ -126,13 +126,13 @@ See also TIPS_NLP_Sentence complexity.pdf
 
 ## _Text readability_
 
-You can run the Python package textstat (https://pypi.org/project/textstat/) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
+You can run the Python package textstat ([pypi.org/project/textstat](https://pypi.org/project/textstat/)) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
 
 See also TIPS_NLP_Text readability.pdf
 
 ## _N-grams (word & character)_
 
-You can compute n-grams from the N-grams & Co-Occurrences GUI (open it from the Style analysis GUI, “N-grams & Co-Occurrences (Open GUI)”). Its N-grams VIEWER, which works much like the Google Ngram Viewer (https://books.google.com/ngrams), is hidden for now, until it works again; the Co-Occurrences VIEWER is available.
+You can compute n-grams from the N-grams & Co-Occurrences GUI (open it from the Style analysis GUI, “N-grams & Co-Occurrences (Open GUI)”). Its N-grams VIEWER, which works much like the Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams)), is hidden for now, until it works again; the Co-Occurrences VIEWER is available.
 
 See also TIPS_NLP_Ngram (word & character).pdf, TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf and TIPS_NLP_Ngram Google Ngram Viewer.pdf
 
@@ -146,7 +146,7 @@ You can compute vocabulary richness from the Style analysis GUI (Vocabulary anal
 
 ## _Unusual words (via NLTK)_
 
-You can run the NLTK algorithm for unusual words (or spelling checker) (https://www.nltk.org/book/ch02.html) from the Style analysis GUI (Vocabulary analysis, “Vocabulary (via NLTK unusual words)”). This will give you a csv list of unusual/misspelled words.
+You can run the NLTK algorithm for unusual words (or spelling checker) ([nltk.org/book/ch02.html](https://www.nltk.org/book/ch02.html)) from the Style analysis GUI (Vocabulary analysis, “Vocabulary (via NLTK unusual words)”). This will give you a csv list of unusual/misspelled words.
 
 There are various reasons for words being listed as unusual. **Please, check the list very carefully.**
 
@@ -200,7 +200,7 @@ This will give you a csv list of vowel words with their frequency.
 
 - Cuddon, J. A. Revised by M. A. R. Habib. 2013 [1977]. _A Dictionary of Literary Terms and Literary Theory_. Fifth Edition. Oxford, UK: Wiley-Blackwell.
 
-- Davies, Mark. 2011. _Word Frequency Data from the Corpus of Contemporary American English (COCA)_. Downloaded from http://www.wordfrequency.info on May 10, 2011.
+- Davies, Mark. 2011. _Word Frequency Data from the Corpus of Contemporary American English (COCA)_. Downloaded from [wordfrequency.info](http://www.wordfrequency.info) on May 10, 2011.
 
 - Davies, Mark and Dee Gardner. 2010. _Frequency Dictionary of Contemporary American English: Word Sketches, Collocates, and Thematic Lists_. New York: Routledge.
 
@@ -316,7 +316,7 @@ This will give you a csv list of vowel words with their frequency.
 
 - Vico, Giambattista. 1996. _The Art of Rhetoric (Institutiones oratoriae_, 1711–1741), trans. Giorgio A. Pinton and Arthur W. Shippee. Amsterdam: Editions Rodopi B.V.
 
-- Winter, B., Lupyan, G., Perry, L.K., Dingemanse, M., and Perlman, M. 2024. “Iconicity ratings for 14,000+ English words.” _Behavior Research Methods_, Vol. 56, pp. 1640–1655. https://doi.org/10.3758/s13428-023-02112-6
+- Winter, B., Lupyan, G., Perry, L.K., Dingemanse, M., and Perlman, M. 2024. “Iconicity ratings for 14,000+ English words.” _Behavior Research Methods_, Vol. 56, pp. 1640–1655. [doi.org/10.3758/s13428-023-02112-6](https://doi.org/10.3758/s13428-023-02112-6)
 
 - Yarkoni, Tal. 2012. “Personality in 100,000 Words: A Large-scale Analysis of Personality and Word Use among Bloggers,” _Journal of Research in Personality_, Vol. 44, No. 3, pp. 363–373.
 

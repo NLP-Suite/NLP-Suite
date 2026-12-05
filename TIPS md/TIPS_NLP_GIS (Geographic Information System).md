@@ -1,5 +1,5 @@
 ---
-title: "GIS (Geographic Information System)"
+title: "Maps (GIS): an introduction"
 ---
 
 # GIS (Geographic Information System): Mapping Locations

@@ -1,5 +1,5 @@
 ---
-title: "Data reduction algorithms_Non-negative Matrix Factorization (NMF)"
+title: "Data reduction: non-negative matrix factorization (NMF)"
 ---
 
 # Non-Negative Matrix Factorization (NMF)
@@ -50,10 +50,10 @@ Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: S
 
 Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
-Vonnegut, Kurt. https://www.youtube.com/watch?v=oP3c1h8v2ZQ
+Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
 
-Vonnegut, Kurt. https://www.youtube.com/watch?v=GOGru_4z1Vc
+Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=GOGru_4z1Vc)
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
 
-Salgado, R. (2020, April 16). _Topic modeling articles with NMF_. Medium. Retrieved April 17, 2022, from https://towardsdatascience.com/topic-modeling-articles-with-nmf-8c6b2a227a45
+Salgado, R. (2020, April 16). _Topic modeling articles with NMF_. Medium. Retrieved April 17, 2022, from [towardsdatascience.com](https://towardsdatascience.com/topic-modeling-articles-with-nmf-8c6b2a227a45)

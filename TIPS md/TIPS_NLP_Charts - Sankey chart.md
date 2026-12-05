@@ -1,5 +1,5 @@
 ---
-title: "Charts - Sankey chart"
+title: "Sankey charts"
 ---
 
 # Sankey chart

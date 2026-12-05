@@ -1,5 +1,5 @@
 ---
-title: "Statistical tools"
+title: "Statistics tools"
 ---
 
 # Text Statistics Tool

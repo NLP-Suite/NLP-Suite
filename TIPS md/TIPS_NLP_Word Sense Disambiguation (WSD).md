@@ -1,5 +1,5 @@
 ---
-title: "Word Sense Disambiguation (WSD)"
+title: "Word sense disambiguation (WSD)"
 ---
 
 # Word Sense Disambiguation (WSD) using CoNLL & WordNet

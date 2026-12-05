@@ -2,7 +2,7 @@
 title: "Universal Dependencies"
 ---
 
-This TIPS file is a copy, made on 6 October 2020, of the relations pages of the Universal Dependencies website, <https://universaldependencies.org/u/dep/>, which has the current version. The example diagrams were redrawn on 4 December 2026 from the website’s current examples (its source, <https://github.com/UniversalDependencies/docs>); where the website has changed since 2020, a few examples may differ from the text around them.
+This TIPS file is a copy, made on 6 October 2020, of the relations pages of the Universal Dependencies website, [universaldependencies.org/u/dep](https://universaldependencies.org/u/dep/), which has the current version. The example diagrams were redrawn on 4 December 2026 from the website’s current examples (its source, [github.com/UniversalDependencies/docs](https://github.com/UniversalDependencies/docs)); where the website has changed since 2020, a few examples may differ from the text around them.
 
 The following table lists the 37 universal syntactic relations used in UD v2. It is a revised version of the relations originally described in
 [Universal Stanford Dependencies: A cross-linguistic typology (de Marneffe et al. 2014).](http://nlp.stanford.edu/pubs/USD_LREC14_paper_camera_ready.pdf)
@@ -209,7 +209,7 @@ Hebrew:
 
 ![hwa/PRON rah/VERB at/PART(Case=Acc) h/DET klb/NOUN](media/TIPS_NLP_Universal_dependencies/ud-d1ce132c.svg)
 
-When case markers are morphemes, they are not divided off the noun as a separate case dependent, but the noun as a whole is analyzed as `obl` (if dependent on a predicate) or `nmod` (if dependent on noun). To overtly mark case, [POS tags and](https://universaldependencies.org/u/pos/index.html) [features are included in the](https://universaldependencies.org/u/feat/index.html) representation (see the Russian example on the case page of the website, https://universaldependencies.org/u/dep/case.html).
+When case markers are morphemes, they are not divided off the noun as a separate case dependent, but the noun as a whole is analyzed as `obl` (if dependent on a predicate) or `nmod` (if dependent on noun). To overtly mark case, [POS tags and](https://universaldependencies.org/u/pos/index.html) [features are included in the](https://universaldependencies.org/u/feat/index.html) representation (see the Russian example on the case page of the website, [universaldependencies.org/…/case.html](https://universaldependencies.org/u/dep/case.html)).
 
 This treatment provides parallelism between different constructions across and within languages. A good result is that we now have greater
 parallelism between prepositional phrases and subordinate clauses, which are often introduced by a preposition in some languages (but
@@ -765,7 +765,7 @@ typographically.
 
 A marker is the word marking a clause as subordinate to another clause. For a complement clause, this is words like [en] that or whether. For
 an adverbial clause, the marker is typically a [subordinating conjunction](https://universaldependencies.org/u/pos/SCONJ) like [en] while or although. The marker is a dependent of the
-subordinate clause head. In a [relative clause, it is a normally uninflected word, which simply introduces a relative clause, such as [he] še. (In](https://universaldependencies.org/u/overview/complex-syntax.html)
+subordinate clause head. In a [relative clause, it is a normally uninflected word, which simply introduces a relative clause, such as [he] še. (In]([universaldependencies.org](https://universaldependencies.org/u/overview/complex-syntax.html))
 this last use, one needs to distinguish between relative clause markers, which are `mark`, from relative pronouns such as [en] who or that, which fill a regular verbal argument or modifier grammatical relation.)
 
 ![Forces engaged in fighting after insurgents attacked](media/TIPS_NLP_Universal_dependencies/ud-ffdd1d37.svg)

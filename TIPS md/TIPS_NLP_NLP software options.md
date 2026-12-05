@@ -1,5 +1,5 @@
 ---
-title: "NLP software options"
+title: "NLP packages: CoreNLP, spaCy, Stanza and more"
 ---
 
 # Natural Language Processing (NLP): Software Options
@@ -10,7 +10,7 @@ The NLP Suite itself parses and annotates with Stanford CoreNLP, Stanza or spaCy
 
 ### Topic modeling
 
-A good **freeware topic modeling** program for the English language is Mallet (http://mallet.cs.umass.edu/), although it is no longer supported. Gensim is a good Python implementation of topic modeling (https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/).
+A good **freeware topic modeling** program for the English language is Mallet ([mallet.cs.umass.edu](http://mallet.cs.umass.edu/)), although it is no longer supported. Gensim is a good Python implementation of topic modeling ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)).
 
 ### Lemmatizers
 
@@ -28,11 +28,11 @@ Good **freeware Part of Speech tagger, tokenizer, and sentence splitter** are GA
 
 ## Apache OpenNLP
 
-You can read about Apache OpenNLP at https://opennlp.apache.org/. From the Apache OpenNLP website: “The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. It supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. Apache OpenNLP also includes maximum entropy and perceptron based machine learning.”
+You can read about Apache OpenNLP at [opennlp.apache.org](https://opennlp.apache.org/). From the Apache OpenNLP website: “The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. It supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. Apache OpenNLP also includes maximum entropy and perceptron based machine learning.”
 
 ## ClearNLP
 
-ClearNLP is not part of the NLP Suite. You can read about it at https://code.google.com/archive/p/clearnlp/ and download it at https://github.com/clir/clearnlp.
+ClearNLP is not part of the NLP Suite. You can read about it at [code.google.com/archive/p/clearnlp](https://code.google.com/archive/p/clearnlp/) and download it at [github.com/clir/clearnlp](https://github.com/clir/clearnlp).
 
 From the ClearNLP website: “This project provides fast and robust NLP components implemented in Java.”
 
@@ -40,17 +40,17 @@ It appears that the last updates date back to 2013.
 
 ## GATE
 
-GATE, an NLP tool developed at the University of Sheffield, UK, can be downloaded at https://gate.ac.uk/. From the GATE website: “GATE is an open source software toolkit capable of solving almost any text processing problem. It has a mature and extensive community of developers, users, educators, students and scientists. It is used by corporations, SMEs, research labs and Universities worldwide. It has a world-class team of language processing developers.”
+GATE, an NLP tool developed at the University of Sheffield, UK, can be downloaded at [gate.ac.uk](https://gate.ac.uk/). From the GATE website: “GATE is an open source software toolkit capable of solving almost any text processing problem. It has a mature and extensive community of developers, users, educators, students and scientists. It is used by corporations, SMEs, research labs and Universities worldwide. It has a world-class team of language processing developers.”
 
 ## NLTK
 
-You can download NLTK (Natural Language Toolkit) at http://www.nltk.org/install.html. From the NLTK website: “NLTK is a leading platform for building Python programs to work with human language data. It provides easy-to-use interfaces to over 50 corpora and lexical resources such as WordNet, along with a suite of text processing libraries for classification, tokenization, stemming, tagging, parsing, and semantic reasoning, wrappers for industrial-strength NLP libraries.”
+You can download NLTK (Natural Language Toolkit) at [nltk.org/install.html](http://www.nltk.org/install.html). From the NLTK website: “NLTK is a leading platform for building Python programs to work with human language data. It provides easy-to-use interfaces to over 50 corpora and lexical resources such as WordNet, along with a suite of text processing libraries for classification, tokenization, stemming, tagging, parsing, and semantic reasoning, wrappers for industrial-strength NLP libraries.”
 
 ## Stanford CoreNLP
 
 Several different (mostly freeware) tools are available in computational linguistics. But, certainly, the freeware, open source, Stanford CoreNLP, provides the gold standard in NLP.
 
-We read on the Stanford CoreNLP website (http://nlp.stanford.edu/software/corenlp.shtml):
+We read on the Stanford CoreNLP website ([nlp.stanford.edu/software/corenlp.shtml](http://nlp.stanford.edu/software/corenlp.shtml)):
 
 > Stanford CoreNLP provides a set of natural language analysis tools which can take raw text input and give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, and mark up the structure of sentences in terms of phrases and word dependencies, indicate which noun phrases refer to the same entities, indicate sentiment, etc. Stanford CoreNLP is an integrated framework. Its goal is to make it very easy to apply a bunch of linguistic analysis tools to a piece of text. Starting from plain text, you can run all the tools on it with just two lines of code. It is designed to be highly flexible and extensible. With a single option you can change which tools should be enabled and which should be disabled. Its analyses provide the foundational building blocks for higher-level and domain-specific text understanding applications.
 
@@ -78,11 +78,11 @@ The basic distribution provides model files for the analysis of English, but the
 
 ## AntCONC
 
-AntCONC is a freeware textual analysis software developed by Laurence Anthony. From the AntCONC website (http://www.laurenceanthony.net/software.html) we read: “A freeware corpus analysis toolkit for concordancing and text analysis.”
+AntCONC is a freeware textual analysis software developed by Laurence Anthony. From the AntCONC website ([laurenceanthony.net/software.html](http://www.laurenceanthony.net/software.html)) we read: “A freeware corpus analysis toolkit for concordancing and text analysis.”
 
 ## AutoMap
 
-From the AutoMap website (http://www.casos.cs.cmu.edu/projects/automap/) one reads: Extract, Analyze and Represent Relational Data from Texts
+From the AutoMap website ([casos.cs.cmu.edu/projects/automap](http://www.casos.cs.cmu.edu/projects/automap/)) one reads: Extract, Analyze and Represent Relational Data from Texts
 
 AutoMap is a text mining tool developed by CASOS at Carnegie Mellon. Input: one or more unstructured texts.
 
@@ -100,13 +100,13 @@ AutoMap subsumes classical Content Analysis by analyzing the existence, frequenc
 
 ## KNIME
 
-KNIME Analytics Platform can download at https://www.knime.org/downloads/overview. From the KNIME website: “KNIME® Analytics Platform is the leading open solution for data-driven innovation, helping you discover the potential hidden in your data, mine for fresh insights, or predict new futures. Our enterprise-grade, open source platform is fast to deploy, easy to scale and intuitive to learn. With more than 1000 modules, hundreds of ready-to-run examples, a comprehensive range of integrated tools, and the widest choice of advanced algorithms available, KNIME Analytics Platform is the perfect toolbox for any data scientist. Our steady course on unrestricted open source is your passport to a global community of data scientists, their expertise, and their active contributions.”
+KNIME Analytics Platform can download at [knime.org/downloads/overview](https://www.knime.org/downloads/overview). From the KNIME website: “KNIME® Analytics Platform is the leading open solution for data-driven innovation, helping you discover the potential hidden in your data, mine for fresh insights, or predict new futures. Our enterprise-grade, open source platform is fast to deploy, easy to scale and intuitive to learn. With more than 1000 modules, hundreds of ready-to-run examples, a comprehensive range of integrated tools, and the widest choice of advanced algorithms available, KNIME Analytics Platform is the perfect toolbox for any data scientist. Our steady course on unrestricted open source is your passport to a global community of data scientists, their expertise, and their active contributions.”
 
 ## Linguistic Inquiry and Word Count (LIWC)
 
-Contrary to the other NLP programs described here, LIWC is not free, although a license for 2 computers costs about $100. If you don’t want to pay that price, you can try out LIWC online for free (http://liwc.net/liwcresearch07.php) but, be aware that LIWC will keep a copy of your data.
+Contrary to the other NLP programs described here, LIWC is not free, although a license for 2 computers costs about $100. If you don’t want to pay that price, you can try out LIWC online for free ([liwc.net/liwcresearch07.php](http://liwc.net/liwcresearch07.php)) but, be aware that LIWC will keep a copy of your data.
 
-From the LIWC website (http://liwc.wpengine.com/) one reads:
+From the LIWC website ([liwc.wpengine.com](http://liwc.wpengine.com/)) one reads:
 
 The way that the Linguistic Inquiry and Word Count (LIWC) program works is fairly simple. Basically, it reads a given text and counts the percentage of words that reflect different emotions, thinking styles, social concerns, and even parts of speech. Because LIWC was developed by researchers with interests in social, clinical, health, and cognitive psychology, the language categories were created to capture people’s social and psychological states.
 
@@ -160,7 +160,7 @@ Tausczik, Y.R., & Pennebaker, J.W. (2010). The psychological meaning of words: L
 
 ## SEANCE (Sentiment Analysis and Cognition Engine)
 
-SEANCE (Sentiment Analysis and Cognition Engine) is not part of the NLP Suite. You can download it at <http://www.kristopherkyle.com/seance.html>.
+SEANCE (Sentiment Analysis and Cognition Engine) is not part of the NLP Suite. You can download it at [kristopherkyle.com/seance.html](http://www.kristopherkyle.com/seance.html).
 
 From the SEANCE website:
 
@@ -168,7 +168,7 @@ SEANCE is an easy to use tool that includes 254 core indices and 20 component in
 
 ## TACIT (Text Analysis, Collection and Interpretation Tool)
 
-From the TACIT website (http://tacit.usc.edu) one reads: “Text analysis has become increasingly important for psychological research, and measuring psychological and demographic properties using computational text analysis is slowly becoming a field norm.
+From the TACIT website ([tacit.usc.edu](http://tacit.usc.edu)) one reads: “Text analysis has become increasingly important for psychological research, and measuring psychological and demographic properties using computational text analysis is slowly becoming a field norm.
 
 Though several limited-method tools for text analysis are already available (e.g. LIWC), and some have become part of standard statistical packages (e.g., SPSS Text Analytics), a unified, open-source architecture for gathering, managing and analyzing text does not exist.
 
@@ -184,13 +184,13 @@ TACIT's plugin architecture has three main components:
 
 TACIT’s open-source plugin platform allows the architecture to easily adapt with the rapid developments in text analysis.”
 
-Citation: Dehghani, M., Johnson, K., M., Garten, J., Balasubramanian, V., Singh, A., Shankar, Y., Rajkumar, A., Parmar, N. J., Hoover, J., Pulickal, L. and Boghrati, R., Tacit: An Open-Source Text Analysis, Crawling and Interpretation Tool. Available at SSRN: <http://ssrn.com/abstract=2660651>.
+Citation: Dehghani, M., Johnson, K., M., Garten, J., Balasubramanian, V., Singh, A., Shankar, Y., Rajkumar, A., Parmar, N. J., Hoover, J., Pulickal, L. and Boghrati, R., Tacit: An Open-Source Text Analysis, Crawling and Interpretation Tool. Available at SSRN: [ssrn.com/abstract=2660651](http://ssrn.com/abstract=2660651).
 
 ## Voyant
 
-Voyant is available for textual analysis online at: https://voyant-tools.org/
+Voyant is available for textual analysis online at: [voyant-tools.org](https://voyant-tools.org/)
 
-From the Voyant website (https://voyant-tools.org/docs/#!/guide/about) we read:
+From the Voyant website ([voyant-tools.org/docs](https://voyant-tools.org/docs/#!/guide/about)) we read:
 
 > Voyant Tools is a web-based text reading and analysis environment. It is a scholarly project that is designed to facilitate reading and interpretive practices for digital humanities students and scholars as well as for the general public.
 

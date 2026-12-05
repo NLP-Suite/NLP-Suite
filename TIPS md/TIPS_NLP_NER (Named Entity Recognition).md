@@ -1,5 +1,5 @@
 ---
-title: "NER (Named Entity Recognition) Annotator"
+title: "Named entity recognition (NER)"
 ---
 
 The CoNLL table, produced in output (in csv format) by the parser you select in the NLP Suite setup (Stanford CoreNLP, Klein and Manning 2003; Stanza or spaCy), contains a field NER (Named Entity Recognition). NER can also be obtained without running the full parser, from the NER GUI, which offers BERT (the default), GLiNER, spaCy, Stanford CoreNLP and Stanza. BERT, GLiNER, spaCy and Stanza use the 18 OntoNotes tags; Stanford CoreNLP uses the classes below. See the TIPS “NER tags across packages” for how the tags compare.

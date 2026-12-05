@@ -1,5 +1,5 @@
 ---
-title: "Multi-Word Expressions (MWE) & Linking & Light Verbs"
+title: "Multi-word expressions, linking and light verbs"
 ---
 
 # What are Multi-Word Expressions (MWE)?
@@ -78,7 +78,7 @@ In this sentence “The provisions of this MOU will not <mark>give rise to</mark
 
 In this case, the light verb “give rise to” can be added in to the json file to help the algorithm extract certain verbs and objects:
 
-1. Go to <https://corenlp.run/> (or <https://stanfordnlp.github.io/CoreNLP/demo.html> and click the demo link), then paste the sentence containing that light verb and run it.
+1. Go to [corenlp.run](https://corenlp.run/) (or [stanfordnlp.github.io/CoreNLP/demo.html](https://stanfordnlp.github.io/CoreNLP/demo.html) and click the demo link), then paste the sentence containing that light verb and run it.
 
 2. Check the dependencies:
 

@@ -1,5 +1,5 @@
 ---
-title: "Annotation Extractor"
+title: "Annotation extractor"
 ---
 
 # Annotation extraction: What is it?

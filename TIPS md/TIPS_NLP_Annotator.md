@@ -1,5 +1,5 @@
 ---
-title: "Annotator"
+title: "HTML annotators"
 ---
 
 # Text Annotation

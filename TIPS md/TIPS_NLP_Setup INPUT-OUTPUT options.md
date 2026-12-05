@@ -1,5 +1,5 @@
 ---
-title: "Setup INPUT-OUTPUT options"
+title: "Setting up INPUT and OUTPUT"
 ---
 
 # Setting up I/O configuration options

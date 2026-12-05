@@ -1,10 +1,10 @@
 ---
-title: "Wordclouds Tagcrowd"
+title: "Word clouds with TagCrowd"
 ---
 
 # TagCrowd
 
-TagCrowd (https://tagcrowd.com/), one of the online word cloud services offered in the Wordclouds GUI, has some useful options:
+TagCrowd ([tagcrowd.com](https://tagcrowd.com/)), one of the online word cloud services offered in the Wordclouds GUI, has some useful options:
 
 - You can lemmatize words, i.e., consider some words as the same word (e.g., worked, work, works, working)
 

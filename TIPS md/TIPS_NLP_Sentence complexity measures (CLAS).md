@@ -4,7 +4,7 @@ title: "Sentence complexity measures (CLAS)"
 
 # Computerized Linguistic Analysis System (CLAS)
 
-The Computerized Linguistic Analysis System (CLAS; http://rxinformatics.umn.edu/clas.html) is designed to evaluate written language output for syntactic complexity. So far, three approaches to measuring complexity have been implemented: Yngve, Frazier and Syntactic Dependency Length. The current implementation relies on the output of the Stanford PCFG Parser (2011-06-08 release) (http://nlp.stanford.edu/software/lex-parser.shtml). The parser uses a PCFG grammar trained on a Wall Street Journal corpus (wsjPCFG.gz). CLAS is a separate program that the NLP Suite does not run. The Suite’s own Sentence complexity option (Sentence analysis GUI) computes Yngve and Frazier scores from a Stanza constituency parse; see the TIPS Sentence complexity.
+The Computerized Linguistic Analysis System (CLAS; [rxinformatics.umn.edu/clas.html](http://rxinformatics.umn.edu/clas.html)) is designed to evaluate written language output for syntactic complexity. So far, three approaches to measuring complexity have been implemented: Yngve, Frazier and Syntactic Dependency Length. The current implementation relies on the output of the Stanford PCFG Parser (2011-06-08 release) ([nlp.stanford.edu/…/lex-parser.shtml](http://nlp.stanford.edu/software/lex-parser.shtml)). The parser uses a PCFG grammar trained on a Wall Street Journal corpus (wsjPCFG.gz). CLAS is a separate program that the NLP Suite does not run. The Suite’s own Sentence complexity option (Sentence analysis GUI) computes Yngve and Frazier scores from a Stanza constituency parse; see the TIPS Sentence complexity.
 
 **The CLAS tool may encounter errors in processing files with a blank line at their end. If this is your case, please, open the file with a text editor and delete the last blank line.**
 
@@ -32,11 +32,11 @@ Roark, B., Mitchell, M., & Hollingshead, K. (2007). Syntactic complexity measure
 
 CLAS has been recently (June 19, 2011) refactored. The system still uses the Apache UIMA platform; however, the refactored code now relies on three more open source projects that make it easier to work with UIMA:
 
-1. uimaFIT - https://uima.apache.org/uimafit.html
+1. uimaFIT - [uima.apache.org/uimafit.html](https://uima.apache.org/uimafit.html)
 
-2. ClearTK - https://github.com/ClearTK/cleartk
+2. ClearTK - [github.com/ClearTK/cleartk](https://github.com/ClearTK/cleartk)
 
-3. BioMedICUS - https://github.com/nlpie/biomedicus
+3. BioMedICUS - [github.com/nlpie/biomedicus](https://github.com/nlpie/biomedicus)
 
 **Make sure that sentences are marked with a period followed by a space or CLAS will fail.** CLAS uses a probabilistic sentence detection algorithm which tends to be fairly accurate if the sentence boundaries are more or less clear. The output directory (./example/output/) will be populated with two output files for each input file - .xmi and .dat file. The xmi file contains all annotations (e.g., tokens, sentence boundaries, POS, etc.) in a serialized form. These xmi files are readable with tools that come with the Unstructured Information Management Architecture (UIMA). In particular, the UIMA CAS Visual Debugger can be used to read in the xmi files and visualize annotations and features.
 

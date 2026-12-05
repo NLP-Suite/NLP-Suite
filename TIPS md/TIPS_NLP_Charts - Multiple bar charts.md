@@ -1,5 +1,5 @@
 ---
-title: "Charts - Multiple bar charts"
+title: "Multiple bar charts"
 ---
 
 # Multiple bar charts

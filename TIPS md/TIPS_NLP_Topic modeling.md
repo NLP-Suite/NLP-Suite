@@ -24,7 +24,7 @@ What should your text files contain? It all depends upon the kind of analyses yo
 
 ## Chronologically-ordered Corpus
 
-With a corpus of text files arranged in chronological order (e.g., 1.txt is earlier than 2.txt), then you can graph this output in your spreadsheet program, and begin to see changes over time (see Robert Nelson _Mining the Dispatch_, http://dsl.richmond.edu/dispatch/).
+With a corpus of text files arranged in chronological order (e.g., 1.txt is earlier than 2.txt), then you can graph this output in your spreadsheet program, and begin to see changes over time (see Robert Nelson _Mining the Dispatch_, [dsl.richmond.edu/dispatch](http://dsl.richmond.edu/dispatch/)).
 
 ![](media/TIPS_NLP_Topic_modeling/0002-07.png)
 
@@ -36,7 +36,7 @@ R provides a topic-modeling algorithm (Structural Topic Modeling) that takes adv
 
 ### Stanford Topic Modeling Toolbox
 
-The Stanford Topic Modeling Toolbox (TMT) (https://nlp.stanford.edu/software/tmt/tmt-0.4/) brings topic modeling tools to social scientists and others who wish to perform analysis on datasets that have a substantial textual component. The toolbox features the ability to:
+The Stanford Topic Modeling Toolbox (TMT) ([nlp.stanford.edu/software/tmt/tmt-0.4](https://nlp.stanford.edu/software/tmt/tmt-0.4/)) brings topic modeling tools to social scientists and others who wish to perform analysis on datasets that have a substantial textual component. The toolbox features the ability to:
 
 ![](media/TIPS_NLP_Topic_modeling/0003-03.png)
 
@@ -52,17 +52,17 @@ The Stanford Topic Modeling Toolbox (TMT) (https://nlp.stanford.edu/software/tmt
 
 ### Gensim
 
-Gensim is a Python-based topic-modeling LDA algorithm (https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/). Gensim will display dynamic topic results as an html file. Since it is not easy to install Gensim, we created a Python algorithm for you.
+Gensim is a Python-based topic-modeling LDA algorithm ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). Gensim will display dynamic topic results as an html file. Since it is not easy to install Gensim, we created a Python algorithm for you.
 
 ![](media/TIPS_NLP_Topic_modeling/0004-00.png)
 
 ### Mallet
 
-For an easy tutorial on Mallet, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan http://programminghistorian.org/lessons/topic-modeling-and-mallet from which some of this documentation was taken.
+For an easy tutorial on Mallet, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan [programminghistorian.org](http://programminghistorian.org/lessons/topic-modeling-and-mallet) from which some of this documentation was taken.
 
 ### Mallet Installation
 
-Download MALLET from <http://mallet.cs.umass.edu/download.php> and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
+Download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
 
 **Wherever you install Mallet, remember that Mallet will bomb if the full installation file path contains blanks. Thus, `C:\Program files\Mallet` will cause Mallet to fail. But not `C:\Mallet_Installation\Mallet`.**
 

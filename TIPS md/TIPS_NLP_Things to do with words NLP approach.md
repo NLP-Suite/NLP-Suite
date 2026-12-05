@@ -1,5 +1,5 @@
 ---
-title: "Things to do with words NLP approach"
+title: "The NLP approach"
 ---
 
 # Things to Do with Words: NLP Approach
@@ -176,7 +176,7 @@ TIPS_NLP_Wordclouds Visualizing word clouds.pdf
 
 You can compute the frequency of words (or even characters in words) that occur alone (1gram or unigram), in pairs (2-gram or bigram), in sets of 3 (3-gram or trigram), 4… and so on. These will be visualized in Excel charts. You may even visualize them by sentence ID, i.e., plotting them in relation to where each type of n-gram occurs in the text. Some authors claim that n-grams, both characters and words, can be good indicators of an author’s style.
 
-The NLP Suite also comes with another way of visualizing n-grams, a tool very similar to the Google Ngram Viewer, https://books.google.com/ngrams. If your filenames embed a date (e.g., The New York Times_9-12-1919_3_1), the NLP Suite n-gram viewer plots the _frequency of the user-selected sets of words over time_ (via Excel line plots). Maybe some combinations of words have gone up or down in their use over time in the corpus. The n-gram viewer would tell you that.
+The NLP Suite also comes with another way of visualizing n-grams, a tool very similar to the Google Ngram Viewer, [books.google.com/ngrams](https://books.google.com/ngrams). If your filenames embed a date (e.g., The New York Times_9-12-1919_3_1), the NLP Suite n-gram viewer plots the _frequency of the user-selected sets of words over time_ (via Excel line plots). Maybe some combinations of words have gone up or down in their use over time in the corpus. The n-gram viewer would tell you that.
 
 Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 

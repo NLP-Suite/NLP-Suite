@@ -20,7 +20,7 @@ A “bot” is short for robot, a computer software that crawls the web and perf
 
 ## Software options
 
-There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub**. While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at http://www.outwit.com/products/hub/.
+There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub**. While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at [outwit.com/products/hub](http://www.outwit.com/products/hub/).
 
 **Caveat!**
 

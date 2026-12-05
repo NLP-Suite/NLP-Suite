@@ -1,14 +1,14 @@
 ---
-title: "Stanford CoreNLP memory issues"
+title: "Stanford CoreNLP: memory problems"
 ---
 
 # Stanford CoreNLP and Memory Issues
 
-In the Stanford CoreNLP GitHub website we read (https://stanfordnlp.github.io/CoreNLP/memory-time.html):
+In the Stanford CoreNLP GitHub website we read ([stanfordnlp.github.io/…/memory-time.html](https://stanfordnlp.github.io/CoreNLP/memory-time.html)):
 
 “**People not infrequently complain that Stanford CoreNLP is slow or takes a ton of memory.** In some configurations this is true. In other configurations, this is not true….”
 
-See also Christopher Manning’s advice at https://stackoverflow.com/questions/29352149/stanford-parser-out-of-memory
+See also Christopher Manning’s advice at [stackoverflow.com](https://stackoverflow.com/questions/29352149/stanford-parser-out-of-memory)
 
 ## Where does all the memory go when using Stanford CoreNLP?
 
@@ -112,7 +112,7 @@ You will see in a long list of items:
 
 6. Respond to the prompts to complete the uninstall
 
-and download the 64-bit version from https://adoptium.net
+and download the 64-bit version from [adoptium.net](https://adoptium.net)
 
 **_Display heap size settings_**
 

@@ -1,5 +1,5 @@
 ---
-title: "GIS: Geocoding"
+title: "Geocoding: from place names to coordinates"
 ---
 
 # Geocoding
@@ -54,17 +54,17 @@ There are also freeware available databases that one can download and then searc
 
 ### _OpenStreetMap_
 
-<http://www.openstreetmap.org/about>
+[openstreetmap.org/about](http://www.openstreetmap.org/about)
 
 OpenStreetMap is the database used by **Nominatim**, the NLP Suite’s default geocoder, and many other applications.
 
 ### _GeoNames_
 
-The **GeoNames** geographical database covers all countries and contains over eight million placenames that are available for download free of charge. See the GeoNames website at <http://www.geonames.org/>
+The **GeoNames** geographical database covers all countries and contains over eight million placenames that are available for download free of charge. See the GeoNames website at [geonames.org](http://www.geonames.org/)
 
 ### _Who’s On First_
 
-**Who’s On First** is an online system for developers that is attempting to eliminate some of the errors in the previous two databases (https://whosonfirst.org/).
+**Who’s On First** is an online system for developers that is attempting to eliminate some of the errors in the previous two databases ([whosonfirst.org](https://whosonfirst.org/)).
 
 ## Further geocoding options
 
@@ -72,13 +72,13 @@ The **GeoNames** geographical database covers all countries and contains over ei
 
 **Google Maps** provides an API that will do geocoding for you via an HTTP request, where an API is an Application Programming Interface, i.e., a set of routines, protocols, and tools for building software applications.
 
-<https://developers.google.com/maps/documentation/geocoding/overview>
+[developers.google.com/…/overview](https://developers.google.com/maps/documentation/geocoding/overview)
 
 ### _Google Earth Pro_
 
-**Google Earth Pro** (http://www.google.com/earth/)
+**Google Earth Pro** ([google.com/earth](http://www.google.com/earth/))
 
-In January 2015, Google made available for free its Google Earth Pro. You can download it at https://www.google.com/earth/versions/#download-pro
+In January 2015, Google made available for free its Google Earth Pro. You can download it at [google.com/earth/versions](https://www.google.com/earth/versions/#download-pro)
 
 Google Earth Pro is free and needs no licence key. It runs on Windows, Mac and Linux.
 
@@ -106,7 +106,7 @@ The table below compares the features of Google Earth and Google Earth Pro.
 
 ### _OpenRefine_
 
-OpenRefine (http://openrefine.org/) allows you to geocode using the Google Geocoding API.
+OpenRefine ([openrefine.org](http://openrefine.org/)) allows you to geocode using the Google Geocoding API.
 
 To do so, first import a file with at least the list of addresses you wish to geocode. OpenRefine supports the following file formats: TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents.
 
@@ -166,7 +166,7 @@ You can also use a combination of CARTO (formerly CartoDB; a paid service, with 
 
 #### Geocoding in CartoDB
 
-Open the CARTO website (https://carto.com/) in your default browser. Create a free account and you will enter a page similar to this:
+Open the CARTO website ([carto.com](https://carto.com/)) in your default browser. Create a free account and you will enter a page similar to this:
 
 ![](media/TIPS_NLP_GIS_Geocoding/0009-00.png)
 
@@ -204,7 +204,7 @@ Alternatively, if you would prefer not to use QGIS, you can export the data as a
 
 #### Geocoding in QGIS
 
-QGIS is a free, open-source GIS software that is an alternative to ArcGIS. It is useable on Windows, Macs and Linux. You can download QGIS from https://qgis.org/download/.
+QGIS is a free, open-source GIS software that is an alternative to ArcGIS. It is useable on Windows, Macs and Linux. You can download QGIS from [qgis.org/download](https://qgis.org/download/).
 
 You can geocode data in QGIS but you will need to download and install the **plugin “mmqgis”**, which has batch geocoding capabilities.
 

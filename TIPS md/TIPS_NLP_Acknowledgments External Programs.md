@@ -1,24 +1,24 @@
 ---
-title: "Acknowledgments External Programs"
+title: "Acknowledgments: external programs"
 ---
 
 # Acknowledgments on External NLP Tools
 
 ## Stanza
 
-Website: https://stanfordnlp.github.io/stanza/
+Website: [stanfordnlp.github.io/stanza](https://stanfordnlp.github.io/stanza/)
 
 Peng Qi, Yuhao Zhang, Yuhui Zhang, Jason Bolton and Christopher D. Manning. 2020. Stanza: A Python Natural Language Processing Toolkit for Many Human Languages. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations.
 
 ## spaCy
 
-Website: https://spacy.io
+Website: [spacy.io](https://spacy.io)
 
-Matthew Honnibal, Ines Montani, Sofie Van Landeghem and Adriane Boyd. 2020. spaCy: Industrial-strength Natural Language Processing in Python. https://doi.org/10.5281/zenodo.1212303
+Matthew Honnibal, Ines Montani, Sofie Van Landeghem and Adriane Boyd. 2020. spaCy: Industrial-strength Natural Language Processing in Python. [doi.org/10.5281/zenodo.1212303](https://doi.org/10.5281/zenodo.1212303)
 
 ## Stanford CoreNLP
 
-Website: https://stanfordnlp.github.io/CoreNLP/
+Website: [stanfordnlp.github.io/CoreNLP](https://stanfordnlp.github.io/CoreNLP/)
 
 ### CoreNLP pipeline
 
@@ -68,11 +68,11 @@ Kristina Toutanova, Dan Klein, Christopher Manning, and Yoram Singer. 2003. Feat
 
 ### Named Entity Recognition
 
-Jenny Rose Finkel, Trond Grenager, and Christopher Manning. 2005. Incorporating Non-local Information into Information Extraction Systems by Gibbs Sampling. Proceedings of the 43rd Annual Meeting of the Association for Computational Linguistics (ACL 2005), pp. 363-370. http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf
+Jenny Rose Finkel, Trond Grenager, and Christopher Manning. 2005. Incorporating Non-local Information into Information Extraction Systems by Gibbs Sampling. Proceedings of the 43rd Annual Meeting of the Association for Computational Linguistics (ACL 2005), pp. 363-370. [nlp.stanford.edu/…/gibbscrf3.pdf](http://nlp.stanford.edu/~manning/papers/gibbscrf3.pdf)
 
 ## WordNet
 
-Website: https://wordnet.princeton.edu/wordnet/
+Website: [wordnet.princeton.edu/wordnet](https://wordnet.princeton.edu/wordnet/)
 
 George A. Miller (1995). WordNet: A Lexical Database for English. Communications of the ACM Vol. 38, No. 11: 39-41.
 
@@ -80,28 +80,28 @@ Christiane Fellbaum (1998, ed.) WordNet: An Electronic Lexical Database. Cambrid
 
 ## FrameNet
 
-Website: https://framenet.icsi.berkeley.edu/fndrupal/
+Website: [framenet.icsi.berkeley.edu/fndrupal](https://framenet.icsi.berkeley.edu/fndrupal/)
 
 Baker, Collin F., Charles J. Fillmore, and John B. Lowe. 1998. The Berkeley FrameNet Project. In COLING-ACL 1998. DOI: 10.3115/980845.980860
 
 ## Gephi
 
-Website: https://gephi.org
+Website: [gephi.org](https://gephi.org)
 
 Bastian M., Heymann S., Jacomy M. (2009). Gephi: an open source software for exploring and manipulating networks. International AAAI Conference on Weblogs and Social Media.
 
 ## CLAS
 
-Computerized Linguistic Analysis System (CLAS). Website: http://rxinformatics.umn.edu/clas.html. Copyright 2010 University of Minnesota. All rights reserved.
+Computerized Linguistic Analysis System (CLAS). Website: [rxinformatics.umn.edu/clas.html](http://rxinformatics.umn.edu/clas.html). Copyright 2010 University of Minnesota. All rights reserved.
 
 ## MALLET
 
-Website: http://mallet.cs.umass.edu/index.php
+Website: [mallet.cs.umass.edu/index.php](http://mallet.cs.umass.edu/index.php)
 
-McCallum, Andrew Kachites. 2002. “MALLET: A Machine Learning for Language Toolkit.” http://mallet.cs.umass.edu.
+McCallum, Andrew Kachites. 2002. “MALLET: A Machine Learning for Language Toolkit.” [mallet.cs.umass.edu](http://mallet.cs.umass.edu).
 
 ## Gensim (Word2Vec)
 
-Website: https://radimrehurek.com/gensim/
+Website: [radimrehurek.com/gensim](https://radimrehurek.com/gensim/)
 
 Řehůřek, Radim, and Petr Sojka. 2010. Software Framework for Topic Modelling with Large Corpora. In Proceedings of the LREC 2010 Workshop on New Challenges for NLP Frameworks, pp. 45–50.

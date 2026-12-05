@@ -14,7 +14,7 @@ And **how large is large**? What would be considered the **least number of docum
 
 Comparisons of documents in the hundreds and in the thousands yield significantly different results. Results based on thousands of documents are more reliable when evaluated by humans. In case of comparing different models (through topic coherence) it tells them apart to a good degree, whereas they tend to converge when the documents are in hundreds.
 
-A good source of information for Gensim topic modeling is Micah Saxton’s “Topic Modeling Best Practices” (<https://msaxton.github.io/topic-model-best-practices/>).
+A good source of information for Gensim topic modeling is Micah Saxton’s “Topic Modeling Best Practices” ([msaxton.github.io/…/topic-model-best-practices](https://msaxton.github.io/topic-model-best-practices/)).
 
 # Take-away lessons
 
