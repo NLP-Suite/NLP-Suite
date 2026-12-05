@@ -14,7 +14,7 @@ Semantic aggregation means grouping words into higher-level meaning categories: 
 
 ## WordNet (Miller, Princeton)
 
-WordNet is a large lexical database of English in which nouns, verbs, adjectives and adverbs are grouped into synsets — sets of cognitive synonyms, each expressing one concept — interlinked in a hierarchy by conceptual and lexical relations. Unlike a thesaurus, WordNet links specific word senses (so neighbours are sense-disambiguated) and labels the relations between them.
+WordNet is a large lexical database of English in which nouns, verbs, adjectives and adverbs are grouped into synsets (sets of cognitive synonyms, each expressing one concept) and interlinked in a hierarchy by conceptual and lexical relations. Unlike a thesaurus, WordNet links specific word senses (so neighbours are sense-disambiguated) and labels the relations between them.
 
 More than 80% of WordNet entries are collocations (multi-word expressions such as coming out, stand in line, customs duty). The NLP Suite uses the noun and verb synsets only (it ignores adjectives, adverbs and function words).
 
@@ -26,7 +26,7 @@ Because WordNet is hierarchical, aggregation climbs UP via hypernymy (X is a kin
 
 **Engine.** Earlier releases used a Java tool built on the MIT JWI (Java WordNet Interface); the current NLP Suite reimplements WordNet access in Python through NLTK (no Java required). A search from the noun synset ‘person’ yields some 19,000 proper and improper names of individuals, groups and organizations (saved as social-actor-list.csv in the lib/wordLists subdirectory); ‘animal’ yields over 14,000. Because proper nouns have an upper-case initial and improper nouns a lower-case initial, the two can be separated by case (see the Style Analysis GUI’s ‘Words with capital initial (proper nouns)’).
 
-**Aggregation levels.** WordNet is a linked graph, not a simple tree, so a synset can sit at different depths along different paths (e.g., ‘anger’ is reachable as feeling → emotion → anger, but also via state → ... → anger). Historically the Suite could only aggregate all the way UP to the 25/15 top synsets. It can now also aggregate to lower-level ANCHOR synsets that YOU choose (typed in the category field): each word climbs to the nearest of your anchors — e.g., anchors person, artifact give ‘violence against people vs things’.
+**Aggregation levels.** WordNet is a linked graph, not a simple tree, so a synset can sit at different depths along different paths (e.g., ‘anger’ is reachable as feeling → emotion → anger, but also via state → ... → anger). Historically the Suite could only aggregate all the way UP to the 25/15 top synsets. It can now also aggregate to lower-level ANCHOR synsets that YOU choose (typed in the category field): each word climbs to the nearest of your anchors, so, for example, the anchors person and artifact give ‘violence against people vs things’.
 
 ## VerbNet (based on Levin; built by Palmer group)
 
@@ -36,7 +36,7 @@ VerbNet (Kipper Schuler, Palmer et al., University of Colorado) turns Levin’s 
 
 ## FrameNet (Fillmore, Berkeley)
 
-FrameNet is built on Charles Fillmore’s frame semantics: a word’s meaning can only be understood against a FRAME — a schematic situation with participant roles called frame elements. The verb buy evokes a Commerce frame with a Buyer, Seller, Goods and Money. FrameNet (Baker, Fillmore & Lowe, 1998) catalogues these frames and the lexical units (words) that evoke them. It covers NOUNS and VERBS — including event nouns such as assassination.
+FrameNet is built on Charles Fillmore’s frame semantics: a word’s meaning can only be understood against a FRAME, a schematic situation with participant roles called frame elements. The verb buy evokes a Commerce frame with a Buyer, Seller, Goods and Money. FrameNet (Baker, Fillmore & Lowe, 1998) catalogues these frames and the lexical units (words) that evoke them. It covers NOUNS and VERBS, including event nouns such as assassination.
 
 |  | WordNet | VerbNet | FrameNet |
 |----|----|----|----|
@@ -51,9 +51,9 @@ The three are organized very differently, which matters when you want to drill f
 
 |  | Structure | Zoom down to finer categories? |
 |----|----|----|
-| WordNet | Deep IS-A hierarchy (hypernym → hyponym) | Yes, many levels — e.g. person is 7+ levels deep on the noun side; you can keep descending to ever-finer synsets. This is WordNet’s defining structure and what Zoom IN/DOWN exploits. |
-| VerbNet | Shallow: 237 top classes + 192 subclasses | One to two levels — e.g. admire-31.2 → subclass admire-31.2-1. Subclasses keep the parent’s core meaning but add syntactic/role restrictions. (The decimal numbering, e.g. 42.1/42.2, is sibling refinement; the -1 suffix is the actual subclass step.) |
-| FrameNet | Network (DAG) of typed frame relations | Partly — the Inheritance relation gives narrower children (e.g. Killing → Execution), but a frame can have several parents and other relation types (Using, Causative_of, Subframe, Precedes), so it is a graph, not a clean tree. |
+| WordNet | Deep IS-A hierarchy (hypernym → hyponym) | Yes, many levels. For example, person is 7+ levels deep on the noun side, and you can keep descending to ever-finer synsets. This is WordNet’s defining structure and what Zoom IN/DOWN exploits. |
+| VerbNet | Shallow: 237 top classes + 192 subclasses | One to two levels, e.g. admire-31.2 → subclass admire-31.2-1. Subclasses keep the parent’s core meaning but add syntactic/role restrictions. (The decimal numbering, e.g. 42.1/42.2, is sibling refinement; the -1 suffix is the actual subclass step.) |
+| FrameNet | Network (DAG) of typed frame relations | Partly: the Inheritance relation gives narrower children (e.g. Killing → Execution), but a frame can have several parents and other relation types (Using, Causative_of, Subframe, Precedes), so it is a graph, not a clean tree. |
 
 In short: WordNet is genuinely, deeply hierarchical; VerbNet has a thin class→subclass hierarchy; FrameNet is a relational network in which ‘inherits-from’ is only one of several links.
 
@@ -63,11 +63,11 @@ A bare verb is polysemous: hang belongs to several VerbNet classes, and lynch ma
 
 The accurate path starts from a disambiguated predicate SENSE, obtained through Semantic Role Labeling (SRL; it runs only when the NLP Suite runs from source code, not in the downloaded zip). This is made possible by Martha Palmer’s work:
 
-- PropBank (Palmer, Gildea & Kingsbury, 2005) annotates each verb sense with its semantic roles — the layer an SRL system predicts.
+- PropBank (Palmer, Gildea & Kingsbury, 2005) annotates each verb sense with its semantic roles, which is the layer an SRL system predicts.
 
 - SemLink (Palmer, 2009) is the bridge mapping PropBank sense ↔ VerbNet class ↔ FrameNet frame.
 
-So once SRL tags a predicate with its PropBank sense, SemLink resolves the CORRECT VerbNet class and FrameNet frame for that occurrence (e.g., murder.01 → VerbNet 42.1 → FrameNet Killing) — no guessing from the bare lemma. VerbNet/FrameNet aggregation is therefore most reliable when fed from SRL output rather than a raw word list.
+So once SRL tags a predicate with its PropBank sense, SemLink resolves the CORRECT VerbNet class and FrameNet frame for that occurrence (e.g., murder.01 → VerbNet 42.1 → FrameNet Killing) without guessing from the bare lemma. VerbNet/FrameNet aggregation is therefore most reliable when fed from SRL output rather than a raw word list.
 
 # Using the GUI
 

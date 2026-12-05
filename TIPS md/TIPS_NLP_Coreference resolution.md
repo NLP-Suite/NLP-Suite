@@ -10,7 +10,7 @@ Coreference resolution is the process of linking references to the same entity i
 
 ![](media/TIPS_NLP_Coreference_resolution/0001-04.png)
 
-(image © <https://nlp.stanford.edu/projects/coref.shtml)>
+(image © [Stanford NLP Group](https://stanfordnlp.github.io/CoreNLP/coref.html))
 
 The red expressions (I, my, and she) refer to the same entity, and the blue expressions (Nader and he) refer to a different entity. It is necessary to determine which expressions refer to which entities for many different NLP tasks, such as summarization, question answering, and information extraction.
 
@@ -44,7 +44,7 @@ Would become:
 
 ## Two types of coreference: nominal & pronominal
 
-CoreNLP approaches implement both **pronominal** (i.e., pronouns referring to nouns, e.g., “Barack Obama came to Boston; _he_ said that…”) and **nominal** (i.e., nouns referring to other nouns, e.g., “Barack Obama came to Boston; _the President_ said that…”) coreference resolution. The algorithms do NOT resolve adverbial coreference (i.e., adverbs referring to nouns, e.g., “Barack Obama came to Boston; _there_ Obama said that…”).
+CoreNLP approaches implement both **pronominal** (i.e., pronouns referring to nouns, e.g., “Barack Obama came to Boston; _he_ said that…”) and **nominal** (i.e., nouns referring to other nouns, e.g., “Barack Obama came to Boston; _the President_ said that…”) coreference resolution. The algorithms do **not** resolve adverbial coreference (i.e., adverbs referring to nouns, e.g., “Barack Obama came to Boston; _there_ Obama said that…”).
 
 The NLP Suite implementation of coreference filters out the nominal coreference and focuses on the **pronominal coreference**. Too many errors otherwise.
 
@@ -82,7 +82,7 @@ On the **left-hand side**,
 
 pronouns resolved by the coreference package are tagged in **RED**.
 
-pronouns **NOT** resolved by the coreference package are tagged in **BLUE**.
+pronouns **not** resolved by the coreference package are tagged in **BLUE**.
 
 On the **right-hand side**,
 

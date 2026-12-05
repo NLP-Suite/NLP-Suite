@@ -76,9 +76,9 @@ Plus: all standard chart types via Excel and Plotly.
 
 ## Pre-Processing Tools
 
-* File type converters (PDF/DOCX/RTF to TXT)
+* File type converters (PDF/DOCX/RTF to txt)
 * File mergers and splitters
-* File checkers and cleaners (UTF-8 compliance, spelling)
+* File checkers and cleaners (utf-8 compliance, spelling)
 * Data handling scripts, including database and SQL queries
 * PC-ACE relational database analysis tools
 

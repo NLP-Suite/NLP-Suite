@@ -6,11 +6,11 @@ The standalone NLP Suite build bundles most of what you need. The tools listed b
 
 | Tool | When needed | Alternative already included | Download |
 |------|------------|------------------------------|----------|
-| **Stanford CoreNLP** | Only if you select CoreNLP as your NLP package for parsing, NER, or sentiment analysis | **Stanza** is bundled and covers parsing, NER and sentiment. A few annotators (gender, quote, normalized dates, OpenIE) need CoreNLP | [stanford.edu](https://stanfordnlp.github.io/CoreNLP/) |
-| **Google Earth Pro** | For KML map visualizations | **Folium** (bundled) creates interactive HTML maps automatically when Google Earth is not installed | [google.com/earth](https://www.google.com/earth/about/versions/#earth-pro) |
-| **Google Maps API key** | For Google Maps visualizations | **Folium** (bundled) is used automatically as a fallback | [developers.google.com](https://developers.google.com/maps/documentation/javascript/get-api-key) |
+| **Stanford CoreNLP** | Only if you select CoreNLP as your NLP package for parsing, NER, or sentiment analysis | **Stanza** is bundled and covers parsing, NER and sentiment. A few annotators (gender, quote, normalized dates, OpenIE) need CoreNLP | [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/) |
+| **Google Earth Pro** | For KML map visualizations | **Folium** (bundled) creates interactive HTML maps automatically when Google Earth is not installed | [Google Earth Pro](https://www.google.com/earth/about/versions/#earth-pro) |
+| **Google Maps API key** | For Google Maps visualizations | **Folium** (bundled) is used automatically as a fallback | [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key) |
 | **Gephi** | For interactive network graph exploration | **vis.js** (bundled) produces interactive HTML network graphs | [gephi.org](https://gephi.org/users/download/) |
-| **MALLET** | For LDA topic modeling via MALLET | **Gensim LDA** (bundled) provides topic modeling without external software | [mallet.cs.umass.edu](http://mallet.cs.umass.edu/download.php) |
+| **MALLET** | For LDA topic modeling via MALLET | **Gensim LDA** (bundled) provides topic modeling without external software | [MALLET's GitHub releases](https://github.com/mimno/Mallet/releases) |
 
 Everything else (Python, Java for CoreNLP, WordNet) comes with the NLP Suite or downloads itself when first needed. On Windows, if a tool fails with a DLL error, install the Microsoft C++ Redistributable (see [Troubleshooting](Troubleshooting)).
 

@@ -20,7 +20,7 @@ The label groups together a number of tools for dealing with the automatic compu
 
 ## Corpus
 
-The tools in this group can ONLY be applied to a set of documents in input. They cannot be applied to a single document. Topic modeling with MALLET requires a further download and installation of the freeware MALLET.
+The tools in this group can **only** be applied to a set of documents in input. They cannot be applied to a single document. Topic modeling with MALLET requires a further download and installation of the freeware MALLET.
 
 ![](media/TIPS_NLP_NLP_Suite_Tools_of_linguistic_analysis/0002-03.png)
 

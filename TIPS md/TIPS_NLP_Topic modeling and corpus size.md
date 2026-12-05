@@ -14,7 +14,7 @@ And **how large is large**? What would be considered the **least number of docum
 
 Comparisons of documents in the hundreds and in the thousands yield significantly different results. Results based on thousands of documents are more reliable when evaluated by humans. In case of comparing different models (through topic coherence) it tells them apart to a good degree, whereas they tend to converge when the documents are in hundreds.
 
-A good source of information for Gensim topic modeling is Micah Saxton’s “Topic Modeling Best Practices” ([msaxton.github.io/…/topic-model-best-practices](https://msaxton.github.io/topic-model-best-practices/)).
+A good source of information for Gensim topic modeling is Micah Saxton’s “[Topic Modeling Best Practices](https://msaxton.github.io/topic-model-best-practices/)”.
 
 # Take-away lessons
 
@@ -30,7 +30,7 @@ A good source of information for Gensim topic modeling is Micah Saxton’s “To
 
 No document count can tell you this, and a corpus that clears every rule of thumb can still produce topics that do not hold. Two checks answer it directly, and both take minutes.
 
-**Run it twice.** LDA starts from a random initialisation, so fit the model a second time and compare. If the same topics come back — the same words, grouped the same way — they are a property of your corpus. If they move about, they are a property of that particular run, and no amount of interpretation will fix that. This is the single most useful check, and the one most often skipped.
+**Run it twice.** LDA starts from a random initialisation, so fit the model a second time and compare. If the same topics come back, with the same words grouped the same way, they are a property of your corpus. If they move about, they are a property of that particular run, and no amount of interpretation will fix that. This is the single most useful check, and the one most often skipped.
 
 **Vary the number of topics.** The NLP Suite’s default of 20 is a starting point, not a finding. Fit for several values and see which topics survive: the ones that persist across settings are the solid ones. Topic coherence scores can guide the choice, but read the topics themselves: a coherent-looking score over word lists nobody can name is not a result.
 

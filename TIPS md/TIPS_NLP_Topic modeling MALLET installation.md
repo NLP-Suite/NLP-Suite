@@ -8,7 +8,7 @@ title: "Installing MALLET"
 
 ## Windows Instructions
 
-The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
+MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its GitHub releases page](https://github.com/mimno/Mallet/releases).
 
 ## JAVA installation (from source code only)
 
@@ -24,15 +24,15 @@ So… no need for you to setup the environment variable. But, if you really want
 
 To modify environment variable, go to Start and enter environment in the search bar.
 
-![](media/TIPS_NLP_Topic_modeling_Mallet_installation/0001-12.png)
+![](media/TIPS_NLP_Topic_modeling_MALLET_installation/0001-12.png)
 
 Click on the first entry and click on NEW.
 
-![](media/TIPS_NLP_Topic_modeling_Mallet_installation/0002-01.png)
+![](media/TIPS_NLP_Topic_modeling_MALLET_installation/0002-01.png)
 
 Enter MALLET_HOME under Variable name and the full MALLET installation directory path (e.g., C:\Installation_path\Mallet) under Variable value. Then click OK. And OK again in the previous form.
 
-![](media/TIPS_NLP_Topic_modeling_Mallet_installation/0002-03.png)
+![](media/TIPS_NLP_Topic_modeling_MALLET_installation/0002-03.png)
 
 **Reboot the machine for the environment variable to take effect.**
 
@@ -40,7 +40,7 @@ Enter MALLET_HOME under Variable name and the full MALLET installation directory
 
 Comparing to Windows, the installation of MALLET on macOS is similar yet easier.
 
-The project page of MALLET is [mallet.cs.umass.edu](http://mallet.cs.umass.edu/). You can download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php).
+MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its GitHub releases page](https://github.com/mimno/Mallet/releases).
 
 ## JAVA installation (from source code only)
 
@@ -50,7 +50,7 @@ From source code, you will also need to install the Java Development Kit.
 
 **Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause MALLET to fail. But not C:\Mallet_Installation\Mallet.**
 
-The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause MALLET to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
+The same is true for the directory where the txt corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your txt files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause MALLET to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
 
 ## References
 
@@ -62,6 +62,6 @@ Sievert, Carson and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing a
 
 ## Further readings: More TIPS files
 
-- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>)
+- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling MALLET.pdf>)
 - [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>)
 - [Installing Java](<TIPS_NLP_Java download install run.pdf>)

@@ -22,9 +22,9 @@ If any I/O values are missing (as in the GUI displayed here), a warning message 
 
 ![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0003-00.png)
 
-### Select INPUT TXT file
+### Select INPUT txt file
 
-Click on the _Select INPUT TXT file_ button if you wish to process a single txt file.
+Click on the _Select INPUT txt file_ button if you wish to process a single txt file.
 
 ### Select INPUT files directory
 
@@ -32,11 +32,11 @@ Click on the _Select INPUT files directory_ button if you wish to process all th
 
 ### The INPUT/OUTPUT options are mutually exclusive
 
-The two I/O options _Select INPUT TXT file_ and _Select INPUT files directory_ are mutually exclusive, i.e., you can only enter one or the other. If you have selected a txt file (as displayed on the I/O widgets) and would rather select a txt file directory, simply click the _Select INPUT files directory_ button and select a directory. The option associated with the _Select INPUT TXT file_ button will be cleared and the next directory option will be displayed.
+The two I/O options _Select INPUT txt file_ and _Select INPUT files directory_ are mutually exclusive, i.e., you can only enter one or the other. If you have selected a txt file (as displayed on the I/O widgets) and would rather select a txt file directory, simply click the _Select INPUT files directory_ button and select a directory. The option associated with the _Select INPUT txt file_ button will be cleared and the next directory option will be displayed.
 
 ### Select OUTPUT files directory
 
-Click on the _Select OUTPUT files directory_ button to select the directory where all the files produced by the NLP Suite tools (csv, txt, html, kml, jpg) will be saved.
+Click on the _Select OUTPUT files directory_ button to select the directory where all the files produced by the NLP Suite tools (csv, txt, html, KML, jpg) will be saved.
 
 Values saved in the _NLP_default_IO_config.csv_ file will be used for all GUIs in the NLP Suite, unless otherwise specified for a specific GUI.
 

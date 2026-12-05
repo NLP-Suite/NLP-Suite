@@ -12,17 +12,17 @@ The checks can be applied to an ongoing project (to catch problems while data co
 
 ## 2. How your data must be organized
 
-This is the one prerequisite. Your documents must be grouped into **subfolders, one per cluster**. In the lynching project a “cluster” is an _event_ and the documents are newspaper articles — but the tools are general: clusters may equally be topics (short stories), informants (field notes) or recipients (letters).
+This is the one prerequisite. Your documents must be grouped into **subfolders, one per cluster**. In the lynching project a “cluster” is an _event_ and the documents are newspaper articles, but the tools are general: clusters may equally be topics (short stories), informants (field notes) or recipients (letters).
 
-- One subfolder per cluster, holding only that cluster's documents. Folders may be named by event ID (3), by ID and name (3_Jim Cobb), or by ID, name and year (3_Jim Cobb_1918) — whatever convention you adopt, keep it consistent.
+- One subfolder per cluster, holding only that cluster's documents. Folders may be named by event ID (3), by ID and name (3_Jim Cobb), or by ID, name and year (3_Jim Cobb_1918). Whatever convention you adopt, keep it consistent.
 
-- Document filenames embed metadata separated by an underscore: newspaper, date, page, column — e.g. The Atlanta Constitution_01-22-1892_4_2.
+- Document filenames embed metadata separated by an underscore (newspaper, date, page, column), e.g. The Atlanta Constitution_01-22-1892_4_2.
 
 - Event information may be appended after a _double_ underscore (`__`), e.g. `The Atlanta Constitution_01-22-1892_4_2__3` or `The Atlanta Constitution_05-24-1918_2_1__Jim Cobb`.
 
 - The date embedded in the filename is what makes the time-based options work (and the “Filename embeds date” checkbox).
 
-For **Find the missing character** you additionally need a second folder of _compilations_ (the human-written summary of each cluster), one file per cluster, named after the cluster ID — e.g. 3.txt.
+For **Find the missing character** you also need a second folder of _compilations_ (the human-written summary of each cluster), one file per cluster, named after the cluster ID, e.g. 3.txt.
 
 ## 3. The eight checks
 
@@ -39,13 +39,13 @@ Each check has its own detailed TIPS; use the dropdown menu at the bottom of the
 |**Find the character's** **home**|the most likely cluster for loose/unfiled documents|POS + NER, or date matching|
 |**Find the plagiarist**|documents that are near-duplicates of each other (how much sources copied one another)|TF-IDF + cosine similarity|
 
-**A note on knowledge bases.** _Find the character_ and _Find the character's ancestor_ share one checkbox in the GUI, “Find the character & the ancestor (via WordNet, VerbNet, FrameNet)”, which opens the Semantic aggregation GUI, where you choose the knowledge base: **WordNet** (synsets), **VerbNet** (verb classes) or **FrameNet** (semantic frames). Which one to use depends on what you are aggregating: WordNet organizes _nouns_ into an is-a hierarchy and is what produces the list of social actors, while VerbNet and FrameNet come into their own for _verbs_ and for the frames (and frame roles) in which actors appear — for example the “talk”, “say”, “write” verbs of communication above.
+**A note on knowledge bases.** _Find the character_ and _Find the character's ancestor_ share one checkbox in the GUI, “Find the character & the ancestor (via WordNet, VerbNet, FrameNet)”, which opens the Semantic aggregation GUI, where you choose the knowledge base: **WordNet** (synsets), **VerbNet** (verb classes) or **FrameNet** (semantic frames). Which one to use depends on what you are aggregating. WordNet organizes _nouns_ into an is-a hierarchy and is what produces the list of social actors, while VerbNet and FrameNet come into their own for _verbs_ and for the frames (and frame roles) in which actors appear, for example the “talk”, “say”, “write” verbs of communication above.
 
 One caveat for this pipeline: _Find the missing character_ and _Find the intruder_ compare your documents against the social-actor list stored as social-actor-list.csv in the lib/wordLists folder, which is built from WordNet. So whichever knowledge base you explore for aggregation, it is the WordNet-derived actor list that those two checks actually read.
 
 ## 4. A suggested order of use
 
-The checks are independent — run whichever you need — but they build on each other naturally:
+The checks are independent, so run whichever you need, but they build on each other naturally:
 
 - Start with **filenames well-formedness**: everything downstream reads metadata out of the filenames.
 
@@ -59,7 +59,7 @@ The checks are independent — run whichever you need — but they build on each
 
 ## 5. Which NLP parser is used
 
-The checks that parse text (_Find the missing character_ and _Find the intruder_) use the NLP package you selected in the NLP Suite setup — **Stanford CoreNLP, Stanza, or spaCy**. You are only asked for the Stanford CoreNLP directory when CoreNLP is the package you selected. Note that named-entity results differ somewhat between packages, since each uses a different model: if you switch package mid-project, re-check a few clusters before comparing old and new output.
+The checks that parse text (_Find the missing character_ and _Find the intruder_) use the NLP package you selected in the NLP Suite setup: **Stanford CoreNLP, Stanza, or spaCy**. You are only asked for the Stanford CoreNLP directory when CoreNLP is the package you selected. Note that named-entity results differ somewhat between packages, since each uses a different model: if you switch package mid-project, re-check a few clusters before comparing old and new output.
 
 ## 6. Reference
 

@@ -4,7 +4,7 @@ title: "Statistics tools"
 
 # Text Statistics Tool
 
-The NLP Suite computes statistics through two dedicated GUIs — Statistics (txt files) for raw corpora and Statistics (csv files) for tabular data (including the csv tables produced by other NLP Suite tools) — plus association statistics for n-grams and collocations. All options produce csv output and charts.
+The NLP Suite computes statistics through two dedicated GUIs, Statistics (txt files) for raw corpora and Statistics (csv files) for tabular data (including the csv tables produced by other NLP Suite tools), plus association statistics for n-grams and collocations. All options produce csv output and charts.
 
 ## Statistics on text corpora: “Compute corpus statistics”
 
@@ -40,7 +40,7 @@ Also: _Compute corpus statistics by POS (Part-of-Speech) tag value_: the above, 
 
 ## Statistics on csv / tabular data
 
-- **_Compute statistics on all csv-file fields (numeric fields only)_**: Mean, Median, Mode, Sum, Minimum, Maximum, Count, Standard deviation, Variance — with an optional Group-by field (e.g. mean value per country/year).
+- **_Compute statistics on all csv-file fields (numeric fields only)_**: Mean, Median, Mode, Sum, Minimum, Maximum, Count, Standard deviation, Variance, with an optional Group-by field (e.g. mean value per country/year).
 
 - **_Compute frequencies of csv-file field(s)_**: value counts for one or more columns.
 

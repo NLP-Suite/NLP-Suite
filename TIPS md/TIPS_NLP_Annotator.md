@@ -14,21 +14,21 @@ You typically manually annotate a text (sometimes in different colors) to stress
 
 ## The Annotator GUI
 
-The NLP Suite provides a number of Python 3 scripts for annotating a text in HTML format, with the DBpedia, YAGO and Wikipedia knowledge graphs, with WordNet, by gender, or with csv dictionaries, and for extracting annotations from an HTML file.
+The NLP Suite provides a number of Python 3 scripts for annotating a text in html format, with the DBpedia, YAGO and Wikipedia knowledge graphs, with WordNet, by gender, or with csv dictionaries, and for extracting annotations from an html file.
 
 ![](media/TIPS_NLP_Annotator/0002-00.png)
 
 ## HTML: What is it?
 
-Both dictionary and DBpedia annotators create HTML files in output. Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser.
+Both dictionary and DBpedia annotators create html files in output. Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser.
 
-### HTML file: What does it look like in a web browser?
+### html file: What does it look like in a web browser?
 
 Depending upon the ontology classes you choose to annotate (e.g., Thing, the top DBpedia class) and the color you choose for the annotations (blue, the default), this is what the beginning of Faulkner’s short story _Dry September_ looks like (annotated with DBpedia option).
 
 ![](media/TIPS_NLP_Annotator/0002-05.png)
 
-#### HTML file: What does it look like in a text editor?
+#### html file: What does it look like in a text editor?
 
 You can open an html file in a text editor to reveal the code behind it. Here is what it looks like:
 
@@ -57,13 +57,13 @@ In the first case, the filename tells me that Faulkner’s _Dry September_ was a
 
 In the second case, the filename tells me that Faulkner’s _Dry September_ was annotated via a dictionary.
 
-HTML files that have undergone multiple dictionary annotations are similarly marked.
+html files that have undergone multiple dictionary annotations are similarly marked.
 
 - `NLP_DBpedia_annotated_dict_annotated_Faulkner_Dry September.html`
 - `NLP_DBpedia_annotated_multiDict_annotated_Faulkner_Dry September.html`
 - `NLP_multiDict_annotated_Faulkner_Dry September.html`
 
-In the first case, the filename tells me that the DBpedia-annotated HTML file of Faulkner’s _Dry September_ has been re-annotated via a dictionary.
+In the first case, the filename tells me that the DBpedia-annotated html file of Faulkner’s _Dry September_ has been re-annotated via a dictionary.
 
 In the second case, that same html file has been re-annotated multiple times via a dictionary.
 

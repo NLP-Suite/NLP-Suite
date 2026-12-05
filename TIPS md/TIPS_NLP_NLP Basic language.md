@@ -40,7 +40,7 @@ Sometimes, stopwords are also called **junk words** or **function words**, as op
 
 **Caveat.** Pennebaker’s work on function words show the importance these words have in detecting people’s writing style and psychological state (Pennebaker and King 1999; Pennebaker et al. 2003; Chung and Pennebaker 2007).
 
-For more information, history, and scholarly references, see the good **Wikipedia** page [en.wikipedia.org/wiki/Stop\_word](https://en.wikipedia.org/wiki/Stop_word).
+For more information, history, and scholarly references, see the good [Wikipedia page on stop words](https://en.wikipedia.org/wiki/Stop_word).
 
 You will find a list of common stopwords in the NLP Suite’s lib/wordLists folder: stopwords.txt.
 
@@ -130,7 +130,7 @@ Good freeware software options for NER are the Stanford NER, Open NLP Apache, an
 
 ## Parsing/Parsers
 
-**Parsing in NLP refers to the process of determining the syntactic structure of a text by analyzing its constituent words based on an underlying grammar (of the language).** From the Stanford CoreNLP parser ([nlp.stanford.edu/…/lex-parser.html](https://nlp.stanford.edu/software/lex-parser.html)) we read: “A natural language parser is a program that works out the grammatical structure of sentences, for instance, which groups of words go together (as ‘phrases’) and which words are the subject or object of a verb. Probabilistic parsers use knowledge of language gained from hand-parsed sentences to try to produce the most likely analysis of new sentences. These statistical parsers still make some mistakes, but commonly work rather well. Their development was one of the biggest breakthroughs in natural language processing in the 1990s.”
+**Parsing in NLP refers to the process of determining the syntactic structure of a text by analyzing its constituent words based on an underlying grammar (of the language).** From the Stanford CoreNLP parser ([the Stanford Parser page](http://web.archive.org/web/20261006074004/https://nlp.stanford.edu/software/lex-parser.html)) we read: “A natural language parser is a program that works out the grammatical structure of sentences, for instance, which groups of words go together (as ‘phrases’) and which words are the subject or object of a verb. Probabilistic parsers use knowledge of language gained from hand-parsed sentences to try to produce the most likely analysis of new sentences. These statistical parsers still make some mistakes, but commonly work rather well. Their development was one of the biggest breakthroughs in natural language processing in the 1990s.”
 
 ## Stanford CoreNLP
 
@@ -138,7 +138,7 @@ Several different (mostly freeware) tools are available in computational linguis
 
 For more information, see the TIPS file on NLP software options.
 
-We read on the Stanford CoreNLP website ([stanfordnlp.github.io/CoreNLP](https://stanfordnlp.github.io/CoreNLP/)):
+We read on the [Stanford CoreNLP website](https://stanfordnlp.github.io/CoreNLP/):
 
 Stanford CoreNLP provides a set of natural language analysis tools which can take raw text input and give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, and mark up the structure of sentences in terms of phrases and word dependencies, indicate which noun phrases refer to the same entities, indicate sentiment, etc. Stanford CoreNLP is an integrated framework. Its goal is to make it very easy to apply a bunch of linguistic analysis tools to a piece of text. Starting from plain text, you can run all the tools on it with just two lines of code. It is designed to be highly flexible and extensible. With a single option you can change which tools should be enabled and which should be disabled. Its analyses provide the foundational building blocks for higher-level and domain-specific text understanding applications.
 

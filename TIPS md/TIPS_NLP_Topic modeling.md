@@ -16,7 +16,7 @@ MALLET also uses an implementation of Gibbs sampling, a statistical technique me
 
 ## Your Corpus
 
-You want to put everything you wish to topic model into a single folder. This folder needs NOT be inside the MALLET directory (e.g., c:\mallet\mydata). But, wherever you put it, the full directory path of your corpus data should **NOT contain any blanks** or MALLET will fail; the NLP Suite checks your input and output paths and warns you if they contain a space.
+You want to put everything you wish to topic model into a single folder. This folder needs **not** be inside the MALLET directory (e.g., c:\mallet\mydata). But, wherever you put it, the full directory path of your corpus data should **not contain any blanks** or MALLET will fail; the NLP Suite checks your input and output paths and warns you if they contain a space.
 
 Your texts should be in **.txt format** (that is, you create them with Notepad, or in Word choose Save As → Plain Text).
 
@@ -24,7 +24,7 @@ What should your text files contain? It all depends upon the kind of analyses yo
 
 ## Chronologically-ordered Corpus
 
-With a corpus of text files arranged in chronological order (e.g., 1.txt is earlier than 2.txt), then you can graph this output in your spreadsheet program, and begin to see changes over time (see Robert Nelson _Mining the Dispatch_, [dsl.richmond.edu/dispatch](http://dsl.richmond.edu/dispatch/)).
+With a corpus of text files arranged in chronological order (e.g., 1.txt is earlier than 2.txt), then you can graph this output in your spreadsheet program, and begin to see changes over time (see Robert Nelson _[Mining the Dispatch](http://dsl.richmond.edu/dispatch/)_).
 
 ![](media/TIPS_NLP_Topic_modeling/0002-07.png)
 
@@ -36,7 +36,7 @@ R provides a topic-modeling algorithm (Structural Topic Modeling) that takes adv
 
 ### Stanford Topic Modeling Toolbox
 
-The Stanford Topic Modeling Toolbox (TMT) ([nlp.stanford.edu/software/tmt/tmt-0.4](https://nlp.stanford.edu/software/tmt/tmt-0.4/)) brings topic modeling tools to social scientists and others who wish to perform analysis on datasets that have a substantial textual component. The toolbox features the ability to:
+The Stanford Topic Modeling Toolbox ([TMT](http://web.archive.org/web/20210308175018/https://nlp.stanford.edu/software/tmt/tmt-0.4/), archived) brings topic modeling tools to social scientists and others who wish to perform analysis on datasets that have a substantial textual component. The toolbox features the ability to:
 
 ![](media/TIPS_NLP_Topic_modeling/0003-03.png)
 
@@ -48,25 +48,25 @@ The Stanford Topic Modeling Toolbox (TMT) ([nlp.stanford.edu/software/tmt/tmt-0.
 
 - Generate rich Excel-compatible outputs for tracking word usage across topics, time, and other groupings of data.
 
-**Like MALLET, “TMT was written during 2009-10 in what is now a very old version of Scala, using a linear algebra library that is also no longer developed or maintained.”**
+**“TMT was written during 2009-10 in what is now a very old version of Scala, using a linear algebra library that is also no longer developed or maintained.”**
 
 ### Gensim
 
-Gensim is a Python-based topic-modeling LDA algorithm ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). Gensim will display dynamic topic results as an html file. Since it is not easy to install Gensim, we created a Python algorithm for you.
+Gensim is a Python-based topic-modeling LDA algorithm ([this Gensim tutorial](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). Gensim will display dynamic topic results as an html file. Since it is not easy to install Gensim, we created a Python algorithm for you.
 
 ![](media/TIPS_NLP_Topic_modeling/ldavis.png)
 
 ### MALLET
 
-For an easy tutorial on MALLET, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan [programminghistorian.org](http://programminghistorian.org/lessons/topic-modeling-and-mallet) from which some of this documentation was taken.
+For an easy tutorial on MALLET, see the online document by Shawn Graham, Scott Weingart, and Ian Milligan [Getting Started with Topic Modeling and MALLET](http://programminghistorian.org/lessons/topic-modeling-and-mallet) from which some of this documentation was taken.
 
 ### MALLET Installation
 
-Download MALLET from [mallet.cs.umass.edu/download.php](http://mallet.cs.umass.edu/download.php) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
+Download MALLET from [MALLET's GitHub releases page](https://github.com/mimno/Mallet/releases) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
 
 **Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, `C:\Program files\Mallet` will cause MALLET to fail. But not `C:\Mallet_Installation\Mallet`.**
 
-**The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, `C:\My Text Corpus\` will cause MALLET to fail. But not `C:\MyTextCorpus\` or `C:\My_Text_Corpus\`.**
+**The same is true for the directory where the txt corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your txt files, do not leave any blanks in the full directory path of your corpus files. Thus, `C:\My Text Corpus\` will cause MALLET to fail. But not `C:\MyTextCorpus\` or `C:\My_Text_Corpus\`.**
 
 You do not need to set the MALLET_HOME environment variable or use the command line: the NLP Suite sets MALLET_HOME itself from the MALLET folder you selected in Setup.
 

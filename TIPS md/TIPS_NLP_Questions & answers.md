@@ -243,7 +243,7 @@ How can I visualize relations between people or words (e.g., Subject-Verb-Object
 
 - Network graphs (Gephi)
 
-## HTML files
+## html files
 
 Is it possible to visualize **gendered names** (male or female) in different colors to have an immediate view of where male/female names occur in the text?
 

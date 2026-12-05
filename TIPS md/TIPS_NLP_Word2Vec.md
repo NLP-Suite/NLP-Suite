@@ -18,7 +18,7 @@ The NLP Suite Gensim Word2Vec works with either a single file or a set of docume
 
 However, it is possible to squeeze useful results out of smaller datasets with smaller vector dimensionality and more training epochs. Take a look at this.
 
-[stackoverflow.com](https://stackoverflow.com/questions/66267818/minimum-number-of-words-in-the-vocabulary-for-word2vec-models)
+[Stack Overflow](https://stackoverflow.com/questions/66267818/minimum-number-of-words-in-the-vocabulary-for-word2vec-models)
 
 # Two model architectures
 
@@ -42,7 +42,7 @@ Maximum distance between the current and predicted word within a sentence; in ot
 
 Ignores all words with total frequency lower than this; if all the frequencies of each word are lower than this, an error is raised; cannot train the model. Therefore, when dealing with single text file with low frequency of words, you should set this very low (default: 5).
 
-# Results: csv and HTML files
+# Results: csv and html files
 
 Word2Vec in the NLP Suite will create a **csv file** of word vectors and an **html file** of the plot, plus csv files of word distances when Compute word distances (the default) is ticked. The csv file (…Word2Vec_vector_ALL_words.csv) contains 7 columns: a word found in the corpus (column 1), the lemmatized word (column 2, only with Lemmatize ticked), the resulting vector for the word (column 3), the sentence ID of the word (column 4), the sentence where the word appears (column 5), the document ID of the word (column 6), and the document where the word appears (column 7). The resulting vector of each word is multi-dimensional, so the NLP Suite will reduce them in order to represent them in a dimensional space. You can use your own dimension reduction method, and then represent them in 2D or 3D graph.
 
@@ -92,4 +92,4 @@ The distribution of words in the Cartesian plane, negative-positive axes does no
 
 - Mikolov, Tomas, Kai Chen, Greg Corrado, Jeffrey Dean. 2013. _Efficient Estimation of Word Representations in Vector Space_. CoRR. abs/1301.3781
 
-- Gensim API Reference: Word2Vec embeddings, [radimrehurek.com/…/word2vec.html](https://radimrehurek.com/gensim/models/word2vec.html)
+- Gensim API Reference: Word2Vec embeddings, [Gensim's Word2Vec reference](https://radimrehurek.com/gensim/models/word2vec.html)

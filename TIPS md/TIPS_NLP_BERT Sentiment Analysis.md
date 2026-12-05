@@ -72,8 +72,8 @@ Just as a point of comparison and for extra information, here is an example of a
 
 # References
 
-<mark>These are the papers for the two models talked about in this file. Francesco Barbieri, Luis Espinosa Anke, Jose Camacho-Collados, 2022, “XLM-T: Multilingual Language Models in Twitter for Sentiment Analysis and Beyond.”</mark> arXiv:2104.12250v2 [cs.CL] 11 May 2022 (available at [arxiv.org/pdf/2104.12250.pdf](https://arxiv.org/pdf/2104.12250.pdf))
+<mark>These are the papers for the two models talked about in this file. Francesco Barbieri, Luis Espinosa Anke, Jose Camacho-Collados, 2022, “XLM-T: Multilingual Language Models in Twitter for Sentiment Analysis and Beyond.”</mark> arXiv:2104.12250v2 [cs.CL] 11 May 2022 (available at [arXiv](https://arxiv.org/pdf/2104.12250.pdf))
 
-<mark>Daniel Loureiro, Francesco Barbieri, Leonardo Neves, Luis Espinosa Anke, Jose Camacho-Collados, 2022, “TimeLMs: Diachronic Language Models from Twitter.” arXiv:2202.03829v2 [cs.CL] 1 April 2022 (available at</mark> [arxiv.org/pdf/2202.03829.pdf](https://arxiv.org/pdf/2202.03829.pdf))
+<mark>Daniel Loureiro, Francesco Barbieri, Leonardo Neves, Luis Espinosa Anke, Jose Camacho-Collados, 2022, “TimeLMs: Diachronic Language Models from Twitter.” arXiv:2202.03829v2 [cs.CL] 1 April 2022 (available at</mark> [arXiv](https://arxiv.org/pdf/2202.03829.pdf))
 
-[en.wikipedia.org/wiki/BERT](https://en.wikipedia.org/wiki/BERT)_(language_model)
+[BERT (language model) on Wikipedia](https://en.wikipedia.org/wiki/BERT_%28language_model%29)

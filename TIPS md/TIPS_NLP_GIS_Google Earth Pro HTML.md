@@ -25,6 +25,6 @@ break
 
 `<a href="http://www.example.com">text</a>` - hyperlink (link URL in the quotes in the first bracket, link text between brackets)
 
-For example, `<a href="http://www.pc-ace.com">PC-ACE</a>` gives the following result: [PC-ACE](http://www.pc-ace.com)
+For example, `<a href="https://github.com/NLP-Suite/NLP-Suite">NLP Suite</a>` gives the following result: [NLP Suite](https://github.com/NLP-Suite/NLP-Suite)
 
 In the Google Earth GUI, each place’s description lists its location, date, document and sentence, with each field name in bold italic. The Bold and Italic options of the DESCRIPTION section, like the ICON, NAME and Color options, are not applied yet (#1603).

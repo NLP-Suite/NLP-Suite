@@ -10,7 +10,7 @@ The NLP Suite takes two different approaches to annotating the gender of proper 
 
 ## How is this different from _Gender Guesser_?
 
-_Gender Guesser_ is an online tool ([hackerfactor.com/GenderGuesser.php](http://www.hackerfactor.com/GenderGuesser.php)) that aims at identifying the gender of the author of a text (see Argamon et al. 2003). The tools described here aim at identifying the gender of an individual mentioned in a text by its proper name (e.g., John as a male name and Alice as a female name).
+_[Gender Guesser](http://www.hackerfactor.com/GenderGuesser.php)_ is an online tool that aims at identifying the gender of the author of a text (see Argamon et al. 2003). The tools described here aim at identifying the gender of an individual mentioned in a text by its proper name (e.g., John as a male name and Alice as a female name).
 
 ## Stanford CoreNLP gender annotator
 
@@ -42,7 +42,7 @@ For more name lists not explicitly used here (e.g., African American names), see
 
 The 1990 United States Census provided data on the distribution of first names in America, with statistics about the likelihood of a first name being male or female.
 
-[census.gov/…/1990\_census\_namefiles.html](https://www.census.gov/topics/population/genealogy/data/1990_census/1990_census_namefiles.html)
+[1990 Census names files](https://www.census.gov/topics/population/genealogy/data/1990_census/1990_census_namefiles.html)
 
 The 1990 census distributed three files: dist.female.first, dist.male.first, and dist.all.last for last names.
 
@@ -58,13 +58,13 @@ What do these values mean? Let’s unpack the information: the last name MOORE (
 
 5.312 percent of the sample population is covered by MOORE and the other 8 names occurring more frequently than MOORE (Cumulative Frequency in percent); the last name MOORE ranks 9th in terms of frequency (Rank).
 
-For a methodological explanation of the US Census gender files, see [www2.census.gov/…/nam\_meth.txt](https://www2.census.gov/topics/genealogy/1990surnames/nam_meth.txt?#)
+For a methodological explanation of the US Census gender files, see [the Census Bureau's note](https://www2.census.gov/topics/genealogy/1990surnames/nam_meth.txt?#)
 
 ## US Social Security
 
 The United States Social Security provides three different files with thousands of first names classified as F (Female), M (Male) and the frequency of occurrences of the name. The SS Readme file states: “Each file is sorted first on sex and then on number of occurrences in descending order. When there is a tie on the number of occurrences, names are listed in alphabetical order. This sorting makes it easy to determine a name’s rank. The first record for each sex has rank 1, the second record for each sex has rank 2, and so forth. To safeguard privacy, we restrict our list of names to those with at least 5 occurrences.”
 
-[ssa.gov/oact/babynames/limits.html](https://www.ssa.gov/oact/babynames/limits.html)
+[Social Security baby names](https://www.ssa.gov/oact/babynames/limits.html)
 
 In the SS database, names are classified by year (year of birth, yob) giving users the ability to identify the popularity of certain names over time.
 
@@ -74,7 +74,7 @@ The NLP Suite’s copy (lib/namesGender/SS_yearOfBirth.csv) covers the years of 
 
 ## Carnegie Mellon
 
-Mark Kantrowitz, at Carnegie Mellon, developed a list of first names by gender ([www-cgi.cs.cmu.edu/…/0.html](https://www.cs.cmu.edu/Groups/AI/areas/nlp/corpora/names/0.html)): 4987 female names and 2940 male names.
+Mark Kantrowitz, at Carnegie Mellon, developed a [list of first names by gender](https://www.cs.cmu.edu/Groups/AI/areas/nlp/corpora/names/0.html): 4987 female names and 2940 male names.
 
 ## Proper noun first names
 

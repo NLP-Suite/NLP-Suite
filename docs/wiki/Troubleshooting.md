@@ -30,9 +30,9 @@
 | **Stanza model download fails** | Stanza downloads language models on first use (~525 MB for English). Check your internet connection. If behind a proxy, set the `HTTPS_PROXY` environment variable. |
 | **spaCy model download fails** | Same as Stanza: requires internet on first use (~50 MB for the English model). Run the NLP Suite once with a working connection to download the models. |
 | **BERT model download is slow** | BERT models (up to ~3 GB total) are downloaded from Hugging Face on first use of each BERT feature. This is normal and only happens once per model. Check your internet connection if the download stalls. |
-| **Charts/visualizations don't open** | Check that your default browser is set. Plotly charts open as HTML files in your browser. PNG charts open in your default image viewer. |
+| **Charts/visualizations don't open** | Check that your default browser is set. Plotly charts open as html files in your browser. PNG charts open in your default image viewer. |
 | **"No module named X" error** | This should not happen with the standalone build. If it does, [report the issue](https://github.com/NLP-Suite/NLP-Suite/issues) with the full error message. |
-| **Output files are empty** | Check that your input files are valid (UTF-8 encoded txt or csv). Check the output folder: files may have been written to a subdirectory. |
+| **Output files are empty** | Check that your input files are valid (utf-8 encoded txt or csv). Check the output folder: files may have been written to a subdirectory. |
 
 ### Updating
 

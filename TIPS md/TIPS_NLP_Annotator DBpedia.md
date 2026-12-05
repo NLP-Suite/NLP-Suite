@@ -6,7 +6,7 @@ title: "DBpedia annotator"
 
 ## DBpedia: What is it?
 
-From the DBpedia homepage we read the following ([wiki.dbpedia.org/about](https://wiki.dbpedia.org/about)):
+From the DBpedia homepage we read the following ([About DBpedia](https://wiki.dbpedia.org/about)):
 
 DBpedia is a crowd-sourced community effort to extract structured content from the information created in various Wikimedia projects. This structured information resembles an open knowledge graph (OKG) which is available for everyone on the Web. A knowledge graph is a special kind of database which stores knowledge in a machine-readable form and provides a means for information to be collected, organised, shared, searched and utilised. Google uses a similar approach to create those knowledge cards during search. We hope that this work will make it easier for the huge amount of information in Wikimedia projects to be used in some new interesting ways.
 
@@ -22,7 +22,7 @@ The NLP Suite’s Knowledge graphs GUI annotates a text via DBpedia entries: sel
 
 ## DBpedia demo
 
-DBpedia offers an online demo at [dbpedia-spotlight.org/demo](https://www.dbpedia-spotlight.org/demo/). You can use the website to test any texts that you may wish. Just replace the demo text (“First documented in the 13th century, Berlin was the capital of the Kingdom of Prussia…”) with your text, select the DBpedia ontology class you wish to use then click Annotate to see the results.
+DBpedia Spotlight has an [online demo](https://www.dbpedia-spotlight.org/); its home page links to the demo when the demo is running. You can use the website to test any texts that you may wish. Just replace the demo text (“First documented in the 13th century, Berlin was the capital of the Kingdom of Prussia…”) with your text, select the DBpedia ontology class you wish to use then click Annotate to see the results.
 
 ![](media/TIPS_NLP_Annotator_DBpedia/0003-00.png)
 

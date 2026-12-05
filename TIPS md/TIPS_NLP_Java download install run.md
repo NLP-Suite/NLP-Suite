@@ -4,7 +4,7 @@ title: "Installing Java"
 
 **If you downloaded the NLP Suite zip (Windows or Mac), skip this page.** Java comes with it: a Java 17 runtime in the `jre` folder of the NLP Suite, which Stanford CoreNLP and MALLET use (Gephi ships its own Java). This page is for running the NLP Suite from source code.
 
-Stanford CoreNLP and several other NLP tools are written in Java, so you need Java 17, the version the NLP Suite zip ships with. Get it free from Eclipse Temurin: [adoptium.net/temurin/releases](https://adoptium.net/temurin/releases/?version=17).
+Stanford CoreNLP and several other NLP tools are written in Java, so you need Java 17, the version the NLP Suite zip ships with. Get it free from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=17).
 
 # Windows
 

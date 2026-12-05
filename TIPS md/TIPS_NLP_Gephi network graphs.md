@@ -6,13 +6,13 @@ title: "Network graphs with Gephi"
 
 ## What is Gephi?
 
-According to the project website, Gephi is an interactive visualization and exploration platform for all kinds of networks and complex systems, dynamic and hierarchical graphs ([gephi.org](https://gephi.org/)). Download the latest version at [gephi.org/users/download](https://gephi.org/users/download/) (the NLP Suite’s network files are written for Gephi 0.10 or later). The screenshots below were taken with Gephi 0.9.2; menus may look slightly different in later versions.
+According to the [project website](https://gephi.org/), Gephi is an interactive visualization and exploration platform for all kinds of networks and complex systems, dynamic and hierarchical graphs. Download the latest version at [gephi.org](https://gephi.org/users/download/) (the NLP Suite’s network files are written for Gephi 0.10 or later). The screenshots below were taken with Gephi 0.9.2; menus may look slightly different in later versions.
 
 ![](media/TIPS_NLP_Gephi_network_graphs/0001-05.png)
 
 ### General tutorial
 
-[youtube.com/watch](https://www.youtube.com/watch?v=WpFZmIJTjA8)
+[Gephi tutorial (YouTube)](https://www.youtube.com/watch?v=WpFZmIJTjA8)
 
 ## Unreadable or “crowded” graphs: How can you make things better?
 
@@ -40,7 +40,7 @@ At this point, run any of the layout options (e.g., Fruchterman Reingold).
 
 For a very good tutorial on the use of filters, watch this video.
 
-[youtube.com/watch](https://www.youtube.com/watch?v=UrrWA_t1rjc)
+[Gephi Tutorial: Filtering Networks (YouTube)](https://www.youtube.com/watch?v=UrrWA_t1rjc)
 
 You have two approaches to expand the graph: manual and automatic (highly recommended for large corpus).
 
@@ -192,4 +192,4 @@ For your preference, you can also change the settings such as speed and display 
 
 ## References
 
-Gephi GitHub Page. [github.com/gephi/gephi/wiki](https://github.com/gephi/gephi/wiki)
+Gephi GitHub Page. [Gephi's GitHub wiki](https://github.com/gephi/gephi/wiki)

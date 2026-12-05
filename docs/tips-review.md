@@ -27,7 +27,7 @@ csv screenshots became tables. These were left as they are:
 - **Charts made in Excel**: CoreNLP date extractor `0004-06`, `0005-01`; Text readability `0004-00`. The chart
   types are still right; the styling is older.
 - **Small dialogs** (Data reduction, Iconic language sliders, the warning and help popups): still accurate.
-- **Topic modeling Mallet** `0002-09`, `0003-05`, Topic modeling `0007-00`, WordNet `0007-02`: MALLET and WordNet
+- **Topic modeling MALLET** `0002-09`, `0003-05`, Topic modeling `0007-00`, WordNet `0007-02`: MALLET and WordNet
   output files; MALLET is not installed here.
 - **Universal dependencies**: 28 PNGs for paragraphs whose example could not be matched to the UD pages.
 - PC-ACE table relations diagram `0001-00` (rotate or re-export); Sentence complexity (CLAS) `0002-00` (too wide).

@@ -6,11 +6,11 @@ title: "Bubble charts"
 
 ## What is a bubble chart?
 
-A bubble chart is a scatter plot with an extra dimension. Like a scatter plot it places each data point at an (x, y) position, but it also varies the size of each point — the “bubble” — to encode a third value, and can use color for a fourth. It lets you see several variables at once in a single picture.
+A bubble chart is a scatter plot with an extra dimension. Like a scatter plot it places each data point at an (x, y) position, but it also varies the size of each point (the “bubble”) to encode a third value, and it can use color for a fourth. It lets you see several variables at once in a single picture.
 
 ## When to use it
 
-Use a bubble chart when you want to compare items on two measures and, at the same time, show how large or frequent each item is. For example: plot words by their length (x) against their average sentiment (y), with bubble size showing how often each word occurs — large bubbles sitting high or low jump out immediately.
+Use a bubble chart when you want to compare items on two measures and, at the same time, show how large or frequent each item is. For example, plot words by their length (x) against their average sentiment (y), with bubble size showing how often each word occurs; large bubbles sitting high or low jump out immediately.
 
 ## The Bubble chart in the NLP Suite
 
@@ -36,7 +36,7 @@ The example below plots a corpus’s words by length (x) against their rounded s
 
 _Bubble chart: word length × sentiment, bubble size = frequency (default color-coding by Y value)._
 
-If you tick **Color** and enter an RGB value (e.g. **135, 207, 236**), every bubble is drawn in that single color instead — useful for a clean, uniform look or to match a house palette:
+If you tick **Color** and enter an RGB value (e.g. **135, 207, 236**), every bubble is drawn in that single color instead, which is useful for a clean, uniform look or to match a house palette:
 
 ![](media/TIPS_NLP_Charts_Bubble_chart/0002-03.png)
 

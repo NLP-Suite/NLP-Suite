@@ -4,7 +4,7 @@ title: "Sentence complexity measures (CLAS)"
 
 # Computerized Linguistic Analysis System (CLAS)
 
-The Computerized Linguistic Analysis System (CLAS; [rxinformatics.umn.edu/clas.html](http://rxinformatics.umn.edu/clas.html)) is designed to evaluate written language output for syntactic complexity. So far, three approaches to measuring complexity have been implemented: Yngve, Frazier and Syntactic Dependency Length. The current implementation relies on the output of the Stanford PCFG Parser (2011-06-08 release) ([nlp.stanford.edu/…/lex-parser.shtml](http://nlp.stanford.edu/software/lex-parser.shtml)). The parser uses a PCFG grammar trained on a Wall Street Journal corpus (wsjPCFG.gz). CLAS is a separate program that the NLP Suite does not run. The Suite’s own Sentence complexity option (Sentence analysis GUI) computes Yngve and Frazier scores from a Stanza constituency parse; see the TIPS Sentence complexity.
+The [Computerized Linguistic Analysis System (CLAS)](http://web.archive.org/web/20200225130250/http://rxinformatics.umn.edu:80/clas.html) (archived copy; the University of Minnesota site is gone) is designed to evaluate written language output for syntactic complexity. So far, three approaches to measuring complexity have been implemented: Yngve, Frazier and Syntactic Dependency Length. The current implementation relies on the output of the Stanford PCFG Parser (2011-06-08 release) ([the Stanford Parser page](http://web.archive.org/web/20261013021602/https://nlp.stanford.edu/software/lex-parser.shtml)). The parser uses a PCFG grammar trained on a Wall Street Journal corpus (wsjPCFG.gz). CLAS is a separate program that the NLP Suite does not run. The Suite’s own Sentence complexity option (Sentence analysis GUI) computes Yngve and Frazier scores from a Stanza constituency parse; see the TIPS Sentence complexity.
 
 **The CLAS tool may encounter errors in processing files with a blank line at their end. If this is your case, please, open the file with a text editor and delete the last blank line.**
 
@@ -20,7 +20,7 @@ Syntactic dependency mean is calculated yet differently - the sum of all depende
 
 ![](media/TIPS_NLP_Sentence_complexity_measures_CLAS/0002-00.png)
 
-Note that some of the dependencies in this graph (too wide to print legibly here) are super long - there is one that’s about 32 tokens long (number of tokens found in between). This may lead to a large complexity number on this sentence. Because the independent clauses are separated with commas, the parser “thinks” that for example the conjunction “and” in “and then we had survived” joins “taken” and “survived”. The way this sentence is put together, the independent clauses separated by commas are treated essentially as “concepts”  - might as well be a bunch of noun phrases. In that sense, this is indeed a VERY complex sentence to process but it masquerades in a syntactic structure that appears to be deceptively simple but is really not!
+Note that some of the dependencies in this graph (too wide to print legibly here) are super long - there is one that’s about 32 tokens long (number of tokens found in between). This may lead to a large complexity number on this sentence. Because the independent clauses are separated with commas, the parser “thinks” that for example the conjunction “and” in “and then we had survived” joins “taken” and “survived”. The way this sentence is put together, the independent clauses separated by commas are treated essentially as “concepts”  - might as well be a bunch of noun phrases. In that sense, this is indeed a **very** complex sentence to process but it masquerades in a syntactic structure that appears to be deceptively simple but is really not!
 
 A more detailed description of the CLAS system along with results of an experiment involving the analysis of Iris Murdoch’s writings can be found in this publication:
 
@@ -32,11 +32,11 @@ Roark, B., Mitchell, M., & Hollingshead, K. (2007). Syntactic complexity measure
 
 CLAS has been recently (June 19, 2011) refactored. The system still uses the Apache UIMA platform; however, the refactored code now relies on three more open source projects that make it easier to work with UIMA:
 
-1. uimaFIT - [uima.apache.org/uimafit.html](https://uima.apache.org/uimafit.html)
+1. [uimaFIT](https://uima.apache.org/uimafit.html)
 
-2. ClearTK - [github.com/ClearTK/cleartk](https://github.com/ClearTK/cleartk)
+2. [ClearTK](https://github.com/ClearTK/cleartk)
 
-3. BioMedICUS - [github.com/nlpie/biomedicus](https://github.com/nlpie/biomedicus)
+3. [BioMedICUS](https://github.com/nlpie/biomedicus)
 
 **Make sure that sentences are marked with a period followed by a space or CLAS will fail.** CLAS uses a probabilistic sentence detection algorithm which tends to be fairly accurate if the sentence boundaries are more or less clear. The output directory (./example/output/) will be populated with two output files for each input file - .xmi and .dat file. The xmi file contains all annotations (e.g., tokens, sentence boundaries, POS, etc.) in a serialized form. These xmi files are readable with tools that come with the Unstructured Information Management Architecture (UIMA). In particular, the UIMA CAS Visual Debugger can be used to read in the xmi files and visualize annotations and features.
 

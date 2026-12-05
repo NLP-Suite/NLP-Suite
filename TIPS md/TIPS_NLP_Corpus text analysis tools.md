@@ -36,7 +36,7 @@ Lexical diversity measures how varied the vocabulary is in a text. A text that u
 
 Five measures are computed:
 
-1. **TTR (Type-Token Ratio)** = unique words / total words. Simple but sensitive to text length — longer texts always have lower TTR, because words inevitably repeat.
+1. **TTR (Type-Token Ratio)** = unique words / total words. Simple but sensitive to text length: longer texts always have lower TTR, because words inevitably repeat.
 
 2. **Root TTR (Guiraud’s Index)** = unique words / sqrt(total words). Partially corrects for text length by using the square root.
 
@@ -58,7 +58,7 @@ Five measures are computed:
 
 ## Word frequency distribution (Zipf’s Law)
 
-This tool computes the complete rank-frequency distribution of all words in the corpus and tests whether it follows Zipf’s Law — the empirical observation that the frequency of a word is inversely proportional to its rank.
+This tool computes the complete rank-frequency distribution of all words in the corpus and tests whether it follows Zipf’s Law, the empirical observation that the frequency of a word is inversely proportional to its rank.
 
 **Zipf’s Law.** If the most frequent word appears 1000 times, the 2nd most frequent should appear about 500 times, the 10th about 100 times, and so on. On a log-log plot this produces a straight line with slope −1.
 

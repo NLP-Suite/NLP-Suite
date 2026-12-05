@@ -6,7 +6,7 @@ title: "Running from source: the NLP environment"
 
 # Step 1: install Anaconda and create the NLP environment
 
-Nearly all NLP routines are written in Python. Download and install Anaconda from [anaconda.com/download](https://www.anaconda.com/download). Then, in a terminal (Mac) or the Anaconda Prompt (Windows), create an environment called NLP with Python 3.11 and switch to it:
+Nearly all NLP routines are written in Python. Download and install Anaconda from [anaconda.com](https://www.anaconda.com/download). Then, in a terminal (Mac) or the Anaconda Prompt (Windows), create an environment called NLP with Python 3.11 and switch to it:
 
 ```bash
 conda create -n NLP python=3.11 -y

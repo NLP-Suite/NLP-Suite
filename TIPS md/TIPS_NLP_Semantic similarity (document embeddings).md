@@ -6,7 +6,7 @@ title: "Semantic similarity between documents"
 
 # From words to whole documents
 
-The “Word embeddings with BERT” and “Word2Vec with Gensim” features embed individual words — each word becomes a vector, and words used in similar contexts land near each other. This feature works one level up: it embeds entire documents. Each text in your corpus is turned into a single vector that captures its overall meaning, so you can measure how semantically close two documents are and group documents that talk about the same things — even when they share few of the same words.
+The “Word embeddings with BERT” and “Word2Vec with Gensim” features embed individual words: each word becomes a vector, and words used in similar contexts land near each other. This feature works one level up: it embeds entire documents. Each text in your corpus is turned into a single vector that captures its overall meaning, so you can measure how semantically close two documents are and group documents that talk about the same things, even when they share few of the same words.
 
 # How it works: SBERT (Sentence-BERT)
 
@@ -16,11 +16,11 @@ Plain BERT produces one vector per word/token, which is awkward for comparing wh
 
 Given a corpus (a directory of at least two .txt files), it produces:
 
-- A document × document similarity matrix (NLP_semantic_similarity_matrix.csv) — the cosine similarity of every pair of documents (1.0 = identical meaning, 0 = unrelated).
+- A document × document similarity matrix (NLP_semantic_similarity_matrix.csv) with the cosine similarity of every pair of documents (1.0 = identical meaning, 0 = unrelated).
 
-- An interactive heatmap (NLP_semantic_similarity_heatmap.html) — the same matrix visualized; bright cells are the most similar document pairs.
+- An interactive heatmap (NLP_semantic_similarity_heatmap.html) of the same matrix; bright cells are the most similar document pairs.
 
-- Document clusters by meaning (NLP_semantic_clusters.csv) — the documents grouped with K-means, where the number of clusters is chosen automatically (best silhouette score). Documents in the same cluster are thematically alike.
+- Document clusters by meaning (NLP_semantic_clusters.csv): the documents grouped with K-means, where the number of clusters is chosen automatically (best silhouette score). Documents in the same cluster are thematically alike.
 
 # When to use it
 
@@ -34,7 +34,7 @@ Given a corpus (a directory of at least two .txt files), it produces:
 
 # How this differs from other semantic options
 
-Word embeddings (BERT) / Word2Vec — vectors for words, not documents. WordNet/VerbNet/FrameNet aggregation & WSD — map words to lexical categories/senses from a dictionary; here nothing is mapped to a dictionary — similarity comes straight from the neural embedding.
+Word embeddings (BERT) / Word2Vec: vectors for words, not documents. WordNet/VerbNet/FrameNet aggregation & WSD map words to lexical categories/senses from a dictionary. Here nothing is mapped to a dictionary; similarity comes straight from the neural embedding.
 
 Topic modelling (LDA): discovers topics as word distributions; this instead measures document-to-document distance directly and clusters on it.
 

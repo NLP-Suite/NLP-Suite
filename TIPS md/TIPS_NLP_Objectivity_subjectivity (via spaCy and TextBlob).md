@@ -38,4 +38,4 @@ The first rows of the csv file for Murphy’s _Six miracles_ story (0 is fully o
 
 ## References
 
-TextBlob Documentation: [textblob.readthedocs.io/…/quickstart.html](https://textblob.readthedocs.io/en/dev/quickstart.html)
+TextBlob Documentation: [TextBlob's quickstart](https://textblob.readthedocs.io/en/dev/quickstart.html)

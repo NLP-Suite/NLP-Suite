@@ -36,7 +36,7 @@ The subplots generated let you have separated graphs for each text in your clust
 
 (The first four of the cluster's five texts.)
 
-## CSV
+## csv
 
 In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in _NMF_Documents.csv_ (in the NMF_cluster subfolder of the output directory)
 
@@ -53,7 +53,7 @@ In addition to the 2 above graphs, you can use the csv file generated to find th
 | Cluster 4 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 | Cluster 4 | Bunin - Gentle breath.txt |
 
-The CSV file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the NMF results.
+The csv file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the NMF results.
 
 ## References
 
@@ -65,9 +65,9 @@ Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: S
 
 Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
+Vonnegut, Kurt. [Shape of Stories (YouTube)](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=GOGru_4z1Vc)
+Vonnegut, Kurt. [Shape of Stories lecture (YouTube)](https://www.youtube.com/watch?v=GOGru_4z1Vc)
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.
 

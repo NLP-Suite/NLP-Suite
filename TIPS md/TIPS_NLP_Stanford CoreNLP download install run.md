@@ -8,7 +8,7 @@ The NLP Suite can use the freeware **Stanford CoreNLP** package for several of i
 
 You can download the latest release of the Java CoreNLP at
 
-[stanfordnlp.github.io/…/download.html](https://stanfordnlp.github.io/CoreNLP/download.html)
+[the CoreNLP download page](https://stanfordnlp.github.io/CoreNLP/download.html)
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_download_install_run/0001-07.png)
 
@@ -28,6 +28,6 @@ You can place the stanford-corenlp folder anywhere on your computer. Then tell t
 
 # Java download (from source code only)
 
-If you run the NLP Suite from source code, install **Java 17** from [adoptium.net/temurin/releases/](https://adoptium.net/temurin/releases/?version=17) (no account needed): download the JDK installer for your machine (Mac/Windows) and run it.
+If you run the NLP Suite from source code, install **Java 17** from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=17) (no account needed): download the JDK installer for your machine (Mac/Windows) and run it.
 
 If Java cannot be started on your machine, the NLP Suite warns you when you run a tool that needs it (Stanford CoreNLP or MALLET).

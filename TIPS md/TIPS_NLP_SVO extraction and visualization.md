@@ -18,7 +18,7 @@ The GUI offers a pipeline for extracting and visualizing SVO triplets convenient
 
 ## utf-8 compliance
 
-Most CoreNLP algorithms require in input text files that are utf-8 compliant, i.e., texts encoded in utf-8 format (on text encoding, see [Text encoding](<TIPS_NLP_Text encoding.pdf>)). Make sure to test your input file(s).
+Most CoreNLP algorithms require in input text files that are utf-8 compliant, i.e., texts encoded in utf-8 format (on text encoding, see [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)). Make sure to test your input file(s).
 
 ## Stanford CoreNLP coreference resolution
 
@@ -86,7 +86,7 @@ The File merger GUI shows its options directly: Save filename in output, Embed f
 
 # Output
 
-In output, the SVO script produces several different files: csv files, a gexf Gephi file, a wordcloud, Sankey, sunburst and treemap charts, and a kml Google Earth Pro file.
+In output, the SVO script produces several different files: csv files, a gexf Gephi file, a wordcloud, Sankey, sunburst and treemap charts, and a KML Google Earth Pro file.
 
 ## csv files
 
@@ -142,7 +142,7 @@ The SVO pipeline also produces several kinds of Excel bar and line charts to hel
 
 [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)
 
-[Text encoding](<TIPS_NLP_Text encoding.pdf>)
+[Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)
 
 [File merger](<TIPS_NLP_File merger.pdf>)
 

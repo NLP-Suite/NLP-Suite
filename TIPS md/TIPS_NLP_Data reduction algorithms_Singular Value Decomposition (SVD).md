@@ -38,7 +38,7 @@ Here is a quick preview of the output of the Shape of Stories tool for a single 
 
 You will notice that unsurprisingly Negative and Positive decomposition seem to follow opposite symmetric path which is to be expected since they model opposite sentiments!
 
-### CSV
+### csv
 
 In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in both the Positive and Negative Decompositions _SVD_Positive_Documents.csv_ and _SVD_Negative_Documents.csv_.
 
@@ -69,9 +69,9 @@ Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: S
 
 Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
+Vonnegut, Kurt. [Shape of Stories (YouTube)](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=GOGru_4z1Vc)
+Vonnegut, Kurt. [Shape of Stories lecture (YouTube)](https://www.youtube.com/watch?v=GOGru_4z1Vc)
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country_. Edited by Daniel Simon. New York: Seven Stories Press.
 

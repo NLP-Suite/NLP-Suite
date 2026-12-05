@@ -49,7 +49,7 @@ The same file opened in Excel is far more readable.
 
 ## What is the difference between a csv file and an Excel file?
 
-The difference between CSV and Excel (XLSX) file formats is that CSV is a plain text format in which values are separated by commas (Comma Separated Values), while XLSX is an Excel workbook format which holds information about all the worksheets in a file, including both content and formatting.
+The difference between csv and Excel (XLSX) file formats is that csv is a plain text format in which values are separated by commas (Comma Separated Values), while XLSX is an Excel workbook format which holds information about all the worksheets in a file, including both content and formatting.
 
 ## Hyperlinks: What are they?
 
@@ -85,4 +85,4 @@ And the weird character is not in the input text file either.
 
 The weird character â€œ seems to be a csv display of the character “.
 
-While quotation marks and apostrophes seem innocuous, they can cause problems when the CSV is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly (“ and ”, which lean like a 6 and a 9), some are straight (", the same mark at both ends). It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions. A **solution** is to replace all curly quote marks to straight ones before saving a csv file. ([help.shotfarm.com](https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-))
+While quotation marks and apostrophes seem innocuous, they can cause problems when the csv is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly (“ and ”, which lean like a 6 and a 9), some are straight (", the same mark at both ends). It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions. A **solution** is to replace all curly quote marks to straight ones before saving a csv file. ([why Excel shows odd characters](http://web.archive.org/web/20201022090759/https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-), archived)

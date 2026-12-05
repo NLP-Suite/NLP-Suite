@@ -4,7 +4,7 @@ title: "Converting pdf files (with OCR)"
 
 ## NLP Suite: File content checker & converter & cleaner
 
-The NLP Suite offers three different ways of converting a pdf file. They are NOT interchangeable: which one you need depends on how your pdf was made and on what you want to do with the result. This TIPS file explains how to choose, and how to install the extra software the OCR option requires.
+The NLP Suite offers three different ways of converting a pdf file. They are **not** interchangeable: which one you need depends on how your pdf was made and on what you want to do with the result. This TIPS file explains how to choose, and how to install the extra software the OCR option requires.
 
 # Which converter do I need?
 
@@ -12,9 +12,9 @@ The NLP Suite offers three different ways of converting a pdf file. They are NOT
 
 Open the pdf in any pdf reader and try to select a few words with the mouse.
 
-- If you CAN select the words, the pdf contains real text. Use pdfminer (pdf --\> txt) or the pdf --\> docx converter.
+- If you **can** select the words, the pdf contains real text. Use pdfminer (pdf --\> txt) or the pdf --\> docx converter.
 
-- If you CANNOT select anything, the page is just a picture and the pdf holds no text at all. Only OCR can read it.
+- If you **cannot** select anything, the page is just a picture and the pdf holds no text at all. Only OCR can read it.
 
 | Converter | Use it when | Output | Extra software |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Open the pdf in any pdf reader and try to select a few words with the mouse.
 | pdf --> txt (SCANNED pdf, via pytesseract OCR) | Your pdf is a scan: you cannot select any text in it | txt | yes - see below |
 | pdf --> docx (text & images) | You want to KEEP the whole document, pictures included, not just analyze its words | docx | none (the pypdf module comes with the NLP Suite) |
 
-*TXT is the only file type the NLP Suite tools can process. If your goal is to run any NLP analysis, you want a txt output.*
+*txt is the only file type the NLP Suite tools can process. If your goal is to run any NLP analysis, you want a txt output.*
 
 # Document converter (pdf --\> txt) (via pdfminer)
 
@@ -30,13 +30,13 @@ The standard converter. It reads the text that is already stored inside the pdf,
 
 **What you should know:**
 
-- Any IMAGE embedded in the pdf is LOST. Only the text is written out. Use the pdf --\> docx converter if you need the pictures.
+- Any **image** embedded in the pdf is **lost**. Only the text is written out. Use the pdf --\> docx converter if you need the pictures.
 
 - Full-page newspaper articles, with several columns, headings and pictures mixed together, are unlikely to convert cleanly. Simpler layouts and books convert very well.
 
 - The pdf breaks its lines wherever the page ran out of room, and those breaks are kept in the txt output. See “After converting” below.
 
-- ALWAYS check the converted file. Before parsing it, consider removing copyright notices and bibliographies: they are not made of complete sentences and will distort your results.
+- **always** check the converted file. Before parsing it, consider removing copyright notices and bibliographies: they are not made of complete sentences and will distort your results.
 
 # Document converter (pdf --\> txt) (SCANNED pdf, via pytesseract OCR)
 
@@ -46,7 +46,7 @@ The NLP Suite renders every page as a 300 dpi image and then reads the letters o
 
 ## What OCR requires
 
-OCR needs two programs that the NLP Suite cannot bundle, because they are separate programs and not Python code: you install them yourself. FOUR pieces are needed in all:
+OCR needs two programs that the NLP Suite cannot bundle, because they are separate programs and not Python code: you install them yourself. **four** pieces are needed in all:
 
 - the Python module pytesseract - it talks to the Tesseract program (it comes with the NLP Suite);
 
@@ -68,13 +68,13 @@ pip install pytesseract pdf2image
 
 2. Download the Tesseract installer from
 
-[github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
+[Tesseract for Windows](https://github.com/UB-Mannheim/tesseract/wiki)
 
 and install it in the default location, C:\Program Files\Tesseract-OCR. During the installation, under “Additional language data”, tick every language you work with (e.g., Italian) - see “Languages” below.
 
 3. Download poppler from
 
-[github.com/…/releases](https://github.com/oschwartz10612/poppler-windows/releases)
+[Poppler for Windows](https://github.com/oschwartz10612/poppler-windows/releases)
 
 and unzip it to C:\Program Files\poppler.
 
@@ -102,7 +102,7 @@ brew install tesseract-lang
 
 3. Close the NLP Suite and start it again.
 
-*You do NOT need to add anything to your PATH: the NLP Suite looks for Tesseract and poppler in the standard installation folders as well.*
+*You do **not** need to add anything to your PATH: the NLP Suite looks for Tesseract and poppler in the standard installation folders as well.*
 
 ## Languages
 
@@ -114,15 +114,15 @@ If the language pack for your corpus language is not installed on your machine, 
 
 Tesseract can read more than one language in a single pass, which is what you want for a corpus that mixes languages, or for documents with quotations in another language. The Language field of that setup GUI takes more than one language: add every language your corpus uses with its + button (available when the package is Stanza) and the NLP Suite passes them all to Tesseract, joined as, for instance, eng+ita. The first language is the primary one.
 
-**Do not, however, ask for languages you do not actually need.** Every additional language slows the recognition down and, for languages that do not share the same alphabet, can make the result WORSE, not better.
+**Do not, however, ask for languages you do not actually need.** Every additional language slows the recognition down and, for languages that do not share the same alphabet, can make the result **worse**, not better.
 
 ## What to expect
 
-- OCR is SLOW: expect roughly a few seconds per page. A few hundred pages will take a good while, and the GUI will look frozen while it works. Watch the progress in the command prompt/terminal window.
+- OCR is **slow**: expect roughly a few seconds per page. A few hundred pages will take a good while, and the GUI will look frozen while it works. Watch the progress in the command prompt/terminal window.
 
-- OCR is NEVER perfect. The quality of the result depends almost entirely on the quality of the scan. ALWAYS read through the converted file before analyzing it.
+- OCR is **never** perfect. The quality of the result depends almost entirely on the quality of the scan. **always** read through the converted file before analyzing it.
 
-- If a pdf is not scanned, do NOT use OCR on it: the pdfminer option is both exact and far faster.
+- If a pdf is not scanned, do **not** use OCR on it: the pdfminer option is both exact and far faster.
 
 ## If the output txt file is EMPTY
 
@@ -136,13 +136,13 @@ The NLP Suite tells you which files produced no text at all. The usual causes ar
 
 # Document converter (pdf --\> docx) (text & images via pdfminer & pypdf)
 
-This converter keeps BOTH the text and the images embedded in your pdf files in a single Word document. Use it when you want to preserve the whole document rather than analyze its words - a txt file cannot hold a picture.
+This converter keeps **both** the text and the images embedded in your pdf files in a single Word document. Use it when you want to preserve the whole document rather than analyze its words - a txt file cannot hold a picture.
 
 It also keeps the bold, the italics, the type size and the colour used in the pdf, and it joins the pdf line breaks back into flowing sentences.
 
-**The docx output is a REFLOW of the pdf and NOT a photographic copy.**
+**The docx output is a REFLOW of the pdf and not a photographic copy.**
 
-You get the original text and images, in reading order, in a single column. You do NOT get the original fonts, columns and page geometry. Tables come out as lines of text and not as Word tables. A pdf that is a scan contains no text to extract, so only its images are saved.
+You get the original text and images, in reading order, in a single column. You do **not** get the original fonts, columns and page geometry. Tables come out as lines of text and not as Word tables. A pdf that is a scan contains no text to extract, so only its images are saved.
 
 This option uses the Python module pypdf, which decodes the images; it comes with the downloaded NLP Suite. If you run the NLP Suite from source code and pypdf is missing, the NLP Suite tells you the command to install it:
 
@@ -150,7 +150,7 @@ This option uses the Python module pypdf, which decodes the images; it comes wit
 pip install pypdf
 ```
 
-An image that cannot be decoded is never dropped silently: the docx will carry a visible \[IMAGE could not be extracted\] line exactly where the picture belonged.
+An image that cannot be decoded is never dropped silently: the docx will carry a visible \[**image** could not be extracted\] line exactly where the picture belonged.
 
 # If you need the TABLES in a pdf
 
@@ -164,7 +164,7 @@ The NLP Suite does not do this for you. It is a specialised need, and the librar
 pip install pdfplumber
 ```
 
-2. Save the following few lines in a file called extract_tables.py (any plain text editor will do; do NOT use Word):
+2. Save the following few lines in a file called extract_tables.py (any plain text editor will do; do **not** use Word):
 
 ```python
 import csv, os, sys

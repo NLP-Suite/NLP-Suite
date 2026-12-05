@@ -4,7 +4,7 @@ title: "YAGO (schema.org) ontology classes"
 
 # schema.org full hierarchy
 
-Source: [schema.org/docs/full.html](https://schema.org/docs/full.html) (the current schema.org release, retrieved 4 December 2026; types still under discussion, in the “pending” area, are left out).
+Source: [Schema.org's full class hierarchy](https://schema.org/docs/full.html) (the current schema.org release, retrieved 4 December 2026; types still under discussion, in the “pending” area, are left out).
 
 Schema.org is defined as two hierarchies: one for textual property values, and one for the things that they describe.
 

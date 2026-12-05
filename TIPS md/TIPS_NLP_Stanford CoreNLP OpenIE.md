@@ -4,7 +4,7 @@ title: "Open information extraction (CoreNLP OpenIE)"
 
 # What is OpenIE?
 
-From the Stanford CoreNLP website ([nlp.stanford.edu/software/openie.html](https://nlp.stanford.edu/software/openie.html)) we read:
+From the [Stanford CoreNLP website](https://stanfordnlp.github.io/CoreNLP/openie.html) we read:
 
 Open information extraction (open IE) refers to the **extraction of relation tuples**, typically binary relations, from plain text, such as (Mark Zuckerberg; founded; Facebook). The central difference from other information extraction is that the schema for these relations does not need to be specified in advance; typically the relation name is just the text linking two arguments. For example, Barack Obama was born in Hawaii would create a triple (Barack Obama; was born in; Hawaii), corresponding to the open domain relation was-born-in (Barack-Obama, Hawaii). This software is a Java implementation of an open IE system described in the paper:
 

@@ -6,7 +6,7 @@ title: "Installing Python (Anaconda)"
 
 # Install Anaconda
 
-The NLP Suite is built and tested on Python 3.11. The easiest way to get it is Anaconda, from [anaconda.com/download](https://www.anaconda.com/download): it installs Python together with conda, which keeps each project's packages in its own *environment*.
+The NLP Suite is built and tested on Python 3.11. The easiest way to get it is Anaconda, from [anaconda.com](https://www.anaconda.com/download): it installs Python together with conda, which keeps each project's packages in its own *environment*.
 
 On Windows, run Python from the **Anaconda Prompt** (in the Start menu), not the regular command prompt. On a Mac, use the Terminal; the Anaconda installer sets it up.
 
@@ -60,4 +60,4 @@ conda activate NLP
 
 # More commands
 
-See [Useful conda and pip commands](<TIPS_NLP_Anaconda & pip useful commands.pdf>), and the conda guide to environments: [conda.io/…/manage-environments.html](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
+See [Useful conda and pip commands](<TIPS_NLP_Anaconda & pip useful commands.pdf>), and the [conda guide to environments](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).

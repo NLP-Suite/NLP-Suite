@@ -6,7 +6,7 @@ title: "Topic modeling with Gensim"
 
 ## What is Gensim
 
-Gensim is a Python-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm ([machinelearningplus.com](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). It is designed to automatically identify high quality semantic topics from a large number of documents.
+Gensim is a Python-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm ([this Gensim tutorial](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)). It is designed to automatically identify high quality semantic topics from a large number of documents.
 
 ## Topic modeling and LDA
 
@@ -66,4 +66,4 @@ MALLET LDA algorithm typically gives a better quality of topics, and it is also 
 
 - Sievert, Carson, and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing and Interpreting Topics.” Pp. 63–70 in Proceedings of the Workshop on Interactive Language Learning, Visualization, and Interfaces. Baltimore, Maryland, USA: Association for Computational Linguistics.
 
-See also [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>).
+See also [Topic modeling with MALLET](<TIPS_NLP_Topic modeling MALLET.pdf>).

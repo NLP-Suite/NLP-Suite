@@ -10,7 +10,7 @@ You can easily create Excel charts from any available csv file using the Excel c
 
 # Axes in Excel
 
-You can read about how to modify axes in Excel here: [support.office.com](https://support.office.com/en-us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559)
+You can read about how to modify axes in Excel from [Change the display of chart axes](https://support.office.com/en-us/article/Change-the-display-of-chart-axes-7d7f394c-c791-4cd2-9069-7ca3fb9cd559)
 
 Axes will change depending on the type of chart. The NLP Suite tools generally consider the vertical (value) axis to be the Y-axis and the horizontal (category) axis to be the X-axis, and title each axis with the label of the column plotted on it. If you wish to change these labels, you will have to do so manually in Excel.
 
@@ -40,7 +40,7 @@ Stacked area charts display the trend of the contribution of each value over tim
 
 100% stacked area charts display the trend of the percentage that each value contributes over time or other category data. Like 3D stacked area charts, 3D 100% stacked area charts use a 3D perspective, but are not truly 3D.
 
-You can find more information on area charts and more formatting options in Excel here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766-be07-3b61d2e77d39)
+You can find more information on area charts and more formatting options in Excel from [Microsoft's area chart guide](https://support.office.com/en-us/article/Present-your-data-in-an-area-chart-f4842b1c-a29b-4766-be07-3b61d2e77d39)
 
 # Bar
 
@@ -64,11 +64,11 @@ This type of chart compares the percentage that each value contributes to a tota
 
 These charts are available in the same clustered, stacked, and 100% stacked chart types that are provided for rectangular bar charts. They show and compare data exactly the same way. The only difference is that these chart types display cylinder, cone, and pyramid shapes instead of horizontal rectangles.
 
-You can find more information on bar charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89)
+You can find more information on bar charts in [Microsoft's bar chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-bar-chart-6050133e-398e-451b-9fd9-a881cb03cb89)
 
 # Bubble
 
-A bubble chart is a variation of a scatter chart in which the data points are replaced with bubbles, and an additional dimension of the data is represented in the size of the bubbles. Like a scatter chart, a bubble chart does not use a category axis — both horizontal and vertical axes are value axes. In addition to the x values and y values that are plotted in a scatter chart, a bubble chart plots X values, Y values, and Z (size) values. **This means that for each series you want to plot, you should have 3 columns of data – one for X values, one for Y values, and one for Z values**. If you do not do this, you may not receive the desired output.
+A bubble chart is a variation of a scatter chart in which the data points are replaced with bubbles, and an additional dimension of the data is represented in the size of the bubbles. Like a scatter chart, a bubble chart does not use a category axis: both horizontal and vertical axes are value axes. In addition to the x values and y values that are plotted in a scatter chart, a bubble chart plots X values, Y values, and Z (size) values. **This means that for each series you want to plot, you should have 3 columns of data – one for X values, one for Y values, and one for Z values**. If you do not do this, you may not receive the desired output.
 
 Types of bubble charts:
 
@@ -76,7 +76,7 @@ Types of bubble charts:
 
 Both bubble chart types compare sets of three values instead of two. The third value determines the size of the bubble marker. You can choose to display bubbles in 2-D format or with a 3-D effect.
 
-You can find more information on bubble charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9)
+You can find more information on bubble charts in [Microsoft's bubble chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-bubble-chart-424d7bda-93e8-4983-9b51-c766f3e330d9)
 
 # Column
 
@@ -122,7 +122,7 @@ You can use a 3-D column chart when you want to compare data across the categori
 
 Cylinder, cone, and pyramid charts are available in the same clustered, stacked, 100% stacked, and 3-D chart types that are provided for rectangular column charts, and they show and compare data exactly the same way. The only difference is that these chart types display cylinder, cone, and pyramid shapes instead of rectangles.
 
-You can find more information on column charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00)
+You can find more information on column charts in [Microsoft's column chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-column-chart-d89050ba-e6b6-47de-b090-e9ab353c4c00)
 
 # Doughnut
 
@@ -138,7 +138,7 @@ Doughnut charts display data in rings, where each ring represents a data series.
 
 Much like exploded pie charts, exploded doughnut charts display the contribution of each value to a total while emphasizing individual values, but they can contain more than one data series.
 
-You can find more information on doughnut charts and directions for more complex formatting here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde-34e2-4dc6-9b7f-ac93d1783353)
+You can find more information on doughnut charts and directions for more complex formatting in [Microsoft's doughnut chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-doughnut-chart-0ac0efde-34e2-4dc6-9b7f-ac93d1783353)
 
 # Line
 
@@ -162,7 +162,7 @@ Displayed with markers to indicate individual data values, or without, 100% stac
 
 3-D line charts show each row or column of data as a 3-D ribbon. A 3-D line chart has horizontal, vertical, and depth axes that you can modify.
 
-You can find more information on line charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
+You can find more information on line charts in [Microsoft's scatter and line chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
 
 # Pie
 
@@ -182,7 +182,7 @@ Pie of pie or bar of pie charts display pie charts with user-defined values that
 
 Exploded pie charts display the contribution of each value to a total while emphasizing individual values. Exploded pie charts can be displayed in 3-D format. You can change the pie explosion setting for all slices and individual slices, but you cannot move the slices of an exploded pie manually. If you want to pull out the slices manually, consider using a pie or pie in 3-D chart instead.
 
-You can find more information on pie charts here: [support.office.com](https://support.office.com/en-gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863)
+You can find more information on pie charts in [Microsoft's pie chart guide](https://support.office.com/en-gb/article/Present-your-data-in-a-pie-chart-1a5f08ae-ba40-46f2-9ed0-ff84873b7863)
 
 # Radar
 
@@ -198,7 +198,7 @@ With or without markers for individual data points, radar charts display changes
 
 In a filled radar chart, the area covered by a data series is filled with a color.
 
-You can find more information on radar charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d)
+You can find more information on radar charts in [Microsoft's radar chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-radar-chart-16e20279-eed4-43c2-9bf5-29ff9b10601d)
 
 # Scatter
 
@@ -218,11 +218,11 @@ This type of chart displays a smooth curve that connects the data points. Smooth
 
 This type of chart displays straight connecting lines between data points. Straight lines can be displayed with or without markers.
 
-You can find more information on scatter charts here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
+You can find more information on scatter charts in [Microsoft's scatter and line chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e)
 
 # Surface
 
-A surface chart shows a three-dimensional surface that connects a set of data points. A surface chart is useful when you want to find optimum combinations between two sets of data. As in a topographic map, the colors and patterns in a surface chart indicate areas that contain the same range of values. Unlike other chart types, a surface chart does not use colors to distinguish the data series — colors are used to distinguish the values instead.
+A surface chart shows a three-dimensional surface that connects a set of data points. A surface chart is useful when you want to find optimum combinations between two sets of data. As in a topographic map, the colors and patterns in a surface chart indicate areas that contain the same range of values. Unlike other chart types, a surface chart does not use colors to distinguish the data series; it uses them to distinguish the values instead.
 
 To create a surface chart, both categories and data series should contain numeric values. **Surface charts do not permit data labels.**
 
@@ -242,4 +242,4 @@ Contour charts are surface charts viewed from above, similar to 2-D topographic 
 
 Wireframe contour charts are also surface charts viewed from above. Without color bands on the surface, a wireframe chart shows only the lines.
 
-You can find more information on what you can do with Surface charts in Excel here: [support.office.com](https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-6143-4ee7-82b3-421bea88a1e8)
+You can find more information on what you can do with Surface charts in Excel from [Microsoft's surface chart guide](https://support.office.com/en-us/article/Present-your-data-in-a-surface-chart-1050ffc6-6143-4ee7-82b3-421bea88a1e8)

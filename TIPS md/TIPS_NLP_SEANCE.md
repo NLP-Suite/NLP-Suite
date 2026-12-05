@@ -4,7 +4,7 @@ title: "SEANCE (sentiment and emotion)"
 
 # SEANCE: Sentiment Analysis Program (By Kristopher Kyle)
 
-**[kristopherkyle.com/seance.html](https://www.linguisticanalysistools.org/seance.html)**
+**[SEANCE's website](https://www.linguisticanalysistools.org/seance.html)**
 
 # Taken from SEANCE 1.04 User Manual
 
@@ -12,7 +12,7 @@ Crossley, Scott A., Kristopher Kyle, and Danielle S. McNamara. 2017. “Sentimen
 
 ## Quick Start Guide
 
-1. Download SEANCE from www.kristopherkyle.com/seance.html
+1. Download [SEANCE](https://www.linguisticanalysistools.org/seance.html) from its author's site.
 
 2. Unzip the SEANCE file.
 
@@ -32,7 +32,7 @@ Crossley, Scott A., Kristopher Kyle, and Danielle S. McNamara. 2017. “Sentimen
 
 ## SEANCE Index Overview
 
-Below is a summary of the indices included in SEANCE. For a more detailed treatment of the indices, please see the supplemental SEANCE Index Spreadsheet, which is available at www.kristopherkyle.com/seance.html. This sheet has a list of all the general variables and their categories along with a list of all possible indices reported by SEANCE (taking into account negation and part of speech tags).
+Below is a summary of the indices included in SEANCE. For a more detailed treatment of the indices, please see the supplemental SEANCE Index Spreadsheet, which is available on [SEANCE's page](https://www.linguisticanalysistools.org/seance.html). This sheet has a list of all the general variables and their categories along with a list of all possible indices reported by SEANCE (taking into account negation and part of speech tags).
 
 SEANCE contains a number of pre-developed word vectors developed to measure sentiment, cognition, and social order. These vectors are taken from freely available source databases such as SenticNet (Cambria, Speer, Havasi, & Hussain, 2010; Cambria, Havasi, & Hussain, 2012) and EmoLex (Mohammad & Turney, 2010, 2013). For many of these vectors, SEANCE also provides a negation feature (i.e., a contextual valence shifter; Polanyi & Zaenen, 2006) that ignores positive terms that are negated. The negation feature, which is based on Hutto and Gilbert (2014), checks for negation words in the 3 words preceding a target word. In SEANCE, any target word that is negated is ignored within the category of interest. For example, if SEANCE processes the sentence _He is not happy_ the lexical item _happy_ will not be counted as positive emotion word. This method has been shown to identify approximately 90% of negated words (Hutto & Gilbert, 2014). SEANCE also includes the Stanford part of speech (POS) tagger (Toutanova, Klein, Manning, & Singer, 2003) included in Stanford CoreNLP (Manning et al., 2014). The POS tagger allows for POS tagged specific indices for nouns, verbs, and adjectives. POS tagging is an important component of sentiment analysis because unique aspects of sentiment may reside more strongly adjectives (Hatzivassiloglou & McKeown 1997; Hu & Liu 2004; Taboada, Anthony, & Voll 2006) or verbs and adverbs (Benamara et al. 2007; Sokolova & Lapalme 2008; Subrahmanian & Reforgiato 2008). SEANCE reports on both POS variables and non-POS variables. Many of the vectors in SEANCE, for example, are neutral with regard to POS. This allows for SEANCE to accurately process poorly formatted texts that cannot be accurately analyzed by a POS tagger. We briefly discuss the source databases used in SEANCE below. Table 1 provides an overview of the categories reported in SEANCE and the source databases that report on each category.
 
@@ -66,9 +66,9 @@ SEANCE contains a number of pre-developed word vectors developed to measure sent
 
 **General inquirer.** SEANCE includes the Harvard IV-4 dictionary lists used by The General Inquirer (GI; Stone et al., 1966). The GI lists are the oldest manually constructed lists still in widespread use and include 119 word lists organized into 17 semantic categories containing over 11,000 words. These categories include semantic dimensions, pleasure, overstatements, institutions, roles, social categories, references to places, references to objects, communication, motivation, cognition, pronouns, assent and negation, and verb and adjective types. The lists were developed for content analysis by social, political, and psychological scientists. Greater detail on the categories and available word lists is available at
 
-[wjh.harvard.edu/~inquirer/homecat.htm](http://www.wjh.harvard.edu/~inquirer/homecat.htm).
+[the General Inquirer's category page](http://web.archive.org/web/20210801072441/https://www.wjh.harvard.edu/~inquirer/homecat.htm) (archived copy).
 
-**Lasswell.** SEANCE also includes the Lasswell dictionary lists (Lasswell & Namenwirth, 1969; Namenwirth & Weber, 1987), which are included in the GI. Included are 63 word lists organized into 9 semantic categories. These categories include power, rectitude, respect, affection, wealth, well-being, enlightenment, and skill. Additional information on these categories and their supporting word lists is available at [wjh.harvard.edu/~inquirer/homecat.htm](http://www.wjh.harvard.edu/~inquirer/homecat.htm).
+**Lasswell.** SEANCE also includes the Lasswell dictionary lists (Lasswell & Namenwirth, 1969; Namenwirth & Weber, 1987), which are included in the GI. Included are 63 word lists organized into 9 semantic categories. These categories include power, rectitude, respect, affection, wealth, well-being, enlightenment, and skill. Additional information on these categories and their supporting word lists is available at [the General Inquirer's category page](http://web.archive.org/web/20210801072441/https://www.wjh.harvard.edu/~inquirer/homecat.htm) (archived copy).
 
 **Geneva affect label coder.** The Geneva Affect Label Coder (GALC) is a database that is comprised of lists of words pertaining to 36 specific emotions and 2 general emotional states (positive and negative; Scherer, 2005). The specific emotion lists include anger, guilt, hatred, hope, joy, and humility. In practice, many of these word lists are quite small and should be used only on larger texts that provide greater linguistic coverage (in order to avoid non-normal distributions of data).
 

@@ -12,7 +12,7 @@ Please, click to select a csv file containing a list of filenames to be handled 
 
 Such csv file can be obtained, for instance, by using the List option.
 
-The two checkboxes ‘Check input filename(s) for utf-8 encoding’ and ‘Convert non-ASCII apostrophes & quotes in filename(s)’ are not available yet and are greyed out. To check or convert the content of your files, use the File checker & converter & cleaner.
+To check or convert the content of your files, use the File checker & converter & cleaner.
 
 Please, tick the appropriate checkbox for the file operation you wish to run.
 

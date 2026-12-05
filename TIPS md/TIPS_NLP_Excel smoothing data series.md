@@ -18,7 +18,7 @@ The Analysis ToolPak is an Excel add-in program that provides data analysis tool
 
 To load the Analysis ToolPak add-in, execute the following steps.
 
-1. Click on the green File tab. The File tab in Excel 2010 or later replaces the Office Button (or File Menu) in previous versions of Excel.
+1. Click File.
 
 2. Click on Options.
 
@@ -124,4 +124,4 @@ The same chart with a moving average based on an interval of 20 gives you an eve
 
 ![](media/TIPS_NLP_Excel_smoothing_data_series/0011-02.png)
 
-For a good video of various options, watch [youtube.com/watch](https://www.youtube.com/watch?v=cP7VTj9xFqM)
+For a good video of various options, watch [this video on smoothing options](https://www.youtube.com/watch?v=cP7VTj9xFqM)

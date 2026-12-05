@@ -40,7 +40,7 @@ The distance between each location and the next one in the same document measure
 
 ## The Python geopy library
 
-The NLP Suite uses the Python geopy library for computing distances ([geopy.readthedocs.io/en/stable](https://geopy.readthedocs.io/en/stable/#module-geopy.distance)).
+The NLP Suite uses the Python [geopy](https://geopy.readthedocs.io/en/stable/#module-geopy.distance) library for computing distances.
 
 Distances are computed in kilometers and miles along the surface of the earth, by either _geodesic_ distance or by _great circle distance_.
 
@@ -54,4 +54,4 @@ Great-circle distance uses a spherical model of the earth, using the mean earth 
 
 ![](media/TIPS_NLP_GIS_distances/0003-00.png)
 
-Great-circle distance between point P and Q (illustration taken from [en.wikipedia.org/…/Great-circle\_distance](https://en.wikipedia.org/wiki/Great-circle_distance)).
+Great-circle distance between point P and Q (illustration taken from [Wikipedia](https://en.wikipedia.org/wiki/Great-circle_distance)).

@@ -32,4 +32,4 @@ And the following modal verbs: can, can’t, cannot, could, couldn’t, may, mus
 
 You can choose to filter only the words belonging to one or all of the lists.
 
-In the NLP Suite's Data manipulation GUI, filter rows with the Drop or Extract operation (in the operations menu) and a WHERE clause instead (e.g., DROP the rows where Stopword = the; EXTRACT the rows where Year >= 1997).
+In the NLP Suite's Data manipulation GUI, filter rows with the Drop or Extract operation (in the operations menu) and a WHERE clause instead (e.g., **drop** the rows where Stopword = the; **extract** the rows where Year >= 1997).

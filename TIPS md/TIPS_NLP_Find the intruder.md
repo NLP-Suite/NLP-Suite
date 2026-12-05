@@ -24,4 +24,4 @@ The tool expects in input a directory containing several subfolders, each holdin
 
 The output is two csv files: the list of intruder documents with their similarity index, and a summary of how many documents and groups were found to contain intruders.
 
-<sup>i</sup> We used Franzosi’s PC-ACE program as described in Franzosi (2010) and available at www.pc-ace.com.
+<sup>i</sup> We used Franzosi’s PC-ACE program as described in Franzosi (2010).

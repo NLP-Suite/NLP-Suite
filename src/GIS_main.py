@@ -1149,7 +1149,7 @@ videos_lookup = {"GIS: From texts to maps": "https://www.youtube.com/watch?v=kIg
 videos_options = "GIS: From texts to maps"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "GIS (Geographic Information System): Mapping Locations": "TIPS_NLP_GIS (Geographic Information System).pdf",

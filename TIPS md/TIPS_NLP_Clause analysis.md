@@ -10,9 +10,9 @@ Clausal analysis involves the division of sentences into their constituent claus
 
 Clausal analysis is based on the CoNLL table produced by the selected NLP parser. Stanza (the default NLP package) provides both dependency and constituency parsing. spaCy provides dependency parsing. Stanford CoreNLP provides PCFG and neural network parsers.
 
-Note: The Stanford CoreNLP neural network parser does NOT produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
+Note: The Stanford CoreNLP neural network parser does **not** produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
 
-The clausal tags used by the parsers are based on the Penn Treebank Project ([web.archive.org/web/19970614160127](https://web.archive.org/web/19970614160127/)[cis.upenn.edu/~treebank](https://catalog.ldc.upenn.edu/LDC99T42))
+The clausal tags used by the parsers are based on the [Penn Treebank Project](https://catalog.ldc.upenn.edu/LDC99T42).
 
 # Sentence Level Tags
 

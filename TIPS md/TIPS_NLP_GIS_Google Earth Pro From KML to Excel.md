@@ -10,7 +10,7 @@ You can geocode your data (i.e., finding latitude and longitude) in Google Earth
 
 Google Earth Pro will compute latitude and longitude and insert them into the output KML file (Keyhole Markup Language). Unfortunately, Google Earth Pro has no way of exporting latitude and longitude to an Excel file, in case you need them for other GIS programs. There is a way you can do this by reading a KML file into Excel.
 
-The process is relatively simple – just follow this guide (partially sourced from [landviser.net](http://www.landviser.net/content/extracting-geographical-lat-long-data-google-earth-kml-kmzfiles-excel)).
+The process is relatively simple – just follow this guide (partially sourced from [Landviser](http://www.landviser.net/content/extracting-geographical-lat-long-data-google-earth-kml-kmzfiles-excel)).
 
 **Step 1.** First, **you will have to convert the KML file to an XML file**. This can easily be done by simply renaming the file with a .xml extension rather than a .kml extension; as KML is essentially XML, this will not change the contents of the file at all.
 

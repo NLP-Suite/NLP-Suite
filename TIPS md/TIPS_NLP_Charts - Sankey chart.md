@@ -12,7 +12,7 @@ The Sankey flowchart allows you to visualize the logical flow between either two
 
 In the Data Visualization GUI (data_visualization_main), open the Relational tab and select Sankey from the ‘Visualize relations’ dropdown menu. Select a ‘csv file field’ and click the + button to add it; do the same for a second field, and for a third one for a 3-way flowchart (click + after the last field too).
 
-You can also specify the number of the most frequent values for each CSV file field you’d like to see: 5 or 10 for the first variable, 5, 10 or 20 for the second variable and 5, 10, 20 or 30 for the third variable. **The larger the number of values displayed, the messier the chart may get.**
+You can also specify the number of the most frequent values for each csv file field you’d like to see: 5 or 10 for the first variable, 5, 10 or 20 for the second variable and 5, 10, 20 or 30 for the third variable. **The larger the number of values displayed, the messier the chart may get.**
 
 ![](media/TIPS_NLP_Charts_Sankey_chart/0003-01.png)
 

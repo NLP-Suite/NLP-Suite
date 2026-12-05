@@ -64,7 +64,7 @@ The NLP Suite does not offer this check at present.
 
 ## Check filenames by prefix or sub-string value
 
-If all your files MUST start with the prefix TIPS_NLP_, the File manager’s List option with By prefix value can list them, and By sub-string value finds a string anywhere in the filename.
+If all your files **must** start with the prefix TIPS_NLP_, the File manager’s List option with By prefix value can list them, and By sub-string value finds a string anywhere in the filename.
 
 ## Check filenames by date value
 

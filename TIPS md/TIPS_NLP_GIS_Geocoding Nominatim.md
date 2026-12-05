@@ -26,7 +26,7 @@ Nominatim is an open-source, freeware geocoding tool. Nominatim uses **OpenStree
 
 ## How Nominatim Works
 
-See [nominatim.org/…/Search](https://nominatim.org/release-docs/latest/api/Search/) for the arguments used by the Nominatim script.
+See [Nominatim's search API](https://nominatim.org/release-docs/latest/api/Search/) for the arguments used by the Nominatim script.
 
 For every location passed to the Nominatim server for geocoding (for example, Athens), it will return up-to-fifty (default 10) best-matched OSM (OpenStreetMap) records with latitude and longitude values and address. The NLP Suite automatically picks the top OSM record.
 
@@ -40,7 +40,7 @@ The two cities are mapped in Greece and Italy since the two top Nominatim OSM re
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0002-09.png)
 
-What if you want Athens and Rome as cities in the United States? There are dozens of Romes in the United States, for instance ([whalebonemag.com/us-cities-named-rome](https://whalebonemag.com/us-cities-named-rome/)).
+What if you want Athens and Rome as cities in the United States? There are dozens of Romes in the United States, for instance ([towns named Rome](http://web.archive.org/web/20251118193601/https://whalebonemag.com/us-cities-named-rome/)).
 
 Let’s rewrite the sentence above:
 

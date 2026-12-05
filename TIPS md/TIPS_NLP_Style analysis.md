@@ -126,7 +126,7 @@ See also [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)
 
 ## Text readability
 
-You can run the Python package textstat ([pypi.org/project/textstat](https://pypi.org/project/textstat/)) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
+You can run the Python package [textstat](https://pypi.org/project/textstat/) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
 
 See also [Text readability](<TIPS_NLP_Text readability.pdf>)
 
@@ -146,7 +146,7 @@ You can compute vocabulary richness from the Style analysis GUI (Vocabulary anal
 
 ## Unusual words (via NLTK)
 
-You can run the NLTK algorithm for unusual words (or spelling checker) ([nltk.org/book/ch02.html](https://www.nltk.org/book/ch02.html)) from the Style analysis GUI (Vocabulary analysis, “Vocabulary (via NLTK unusual words)”). This will give you a csv list of unusual/misspelled words.
+You can run the [NLTK](https://www.nltk.org/book/ch02.html) algorithm for unusual words (or spelling checker) from the Style analysis GUI (Vocabulary analysis, “Vocabulary (via NLTK unusual words)”). This will give you a csv list of unusual/misspelled words.
 
 There are various reasons for words being listed as unusual. **Please, check the list very carefully.**
 

@@ -12,7 +12,7 @@ Web scraping (web harvesting or web data extraction) is a computer software tech
 
 ### Web indexing
 
-Web indexing (or Internet indexing) refers to various methods for indexing the contents of a website or of the Internet as a whole so that it becomes available to search engines (e.g., Google). Individual websites or intranets typically use a back-of-the-book index; search engines prefer keywords and metadata as a more useful way of Internet or onsite searching.
+Web indexing (or internet indexing) refers to various methods for indexing the contents of a website or of the internet as a whole so that it becomes available to search engines (e.g., Google). Individual websites or intranets typically use a back-of-the-book index; search engines prefer keywords and metadata as a more useful way of internet or onsite searching.
 
 ### Bots
 
@@ -20,7 +20,7 @@ A “bot” is short for robot, a computer software that crawls the web and perf
 
 ## Software options
 
-There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub**. While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at [outwit.com/products/hub](http://www.outwit.com/products/hub/).
+There are a number of available freeware and commercial scrapers. A popular, **freeware** option is **OutWit Hub**. While the full version of OutWit Hub costs around $89, the freeware option will probably serve you well. You can download it at [outwit.com](http://www.outwit.com/products/hub/).
 
 **Caveat!**
 

@@ -6,13 +6,13 @@ title: "About the NLP Suite package"
 
 # Mission statement & target audience
 
-In an age of BIG DATA, the purpose of the suite is rather to provide humanists and social scientists a wide range of **computational tools for the analysis and visualization of smaller datasets**, the more typical datasets humanists and social scientists use (e.g., the works of one Nobel Prize winner, a handful of in-depth interviews, a few thousand newspaper articles).
+In an age of **big** **data**, the purpose of the suite is rather to provide humanists and social scientists a wide range of **computational tools for the analysis and visualization of smaller datasets**, the more typical datasets humanists and social scientists use (e.g., the works of one Nobel Prize winner, a handful of in-depth interviews, a few thousand newspaper articles).
 
 Furthermore, the NLP Suite is designed for non-specialists, for scholars with **no knowledge or little knowledge of Natural Language Processing**.
 
 # GNU license agreement
 
-The suite of Python NLP (Natural Language Processing) tools made available here have been developed by Roberto Franzosi and a team of collaborators at Emory University. The Suite is distributed freely under a **GNU License Agreement** ([gnu.org/licenses/gpl-3.0.en.html](https://www.gnu.org/licenses/gpl-3.0.en.html)).
+The suite of Python NLP (Natural Language Processing) tools made available here have been developed by Roberto Franzosi and a team of collaborators at Emory University. The Suite is distributed freely under a **GNU License Agreement** ([GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.en.html)).
 
 # Introduction to the suite of NLP tools
 
@@ -174,11 +174,11 @@ Depending upon which tools you use you will also need to install various other *
 
 ## Download and install Gephi: A network software
 
-You will also want to download and install Gephi, a freeware network software ([gephi.org/users/download](https://gephi.org/users/download/)).
+You will also want to download and install Gephi, a freeware network software ([gephi.org](https://gephi.org/users/download/)).
 
 ## Download and install Google Earth Pro: A Geographic Information System (GIS) software
 
-The NLP Suite draws maps with Python folium by default, which needs nothing installed. If you want maps in Google Earth Pro, a freeware Geographic Information System (GIS) software, download and install it ([google.com/earth/versions](https://www.google.com/earth/versions/)).
+The NLP Suite draws maps with Python folium by default, which needs nothing installed. If you want maps in Google Earth Pro, a freeware Geographic Information System (GIS) software, download and install it ([Google Earth](https://www.google.com/earth/versions/)).
 
 ## Run the NLP Suite from source code
 

@@ -28,9 +28,9 @@ And the weird character is not in the input text file either.
 
 The weird character â€œ seems to be a csv display of the character “.
 
-While quotation marks and apostrophes seem innocuous, they can cause problems when the CSV is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly “, some are straight ". It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions.
+While quotation marks and apostrophes seem innocuous, they can cause problems when the csv is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly “, some are straight ". It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions.
 
-A **solution** is to replace all curly quote marks with straight ones before processing the text. In the NLP Suite, open File checker (A pre-processing pipeline of data quality control) and tick “Convert non-ASCII apostrophes & quotes and % to percent”. (See [help.shotfarm.com](https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-).)
+A **solution** is to replace all curly quote marks with straight ones before processing the text. In the NLP Suite, open File checker (A pre-processing pipeline of data quality control) and tick “Convert non-ASCII apostrophes & quotes and % to percent”. (See [why Excel shows odd characters](http://web.archive.org/web/20201022090759/https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-), archived.)
 
 ## ISO & IEC: What are they?
 
@@ -42,7 +42,7 @@ IEC, the International Electrotechnical Commission, is a nonprofit organization 
 
 ## ASCII codes
 
-From the ASCII website ([ascii-code.com](https://www.ascii-code.com/)) we read:
+From the [ASCII website](https://www.ascii-code.com/) we read:
 
 ASCII (American Standard Code for Information Interchange) is a 7-bit character code where every single bit represents a unique character. On this webpage you will find 8 bits, 256 characters, ASCII table according to Windows-1252 (code page 1252) which is a superset of ISO 8859-1 in terms of printable characters. In the range 128 to 159 (hex 80 to 9F), ISO/IEC 8859-1 has invisible control characters, while Windows-1252 has writable characters. Windows-1252 is probably the most-used 8-bit character encoding in the world.
 
@@ -62,7 +62,7 @@ From [Wikipedia](https://en.wikipedia.org/wiki/UTF-8) we read:
 
 UTF-8 (8-bit Unicode Transformation Format) is a variable width character encoding capable of encoding all 1,112,064 valid character code points in Unicode using one to four one-byte (8-bit) code units. The encoding is defined by the Unicode Standard, and was originally designed by Ken Thompson and Rob Pike [in 1992/3]. The name is derived from Unicode (or Universal Coded Character Set) Transformation Format – 8-bit.
 
-It was designed for backward compatibility with ASCII. Code points with lower numerical values, which tend to occur more frequently, are encoded using fewer bytes. The first 128 characters of Unicode, which correspond one-to-one with ASCII, are encoded using a single byte with the same binary value as ASCII, so that **valid ASCII text is valid UTF-8**-encoded Unicode as well.
+It was designed for backward compatibility with ASCII. Code points with lower numerical values, which tend to occur more frequently, are encoded using fewer bytes. The first 128 characters of Unicode, which correspond one-to-one with ASCII, are encoded using a single byte with the same binary value as ASCII, so that **valid ASCII text is valid utf-8**-encoded Unicode as well.
 
 utf-8 encoding encompasses the characters of most known languages. Thus, Chinese characters are utf-8 compliant.
 
@@ -80,11 +80,11 @@ All NLP Suite scripts read, process, and save data in utf-8 encoding standard. I
 
 ### Second good reason: The encoding standard of the world’s websites
 
-**UTF-8 is by far the most common encoding for the World Wide Web**, accounting for 95% (global average), up to 100% for some languages, of all web pages as of 2020. **No encoding other than UTF-8 is very popular on the web for any country.**
+**utf-8 is by far the most common encoding on the web**: 99.1% of websites whose encoding is known use it ([W3Techs](https://w3techs.com/technologies/overview/character_encoding), December 2026). **No encoding other than utf-8 is very popular on the web for any country.**
 
 ![](media/TIPS_NLP_Text_encoding_utf_8/0005-09.png)
 
-Use of the main encodings on the web from 2001 to 2012 as recorded by Google, with UTF-8 overtaking all others in 2008 and over 60% of the web in 2012.
+Use of the main encodings on the web from 2001 to 2012 as recorded by Google, with utf-8 overtaking all others in 2008 and over 60% of the web in 2012.
 
 **2020 usage of utf-8 encoding on websites**
 
@@ -108,7 +108,7 @@ Unicode is not an encoding. Unicode is a standard for representing text, and enc
 
 ## Windows Character Map
 
-[support.office.com](https://support.office.com/en-us/article/insert-ascii-or-unicode-latin-based-symbols-and-characters-d13f58d3-7bcb-44a7-a4d5-972ee12e50e0#bmcharactermap)
+[Insert ASCII or Unicode symbols (Microsoft)](https://support.office.com/en-us/article/insert-ascii-or-unicode-latin-based-symbols-and-characters-d13f58d3-7bcb-44a7-a4d5-972ee12e50e0#bmcharactermap)
 
 Character Map is a program built into Microsoft Windows that enables you to view the characters that are available in a selected font.
 
@@ -116,10 +116,6 @@ Character Map is a program built into Microsoft Windows that enables you to view
 
 Using Character Map, you can copy individual characters or a group of characters to the Clipboard and paste them into any program that can display them. To open Character Map:
 
-In Windows 10: Type “character” in the search box on the task bar, and choose Character Map from the results.
-
-In Windows 8: Search for the word “character” on the Start screen and choose Character Map from the results.
-
-In Windows 7: Click Start, point to All Programs, point to Accessories, point to System Tools, and then click Character Map.
+In Windows 10 and 11, type “character” in the search box on the taskbar and choose Character Map.
 
 Characters are grouped by font. Click the fonts list to choose a set of characters. To select a character, click the character, click Select, click the right mouse button in your document where you want the character, and then click Paste.

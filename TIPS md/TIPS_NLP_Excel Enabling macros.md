@@ -231,7 +231,7 @@ End Sub
 
 Two reasons.
 
-1. **You have NOT enabled the macros.**
+1. **You have not enabled the macros.**
 
 2. **Even after enabling the macros, when Excel opens on a chart, you need to hover the mouse over the chart area to display the content properly.**
 

@@ -8,7 +8,7 @@ title: "Google Ngram Viewer"
 
 Google’s Ngram Viewer allows users to search the Google books database for word frequencies over a period of time. The books used are scanned in different languages from public libraries all over the world. Ngram Viewer therefore allows users to search word frequencies in any language over any period of time.
 
-See [books.google.com/ngrams/info](https://books.google.com/ngrams/info)
+See [Google's Ngram Viewer notes](https://books.google.com/ngrams/info)
 
 ## Culturomics
 

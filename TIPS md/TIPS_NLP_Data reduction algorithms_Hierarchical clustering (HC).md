@@ -42,7 +42,7 @@ The subplots generated let you have separated graphs for each text in your clust
 
 ![](media/TIPS_NLP_Data_reduction_algorithms_Hierarchical_clustering_HC/hc_cluster_1_subplot.png)
 
-### CSV
+### csv
 
 In addition to the 3 above graphs, you can use the csv file _Hierarchical Clustering Documents.csv_ (in the HC_cluster subfolder of your output directory) to find the content of each cluster.
 
@@ -59,7 +59,7 @@ In addition to the 3 above graphs, you can use the csv file _Hierarchical Cluste
 | Cluster 4 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 | Cluster 4 | Bunin - Gentle breath.txt |
 
-The CSV file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the HC results.
+The csv file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the HC results.
 
 ## References
 
@@ -71,10 +71,10 @@ Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: S
 
 Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes.” _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
+Vonnegut, Kurt. [Shape of Stories (YouTube)](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=GOGru_4z1Vc)
+Vonnegut, Kurt. [Shape of Stories lecture (YouTube)](https://www.youtube.com/watch?v=GOGru_4z1Vc)
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country_. Edited by Daniel Simon. New York: Seven Stories Press.
 
-Bock, T. (2022, January 17). _What is hierarchical clustering?_ Displayr. Retrieved April 16, 2022, from [displayr.com/…/what-is-hierarchical-clustering](https://www.displayr.com/what-is-hierarchical-clustering/)
+Bock, T. (2022, January 17). _What is hierarchical clustering?_ Displayr. Retrieved April 16, 2022, from [displayr.com](https://www.displayr.com/what-is-hierarchical-clustering/)

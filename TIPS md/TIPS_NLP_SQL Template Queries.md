@@ -2,7 +2,7 @@
 title: "SQL template queries"
 ---
 
-The SQL GUI provides a set of template queries accessible from the Templates dropdown menu. Each template is a ready-made SQL pattern with placeholder fields in [brackets]. When you click inside a placeholder and select a table or field from the dropdown menus, the placeholder is replaced — and if the same placeholder appears multiple times (e.g., [field1] in a COUNT query), all occurrences are replaced at once.
+The SQL GUI provides a set of template queries accessible from the Templates dropdown menu. Each template is a ready-made SQL pattern with placeholder fields in [brackets]. When you click inside a placeholder and select a table or field from the dropdown menus, the placeholder is replaced. If the same placeholder appears multiple times (e.g., [field1] in a COUNT query), all occurrences are replaced at once.
 
 This document describes each template, shows its syntax, and explains when to use it.
 
@@ -13,7 +13,7 @@ This document describes each template, shows its syntax, and explains when to us
 |**`SQL standard`**|Basic SELECT with WHERE filter and ORDER BY|
 |**`SQL count`**|Frequency counts with GROUP BY|
 |**`SQL duplicates`**|Find records that share the same key value|
-|**`SQL join`**|Inner join — combine two tables on a shared field|
+|**`SQL join`**|Inner join: combine two tables on a shared field|
 |**`SQL left join`**|Join keeping all rows from Table1, even unmatched|
 |**`SQL unmatched`**|Find records in Table1 with no match in Table2|
 |**`SQL union`**|Stack results from two queries into one list|
@@ -47,7 +47,7 @@ SELECT [Field1], [Field2], [Field3]
 
 ### SQL count: Frequency COUNT query
 
-Counts how many times each unique value appears in a column. Essential for understanding the distribution of values in your data — which categories are most common, which are rare.
+Counts how many times each unique value appears in a column. Essential for understanding the distribution of values in your data: which categories are most common, which are rare.
 
 #### Syntax:
 
@@ -68,7 +68,7 @@ SELECT [field1], COUNT([field1]) AS FREQUENCY
 
 ### SQL duplicates: Find DUPLICATE records
 
-Identifies records that share the same value in a key field. Useful for data quality checks — finding entries that may have been coded twice or values that should be unique but are not.
+Identifies records that share the same value in a key field. Useful for data quality checks, such as finding entries that may have been coded twice or values that should be unique but are not.
 
 #### Syntax:
 
@@ -92,9 +92,9 @@ SELECT [1].[field1], [1].[field2], [1].[field3]
 
 - Quality-check identifier uniqueness across complex instances
 
-### SQL join — INNER JOIN — combine two tables
+### SQL join: INNER JOIN, combining two tables
 
-Combines rows from two tables where a shared field matches. Only rows with a match in both tables appear in the result. This is the foundation of relational queries — linking data across PCACE tables.
+Combines rows from two tables where a shared field matches. Only rows with a match in both tables appear in the result. This is the foundation of relational queries, linking data across PCACE tables.
 
 #### Syntax:
 
@@ -113,7 +113,7 @@ SELECT [Table1_Field1], [Table1_Field2]
 
 - Connect any two tables that share a foreign key relationship
 
-### SQL left join — LEFT JOIN — keep unmatched rows
+### SQL left join: LEFT JOIN, keeping unmatched rows
 
 Like an inner join, but keeps ALL rows from the left (first) table even when there is no matching row in the right (second) table. Unmatched columns from the right table show as NULL.
 
@@ -136,7 +136,7 @@ SELECT [Table1].[field1], [Table2].[field2]
 
 ### SQL unmatched: Find UNMATCHED records
 
-Finds records in Table1 that have no corresponding match in Table2. This is a LEFT JOIN with a NULL check — it returns only the orphaned rows. Essential for finding missing links in the data.
+Finds records in Table1 that have no corresponding match in Table2. This is a LEFT JOIN with a NULL check, so it returns only the orphaned rows. Essential for finding missing links in the data.
 
 #### Syntax:
 
@@ -156,7 +156,7 @@ SELECT [Table1].[field1], [Table1].[field2]
 
 - Locate orphaned records after data cleanup or migration
 
-### SQL union — UNION — combine results from two queries
+### SQL union: UNION, combining results from two queries
 
 Stacks the results of two SELECT queries vertically into a single result set. Both queries must return the same number of columns. UNION removes duplicates; use UNION ALL to keep them.
 
@@ -181,9 +181,9 @@ SELECT [Table2_Field] AS Field1
 
 - Create a unified list from separate tables for export or charting
 
-### SQL update — UPDATE — modify existing data
+### SQL update: UPDATE, modifying existing data
 
-Changes existing values in a table. The SET clause specifies the new value; the WHERE clause controls which rows are affected. Without a WHERE clause, ALL rows would be updated — always include one.
+Changes existing values in a table. The SET clause specifies the new value; the WHERE clause controls which rows are affected. Without a WHERE clause, ALL rows would be updated, so always include one.
 
 #### Syntax:
 
@@ -203,7 +203,7 @@ UPDATE [table]
 
 **Important:** UPDATE only modifies the SQLite database. The source xlsx/pkl files are NOT changed. If you rebuild the SQLite from source files, the update will be lost.
 
-### SQL subquery — Subquery with IN — filter by another table
+### SQL subquery: a subquery with IN, filtering by another table
 
 Uses a nested SELECT inside a WHERE clause to filter rows based on values found in another table. This is a powerful way to ask questions like ‘show me all X that also appear in Y.’
 
@@ -225,7 +225,7 @@ SELECT [field1], [field2]
 
 - Select documents that are referenced by at least one event or actor
 
-### SQL group concat — GROUP_CONCAT — aggregate values into one cell
+### SQL group concat: GROUP_CONCAT, aggregating values into one cell
 
 Collects multiple values from different rows and concatenates them into a single semicolon-separated string, grouped by a key field. Useful for creating summary views.
 
@@ -247,7 +247,7 @@ SELECT [field1],
 
 - Create compact reports where multiple attributes are shown per record
 
-### SQL case — CASE — conditional categorization
+### SQL case: CASE, conditional categorization
 
 Applies if-then-else logic inside a query to recode or categorize values. Creates a new virtual column based on conditions. Useful for grouping values into broader categories for analysis.
 
@@ -279,7 +279,7 @@ All template queries use [brackets] around placeholder names. When you position 
 
 - All occurrences of the same placeholder are replaced at once (case-insensitive)
 
-- Different placeholders (e.g., [field1] vs [field2]) are independent — each can be replaced with a different field
+- Different placeholders (e.g., [field1] vs [field2]) are independent, and each can be replaced with a different field
 
 - If your cursor is NOT inside a placeholder, the name is inserted at the cursor position
 

@@ -6,7 +6,7 @@ title: "Topic modeling with MALLET"
 
 ## What is MALLET
 
-MALLET is a Java-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm that aims to provide a simple way to analyze large volumes of unlabeled text ([mallet.cs.umass.edu/topics.php](http://mallet.cs.umass.edu/topics.php)). Different from other topic modeling tools like Gensim, MALLET uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
+MALLET is a Java-based topic-modeling LDA (Latent Dirichlet Allocation) algorithm that aims to provide a simple way to analyze large volumes of unlabeled text ([MALLET's topic modeling page](http://mallet.cs.umass.edu/topics.php)). Different from other topic modeling tools like Gensim, MALLET uses an implementation of Gibbs sampling, a statistical technique meant to quickly construct a sample distribution, to create its topic models.
 
 ## Installing Mallet
 
@@ -16,7 +16,7 @@ Read carefully the MALLET installation TIPS file. You do not need to set the MAL
 
 Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, C:\Program files\Mallet will cause MALLET to fail. But not C:\Mallet_Installation\Mallet.
 
-The same is true for the directory where the TXT corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your TXT files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause MALLET to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
+The same is true for the directory where the txt corpus files are stored. You do not need to have these files under the MALLET subdirectory. But wherever you store your txt files, do not leave any blanks in the full directory path of your corpus files. Thus, C:\My Text Corpus\ will cause MALLET to fail. But not C:\MyTextCorpus\ or C:\My_Text_Corpus\
 
 ## Installing JAVA
 
@@ -58,7 +58,7 @@ With the five sample newspaper articles and 5 topics, this is what the keys file
 
 The NLP Suite also draws a bar chart of the topic weights (Excel or Plotly, as selected in the GUI).
 
-![](media/TIPS_NLP_Topic_modeling_Mallet/topic_weights.png)
+![](media/TIPS_NLP_Topic_modeling_MALLET/topic_weights.png)
 
 ## Composition File (NLP-MALLET_Output_Composition.csv)
 
@@ -86,4 +86,4 @@ The Python package Gensim has an LDA topic modeling implementation available in 
 
 - Sievert, Carson and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing and Interpreting Topics.” Pp. 63–70 in Proceedings of the Workshop on Interactive Language Learning, Visualization, and Interfaces. Baltimore, Maryland, USA: Association for Computational Linguistics.
 
-See also [Installing MALLET](<TIPS_NLP_Topic modeling Mallet installation.pdf>) and [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>).
+See also [Installing MALLET](<TIPS_NLP_Topic modeling MALLET installation.pdf>) and [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>).

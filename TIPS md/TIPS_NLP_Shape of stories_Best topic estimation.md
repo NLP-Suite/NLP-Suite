@@ -34,7 +34,7 @@ The **Average Number of Empty Topics** is computed using the number of topics le
 
 ## Outputs
 
-Using the two coefficients described above, the script creates two scatterplots (dispersion coefficient vs topic number.png and avg. number of empty clusters over total.png) and one CSV file (best_topic_estimation_stats.csv).
+Using the two coefficients described above, the script creates two scatterplots (dispersion coefficient vs topic number.png and avg. number of empty clusters over total.png) and one csv file (best_topic_estimation_stats.csv).
 
 ### Average Number of Blank Topics Plot
 
@@ -48,7 +48,7 @@ Below is the graph showing the dispersion coefficient for each value of k (the n
 
 ![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/dispersion.png)
 
-#### CSV File
+#### csv File
 
 Below is a short part of the table displaying the results from the Best Topic Estimation script.
 
@@ -83,8 +83,8 @@ Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: S
 
 Reagan, Andrew J., Lewis Mitchell, Dilan Kiley, Christopher M. Danforth, and Peter Sheridan Dodds. 2016. “The Emotional Arcs of Stories Are Dominated by Six Basic Shapes”. _EPJ Data Science_, Vol. 5, No. 31, pp. 1-12.
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
+Vonnegut, Kurt. [Shape of Stories (YouTube)](https://www.youtube.com/watch?v=oP3c1h8v2ZQ)
 
-Vonnegut, Kurt. [youtube.com/watch](https://www.youtube.com/watch?v=GOGru_4z1Vc)
+Vonnegut, Kurt. [Shape of Stories lecture (YouTube)](https://www.youtube.com/watch?v=GOGru_4z1Vc)
 
 Vonnegut, Kurt. 2005. “Here is a Lesson in Creative Writing.” In: pp. 23-28, Kurt Vonnegut, _A Man Without a Country. Edited by Daniel Simon._ New York: Seven Stories Press.

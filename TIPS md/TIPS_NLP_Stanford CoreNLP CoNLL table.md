@@ -12,7 +12,7 @@ The CoNLL file has a typical standard format (CoNLL format).
 
 ## CoNLL-U & CoNLL-X
 
-There are many different CoNLL formats since CoNLL has had many different updates over the years. In general, in a CoNLL file, each line represents a single word with a series of tab-separated fields (columns). _ (underscore) characters indicate empty values. CoNLL-U is becoming the new standard, based on an extension of CoNLL-X. In CoNLL-U annotations are encoded in plain text files (UTF-8) with three types of lines:
+There are many different CoNLL formats since CoNLL has had many different updates over the years. In general, in a CoNLL file, each line represents a single word with a series of tab-separated fields (columns). _ (underscore) characters indicate empty values. CoNLL-U is becoming the new standard, based on an extension of CoNLL-X. In CoNLL-U annotations are encoded in plain text files (utf-8) with three types of lines:
 
 - Word lines containing the annotation of a word/token in **10 fields** separated by single tab characters (see list of fields below).
 
@@ -48,7 +48,7 @@ For reference, word lines in CoNLL-U contain the following ten fields, listed he
 
 11. MISC: Any other annotation (e.g., comments).
 
-The Stanford CoreNLP PCFG parser (Probabilistic Context Free Grammar) – but NOT its neural network parser – and Stanza, from its constituency parse, also fill the Clause Tag field with information about the type of clause (e.g., NP Noun phrase, VP Verb phrase).
+The Stanford CoreNLP PCFG parser (Probabilistic Context Free Grammar) – but **not** its neural network parser – and Stanza, from its constituency parse, also fill the Clause Tag field with information about the type of clause (e.g., NP Noun phrase, VP Verb phrase).
 
 The fields must additionally meet the following constraints:
 

@@ -8,25 +8,25 @@ In Natural Language Processing (NLP) a parser is used to determine the syntactic
 
 ![](media/TIPS_NLP_Stanford_CoreNLP_parser/0001-04.png)
 
-As we read on the Stanford CoreNLP website ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)) parsers’ “development was one of the biggest breakthroughs in natural language processing in the 1990s.”
+As we read on the [Stanford CoreNLP website](http://web.archive.org/web/20261013021602/https://nlp.stanford.edu/software/lex-parser.shtml), parsers’ “development was one of the biggest breakthroughs in natural language processing in the 1990s.”
 
 ## Freeware open-source parsers
 
-There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), [gate.ac.uk](https://gate.ac.uk/);  Apache OpenNLP, [opennlp.apache.org](https://opennlp.apache.org/); NLTK (Natural Language Toolkit) [nltk.org](http://www.nltk.org/)). See [NLP packages: CoreNLP, spaCy, Stanza and more](<TIPS_NLP_NLP software options.pdf>).
+There are several available freeware opensource parsers (e.g., [GATE](https://gate.ac.uk/); [Apache OpenNLP](https://opennlp.apache.org/); [NLTK](http://www.nltk.org/)). See [NLP packages: CoreNLP, spaCy, Stanza and more](<TIPS_NLP_NLP software options.pdf>).
 
-Stanford CoreNLP is a leader in freeware, open source NLP tools ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)).
+Stanford CoreNLP is a leader in freeware, open source NLP tools ([the Stanford Parser page](http://web.archive.org/web/20261013021602/https://nlp.stanford.edu/software/lex-parser.shtml)).
 
 # The Stanford CoreNLP parsers
 
-Stanford CoreNLP provides different parsing options depending upon the users’ needs: Probabilistic Context Free Grammar (PCFG), the recommended default for English, Shiftreduce constituency parser, Neural-network dependency parser ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)).
+Stanford CoreNLP provides different parsing options depending upon the users’ needs: Probabilistic Context Free Grammar (PCFG), the recommended default for English, Shiftreduce constituency parser, Neural-network dependency parser ([the Stanford Parser page](http://web.archive.org/web/20261013021602/https://nlp.stanford.edu/software/lex-parser.shtml)).
 
 The NLP Suite implements two types of CoreNLP parsers:
 
 1. _Probabilistic Context Free Grammar_ (PCFG), the recommended default parser for the English language, first described in Klein and Manning (2003)
 
-2. _Neural-network dependency parser_, a high-performance dependency parser powered by a neural network, first described in Chen and Manning (2014) ([nlp.stanford.edu/software/nndep.html](https://nlp.stanford.edu/software/nndep.html)).
+2. _Neural-network dependency parser_, a high-performance dependency parser powered by a neural network, first described in Chen and Manning (2014) ([CoreNLP's dependency parser](https://stanfordnlp.github.io/CoreNLP/depparse.html)).
 
-The parsers are constantly updated ([stanfordnlp.github.io/CoreNLP/parse.html](https://stanfordnlp.github.io/CoreNLP/parse.html)).
+The parsers are constantly updated ([CoreNLP's parser page](https://stanfordnlp.github.io/CoreNLP/parse.html)).
 
 ## System requirements
 
@@ -44,7 +44,7 @@ The Stanford CoreNLP parser takes in input a single text file or a set of text f
 
 # Output: The CoNLL table
 
-In output the script produces a Json file that the NLP Suite Python 3 algorithm reprocesses in a CoNLL table with the following 9 fields: ID, Form, Lemma, POS, NER (23 classes), Head, DepRel, Deps, Clause Tag (empty with the neural-network parser). For convenience, the NLP Suite Python 3 algorithms automatically add the following fields: Record ID, Sentence ID, Document ID, Document (the INPUT filename), and Date (if the filename embeds a date; e.g., The New York Times_12-11-2020).
+In output the script produces a JSON file that the NLP Suite Python 3 algorithm reprocesses in a CoNLL table with the following 9 fields: ID, Form, Lemma, POS, NER (23 classes), Head, DepRel, Deps, Clause Tag (empty with the neural-network parser). For convenience, the NLP Suite Python 3 algorithms automatically add the following fields: Record ID, Sentence ID, Document ID, Document (the INPUT filename), and Date (if the filename embeds a date; e.g., The New York Times_12-11-2020).
 
 Here is what the output CoNLL table for the story of _The Three Little Pigs_ in csv format looks like.
 
@@ -58,7 +58,7 @@ The neural-network parser does not produce clausal tags. The column will be empt
 
 NLP parsers are far from perfect, although they are getting better and better at 95% accuracy.
 
-**But… if you suspect that the NLP Suite implementation of Stanford CoreNLP may have given faulty results for some sentences, you can test those sentences directly on the Stanford CoreNLP demo website at [corenlp.run](https://corenlp.run).**
+**But… if you suspect that the NLP Suite implementation of Stanford CoreNLP may have given faulty results for some sentences, you can test those sentences directly on the [Stanford CoreNLP online demo](https://stanfordnlp.github.io/CoreNLP/demo.html).**
 
 # References
 

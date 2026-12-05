@@ -84,7 +84,7 @@ Run the script file_checker_converter_cleaner_main.py
 
 #### Check utf-8 compliance
 
-Check your corpus for utf-8 compliance. To understand why this is important read [Text encoding](<TIPS_NLP_Text encoding.pdf>), [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>), and [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>).
+Check your corpus for utf-8 compliance. To understand why this is important read [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>) and [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>).
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0004-04.png)
 
@@ -114,7 +114,7 @@ Let’s look at the tools that can provide a general overview of the corpus.
 
 #### What’s in your corpus?
 
-From the NLP Suite main menu, open CORPUS PROFILER. WHAT'S IN YOUR CORPUS? A SWEEPING VIEW. The Corpus Profiler runs a battery of analyses (how big and how varied the corpus is; who said what, and when; where it all happens; grammar and structure; what the words mean; what it is about; who did what to whom; how it feels) and gives you an HTML report and a paper-style summary of the main characteristics of your corpus.
+From the NLP Suite main menu, open the Corpus Profiler (“What's in your corpus? A sweeping view”). It runs a battery of analyses (how big and how varied the corpus is; who said what, and when; where it all happens; grammar and structure; what the words mean; what it is about; who did what to whom; how it feels) and gives you an HTML report and a paper-style summary of the main characteristics of your corpus.
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-00.png)
 
@@ -151,7 +151,7 @@ Gensim topic modeling visualization of the five sample newspaper book reviews (l
 Try out the NLP Suite Topic modeling GUI (main menu: Topic modeling (via MALLET & Gensim)).
 
 - [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>)
-- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>)
+- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling MALLET.pdf>)
 - [Topic modeling and corpus size](<TIPS_NLP_Topic modeling and corpus size.pdf>)
 
 The Corpus Profiler’s other options (Who said what, and when?; What do the words mean?; Where does it all happen?) answer a series of questions about your corpus:
@@ -186,7 +186,7 @@ Try out the many word cloud options in the NLP Suite tool **wordclouds_main.py.*
 
 You can compute the frequency of words (or even characters in words) that occur alone (1gram or unigram), in pairs (2-gram or bigram), in sets of 3 (3-gram or trigram), 4… and so on. These will be visualized in Excel charts. You may even visualize them by sentence ID, i.e., plotting them in relation to where each type of n-gram occurs in the text. Some authors claim that n-grams, both characters and words, can be good indicators of an author’s style.
 
-The NLP Suite also comes with another way of visualizing n-grams, a tool very similar to the Google Ngram Viewer, [books.google.com/ngrams](https://books.google.com/ngrams). If your filenames embed a date (e.g., The New York Times_9-12-1919_3_1), the NLP Suite n-gram viewer plots the _frequency of the user-selected sets of words over time_ (via Excel line plots). Maybe some combinations of words have gone up or down in their use over time in the corpus. The n-gram viewer would tell you that.
+The NLP Suite also comes with another way of visualizing n-grams, a tool very similar to the [Google Ngram Viewer](https://books.google.com/ngrams). If your filenames embed a date (e.g., The New York Times_9-12-1919_3_1), the NLP Suite n-gram viewer plots the _frequency of the user-selected sets of words over time_ (via Excel line plots). Maybe some combinations of words have gone up or down in their use over time in the corpus. The n-gram viewer would tell you that.
 
 Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 

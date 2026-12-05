@@ -18,7 +18,7 @@ No GitHub account needed.
 | Resource | Minimum |
 |----------|---------|
 | Free disk space | **5 GB minimum**; **8 GB** with BERT features; **~10 GB** with all optional software (see breakdown below) |
-| Internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
+| internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
 | RAM | 4 GB (8 GB recommended for large corpora) |
 
 #### Disk space breakdown

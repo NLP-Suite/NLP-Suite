@@ -10,7 +10,7 @@ Readability is a measure of how easy a text is to read, based on complexity, fam
 
 ## textstat Python library
 
-The readability scores of the NLP Suite are based on the textstat Python library ([pypi.org/project/textstat](https://pypi.org/project/textstat/#files)).
+The readability scores of the NLP Suite are based on the [textstat](https://pypi.org/project/textstat/#files) Python library.
 
 **The NLP Suite implementation of textstat provides separate readability scores for an entire document and for each sentence in the document.**
 
@@ -22,11 +22,11 @@ These different measures of readability map on the U.S. grade level (1 through 1
 
 a 12 readability score requires HIGHSCHOOL education;
 
-a 16 readability score requires COLLEGE education;
+a 16 readability score requires **college** education;
 
-an 18 readability score requires MASTER education;
+an 18 readability score requires **master** education;
 
-a 24 readability score requires DOCTORAL education;
+a 24 readability score requires **doctoral** education;
 
 a readability score above 24 requires POSTDOC education.
 

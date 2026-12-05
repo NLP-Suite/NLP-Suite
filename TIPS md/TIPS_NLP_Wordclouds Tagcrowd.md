@@ -8,7 +8,7 @@ title: "Word clouds with TagCrowd"
 
 - You can lemmatize words, i.e., consider some words as the same word (e.g., worked, work, works, working)
 
-- You can exclude a set of words by copying and pasting a list of words NOT to be counted for graphing.
+- You can exclude a set of words by copying and pasting a list of words **not** to be counted for graphing.
 
 - You can show the word count next to each word.
 

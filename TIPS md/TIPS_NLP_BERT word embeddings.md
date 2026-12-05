@@ -30,7 +30,7 @@ One vector per word still mixes the word's senses within the corpus. To separate
 
 Before version 1.6.53, each word was given to the model on its own, without a sentence, so its vector was the same whatever the corpus.
 
-## Results: HTML files
+## Results: html files
 
 Word embeddings with BERT in the NLP Suite will create two **html files**. One will show words when you hover over a plot, the other will already display words on the graph.
 

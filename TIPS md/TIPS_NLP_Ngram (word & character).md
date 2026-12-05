@@ -6,7 +6,7 @@ title: "N-grams (words and characters)"
 
 ## Ngrams: What are they?
 
-In the fields of computational linguistics and probability, an n-gram is a contiguous sequence of n items from a given sample of text or speech (a corpus). The items can be phonemes, syllables, letters, words or base pairs according to the application. The n-grams typically are collected from a text or speech corpus. When the items are words, n-grams may also be called shingles. [en.wikipedia.org/wiki/N-gram](https://en.wikipedia.org/wiki/N-gram)
+In the fields of computational linguistics and probability, an n-gram is a contiguous sequence of n items from a given sample of text or speech (a corpus). The items can be phonemes, syllables, letters, words or base pairs according to the application. The n-grams typically are collected from a text or speech corpus. When the items are words, n-grams may also be called shingles. [N-gram](https://en.wikipedia.org/wiki/N-gram)
 
 Using Latin numerical prefixes, an n-gram of size 1 is referred to as a “unigram”; size 2 is a “bigram” (or, less commonly, a “digram”); size 3 is a “trigram”. English cardinal numbers are sometimes used, e.g., “four-gram”, “five-gram”, and so on.
 

@@ -37,11 +37,11 @@ As Biber et al. write (1998: 61ff): “in nominalizations, actions and processes
 
 ## How the NLP Suite detects nominalization
 
-The NLP Suite flags deverbal nominalizations — nouns derived from a verb (e.g., destruction from destroy, the lynching from to lynch) — using WordNet's derivational morphology (Fellbaum 1998), the standard, reproducible lexical-resource method.
+The NLP Suite flags deverbal nominalizations, nouns derived from a verb (e.g., destruction from destroy, the lynching from to lynch), using WordNet's derivational morphology (Fellbaum 1998), the standard, reproducible lexical-resource method.
 
 For each text the scripts:
 
-1. Tag and lemmatize every word with the Suite's configuration-aware basic-NLP layer — spaCy or Stanza, following your NLP-package setup — so the same detection works regardless of the parser you selected.
+1. Tag and lemmatize every word with the Suite's configuration-aware basic-NLP layer (spaCy or Stanza, following your NLP-package setup), so the same detection works regardless of the parser you selected.
 
 2. For every noun, query WordNet for a derivationally related form whose part of speech is verb. When such a base verb exists, the noun is a candidate nominalization, and the base verb is recorded (e.g., destruction → destroy).
 

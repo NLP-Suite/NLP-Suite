@@ -40,7 +40,7 @@ To improve the semantic readability of SVO from Stanford CoreNLP and Stanza, the
 
 These files provide basic JSON templates to process special verb MWE.
 
-**Notice**: while manually editing the JSON txt files, pay attention to the commas between each item in the dictionary and the indentation of “{}” and “[]” (indent = 4 when the json was created by code).
+**Notice**: while manually editing the JSON txt files, pay attention to the commas between each item in the dictionary and the indentation of “{}” and “[]” (indent = 4 when the JSON was created by code).
 
 ## Verb + preposition
 
@@ -59,9 +59,9 @@ For example, in the sentence “Then she put on her lynx jacket, almost <mark>st
 | I | make | night |
 | I | disappeared | |
 
-In this case, the verb-preposition collocation “step over” can be added in to the json file to help the algorithm extract certain verbs and objects:
+In this case, the verb-preposition collocation “step over” can be added in to the JSON file to help the algorithm extract certain verbs and objects:
 
-1. Open the file, and check whether the preposition (“over” in this case) is among the keys of the json
+1. Open the file, and check whether the preposition (“over” in this case) is among the keys of the JSON
 
 ```json
 {
@@ -111,15 +111,15 @@ In this sentence “The provisions of this MOU will not <mark>give rise to</mark
 |---|---|
 | give | rise |
 
-In this case, the light verb “give rise to” can be added in to the json file to help the algorithm extract certain verbs and objects:
+In this case, the light verb “give rise to” can be added in to the JSON file to help the algorithm extract certain verbs and objects:
 
-1. Go to [corenlp.run](https://corenlp.run/) (or [stanfordnlp.github.io/CoreNLP/demo.html](https://stanfordnlp.github.io/CoreNLP/demo.html) and click the demo link), then paste the sentence containing that light verb and run it.
+1. Go to the [Stanford CoreNLP online demo](https://stanfordnlp.github.io/CoreNLP/demo.html), then paste the sentence containing that light verb and run it.
 
 2. Check the dependencies:
 
 ![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_give_rise.svg)
 
-3. Open the txt file and find if the verb (“give” in this case) in the keys of the json. If it is, add an empty dictionary to its content, which is a list. If not, add the key and an empty list as its content.
+3. Open the txt file and find if the verb (“give” in this case) in the keys of the JSON. If it is, add an empty dictionary to its content, which is a list. If not, add the key and an empty list as its content.
 
 ```json
     "give": [

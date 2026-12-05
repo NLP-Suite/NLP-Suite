@@ -4,15 +4,15 @@ title: "WordNet"
 
 # WordNet: What is it?
 
-According to the WordNet website ([WordNet.princeton.edu](https://WordNet.princeton.edu/)):
+According to the [WordNet website](https://WordNet.princeton.edu/):
 
 WordNet® is a large lexical database of English. Nouns, verbs, adjectives and adverbs are grouped into sets of cognitive synonyms (**synsets**), each expressing a distinct concept. Synsets are interlinked by means of conceptual-semantic and lexical relations. The resulting network of meaningfully related words and concepts can be navigated with the browser. WordNet is also freely and publicly available for download. WordNet’s structure makes it a useful tool for computational linguistics and natural language processing.
 
-WordNet superficially resembles a **thesaurus**, in that it groups words together based on their meanings. However, there are some important distinctions. First, WordNet interlinks not just word forms—strings of letters—but specific senses of words. As a result, words that are found in close proximity to one another in the network are semantically disambiguated. Second, WordNet labels the semantic relations among words, whereas the groupings of words in a thesaurus does not follow any explicit pattern other than meaning similarity.
+WordNet superficially resembles a **thesaurus**, in that it groups words together based on their meanings. However, there are some important distinctions. First, WordNet interlinks not just word forms (strings of letters) but specific senses of words. As a result, words that are found in close proximity to one another in the network are semantically disambiguated. Second, WordNet labels the semantic relations among words, whereas the groupings of words in a thesaurus does not follow any explicit pattern other than meaning similarity.
 
 ## Single words & collocations
 
-The WordNet database comprises both single words and combinations of two or more words that typically come together with a specific meaning (_collocations_, e.g., coming out, shut down, thumbs up, stand in line, customs duty). Over 80% of terms in the WordNet database are collocations, at least at the time of Miller et al.’s _Introduction to WordNet_ manual (1993, p. 2). For the English language (but WordNet is available for some 200 languages) the database contains a very large set of terms. The most **up-to-date numbers of terms** are given in [WordNet.princeton.edu/…/wnstats7wn](https://WordNet.princeton.edu/documentation/wnstats7wn)
+The WordNet database comprises both single words and combinations of two or more words that typically come together with a specific meaning (_collocations_, e.g., coming out, shut down, thumbs up, stand in line, customs duty). Over 80% of terms in the WordNet database are collocations, at least at the time of Miller et al.’s _Introduction to WordNet_ manual (1993, p. 2). For the English language (but WordNet is available for some 200 languages) the database contains a very large set of terms. The most **up-to-date numbers of terms** are given in [WordNet's statistics page](https://WordNet.princeton.edu/documentation/wnstats7wn)
 
 | POS | Unique strings | Synsets | Total word-sense pairs |
 |---|---|---|---|
@@ -32,7 +32,7 @@ The WordNet database comprises both single words and combinations of two or more
 
 ## WordNet online search
 
-You can search WordNet online at [wordnetweb.princeton.edu/perl/webwn](http://wordnetweb.princeton.edu/perl/webwn).
+You can search [WordNet online](http://wordnetweb.princeton.edu/perl/webwn).
 
 ![](media/TIPS_NLP_WordNet/0003-04.png)
 
@@ -193,7 +193,7 @@ In **OUTPUT** the script will create a csv file (NLP_WordNet_UP_NOUN_… or NLP_
 
 ## Limitations and further work
 
-The DBpedia ontology classes ([mappings.dbpedia.org/…/classes](http://mappings.dbpedia.org/server/ontology/classes/)) or Schema ontology classes ([schema.org/docs/full.html](https://schema.org/docs/full.html)) may provide ways to aggregate the data in a way that it is more meaningful for your work.
+The DBpedia ontology classes ([DBpedia ontology class hierarchy](http://mappings.dbpedia.org/server/ontology/classes/)) or Schema ontology classes ([Schema.org's full class hierarchy](https://schema.org/docs/full.html)) may provide ways to aggregate the data in a way that it is more meaningful for your work.
 
 # Verbs
 

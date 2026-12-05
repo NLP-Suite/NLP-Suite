@@ -10,7 +10,7 @@ This TIPS explains what input the GUI needs, where the database it builds is sav
 
 ## 1. What input the GUI needs
 
-This is the single most common source of confusion. The DB SQL GUI needs SQL/SQLite data — not text files, and not PC-ACE data as such. It accepts EITHER of the following:
+This is the single most common source of confusion. The DB SQL GUI needs SQL/SQLite data, not text files, and not PC-ACE data as such. It accepts EITHER of the following:
 
 - **An input directory of data files:** a folder holding a set of .xlsx (preferred) or .csv data files that share overlapping ID fields. The GUI builds an SQLite database from them automatically.
 
@@ -75,14 +75,14 @@ See also the TIPS “PC-ACE - Export ACCESS tables to Excel” (how to get the .
 |Run it|Press RUN. Results are written to your output directory.|
 |Save / re-import|Saved queries go to the “SQL queries” subdirectory of the input directory.|
 
-If a query fails, the GUI reports the SQLite error. The most frequent cause is a table or column name that does not exist in YOUR database — template queries in particular must be edited so their table and column names match your data. Use the table/field dropdowns to check the real names.
+If a query fails, the GUI reports the SQLite error. The most frequent cause is a table or column name that does not exist in YOUR database. Template queries in particular must be edited so their table and column names match your data. Use the table/field dropdowns to check the real names.
 
 ## 5. Troubleshooting
 
 |**Symptom**|**Cause and fix**|
 |---|---|
 |All widgets greyed out; nothing happens|No SQLite database is available. The input directory has no .xlsx/.csv files (a text corpus was probably selected), or the input/output directory is unset. Select a folder of data files, or select an existing .sqlite.|
-|“The query did not execute properly”|A table/column name in the query does not match your database. Edit the query to use your real names — especially with template queries.|
+|“The query did not execute properly”|A table/column name in the query does not match your database. Edit the query to use your real names, especially with template queries.|
 |Database seems out of date|Delete the .sqlite file in the input directory and re-select the folder to force a clean rebuild.|
 |Build takes a long time|Normal for a large set of tables. The title bar shows “Loading …” while it works; it is reused (not rebuilt) next time.|
 

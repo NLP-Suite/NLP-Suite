@@ -54,17 +54,17 @@ There are also freeware available databases that one can download and then searc
 
 ### OpenStreetMap
 
-[openstreetmap.org/about](http://www.openstreetmap.org/about)
+[OpenStreetMap](http://www.openstreetmap.org/about)
 
 OpenStreetMap is the database used by **Nominatim**, the NLP Suite’s default geocoder, and many other applications.
 
 ### GeoNames
 
-The **GeoNames** geographical database covers all countries and contains over eight million placenames that are available for download free of charge. See the GeoNames website at [geonames.org](http://www.geonames.org/)
+The **GeoNames** geographical database covers all countries and contains over eight million placenames that are available for download free of charge. See the [GeoNames website](http://www.geonames.org/)
 
 ### Who’s On First
 
-**Who’s On First** is an online system for developers that is attempting to eliminate some of the errors in the previous two databases ([whosonfirst.org](https://whosonfirst.org/)).
+**Who’s On First** is an online system for developers that is attempting to eliminate some of the errors in the previous two databases ([Who's On First](https://whosonfirst.org/)).
 
 ## Further geocoding options
 
@@ -72,13 +72,13 @@ The **GeoNames** geographical database covers all countries and contains over ei
 
 **Google Maps** provides an API that will do geocoding for you via an HTTP request, where an API is an Application Programming Interface, i.e., a set of routines, protocols, and tools for building software applications.
 
-[developers.google.com/…/overview](https://developers.google.com/maps/documentation/geocoding/overview)
+[Google's Geocoding API](https://developers.google.com/maps/documentation/geocoding/overview)
 
 ### Google Earth Pro
 
-**Google Earth Pro** ([google.com/earth](http://www.google.com/earth/))
+**[Google Earth Pro](http://www.google.com/earth/)**
 
-In January 2015, Google made available for free its Google Earth Pro. You can download it at [google.com/earth/versions](https://www.google.com/earth/versions/#download-pro)
+In January 2015, Google made available for free its Google Earth Pro. You can download it at [Google's Earth download page](https://www.google.com/earth/versions/#download-pro)
 
 Google Earth Pro is free and needs no licence key. It runs on Windows, Mac and Linux.
 
@@ -166,7 +166,7 @@ You can also use a combination of CARTO (formerly CartoDB; a paid service, with 
 
 #### Geocoding in CartoDB
 
-Open the CARTO website ([carto.com](https://carto.com/)) in your default browser. Create a free account and you will enter a page similar to this:
+Open the [CARTO website](https://carto.com/) in your default browser. Create a free account and you will enter a page similar to this:
 
 ![](media/TIPS_NLP_GIS_Geocoding/0009-00.png)
 
@@ -204,7 +204,7 @@ Alternatively, if you would prefer not to use QGIS, you can export the data as a
 
 #### Geocoding in QGIS
 
-QGIS is a free, open-source GIS software that is an alternative to ArcGIS. It is useable on Windows, Macs and Linux. You can download QGIS from [qgis.org/download](https://qgis.org/download/).
+QGIS is a free, open-source GIS software that is an alternative to ArcGIS. It is useable on Windows, Macs and Linux. You can download QGIS from [qgis.org](https://qgis.org/download/).
 
 You can geocode data in QGIS but you will need to download and install the **plugin “mmqgis”**, which has batch geocoding capabilities.
 
@@ -226,10 +226,10 @@ What you want to do is right click the shape file on the left-side panel (in the
 
 ![](media/TIPS_NLP_GIS_Geocoding/0012-03.png)
 
-You can then select where you want to save the file on your computer. Make sure the settings are the same as in the screen below. It is important to save it as a CSV file.
+You can then select where you want to save the file on your computer. Make sure the settings are the same as in the screen below. It is important to save it as a csv file.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0013-00.png)
 
-When you open the newly created CSV file, you should see your longitude in the X Column (first column) and the latitude in the Y Column (2<sup>nd</sup> column).
+When you open the newly created csv file, you should see your longitude in the X Column (first column) and the latitude in the Y Column (2<sup>nd</sup> column).
 
 ![](media/TIPS_NLP_GIS_Geocoding/0013-02.png)

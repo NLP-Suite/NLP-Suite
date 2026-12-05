@@ -4,7 +4,7 @@ title: "QGIS: getting started"
 
 # Project files
 
-The NLP Suite does not run QGIS for you: in the GIS GUI, geocode your locations with one of the Google or folium options, which writes a kml file, then open that file in QGIS. The first thing that QGIS will ask you is to select a project file (see figure below for three examples of what a QGIS project file looks like).
+The NLP Suite does not run QGIS for you: in the GIS GUI, geocode your locations with one of the Google or folium options, which writes a KML file, then open that file in QGIS. The first thing that QGIS will ask you is to select a project file (see figure below for three examples of what a QGIS project file looks like).
 
 ![](media/TIPS_NLP_QGIS_Getting_started_KML_PC_ACE_files_coordinate_systems_and_QGIS_project_files/0001-02.png)
 

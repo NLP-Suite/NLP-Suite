@@ -4,11 +4,11 @@ title: "Stanford CoreNLP: memory problems"
 
 # Stanford CoreNLP and Memory Issues
 
-In the Stanford CoreNLP GitHub website we read ([stanfordnlp.github.io/…/memory-time.html](https://stanfordnlp.github.io/CoreNLP/memory-time.html)):
+In the Stanford CoreNLP GitHub website we read ([Understanding memory and time usage](https://stanfordnlp.github.io/CoreNLP/memory-time.html)):
 
 “**People not infrequently complain that Stanford CoreNLP is slow or takes a ton of memory.** In some configurations this is true. In other configurations, this is not true….”
 
-See also Christopher Manning’s advice at [stackoverflow.com](https://stackoverflow.com/questions/29352149/stanford-parser-out-of-memory)
+See also Christopher Manning’s advice at [Stack Overflow](https://stackoverflow.com/questions/29352149/stanford-parser-out-of-memory)
 
 ## Where does all the memory go when using Stanford CoreNLP?
 
@@ -108,29 +108,7 @@ You will see in a long list of items:
 
 # Java
 
-**From the zip (the NLP Suite downloaded for Windows or Mac), skip this section: the NLP Suite comes with its own 64-bit Java runtime. What follows is for running from source code.**
-
-**_How do I switch Java 32-bits to Java 64-bits? Uninstalling and installing Java versions_**
-
-1. Download Java 64-bits
-
-2. Uninstall the 32bit version
-
-**To uninstall**
-
-1. Click Start
-
-2. Select Settings
-
-3. Select System
-
-4. Select Apps & features
-
-5. Select the program to uninstall and then click its Uninstall button.
-
-6. Respond to the prompts to complete the uninstall
-
-and download the 64-bit version from [adoptium.net](https://adoptium.net)
+The NLP Suite downloaded for Windows or Mac comes with its own 64-bit Java runtime. If you run it from source code, install a 64-bit Java 17 from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=17).
 
 ## Display heap size settings
 

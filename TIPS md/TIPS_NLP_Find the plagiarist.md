@@ -12,9 +12,9 @@ Suppose that you have downloaded hundreds or thousands of newspaper articles on 
 
 The tool answers these questions by measuring how similar the documents in a folder are to one another. It is written in Python and uses **scikit-learn**.
 
-Each document is first turned into a numeric vector using **TF-IDF (Term Frequency – Inverse Document Frequency)**. TF-IDF gives a high weight to words that occur often in a document but rarely across the whole collection — these are the words that best characterize and distinguish that document — and a low weight to words that are common everywhere (e.g., function words). Each document therefore becomes a list of weighted terms.
+Each document is first turned into a numeric vector using **TF-IDF (Term Frequency – Inverse Document Frequency)**. TF-IDF gives a high weight to words that occur often in a document but rarely across the whole collection, since these are the words that best characterize and distinguish that document, and a low weight to words that are common everywhere (e.g., function words). Each document therefore becomes a list of weighted terms.
 
-The similarity between any two documents is then the **cosine similarity** of their TF-IDF vectors — the cosine of the angle between them. A value of 0 means the two documents share nothing of note; a value of 1 (100%) means they point in the same direction and are, in effect, copies. Because cosine similarity looks at the direction of the vectors rather than their length, a short article and a long one that tell the same story still score as highly similar.
+The similarity between any two documents is then the **cosine similarity** of their TF-IDF vectors, the cosine of the angle between them. A value of 0 means the two documents share nothing of note; a value of 1 (100%) means they point in the same direction and are, in effect, copies. Because cosine similarity looks at the direction of the vectors rather than their length, a short article and a long one that tell the same story still score as highly similar.
 
 For each document the tool lists every other document whose similarity to it is at or above the threshold, with the similarity score.
 

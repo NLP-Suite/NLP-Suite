@@ -8,7 +8,7 @@ title: "Google Earth Pro"
 
 Google Earth Pro (GEP) is a program created by Google that displays geographic data on a map. It can be downloaded for free from the following link:
 
-[google.com/earth/versions](https://www.google.com/earth/versions/#download-pro). It is free and needs no license key.
+[Google's Earth download page](https://www.google.com/earth/versions/#download-pro). It is free and needs no license key.
 
 ## The Google Earth Pro GUI
 
@@ -36,7 +36,7 @@ Both Nominatim and Google are global (i.e., they have data for all locations on 
 
 ## Geocoding with Google
 
-**Google** is a global (i.e., it has data for all locations on earth) tool. It requires an API key, and when you apply for the key you must enter billing information, although you are very unlikely to be charged for the number of locations a research project geocodes. Google may be a better option. [developers.google.com/…/get-api-key](https://developers.google.com/maps/documentation/embed/get-api-key)
+**Google** is a global (i.e., it has data for all locations on earth) tool. It requires an API key, and when you apply for the key you must enter billing information, although you are very unlikely to be charged for the number of locations a research project geocodes. Google may be a better option. [How to get a Google API key](https://developers.google.com/maps/documentation/embed/get-api-key)
 
 ## Displaying locations on a map: The second step
 
@@ -56,7 +56,7 @@ The NLP Suite Google Earth Pro GUI has several widgets (NOTE: in the current rel
 
 ## ICON
 
-The _icon_ setting allows you to choose from a number of icons, which will mark the coordinates you are plotting on the map. The default icon is the red pushpin. There are 6 types of icons available: directions, paddles (teardrop), paddles (square), pushpins, shapes, and other icons. Clicking on one of the types will bring you to a list of all the icons available for that type, which you can then select. To see all of the icons, you can check this website: [kml4earth.appspot.com/icons.html](http://kml4earth.appspot.com/icons.html)
+The _icon_ setting allows you to choose from a number of icons, which will mark the coordinates you are plotting on the map. The default icon is the red pushpin. There are 6 types of icons available: directions, paddles (teardrop), paddles (square), pushpins, shapes, and other icons. Clicking on one of the types will bring you to a list of all the icons available for that type, which you can then select. To see all of the icons, you can check [this list of Google Earth icons](http://kml4earth.appspot.com/icons.html)
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0004-00.png)
 
@@ -115,7 +115,7 @@ The _description_ setting allows you to format descriptions, which will appear i
 
 The GIS distances GUI allows you to compute distances between locations. Distances can also be computed from a fixed location (e.g., the distance from Paris of all locations listed in a csv file). Distances are computed in kilometers and miles along the surface of the earth, by either _geodesic_ distance or by _great circle distance_. The two types of distances – geodesic and great circle – are typically used as synonyms, but geopy keeps them separate.
 
-The NLP Suite uses the Python geopy library for computing distances ([geopy.readthedocs.io/en/stable](https://geopy.readthedocs.io/en/stable/#module-geopy.distance)).
+The NLP Suite uses the Python [geopy](https://geopy.readthedocs.io/en/stable/#module-geopy.distance) library for computing distances.
 
 Geodesic distance provides the shortest path along the surface of an ellipsoid between two points on the surface.
 
@@ -123,4 +123,4 @@ Great-circle distance uses a spherical model of the earth, using the mean earth 
 
 ![](media/TIPS_NLP_GIS_Google_Earth_Pro/0009-05.png)
 
-Great-circle distance between point P and Q (illustration taken from [en.wikipedia.org/…/Great-circle\_distance](https://en.wikipedia.org/wiki/Great-circle_distance)).
+Great-circle distance between point P and Q (illustration taken from [Wikipedia](https://en.wikipedia.org/wiki/Great-circle_distance)).

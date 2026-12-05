@@ -10,13 +10,13 @@ Wikipedia needs no introduction as an encyclopaedia. What matters for annotation
 
 ### How Wikipedia differs from DBpedia and YAGO
 
-DBpedia and YAGO both _extract_ structured knowledge from Wikipedia and Wikidata and organize it with an ontology — DBpedia its own, YAGO the schema.org classes. Annotating with either means choosing an ontology class and tagging the words that belong to it.
+DBpedia and YAGO both _extract_ structured knowledge from Wikipedia and Wikidata and organize it with an ontology: DBpedia with its own, YAGO with the schema.org classes. Annotating with either means choosing an ontology class and tagging the words that belong to it.
 
 Wikipedia has no ontology, so annotating against Wikipedia asks a simpler question: _does this name have an article?_ If it does, the word is linked to it. There is no class to select, which is why the sub-class and search fields stay greyed out when Wikipedia is chosen, and the Ontology class dropdown offers a choice of what to annotate instead (see below).
 
-- **Use Wikipedia** when your corpus names people, places and organizations that are too local or too minor to have entered an ontology — the normal case for nineteenth-century material.
+- **Use Wikipedia** when your corpus names people, places and organizations that are too local or too minor to have entered an ontology, which is the normal case for nineteenth-century material.
 
-- **Use DBpedia or YAGO** when you want to count or filter BY CATEGORY: every Person, every Organization. Only an ontology can answer that.
+- **Use DBpedia or YAGO** when you want to count or filter **by category**: every Person, every Organization. Only an ontology can answer that.
 
 - **An ontology also disambiguates.** Asking YAGO for a Place rules out the film and the ship of the same name; Wikipedia alone cannot.
 
@@ -30,9 +30,9 @@ Wikipedia has no ontology classes, so the **Ontology class** dropdown offers ins
 
 ### Which to choose
 
-The default exists because Wikipedia carries articles for common nouns as readily as for names — _sheriff_, _lynching_ and _jail_ all have one. DBpedia and YAGO keep their annotation manageable through the ontology class you select; Wikipedia offers nothing equivalent, so the wider setting links a large share of the words in a document, and a page on which almost everything is a link tells the reader very little.
+The default exists because Wikipedia carries articles for common nouns as readily as for names: _sheriff_, _lynching_ and _jail_ all have one. DBpedia and YAGO keep their annotation manageable through the ontology class you select; Wikipedia offers nothing equivalent, so the wider setting links a large share of the words in a document, and a page on which almost everything is a link tells the reader very little.
 
-Choose **proper nouns only** for ENTITY linking: which name refers to which person, place or organization. This is what a knowledge graph is usually wanted for, and it is the setting to use when you intend to count or map the people and places a corpus names.
+Choose **proper nouns only** for **entity** linking: which name refers to which person, place or organization. This is what a knowledge graph is usually wanted for, and it is the setting to use when you intend to count or map the people and places a corpus names.
 
 Choose **all content words** when the question is about CONCEPTS rather than names: whether _lynching_, _mob_ or _due process_ themselves have an encyclopaedic presence, and which of a period’s vocabulary the encyclopaedia records. Expect many more links, and expect to read them critically: a common noun links to the general article, so _jail_ arrives at the article on _Prison_.
 
@@ -64,7 +64,7 @@ An internet connection is required: the articles are looked up as the corpus is 
 
 A bare, ambiguous place name can land on the wrong article, because Wikipedia’s own redirect decides where it goes. _Savannah_ resolves to _Savanna_, the grassland, and not to the city in Georgia. This is the clearest argument for using DBpedia or YAGO when an ontology class could settle the question.
 
-Coverage is uneven in exactly the way that matters for historical work: national figures and large cities are well covered, while local nineteenth-century people and places often have no article at all. The absence of a link is therefore not evidence that a name is unimportant — only that Wikipedia does not carry it.
+Coverage is uneven in exactly the way that matters for historical work: national figures and large cities are well covered, while local nineteenth-century people and places often have no article at all. The absence of a link is therefore not evidence that a name is unimportant, only that Wikipedia does not carry it.
 
 As with every knowledge base, the annotation is a judgment made by software. Treat the output as a first pass to be inspected, not as a finished classification.
 
@@ -72,4 +72,4 @@ As with every knowledge base, the annotation is a judgment made by software. Tre
 
 [YAGO](<TIPS_NLP_YAGO.pdf>) · [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>) · [HTML annotators](<TIPS_NLP_Annotator.pdf>) · [W3C, OWL, RDF and SPARQL](<TIPS_NLP_W3C OWL RDF SPARQL.pdf>)
 
-Links: [en.wikipedia.org](https://en.wikipedia.org/) · [mediawiki.org/wiki/API:Main\_page](https://www.mediawiki.org/wiki/API:Main_page)
+Links: [Wikipedia](https://en.wikipedia.org/) · [the MediaWiki API](https://www.mediawiki.org/wiki/API:Main_page)

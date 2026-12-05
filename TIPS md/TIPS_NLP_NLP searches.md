@@ -50,11 +50,11 @@ The user can specify a filter on each of the search terms based on the POSTAG an
 
 ## N-grams searches
 
-The N-Grams search is a Python routine that allows searches for Ngrams, i.e., key words, e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram), that occur in different documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see [books.google.com/ngrams/info](https://books.google.com/ngrams/info)).
+The N-Grams search is a Python routine that allows searches for Ngrams, i.e., key words, e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram), that occur in different documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see [Google's Ngram Viewer notes](https://books.google.com/ngrams/info)).
 
 When you select the lemmatize option, the routine lemmatizes words with Stanza.
 
-**The routine will display the FREQUENCY OF NGRAMS (WORDS), NOT the frequency of documents where searched word(s) appear, as with Word Co-Occurrences.**
+**The routine displays the frequency of ngrams (words), not the frequency of documents where the searched word(s) appear, as with Word Co-Occurrences.**
 
 **Normalization**: the N-grams VIEWER counts each search word or phrase per year, quarter, month or group of years (from the date embedded in the filenames) and charts it per 10,000 words, so that periods with more text are not favoured. It writes one csv with the counts (Period, Search word(s), Frequency, Words in period, Frequency per 10,000 words) and one table per search term for the chart.
 
@@ -62,13 +62,13 @@ THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT
 
 The routine uses a SET OF TEXT FILES in input and produces an Excel line chart in output.
 
-NGRAMS DO NOT MAKE MUCH SENSE WITH A SINGLE FILE; A POINT WOULD BE PLOTTED!
+**Ngrams make little sense with a single file: the chart would show a single point.**
 
 ## Word Co-occurrences searches
 
 The routine allows searches for word co-occurrence, i.e., key words that occur together in the same document.
 
-**The routine will display the FREQUENCY OF DOCUMENTS where searched word(s) appear together in the same document, NOT the frequency of the searched word(s) as with NGrams.**
+**The routine displays the frequency of documents where the searched word(s) appear together, not the frequency of the searched word(s) as with NGrams.**
 
 Hovering over each data point in the Excel line chart will display the following information: the Group size (i.e., the number of all available documents at that specific data point, regardless of whether any of the documents contain any of the searched words) and the total number of documents in the corpus.
 
@@ -76,4 +76,4 @@ THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT
 
 The routine uses a SET OF TEXT FILES in input and produces an Excel line chart in output.
 
-WORD CO-OCCURRENCES DO NOT MAKE MUCH SENSE WITH A SINGLE FILE; A POINT WOULD BE PLOTTED!
+**Word co-occurrences make little sense with a single file: the chart would show a single point.**
