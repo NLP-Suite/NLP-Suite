@@ -85,6 +85,8 @@ def _get_wn_pos(noun_verb):
 
 
 def _get_all_hyponyms(synset):
+    """(term, synset, count) for every lemma of synset and of all its hyponyms, top down; count is the lemma's own
+    frequency in WordNet's sense-tagged corpus (#1840: each row used to carry the whole synset's total)."""
     result = []
     queue = [synset]
     seen = set()
@@ -94,7 +96,7 @@ def _get_all_hyponyms(synset):
             continue
         seen.add(s)
         for lemma in s.lemmas():
-            result.append((lemma.name().replace("_", " "), s))
+            result.append((lemma.name().replace("_", " "), s, lemma.count()))
         queue.extend(s.hyponyms())
     return result
 
@@ -191,10 +193,9 @@ def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_ver
             continue
         synset = synsets[0]
         hyponyms = _get_all_hyponyms(synset)
-        for term, syn in hyponyms:
+        for term, syn, freq in hyponyms:
             definition = syn.definition()
             examples = "; ".join(syn.examples()) if syn.examples() else ""
-            freq = sum(l.count() for l in syn.lemmas())
             all_terms.append(
                 {
                     "Term": term,
