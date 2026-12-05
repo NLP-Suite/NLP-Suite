@@ -9,7 +9,6 @@ The source is read with ast, so nothing here imports a GUI.
   "Symbolic space — narrative / gendered space typology" did exactly that.
 - Product names are spelled as their makers spell them (spaCy, DBpedia).
 - The CoreNLP warning says what is true of the download: Java is in it, CoreNLP is not.
-- MALLET is downloaded from its GitHub releases; mallet.cs.umass.edu stops at 2.0.8 (2017).
 """
 
 import ast
@@ -133,14 +132,6 @@ def test_corenlp_warning_says_java_is_bundled():
     text = "\n".join(t for _, t in _user_strings(_read("NLP_setup_package_language_main.py")))
     assert "does not bundle them" not in text
     assert "already includes Java" in text
-
-
-def test_mallet_downloads_from_github():
-    assert "mallet.cs.umass.edu/download.php" not in _read("IO_libraries_util.py").split("# ")[0]
-    for name in ("IO_libraries_util.py", "reminders_util.py"):
-        code = "\n".join(text for _, text in _user_strings(_read(name)))
-        assert "mallet.cs.umass.edu" not in code, name
-    assert 'MALLET_download = "https://github.com/mimno/Mallet/releases"' in _read("IO_libraries_util.py")
 
 
 def test_file_manager_has_no_unavailable_options():

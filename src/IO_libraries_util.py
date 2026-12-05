@@ -396,7 +396,7 @@ Google_Earth_download = (
     "https://www.google.com/earth/download/gep/agree.html?hl=en-GB"  # Mac dmg file; Windows exe file
 )
 Java_download = "https://www.oracle.com/java/technologies/downloads/archive/"
-MALLET_download = "https://github.com/mimno/Mallet/releases"  # Mac tar-gz file; Windows zip file
+MALLET_download = "http://mallet.cs.umass.edu/download.php"  # Mac tar-gz file; Windows zip file
 WordNet_download = "https://wordnet.princeton.edu/download/current-version"  # Mac tar-gz file; Windows exe file
 
 

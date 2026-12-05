@@ -7,7 +7,6 @@ release workflow). Keep the newest version's section at the very top and update 
 ## Unreleased
 - **Corpus Profiler: every choice in a group's drop-down list runs.** The Where, Syntax, Semantics and Topics lists offered choices whose names no longer matched the analyses they stood for, so picking one ran nothing for that group; only * worked. The lists now show the analyses by their own names, including two that * ran but the list never offered (symbolic space, and BERT word embeddings).
 - **Messages read more plainly.** About 150 help texts, warnings and report sentences (Corpus Profiler, symbolic space, PC-ACE, DB SQL, the language advisor and others) no longer break their sentences with dashes. spaCy and DBpedia are spelled right. The Stanford CoreNLP warning no longer says Java is missing from the download: the NLP Suite comes with Java, and only CoreNLP is installed separately.
-- **MALLET downloads from its GitHub releases page.** Setup external software and the MALLET reminder pointed to mallet.cs.umass.edu, whose newest download is 2.0.8 from 2017; MALLET is now at 2.1.1.
 - **File manager: two options that never worked are gone.** "Check input filename(s) for utf-8 encoding" and "Convert non-ASCII apostrophes & quotes in filename(s)" only said "not available yet". The File checker & converter & cleaner does both jobs on file content.
 
 ## v1.6.49
