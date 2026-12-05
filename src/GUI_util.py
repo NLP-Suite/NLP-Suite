@@ -1605,6 +1605,23 @@ def write_NLP_setup_IO_config():
     writeCSV.close()
 
 
+def config_after_setup(config_dir, current, window_s=30):
+    """The config file to select after NLP_setup_IO_main closes: the newest csv in config_dir if it was written in
+    the last window_s seconds (the setup just saved it), otherwise current, also when config_dir holds no csv file
+    (#1838: max() of the empty list raised ValueError)."""
+    import datetime
+    import glob
+
+    files = glob.glob(os.path.join(config_dir, "*.csv"))
+    if not files:
+        return current
+    latest = max(files, key=os.path.getmtime)
+    written = datetime.datetime.fromtimestamp(os.path.getmtime(latest))
+    if datetime.datetime.now() - datetime.timedelta(seconds=window_s) > written:
+        return current
+    return latest
+
+
 def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
     global config_filename_selected_config
     # blanks or multiple fields in the config_filename will break the argparse algorithm
@@ -1626,28 +1643,9 @@ def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename)
             config_filename,
         )
 
-        # https://stackoverflow.com/questions/39327032/how-to-get-the-latest-file-in-a-folder
-        import glob
-
-        list_of_files = glob.glob(
-            GUI_IO_util.configPath + os.sep + "*.csv"
-        )  # * means all if need specific format then *.csv
-        latest_file = max(list_of_files, key=os.path.getmtime)
-        # config_filename_selected_config.set(latest_file)
-        # config_filename = config_filename_selected_config.get()
-
-        # need to compare the datetime and it should be less than a minute
-        import datetime
-
-        now = datetime.datetime.now()
-        latest_file_time = datetime.datetime.fromtimestamp(os.path.getmtime(latest_file))
-        # get the new config csv file if it was just created in NLP_setup_IO_main
-        if now - datetime.timedelta(seconds=30) > latest_file_time:
-            # do not change the current config_filename
-            config_filename_selected_config.set(config_filename)
-        else:
-            config_filename_selected_config.set(latest_file)
-            config_filename = config_filename_selected_config.get()
+        # the setup may have saved a new config file: select it (#1838: also when the folder has none)
+        config_filename_selected_config.set(config_after_setup(GUI_IO_util.configPath, config_filename))
+        config_filename = config_filename_selected_config.get()
 
     return error_found
 
