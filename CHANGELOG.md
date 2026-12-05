@@ -6,6 +6,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ## Unreleased (1.6.56): speed and models
 
+- **Shape of Stories: clean titles in the cluster subplots (#1841).** Each document's title in the `*_cluster_N_subplot.png` charts ended in `")`, the tail of the spreadsheet link formula. Titles now show the file name only.
 - **WordNet Zoom IN/DOWN: each word has its own Frequency (#1840).** In the verbose output every word of a WordNet synset showed the synset's total: with the keyword *person*, person, individual, someone, somebody, mortal and soul all read 6909. Each word now shows its own frequency in WordNet's sense-tagged corpus (person 6833, individual 51, someone 17, …), so common words can be told from rare ones.
 - **The Stanford CoreNLP and SVO reminders point to the right Java (#1839).** Their system-requirements reminders sent you to java.com. They now say that the downloaded NLP Suite includes Java, and that running it from source code needs Java 17 or later from Eclipse Temurin (adoptium.net), as the rest of the NLP Suite does.
 - **Setup INPUT/OUTPUT configuration no longer stops with an error when there is no saved configuration (#1838).** With no configuration file in the config folder (a fresh copy, or the setup window closed without saving), closing the setup window ended in "ValueError: max() arg is an empty sequence". The GUI now keeps its current configuration.

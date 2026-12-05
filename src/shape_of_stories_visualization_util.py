@@ -1,6 +1,7 @@
 import math  # math comes with Python
 import os
 import os.path
+import re
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -8,6 +9,15 @@ from sklearn.decomposition import PCA
 
 import shape_of_stories_clustering_util as cl
 import shape_of_stories_vectorizer_util as ve
+
+
+def document_title(document):
+    """The file name of a document field, which may be the spreadsheet formula =hyperlink("…/name.txt") (#1841: the
+    formula's closing ") stayed in the subplot titles). Windows and Mac paths alike."""
+    m = re.match(r'^=hyperlink\("(.*)"\)$', document.strip(), re.IGNORECASE)
+    if m:
+        document = m.group(1)
+    return re.split(r"[\\/]", document)[-1]
 
 
 class Visualizer:
@@ -79,7 +89,7 @@ class Visualizer:
         fig, axes = plt.subplots(nrows=row, ncols=maxPlotsHorizontally, sharex="all", figsize=(15, 20))
         fig.suptitle(plot_title)
         for i in range(len(document_vector)):
-            document = os.path.basename(document_vector[i][0])
+            document = document_title(document_vector[i][0])
             vector = document_vector[i][1]
             ax = plt.subplot(row, maxPlotsHorizontally, i + 1)
             plt.title(document, fontsize=8, loc="center")
