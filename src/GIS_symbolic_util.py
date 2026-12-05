@@ -648,7 +648,7 @@ svg.addEventListener('click', function(e){
   if (!p) return;
   document.getElementById('read').className = '';
   document.getElementById('read').innerHTML =
-    '<b>' + t.actor + '</b> — <b>' + p.space + '</b> ("' + p.word + '")' +
+    '<b>' + t.actor + '</b> in <b>' + p.space + '</b> ("' + p.word + '")' +
     (p.doc ? ' · ' + p.doc : '') + '<br>' + (p.sentence || '<span class="muted">(no sentence)</span>');
 });
 

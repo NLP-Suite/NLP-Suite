@@ -41,7 +41,7 @@ def run():
     if not (inputDir or inputFilename):
         mb.showwarning(
             "Input missing",
-            "Please select an input corpus — a directory of txt files (recommended) or a single txt file.",
+            "Please select an input corpus: a directory of txt files (recommended) or a single txt file.",
         )
         return
 
@@ -124,7 +124,7 @@ def run():
         if not mb.askyesno(
             "This may take a while",
             "The Gender / Dialogue / Dates analysis runs Stanford CoreNLP (Java) over your ENTIRE "
-            "corpus and can take a long time — potentially hours on a large corpus.\n\n"
+            "corpus and can take a long time, potentially hours on a large corpus.\n\n"
             "Counts (including entities/NER), Vocabulary, Syntax and Semantics are fast by "
             "comparison.\n\nContinue with the full run?",
             default="yes",
@@ -258,7 +258,7 @@ def run():
             + ("  ·  NLP Suite " + _release if _release else "")
             + "  ·  "
             + time.strftime("%Y-%m-%d"),
-            footer="NLP Suite — Corpus Profiler.  "
+            footer="NLP Suite Corpus Profiler.  "
             + str(len(results))
             + " analyses run.  Per-file detail lives in the category subfolders.",
             inputDir=inputDir,
@@ -331,7 +331,7 @@ GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
 )
 
 GUI_label = (
-    "Corpus Profiler — what's in your corpus? (run a battery of analyses; get an HTML report and a paper-style summary)"
+    "Corpus Profiler: what's in your corpus? (run a battery of analyses; get an HTML report and a paper-style summary)"
 )
 config_filename = "NLP_default_IO_config.csv"
 # ...but honour an I/O config handed over by a launching GUI (--config). The config -- NOT the live vars --
@@ -473,9 +473,10 @@ spatial_menu = tk.OptionMenu(
     window,
     spatial_menu_var,
     "*",
-    "Geocodable space — proportional-symbol map of corpus locations (Nominatim/Google)",
-    "Full geocoding & mapping — geocoder choice, API key, Google Earth / folium / distances  (opens GIS GUI)",
-    "Symbolic space — narrative / gendered space typology  (opens Symbolic Space GUI)",
+    "Geocodable space: proportional-symbol map of corpus locations (Nominatim/Google)",
+    "Full geocoding & mapping: geocoder choice, API key, Google Earth / folium / distances  (opens GIS GUI)",
+    "Symbolic space: actors in non-geocodable space (house, field, forest, threshold)",
+    "Symbolic space: distribution & movement, which needs an actor attribute you choose  (opens Symbolic Space GUI)",
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(window, _dropdown_x, y_multiplier_integer, spatial_menu, False)
 
@@ -489,7 +490,11 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 syntax_menu_var.set("*")
 syntax_menu = tk.OptionMenu(
-    window, syntax_menu_var, "*", "POS · dependency · clause · N/V/Adj/Adv · function words · complexity · readability"
+    window,
+    syntax_menu_var,
+    "*",
+    "Parts of speech: nouns, verbs, adjectives, adverbs, pronouns (Stanza POS)",
+    "Dependency · clause · function words · complexity · readability  (opens CoNLL Analyzer)",
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(window, _dropdown_x, y_multiplier_integer, syntax_menu, False)
 
@@ -507,7 +512,8 @@ semantics_menu = tk.OptionMenu(
     semantics_menu_var,
     "*",
     "Noun & verb classes (WordNet top synsets)",
-    "WSD · word embeddings · semantic similarity · nominalization  (opens Semantic Analysis GUI)",
+    "Word embeddings (BERT): interactive 2-D t-SNE semantic map",
+    "WSD · semantic similarity · nominalization  (opens Semantic Analysis GUI)",
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(window, _dropdown_x, y_multiplier_integer, semantics_menu, False)
 
@@ -518,7 +524,13 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, topics_checkbox, True
 )
 topics_menu_var.set("*")
-topics_menu = tk.OptionMenu(window, topics_menu_var, "*", "Topic modeling (BERT / Gensim / MALLET)")
+topics_menu = tk.OptionMenu(
+    window,
+    topics_menu_var,
+    "*",
+    "Topic modeling (Gensim LDA)",
+    "BERTopic · MALLET · coherence tuning  (opens Topic Modeling GUI)",
+)
 y_multiplier_integer = GUI_IO_util.placeWidget(window, _dropdown_x, y_multiplier_integer, topics_menu, False)
 
 # 7. Who did what to whom? (Narrative)
@@ -636,21 +648,21 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "COUNTS, MEASURES, & VOCABULARY\n\n"
-        "COUNTS & MEASURES — how big and how varied is the corpus. Statistics (sentences/words/syllables)\n\n"
-        "VOCABULARY — a SNAPSHOT of the corpus's lexical character: vocabulary richness (TTR / Yule's K), lexical "
+        "COUNTS & MEASURES: how big and how varied the corpus is. Statistics (sentences/words/syllables)\n\n"
+        "VOCABULARY: a snapshot of the corpus's lexical character: vocabulary richness (TTR / Yule's K), lexical "
         "diversity (MTLD / vocd-D), word frequency (Zipf), TF-IDF distinctive words, hapax legomena, unusual words "
         "(NLTK), abstract/concrete, iconic vocabulary, proper nouns, language detection. Select '*' to run all; each "
         "runs with defaults.\n\nThis is a curated subset. For the FULL set of ~20 vocabulary & style options "
         "(short/vowel words, punctuation-as-pathos, objectivity/subjectivity, repetition, unigram variants, and more), "
         "open the dedicated STYLE ANALYSIS GUI.\n\n"
-        "ENTITIES — people, organizations and locations (Named-Entity Recognition). Extracted with the parser "
-        "you set as your DEFAULT NLP package (Stanza, spaCy or Stanford CoreNLP); this always runs — no Java "
-        "required unless CoreNLP is your chosen parser. Gender, dialogue and dates are separate (the 'Who said "
-        "what, and when?' row — those need CoreNLP + Java).\n\n"
+        "ENTITIES: people, organizations and locations (Named-Entity Recognition), extracted with the parser "
+        "you set as your default NLP package (Stanza, spaCy or Stanford CoreNLP). This always runs, and needs no Java "
+        "unless CoreNLP is your chosen parser. Gender, dialogue and dates are separate: they are the 'Who said "
+        "what, and when?' row, which needs CoreNLP + Java.\n\n"
         "n-grams, sentence & line length. Select '*' to run all, or pick one. Runs with defaults.",
     )
     # y_multiplier_integer = GUI_IO_util.place_help_button(window, help_button_x_coordinate, y_multiplier_integer, "NLP Suite Help",
-    #     "VOCABULARY — a SNAPSHOT of the corpus's lexical character: vocabulary richness (TTR / Yule's K), lexical "
+    #     "VOCABULARY: a snapshot of the corpus's lexical character: vocabulary richness (TTR / Yule's K), lexical "
     #     "diversity (MTLD / vocd-D), word frequency (Zipf), TF-IDF distinctive words, hapax legomena, unusual words "
     #     "(NLTK), abstract/concrete, iconic vocabulary, proper nouns, language detection. Select '*' to run all; each "
     #     "runs with defaults.\n\nThis is a curated subset. For the FULL set of ~20 vocabulary & style options "
@@ -663,10 +675,10 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "NLP Suite Help",
         "GENDER, DIALOGUE & DATES (Stanford CoreNLP). Three enrichments that exist ONLY in CoreNLP: character "
         "GENDER (coreference-based), speaker-attributed DIALOGUE/QUOTES (who said what), and normalized DATES & "
-        "TIMES (SUTime — 'the next morning' resolved to an actual date). This row RUNS only when CoreNLP + Java "
+        "TIMES (SUTime resolves 'the next morning' to an actual date). This row RUNS only when CoreNLP + Java "
         "are installed, and uses CoreNLP whenever present REGARDLESS of your default parser, because there is no "
         "Stanza/spaCy equivalent. If CoreNLP/Java are absent it is skipped and the summary tells you how to "
-        "enable it — your people/organizations/locations are unaffected: those (NER) are extracted in the "
+        "enable it. Your people/organizations/locations are unaffected, because NER extracts them in the "
         "Counts row above with the parser you selected as the default NLP package (Stanza, spaCy or CoreNLP).",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -674,23 +686,23 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "WHERE DOES IT ALL HAPPEN? — the space of the corpus, in two senses. GEOCODABLE space now RUNS in the "
+        "WHERE DOES IT ALL HAPPEN? The space of the corpus, in two senses. Geocodable space now runs in the "
         "batch as a quick snapshot: the place names your text mentions (from NER) are geocoded and drawn as a "
         "proportional-symbol map (bubble size = mentions). Only the top 40 distinct places are geocoded, so an "
         "unattended run can't stall. Geocoder: Google if you have configured a geocode API key, otherwise "
-        "Nominatim/OpenStreetMap with folium — no key or download needed, chosen silently. As with other "
+        "Nominatim/OpenStreetMap with folium, which needs no key or download and is chosen silently. As with other "
         "dimensions, the dedicated GIS GUI offers far more control (geocoder choice, API key for speed, "
         "Google Earth / folium / distances, manual correction of bad geocodes); the profiler is the quick "
-        "snapshot. SYMBOLIC space — the non-geocodable, culturally-coded space of a narrative (kitchen vs. field, "
-        "inside vs. outside, women's vs. men's space), analysed by typology and cross-tabulated with gender — is "
-        "interactive and still OPENS the Symbolic-Space GUI.",
+        "snapshot. Symbolic space, the non-geocodable, culturally-coded space of a narrative (kitchen vs. field, "
+        "inside vs. outside, women's vs. men's space) analysed by typology and cross-tabulated with gender, is "
+        "interactive and still opens the Symbolic-Space GUI.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "SYNTAX — grammar & structure. The profile now RUNS, with defaults, a parts-of-speech distribution "
+        "SYNTAX: grammar & structure. The profile now runs, with defaults, a parts-of-speech distribution "
         "(nouns, verbs, adjectives, adverbs, pronouns) using the Stanza POS tagger, and reports the breakdown and "
         "the noun-to-verb ratio with a chart. The deeper CoNLL analyses (dependency, clause, function words, "
         "sentence complexity, readability) open from the CoNLL Table Analyzer GUI.",
@@ -700,19 +712,19 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "SEMANTICS — what the words mean. The profile RUNS: (1) nouns & verbs aggregated UP to THREE knowledge "
-        "bases — WordNet top-synset classes (nouns & verbs), VerbNet classes (verbs) and FrameNet frames "
-        "(nouns & verbs) — three complementary lenses on meaning; and (2) BERT word embeddings "
+        "SEMANTICS: what the words mean. The profile runs (1) nouns & verbs aggregated up to three knowledge "
+        "bases, giving three complementary lenses on meaning: WordNet top-synset classes (nouns & verbs), VerbNet "
+        "classes (verbs) and FrameNet frames (nouns & verbs); and (2) BERT word embeddings "
         "(sentence-transformers all-distilroberta-v1) of the 200 most frequent words, projected into an "
-        "interactive 2-D t-SNE semantic map. Deeper tools — word-sense disambiguation, semantic similarity, "
-        "nominalization — open from the Semantic Analysis GUI.",
+        "interactive 2-D t-SNE semantic map. Deeper tools (word-sense disambiguation, semantic similarity, "
+        "nominalization) open from the Semantic Analysis GUI.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "TOPICS — what the corpus is about. The profile now RUNS Gensim LDA topic modeling with defaults "
+        "TOPICS: what the corpus is about. The profile now runs Gensim LDA topic modeling with defaults "
         "(10 topics), producing an interactive pyLDAvis map plus a topic-keywords table the summary reads. "
         "NOTE: topic modeling needs many documents (hundreds) for authoritative results; on a small corpus the "
         "topics are only indicative. Deeper engines (BERTopic, MALLET, coherence tuning) open from the Topic "
@@ -723,9 +735,9 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "NARRATIVE — who did what to whom. The profile now RUNS, with defaults, SVO (Subject-Verb-Object, via "
+        "NARRATIVE: who did what to whom. The profile now runs, with defaults, SVO (Subject-Verb-Object, via "
         "CoreNLP) and SRL (Semantic Role Labeling; skipped automatically if its transformer env isn't installed).\n\n"
-        "Coreference — resolving 'he, she, his, they…' to WHO they actually are — underpins a great deal of the "
+        "Coreference, which resolves 'he, she, his, they…' to who they actually are, underpins a great deal of the "
         "semantic and narrative reading of a text. It is VERY slow, so rather than run it here it opens (with the "
         "5 Ws, and speaker-attributed dialogue) from the SVO GUI. Note: plain dialogue/quotes are already "
         "extracted in the Entities pass above, so they are not repeated here.",
@@ -735,7 +747,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "SENTIMENT — how the corpus feels. The profile now RUNS Stanza neural sentiment by default (a real model, "
+        "SENTIMENT: how the corpus feels. The profile now runs Stanza neural sentiment by default (a real model, "
         "not a dictionary; already installed with Stanza, no extra download). The other engines (BERT, spaCy, VADER, "
         "NRC, SentiWordNet) open from the Sentiment Analysis GUI.",
     )
@@ -744,12 +756,12 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "ZOOMING IN ON CHARACTERS — a character-centric lens, RUN with defaults. Two analyses:\n\n"
-        "• EMOTION ARCS — how each character feels and how that feeling rises and falls: a per-character trace of "
+        "ZOOMING IN ON CHARACTERS: a character-centric lens, run with defaults. Two analyses:\n\n"
+        "• EMOTION ARCS: how each character feels and how that feeling rises and falls: a per-character trace of "
         "NRC's eight emotions (anger, anticipation, disgust, fear, joy, sadness, surprise, trust) across the "
         "narrative, using Stanza NER to attribute sentences to characters; produces an emotion-arc chart and a "
         "dominant-emotion timeline per leading character.\n\n"
-        "• MOVEMENT IN TIME & SPACE — where each character goes, and when: Stanza tracks the places each character "
+        "• MOVEMENT IN TIME & SPACE: where each character goes, and when: Stanza tracks the places each character "
         "passes through and builds an animated migration MAP whose timeline follows narrative order (sentence "
         "index), with a per-document filter. Only the DISTINCT locations are geocoded (bounded), and we cap to the "
         "40 most frequent, so a big-corpus run can't stall on the network.\n\n"
@@ -785,7 +797,7 @@ y_multiplier_integer = help_buttons(window, GUI_IO_util.help_button_x_coordinate
 
 readMe_message = (
     "The Corpus Profiler runs a battery of NLP analyses on your corpus with sensible DEFAULTS and "
-    "assembles the results into a single navigable HTML report — NLP_corpus_profile.html — the only "
+    "assembles the results into a single navigable HTML report, NLP_corpus_profile.html, the only "
     "file opened automatically. Every individual output file (csv, xlsx, charts, maps) is written to a "
     "category subfolder and LINKED from the report, so hundreds of files become depth-on-demand rather "
     "than a flood.\n\nTick the analysis groups you want (or all), select '*' in a group's dropdown to run "

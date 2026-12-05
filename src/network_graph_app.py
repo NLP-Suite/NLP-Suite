@@ -318,7 +318,7 @@ def _build_network_html(inputFilename, outputDir, col1, col2, col3, date_col=Non
 
     html = """<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<title>{csv_name} — Network Graph</title>
+<title>{csv_name}: Network Graph</title>
 <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
 <style>
   body {{ font-family: Arial, sans-serif; margin: 0; }}

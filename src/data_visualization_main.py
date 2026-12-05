@@ -1103,7 +1103,7 @@ tab_help(
     tab_categorical,
     10,
     "Select a chart type from the dropdown menu: * (all), Colormap/heatmap, Comparative bar charts, Grouped bar, Stacked bar, Sunburst, Treemap, or Waffle chart.\n\n"
-    "STACKED BAR / GROUPED BAR / SUNBURST / TREEMAP / WAFFLE CHART: just select the chart type and press RUN — no extra options needed.\n\n"
+    "STACKED BAR / GROUPED BAR / SUNBURST / TREEMAP / WAFFLE CHART: just select the chart type and press RUN; no extra options are needed.\n\n"
     "COLORMAP/HEATMAP: configure Max rows, colors, and normalization on the Colormap row below.\n\n"
     "COMPARATIVE BAR CHARTS: select csv files to compare on the Comparative row below.\n\n"
     "Select * to run all available options.",
@@ -1457,7 +1457,7 @@ categorical_menu_var.trace_add("write", callback=lambda x, y, z: activate_csv_fi
 tab_help(
     tab_temporal,
     10,
-    "Select a visualization type:\n  Calendar heatmap — days × weeks grid colored by value; reveals seasonal patterns.\n  Time mapper — interactive HTML timeline.\n  Timeline plot — line chart via Excel/Plotly.",
+    "Select a visualization type:\n  Calendar heatmap: days × weeks grid colored by value; reveals seasonal patterns.\n  Time mapper: interactive HTML timeline.\n  Timeline plot: line chart via Excel/Plotly.",
 )
 
 temporal_options_lb = tk.Label(tab_temporal, text="Visualize temporal data")
@@ -1569,7 +1569,7 @@ tab_help(
     tab_numeric,
     10,
     "Select a visualization type: Boxplots, Bubble chart, Correlation heatmap, Excel/Plotly charts, Histogram, or Violin plot.\n\n"
-    "CORRELATION HEATMAP uses all numeric columns automatically — no Y-axis selection needed.",
+    "CORRELATION HEATMAP uses all numeric columns automatically, so no Y-axis selection is needed.",
 )
 
 visualization_basic_options_lb = tk.Label(tab_numeric, text="Visualization options")

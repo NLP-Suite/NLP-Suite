@@ -1191,7 +1191,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "Rename the selected Complex or Simplex grammar object.\n"
     "Select the object type and name in the row above, then click Rename.\n\n"
-    "Only the name in the setup table is changed — data references use IDs\n"
+    "Only the name in the setup table is changed, since data references use IDs\n"
     "and are not affected.",
 )
 
@@ -2484,7 +2484,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "NLP Suite Help",
         "RENAME: change the name of a Complex or Simplex grammar object.\n"
         "REMOVE: delete an empty grammar object (must have 0 data instances).\n"
-        "MERGE: consolidate a grammar object into another — all data is reassigned.\n\n"
+        "MERGE: consolidate a grammar object into another, reassigning all its data.\n\n"
         "Select the Object type and name in the row above first." + GUI_IO_util.msg_Esc,
     )
     # Row: From data ID to setup ID
@@ -3347,7 +3347,7 @@ valid_y = GUI_IO_util.placeWidget(
     "Reduces inflected forms to base forms (e.g., 'went' → 'go', 'colpirono' → 'colpire').\n\n"
     "Select which simplex types contain nouns and which contain verbs\n"
     "from the two lists below (populated from your database).\n\n"
-    "Produces a review CSV — review before applying.",
+    "Produces a review csv to check before applying.",
 )
 
 # Language selection — all languages supported by Stanza

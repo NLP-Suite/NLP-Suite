@@ -396,7 +396,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_coordinate,
-    "Tick the checkbox to run different language detection algorithms: LANGDETECT, LANGID, spaCY, Stanza",
+    "Tick the checkbox to run different language detection algorithms: LANGDETECT, LANGID, spaCy, Stanza",
 )
 
 
@@ -577,7 +577,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick checkbox to run various algorithms of language detection: LANGDETECT, LANGID, spaCY, Stanza.",
+        "Please, tick checkbox to run various algorithms of language detection: LANGDETECT, LANGID, spaCy, Stanza.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,
