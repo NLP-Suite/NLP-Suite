@@ -122,21 +122,31 @@ The _Compute corpus statistics_ option of the Corpus/document(s) statistics (Sen
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-01.png)
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-03.png)
+| Document ID | Document | Sentences | Words | Syllables | Top word | Frequency |
+|---|---|---|---|---|---|---|
+| 1 | A Spool of Blue Thread | 61 | 1202 | 1845 | family | 16 |
+| 2 | Sweetbitter | 64 | 1394 | 2009 | chef | 9 |
+| 3 | The Fixer | 24 | 572 | 879 | rick | 11 |
+| 4 | Barkskins | 62 | 1276 | 1961 | forest | 14 |
+| 5 | Career of Evil | 38 | 914 | 1449 | robin | 12 |
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0006-04.png)
+![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/corpus_stats_chart.png)
 
 For each document, the algorithm also computes basic statistical measures for all computed frequencies and for each document (e.g., count, median, skewness, kurtosis).
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0007-00.png)
+| Column | Total | Mean | Median | Standard deviation | Minimum | Maximum | Skewness | Kurtosis |
+|---|---|---|---|---|---|---|---|---|
+| Sentences per document | 249 | 49.8 | 61 | 17.9 | 24 | 64 | -0.93 | -1.40 |
+| Words per document | 5358 | 1071.6 | 1202 | 330.6 | 572 | 1394 | -0.97 | -0.07 |
+| Syllables per document | 8143 | 1628.6 | 1845 | 473.3 | 879 | 2009 | -1.28 | 0.77 |
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0007-01.png)
 
 The Corpus Profiler’s _What is it about? (Topics)_ option runs topic modeling. The output will give you a basic idea of the main topics dealt in your corpus. At a later point, you will want to run MALLET, Gensim and BERTopic from the Topic modeling GUI, because you will have a much richer set of data in output.
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0007-03.png)
+![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/gensim_ldavis.png)
 
-Gensim topic modeling visualization of several hundred gay men stories
+Gensim topic modeling visualization of the five sample newspaper book reviews (lib/sampleData/newspaperArticles)
 
 Try out the NLP Suite Topic modeling GUI (main menu: Topic modeling (via MALLET & Gensim)).
 
@@ -162,9 +172,9 @@ _Visualizing word frequencies (word clouds)_
 
 One appealing way of visualizing word frequency is through word clouds where word colors and size can be used to express frequency. Some of the word clouds can be very artistic!
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0008-10.png)
+![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/svo_wordcloud.png)
 
-Word cloud of Subject-Verb-Object (SVOs, S in red, V in blue, O in green) from Murphy’s _Six Miracles_ sample story
+Word cloud of Subject-Verb-Object (SVOs, S in red, V in blue, O in green) from the five sample newspaper book reviews
 
 Try out the many word cloud options in the NLP Suite tool **wordclouds_main.py.**
 
@@ -313,9 +323,9 @@ You can annotate (tag) a text and then display it to see what is going on. But y
 
 WordNet is a huge lexical database developed at Princeton University of over 100,000 words (nouns, verbs, adjectives, and adverbs) and widely used in NLP projects. You can use WordNet verb categories, for instance, to find out how the verbs in a document broadly classify. For instance, most verbs in the Murphy _Six Miracles_ sample text distributed with the NLP Suite come under the heading of verbs of motion.
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0015-02.png)
+![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/wordnet_verb_classes.png)
 
-Bar chart of frequency distribution of WordNet verb classes in Murphy’s _Six Miracles_ sample story
+Bar chart of frequency distribution of WordNet verb classes in the five sample newspaper book reviews
 
 What is of interest is not just the distribution of word classes but _where_ certain classes of verbs appear in a text. Do those verbs of motion cluster at specific points in the text or are they more or less evenly distributed throughout the text? Find the answers to these questions using the NLP Suite tool Semantic aggregation (WordNet, VerbNet, FrameNet).
 
@@ -325,6 +335,3 @@ TIPS_NLP_WordNet.pdf
 
 Writing, particularly good writing, is not as flat as a billiard table. It has a tempo that comes and goes, sentence after sentence, reflected in each sentence’s properties, from sentence length, sentence complexity, its sentiment, concreteness, characters, time and locations. Every aspect of a sentence contributes to the overall tempo of writing. Zoom in at that level and visualize each sentence in the dynamic context of other sentences. In the NLP Suite main menu, under LINGUISTIC ANALYSIS, Sentence, you will find the many available options to visualize the tempo of writing. Try out Sentence analysis (all options).
 
-![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0016-00.png)
-
-The Dynamic sentence network viewer (Gephi graphs) is not available at present.

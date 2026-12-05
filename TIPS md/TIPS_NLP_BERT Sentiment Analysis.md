@@ -30,29 +30,26 @@ Follow these steps to run sentiment analysis using BERT in the NLP Suite:
 
 You will get three output files:
 
-A .csv file with the sentiment scores and label per sentence:
+A .csv file with the sentiment scores and label per sentence (here, the first sentences of The Three Little Pigs in the sample data, with the multilingual model):
 
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0003-00.png)
+| Sentiment score | Sentiment label | Sentence ID | Sentence |
+|---|---|---|---|
+| 0.539 | Negative | 1 | THERE was an old sow with three little pigs, and as she had not enough to keep them, she sent them out to seek their fortune. |
+| 0.482 | Neutral | 2 | The first that went off met a man with a bundle of straw, and said to him: "Please, man, give me that straw to build me a house." |
+| 0.466 | Neutral | 3 | Which the man did, and the little pig built a house with it. |
+| 0.465 | Neutral | 4 | Presently came along a wolf, and knocked at the door, and said: "Little pig, little pig, let me come in." |
+| 0.498 | Neutral | 5 | To which the pig answered: "No, no, by the hair of my chiny chin chin." |
+| 0.473 | Neutral | 6 | The wolf then answered to that: "Then I'll huff, and I'll puff, and I'll blow your house in." |
 
-An Excel chart of the frequency of sentiment scores:
+An Excel chart of the sentiment score of each sentence.
 
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0003-02.png)
+And finally, an Excel chart of the frequency of the sentiment labels (48 sentences):
 
-And finally, an Excel chart of the frequency of the sentiment labels:
-
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0004-00.png)
+![](media/TIPS_NLP_BERT_Sentiment_Analysis/labels_multi.png)
 
 ## The multilingual nature of the model
 
-The BERT model used in the NLP Suite can provide sentiment analysis for 30+ languages. The user is not required to specify the language of the corpus analyzed; the model does it automatically. To demonstrate this, shown are the results from the Three Little Pigs text file, translated into German using Google Translate.
-
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0005-00.png)
-
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0005-01.png)
-
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0006-00.png)
-
-The results based on the German text differ slightly from the English text, but that is likely to be the result of translation from English to German through Google Translate.
+The BERT model used in the NLP Suite can provide sentiment analysis for 30+ languages. The user is not required to specify the language of the corpus analyzed; the model does it automatically. To demonstrate this, the Three Little Pigs text was translated into German with Google Translate and run again. The German text came out with more sentences labeled neutral and fewer labeled negative than the English one, a difference that is more likely due to the machine translation than to the model.
 
 # Other BERT Models
 
@@ -60,11 +57,16 @@ There are numerous more BERT models of sentiment analysis available on Huggingfa
 
 Just as a point of comparison and for extra information, here is an example of another BERT model for sentiment analysis (‘cardiffnlp/twitter-roberta-base-sentiment-latest’). This model was <mark>trained on ~124M tweets from January 2018 to December 2021 and finetuned for sentiment analysis with the TweetEval benchmark. This model is not multilingual; the NLP Suite runs it when you select ‘BERT (English model)’. Here are its results on the Three Little Pigs text, for comparison with the multilingual model.</mark>
 
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0007-01.png)
+| Sentiment score | Sentiment label | Sentence ID | Sentence |
+|---|---|---|---|
+| 0.785 | Neutral | 1 | THERE was an old sow with three little pigs, and as she had not enough to keep them, she sent them out to seek their fortune. |
+| 0.740 | Neutral | 2 | The first that went off met a man with a bundle of straw, and said to him: "Please, man, give me that straw to build me a house." |
+| 0.736 | Neutral | 3 | Which the man did, and the little pig built a house with it. |
+| 0.778 | Neutral | 4 | Presently came along a wolf, and knocked at the door, and said: "Little pig, little pig, let me come in." |
+| 0.829 | Neutral | 5 | To which the pig answered: "No, no, by the hair of my chiny chin chin." |
+| 0.646 | Neutral | 6 | The wolf then answered to that: "Then I'll huff, and I'll puff, and I'll blow your house in." |
 
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0008-00.png)
-
-![](media/TIPS_NLP_BERT_Sentiment_Analysis/0009-00.png)
+![](media/TIPS_NLP_BERT_Sentiment_Analysis/labels_en.png)
 
 <mark>Again, these results are slightly different to the multilingual model’s results but close reading of the sentences in the .csv files suggest that the multilingual model is more accurate. In addition, it provides sentiment analysis in many languages other than English, so of course, it appears to be the better choice.</mark>
 

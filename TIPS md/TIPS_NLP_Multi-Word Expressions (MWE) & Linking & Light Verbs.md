@@ -50,23 +50,56 @@ In the csv output of certain corpus, you may find that a verb’s object is not 
 
 For example, in the sentence “Then she put on her lynx jacket, almost <mark>stepped over me</mark> with a conventional excuse in pure Latin American Spanish, left without even saying good-bye or at least thanking me for all I had done to make our night together a happy one, and disappeared into the sun of today in the Amazon jungle of New York.”  (Strange Pilgrims, Gabriel Garcia Marquez, 1992), “me” is the object of the verb “step”, and there’s a preposition “over” between them. However, in the output, there’s no “step” in the verb column.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0003-09.png)
+| S | V | O/A |
+|---|---|---|
+| she | put on | jacket |
+| Someone? | saying | bye or thanking |
+| Someone? | thanking | me |
+| I | done | |
+| I | make | night |
+| I | disappeared | |
 
 In this case, the verb-preposition collocation “step over” can be added in to the json file to help the algorithm extract certain verbs and objects:
 
 1. Open the file, and check whether the preposition (“over” in this case) is among the keys of the json
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0004-00.png)
+```json
+{
+    "about": [
+        "argue",
+        "ask",
+        "care",
+        "complain",
+        ...
+    ],
+    "at": [
+        ...
+```
 
 2. If the preposition is in the keys, add “step” in the list, which is the content to each key.
 
 3. If it’s not found, add the key and content (an empty list). It is better to add the key at the correct position in alphabetical order.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0004-03.png)
+```json
+    "on": [
+        ...
+        "play",
+        "pride",
+        "work"
+    ],
+    "over": [
+    ],
+    "to": [
+        ...
+```
 
 4. add the verb.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0005-00.png)
+```json
+    "over": [
+        "step"
+    ],
+```
 
 ## Verb + pseudo object + real object
 
@@ -74,7 +107,9 @@ File: lib/CoreNLP_enhanced_dependencies/LVC_verb_obj_obl_json.txt
 
 In this sentence “The provisions of this MOU will not <mark>give rise to</mark> a <mark>right</mark> of any person to impede the execution of a request.”, “give rise to” should be considered as a **light verb construction** that plays the role of a verb, while “right” is its object. However, in the output, that light verb construction is not recognized:
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0005-04.png)
+| V | O/A |
+|---|---|
+| give | rise |
 
 In this case, the light verb “give rise to” can be added in to the json file to help the algorithm extract certain verbs and objects:
 
@@ -82,29 +117,63 @@ In this case, the light verb “give rise to” can be added in to the json file
 
 2. Check the dependencies:
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0005-09.png)
+![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_give_rise.svg)
 
 3. Open the txt file and find if the verb (“give” in this case) in the keys of the json. If it is, add an empty dictionary to its content, which is a list. If not, add the key and an empty list as its content.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0006-00.png)
+```json
+    "give": [
+        {
+        }
+    ],
+```
 
 4. Check the dependencies:
 
 i. since the dep of “rise” is obj and “give” is its syntactical head, add <mark>“obj”: “rise”</mark> to the dictionary
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0006-03.png)
+```json
+    "give": [
+        {
+            "obj": "rise"
+        }
+    ],
+```
 
 ii. Find the dep of the object (“obl:to”), then split the deprel at “:”, use the first part as the key and second part as content, and add it to the dictionary (“obl”: “to”)
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0006-05.png)
+```json
+    "give": [
+        {
+            "obj": "rise",
+            "obl": "to"
+        }
+    ],
+```
 
 iii. In some cases, the verb is not the direct syntactical head of the object, such as in the LVC “take charge of”:
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0006-07.png)
+![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_take_charge.svg)
 
 In this case, the syntactical head of the real object “stage” is the pseudo object “charge”. If the real object is governed by a token whose syntactical head is the verb, add “downwards” as a key, and that token’s dep as the content (here the dep of “charge” is “obj”)
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0007-00.png)
+```json
+    "take": [
+        {
+            "obj": "advantage",
+            "obl": "of"
+        },
+        {
+            "obj": "care",
+            "obl": "of"
+        },
+        {
+            "obj": "charge",
+            "nmod": "of",
+            "downwards": "obj"
+        }
+    ],
+```
 
 ## LVCs that start with a linking verb
 
@@ -114,28 +183,60 @@ Some LVCs start with a link verb, such as “be responsible for”, “be in cha
 
 1. Run Stanford CoreNLP online demo to visualize the dependency:
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0007-05.png)
+![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_in_charge.svg)
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0007-06.png)
+![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_responsible.svg)
 
 2. Find the “ROOT” within this LVC, which is the token that is the syntactical head of all other tokens (except for the preposition) as well as the real object. For instance, in the LVC “in charge of”, “charge” is the syntactical head of “is”, “in”, “investigation”, but not the preposition “of”
 
 3. Add root (“charge”, “responsible”) into the dictionary as a key, with a content of an empty list including an empty dictionary.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0007-09.png)
+```json
+    "charge": [
+        {
+        }
+    ],
+```
 
 4. Add the other tokens of the LVC (except the preposition) to the empty dictionary, in the form token’s lemma: dep.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0008-01.png)
+```json
+    "charge": [
+        {
+            "be": "cop",
+            "in": "case"
+        }
+    ],
+```
 
 5. Add the key “prep” in the dictionary, with the content of an empty list, then add the dep of the real object to the empty list.
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0008-03.png)
+```json
+    "charge": [
+        {
+            "be": "cop",
+            "in": "case",
+            "prep": [
+                "nmod:of"
+            ]
+        }
+    ],
+```
 
 6. If sometimes an LVC whose information is stored into this file is not recognized, paste the original sentence to the online demo, and check the dep of the object:
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0008-05.png)
+![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/dep_responsible_gathering.svg)
 
 For instance, in this sentence, the dep of the real object of the LVC “be responsible for” is “advcl:for” instead of “obl:for”, and the new dep “advcl:for” can be added to the content of the key “prep” in that LVC’s dictionary
 
-![](media/TIPS_NLP_Multi_Word_Expressions_MWE_Linking_Light_Verbs/0008-07.png)
+```json
+    "responsible": [
+        {
+            "be": "cop",
+            "prep": [
+                "obl:for",
+                "advcl:for"
+            ]
+        }
+    ]
+```

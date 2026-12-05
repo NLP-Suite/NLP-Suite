@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="0c94b8a9ce2e4967a5c2cc037360bb20-0" class="displacy" width="706" height="280.0" direction="ltr" style="max-width: none; height: 280.0px; color: #222; background: #ffffff; font-family: Inter, Helvetica, sans-serif; direction: ltr">
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="50">The</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="50">DET</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="132">defendant</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="132">NOUN</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="214">is</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="214">AUX</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="296">responsible</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="296">ADJ</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="378">for</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="378">ADP</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="460">every</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="460">DET</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="542">criminal</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="542">ADJ</tspan>
+</text>
+
+<text class="displacy-token" fill="#222" text-anchor="middle" y="204.0">
+    <tspan class="displacy-word" fill="#222" x="624">act</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="#2a5db0" font-size="0.8em" x="624">NOUN</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-0" stroke-width="2px" d="M58,166.0 58,152.33333333333334 126.0,152.33333333333334 126.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-0" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">det</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M58,168.0 L54,160.0 62,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-1" stroke-width="2px" d="M140,166.0 140,138.66666666666666 292.0,138.66666666666666 292.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-1" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">nsubj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M140,168.0 L136,160.0 144,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-2" stroke-width="2px" d="M222,166.0 222,152.33333333333334 290.0,152.33333333333334 290.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-2" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">cop</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M222,168.0 L218,160.0 226,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-3" stroke-width="2px" d="M386,166.0 386,125.0 622.0,125.0 622.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-3" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">case</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M386,168.0 L382,160.0 390,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-4" stroke-width="2px" d="M468,166.0 468,138.66666666666666 620.0,138.66666666666666 620.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-4" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">det</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M468,168.0 L464,160.0 472,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-5" stroke-width="2px" d="M550,166.0 550,152.33333333333334 618.0,152.33333333333334 618.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-5" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">amod</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M550,168.0 L546,160.0 554,160.0" fill="#222"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-6" stroke-width="2px" d="M304,166.0 304,111.33333333333334 624.0,111.33333333333334 624.0,166.0" fill="none" stroke="#222"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c94b8a9ce2e4967a5c2cc037360bb20-0-6" class="displacy-label" startOffset="50%" side="left" fill="#222" text-anchor="middle">obl:for</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M624.0,168.0 L628.0,160.0 620.0,160.0" fill="#222"/>
+</g>
+</svg>
