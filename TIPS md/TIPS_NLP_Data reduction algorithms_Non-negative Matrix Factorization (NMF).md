@@ -12,7 +12,9 @@ Non-negative matrix factorization (NMF) is a group of algorithms in multivariate
 
 Non-Negative Matrix Factorization (NMF) is an unsupervised technique which means that there are no labeling of clusters that the model will be trained on. The way it works is that, NMF decomposes high-dimensional vectors into a lower-dimensional representation. These lower-dimensional vectors are non-negative which also means their coefficients are non-negative. Using the original matrix V, NMF will give you two matrices (W and H). W gathers the clusters found and H is the coefficients (weights) for those clusters. In other words, V is the table of sentiment scores (computed with the package selected in the Shape of Stories GUI, BERT by default), W holds the clusters and H the weight of each cluster in each text.
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0001-06.png)
+$$V_{(:,j)} \approx \sum_{i=1}^{k} W_{(:,i)} \, H_{(i,j)}, \qquad W \ge 0,\; H \ge 0$$
+
+where $V_{(:,j)}$ is the $j$-th document, $W_{(:,i)}$ the $i$-th cluster (a typical story shape) and $H_{(i,j)}$ the importance of cluster $i$ in document $j$.
 
 ## Output
 
@@ -22,7 +24,7 @@ The NLP Suite produces 2 different output graphs for each cluster: a main plot s
 
 NMF Clusters are displayed in the NLP Suite by line plots. Each Blue line represents a single text while the red line represents the general trend of the cluster.
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0002-00.png)
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/nmf_cluster_2.png)
 
 It is important to notice that the x-axis corresponds to the vector size set up by the user before running the algorithm and the y-axis is the sentiment score. One graph will be created for each cluster.
 
@@ -30,13 +32,26 @@ It is important to notice that the x-axis corresponds to the vector size set up 
 
 The subplots generated let you have separated graphs for each text in your cluster. These subplots are ideal if you want to do closer reading onto a single text.
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0003-00.png)
+![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/nmf_cluster_2_subplot.png)
+
+(The first four of the cluster's five texts.)
 
 ## _CSV_
 
 In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in _NMF_Documents.csv_ (in the NMF_cluster subfolder of the output directory)
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Non_negative_Matrix_Factorization_NMF/0003-03.png)
+| Cluster ID | Original File Name |
+|---|---|
+| Cluster 1 | Barkskins_Annie Proulx_William T Vollmann_06-17-2016.txt |
+| Cluster 1 | The Three Little Pigs.txt |
+| Cluster 2 | Career of Evil_JK Rowling_Charles Finch_10-29-2015.txt |
+| Cluster 2 | Murphy - Miracles thicker than fog.txt |
+| Cluster 2 | Professor Dumbass.txt |
+| Cluster 2 | Sweetbitter_Stephanie Danler_Gabrielle Hamilton_05-24-2016.txt |
+| Cluster 2 | The Fixer_Joseph Finder_Ken Tucker_06-10-2015.txt |
+| Cluster 3 | Faulkner - Dry September.txt |
+| Cluster 4 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| Cluster 4 | Bunin - Gentle breath.txt |
 
 The CSV file contains the Cluster ID of each text as well as the directory of the original .txt file and the directory of the Sentiment Scores of the .txt file. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the NMF results.
 

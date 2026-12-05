@@ -92,7 +92,7 @@ _Graphical User Interface (GUI)_
 
 The NLP Suite GUI for the “Shape of Stories” tool is designed in the following way:
 
-![](media/TIPS_NLP_Shape_of_stories/0004-09.png)
+![](media/TIPS_NLP_Shape_of_stories/sos_gui.png)
 
 First, like other NLP Suite pipelines, it contains ‘? HELP’ buttons that will give you access to helpful tips on the use and results of a specific script. Second, you will find scroll down menus on the lower part of the pipelines that will allow you to access any TIPS files, reminders, or videos helpful for the effective use of the tool of unexperienced users.
 
@@ -110,9 +110,9 @@ To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
 
 The second script available entitled “Compute & Visualize Corpus Statistics” gives you basic statistics about your corpus such as sentence and word count per text throughout your corpus. The script outputs 2 distinct excel files with word and sentence count gathered below in the excel graph.
 
-Excel Output:
+The chart, here for the five sample newspaper articles:
 
-![](media/TIPS_NLP_Shape_of_stories/0005-08.png)
+![](media/TIPS_NLP_Shape_of_stories/corpus_stats_chart.png)
 
 _Hierarchical Clustering (HC)_
 
@@ -156,7 +156,7 @@ In the NLP Suite, PCA is used to reduce dimensions of n-dimensional vector and p
 
 _Output graph:_
 
-![](media/TIPS_NLP_Shape_of_stories/0007-03.png)
+![](media/TIPS_NLP_Shape_of_stories/pca.png)
 
 ## References
 

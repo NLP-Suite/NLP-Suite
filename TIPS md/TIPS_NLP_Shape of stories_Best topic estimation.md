@@ -40,19 +40,30 @@ Using the two coefficients described above, the script creates two scatterplots 
 
 Below is the graph showing, for each value of k (the number of clusters), the average number of empty clusters as a share of k. The _x axis_ is the value of k (2 to 149) and the _y axis_ is that share, from 0 to 1.
 
-![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/0002-05.png)
+![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/empty_clusters.png)
 
 _Dispersion Coefficient Plot_
 
 Below is the graph showing the dispersion coefficient for each value of k (the number of clusters). The _x axis_ is the value of k and the _y axis_ is the dispersion coefficient (0 to 1).
 
-![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/0003-00.png)
+![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/dispersion.png)
 
 _CSV File_
 
 Below is a short part of the table displaying the results from the Best Topic Estimation script.
 
-![](media/TIPS_NLP_Shape_of_stories_Best_topic_estimation/0003-03.png)
+| topic number | dispersion coefficient | avg. number of empty clusters over total |
+|---|---|---|
+| 2 | 0.362 | 0.050 |
+| 3 | 0.487 | 0.053 |
+| 4 | 0.613 | 0.055 |
+| 5 | 0.583 | 0.176 |
+| 6 | 0.727 | 0.127 |
+| 7 | 0.805 | 0.180 |
+| 8 | 0.746 | 0.287 |
+| 9 | 0.812 | 0.311 |
+| 10 | 0.853 | 0.338 |
+| 11 | 0.814 | 0.404 |
 
 The table contains 3 categories:
 

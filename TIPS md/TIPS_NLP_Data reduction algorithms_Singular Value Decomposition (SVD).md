@@ -10,7 +10,7 @@ The Singular Value Decomposition (SVD) of a matrix is a factorization of that ma
 
 The SVD of the m × n matrix A is given by the formula:
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0001-05.png)
+$$A = U \Sigma V^T$$
 
 where:
 
@@ -32,9 +32,9 @@ In the NLP Suite, the Singular Value decomposition is displayed by two plots per
 
 Here is a quick preview of the output of the Shape of Stories tool for a single cluster:
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0002-04.png)
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/svd_positive_1.png)
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0002-05.png)
+![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/svd_negative_1.png)
 
 You will notice that unsurprisingly Negative and Positive decomposition seem to follow opposite symmetric path which is to be expected since they model opposite sentiments!
 
@@ -42,7 +42,20 @@ You will notice that unsurprisingly Negative and Positive decomposition seem to 
 
 In addition to the 2 above graphs, you can use the csv file generated to find the content of each cluster in both the Positive and Negative Decompositions _SVD_Positive_Documents.csv_ and _SVD_Negative_Documents.csv_.
 
-![](media/TIPS_NLP_Data_reduction_algorithms_Singular_Value_Decomposition_SVD/0003-02.png)
+_SVD_Positive_Documents.csv_ for the ten sample texts:
+
+| Cluster ID | Original File Name |
+|---|---|
+| Cluster 1 | Career of Evil_JK Rowling_Charles Finch_10-29-2015.txt |
+| Cluster 1 | Professor Dumbass.txt |
+| Cluster 1 | Sweetbitter_Stephanie Danler_Gabrielle Hamilton_05-24-2016.txt |
+| Cluster 1 | The Fixer_Joseph Finder_Ken Tucker_06-10-2015.txt |
+| Cluster 2 | The Three Little Pigs.txt |
+| Cluster 3 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| Cluster 4 | Barkskins_Annie Proulx_William T Vollmann_06-17-2016.txt |
+| Cluster 4 | Bunin - Gentle breath.txt |
+| Cluster 4 | Faulkner - Dry September.txt |
+| Cluster 4 | Murphy - Miracles thicker than fog.txt |
 
 The csv file has three columns: Cluster ID, Sentiment Score File Name (the csv of the document’s sentiment scores) and Original File Name (the .txt document), both written as links to the files. You can use the csv file generated to find the content of each cluster (the file name and cluster number) for the SVD results.
 
