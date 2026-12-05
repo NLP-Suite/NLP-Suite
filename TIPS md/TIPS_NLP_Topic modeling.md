@@ -62,7 +62,7 @@ For an easy tutorial on MALLET, see the online document by Shawn Graham, Scott W
 
 ### MALLET Installation
 
-Download MALLET from [MALLET's GitHub releases page](https://github.com/mimno/Mallet/releases) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
+Download MALLET 2.0.8 from [the MALLET download page](http://mallet.cs.umass.edu/download.php) (not MALLET 2.1, which needs a full Java Development Kit; see [Installing MALLET](<TIPS_NLP_Topic modeling MALLET installation.pdf>)) and point the NLP Suite to its folder with Setup external software (e.g., MALLET).
 
 **Wherever you install MALLET, remember that MALLET will bomb if the full installation file path contains blanks. Thus, `C:\Program files\Mallet` will cause MALLET to fail. But not `C:\Mallet_Installation\Mallet`.**
 

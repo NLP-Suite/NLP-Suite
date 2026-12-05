@@ -8,7 +8,7 @@ title: "Installing MALLET"
 
 ## Windows Instructions
 
-MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its GitHub releases page](https://github.com/mimno/Mallet/releases).
+MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its download page](http://mallet.cs.umass.edu/download.php) (use MALLET 2.0.8: MALLET 2.1 needs a full Java Development Kit).
 
 ## JAVA installation (from source code only)
 
@@ -40,7 +40,7 @@ Enter MALLET_HOME under Variable name and the full MALLET installation directory
 
 Comparing to Windows, the installation of MALLET on macOS is similar yet easier.
 
-MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its GitHub releases page](https://github.com/mimno/Mallet/releases).
+MALLET has a [project page](http://mallet.cs.umass.edu/), and you can download MALLET from [its download page](http://mallet.cs.umass.edu/download.php) (use MALLET 2.0.8: MALLET 2.1 needs a full Java Development Kit).
 
 ## JAVA installation (from source code only)
 

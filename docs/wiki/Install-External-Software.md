@@ -10,7 +10,7 @@ The standalone NLP Suite build bundles most of what you need. The tools listed b
 | **Google Earth Pro** | For KML map visualizations | **Folium** (bundled) creates interactive HTML maps automatically when Google Earth is not installed | [Google Earth Pro](https://www.google.com/earth/about/versions/#earth-pro) |
 | **Google Maps API key** | For Google Maps visualizations | **Folium** (bundled) is used automatically as a fallback | [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key) |
 | **Gephi** | For interactive network graph exploration | **vis.js** (bundled) produces interactive HTML network graphs | [gephi.org](https://gephi.org/users/download/) |
-| **MALLET** | For LDA topic modeling via MALLET | **Gensim LDA** (bundled) provides topic modeling without external software | [MALLET's GitHub releases](https://github.com/mimno/Mallet/releases) |
+| **MALLET** | For LDA topic modeling via MALLET | **Gensim LDA** (bundled) provides topic modeling without external software | [MALLET 2.0.8](http://mallet.cs.umass.edu/download.php) (not 2.1, which needs a full JDK) |
 
 Everything else (Python, Java for CoreNLP, WordNet) comes with the NLP Suite or downloads itself when first needed. On Windows, if a tool fails with a DLL error, install the Microsoft C++ Redistributable (see [Troubleshooting](Troubleshooting)).
 
