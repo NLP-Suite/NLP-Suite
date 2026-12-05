@@ -1664,7 +1664,7 @@ def get_required_value(object_type, object_name):
             # Could also be a top-level complex (HigherComplex)
             # Check if it appears as HigherComplex
             print(f"  '{object_name}' (ID {complex_id}) not found as LowerComplex in setup_xref_Complex-Complex.")
-            print("  It may be a top-level complex with no parent — REQUIRED is not applicable.")
+            print("  It may be a top-level complex with no parent, so REQUIRED does not apply.")
             return None, None
         raw_val = xref_rows.iloc[0].get("Required", False)
         if isinstance(raw_val, str):
@@ -4284,7 +4284,7 @@ def apply_lemmatization_corrections(review_csv_path, inputDir):
             print(f"    Lemma added: '{old_val}' -> '{new_val}' ({n_matches} occurrence(s))")
 
     if total_changed == 0:
-        print("  No matching values found in data_SimplexText — nothing changed.")
+        print("  No matching values found in data_SimplexText; nothing changed.")
         return 0
 
     import shutil
@@ -4569,7 +4569,7 @@ def apply_spell_check_corrections(review_csv_path, inputDir):
             print(f"    Corrected: '{old_val}' -> '{new_val}' ({n_matches} occurrence(s))")
 
     if total_changed == 0:
-        print("  No matching values found in data_SimplexText — nothing changed.")
+        print("  No matching values found in data_SimplexText; nothing changed.")
         return 0
 
     # Write back to xlsx and pkl (write to temp first for safety)

@@ -941,7 +941,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     "Reduces inflected forms to base forms (e.g., 'went' → 'go', 'colpirono' → 'colpire').\n\n"
     "Select which simplex types contain nouns and which contain verbs\n"
     "from the two lists below (populated from your database).\n\n"
-    "Produces a review CSV — review before applying.",
+    "Produces a review csv to check before applying.",
 )
 
 # Language selection — all languages supported by Stanza

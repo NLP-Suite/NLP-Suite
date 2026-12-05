@@ -85,13 +85,6 @@ def run():
     currentSubfolder = os.path.basename(os.path.normpath(inputDir))
     hasFullPath = False
 
-    if utf8_var == 1 or ASCII_var == 1:
-        mb.showwarning(
-            title="Option not available", message="The utf-8 and ASCII options are not available yet.\n\nSorry!"
-        )
-        list_var = 1
-        return
-
     if list_var == 1:
         options = options + 1
         operation = "listed"
@@ -558,8 +551,8 @@ IO_setup_display_brief = True
 GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
     IO_setup_display_brief,
     GUI_width=GUI_IO_util.get_GUI_width(3),
-    GUI_height_brief=680,  # height at brief display
-    GUI_height_full=720,  # height at full display
+    GUI_height_brief=640,  # height at brief display
+    GUI_height_full=680,  # height at full display
     y_multiplier_integer=GUI_util.y_multiplier_integer,
     y_multiplier_integer_add=1,  # to be added for full display
     increment=1,
@@ -723,21 +716,10 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate + 900, y_multiplier_integer, select_csv_field_menu
 )
 
+# the utf-8 and non-ASCII filename options never worked and are gone from the GUI; the File checker
+# does both jobs on file content. The variables stay at 0 because file_filename_util still takes them.
 utf8_var.set(0)
-utf8_checkbox = tk.Checkbutton(
-    window, text="Check input filename(s) for utf-8 encoding ", variable=utf8_var, onvalue=1, offvalue=0
-)
-y_multiplier_integer = GUI_IO_util.placeWidget(
-    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, utf8_checkbox, True
-)
-
 ASCII_var.set(0)
-ASCII_checkbox = tk.Checkbutton(
-    window, text="Convert non-ASCII apostrophes & quotes in filename(s)", variable=ASCII_var, onvalue=1, offvalue=0
-)
-y_multiplier_integer = GUI_IO_util.placeWidget(
-    window, GUI_IO_util.labels_x_coordinate + 400, y_multiplier_integer, ASCII_checkbox
-)
 
 list_var.set(0)
 list_checkbox = tk.Checkbutton(window, text="List", variable=list_var, onvalue=1, offvalue=0)
@@ -1400,13 +1382,6 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Please, click to select a csv file containing a list of filenames to be handled by a selected file operation: Rename, Copy, Delete, Count, Split.\n\nThe csv file can contain several columns. Once a csv file has been selected, using the dropdown menu, select the field containing the filenames to be processed.\n\nWHEN THE FILENAME IN THE SELECTED FIELD CONTAINS A FULL PATH, THE SELECTED INPUT FILE DIRECTORY WILL BE IGNORED.\n\nSuch csv file can be obtained, for instance, by using the List option.",
-    )
-    y_multiplier_integer = GUI_IO_util.place_help_button(
-        window,
-        help_button_x_coordinate,
-        y_multiplier_integer,
-        "NLP Suite Help",
-        "Please, tick the checkboxes if you wish to check the input text filename for utf-8 compliance. Non utf-8 compliant filename(s) are likely to lead to code breakdown in some scripts.\n\nTick the checkbox to convert non-ASCII apostrophes & quotes. ASCII apostrophes & quotes (the slanted punctuation symbols of Microsoft Word), will not break any code but they will display in a csv document as weird characters.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,

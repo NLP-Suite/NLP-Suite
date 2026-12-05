@@ -483,9 +483,9 @@ def _auto_build_sqlite(*args):
                 "nothing to query.\n\nThis script needs an INPUT DIRECTORY that is ONE of:\n\n"
                 "1. a PC-ACE export folder (the usual case: its tables also get the PC-ACE "
                 "column names); or\n\n"
-                "2. ANY folder of xlsx/csv data files sharing overlapping ID fields — this "
-                "script is NOT limited to PC-ACE data — from which an SQLite database is "
-                "built automatically; or\n\n"
+                "2. any folder of xlsx/csv data files sharing overlapping ID fields, from which an "
+                "SQLite database is built automatically (the script is not limited to PC-ACE "
+                "data); or\n\n"
                 "3. a folder that already contains an SQLite (.sqlite) database.\n\n"
                 "Please, select such an input directory and try again.",
             )

@@ -94,35 +94,35 @@ def assess_language(language):
     #    embeddings / geometry / visualization / data & file tools)
     sections.append(
         (
-            "Always available — language-independent (counting, frequency, topics, maps, viz, data)",
+            "Always available: language-independent (counting, frequency, topics, maps, viz, data)",
             [
-                ("Corpus / document statistics — documents, words, sentences, syllables, lines", True, ""),
+                ("Corpus / document statistics: documents, words, sentences, syllables, lines", True, ""),
                 ("N-grams (word & character) & co-occurrences (+ viewers, n-gram search)", True, ""),
                 ("Word / collocation search, CoNLL-table search", True, ""),
                 ("Word frequency (Zipf), TF-IDF distinctive words", True, ""),
                 ("Vocabulary richness (TTR / Yule’s K), lexical diversity (MTLD / vocd-D)", True, ""),
                 (
-                    "Topic modeling — Gensim LDA, MALLET, BERTopic",
+                    "Topic modeling: Gensim LDA, MALLET, BERTopic",
                     True,
                     "bag-of-words; results improve with language-specific stopwords",
                 ),
-                ("Word embeddings — Word2Vec / Gensim trained on YOUR corpus", True, "learns from the corpus itself"),
+                ("Word embeddings: Word2Vec / Gensim trained on YOUR corpus", True, "learns from the corpus itself"),
                 ("Word clouds", True, ""),
                 ("Document similarity / plagiarism (TF-IDF + cosine); word similarity (Levenshtein)", True, ""),
                 ("Language detection", True, "identifies the language of each document"),
                 (
-                    "GIS — maps (Google Earth / Maps), geographic distances, symbolic space",
+                    "GIS: maps (Google Earth / Maps), geographic distances, symbolic space",
                     True,
                     "mapping is language-independent; extracting place names from text needs NER (below)",
                 ),
                 (
-                    "Charts & network graphs — Excel, Plotly (Sankey / sunburst / treemap / boxplot / …), Gephi",
+                    "Charts & network graphs: Excel, Plotly (Sankey / sunburst / treemap / boxplot / …), Gephi",
                     True,
                     "",
                 ),
                 ("Statistical measures & hypothesis tests (csv)", True, ""),
                 (
-                    "Data & file tools — PC-ACE & SQL databases, file check / clean / convert / split / merge / search",
+                    "Data & file tools: PC-ACE & SQL databases, file check / clean / convert / split / merge / search",
                     True,
                     "",
                 ),
@@ -133,15 +133,15 @@ def assess_language(language):
     # 2. Parsing & annotation (depends on package support for THIS language)
     sections.append(
         (
-            "Parsing & annotation — needs a package that supports %s" % (lang or "your language"),
+            "Parsing & annotation: needs a package that supports %s" % (lang or "your language"),
             [
                 (
-                    "Parsers & annotators — tokenize, lemma, POS tagging",
+                    "Parsers & annotators: tokenize, lemma, POS tagging",
                     any_parser,
                     _pkgs((in_corenlp, "CoreNLP"), (in_stanza, "Stanza"), (in_spacy, "spaCy")),
                 ),
                 (
-                    "POS-based statistics — noun / verb / adjective / pronoun counts",
+                    "POS-based statistics: noun / verb / adjective / pronoun counts",
                     any_parser,
                     _pkgs((in_corenlp, "CoreNLP"), (in_stanza, "Stanza"), (in_spacy, "spaCy")),
                 ),
@@ -151,7 +151,7 @@ def assess_language(language):
                     _pkgs((st_ud, "Stanza"), (in_spacy, "spaCy"), (in_corenlp, "CoreNLP")),
                 ),
                 (
-                    "CoNLL-table analysis — clause / noun / verb / function-word frequencies",
+                    "CoNLL-table analysis: clause / noun / verb / function-word frequencies",
                     can_depparse,
                     "reads the parsed CoNLL table",
                 ),
@@ -181,7 +181,7 @@ def assess_language(language):
     # 3. Stanford CoreNLP-only capabilities (need CoreNLP + a CoreNLP-supported language)
     sections.append(
         (
-            "Stanford CoreNLP-only — needs CoreNLP + Java, and a CoreNLP language",
+            "Stanford CoreNLP-only: needs CoreNLP + Java, and a CoreNLP language",
             [
                 (
                     "Gender annotation (CoreNLP + dictionaries)",
@@ -198,20 +198,20 @@ def assess_language(language):
     #    Spotlight, the spell checker) have multilingual variants, but the Suite ships the English ones.
     sections.append(
         (
-            "English tools (as shipped) — English models / dictionaries / endpoints",
+            "English tools (as shipped): English models / dictionaries / endpoints",
             [
-                ("Semantic analysis & aggregation — WordNet / VerbNet / FrameNet classes", is_english, ""),
+                ("Semantic analysis & aggregation: WordNet / VerbNet / FrameNet classes", is_english, ""),
                 ("Word-sense disambiguation (WSD) & semantic similarity (WordNet)", is_english, ""),
                 ("Semantic Role Labeling (SRL, transformer)", is_english, ""),
                 ("Nominalization analysis", is_english, ""),
                 ("Concreteness / abstractness, iconic language", is_english, ""),
-                ("Style analysis & dictionaries — objectivity/subjectivity, pathos, ANEW, hedonometer", is_english, ""),
+                ("Style analysis & dictionaries: objectivity/subjectivity, pathos, ANEW, hedonometer", is_english, ""),
                 ("Readability (textstat)", is_english, "formulas are English-calibrated"),
                 ("Hedge / uncertainty annotation", is_english, ""),
                 ("Spelling checker", is_english, "English + a few European languages (pyspellchecker)"),
-                ("Gender guesser (who wrote it — man or woman?)", is_english, "name-based; Western names"),
+                ("Gender guesser (who wrote it, a man or a woman?)", is_english, "name-based; Western names"),
                 (
-                    "BERT — word-embedding semantic map, BERT NER, BERT sentiment",
+                    "BERT: word-embedding semantic map, BERT NER, BERT sentiment",
                     is_english,
                     "English models shipped (all-distilroberta); multilingual BERT (102 languages) exists",
                 ),
@@ -242,7 +242,7 @@ def build_report(language, outputDir):
     lang_disp = _html.escape(str(language or "(not set)"))
     parts = [
         "<!DOCTYPE html><html><head><meta charset='utf-8'>",
-        "<title>NLP Suite — tools available for %s</title>" % lang_disp,
+        "<title>NLP Suite: tools available for %s</title>" % lang_disp,
         "<style>",
         "body{font-family:-apple-system,Segoe UI,Roboto,Georgia,serif;max-width:900px;margin:2em auto;"
         "padding:0 1.2em;color:#222;line-height:1.5;}",

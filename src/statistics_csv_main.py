@@ -1075,7 +1075,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     "Mann-Kendall (temporal trend) (Value=numeric series, Group=date/time): test for a significant increasing/decreasing trend over time (+ Sen's slope).\n\n"
     "Change-point detection (temporal) (Value=numeric series, Group=date/time): find a single abrupt shift in the series (Pettitt's test) and the mean before/after.\n\n"
     "Permutation test (two groups) (Value=numeric, Group=2 categories): distribution-free test of the difference in group means by shuffling labels (+ Cohen's d).\n\n"
-    "Bayes factor (two groups) (Value=numeric, Group=2 categories): Bayesian evidence for a difference vs none — BF10>3 moderate, >10 strong evidence FOR a difference; BF10<1/3 evidence for NO difference (+ Cohen's d).\n\n"
+    "Bayes factor (two groups) (Value=numeric, Group=2 categories): Bayesian evidence for a difference vs none. BF10>3 is moderate, >10 strong evidence FOR a difference; BF10<1/3 evidence for NO difference (+ Cohen's d).\n\n"
     "Adjusted Rand index (clustering agreement) (Value=labeling/clustering A, Group=labeling/clustering B): chance-corrected agreement between two clusterings (1=identical, 0=chance, <0=worse than chance; + NMI). The clustering equivalent of kappa.\n\n"
     "Silhouette (cluster cohesion) (Group=cluster labels; all numeric columns used as features): how tight and well-separated the clusters are (-1..1; ~1=strong, ~0=overlapping), with per-cluster means.\n\n"
     "Log-likelihood (corpus comparison): identify words statistically over/under-represented in one corpus vs another (uses Word / Freq / Corpus columns below).\n\n"

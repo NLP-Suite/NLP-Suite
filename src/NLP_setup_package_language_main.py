@@ -672,10 +672,10 @@ def changed_NLP_package(*args):
     if package_var.get() == "Stanford CoreNLP" and not _corenlp_and_java_installed():
         mb.showwarning(
             title="Stanford CoreNLP not installed",
-            message="Stanford CoreNLP requires Java and the CoreNLP engine, which are NOT installed on "
-            "this machine. The NLP Suite does not bundle them — like Google Earth or Gephi, you "
-            "install them once.\n\nInstall Stanford CoreNLP (and Java, if missing) from  Setup ▸ Setup "
-            "external software , then select Stanford CoreNLP here again.\n\nThe package "
+            message="Stanford CoreNLP is not installed on this machine. Like Google Earth or Gephi, it is "
+            "installed once, from  Setup ▸ Setup external software . The downloaded NLP Suite already "
+            "includes Java; if you run it from source, install Java 17 as well.\n\nOnce CoreNLP is "
+            "installed, select Stanford CoreNLP here again.\n\nThe package "
             "has been reset to Stanza, which needs no Java and runs the parser, POS, lemmas, NER "
             "and SVO. (Gender, dialogue/quotes and normalized dates are the only CoreNLP-only "
             "features.)",

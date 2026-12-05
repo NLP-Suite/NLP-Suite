@@ -338,7 +338,7 @@ def plot_character_arcs(df, character, outputDir, base_name, window_size=5):
     fig.suptitle(f"Emotion Arc — {character}   ({base_name})", fontsize=13)
     # fig.text, not fig.supxlabel: the latter needs matplotlib 3.4 and this suite pins older
     # versions in places, where it would be an AttributeError at chart time
-    fig.text(0.5, 0.012, f"{character}'s appearances, in order — {xnote}", ha="center", fontsize=10)
+    fig.text(0.5, 0.012, f"{character}'s appearances, in order ({xnote})", ha="center", fontsize=10)
     fig.text(0.008, 0.5, "Emotion Intensity", va="center", rotation="vertical", fontsize=10)
     fig.tight_layout(rect=(0.02, 0.03, 1, 0.96))
 
@@ -540,7 +540,7 @@ _ARC_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8">
   <b>Reading these numbers</b>
   <p>An emotion score belongs to the <b>sentence the character appears in</b>, not to the character.
      The NRC lexicon scores the whole sentence, so a calm character standing in a frightening room
-     scores fear. This measures the emotional colour of the prose <i>around</i> a character — a real
+     scores fear. This measures the emotional colour of the prose <i>around</i> a character, which is a real
      thing, but not the character's own feeling, and it should not be reported as one.</p>
   <p>Characters in the same book <b>tend to come out looking alike</b>, because the ranking largely
      reflects the book's vocabulary rather than a difference between them. Compare the SHAPE of an
@@ -720,7 +720,7 @@ function subtitle(){
     el.textContent = DATA.base + ' · ' + picked.join(' vs ') + ' · ' + emo + ' · ' +
       (byCorpus
          ? 'lined up in the book, so the same x is the same moment'
-         : 'each arc over its OWN appearances — the same x is NOT the same moment');
+         : 'each arc over its own appearances, so the same x is not the same moment');
     return;
   }
   var c = chart();
@@ -826,7 +826,7 @@ function redraw(){ subtitle(); draw(); }
       // "all eight" across several characters is sixteen-plus lines; refuse and say why
       this.value = emo;
       document.getElementById('sub').textContent =
-        'Comparing characters needs ONE emotion — remove a character to see all eight.';
+        'Comparing characters needs one emotion; remove a character to see all eight.';
       return;
     }
     emo = this.value;
@@ -1052,7 +1052,7 @@ def plot_dominant_emotion_timeline(df, character, outputDir, base_name):
         ax.set_ylim(0, 1)
         ax.set_ylabel("share of emotion words", fontsize=9)
         ax.set_xlabel(
-            f"{character} across the narrative — {n_bins} stretches of about {per_bin} appearances each ({n} in all)",
+            f"{character} across the narrative: {n_bins} stretches of about {per_bin} appearances each ({n} in all)",
             fontsize=10,
         )
 

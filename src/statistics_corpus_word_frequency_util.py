@@ -108,7 +108,7 @@ def compute_word_frequency(
         )
         axes[1].set_xlabel("Log₁₀(Rank)")
         axes[1].set_ylabel("Log₁₀(Frequency)")
-        axes[1].set_title("Zipf's Law — Rank vs. Frequency (log-log)", fontsize=11)
+        axes[1].set_title("Zipf's Law: Rank vs. Frequency (log-log)", fontsize=11)
         axes[1].legend(fontsize=8)
         axes[1].grid(True, alpha=0.3)
 
