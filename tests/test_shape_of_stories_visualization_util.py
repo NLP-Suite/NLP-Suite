@@ -7,12 +7,13 @@ it kept the formula's tail, so each title read 'The Three Little Pigs.txt")'.
 import ast
 import os
 import re
+from typing import Any
 
 _SRC = os.path.join(os.path.dirname(__file__), "..", "src", "shape_of_stories_visualization_util.py")
 
 # the module imports matplotlib and scikit-learn at top; the helper needs only os and re
 _tree = ast.parse(open(_SRC, encoding="utf-8").read())
-_ns = {"os": os, "re": re}
+_ns: dict[str, Any] = {"os": os, "re": re}
 exec(compile(ast.Module([n for n in _tree.body if getattr(n, "name", "") == "document_title"], []), _SRC, "exec"), _ns)
 document_title = _ns["document_title"]
 
