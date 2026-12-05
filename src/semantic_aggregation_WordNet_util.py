@@ -131,6 +131,8 @@ def _by_name(synsets):
 
 
 def _get_all_hyponyms(synset):
+    """(term, synset, count) for every lemma of synset and of all its hyponyms, top down; count is the lemma's own
+    frequency in WordNet's sense-tagged corpus (#1840: each row used to carry the whole synset's total)."""
     result = []
     queue = [synset]
     seen = set()
@@ -139,12 +141,11 @@ def _get_all_hyponyms(synset):
         if s in seen:
             continue
         seen.add(s)
-        # the synset's words: its lemmas, or its words in the corpus language (Open Multilingual WordNet)
-        names = (
-            [lemma.name() for lemma in s.lemmas()] if _lang == wordnet_language_util.ENGLISH else s.lemma_names(_lang)
-        )
-        for name in names:
-            result.append((name.replace("_", " "), s))
+        # the synset's lemmas, in the corpus language when it is not English (Open Multilingual WordNet), each with
+        # its own count (#1840); WordNet counts only English lemmas, so another language's count is 0
+        lemmas = s.lemmas() if _lang == wordnet_language_util.ENGLISH else s.lemmas(lang=_lang)
+        for lemma in lemmas:
+            result.append((lemma.name().replace("_", " "), s, lemma.count()))
         queue.extend(_by_name(s.hyponyms()))
     return result
 
@@ -242,10 +243,9 @@ def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_ver
             continue
         synset = synsets[0]
         hyponyms = _get_all_hyponyms(synset)
-        for term, syn in hyponyms:
+        for term, syn, freq in hyponyms:
             definition = syn.definition()
             examples = "; ".join(syn.examples()) if syn.examples() else ""
-            freq = sum(l.count() for l in syn.lemmas())
             all_terms.append(
                 {
                     "Term": term,
