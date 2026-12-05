@@ -243,27 +243,23 @@ Scanned 28 Nov 2026. What each tool uses, whether it is still current, and what 
 | 1 | Retire the `transformer-srl` / AllenNLP 3.8 env | `SRL_util.py`, `SRL_worker.py`, `setup_SRL.py`, `lib/SRL/` | High: no maintained drop-in (12.5) |
 | 2 | One configurable embedding model: done for BERTopic, semantic similarity and word embeddings (1.6.53, `embedding_model_util`; unset keeps each tool's model). WSI keeps `bert-base-uncased` on purpose (decided 3 Dec): its method (Lucy & Bamman) clusters the last four layers of that model's word pieces; the setting's models are sentence encoders tuned for similarity, which would change what WSI measures | `WSI_util.py` | Done |
 | 3 | GlotLID for language detection | `file_spell_checker_util.py`, `corpus_profiler_util.py:256`, style analysis | Low; adds `fasttext` |
-| 4 | Maverick as a coreference option; fastcoref as default (ties to 4.1) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
-| 7 | A sentiment model not trained on tweets | `BERT_util.sentiment_analysis_BERT(model_path=...)` | Medium |
-| 8 | Open English WordNet via `wn` (already a requirement) | 7 files import `nltk.corpus.wordnet`; SentiWordNet must stay on WordNet 3.0 | Low |
+| 4 | Maverick as a coreference option (licence: Roberto's call, 12.3) | `coreference_neural_util.py`, `coreference_main.py:348` | Medium: licence |
 | 9 | CoreNLP no longer the default parser | `NLP_setup_package_language_main.py`; first give OpenIE, enhanced dependencies and clauses a non-CoreNLP path | High |
 
 ### 12.2 Parsers
 
 - **Stanford CoreNLP** (repo mentions 4.2.0 and 4.6.0): pre-transformer models; still released (4.5.9 / 4.5.10 in 2025), mostly maintenance ([releases](https://github.com/stanfordnlp/CoreNLP/releases)). Keep as an option.
 - **Stanza** (`>=1.12.2`): current and maintained ([release history](https://stanfordnlp.github.io/stanza/release_history.html)). Keep as default.
-- **spaCy `en_core_web_sm`** (18 call sites): lowest-accuracy English model. Route all loads through one `spaCy_util` loader with a sm/trf choice in setup; `en_core_web_trf` is already used in 2 places.
 
 ### 12.3 NER and coreference
 
 - **NER, `djagatiya/ner-roberta-base-ontonotesv5-englishv4`:** adequate RoBERTa-base fine-tune (*judgment*). Add [GLiNER](https://github.com/urchade/GLiNER) for user-named entity types; a fork, [neuml/gliner](https://github.com/neuml/gliner), exists to relax its transformers pin.
-- **Coreference:** CoreNLP (about 2016, pronouns only) and Stanza are the menu's first options; fastcoref ("BERT") also clusters nominal mentions. [Maverick](https://aclanthology.org/2024.acl-long.722) (ACL 2024, `pip install maverick-coref`) reports state of the art on CoNLL-2012 at much lower memory and time; a mirror lists its licence as CC BY-NC 4.0 ([libraries.io](https://libraries.io/pypi/maverick-coref)): confirm on the official repo before shipping. It fits as a second backend in `coreference_neural_util.py` under the same `(corefed_files, errorFound)` contract.
+- **Coreference:** CoreNLP (about 2016, pronouns only) and Stanza are the menu's first options; fastcoref ("BERT") also clusters nominal mentions. [Maverick](https://aclanthology.org/2024.acl-long.722) (ACL 2024, `pip install maverick-coref`) reports state of the art on CoNLL-2012 at much lower memory and time, but its official README licenses it CC BY-NC-SA 4.0 (checked 4 Dec 2026): non-commercial. Roberto's call whether an optional download under that licence is acceptable; if so, a second backend in `coreference_neural_util.py`.
 
 ### 12.4 Sentiment and emotion
 
 - **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, but measured on narrative (4 Dec 2026, `tests/sentiment_model_eval.py`: Alm's annotated fairy tales and SST-5) the English one is the best licensed model: 67% on the fairy tales against 70% for j-hartmann's 3-class RoBERTa-large (no licence, 13 times slower) and 29% for SiEBERT (no neutral class; most story sentences are neutral). Kept as the default; the multilingual one stays for other languages.
 - **Obsolete for accuracy:** CoreNLP sentiment (RNTN, 2013), Stanza sentiment, SentiWordNet 3.0, TextBlob/Pattern. Move to "Legacy".
-- **ANEW** (`lib/sentimentLib/EnglishANEW.csv`, 1999, about 1,000 words): Warriner et al. 2013 (about 14k words) or NRC VAD have the same valence/arousal/dominance columns (*judgment*).
 - **Keep:** VADER, hedonometer (also feeds Shape of Stories), NRC EmoLex.
 
 ### 12.5 SRL, SVO, OpenIE

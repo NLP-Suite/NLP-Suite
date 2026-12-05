@@ -34,6 +34,7 @@ import pandas as pd
 import stanza
 
 import constants_util
+import coref_names_util
 import csv_words_util
 import GUI_IO_util
 import GUI_util
@@ -1732,54 +1733,29 @@ def Stanza_coref(
             continue
 
         # ── Build coreferenced text ──────────────────────────────
-        # Collect pronoun → referent replacements from coref chains
-        # Each chain: list of mentions; the first mention with a non-pronoun
-        # head is the canonical referent.
-        replacements = {}  # token key (sent_idx, word_idx) → replacement string
+        # Each chain's pronouns are replaced by the chain's name (coref_names_util: the name used most often in
+        # it, else its first description), by character position, so the text keeps its paragraphs and spacing
+        replacements = []  # (start char, end char, new words)
 
         if hasattr(doc, "coref") and doc.coref is not None:
             for chain in doc.coref:
-                # Find the canonical (non-pronoun) mention
-                canonical = None
+                spans = []
                 for mention in chain.mentions:
-                    # CorefMention has start_word, end_word, sentence (indices)
                     sent = doc.sentences[mention.sentence]
-                    mention_text = " ".join(w.text for w in sent.words[mention.start_word : mention.end_word])
-                    if mention_text and mention_text.lower() not in _PRONOUNS:
-                        canonical = mention_text
-                        break
+                    words = sent.words[mention.start_word : mention.end_word]
+                    spans.append((mention, sent, words, " ".join(w.text for w in words)))
+                canonical = coref_names_util.canonical_mention([m[3] for m in spans])
                 if canonical is None:
                     continue  # all mentions are pronouns; nothing to resolve
-
-                # Mark each pronoun mention for replacement
-                for mention in chain.mentions:
-                    sent = doc.sentences[mention.sentence]
-                    mention_text = " ".join(w.text for w in sent.words[mention.start_word : mention.end_word])
+                for mention, sent, words, mention_text in spans:
                     if mention_text and mention_text.lower() in _PRONOUNS:
-                        # Record for coref table
-                        sent_idx = mention.sentence
-                        sent_text = sent.text
-                        coref_rows.append([mention_text, canonical, sent_idx + 1, sent_text, docID, doc_path])
+                        coref_rows.append([mention_text, canonical, mention.sentence + 1, sent.text, docID, doc_path])
+                        start, end = words[0].start_char, words[-1].end_char
+                        if start is None or end is None:  # a word inside a multi-word token: use the token's span
+                            start, end = words[0].parent.start_char, words[-1].parent.end_char
+                        replacements.append((start, end, coref_names_util.replacement(mention_text, canonical)))
 
-                        # Collect token-level replacements
-                        for wi in range(mention.start_word, mention.end_word):
-                            replacements[(sent_idx, wi)] = canonical if wi == mention.start_word else ""
-
-        # Reconstruct text with replacements
-        corefed_tokens = []
-        for si, sent in enumerate(doc.sentences):
-            sent_tokens = []
-            for wi, word in enumerate(sent.words):
-                key = (si, wi)
-                if key in replacements:
-                    rep = replacements[key]
-                    if rep:  # first token of replaced mention
-                        sent_tokens.append(rep)
-                    # else: subsequent tokens of multi-word pronoun mention → skip
-                else:
-                    sent_tokens.append(word.text)
-            corefed_tokens.append(" ".join(sent_tokens))
-        corefed_text = " ".join(corefed_tokens)
+        corefed_text = coref_names_util.apply_replacements(text, replacements)
 
         # Save coreferenced txt file
         corefed_filename = os.path.join(outputCorefedDir, tail)

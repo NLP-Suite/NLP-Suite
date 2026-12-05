@@ -53,9 +53,11 @@ class ConfigParser:
         self._cache_doc = None
         if "spacy" in p:
             self.kind = "spacy"
-            import spacy
+            import spacy_model_util
 
-            self._pipe = spacy.load(basic_NLP_util._lang_code(language) + "_core_web_sm")
+            self._pipe = spacy_model_util.load(
+                basic_NLP_util._lang_code(language), spacy_model_util.is_transformer(package)
+            )
         elif "stanford" in p or "corenlp" in p:
             self.kind = "corenlp"
             from stanfordcorenlp import StanfordCoreNLP  # python wrapper for Stanford CoreNLP

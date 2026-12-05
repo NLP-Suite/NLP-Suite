@@ -142,3 +142,34 @@ def test_run(tmp_path):
         csv.writer(f).writerows([HEADER] + _story())
     quotes, speakers = qa.run(str(path), str(tmp_path))
     assert list(csv.reader(open(speakers, encoding="utf-8")))[1] == ["Hawkshaw", "2", "4"]
+
+
+def test_a_speaker_keeps_the_title_before_the_name():
+    # "...," said Mrs. Bennet. ... "...," said Mr. Bennet. : two speakers, not one "Bennet"
+    toks = []
+    for sid, words in enumerate(
+        [
+            [
+                ("“", "O", 0, "punct"),
+                ("Hi", "O", 0, "intj"),
+                ("”", "O", 0, "punct"),
+                ("said", "O", 0, "root"),
+                ("Mrs.", "O", 5, "compound"),
+                ("Bennet", "S-PERSON", 4, "nsubj"),
+            ],
+            [
+                ("“", "O", 0, "punct"),
+                ("No", "O", 0, "intj"),
+                ("”", "O", 0, "punct"),
+                ("said", "O", 0, "root"),
+                ("Mr.", "O", 5, "compound"),
+                ("Bennet", "S-PERSON", 4, "nsubj"),
+            ],
+        ],
+        start=1,
+    ):
+        for i, (form, ner, head, rel) in enumerate(words, start=1):
+            toks.append(qa.Token(form, "say" if form == "said" else form.lower(), "", ner, i, head, rel, sid))
+    qa._spread_names(toks)
+    out = qa.attribute(toks, qa.quotations(toks), {}, qa.character_names_util.family_names(t.name for t in toks))
+    assert [o[1] for o in out] == ["Mrs. Bennet", "Mr. Bennet"]

@@ -587,6 +587,19 @@ def word_embeddings_BERT(
 # (514)" (#1722). Shape of Stories' default method and the sentiment GUI's BERT option both stopped there.
 SENTIMENT_PIPELINE_KWARGS = {"truncation": True, "max_length": 512}
 
+_sentiment_pipelines = {}
+
+
+def sentiment_pipeline(model_path):
+    """The sentiment pipeline for a model, built once per session. It was built for every file, so a 100-file
+    corpus loaded the model 100 times and asked huggingface.co about it each time (until the Hub rate-limited
+    the run with HTTP 429)."""
+    if model_path not in _sentiment_pipelines:
+        _sentiment_pipelines[model_path] = pipeline(
+            "sentiment-analysis", model=model_path, tokenizer=model_path, **SENTIMENT_PIPELINE_KWARGS
+        )
+    return _sentiment_pipelines[model_path]
+
 
 # Performs sentiment analysis using roBERTa model
 def sentiment_analysis_BERT(inputFilename, outputDir, outputFilename, mode, Document_ID, Document, model_path):
@@ -595,7 +608,7 @@ def sentiment_analysis_BERT(inputFilename, outputDir, outputFilename, mode, Docu
     # sentiment_task = pipeline("sentiment-analysis",
     #  model=model_path, tokenizer=model_path, max_length=512, truncation=True)
 
-    sentiment_task = pipeline("sentiment-analysis", model=model_path, tokenizer=model_path, **SENTIMENT_PIPELINE_KWARGS)
+    sentiment_task = sentiment_pipeline(model_path)
 
     with open(inputFilename, encoding="utf-8", errors="ignore") as myfile:
         fulltext = myfile.read()

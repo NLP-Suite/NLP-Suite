@@ -166,8 +166,12 @@ def read_NLP_package_language_config():
 
 
 def default_coref_package(language):
-    """The coreference package a GUI preselects: Stanza (no Java) except for Chinese, which only
-    Stanford CoreNLP resolves. For languages no package covers, the GUI's RUN says so."""
+    """The coreference package a GUI preselects: BERT (fastcoref) for English, Stanford CoreNLP for Chinese, which
+    only it resolves, otherwise Stanza (no Java). On 100 English documents fastcoref took 28 s and Stanza, whose
+    model is an XLM-RoBERTa large, 13 to 34 minutes (tool sweep, 4 Dec 2026). For languages no package covers,
+    the GUI's RUN says so."""
+    if language == "English":
+        return "BERT"
     return "Stanford CoreNLP" if language == "Chinese" else "Stanza"
 
 

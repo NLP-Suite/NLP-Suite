@@ -109,3 +109,48 @@ def test_run_writes_three_tables(tmp_path):
     assert next(csv.reader(open(pairs, encoding="utf-8"))) == cn.PAIRS_HEADER
     assert list(csv.reader(open(chars, encoding="utf-8")))[1][:3] == ["Harry Potter", "3", "1"]
     assert list(csv.reader(open(edges, encoding="utf-8")))[1] == ["Harry Potter", "", "Ron", "1", "1", "a.txt"]
+
+
+def _stanza_rows(sentences):
+    """Stanza tags a name without its title: "Mrs." is O and "Bennet" S-PERSON."""
+    rows = []
+    for sid, toks in enumerate(sentences, start=1):
+        for i, (form, ner) in enumerate(toks, start=1):
+            rows.append([str(i), form, ner, "", str(sid), "1", "a.txt"])
+    # the Multi-Word Expression column: the whole name on its first word
+    for i, name in enumerate(cn.ner_spans_util.entity_spans([r[1] for r in rows], [r[2] for r in rows])):
+        rows[i][3] = name
+    return rows
+
+
+def test_a_family_name_keeps_its_people_apart():
+    # Pride and Prejudice: Mrs. Bennet, Mr. Bennet and Elizabeth Bennet are three characters, and Mr. Bingley is
+    # not Miss Bingley; the title before the name is kept, and a surname used with two titles is a family's
+    rows = _stanza_rows(
+        [
+            [("Mrs.", "O"), ("Bennet", "S-PERSON"), ("spoke", "O"), (".", "O")],
+            [("Elizabeth", "B-PERSON"), ("Bennet", "E-PERSON"), ("sat", "O"), (".", "O")],
+            [("Mr.", "O"), ("Bennet", "S-PERSON"), ("read", "O"), (".", "O")],
+            [("Mr.", "O"), ("Bingley", "S-PERSON"), ("and", "O"), ("Miss", "O"), ("Bingley", "S-PERSON")],
+            [("Elizabeth", "S-PERSON"), ("and", "O"), ("Sir", "O"), ("William", "S-PERSON"), ("left", "O")],
+        ]
+    )
+    named, variants = cn.characters(cn.mentions(HEADER, rows))
+    assert [m[4] for m in named] == [
+        "Mrs. Bennet",
+        "Elizabeth Bennet",
+        "Mr. Bennet",
+        "Mr. Bingley",
+        "Miss Bingley",
+        "Elizabeth Bennet",
+        "Sir William",
+    ]
+
+
+def test_one_title_still_folds_into_the_full_name():
+    # only "Mr. Potter" is used: he is Harry Potter, as before
+    rows = _stanza_rows(
+        [[("Harry", "B-PERSON"), ("Potter", "E-PERSON"), ("ran", "O")], [("Mr.", "O"), ("Potter", "S-PERSON")]]
+    )
+    named, _ = cn.characters(cn.mentions(HEADER, rows))
+    assert [m[4] for m in named] == ["Harry Potter", "Harry Potter"]

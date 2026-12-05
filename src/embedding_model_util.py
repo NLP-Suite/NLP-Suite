@@ -1,7 +1,8 @@
-"""The sentence-embedding model setting, shared by BERTopic, semantic similarity and BERT word embeddings.
+"""The sentence-embedding model setting, shared by BERTopic, semantic similarity, BERT word embeddings and the text
+classifier's Meaning (sentence embeddings) features.
 
 Unset (the default), each tool uses the model it always used, so its output does not change. Set in the Parser &
-language setup ("Embedding model"), all three use the chosen model: one of CHOICES, or any Hugging Face
+language setup ("Embedding model"), all four use the chosen model: one of CHOICES, or any Hugging Face
 sentence-transformers model ID typed in. Stored in config/NLP_embedding_model_config.csv (one header line, one
 value line); a missing or blank file means unset.
 
@@ -22,6 +23,7 @@ TOOL_DEFAULTS = {
     "BERTopic": "sentence-transformers/all-MiniLM-L6-v2",
     "semantic similarity": "sentence-transformers/all-MiniLM-L6-v2",
     "word embeddings": "sentence-transformers/all-distilroberta-v1",
+    "text classifier": "sentence-transformers/all-MiniLM-L6-v2",
 }
 
 DEFAULT_LABEL = "Each tool's own model (as before)"

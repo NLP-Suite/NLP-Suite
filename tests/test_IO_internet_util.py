@@ -708,3 +708,26 @@ def test_stanza_resources_dir_without_stanza_matches_stanza(monkeypatch):
     if out.endswith("SKIP"):
         pytest.skip("stanza not installed")
     assert out.endswith("True")
+
+
+def test_stanza_download_only_as_a_fallback():
+    """stanza.download() fetches resources.json from GitHub on every call. Before a pipeline it is not needed
+    (IO_internet_util.stanza_pipeline downloads only what is missing), and offline it fails: only call it in
+    an except handler, after the pipeline could not be built (DB_PCACE's lemmatizer called it every run)."""
+    import ast
+    import os
+
+    _SRC = os.path.join(os.path.dirname(__file__), "..", "src")
+    bad = []
+    for f in sorted(os.listdir(_SRC)):
+        if not f.endswith(".py") or f in ("IO_internet_util.py", "NLP_setup_package_language_main.py"):
+            continue
+        tree = ast.parse(open(os.path.join(_SRC, f), encoding="utf-8").read())
+        handled = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ExceptHandler):
+                handled |= {id(n) for n in ast.walk(node)}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "stanza.download" and id(node) not in handled:
+                bad.append(f"{f}:{node.lineno}")
+    assert not bad, bad

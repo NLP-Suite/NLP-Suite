@@ -84,3 +84,51 @@ def test_classifier_learns_two_topics(tmp_path):
     if "No module named" in done.stderr and "sklearn" in done.stderr:
         pytest.skip("scikit-learn is not installed")
     assert done.returncode == 0, done.stderr[-2000:]
+
+
+def test_long_documents_are_embedded_in_windows():
+    """Sentence-embedding models read a few hundred word pieces (all-MiniLM-L6-v2: 256) and drop the rest, so a
+    document is embedded in windows of WINDOW_WORDS words and the windows' vectors averaged."""
+    text = " ".join(f"w{i}" for i in range(2 * tc.WINDOW_WORDS + 5))
+    windows = tc.word_windows(text)
+    assert [len(w.split()) for w in windows] == [tc.WINDOW_WORDS, tc.WINDOW_WORDS, 5]
+    assert " ".join(windows) == text
+    assert tc.word_windows("") == [""]
+
+
+_EMBEDDING_CHECK = """
+import csv, sys
+sys.path.insert(0, sys.argv[1])
+import text_classifier_util as tc
+SPORT, FOOD = {"match", "goal", "team", "scored", "cup", "win", "penalty", "club", "goalkeeper", "striker"}, \\
+    {"garlic", "bread", "soup", "sauce", "eggs", "vegetables", "onions", "oil", "butter", "basil"}
+seen = []
+def encode(windows):  # stands in for the model: how many sport and food words each window has
+    seen.append(len(windows))
+    return [[sum(w.lower() in SPORT for w in t.split()), sum(w.lower() in FOOD for w in t.split()), 1.0] for t in windows]
+docs = [(t, t, label) for t, label in csv.reader(open(sys.argv[2], encoding="utf-8"))]
+result = tc.classify(docs, features=tc.EMBEDDINGS, encode=encode)
+assert seen == [len(docs)], seen  # one call, every document
+assert [label for _, label, _ in result["predictions"]] == ["sport", "food"], result["predictions"]
+assert sum(1 for t, p in zip(result["y"], result["cv"]) if t == p) >= 10, result["cv"]
+assert result["top_words"] == {}
+paths = tc.write(result, docs, sys.argv[3])
+assert [p.rsplit("_", 1)[-1] for p in paths] == ["predictions.csv", "report.csv", "matrix.csv"], paths
+"""
+
+
+def test_classifier_on_embeddings(tmp_path):
+    import subprocess
+
+    rows = [[s, "sport"] for s in SPORT] + [[s, "food"] for s in FOOD]
+    rows += [["The goalkeeper saved a penalty in the match", ""], ["Chop the garlic and fry it in oil", ""]]
+    data = tmp_path / "docs.csv"
+    with open(data, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    done = subprocess.run(
+        [sys.executable, "-c", _EMBEDDING_CHECK, src, str(data), str(tmp_path)], capture_output=True, text=True
+    )
+    if "No module named" in done.stderr and "sklearn" in done.stderr:
+        pytest.skip("scikit-learn is not installed")
+    assert done.returncode == 0, done.stderr[-2000:]

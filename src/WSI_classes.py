@@ -1,7 +1,6 @@
 from collections import defaultdict
 import os
 import random
-from tkinter import messagebox as mb
 
 import numpy as np
 from sklearn.cluster import KMeans
@@ -57,6 +56,15 @@ def candidate_ks(k_range, n_samples):
 def best_k(scores):
     """The k with the highest silhouette score, from a {k: score} dict; the smaller k on ties."""
     return max(sorted(scores), key=lambda k: scores[k])
+
+
+class TooFewOccurrences(ValueError):
+    """A keyword with fewer occurrences than the smallest number of sense clusters; WSI_util.get_centroids
+    skips it and names it in one warning."""
+
+    def __init__(self, word, occurrences, needed):
+        super().__init__(f'Too few occurrences of "{word}" for word sense induction.')
+        self.word, self.occurrences, self.needed = word, occurrences, needed
 
 
 class Clusterer:
@@ -202,11 +210,7 @@ class Clusterer:
 
         ks = candidate_ks(k_range if a_s is None else a_s, len(data))
         if not ks:
-            mb.showerror(
-                title=":-(",
-                message=f'The frequency of "{w}" ({len(data)}) in your dataset is too low for the number of sense clusters to be produced (at least {max(2, (k_range if a_s is None else a_s)[0])}).\n\nPlease try to either lower the range of sense clusters to be produced or choose more frequent words to analyse and try again.\n\nAlso consider the possibility that your dataset is too small to use word sense induction on.',
-            )
-            raise ValueError(f'Too few occurrences of "{w}" for word sense induction.')
+            raise TooFewOccurrences(w, len(data), max(2, (k_range if a_s is None else a_s)[0]))
         centroids = {}
         scores = {}
         for k in ks:

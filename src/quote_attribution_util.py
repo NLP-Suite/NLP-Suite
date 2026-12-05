@@ -96,14 +96,20 @@ def documents(header, rows):
 
 def _spread_names(toks):
     """Every token of a PERSON entity carries the entity's full name (the table puts it on the first token only)."""
-    current = ""
+    current, previous = "", None
     for t in toks:
         if not _is_person(t.ner):
-            current = ""
+            current, previous = "", t
             continue
         if t.name and t.name.lower() != "nan":
             current = t.name
-        t.name = current or t.form
+        elif not current:
+            current = str(t.form)
+        if previous is not None and not _is_person(previous.ner):
+            # the entity starts here: "Mrs." before it is part of who it is (Stanza leaves the title out)
+            current = character_names_util.with_title(previous.form, current)
+        t.name = current
+        previous = t
 
 
 def quotations(toks):
@@ -143,7 +149,7 @@ def _subject_of(verb, sentence):
     return None
 
 
-def attribute(toks, spans, canonical):
+def attribute(toks, spans, canonical, families=frozenset()):
     """[(quote text, speaker, method, speech verb, sentence ID)] for each quoted span."""
     by_sentence = defaultdict(list)
     for t in toks:
@@ -164,11 +170,11 @@ def attribute(toks, spans, canonical):
                 verb_form, verb_index = str(verb.form), toks.index(verb)
                 if subject.name:
                     speaker, method = (
-                        character_names_util._normalize_character_name(subject.name, canonical),
+                        character_names_util._normalize_character_name(subject.name, canonical, families),
                         "speech verb",
                     )
                 elif subject.lemma in PRONOUNS or str(subject.form).lower() in PRONOUNS:
-                    speaker, method = _last_subject_before(toks, a, by_sentence, canonical), "pronoun"
+                    speaker, method = _last_subject_before(toks, a, by_sentence, canonical, families), "pronoun"
                 else:
                     speaker, method = _noun_phrase(subject, by_sentence[sid]), "speech verb"
                 break
@@ -192,14 +198,14 @@ def attribute(toks, spans, canonical):
     return out
 
 
-def _last_subject_before(toks, index, by_sentence, canonical):
+def _last_subject_before(toks, index, by_sentence, canonical, families=frozenset()):
     """The last subject of the narration before the quotation that is a name or a noun ("The youth had sprung to
     his feet. "You dont?" he said." -> the youth): the character the story was last about."""
     for t in reversed(toks[:index]):
         if t.quoted or not t.deprel.startswith("nsubj"):
             continue
         if t.name:
-            return character_names_util._normalize_character_name(t.name, canonical)
+            return character_names_util._normalize_character_name(t.name, canonical, families)
         if t.lemma not in PRONOUNS and str(t.form).lower() not in PRONOUNS and t.lemma not in ("who", "that", "which"):
             return _noun_phrase(t, by_sentence[t.sid])
     return ""
@@ -219,8 +225,10 @@ def run(conll_csv, output_dir, base="NLP_quote_attribution"):
         rows = [r for r in reader if len(r) == len(header)]
     canonical = {}
     quote_rows = []
-    for doc, (document, toks) in sorted(documents(header, rows).items()):
-        for quote, speaker, method, verb, sid in attribute(toks, quotations(toks), canonical):
+    docs = documents(header, rows)
+    families = character_names_util.family_names(t.name for _, toks in docs.values() for t in toks if t.name)
+    for doc, (document, toks) in sorted(docs.items()):
+        for quote, speaker, method, verb, sid in attribute(toks, quotations(toks), canonical, families):
             quote_rows.append([quote, speaker, method, verb, sid, doc, document])
     counts, words = Counter(), Counter()
     for q in quote_rows:

@@ -31,6 +31,7 @@ import IO_csv_util
 import IO_files_util
 import reminders_util
 import run_script_util
+import spacy_model_util
 import SVO_compare_util
 
 
@@ -483,7 +484,7 @@ def run(package=None):
 
     # spaCY _____________________________________________________
 
-    if package_var == "spaCy" and inputFilename[-4:] != ".csv":
+    if spacy_model_util.is_spacy(package_var) and inputFilename[-4:] != ".csv":
         document_length_var = 1
         limit_sentence_length_var = 1000
         annotator = "SVO"

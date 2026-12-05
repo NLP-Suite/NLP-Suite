@@ -64,6 +64,8 @@ if not os.path.isfile(database):
     sys.exit()
 
 parsed_data = json.load(open(database))
+# word -> happiness score; each word was compared with every record (the words are unique and lowercase)
+happs_by_word = {record["word"]: record["happs"] for record in parsed_data["objects"]}
 
 
 # performs sentiment analysis on inputFile using the hedonometer database, outputting results to a new CSV file in outputDir
@@ -94,8 +96,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
     from Stanza_functions_util import (
         lemmatize_stanza_word_cached,
         sentence_split_stanza_text,
+        tokenize_stanza_sentences,
         stanzaPipeLine,
-        tokenize_stanza_text,
     )
 
     # otherwise, split into sentences
@@ -105,7 +107,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
     i = 1  # to store sentence index
     # check each word in sentence for sentiment and write to outputFilename
     # analyze each sentence for sentiment
-    for s in sentences:
+    # every sentence tokenized in one Stanza call, not one call per sentence
+    for s, words in zip(sentences, tokenize_stanza_sentences(s.lower() for s in sentences)):
         # print("S" + str(i) +": " + s)
         found_words = []
         total_words = 0
@@ -113,7 +116,6 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
 
         # search for each valid word's sentiment in hedonometer database
         # words = word_tokenize(s.lower())
-        words = tokenize_stanza_text(stanzaPipeLine(s.lower()))
         filtered_words = [word for word in words if word.isalpha()]  # strip out words with punctuation
         for index, w in enumerate(filtered_words):
             # don't process stops
@@ -138,10 +140,10 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
             total_words += 1
 
             # search for lemmatized word in database
-            for record in parsed_data["objects"]:
-                if record["word"] == lemma.casefold():
-                    v_list.append(record["happs"])
-                    found_words.append(lemma)
+            happs = happs_by_word.get(lemma.casefold())
+            if happs is not None:
+                v_list.append(happs)
+                found_words.append(lemma)
 
         if len(found_words) == 0:  # no words found for this sentence
             writer.writerow(

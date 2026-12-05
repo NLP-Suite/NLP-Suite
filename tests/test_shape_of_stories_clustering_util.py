@@ -239,3 +239,30 @@ def test_svd_modes_get_the_same_sign_on_every_machine():
         assert np.allclose(U1[:, :4] @ np.diag(s) @ VT1, a)  # still the same matrix
     finally:
         _real_pandas.swap_out(saved)
+
+
+def test_best_k_candidates_stop_at_the_arc_length():
+    """Best k fitted NMF for k = 2..149 on arcs of 10 points: a 10-row matrix has no more than 10 independent
+    shapes, so 139 of the 148 k values, 50 fits each, only added time (203 of 229 s on 100 documents, tool sweep
+    4 Dec 2026). k now stops at the arc length and at the smallest sample of documents."""
+    stubs = dict(_LOCAL_STUBS)
+    for m in (
+        "matplotlib",
+        "matplotlib.pyplot",
+        "scipy",
+        "scipy.cluster",
+        "scipy.cluster.hierarchy",
+        "scipy.linalg",
+        "sklearn",
+        "sklearn.cluster",
+        "sklearn.decomposition",
+        "tqdm",
+    ):
+        if m not in sys.modules:
+            stubs[m] = MagicMock()
+    with patch.dict(sys.modules, stubs):
+        mod = _load("_sos_clustering_k")
+    assert list(mod.best_k_candidates(10, [80, 79, 83])) == list(range(2, 11))
+    assert list(mod.best_k_candidates(10, [4, 5])) == [2, 3, 4]
+    assert list(mod.best_k_candidates(500, [400])) == list(range(2, 150))  # the old ceiling stays
+    assert list(mod.best_k_candidates(10, [1])) == []

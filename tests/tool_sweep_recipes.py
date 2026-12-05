@@ -994,6 +994,16 @@ add(
         input="stories",
         set={"labels_csv_var": "{lib}/sampleData/classifier_labels_sample.csv", "template_var": 0},
     ),
+    R(
+        "text_classifier_embeddings",
+        "text_classifier_main",
+        input="stories",
+        set={
+            "labels_csv_var": "{lib}/sampleData/classifier_labels_sample.csv",
+            "template_var": 0,
+            "features_var": "Meaning (sentence embeddings): better with few labels",
+        },
+    ),
     R("text_classifier_template", "text_classifier_main", input="stories", set={"template_var": 1}),
 )
 

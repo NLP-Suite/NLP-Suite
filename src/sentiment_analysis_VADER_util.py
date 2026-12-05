@@ -139,8 +139,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
     from Stanza_functions_util import (
         lemmatize_stanza_word_cached,
         sentence_split_stanza_text,
+        tokenize_stanza_sentences,
         stanzaPipeLine,
-        tokenize_stanza_text,
     )
 
     # sentences = tokenize.sent_tokenize(fulltext)  # split text into sentences
@@ -151,7 +151,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
     # check each word in sentence for sentiment and write to outputFilename
     # check each word in sentence for sentiment and write to outputFilename
     # analyze each sentence s for sentiment
-    for s in sentences:
+    # every sentence tokenized in one Stanza call, not one call per sentence
+    for s, words in zip(sentences, tokenize_stanza_sentences(s.lower() for s in sentences)):
         ss = sid.polarity_scores(s)  # get sentiment scores
         # determine sentiment label:
         # "compound" score, ranging from -1 (most neg) to 1 (most pos)
@@ -191,7 +192,6 @@ def analyzefile(inputFilename, outputDir, outputFilename, mode, Document_ID, Doc
 
         # search for each valid word's sentiment in VADER database
         # words = word_tokenize(s.lower())
-        words = tokenize_stanza_text(stanzaPipeLine(s.lower()))
         filtered_words = [word for word in words if word.isalpha()]  # strip out words with punctuation
         for index, w in enumerate(filtered_words):
             # don't process stops

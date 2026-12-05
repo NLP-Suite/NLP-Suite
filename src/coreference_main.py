@@ -360,20 +360,27 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_coordinate,
-    "Select the NLP package for coreference resolution.\n\nStanford CoreNLP: requires Java and CoreNLP installed; supports English and Chinese.\nStanza: pure Python, no Java needed; currently supports English only.\nBERT (fastcoref): English only; the first run downloads its model (about 500 MB).",
+    "Select the NLP package for coreference resolution.\n\nStanford CoreNLP: requires Java and CoreNLP installed; supports English and Chinese.\nStanza: pure Python, no Java needed; a large model, accurate but slow (minutes per document on a laptop).\nBERT (fastcoref, the default for English): English only, and much faster than Stanza; the first run downloads its model (about 500 MB).",
 )
+
+
+def _fastcoref_downloaded():
+    import fastcoref_vendored
+
+    model = "models--" + fastcoref_vendored.MODEL_ID.replace("/", "--")
+    return os.path.isdir(os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub", model))
 
 
 def activate_options(*args):
     selected = CoRef_var.get()
-    if selected == "BERT":
+    # only while its model still has to be downloaded: BERT is the English default, so this also runs on Reset
+    if selected == "BERT" and not _fastcoref_downloaded():
         mb.showwarning(
             title="BERT coreference (fastcoref)",
             message="BERT coreference uses the 'fastcoref' neural model (English only).\n\n"
             "fastcoref is part of the NLP Suite; the first run "
             "downloads its model (~500 MB) and needs an internet connection.\n\n"
-            "Unlike CoreNLP/Stanza (pronominal only), it also clusters nominal mentions, "
-            "but the NLP Suite replaces only pronouns with their referent.",
+            "The NLP Suite replaces only pronouns with their referent.",
         )
 
 

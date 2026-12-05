@@ -17,6 +17,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import coref_names_util
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -109,19 +110,7 @@ def _make_output_dir(inputFilename, inputDir, outputDir, engine):
 
 def _apply_char_replacements(text, replacements):
     """Rebuild `text` applying a list of (start_char, end_char, replacement_string), non-overlapping."""
-    if not replacements:
-        return text
-    replacements = sorted(replacements, key=lambda r: r[0])
-    out = []
-    cursor = 0
-    for start, end, rep in replacements:
-        if start < cursor:  # overlapping span; skip to stay safe
-            continue
-        out.append(text[cursor:start])
-        out.append(rep)
-        cursor = end
-    out.append(text[cursor:])
-    return "".join(out)
+    return coref_names_util.apply_replacements(text, replacements)
 
 
 def _write_outputs(engine, coref_rows, per_file_corefed, outputCorefedDir):
@@ -228,13 +217,8 @@ def fastcoref_coref(
         replacements = []  # (start, end, replacement)
 
         for cluster in clusters:
-            # canonical referent = first non-pronoun mention in the cluster
-            canonical = None
-            for s, e in cluster:
-                mention_text = text[s:e].strip()
-                if mention_text and not _is_pronoun(mention_text):
-                    canonical = mention_text
-                    break
+            # the cluster's name: the one used most often in it, else its first description (coref_names_util)
+            canonical = coref_names_util.canonical_mention([text[s:e] for s, e in cluster])
             if canonical is None:
                 continue
             for s, e in cluster:
@@ -242,7 +226,7 @@ def fastcoref_coref(
                 if _is_pronoun(mention_text):
                     sent_idx, sent_text = _locate_sentence(s, sent_spans, text)
                     coref_rows.append([mention_text.strip(), canonical, sent_idx, sent_text, docID, doc_path])
-                    replacements.append((s, e, canonical))
+                    replacements.append((s, e, coref_names_util.replacement(mention_text, canonical)))
 
         corefed_text = _apply_char_replacements(text, replacements)
         per_file_corefed.append((tail, corefed_text))

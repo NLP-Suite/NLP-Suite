@@ -4,6 +4,24 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (1.6.56): speed and models
+
+- Character network and quote attribution: the title before a name is kept ("Mrs. Bennet", which Stanza tags as "Bennet"), and a surname used with two titles is a family's, so Mrs. Bennet, Mr. Bennet and Elizabeth Bennet are three characters and Miss Bingley is not Mr. Bingley. Checked on a hand-coded chapter of Pride and Prejudice: every character's name count now matches the hand count (Mrs. and Mr. Bennet had none, folded into Elizabeth), and speakers found went from 3 to 7 of 19.
+- Coreference (Stanza and BERT/fastcoref): a pronoun is replaced by the name used most often in its chain, not by the chain's first description ("her husband" had replaced 87 pronouns in that chapter); possessives keep the possessive ("his" -> "Mr. Bingley's"). Pronouns given the right character: Stanza 17% -> 66%, fastcoref 58% -> 69%. Stanza's coreferenced text keeps its paragraphs and spacing.
+- Text classifier: a Features menu adds sentence embeddings beside TF-IDF words. Embeddings need far fewer labeled documents (on four newsgroup topics with 5 labeled documents each, F1 0.94 against 0.65) but have no top-words table, so TF-IDF stays the default. The model is the Parser & language setup's Embedding model, else all-MiniLM-L6-v2; long documents are embedded in 150-word windows.
+- The corpus profiler annotates each document with Stanza once instead of five times (once per section): annotated documents are kept, up to about 300,000 words, and reused.
+- GIS geocoding with Nominatim waits only for what is left of the one second its usage policy requires between requests, instead of a full second after each one.
+- Sentiment (hedonometer, ANEW, VADER): sentences are tokenized in one Stanza call instead of one call per sentence, and hedonometer looks each word up instead of scanning its whole word list. The results are unchanged.
+- Shape of Stories' best-k estimate tries up to as many clusters as each story arc has points (10 by default), not 149: a 10-point arc has no more than 10 shapes to find. On 100 stories it takes 3 seconds instead of 3 minutes, with the same results for the numbers it still tries.
+- Word sense induction skips a keyword too rare to cluster and goes on with the others, naming the skipped ones in one message; one rare keyword used to stop the run with an error.
+- Coreference preselects BERT (fastcoref) for English: on 100 documents it took 28 seconds where Stanza took 13 to 34 minutes. Stanza stays in the menu.
+- Four word lists had lost every word containing "extend", renamed "append" by an old find-and-replace: VADER (extend, extends), the hedonometer (extend, extended, extending, extends), the concreteness ratings (11 words, and "infinity" read "Inf"); and one sample review. Each restored row was checked against the list's published source.
+- ANEW sentiment cites the ratings it uses: Warriner, Kuperman and Brysbaert (2013), 13,915 English lemmas, not Bradley and Lang's ANEW (about 1,000 words), which the GUI and TIPS named. The word "extend" was missing from the list (it read "append").
+- PC-ACE's lemmatizer no longer downloads Stanza files on every run; it works offline once the model is there.
+- BERT sentiment (also behind Shape of Stories) loads its model once per run, not once per file. On 100 files it loaded the model 100 times and asked huggingface.co about it each time, until Hugging Face refused (HTTP 429) and the run sat waiting minutes.
+- spaCy works in every language it offers: German, Spanish, French and the others asked for models that do not exist (de_core_web_sm instead of de_core_news_sm), so their download failed.
+- "spaCy (transformer)" in the Parser & language setup works: the parser and SVO ran nothing with it, and every tool loaded the small model. It now uses spaCy's transformer model (en_core_web_trf; also Catalan, Chinese, Danish, Japanese, Slovenian and Ukrainian, the small model elsewhere), downloaded the first time.
+
 ## Unreleased (1.6.55): the look of every window
 
 - The release label says what it means, on one line under the logo: "1.6.55 (up to date)", or "1.6.55 (1.6.56 available)" in red when there is an update, in place of "Release 1.6.55/1.6.56"; "(checking…)" while GitHub is asked, "(offline)" without internet.

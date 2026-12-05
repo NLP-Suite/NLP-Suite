@@ -3809,8 +3809,6 @@ def lemmatize_simplex_values(inputDir, outputDir, simplex_name="", language="en"
     str or None
         Path to the review CSV, or None if nothing to lemmatize.
     """
-    import stanza
-
     global data_simplex_values_ALL_lib
     if data_simplex_values_ALL_lib is None or data_simplex_values_ALL_lib.empty:
         print("  WARNING: data_simplex_values_ALL_lib not available for lemmatization.")
@@ -3830,11 +3828,8 @@ def lemmatize_simplex_values(inputDir, outputDir, simplex_name="", language="en"
     if text_data.empty:
         return None
 
-    # Initialize Stanza pipeline with lemma + POS processors
-    try:
-        stanza.download(language, processors="tokenize,pos,lemma", verbose=False)
-    except Exception:
-        pass
+    # Stanza pipeline with lemma + POS processors; it downloads only the models that are missing (it used to
+    # call stanza.download first on every run, which needs the internet and hid its failure)
     nlp = IO_internet_util.stanza_pipeline(lang=language, processors="tokenize,mwt,pos,lemma", verbose=False)
 
     results = []

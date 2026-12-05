@@ -74,6 +74,8 @@ def mentions(header, rows):
         for position, (row, name) in enumerate(zip(doc_rows, names, strict=True)):
             name = str(name).strip()
             if name and name.lower() != "nan" and _is_person(row[ner]):
+                if position > 0 and not _is_person(doc_rows[position - 1][ner]):
+                    name = character_names_util.with_title(doc_rows[position - 1][form], name)
                 document = row[doc_name] if doc_name is not None else ""
                 found.append((doc, document, _int(row[sid]), position, name))
     return found
@@ -83,13 +85,14 @@ def characters(found):
     """The mentions with each name folded into its character: [(doc, document, sentence, position, character)]
     and {character: Counter of the name variants}. Fullest names are registered first, as in the emotion arcs."""
     canonical = {}
+    families = character_names_util.family_names(m[4] for m in found)
     ordered = sorted({m[4] for m in found}, key=lambda p: (-len(character_names_util._name_tokens(p)), -len(p), p))
     for name in ordered:
-        character_names_util._normalize_character_name(name, canonical)
+        character_names_util._normalize_character_name(name, canonical, families)
     variants = defaultdict(Counter)
     out = []
     for doc, document, sid, pos, name in found:
-        who = character_names_util._normalize_character_name(name, canonical)
+        who = character_names_util._normalize_character_name(name, canonical, families)
         variants[who][name] += 1
         out.append((doc, document, sid, pos, who))
     return out, variants

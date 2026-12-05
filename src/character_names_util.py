@@ -6,6 +6,7 @@ apart. Used by the character emotion arcs (character_emotion_arcs_util) and the 
 tests/test_character_network_util.py.
 """
 
+from collections import defaultdict
 import re
 
 
@@ -48,13 +49,62 @@ _TITLES = {
 }
 
 
+# The titles a person is named with ("Mrs. Bennet"), as they are written before the name.
+_PERSON_TITLES = {
+    "mr": "Mr.",
+    "mrs": "Mrs.",
+    "ms": "Ms.",
+    "miss": "Miss",
+    "dr": "Dr.",
+    "doctor": "Doctor",
+    "professor": "Professor",
+    "sir": "Sir",
+    "lady": "Lady",
+    "lord": "Lord",
+    "madam": "Madam",
+    "madame": "Madame",
+}
+
+
+def _title(word):
+    """ "Mrs." -> "mrs"; None when the word is not a person's title."""
+    word = str(word).strip().rstrip(".").lower()
+    return word if word in _PERSON_TITLES else None
+
+
+def name_title(name):
+    """The title a name starts with ("Mrs. Bennet" -> "mrs"), or None."""
+    words = str(name).split()
+    return _title(words[0]) if len(words) > 1 else None
+
+
+def with_title(previous_word, name):
+    """The name with the title written just before it: Stanza tags "Bennet" in "Mrs. Bennet" and leaves "Mrs."
+    out, and the title is what tells Mrs. Bennet from Mr. Bennet."""
+    title = _title(previous_word)
+    if title is None or name_title(name) is not None:
+        return name
+    return _PERSON_TITLES[title] + " " + name
+
+
+def family_names(names):
+    """The surnames used with two or more different titles ("Mr. Bennet", "Mrs. Bennet", "Miss Bingley" beside
+    "Mr. Bingley"): the name of a family, not of one person. Their titled forms stay separate characters."""
+    titles = defaultdict(set)
+    for name in names:
+        words = re.sub(r"[^\w\s]", " ", _strip_possessive(str(name))).split()
+        if len(words) >= 2 and _title(words[0]) is not None:
+            titles[words[-1].lower()].add(_title(words[0]))
+    return frozenset(surname for surname, used in titles.items() if len(used) >= 2)
+
+
 def _name_tokens(name):
     """The words of a name that identify a person: no titles, no punctuation."""
     cleaned = re.sub(r"[^\w\s]", " ", name.lower())
     return {w for w in cleaned.split() if w and w not in _TITLES}
 
 
-def _normalize_character_name(name, canonical_map):
+def _normalize_character_name(name, canonical_map, families=frozenset()):
     """Fold a name into the one already seen for that person.
 
     Matching is on WORDS, and only when one name's words are all contained in
@@ -66,6 +116,10 @@ def _normalize_character_name(name, canonical_map):
     A name that could belong to two different people already seen is left alone.
     Uniqueness is the safeguard: guessing which character a mention belongs to
     would be worse than reporting them separately, and the CSV shows the split.
+
+    *families* (family_names): a name with a family's surname folds only into a name with the same title, so
+    "Mrs. Bennet" is not "Elizabeth Bennet" and "Miss Bingley" is not "Mr. Bingley"; the bare surname ("Bennet")
+    could be any of them and stays apart.
 
     *canonical_map* is shared by the WHOLE corpus. Rebuilt per document, each of
     199 Harry Potter files chose its own canonical form, so one person came out
@@ -81,10 +135,14 @@ def _normalize_character_name(name, canonical_map):
         return canonical_map[lower][0]
 
     tokens = _name_tokens(name)
-    if tokens:
+    family = tokens & families
+    title = name_title(name)
+    if tokens and not (family and title is None and tokens <= families):
         candidates = {}
         for canon, canon_tokens in canonical_map.values():
             if canon_tokens and (tokens <= canon_tokens or canon_tokens <= tokens):
+                if (family or canon_tokens & families) and name_title(canon) != title:
+                    continue
                 candidates[canon] = canon_tokens
         if len(candidates) == 1:
             canon, canon_tokens = next(iter(candidates.items()))
@@ -95,7 +153,7 @@ def _normalize_character_name(name, canonical_map):
     return name
 
 
-def characters_of_sentence(persons, canonical_map):
+def characters_of_sentence(persons, canonical_map, families=frozenset()):
     """The characters one sentence's PERSON mentions stand for, in alphabetical order.
 
     The first variant registered in *canonical_map* names the character for the whole corpus, so the order
@@ -104,5 +162,5 @@ def characters_of_sentence(persons, canonical_map):
     first (most name words, then longest), then alphabetically, so the same corpus always gives the same names.
     """
     ordered = sorted(persons, key=lambda p: (-len(_name_tokens(p)), -len(p), p))
-    characters = {_normalize_character_name(p, canonical_map) for p in ordered}
+    characters = {_normalize_character_name(p, canonical_map, families) for p in ordered}
     return sorted(characters) or ["_NARRATOR/UNATTRIBUTED_"]
