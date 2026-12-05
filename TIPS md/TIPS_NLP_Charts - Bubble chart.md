@@ -58,4 +58,4 @@ Because bubble size encodes frequency, a bubble chart is most useful when values
 
 ## Further readings — more TIPS files
 
-TIPS_NLP_Charts - Sankey chart.pdf  ·  TIPS_NLP_Charts - Treemap chart.pdf  ·  TIPS_NLP_Statistical measures.pdf
+[Sankey charts](<TIPS_NLP_Charts - Sankey chart.pdf>)  ·  [Treemaps](<TIPS_NLP_Charts - Treemap chart.pdf>)  ·  [Statistical measures: centrality, spread and shape](<TIPS_NLP_Statistical measures.pdf>)

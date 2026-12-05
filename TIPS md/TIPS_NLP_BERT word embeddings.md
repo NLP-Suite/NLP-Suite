@@ -76,4 +76,4 @@ Gupta, Lavanya. 2020. “Differences Between Word2Vec and BERT.” [medium.com](
 
 Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. “Efficient Estimation of Word Representations in Vector Space.” _arXiv_. [arxiv.org/abs/1301.3781](https://arxiv.org/abs/1301.3781)
 
-See also TIPS_NLP_Word2Vec.pdf.
+See also [Word2Vec](<TIPS_NLP_Word2Vec.pdf>).

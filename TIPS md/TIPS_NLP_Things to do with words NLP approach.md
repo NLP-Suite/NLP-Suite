@@ -84,7 +84,7 @@ Run the script file_checker_converter_cleaner_main.py
 
 _Check utf-8 compliance_
 
-Check your corpus for utf-8 compliance. To understand why this is important read the TIPS files TIPS_NLP_Text encoding.pdf, TIPS_NLP_Text encoding (utf-8).pdf, and TIPS_NLP_File checker & converter & cleaner.pdf.
+Check your corpus for utf-8 compliance. To understand why this is important read [Text encoding](<TIPS_NLP_Text encoding.pdf>), [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>), and [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>).
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0004-04.png)
 
@@ -150,9 +150,9 @@ Gensim topic modeling visualization of the five sample newspaper book reviews (l
 
 Try out the NLP Suite Topic modeling GUI (main menu: Topic modeling (via MALLET & Gensim)).
 
-- TIPS_NLP_Topic modeling Gensim.pdf
-- TIPS_NLP_Topic modeling Mallet.pdf
-- TIPS_NLP_Topic modeling and corpus size.pdf
+- [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>)
+- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>)
+- [Topic modeling and corpus size](<TIPS_NLP_Topic modeling and corpus size.pdf>)
 
 The Corpus Profiler’s other options (Who said what, and when?; What do the words mean?; Where does it all happen?) answer a series of questions about your corpus:
 
@@ -180,7 +180,7 @@ Try out the many word cloud options in the NLP Suite tool **wordclouds_main.py.*
 
 **There are also other powerful ways of visualizing words in documents via HTML. Take a look at the later section on DBpedia, YAGO, dictionary annotators!**
 
-TIPS_NLP_Wordclouds Visualizing word clouds.pdf
+[Word clouds](<TIPS_NLP_Wordclouds Visualizing word clouds.pdf>)
 
 #### n-grams, co-occurrences and the Viewer
 
@@ -190,10 +190,10 @@ The NLP Suite also comes with another way of visualizing n-grams, a tool very si
 
 Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 
-- TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf
-- TIPS_NLP_Ngram Google Ngram Viewer.pdf
-- TIPS_NLP_Ngram (word & character).pdf
-- TIPS_NLP_Style analysis.pdf
+- [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>)
+- [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)
+- [N-grams (words and characters)](<TIPS_NLP_Ngram (word & character).pdf>)
+- [Style analysis](<TIPS_NLP_Style analysis.pdf>)
 
 ## Taking a closer look
 
@@ -201,18 +201,18 @@ Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 
 Natural language **parsers** are computer programs that work out the grammatical structure of sentences: which words in a text are nouns, verbs, adjectives? Which words are the subject or object of a verb? Stanford CoreNLP is one of the best freeware, open source parsers; the NLP Suite also offers spaCy and Stanza. Try out what they can do for you in the Parsers & annotators (CoreNLP, spaCy, Stanza) GUI.
 
-- TIPS_NLP_Stanford CoreNLP download install run.pdf
-- TIPS_NLP_Stanford CoreNLP parser.pdf
-- TIPS_NLP_Stanford CoreNLP OpenIE.pdf
+- [Installing Stanford CoreNLP](<TIPS_NLP_Stanford CoreNLP download install run.pdf>)
+- [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>)
+- [Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP OpenIE.pdf>)
 
 ### _Become familiar with the CoNLL table: What is it?_
 
 Parsers produce in output a file called CoNLL table that, for each word, registers its syntactical role and much more. The NLP Suite provides various tools for inspecting the information available in the CoNLL table.
 
-- TIPS_NLP_Stanford CoreNLP CoNLL table.pdf
-- TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf
-- TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf
-- TIPS_NLP_NER (Named Entity Recognition).pdf
+- [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)
+- [Part-of-speech tags (POSTAG)](<TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf>)
+- [Dependency relations (DEPREL tags)](<TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf>)
+- [Named entity recognition (NER)](<TIPS_NLP_NER (Named Entity Recognition).pdf>)
 
 #### Search the CoNLL table
 
@@ -224,19 +224,19 @@ For instance, “development” is one of the most frequent nouns in the annual 
 
 Frequency of adjectives linked to the noun “development” in the annual Chinese government reports (2009-2019)
 
-TIPS_NLP_NLP searches.pdf
+[Searching your texts](<TIPS_NLP_NLP searches.pdf>)
 
 #### Clausal analysis
 
 What type of clauses are used in your corpus? Find an answer by using the NLP Suite tool **CoNLL_table_analyzer_main.py.**
 
-TIPS_NLP_Clause analysis.pdf
+[Clause analysis](<TIPS_NLP_Clause analysis.pdf>)
 
 #### Noun analysis
 
 What types of nouns are used in your corpus? Proper nouns, like Chicago, or common nouns, like city? How many such different nouns are used? Find the answers with **CoNLL_table_analyzer_main.py**.
 
-TIPS_NLP_Noun analysis.pdf
+[Noun analysis](<TIPS_NLP_Noun analysis.pdf>)
 
 #### Verb analysis
 
@@ -246,13 +246,13 @@ The interesting question about verbs is: do they change with specific authors, s
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0011-01.png)
 
-TIPS_NLP_Verb analysis.pdf
+[Verb analysis](<TIPS_NLP_Verb analysis.pdf>)
 
 #### Function words analysis
 
 Function words are pretty amazing little guys, such as articles (e.g., the, a), pronouns (e.g., she, they), auxiliaries (e.g., have, be). They constitute the vast majority of words in a text. Typically, they are called “stop words,” because normally they are “stopped” from being processed. They are simply thrown out from the analyses of texts. Yet, some scholars believe that these function words provide important clues about authors’ style, their gender, their mental state. Definitely worth exploring what these guys have to offer via **CoNLL_table_analyzer_main.py**.
 
-TIPS_NLP_Function Words Analysis.pdf
+[Function words analysis](<TIPS_NLP_Function Words Analysis.pdf>)
 
 ## Dealing with time (CoreNLP normalized date)
 
@@ -260,7 +260,7 @@ If your corpus is about scientific papers, time may not matter. But if your corp
 
 You will find the NER normalized date extractor in the Parsers & annotators GUI (main menu: CoreNLP annotator - date (normalized NER date)). Check it out!
 
-TIPS_NLP_Stanford CoreNLP date extractor.pdf
+[Dates (CoreNLP SUTime)](<TIPS_NLP_Stanford CoreNLP date extractor.pdf>)
 
 ## Dealing with space
 
@@ -272,9 +272,9 @@ Google Earth map of geographic locations in Murphy’s _Six Miracles_ sample sto
 
 The NLP Suite tool that makes possible the seamless flow from texts to maps is Geographic maps: From texts to maps via Google Earth Pro and Google Maps (GIS_main.py). By all means, try it out!
 
-- TIPS_NLP_GIS_Geocoding.pdf
-- TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf
-- TIPS_NLP_GIS_Google Earth Pro.pdf
+- [Geocoding: from place names to coordinates](<TIPS_NLP_GIS_Geocoding.pdf>)
+- [Google Earth Pro: from KML to Excel](<TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf>)
+- [Google Earth Pro](<TIPS_NLP_GIS_Google Earth Pro.pdf>)
 
 ## Annotate your corpus
 
@@ -290,20 +290,20 @@ Clicking on any of the annotated entries, for example on WILLIAM FAULKNER, will 
 
 ![](media/TIPS_NLP_Things_to_do_with_words_NLP_approach/0013-04.png)
 
-- TIPS_NLP_Annotator DBpedia.pdf
-- TIPS_NLP_Annotator DBpedia ontology classes.pdf
-- TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf
-- TIPS_NLP_Annotator.pdf
-- TIPS_NLP_Annotator extractor.pdf
-- TIPS_NLP_Stanford CoreNLP gender annotator.pdf
+- [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>)
+- [DBpedia ontology classes](<TIPS_NLP_Annotator DBpedia ontology classes.pdf>)
+- [YAGO (schema.org) ontology classes](<TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf>)
+- [HTML annotators](<TIPS_NLP_Annotator.pdf>)
+- [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)
+- [Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
 
 ### _Using a dictionary file_
 
 Suppose that you have a listing of people in a University department of computer science. That is your dictionary. Now, you have a corpus of scholarly articles and you want to see who gets cited in those articles using your list. Or, you have a list of cities, of students, of prime ministers in a country. Or you simply have your corpus, you extract all the locations mentioned in the corpus (NER location values) and then you use these values to tag your corpus.
 
-- TIPS_NLP_Annotator.pdf
-- TIPS_NLP_Annotator dictionary.pdf
-- TIPS_NLP_Annotator extractor.pdf
+- [HTML annotators](<TIPS_NLP_Annotator.pdf>)
+- [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)
+- [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)
 
 ### _Are there people in your corpus and who are they, male or female? Gender annotator_
 
@@ -313,7 +313,7 @@ The NLP Suite provides two different approaches to gender annotation, that is, t
 
 Line plots of frequency of personal nouns by sentence index (blue/red/yellow for male/female/neutral first names) in Murphy’s _Six Miracles_ sample story
 
-TIPS_NLP_Stanford CoreNLP gender annotator.pdf
+[Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
 
 ### _Where exactly do annotations occur? At what point in each document?_
 
@@ -329,7 +329,7 @@ Bar chart of frequency distribution of WordNet verb classes in the five sample n
 
 What is of interest is not just the distribution of word classes but _where_ certain classes of verbs appear in a text. Do those verbs of motion cluster at specific points in the text or are they more or less evenly distributed throughout the text? Find the answers to these questions using the NLP Suite tool Semantic aggregation (WordNet, VerbNet, FrameNet).
 
-TIPS_NLP_WordNet.pdf
+[WordNet](<TIPS_NLP_WordNet.pdf>)
 
 ## The web and flow, the tempo of writing: Sentence dynamic
 

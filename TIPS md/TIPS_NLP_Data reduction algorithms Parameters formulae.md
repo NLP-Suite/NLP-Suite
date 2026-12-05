@@ -24,7 +24,7 @@ A window with a slider asks you to select the sentiment vector size, the number 
 
 Finally, it will ask for the number of clusters created by the algorithm. The more clusters you get the more precise your clusters. Too much precision will prevent you from highlighting common trends in your corpus while not enough will only give you superficial results. If you would like to experiment with the number of clusters k, please tick the Best topic estimation checkbox.
 
-To learn more about Best topic estimation, read the TIPS_NLP_Shape of stories_Best topic estimation.pdf.
+To learn more about Best topic estimation, read [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>).
 
 A window with a slider asks you to select the number of clusters (modes), starting at the recommended value.
 

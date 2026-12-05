@@ -90,4 +90,4 @@ In OUTPUT, the script writes the split files to a subdirectory whose name starts
 
 # References
 
-TIPS_NLP_File merger.pdf
+[File merger](<TIPS_NLP_File merger.pdf>)

@@ -14,6 +14,6 @@ BERT can be used as a base and then can be modified or fine-tuned for a variety 
 
 # References
 
-TIPS_NLP_BERT Sentiment Analysis.pdf
+[Sentiment analysis with BERT](<TIPS_NLP_BERT Sentiment Analysis.pdf>)
 
-TIPS_NLP_BERT word embeddings.pdf
+[Word embeddings with BERT](<TIPS_NLP_BERT word embeddings.pdf>)

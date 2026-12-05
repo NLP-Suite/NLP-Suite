@@ -97,4 +97,4 @@ Unless No charts is selected in the charts dropdown at the bottom of the GUI (th
 
 - Franzosi, Roberto. 2004. _From Words to Numbers: Narrative, Data, and Social Science_. Cambridge, UK: Cambridge University Press.
 
-See also TIPS_NLP_Stanford CoreNLP parser.pdf
+See also [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>)

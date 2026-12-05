@@ -18,7 +18,7 @@ The system first splits each sentence into a set of entailed clauses. Each claus
 
 OpenIE requires Java 8+ to be installed, and generally requires around 50MB of memory in addition to the memory used by the part of speech tagger and dependency parser (and optional named entity recognizer). Stanford CoreNLP recommends running java with around 1gb of memory (2gb if using NER) to be safe (i.e., java -mx1g).
 
-The downloaded NLP Suite brings its own Java. Only if you run the NLP Suite from source code do you need to download and install Java yourself; see the TIPS file TIPS_NLP_Java download install run.pdf.
+The downloaded NLP Suite brings its own Java. Only if you run the NLP Suite from source code do you need to download and install Java yourself; see [Installing Java](<TIPS_NLP_Java download install run.pdf>).
 
 # Input
 
@@ -40,4 +40,4 @@ Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.�
 
 Angeli, Gabor, Melvin Johnson Premkumar, and Christopher D. Manning. 2015. “Leveraging Linguistic Structure For Open Domain Information Extraction.” _Proceedings of the Association of Computational Linguistics (ACL)_.
 
-See also TIPS_NLP_Java download install run.pdf, TIPS_NLP_Stanford CoreNLP parser.pdf and TIPS_NLP_Stanford CoreNLP CoNLL table.pdf.
+See also [Installing Java](<TIPS_NLP_Java download install run.pdf>), [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>) and [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>).

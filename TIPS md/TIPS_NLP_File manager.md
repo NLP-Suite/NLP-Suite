@@ -6,7 +6,7 @@ title: "File manager"
 
 ![](media/TIPS_NLP_File_manager/0001-02.png)
 
-Related file tools: File classifier, File matcher, File merger, File splitter, File type converter, File utf-8 encoding checker. Filename well-formedness is checked in this GUI, with the By number of embedded items and Filename embeds date filters (see TIPS_NLP_Filename checker.pdf).
+Related file tools: File classifier, File matcher, File merger, File splitter, File type converter, File utf-8 encoding checker. Filename well-formedness is checked in this GUI, with the By number of embedded items and Filename embeds date filters (see [File name checker](<TIPS_NLP_Filename checker.pdf>)).
 
 Please, click to select a csv file containing a list of filenames to be handled by a selected file operation: Rename, Copy, Delete, Count, Split. The csv file can contain several columns; once it has been selected, use the dropdown menu to select the field containing the filenames. When that field contains a full path, the selected input file directory is ignored.
 

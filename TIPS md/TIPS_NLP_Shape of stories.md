@@ -52,7 +52,7 @@ For Aristotle, a story has a beginning, a middle, and an end. What happens in th
 
 ### Sentiment analysis
 
-Killing your father is not a good thing. Neither is sleeping with your mother. And we frown upon suicide. That is how we react to these events, _negatively_. Modern computational tools allow us to measure these reactions, to put a number to them. We can use those numbers to plot the unfolding of events, the ups and downs of stories. The technique is called **sentiment analysis**. To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
+Killing your father is not a good thing. Neither is sleeping with your mother. And we frown upon suicide. That is how we react to these events, _negatively_. Modern computational tools allow us to measure these reactions, to put a number to them. We can use those numbers to plot the unfolding of events, the ups and downs of stories. The technique is called **sentiment analysis**. To learn more about sentiment analysis, read [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>).
 
 Our “shape of stories” algorithm is fundamentally based on sentiment scores, computed via a variety of algorithms.
 
@@ -104,7 +104,7 @@ You can compute sentiment scores with BERT (English model, the default, or Multi
 
 Once you have your sentiment score computed, if you wish to re-use the “Shape of Stories” tool, you can directly input the csv file of sentiment scores it created in your “Setup INPUT/OUTPUT configuration” to avoid repetitive computations by the NLP Suite.
 
-To learn more about sentiment analysis, read the TIPS_NLP_Sentiment analysis.
+To learn more about sentiment analysis, read [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>).
 
 ### Compute & Visualize Corpus Statistics
 
@@ -118,31 +118,31 @@ _Hierarchical Clustering (HC)_
 
 Hierarchical Clustering (HC) is the first “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Hierarchical Clustering, read the TIPS_NLP_Data reduction algorithms_Hierarchical clustering (HC).
+To learn more about Hierarchical Clustering, read [Data reduction: hierarchical clustering (HC)](<TIPS_NLP_Data reduction algorithms_Hierarchical clustering (HC).pdf>).
 
 _Singular Value Decomposition (SVD)_
 
 Singular Value Decomposition (SVD) is the second “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Singular Value Decomposition, read the TIPS_NLP_Data reduction algorithms_Singular Value Decomposition (SVD).
+To learn more about Singular Value Decomposition, read [Data reduction: singular value decomposition (SVD)](<TIPS_NLP_Data reduction algorithms_Singular Value Decomposition (SVD).pdf>).
 
 _Non-Negative Matrix Factorization (NMF)_
 
 Non-Negative Matrix Factorization (NMF) is the third “Shape of Stories” Algorithm provided by the NLP Suite.
 
-To learn more about Non-Negative Matrix Factorization, read the TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).
+To learn more about Non-Negative Matrix Factorization, read [Data reduction: non-negative matrix factorization (NMF)](<TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).pdf>).
 
 ### Parameters GUIs
 
 The NLP Suite allows you to tune parameters of the algorithms in order to get personalized results answering best to your needs and type of Analysis.
 
-To learn more about Parameter Tuning, read the TIPS_NLP_Data reduction algorithms Parameters formulae.
+To learn more about Parameter Tuning, read [Data reduction: parameters and formulae](<TIPS_NLP_Data reduction algorithms Parameters formulae.pdf>).
 
 ### Best Topic Estimation
 
 The Best Topic Estimation script is used to find the optimal number of clusters (k) to run the Shape of Stories tool.
 
-To learn more about the Best Topic Estimation function, read the TIPS_NLP_Shape of stories_Best topic estimation.
+To learn more about the Best Topic Estimation function, read [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>).
 
 ## _Output_
 

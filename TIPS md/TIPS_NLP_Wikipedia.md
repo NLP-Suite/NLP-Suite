@@ -70,6 +70,6 @@ As with every knowledge base, the annotation is a judgment made by software. Tre
 
 ### Further readings — more TIPS files
 
-TIPS_NLP_YAGO.pdf · TIPS_NLP_Annotator DBpedia.pdf · TIPS_NLP_Annotator.pdf · TIPS_NLP_W3C OWL RDF SPARQL.pdf
+[YAGO](<TIPS_NLP_YAGO.pdf>) · [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>) · [HTML annotators](<TIPS_NLP_Annotator.pdf>) · [W3C, OWL, RDF and SPARQL](<TIPS_NLP_W3C OWL RDF SPARQL.pdf>)
 
 Links: [en.wikipedia.org](https://en.wikipedia.org/) · [mediawiki.org/wiki/API:Main\_page](https://www.mediawiki.org/wiki/API:Main_page)

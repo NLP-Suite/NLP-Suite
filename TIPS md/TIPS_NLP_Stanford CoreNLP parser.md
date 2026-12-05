@@ -12,7 +12,7 @@ As we read on the Stanford CoreNLP website ([nlp.stanford.edu/…/lex-parser.sht
 
 ## Freeware open-source parsers
 
-There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), [gate.ac.uk](https://gate.ac.uk/);  Apache OpenNLP, [opennlp.apache.org](https://opennlp.apache.org/); NLTK (Natural Language Toolkit) [nltk.org](http://www.nltk.org/)). See the TIPS file TIPS_NLP_NLP software options.pdf.
+There are several available freeware opensource parsers (e.g., GATE (General Architecture for Text Engineering), [gate.ac.uk](https://gate.ac.uk/);  Apache OpenNLP, [opennlp.apache.org](https://opennlp.apache.org/); NLTK (Natural Language Toolkit) [nltk.org](http://www.nltk.org/)). See [NLP packages: CoreNLP, spaCy, Stanza and more](<TIPS_NLP_NLP software options.pdf>).
 
 Stanford CoreNLP is a leader in freeware, open source NLP tools ([nlp.stanford.edu/…/lex-parser.shtml](https://nlp.stanford.edu/software/lex-parser.shtml)).
 
@@ -34,7 +34,7 @@ The parser requires a reasonable amount of memory (at least 100MB to run as a PC
 
 ### Java
 
-Stanford CoreNLP is an NLP package written in Java. The NLP Suite downloaded as a zip (Windows or Mac) includes Java, so you need nothing more. Only when running the NLP Suite from source code do you need to install the **freeware** Java on your machine (see the TIPS file TIPS_NLP_Java download install run.pdf).
+Stanford CoreNLP is an NLP package written in Java. The NLP Suite downloaded as a zip (Windows or Mac) includes Java, so you need nothing more. Only when running the NLP Suite from source code do you need to install the **freeware** Java on your machine (see [Installing Java](<TIPS_NLP_Java download install run.pdf>)).
 
 When running from source code, install Java 17, for instance from [adoptium.net](https://adoptium.net). If Java cannot be started, the NLP Suite tells you so when you run Stanford CoreNLP.
 
@@ -68,4 +68,4 @@ NLP parsers are far from perfect, although they are getting better and better at
 
 - Manning, Christopher D., Mihai Surdeanu, John Bauer, Jenny Finkel, Steven J. Bethard, David McClosky. 2014. “The Stanford CoreNLP Natural Language Processing Toolkit.” _Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics: System Demonstrations_, pp. 55-60.
 
-See also the TIPS files TIPS_NLP_NLP software options.pdf and TIPS_NLP_Stanford CoreNLP CoNLL table.pdf.
+See also [NLP packages: CoreNLP, spaCy, Stanza and more](<TIPS_NLP_NLP software options.pdf>) and [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>).

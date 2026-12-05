@@ -71,6 +71,6 @@ In the third case, Faulkner’s _Dry September_ originally annotated via a dicti
 
 ## Further readings: More TIPS files
 
-- TIPS_NLP_Annotator DBpedia.pdf
-- TIPS_NLP_Annotator dictionary.pdf
-- TIPS_NLP_Annotator extractor.pdf
+- [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>)
+- [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)
+- [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)

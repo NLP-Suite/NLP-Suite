@@ -49,7 +49,7 @@ The first lines of the NER file for the five sample newspaper articles (Stanza):
 
 Geocoding is the process of converting addresses (e.g., “Chicago, Illinois” or “1600 Amphitheatre Parkway, Mountain View, CA”) into geographic coordinates (like latitude 37.423021 and longitude -122.083739 for 1600 Amphitheatre Parkway, Mountain View, CA), which you can use to place markers on a map or position the map.
 
-The NLP Suite offers two options for geocoding: Nominatim and Google. Nominatim is an open-source, freeware geocoding tool; Google is more accurate but needs an API key (see TIPS_NLP_GIS_Google API Key.pdf). Nominatim uses **OpenStreetMap** (OSM) data to find locations on Earth by name and address (geocoding).
+The NLP Suite offers two options for geocoding: Nominatim and Google. Nominatim is an open-source, freeware geocoding tool; Google is more accurate but needs an API key (see [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)). Nominatim uses **OpenStreetMap** (OSM) data to find locations on Earth by name and address (geocoding).
 
 **The GIS pipeline produces in output, besides the maps, csv files with the geocoded locations, so that they can be checked for accuracy.**
 
@@ -70,9 +70,9 @@ Note Flushing: the Queens neighborhood of _Sweetbitter_ was geocoded to Vlissing
 
 On geocoding, please read the following TIPS files.
 
-TIPS_NLP_GIS_Geocoding.pdf
+[Geocoding: from place names to coordinates](<TIPS_NLP_GIS_Geocoding.pdf>)
 
-TIPS_NLP_GIS_Geocoding Nominatim.pdf
+[Geocoding with Nominatim](<TIPS_NLP_GIS_Geocoding Nominatim.pdf>)
 
 ## _Mapping locations_
 
@@ -92,27 +92,27 @@ _Google Maps (Heat Map)_
 
 On Google Earth Pro, see the following TIPS files.
 
-TIPS_NLP_GIS_Google Earth Pro.pdf
+[Google Earth Pro](<TIPS_NLP_GIS_Google Earth Pro.pdf>)
 
-TIPS_NLP_GIS_Google API Key.pdf
+[Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro Icon.pdf
+[Google Earth Pro: icons](<TIPS_NLP_GIS_Google Earth Pro Icon.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro HTML.pdf
+[Google Earth Pro: HTML in descriptions](<TIPS_NLP_GIS_Google Earth Pro HTML.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf
+[Google Earth Pro: from KML to Excel](<TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro Description.pdf
+[Google Earth Pro: pop-up descriptions](<TIPS_NLP_GIS_Google Earth Pro Description.pdf>)
 
 ## References
 
 There are several TIPS files in the NLP Suite that deal with GIS issues.
 
-- TIPS_NLP_GIS_Geocoding.pdf
-- TIPS_NLP_GIS_Geocoding Nominatim.pdf
-- TIPS_NLP_GIS_Google Earth Pro.pdf
-- TIPS_NLP_GIS_Google API Key.pdf
-- TIPS_NLP_GIS_Google Earth Pro Icon.pdf
-- TIPS_NLP_GIS_Google Earth Pro HTML.pdf
-- TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf
-- TIPS_NLP_GIS_Google Earth Pro Description.pdf
+- [Geocoding: from place names to coordinates](<TIPS_NLP_GIS_Geocoding.pdf>)
+- [Geocoding with Nominatim](<TIPS_NLP_GIS_Geocoding Nominatim.pdf>)
+- [Google Earth Pro](<TIPS_NLP_GIS_Google Earth Pro.pdf>)
+- [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)
+- [Google Earth Pro: icons](<TIPS_NLP_GIS_Google Earth Pro Icon.pdf>)
+- [Google Earth Pro: HTML in descriptions](<TIPS_NLP_GIS_Google Earth Pro HTML.pdf>)
+- [Google Earth Pro: from KML to Excel](<TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf>)
+- [Google Earth Pro: pop-up descriptions](<TIPS_NLP_GIS_Google Earth Pro Description.pdf>)

@@ -66,4 +66,4 @@ Mallet LDA algorithm typically gives a better quality of topics, and it is also 
 
 - Sievert, Carson, and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing and Interpreting Topics.” Pp. 63–70 in Proceedings of the Workshop on Interactive Language Learning, Visualization, and Interfaces. Baltimore, Maryland, USA: Association for Computational Linguistics.
 
-See also the TIPS file TIPS_NLP_Topic modeling Mallet.pdf.
+See also [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>).

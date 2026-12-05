@@ -10,7 +10,7 @@ When you start the NLP Suite (NLP_Suite.exe on Windows, “Launch NLP Suite (Mac
 
 ![](media/TIPS_NLP_NLP_Suite_General_tools/0001-05.png)
 
-As the GUI makes clear, the NLP Suite provides two sets of tools: General utility tools and tools for linguistic analysis of texts via Natural Language Processing (NLP). This TIPS file provides a brief introduction to the General utility tools. Read the TIPS_NLP_NLP Suite Tools of linguistic analysis.pdf.
+As the GUI makes clear, the NLP Suite provides two sets of tools: General utility tools and tools for linguistic analysis of texts via Natural Language Processing (NLP). This TIPS file provides a brief introduction to the General utility tools. Read [Tools of linguistic analysis](<TIPS_NLP_NLP Suite Tools of linguistic analysis.pdf>).
 
 In the menu, pick a category on the left (or type in the search box), select a tool, and click Open to open its more specialized GUI. The menu is only a front end to all the things you can do with the NLP Suite.
 

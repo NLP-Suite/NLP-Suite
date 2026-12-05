@@ -86,7 +86,7 @@ LVC is a subset of Multi-Word Expressions (MWEs), which refer to various types o
 
 # References
 
-See also TIPS_NLP_Stanford CoreNLP parser.pdf and TIPS_NLP_Stanford CoreNLP CoNLL table.pdf.
+See also [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>) and [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>).
 
 - Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.” _Proceedings of the 41st Meeting of the Association for Computational Linguistics_, pp. 423–430.
 

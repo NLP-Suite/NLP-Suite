@@ -16,8 +16,8 @@ If you run the NLP Suite from source, you can also open that same GUI with pytho
 
 The Check Files dropdown menu provides several options. Please, refer to the following TIPS for more information on these options.
 
-- TIPS_NLP_Text encoding (utf-8).pdf
-- TIPS_NLP_Spelling checker.pdf
+- [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)
+- [Spelling checker](<TIPS_NLP_Spelling checker.pdf>)
 
 ![](media/TIPS_NLP_File_checker_converter_cleaner/0002-04.png)
 
@@ -41,7 +41,7 @@ The script provides several options for cleaning the content of a file. Two opti
 
 **_Change to ASCII non-ASCII apostrophes & quotes and % to percent_**
 
-The option provides a solution to a nagging display format in csv files on Windows machines (see also TIPS_NLP_Text encoding (utf-8).pdf).
+The option provides a solution to a nagging display format in csv files on Windows machines (see also [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)).
 
 When you open a csv file created by an NLP Suite Python script (e.g., n-grams) on a Windows laptop (not on a Mac), you may see some weird characters, such as â€œ. Such characters are not in the text file processed by the script in input.
 
@@ -73,5 +73,5 @@ In OUTPUT, the scripts will generate the converted files.
 
 # References
 
-- TIPS_NLP_File handling in NLP Suite.pdf
-- TIPS_NLP_Text encoding (utf-8).pdf
+- [How the NLP Suite handles files](<TIPS_NLP_File handling in NLP Suite.pdf>)
+- [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)

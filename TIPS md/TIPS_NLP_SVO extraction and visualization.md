@@ -18,11 +18,11 @@ The GUI offers a pipeline for extracting and visualizing SVO triplets convenient
 
 ## utf-8 compliance
 
-Most CoreNLP algorithms require in input text files that are utf-8 compliant, i.e., texts encoded in utf-8 format (on text encoding, see TIPS_NLP_Text encoding.pdf). Make sure to test your input file(s).
+Most CoreNLP algorithms require in input text files that are utf-8 compliant, i.e., texts encoded in utf-8 format (on text encoding, see [Text encoding](<TIPS_NLP_Text encoding.pdf>)). Make sure to test your input file(s).
 
 ## Stanford CoreNLP coreference resolution
 
-SVO triplets can represent meaningful sentences in a simplified 3-term structure. In order to improve the quality of SVOs, users can choose to run the pronominal coreference resolution, based on Stanford CoreNLP, before SVO extraction. Basically, coreference would replace pronouns such as _he, she, they, us_, … with their respective nouns. “President Obama said that he would…” would be _resolved_ as “President Obama said that Obama would…”.  To learn more about coreference resolution read TIPS_NLP_Coreference resolution.pdf.
+SVO triplets can represent meaningful sentences in a simplified 3-term structure. In order to improve the quality of SVOs, users can choose to run the pronominal coreference resolution, based on Stanford CoreNLP, before SVO extraction. Basically, coreference would replace pronouns such as _he, she, they, us_, … with their respective nouns. “President Obama said that he would…” would be _resolved_ as “President Obama said that Obama would…”.  To learn more about coreference resolution read [Coreference resolution](<TIPS_NLP_Coreference resolution.pdf>).
 
 ## Dealing with an imperfect tool: Manual coreference
 
@@ -30,7 +30,7 @@ Automatic coreference is far from a perfect tool with only about 65% accuracy. Y
 
 ## Stanford CoreNLP date extractor
 
-The CoreNLP date extractor extracts any temporal expression mentioned in the text in standardized, uniform ways (“normalized dates”) that can be compared, sorted, and analyzed to bring out a text’s narrative strategy (to learn more about CoreNLP date extractor, normalized dates, and story vs plot narrative strategies, read TIPS_NLP_Stanford CoreNLP date extractor.pdf).
+The CoreNLP date extractor extracts any temporal expression mentioned in the text in standardized, uniform ways (“normalized dates”) that can be compared, sorted, and analyzed to bring out a text’s narrative strategy (to learn more about CoreNLP date extractor, normalized dates, and story vs plot narrative strategies, read [Dates (CoreNLP SUTime)](<TIPS_NLP_Stanford CoreNLP date extractor.pdf>)).
 
 ## The SVO extractors
 
@@ -46,11 +46,11 @@ At the heart of the pipeline are four SVO extractors, chosen in the SVO package 
 
 ### Stanford CoreNLP Enhanced Dependencies Parser
 
-Please, see the TIPS file **TIPS_NLP_Stanford CoreNLP enhanced dependencies parser (SVO).pdf**.
+Please, see *[Enhanced dependencies and SVO (CoreNLP)](<TIPS_NLP_Stanford CoreNLP enhanced dependencies parser (SVO).pdf>)*.
 
 ### Stanford CoreNLP OpenIE (Open Information Extraction)
 
-Please, see the TIPS file **TIPS_NLP_Stanford CoreNLP OpenIE.pdf**.
+Please, see *[Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP OpenIE.pdf>)*.
 
 ### Filtering SVOs via dictionary files
 
@@ -82,7 +82,7 @@ The File merger GUI shows its options directly: Save filename in output, Embed f
 
 ![](media/TIPS_NLP_SVO_extraction_and_visualization/0004-08.png)
 
-**Please, read the TIPS file TIPS_NLP_File merger.pdf to learn more about this important topic.**
+**Please, read [File merger](<TIPS_NLP_File merger.pdf>) to learn more about this important topic.**
 
 # Output
 
@@ -136,26 +136,26 @@ The SVO pipeline also produces several kinds of Excel bar and line charts to hel
 
 # References
 
-TIPS_NLP_Java download install run.pdf
+[Installing Java](<TIPS_NLP_Java download install run.pdf>)
 
-TIPS_NLP_Stanford CoreNLP parser.pdf
+[The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>)
 
-TIPS_NLP_Stanford CoreNLP CoNLL table.pdf
+[The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)
 
-TIPS_NLP_Text encoding.pdf
+[Text encoding](<TIPS_NLP_Text encoding.pdf>)
 
-TIPS_NLP_File merger.pdf
+[File merger](<TIPS_NLP_File merger.pdf>)
 
-TIPS_NLP_Coreference resolution.pdf
+[Coreference resolution](<TIPS_NLP_Coreference resolution.pdf>)
 
-TIPS_NLP_Stanford CoreNLP date extractor.pdf
+[Dates (CoreNLP SUTime)](<TIPS_NLP_Stanford CoreNLP date extractor.pdf>)
 
-TIPS_NLP_Stanford CoreNLP enhanced dependencies parser (SVO).pdf
+[Enhanced dependencies and SVO (CoreNLP)](<TIPS_NLP_Stanford CoreNLP enhanced dependencies parser (SVO).pdf>)
 
-TIPS_NLP_Stanford CoreNLP OpenIE.pdf
+[Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP OpenIE.pdf>)
 
-TIPS_NLP_GIS_Geocoding.pdf
+[Geocoding: from place names to coordinates](<TIPS_NLP_GIS_Geocoding.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro.pdf
+[Google Earth Pro](<TIPS_NLP_GIS_Google Earth Pro.pdf>)
 
-TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf
+[Google Earth Pro: from KML to Excel](<TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf>)

@@ -110,15 +110,15 @@ Typing your own terms is particularly helpful if you want to restrict your searc
 
 ### Output
 
-In OUTPUT the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), frequency of senses of lemma that are ranked according to their frequency of occurrence in semantic concordance texts (column 4), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
+In OUTPUT the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), how often the term occurs with that sense in WordNet’s sense-tagged texts, the semantic concordance (column 4: _person_ 6833 times, _someone_ 17), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
 
 | Term | WordNet Category | Definition | Frequency | Examples |
 |---|---|---|---|---|
-| person | person | a human being | 6909 | there was too much for one person to do |
-| individual | person | a human being | 6909 | there was too much for one person to do |
-| someone | person | a human being | 6909 | there was too much for one person to do |
-| somebody | person | a human being | 6909 | there was too much for one person to do |
-| mortal | person | a human being | 6909 | there was too much for one person to do |
+| person | person | a human being | 6833 | there was too much for one person to do |
+| individual | person | a human being | 51 | there was too much for one person to do |
+| someone | person | a human being | 17 | there was too much for one person to do |
+| somebody | person | a human being | 0 | there was too much for one person to do |
+| mortal | person | a human being | 2 | there was too much for one person to do |
 
 The other csv file lists the terms found (Term) and the category searched (WordNet Category).
 

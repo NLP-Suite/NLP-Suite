@@ -42,7 +42,7 @@ RDF data can also be considered a table with three columns – the **subject** c
 
 # Further readings: More TIPS files
 
-- TIPS_NLP_Annotator DBpedia ontology classes.pdf
-- TIPS_NLP_Annotator.pdf
-- TIPS_NLP_Annotator dictionary.pdf
-- TIPS_NLP_Annotator extractor.pdf
+- [DBpedia ontology classes](<TIPS_NLP_Annotator DBpedia ontology classes.pdf>)
+- [HTML annotators](<TIPS_NLP_Annotator.pdf>)
+- [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)
+- [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)

@@ -54,7 +54,7 @@ Figure 2 – The main menu GUI (Graphical User Interface) of the NLP Suite
 
 ## The PC-ACE Tables Analyzer GUI
 
-In input, the PC-ACE Tables Analyzer expects a directory of Excel (xlsx) files exported from the PC-ACE ACCESS tables. The TIPS file _TIPS_NLP_PC-ACE - Export ACCESS tables to Excel.pdf_ explains how to export them.
+In input, the PC-ACE Tables Analyzer expects a directory of Excel (xlsx) files exported from the PC-ACE ACCESS tables. The [PC-ACE: export Access tables to Excel](<TIPS_NLP_PC-ACE - Export ACCESS tables to Excel.pdf>) explains how to export them.
 
 Being built on a Microsoft ACCESS relational database, “you can use PC-ACE for a bibliography, a telephone directory, a company’s parts or customer inventory,” but, of course, the best application is narrative analysis (Franzosi, 2010: 76). The PC-ACE Tables Analyzer GUI was designed to allow NLP Suite users to analyze narrative data previously collected using PC-ACE (Program for Computer-Assisted Coding of Events). And since QNA is fundamentally about social actors doing social actions in time and space, the 5 Ws of journalism, Who, What, When, Where, and Why, the NLP Suite PC-ACE GUI should allow users to analyze any of these items and, especially, the relationship between the Who and the What.
 

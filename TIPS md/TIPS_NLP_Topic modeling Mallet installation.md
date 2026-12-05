@@ -62,6 +62,6 @@ Sievert, Carson and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing a
 
 ## Further readings: More TIPS files
 
-- TIPS_NLP_Topic modeling Mallet.pdf
-- TIPS_NLP_Topic modeling Gensim.pdf
-- TIPS_NLP_Java download install run.pdf
+- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling Mallet.pdf>)
+- [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>)
+- [Installing Java](<TIPS_NLP_Java download install run.pdf>)

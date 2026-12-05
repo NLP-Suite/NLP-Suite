@@ -86,4 +86,4 @@ For each candidate word pair, the strength of association is measured by:
 
 The text options take a txt file or a folder of txt files; the csv options take a csv file (including the csv tables written by other NLP Suite tools). Every option writes csv files and charts to the output folder.
 
-To count words or n-grams by date (by year, quarter, month or group of years, using the date embedded in the filename), use the N-grams VIEWER; see TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.
+To count words or n-grams by date (by year, quarter, month or group of years, using the date embedded in the filename), use the N-grams VIEWER; see [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>).

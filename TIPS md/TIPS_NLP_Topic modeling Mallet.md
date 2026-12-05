@@ -86,4 +86,4 @@ The Python package Gensim has an LDA topic modeling implementation available in 
 
 - Sievert, Carson and Kenneth Shirley. 2014. “LDAvis: A Method for Visualizing and Interpreting Topics.” Pp. 63–70 in Proceedings of the Workshop on Interactive Language Learning, Visualization, and Interfaces. Baltimore, Maryland, USA: Association for Computational Linguistics.
 
-See also the TIPS files TIPS_NLP_Topic modeling Mallet installation.pdf and TIPS_NLP_Topic modeling Gensim.pdf.
+See also [Installing MALLET](<TIPS_NLP_Topic modeling Mallet installation.pdf>) and [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>).

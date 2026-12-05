@@ -81,7 +81,7 @@ Sentences can be constructed in very different ways, with a mixture of the diffe
 
 Clausal measures (e.g., SINV for inversion) and plots in the NLP Suite provide ways of tapping an author’s style.
 
-See also TIPS_NLP_Style analysis.pdf.
+See also [Style analysis](<TIPS_NLP_Style analysis.pdf>).
 
 # Other useful tools
 

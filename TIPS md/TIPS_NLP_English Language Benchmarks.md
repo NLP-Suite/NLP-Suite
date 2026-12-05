@@ -78,9 +78,9 @@ Pennebaker, J.W., Mehl, M.R., Niederhoffer, K.G. 2003. “Psychological aspects 
 
 ## TIPS
 
-- TIPS_NLP_Style analysis.pdf
-- TIPS_NLP_Clause analysis.pdf
-- TIPS_NLP_Noun analysis.pdf
-- TIPS_NLP_Verb analysis.pdf
-- TIPS_NLP_Function Words Analysis.pdf
-- TIPS_NLP_Nominalization.pdf
+- [Style analysis](<TIPS_NLP_Style analysis.pdf>)
+- [Clause analysis](<TIPS_NLP_Clause analysis.pdf>)
+- [Noun analysis](<TIPS_NLP_Noun analysis.pdf>)
+- [Verb analysis](<TIPS_NLP_Verb analysis.pdf>)
+- [Function words analysis](<TIPS_NLP_Function Words Analysis.pdf>)
+- [Nominalization](<TIPS_NLP_Nominalization.pdf>)

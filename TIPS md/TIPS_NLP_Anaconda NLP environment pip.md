@@ -78,4 +78,4 @@ conda init bash
 
 # More commands
 
-See the TIPS *Useful conda and pip commands* (TIPS_NLP_Anaconda & pip useful commands.pdf).
+See [Useful conda and pip commands](<TIPS_NLP_Anaconda & pip useful commands.pdf>).

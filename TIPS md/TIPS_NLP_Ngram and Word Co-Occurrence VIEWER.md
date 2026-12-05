@@ -64,5 +64,5 @@ In output the routines produce csv files and charts (Excel or Plotly, depending 
 
 ## More TIPS
 
-- TIPS_NLP_Ngram (word & character).pdf
-- TIPS_NLP_Ngram Google Ngram Viewer.pdf
+- [N-grams (words and characters)](<TIPS_NLP_Ngram (word & character).pdf>)
+- [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)

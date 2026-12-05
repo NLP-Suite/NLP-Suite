@@ -89,4 +89,4 @@ In OUTPUT, the script produces one text file, `merged_Dir_<input folder name>.tx
 
 # References
 
-TIPS_NLP_File splitter.pdf
+[File splitter](<TIPS_NLP_File splitter.pdf>)

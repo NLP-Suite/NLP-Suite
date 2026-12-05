@@ -12,6 +12,6 @@ An annotated html file is meant to be read; to count and compare the annotations
 
 # Further readings: More TIPS files
 
-- TIPS_NLP_Annotator.pdf
-- TIPS_NLP_Annotator DBpedia.pdf
-- TIPS_NLP_Annotator dictionary.pdf
+- [HTML annotators](<TIPS_NLP_Annotator.pdf>)
+- [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>)
+- [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)

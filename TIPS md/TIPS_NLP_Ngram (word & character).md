@@ -24,14 +24,14 @@ Consider the same sentence: “The train arrived late at destination because of 
 
 ## What do Ngrams tell you?
 
-Word Ngrams have been used in the field of culturomics to study changing temporal shifts in culture. But they have also been used as markers of authorial style (e.g., some authors using certain combinations of words and characters more than other authors; see TIPS_NLP_Style analysis.pdf). But they can also be used to improve online spelling checker and automatic rewriting or to predict the next word while writing an online text.
+Word Ngrams have been used in the field of culturomics to study changing temporal shifts in culture. But they have also been used as markers of authorial style (e.g., some authors using certain combinations of words and characters more than other authors; see [Style analysis](<TIPS_NLP_Style analysis.pdf>)). But they can also be used to improve online spelling checker and automatic rewriting or to predict the next word while writing an online text.
 
 ### Word Ngrams by Sentence Index: What are they and what do they tell you?
 
-The NLP Suite algorithm not only computes Ngrams but it computes them by sentence index, reporting in a csv file each Ngram by specific sentence numbers (1, 2, 3, …). Are certain Ngrams of interest used at the beginning, middle, or end of a document or used across a document? This information may give us clues about an author’s style (see TIPS_NLP_Style analysis.pdf).
+The NLP Suite algorithm not only computes Ngrams but it computes them by sentence index, reporting in a csv file each Ngram by specific sentence numbers (1, 2, 3, …). Are certain Ngrams of interest used at the beginning, middle, or end of a document or used across a document? This information may give us clues about an author’s style (see [Style analysis](<TIPS_NLP_Style analysis.pdf>)).
 
 ## More TIPS
 
-- TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf
-- TIPS_NLP_Ngram Google Ngram Viewer.pdf
-- TIPS_NLP_Style analysis.pdf
+- [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>)
+- [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)
+- [Style analysis](<TIPS_NLP_Style analysis.pdf>)

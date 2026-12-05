@@ -32,7 +32,7 @@ If the Nominatim geocoder service exits with the error “**too many requests**,
 
 ### _Google_
 
-When you select Google in the Geocoder menu, the NLP Suite looks for your Google geocoder API key in the file Google-geocode-API_config.csv of the config subfolder. If there is none, it tells you so, offers the TIPS file TIPS_NLP_GIS_Google API Key.pdf on how to get a key, and then asks you to enter the key; without a key, geocoding stays with Nominatim. With Google, the Area and Restrict options are switched off.
+When you select Google in the Geocoder menu, the NLP Suite looks for your Google geocoder API key in the file Google-geocode-API_config.csv of the config subfolder. If there is none, it tells you so, offers [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>) on how to get a key, and then asks you to enter the key; without a key, geocoding stays with Nominatim. With Google, the Area and Restrict options are switched off.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0002-10.png)
 
@@ -125,7 +125,7 @@ In the form that pops up, give your new column a name such as “geocodingRespon
 escape(value, "url")
 ```
 
-Replace YOUR_API_KEY with your Google geocoder API key (see TIPS_NLP_GIS_Google API Key.pdf).
+Replace YOUR_API_KEY with your Google geocoder API key (see [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)).
 
 ![](media/TIPS_NLP_GIS_Geocoding/0006-05.png)
 
@@ -200,7 +200,7 @@ Go back to the **Data View** at the top of the screen to view the actual dataset
 
 **Unfortunately, you cannot simply export the longitude/latitude data via a spreadsheet.** What you need to do is export the data in a shapefile. You can do this by hitting **Edit** in the top right of the screen and selecting **Export Layer**. Select SHP (shapefile) and download the zipped file. Unzip the file and you will have a folder with 5 files within. Make sure you keep the five files together in that folder. With that, we turn to the other software, QGIS.
 
-Alternatively, if you would prefer not to use QGIS, you can export the data as a KML file and convert the KML to an Excel spreadsheet. This process is described in the TIPS file TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf.
+Alternatively, if you would prefer not to use QGIS, you can export the data as a KML file and convert the KML to an Excel spreadsheet. This process is described in [Google Earth Pro: from KML to Excel](<TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf>).
 
 #### Geocoding in QGIS
 

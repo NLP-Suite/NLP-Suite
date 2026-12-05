@@ -81,6 +81,6 @@ NLP_DBpedia_annotated_Faulkner_Dry September.html
 
 ## Further reading: more TIPS files
 
-- TIPS_NLP_Annotator.pdf
-- TIPS_NLP_Annotator dictionary.pdf
-- TIPS_NLP_Annotator extractor.pdf
+- [HTML annotators](<TIPS_NLP_Annotator.pdf>)
+- [Dictionary annotator](<TIPS_NLP_Annotator dictionary.pdf>)
+- [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)

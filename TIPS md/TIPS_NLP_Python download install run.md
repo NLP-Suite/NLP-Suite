@@ -60,4 +60,4 @@ conda activate NLP
 
 # More commands
 
-See the TIPS *Useful conda and pip commands* (TIPS_NLP_Anaconda & pip useful commands.pdf), and the conda guide to environments: [conda.io/…/manage-environments.html](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
+See [Useful conda and pip commands](<TIPS_NLP_Anaconda & pip useful commands.pdf>), and the conda guide to environments: [conda.io/…/manage-environments.html](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).

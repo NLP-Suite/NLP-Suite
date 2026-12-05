@@ -12,7 +12,7 @@ title: "YAGO"
 
 - **DBpedia** organizes entities with its own DBpedia ontology. It lets you set a confidence level (via DBpedia Spotlight).
 
-- **YAGO** types its entities using classes from schema.org, the same vocabulary search engines use to describe web content. That is why YAGO’s ontology classes in the NLP Suite are the schema.org classes. **YAGO** does not use the complete schema.org class set — the NLP Suite works with a reduced list. For the classes actually available, see TIPS_NLP_Annotator YAGO (schema reduced).pdf; for the full schema.org listing, see TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf.
+- **YAGO** types its entities using classes from schema.org, the same vocabulary search engines use to describe web content. That is why YAGO’s ontology classes in the NLP Suite are the schema.org classes. **YAGO** does not use the complete schema.org class set — the NLP Suite works with a reduced list. For the classes actually available, see [YAGO classes (reduced schema.org list)](<TIPS_NLP_Annotator YAGO (schema reduced).pdf>); for the full schema.org listing, see [YAGO (schema.org) ontology classes](<TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf>).
 
 # Annotation via YAGO
 
@@ -34,6 +34,6 @@ YAGO is annotated from the same GUI as DBpedia (Knowledge graphs: DBpedia, YAGO 
 
 # Further readings — more TIPS files
 
-- TIPS_NLP_Annotator DBpedia.pdf · TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf · TIPS_NLP_Annotator YAGO (schema reduced).pdf · TIPS_NLP_W3C OWL RDF SPARQL.pdf
+- [DBpedia annotator](<TIPS_NLP_Annotator DBpedia.pdf>) · [YAGO (schema.org) ontology classes](<TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf>) · [YAGO classes (reduced schema.org list)](<TIPS_NLP_Annotator YAGO (schema reduced).pdf>) · [W3C, OWL, RDF and SPARQL](<TIPS_NLP_W3C OWL RDF SPARQL.pdf>)
 
 Links: [yago-knowledge.org](https://yago-knowledge.org/) · [yago.r2.enst.fr](http://yago.r2.enst.fr/)

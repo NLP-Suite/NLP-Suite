@@ -64,15 +64,15 @@ Furthermore, “more successful books involve more clausal tags that are necessa
 
 ### Abstract/concrete language
 
-Brysbaert et al. (2014) have provided measures of abstract/concrete measures of English words. Please, see the TIPS file **TIPS_NLP_Language concreteness analysis.pdf**
+Brysbaert et al. (2014) have provided measures of abstract/concrete measures of English words. Please, see *[Concreteness of language](<TIPS_NLP_Language concreteness analysis.pdf>)*
 
 ### Iconic language
 
-Winter et al. (2024) have provided iconicity measures of English words. Please, see the TIPS file **TIPS_NLP_Iconic language.pdf**
+Winter et al. (2024) have provided iconicity measures of English words. Please, see *[Iconic language](<TIPS_NLP_Iconic language.pdf>)*
 
 ### Objective/subjective language
 
-Please, see the TIPS file **TIPS_NLP_Objectivity_subjectivity (via spaCy and TextBlob).pdf**
+Please, see *[Objectivity and subjectivity](<TIPS_NLP_Objectivity_subjectivity (via spaCy and TextBlob).pdf>)*
 
 Kao and Jurafsky ask a question similar to Chong’s: “What makes a poem beautiful?” (2012: 8) To address the question, they “combine computational linguistics with computational aesthetics” and “compare the stylistic and content features employed by award winning poets and amateur poets.” (Kao and Jurafsky 2012: 9, 8) They use _PoetryAnalyzer_ to study alliteration, assonance, and sound in rhymes along with other more traditional word and sentence based measures and sentiment analysis (e.g., type/token ratio as a measure of vocabulary richness and word frequency as found in Davies’s list of top 500,000 most frequent words from the Corpus of Contemporary American English (COCA) (Davies, 2011) as a measure of readability. Jurafsky found a number of stylistic markers that separate out the 100 award-winning poems from the 100 amateur poems they studied: Professional poems have a richer and more concrete vocabulary and fewer rhymes and negative emotional words, but the single “most important indicator of high-quality poetry ... was the frequency of references to concrete objects, their emphasis on “imagery” (Kao and Jurafsky 2012: 8).
 
@@ -94,19 +94,19 @@ The NLP Suite offers a wide range of computational measures of styles. The Style
 
 ## _Clausal analysis_
 
-You can run clause analysis from the CoNLL table analyzer GUI (Clause analysis). See also TIPS_NLP_Clause analysis.pdf
+You can run clause analysis from the CoNLL table analyzer GUI (Clause analysis). See also [Clause analysis](<TIPS_NLP_Clause analysis.pdf>)
 
 ## _Function/junk words analysis_
 
 You can run function words analysis from the CoNLL table analyzer GUI (Function (junk/stop) words analysis).
 
-See also TIPS_NLP_Function Words Analysis.pdf
+See also [Function words analysis](<TIPS_NLP_Function Words Analysis.pdf>)
 
 ## _Noun & verb analysis_
 
 You can run noun and verb analysis from the CoNLL table analyzer GUI (Noun analysis, Verb analysis).
 
-See also TIPS_NLP_Noun analysis.pdf and TIPS_NLP_Verb analysis.pdf
+See also [Noun analysis](<TIPS_NLP_Noun analysis.pdf>) and [Verb analysis](<TIPS_NLP_Verb analysis.pdf>)
 
 You can open the CoNLL table analyzer from the Style analysis GUI (“GUIs available for style analysis”, CoNLL table analyzer (Open GUI)).
 
@@ -116,25 +116,25 @@ You can open the CoNLL table analyzer from the Style analysis GUI (“GUIs avail
 
 You can visualize each sentence’s dependency tree from the Sentence Analysis GUI.
 
-See also TIPS_NLP_Sentence complexity.pdf
+See also [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)
 
 ## _Sentence complexity_
 
 You can compute sentence complexity from the Style analysis GUI (Complexity/readability analysis, Sentence complexity).
 
-See also TIPS_NLP_Sentence complexity.pdf
+See also [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)
 
 ## _Text readability_
 
 You can run the Python package textstat ([pypi.org/project/textstat](https://pypi.org/project/textstat/)) to obtain text readability scores from the Style analysis GUI (Complexity/readability analysis, Text readability).
 
-See also TIPS_NLP_Text readability.pdf
+See also [Text readability](<TIPS_NLP_Text readability.pdf>)
 
 ## _N-grams (word & character)_
 
 You can compute n-grams from the N-grams & Co-Occurrences GUI (open it from the Style analysis GUI, “N-grams & Co-Occurrences (Open GUI)”). Its N-grams VIEWER, which works much like the Google Ngram Viewer ([books.google.com/ngrams](https://books.google.com/ngrams)), is hidden for now, until it works again; the Co-Occurrences VIEWER is available.
 
-See also TIPS_NLP_Ngram (word & character).pdf, TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf and TIPS_NLP_Ngram Google Ngram Viewer.pdf
+See also [N-grams (words and characters)](<TIPS_NLP_Ngram (word & character).pdf>), [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>) and [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)
 
 ## _Hapax legomena (once-occurring words)_
 
@@ -142,7 +142,7 @@ Hapax legomena are the once occurring words (or collocations, combination of wor
 
 ## _Vocabulary richness (word type/token ratio or Yule’s K)_
 
-You can compute vocabulary richness from the Style analysis GUI (Vocabulary analysis, “Vocabulary richness (word type/token ratio or Yule’s K)”). See also TIPS_NLP_Yule - Measures of vocabulary richness.pdf
+You can compute vocabulary richness from the Style analysis GUI (Vocabulary analysis, “Vocabulary richness (word type/token ratio or Yule’s K)”). See also [Vocabulary richness (Yule)](<TIPS_NLP_Yule - Measures of vocabulary richness.pdf>)
 
 ## _Unusual words (via NLTK)_
 
@@ -322,4 +322,4 @@ This will give you a csv list of vowel words with their frequency.
 
 - Zheng, Rong, Jiexun Li, Hsinchun Chen, and Zan Huang. 2006. “A Framework for Authorship Identification of Online Messages: Writing Style Features and Classification Techniques.” _Journal of the American Society of Information Science and Technology_, Vol. 57, No. 3, pp. 378-393.
 
-Further readings: TIPS_NLP_Clause analysis.pdf, TIPS_NLP_Function Words Analysis.pdf, TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf, TIPS_NLP_Noun analysis.pdf, TIPS_NLP_Sentence complexity.pdf, TIPS_NLP_Text readability.pdf, TIPS_NLP_Verb analysis.pdf
+Further readings: [Clause analysis](<TIPS_NLP_Clause analysis.pdf>), [Function words analysis](<TIPS_NLP_Function Words Analysis.pdf>), [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>), [Noun analysis](<TIPS_NLP_Noun analysis.pdf>), [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>), [Text readability](<TIPS_NLP_Text readability.pdf>), [Verb analysis](<TIPS_NLP_Verb analysis.pdf>)

@@ -121,5 +121,5 @@ The last step for completing this process is inputting your Billing information 
 
 ## Further readings: More TIPS files
 
-- TIPS_NLP_GIS_Google Earth Pro.pdf
-- TIPS_NLP_Things to do with words NLP approach.pdf
+- [Google Earth Pro](<TIPS_NLP_GIS_Google Earth Pro.pdf>)
+- [The NLP approach](<TIPS_NLP_Things to do with words NLP approach.pdf>)
