@@ -1,97 +1,81 @@
 ---
-title: "Anaconda NLP environment pip"
+title: "Running from source: the NLP environment"
 ---
 
-# Anaconda, NLP Environment, pip
+**If you downloaded the NLP Suite zip (Windows or Mac), skip this page.** Python and every package the NLP Suite needs come with it, in its `python-env` folder. This page is for running the NLP Suite from source code.
 
-## STEP1 Install Anaconda & Python
+# Step 1: install Anaconda and create the NLP environment
 
-Nearly all NLP routines are written in Python. You will need Anaconda and Python installed in your machine for the NLP Suite to run.
+Nearly all NLP routines are written in Python. Download and install Anaconda from [anaconda.com](https://www.anaconda.com/download). Then, in a terminal (Mac) or the Anaconda Prompt (Windows), create an environment called NLP with Python 3.13 and switch to it:
 
-STEP1 will do that for you, downloading and installing the latest Anaconda and Python. **No hard done if you already have Anaconda and Python installed on your machine and you run STEP1. The script will simply exit.**
+```bash
+conda create -n NLP python=3.13 -y
+conda activate NLP
+```
 
-## STEP2: Install all Python (and Java) packages
+# Step 2: install the Python packages
 
-The NLP Suite scripts rely on a wide range of specialized Python packages. These packages need to be installed in the NLP environment.
+From the main NLP Suite folder, still in the NLP environment, install everything the NLP Suite needs:
 
-STEP2 will do that automatically for you installing all Python packages required by the NLP Suite to run.
+```bash
+pip install -r requirements.txt
+pip install -r requirements-windows.txt    # on a Mac: requirements-mac.txt
+python -m spacy download en_core_web_sm
+```
 
-## _requirements.txt_
+`requirements.txt`, in the main NLP Suite folder, lists every Python package the NLP Suite uses, with the versions it is tested with.
 
-The script basically runs the following pip command.
+# What pip is
 
-_pip install – r requirements.txt_
+**pip** installs Python packages. For instance,
 
-requirements.txt, housed in the main NLP Suite directory, contains a complete list of all Python packages required by the NLP Suite to run.
+```bash
+pip install pandas
+```
 
-## _The pip command: What is pip?_
+installs the pandas package in the environment you are in.
 
-**pip** is a package-management system written in Python used to install and manage software packages. Thus, if you open a command line/prompt and type
+# When the NLP Suite asks for a new package
 
-_pip install pandas_
+New tools sometimes need a package that was not in `requirements.txt` when you ran step 2. The NLP Suite then tells you which package is missing; install it in the NLP environment with `pip install` and the package name.
 
-![](media/TIPS_NLP_Anaconda_NLP_environment_pip/0002-02.png)
+If the installation of a package (e.g., pdfminer.six) gives a permission error, add `--user`:
 
-The command will install the pandas package.
+```bash
+pip install pdfminer.six --user
+```
 
-## _Install new Python packages via pip_
+# pip says the package is installed, but the NLP Suite says it is not
 
-STEP2 will install all Python packages required to run the NLP Suite. But new algorithms are constantly added to the NLP Suite. These new algorithms may require Python packages not originally listed in requirements.txt when you ran STEP2.
+Packages are installed in one Anaconda environment at a time, and the NLP Suite runs in the NLP environment. A new terminal usually opens in the *base* environment, and the start of the prompt says which one you are in:
 
-When that happens, the NLP Suite detects a missing package and will warn you that you need to use the pip install command in command line/terminal to install that specific package. For instance,
+```
+(base) C:\NLP-Suite>
+```
 
-_pip install pandas_
+A package installed there is invisible to the NLP Suite. Switch to the NLP environment first, then install:
 
-Anaconda sets up different projects in specific environments. The NLP Suite is automatically setup in an environment called NLP.
+```bash
+conda activate NLP
+pip install pandas
+```
 
-_Permission error_
+The prompt now starts with `(NLP)`.
 
-The installation of some packages (e.g., pdfminer.six) may give you a permission error. In that case, add --user to the pip command, for instance,
+## Mac: still not found
 
-_pip install pdfminer.six --user_
+Since macOS 10.15 (Catalina) the default shell is zsh. If packages (e.g., spaCy) still fail to install, you may be running the older bash shell. Switch to zsh:
 
-## _pip command does not work_
+```bash
+chsh -s /bin/zsh
+```
 
-You have installed the pandas package using the pip install command. But when you run the NLP Suite gives you the error that pandas was not installed. Yet, you have done that a number of times following the instructions given by the NLP Suite. **What is going on?**
+or, to stay with bash, let conda set it up, then run step 2 again:
 
-**All packages in Python are installed in specific Anaconda environments** . The NLP Suite is setup in the NLP environment. If you open a command line/terminal most likely it will open the _base_ environment.
+```bash
+conda init bash
+```
 
-![](media/TIPS_NLP_Anaconda_NLP_environment_pip/0002-15.png)
+# More commands
 
-If you installed pandas in the base environment, it will not be recognized by the NLP Suite. You need to uninstall it from the base environment and install it in the NLP environment.
-
-**If base appears in command line/terminal, you are in the wrong environment. But how do you get to the right NLP environment?**
-
-## STEP3: Setup the NLP Anaconda environment for pip
-
-The easiest way to open a command line/terminal in the right NLP environment is by running STEP3. **You need to do that only once (but no harm if you accidentally do that repeatedly).** After running STEP3, whenever you open a command line/terminal and type NLP (caps) you will be placed automatically in the right NLP environment.
-
-![](media/TIPS_NLP_Anaconda_NLP_environment_pip/0003-04.png)
-
-At that point you can successfully pip install any Python package to be used by the NLP Suite.
-
-**You can also switch to the right NLP environment by typing**
-
-_conda activate NLP_
-
-But then you will also need to change directory (CD) to the src directory under the main NLP Suite directory.
-
-STEP3 will run automatically both commands for you. Much easier!
-
-**_pip command STILL does not work: Mac users (bash and zsh)_**
-
-You are in the right NLP environment, you run the pip install pandas command and the NLP Suite continues to warn you that pandas is not installed. **What is going on?**
-
-Since macOS 10.15 (Catalina) the default macOS shell has been switched from bash to zsh. The NLP-Suite setup script has been optimized for zsh not bash. If you encounter errors with the installation of some Python packages (e.g., Stacy), most likely you are running bash. To ensure that you are running zhs open a command line/terminal and type
-
-_chsh -s /bin/zsh_
-
-If you are running bash, type
-
-_conda init bash_
-
-Then run STEP2 again.
-
-## TIPS_NLP_Anaconda & pip useful commands.pdf
-
-Read the TIPS file TIPS_NLP_Anaconda & pip useful commands.pdf for useful conda & pip commands.
+See [Useful conda and pip commands](<TIPS_NLP_Anaconda & pip useful commands.pdf>).

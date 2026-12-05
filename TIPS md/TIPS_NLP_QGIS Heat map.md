@@ -1,12 +1,12 @@
 ---
-title: "QGIS Heat map"
+title: "QGIS: heat maps"
 ---
 
 # Heatmaps
 
 To create a heatmap you will first need to have a map with a series of points displayed on it.
 
-To add points to a map you can import a delimited text files with some data and a set of coordinates for each point.
+To add points to a map you can import a delimited text file with some data and a set of coordinates for each point.
 
 After you added a layer from the imported file double click on the layer in the layer panel or right click on it and then choose “Properties”.
 
@@ -22,9 +22,9 @@ If you are not happy with any of the colors you can click on the “Edit” butt
 
 ![](media/TIPS_NLP_QGIS_Heat_map/0002-02.png)
 
-Note that in the picture above the first color picked for the gradient has the minimum level of opacity. This way, all the areas that have no data or correspond to the lowest level of “heat” are left with their previous color. In our case, if we hadn’t change the opacity level we would have had a map with a light orange tint all over it.
+Note that in the picture above the first color picked for the gradient has the minimum level of opacity. This way, all the areas that have no data or correspond to the lowest level of “heat” are left with their previous color. In our case, if we hadn’t changed the opacity level we would have had a map with a light orange tint all over it.
 
-Then you can choose to weight each point in the map according to a field in the imported data. In our data we have a dataset that contains a point for each of the counties in Georgia and another field that contains the frequency of lynchings of African Americans for each county. We choose in this example to weight each of our points according to the lynchings frequencies when creating the heatmap.
+Then you can choose to weight each point in the map according to a field in the imported data. In our data we have a dataset that contains a point for each of the counties in Georgia and another field that contains the frequency of lynchings of African Americans for each county. We choose in this example to weight each of our points according to the lynching frequencies when creating the heatmap.
 
 ![](media/TIPS_NLP_QGIS_Heat_map/0003-02.png)
 

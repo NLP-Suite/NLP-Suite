@@ -633,12 +633,10 @@ TIPS_lookup = {
     "Word similarity (Levenshtein edit distance)": "TIPS_NLP_Word similarity (Levenshtein edit distance).pdf",
     "File checker, converter, cleaner": "TIPS_NLP_File checker & converter & cleaner.pdf",
     "Filename checker": "TIPS_NLP_Filename checker.pdf",
-    "Text encoding": "TIPS_NLP_Text encoding.pdf",
     "utf-8 text encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Spelling checker": "TIPS_NLP_Spelling checker.pdf",
 }
 TIPS_options = (
-    "Text encoding",
     "utf-8 text encoding",
     "Spelling checker",
     "Word similarity (Levenshtein edit distance)",

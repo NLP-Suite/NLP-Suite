@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="0df41a9824be45a7abd1c1d804429489-0" class="displacy" width="395" height="110.0" direction="ltr" style="max-width: none; height: 110.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">Martin</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">Martin</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="103">se</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="103">REFLEX</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="176">bojí</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="176">fears</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="249">zvířat</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="249">animals</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="322">.</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="322">.</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0df41a9824be45a7abd1c1d804429489-0-0" stroke-width="1.5px" d="M113,38.0 113,25.833333333333336 176.0,25.833333333333336 176.0,38.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0df41a9824be45a7abd1c1d804429489-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">expl:pv</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M113,40.0 L109,32.0 117,32.0" fill="currentColor"/>
+</g>
+</svg>

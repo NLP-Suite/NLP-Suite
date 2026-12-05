@@ -455,11 +455,11 @@ videos_options = "Setup external software"
 
 TIPS_lookup = {
     "Stanford CoreNLP download install run": "TIPS_NLP_Stanford CoreNLP download install run.pdf",
-    "Topic modeling MALLET installation": "TIPS_NLP_Topic modeling Mallet installation.pdf",
+    "Topic modeling MALLET installation": "TIPS_NLP_Topic modeling MALLET installation.pdf",
     "Java download install": "TIPS_NLP_Java download install run.pdf",
     "Google API Key": "TIPS_NLP_GIS_Google API Key.pdf",
     "Gephi": "TIPS_NLP_Gephi network graphs.pdf",
-    "MALLET": "TIPS_NLP_Topic modeling Mallet.pdf",
+    "MALLET": "TIPS_NLP_Topic modeling MALLET.pdf",
     "WordNet": "TIPS_NLP_WordNet.pdf",
 }
 TIPS_options = (

@@ -1,5 +1,5 @@
 ---
-title: "Clausal Analysis"
+title: "Clause analysis"
 ---
 
 # Clausal analysis: Definition
@@ -10,23 +10,25 @@ Clausal analysis involves the division of sentences into their constituent claus
 
 Clausal analysis is based on the CoNLL table produced by the selected NLP parser. Stanza (the default NLP package) provides both dependency and constituency parsing. spaCy provides dependency parsing. Stanford CoreNLP provides PCFG and neural network parsers.
 
-Note: The Stanford CoreNLP neural network parser does NOT produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
+Note: The Stanford CoreNLP neural network parser does **not** produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
 
-The clausal tags used by the parsers are based on the Penn Treebank Project (https://web.archive.org/web/19970614160127/http://www.cis.upenn.edu/~treebank/)
+The clausal tags used by the parsers are based on the [Penn Treebank Project](https://catalog.ldc.upenn.edu/LDC99T42).
 
 # Sentence Level Tags
 
-| S | **Sentence** – simple declarative clause, i.e. one that is not introduced by a (possible empty) subordinating conjunction or a wh-word and that does not exhibit subject-verb inversion. |
+| Tag | Meaning |
 |---|---|
+| S | **Sentence** – simple declarative clause, i.e. one that is not introduced by a (possibly empty) subordinating conjunction or a wh-word and that does not exhibit subject-verb inversion. |
 | SBAR | **Subordinate clause**. Clause introduced by a (possibly empty) subordinating conjunction. |
 | SBARQ | Direct question introduced by a wh-word or a wh-phrase. Indirect questions and relative clauses should be bracketed as SBAR, not SBARQ. <br>John shuddered to think what the neighbors would say… <br>May wondered who else had a key to the door… |
-| SINV | Inverted declarative sentence, i.e. one in which the subject follows the tensed verb or modal. <br>“‘You will beat them,’ he said, and-marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, **beaten there they were**.” Winston Churchill, The Birth of Britain |
+| SINV | Inverted declarative sentence, i.e. one in which the subject follows the tensed verb or modal. <br>“‘You will beat them,’ he said, and – marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, **beaten there they were**.” Winston Churchill, The Birth of Britain |
 | SQ | Inverted yes/no question, or main clause of a wh-question, following the wh-phrase in SBARQ. <br>Where was John, and what was he doing? |
 
 # Phrase Level Tags
 
-| ADJP | Adjective Phrase. |
+| Tag | Meaning |
 |---|---|
+| ADJP | Adjective Phrase. |
 | ADVP | Adverb Phrase. |
 | CONJP | Conjunction Phrase. |
 | FRAG | Fragment. |
@@ -47,11 +49,11 @@ The clausal tags used by the parsers are based on the Penn Treebank Project (htt
 | WHNP | Wh-noun Phrase. Introduces a clause with an NP gap. May be null (containing the 0 complementizer) or lexical, containing some wh-word, e.g. who, which book, whose daughter, none of which, or how many leopards. |
 | WHPP | Wh-prepositional Phrase. Prepositional phrase containing a wh-noun phrase (such as of which or by whose authority) that either introduces a PP gap or is contained by a WHNP. |
 | X | Unknown, uncertain, or unbracketable. X is often used for bracketing typos and in bracketing the...the-constructions. |
-| 0 | 'Zero variant of "that" in subordinate clause' |
+| 0 | Zero variant of “that” in subordinate clause. |
 
 ## Prepositional Phrases (PP)
 
-The Britannica Dictionary ([https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases#:~:text=Answer,adjectives%2C%20adverbs%2C%20and%20verbs](https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases)) provides the following definition and examples of prepositional phrases.
+[The Britannica Dictionary](https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases) provides the following definition and examples of prepositional phrases.
 
 **A prepositional phrase is a group of words that begins with a preposition and ends with a noun, pronoun, or noun phrase (this noun, pronoun, or noun phrase is the object of the preposition).**
 
@@ -63,43 +65,43 @@ In the phrase “the book on the table” the prepositional phrase is “on the 
 
 In the sentence “I run in the morning” the prepositional phrase is “in the morning” and it modifies the verb “run” [it tells us when I run].
 
-In the sentence “the keys are under the table” the prepositional phrase “under the table” tells us where they keys are.
+In the sentence “the keys are under the table” the prepositional phrase “under the table” tells us where the keys are.
 
-In the sentence “the play starts at five o’clock” the prepositional phrase “at five o’clock” tells us when the play starts.”
+In the sentence “the play starts at five o’clock” the prepositional phrase “at five o’clock” tells us when the play starts.
 
-In the phrase “they keys to the house” the prepositional phrase “to the house” tells us about the keys [it tells us which keys they are/what the keys are for].
+In the phrase “the keys to the house” the prepositional phrase “to the house” tells us about the keys [it tells us which keys they are/what the keys are for].
 
-In the sentence “she looked around the living room for the cat” the prepositional phrase “around the living room” tells us where she looked” and the prepositional phrase “for the cat” tells us why she looked.
+In the sentence “she looked around the living room for the cat” the prepositional phrase “around the living room” tells us where she looked and the prepositional phrase “for the cat” tells us why she looked.
 
 # What clausal analysis says about style
 
-Sentences can be constructed in very different ways, with a mixture of the different types of clauses, of different types of combinations of phrase types. As John O’Hayre writes in his Goobledygook Has Gotta Go (1966):
+Sentences can be constructed in very different ways, with a mixture of the different types of clauses, of different types of combinations of phrase types. As John O’Hayre writes in his _Gobbledygook Has Gotta Go_ (1966):
 
-Well-handled inversion (SINV tag) makes for true and interesting variety. Winston Churchill, a master of the long sentence, was also a master of the inverted sentence; see how effectively he uses inversion in this sentence from The Birth of Britain: “‘You will beat them,’ he said, and-marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, beaten there they were.”
+> Well-handled inversion (SINV tag) makes for true and interesting variety. Winston Churchill, a master of the long sentence, was also a master of the inverted sentence; see how effectively he uses inversion in this sentence from The Birth of Britain: “‘You will beat them,’ he said, and – marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, beaten there they were.”
 
 Clausal measures (e.g., SINV for inversion) and plots in the NLP Suite provide ways of tapping an author’s style.
 
-See also the TIPS file on style.
+See also [Style analysis](<TIPS_NLP_Style analysis.pdf>).
 
 # Other useful tools
 
 ## Sentence complexity
 
-You can compute measures of sentence complexity using the java script Sentence_Complexity.jar.
+You can compute measures of sentence complexity with the “Sentence complexity” option of the Sentence analysis GUI.
 
 ## Visualizing the parse tree
 
-Do try visualizing the parse tree using the java script dependenSee.jar.
+Do try visualizing the parse tree with the “Visualize sentence structure (via dependency tree)” option of the Sentence analysis GUI.
 
 ![](media/TIPS_NLP_Clause_analysis/image2.png)
 
 ## Text readability
 
-The text readability script provides several measures of readability, in terms of how many years of formal education it takes to understand a text, starting from grade 1 (of the American education system).
+The “Sentence/text readability (via textstat)” option of the Sentence analysis GUI provides several measures of readability, in terms of how many years of formal education it takes to understand a text, starting from grade 1 (of the American education system).
 
 ## Unusual words
 
-Unusual words (and not just because a word is misspelled) do not contribute to sentence complexity at the syntactical level but they do contribute to text readability at the semantic level. Run the NLTK algorithm to get a list of unusual words in your documents.
+Unusual words (and not just because a word is misspelled) do not contribute to sentence complexity at the syntactical level but they do contribute to text readability at the semantic level. Run “Vocabulary (via NLTK unusual words)” in the Style analysis GUI to get a list of unusual words in your documents.
 
 ## n-grams and hapax legomena
 
@@ -107,4 +109,4 @@ n-grams and words that only occur once in a text (called hapax legomena, singula
 
 # References
 
-O’Hayre, John. 1966. Goobledygook Has Gotta Go. Washington, D.C.: U.S. Government Printing Office No. 0-206-141.
+O’Hayre, John. 1966. _Gobbledygook Has Gotta Go_. Washington, D.C.: U.S. Government Printing Office No. 0-206-141.

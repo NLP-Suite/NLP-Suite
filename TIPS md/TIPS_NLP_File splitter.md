@@ -2,27 +2,25 @@
 title: "File splitter"
 ---
 
-# File Splitter
-
 # A file splitter GUI
 
-When you run in command line python NLP_main.py, under General tools, Data & File Handling Tools, select the option File splitter to open the File splitter GUI.
+In the NLP Suite main menu, under GENERAL UTILITY, Pre-processing, select File splitter (file content) to open the File splitter GUI; or open File handler (all options), under Data & files or Pre-processing, and click File splitter (Open GUI).
 
 ![](media/TIPS_NLP_File_splitter/0001-05.png)
 
-You can also run directly in command line python file_splitter_main.py to open that same GUI. Once active, the file splitter GUI provides several options for splitting files.
+When running from source code, you can also open the same GUI with `python src/file_splitter_main.py`. Once active, the file splitter GUI provides several options for splitting files.
 
 ![](media/TIPS_NLP_File_splitter/0002-00.png)
 
-# What does a files splitter do?
+# What does a file splitter do?
 
 It takes a text file and splits it into a set of smaller subfiles using a variety of criteria.
 
-# _Split options_
+## Split options
 
 The GUI provides several options for splitting.
 
-_Split a previously merged file_
+### Split a merged file with filename embedded in separator strings
 
 You can split a previously merged file with filenames embedded in start/end strings (e.g., \<@#The New York Times_11-02-1992_4_1#@>). **You can only split a merged file if the merged file contains special start/end strings. The algorithm uses these strings to split the file.**
 
@@ -38,15 +36,13 @@ In INPUT the splitter script expects two types of txt-type files
 
 In OUTPUT, the script will split the main file into sub-documents, one document for each of the headings listed in the TOC file.
 
-_Split using a maximum number of words_
+### Split by number of words
 
-You can split a txt file into separate files using a maximum number of words as the criterion
+You can split a txt file into separate files using a maximum number of words as the criterion for splitting.
 
-# for splitting.
+Enter the maximum number of words in each split file in the first box next to the option; the second box, always disabled, shows the number of words in the selected file.
 
-The number of words in the selected file is displayed in the second widget of the GUI option, “Word count in selected file.” You will need to enter to desired maximum number of words in each split file in the third widget, Max word count in split files.
-
-_Split using single words or collocations_
+_Split by word(s)_
 
 You can split a text file into separate files using single words or collocations, i.e., combinations of words such as “coming out,” “standing in line,” as the criterion for splitting.
 
@@ -54,15 +50,31 @@ You have the option to **lemmatize** the expression you entered (thus, the expre
 
 You also have the option to split a file by the **First occurrence** of the expression entered (which would always result in two txt output files) or of splitting the file at every occurrence of the expression entered (thus leading to multiple output txt files, one for each occurrence of the expression).
 
-THE SCRIPT CAN EITHER SEARCH IN A CONLL TABLE OR IN TEXT FILE.
+THE SCRIPT CAN EITHER SEARCH IN A CoNLL TABLE OR IN TEXT FILE.
 
-_Split using special string values_
+### Split by string
 
 You can split a text file into separate files using special string values as the criterion for splitting. **The option is currently under generalizing and testing.**
 
+### Split by an empty blank line
+
+Splits a txt file at every blank line.
+
+_Split by a line that starts with a number (like a bullet point)_
+
+Splits a txt file at every line that begins with a number followed by the characters you enter (e.g., . ).
+
+_Split by Beginning-Middle-End K-sentences and Split by word(s) (extract sentences)_
+
+Extract sentences rather than split the whole file.
+
+### Split csv merged file into separate files by Document ID
+
+Splits a csv file into one csv per Document ID.
+
 # Why would you split files?
 
-There are scripts that can only deal with a maximum number of characters (more than words). Thus, Stanford CoreNLP can process up to 100,000 characters. The DBpedia script also seems to break with longer files. The NLP Suite script for CoreNLP and DBpedia automatically split the text below the maximum allowed.
+There are scripts that can only deal with a maximum number of characters (more than words). Thus, Stanford CoreNLP can process up to 100,000 characters. DBpedia also fails on long files. The NLP Suite splits long texts automatically before sending them to Stanford CoreNLP or DBpedia.
 
 But there may be also analytical reasons for splitting a text. Thus, if you are analyzing novels, you may wish to investigate what changes in the different chapters: scenes, characters, linguistic features. Splitting by TOC would help you approach these differences. If you are investigating gay men autobiographical short stories, you may wish to see what changes before and after the “coming out”: does sentiment analysis highlight more or less happiness in the two chunks of text? Do social relations (family, friends) change? Splitting the stories at the first occurrence of “coming out” would allow you answer these questions.
 
@@ -70,14 +82,12 @@ But there may be also analytical reasons for splitting a text. Thus, if you are 
 
 In INPUT the different split scripts expect either a single file or a set of text files in an input directory.
 
-# The option “Split using Table of Contents (TOC)” has different arguments (see above).
+The option “Split using Table of Contents (TOC)” has different arguments (see above).
 
 # Output
 
-In OUTPUT, the script will generate the split files in a subdirectory, named split_files, of the directory of the input file or directory.
-
-**The option “Split using Table of Contents (TOC)” has different arguments (see above).**
+In OUTPUT, the script writes the split files to a subdirectory whose name starts with split_files and names the option and the input file (e.g., split_files_9000_\<file name> for a split by 9,000 words); the TOC option writes them to \<file name>_sections.
 
 # References
 
-TIPS_NLP_File merger.pdf
+[File merger](<TIPS_NLP_File merger.pdf>)

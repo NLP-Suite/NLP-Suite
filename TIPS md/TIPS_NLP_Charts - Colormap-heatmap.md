@@ -1,8 +1,6 @@
 ---
-title: "Charts - Colormap-heatmap"
+title: "Heat maps (color maps)"
 ---
-
-# Colormap/heatmap Chart
 
 # The Colormap/heatmap chart
 
@@ -14,9 +12,17 @@ A colormap, also called heatmap, is a two-dimensional data visualization techniq
 
 Suppose that you have selected in input the CoNLL table csv file produced by the Stanford CoreNLP neural network parser with the newspaper articles stored in the sampleData subdirectory of the NLP Suite lib directory. The csv file has the following layout.
 
-![](media/TIPS_NLP_Charts_Colormap_heatmap/0002-00.png)
+| ID | Form | Lemma | POS | NER | Head | DepRel | Sentence ID | Document ID | Document |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Picture | picture | VB | O | 0 | ROOT | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 2 | a | a | DT | O | 7 | det | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 3 | middle | middle | NN | IDEOLOGY | 5 | compound | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 4 | - | - | HYPH | IDEOLOGY | 5 | punct | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 5 | class | class | NN | IDEOLOGY | 7 | compound | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 6 | American | American | JJ | NATIONALITY | 7 | amod | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
+| 7 | family | family | NN | O | 1 | obj | 1 | 1 | A Spool of Blue Thread_Anne Tyler_Rebecca Pepper Sinkler_02-13-2015.txt |
 
-When you select the Colormap/heatmap visualization option, like all visualization options of the Suite, if the csv file contains a Document header, it will be automatically selected for convenience, since you may typically want to see how some field values change across documents.
+When you select Colormap/heatmap in the Visualize categorical data menu of the Categorical tab, like all visualization options of the Suite, if the csv file contains a Document header, it will be automatically selected for convenience, since you may typically want to see how some field values change across documents.
 
 ![](media/TIPS_NLP_Charts_Colormap_heatmap/0002-02.png)
 
@@ -30,11 +36,11 @@ Upon clicking RUN, the algorithm will summarize your selection telling you how i
 
 And here is the resulting chart, with default values (blue hue and top 20 rows only).
 
-![](media/TIPS_NLP_Charts_Colormap_heatmap/0004-00.png)
+![](media/TIPS_NLP_Charts_Colormap_heatmap/colormap_blue.png)
 
 The darker blues tell you how frequently each Lemma word is used across the different documents.
 
-The GUI also allows you to change the number of rows displayed, the color hue too be used, and whether any data transformation is requested.
+The Colormap/heatmap row also allows you to change the number of rows displayed (Max rows), the colors to be used, and whether any data transformation is requested (Normalize: Min-Max, Z-score, Square root, Log, Ln).
 
 ![](media/TIPS_NLP_Charts_Colormap_heatmap/0004-03.png)
 
@@ -48,12 +54,21 @@ To change the default blue, click on any of the color buttons, e.g., red.
 
 ![](media/TIPS_NLP_Charts_Colormap_heatmap/0006-00.png)
 
-With our touchpad, select the part of the color area you want to use for the lighter hue, then click OK.
+With your mouse or touchpad, select the part of the color area you want to use for the lighter hue, then click OK.
 
 Do the same for the darker red hue.
 
-![](media/TIPS_NLP_Charts_Colormap_heatmap/0007-00.png)
+![](media/TIPS_NLP_Charts_Colormap_heatmap/colormap_red.png)
 
 In output you will also see a csv file with the dataframe values (colormap_dataframe.csv), where you can see the actual computed frequencies grouped by Document (or whichever group field you would have selected).
 
-![](media/TIPS_NLP_Charts_Colormap_heatmap/0007-02.png)
+| Lemma | A Spool of Blue Thread | Barkskins | Career of Evil | Sweetbitter | The Fixer |
+|---|---|---|---|---|---|
+| A. | 0 | 0 | 0 | 1 | 0 |
+| Abby | 9 | 0 | 0 | 0 | 0 |
+| Achille | 0 | 3 | 0 | 0 | 0 |
+| Alfred | 0 | 0 | 0 | 1 | 0 |
+| Amanda | 1 | 0 | 0 | 0 | 0 |
+| Anne | 2 | 0 | 0 | 0 | 0 |
+| Annie | 0 | 2 | 0 | 0 | 0 |
+| Anthony | 0 | 0 | 0 | 1 | 0 |

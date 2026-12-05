@@ -856,7 +856,7 @@ TIPS_lookup = {
     "Stanford CoreNLP coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",

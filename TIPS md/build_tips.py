@@ -40,7 +40,7 @@ def media_dir(name):
 def source_hash(name):
     """sha256 of the .md file, of every picture in its media folder (names and bytes) and of the build settings."""
     h = hashlib.sha256()
-    for setting in ("pandoc.yaml", "html.lua"):
+    for setting in ("pandoc.yaml", "html.lua", "tips.typst"):
         with open(os.path.join(HERE, setting), "rb") as f:
             h.update(f.read())
     with open(os.path.join(HERE, name + ".md"), "rb") as f:

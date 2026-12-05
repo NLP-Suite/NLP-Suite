@@ -1,12 +1,12 @@
 ---
-title: "QGIS Change dots style"
+title: "QGIS: dot style"
 ---
 
 # Change dots style
 
 From the properties form of a layer that you can open by double clicking on it you can change the style of the visualization on the map of the data. If your data contains geographical coordinates then, right after the import in QGIS, you will see some dots appear on the map (note that you will not see any map behind the dots if you will not add also a shape file with the map data).
 
-If you click on the Style tab of the property form you have access to a series of options.
+If you click on the Symbology tab (called Style before QGIS 3) of the property form you have access to a series of options.
 
 ![](media/TIPS_NLP_QGIS_Change_dots_style/0001-03.png)
 
@@ -24,6 +24,6 @@ To do that you can click on the button next to the “Size” option then select
 
 ![](media/TIPS_NLP_QGIS_Change_dots_style/0003-01.png)
 
-If you want to use the dots in your map to create a heat map you can to it by selecting the option displayed in the following picture.
+If you want to use the dots in your map to create a heat map you can do it by selecting the option displayed in the following picture.
 
 ![](media/TIPS_NLP_QGIS_Change_dots_style/0004-00.png)

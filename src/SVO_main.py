@@ -1988,7 +1988,7 @@ videos_lookup = {"SVO": "https://www.youtube.com/watch?v=QsMD6Kqpjas"}
 videos_options = "SVO"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",

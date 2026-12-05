@@ -1,0 +1,113 @@
+// The TIPS look: pandoc's Typst template (pandoc -D typst) with its own page, type and title (build_tips.py
+// passes it through pandoc.yaml). One accent colour, a sans-serif face, rules only where they separate things.
+#let accent = rgb("#2b5c8a")
+#let muted = luma(110)
+#let hairline = 0.5pt + luma(215)
+
+#let conf(title: none, doc) = {
+  set document(title: title)
+  set page(
+    paper: "us-letter",
+    margin: (x: 1in, top: 0.85in, bottom: 0.85in),
+    header: context if counter(page).get().first() > 1 {
+      set text(size: 8pt, fill: muted)
+      [NLP Suite TIPS #h(0.6em) · #h(0.6em) #title]
+    },
+    footer: context {
+      set text(size: 8pt, fill: muted)
+      align(right, counter(page).display("1"))
+    },
+  )
+  set text(
+    font: "Libertinus Serif",
+    size: 11pt,
+    fill: luma(30),
+    lang: "en",
+    region: "US",
+  )
+  set par(justify: false, leading: 0.6em, spacing: 0.9em)
+  show raw: set text(font: "DejaVu Sans Mono", size: 0.92em)
+  show raw.where(block: false): it => box(fill: luma(244), inset: (x: 3pt), outset: (y: 2.5pt), radius: 2pt, it)
+  show raw.where(block: true): it => block(fill: luma(246), inset: 9pt, radius: 4pt, width: 100%, it)
+  show link: set text(fill: accent)
+
+  // headings: weight and size, no colour; level 1 gets room above it
+  set heading(numbering: none)
+  show heading: set text(weight: "bold", hyphenate: false)
+  show heading.where(level: 1): it => block(above: 1.45em, below: 0.65em, text(size: 14.5pt, it.body))
+  show heading.where(level: 2): it => block(above: 1.2em, below: 0.55em, text(size: 12pt, it.body))
+  show heading.where(level: 3): it => block(above: 1em, below: 0.5em, text(size: 11pt, it.body))
+  show heading.where(level: 4): it => block(above: 1em, below: 0.5em, text(size: 11pt, weight: "regular", style: "italic", it.body))
+
+  set list(marker: text(fill: accent, size: 0.9em, [•]), indent: 0.2em, body-indent: 0.6em, spacing: 0.55em)
+  set enum(indent: 0.2em, body-indent: 0.6em, spacing: 0.55em, numbering: n => text(fill: accent, [#n.]))
+  set terms(hanging-indent: 1.5em)
+
+  // tables: header row tinted, light rules between rows, none between columns
+  set table(
+    inset: (x: 6pt, y: 5pt),
+    align: left,
+    stroke: (_, y) => (
+      top: if y == 0 { 0.8pt + luma(150) } else { none },
+      bottom: if y == 0 { 0.8pt + luma(150) } else { hairline },
+    ),
+    fill: (_, y) => if y == 0 { luma(245) },
+  )
+  show table: set text(size: 9.5pt, hyphenate: true)
+  show table: set par(leading: 0.6em)
+  show table.cell.where(y: 0): strong
+  show figure: set block(breakable: true, above: 1em, below: 1em)
+  show figure.caption: set text(size: 9pt, fill: muted)
+
+  // pictures: screenshots get a hairline frame so a white window does not melt into the page
+  show image: it => box(stroke: hairline, radius: 2pt, clip: true, it)
+
+  show quote.where(block: true): it => block(
+    stroke: (left: 2pt + luma(205)), inset: (left: 12pt, y: 4pt), text(fill: luma(70), it.body),
+  )
+
+  show outline: set text(size: 10pt)
+  set outline(title: text(size: 9pt, weight: "bold", fill: muted, tracking: 0.08em, upper[Contents]), indent: 1.2em)
+  set outline.entry(fill: box(width: 1fr, repeat(text(fill: luma(200), [.#h(3pt)]))))
+  show outline.entry: set block(above: 0.4em)
+  show outline.entry.where(level: 1): set block(above: 0.65em)
+
+  // title block: a small label, the title, a hairline
+  if title != none {
+    block(below: 0.9em, stack(
+      spacing: 9pt,
+      text(size: 8.5pt, weight: "bold", fill: accent, tracking: 0.1em, upper[NLP Suite · TIPS]),
+      text(size: 21pt, weight: "bold", fill: luma(15), hyphenate: false, title),
+      line(length: 100%, stroke: hairline),
+    ))
+  }
+  doc
+}
+
+#let horizontalRule = line(length: 100%, stroke: hairline)
+#let divider = horizontalRule
+
+$for(header-includes)$
+$header-includes$
+
+$endfor$
+#show: doc => conf(
+$if(title)$
+  title: [$title$],
+$endif$
+  doc,
+)
+
+$for(include-before)$
+$include-before$
+
+$endfor$
+$if(toc)$
+#block(below: 1.1em, outline(depth: $toc-depth$))
+$endif$
+
+$body$
+$for(include-after)$
+
+$include-after$
+$endfor$

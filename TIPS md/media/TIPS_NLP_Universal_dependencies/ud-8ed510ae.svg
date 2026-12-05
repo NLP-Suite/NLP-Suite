@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="0c9f5ef23c9547e09ccda84f793a2345-0" class="displacy" width="541" height="110.0" direction="ltr" style="max-width: none; height: 110.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">Let</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="103">'s</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="103"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="176">face</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="176"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="249">it</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="249"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="322">we</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="322"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="395">'re</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="395"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="468">annoyed</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="468"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0c9f5ef23c9547e09ccda84f793a2345-0-0" stroke-width="1.5px" d="M40,38.0 40,25.833333333333336 468.0,25.833333333333336 468.0,38.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0c9f5ef23c9547e09ccda84f793a2345-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">parataxis</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M468.0,40.0 L472.0,32.0 464.0,32.0" fill="currentColor"/>
+</g>
+</svg>

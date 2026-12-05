@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="67ae9da84641431c95ca4616cbbfea87-0" class="displacy" width="355" height="106.0" direction="ltr" style="max-width: none; height: 106.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="58.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">the</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="58.0">
+    <tspan class="displacy-word" fill="currentColor" x="95">fact</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="95"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="58.0">
+    <tspan class="displacy-word" fill="currentColor" x="160">that</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="160"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="58.0">
+    <tspan class="displacy-word" fill="currentColor" x="225">nobody</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="225"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="58.0">
+    <tspan class="displacy-word" fill="currentColor" x="290">cares</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="290"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-67ae9da84641431c95ca4616cbbfea87-0-0" stroke-width="1.5px" d="M105,34.0 105,23.166666666666664 290.0,23.166666666666664 290.0,34.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-67ae9da84641431c95ca4616cbbfea87-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">acl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M290.0,36.0 L294.0,28.0 286.0,28.0" fill="currentColor"/>
+</g>
+</svg>

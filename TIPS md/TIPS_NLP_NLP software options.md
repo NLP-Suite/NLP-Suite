@@ -1,74 +1,75 @@
 ---
-title: "NLP software options"
+title: "NLP packages: CoreNLP, spaCy, Stanza and more"
 ---
 
 # Natural Language Processing (NLP): Software Options
 
 ## SOFTWARE OPTIONS
 
-Topic modeling
+The NLP Suite itself parses and annotates with Stanford CoreNLP, Stanza or spaCy (chosen in the menu’s Parser & language setup), finds named entities with BERT, GLiNER, spaCy, Stanford CoreNLP or Stanza, and models topics with BERTopic, MALLET or Gensim. The programs below are other options, most of them outside the NLP Suite.
 
-A good **freeware topic modeling** program for the English language is Mallet (http://mallet.cs.umass.edu/), although it is no longer supported. Gensim is a good Python implementation of topic modeling (https://www.machinelearningplus.com/nlp/topic-modeling- gensim-python/).
+### Topic modeling
 
-Lemmatizers
+A good **freeware topic modeling** program for the English language is [MALLET](http://mallet.cs.umass.edu/). Gensim is a good Python implementation of topic modeling ([this Gensim tutorial](https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/)).
+
+### Lemmatizers
 
 Good **freeware lemmatizers** for the English language (but some can process other languages as well) are the Stanford lemmatizer, TreeTagger, AntCon, LemmaGen.
 
-NER (Name Entity Recognition)
+### NER (Named Entity Recognition)
 
 Good **freeware NER** programs are the Stanford NER, Open NLP Apache, GATE, NLTK.
 
-POS (Part of Speech tagger), Tokenizer, Sentence Splitter
+### POS (Part of Speech tagger), Tokenizer, Sentence Splitter
 
-Good **freeware Part of Speech tagger, tokenizer, and sentence splitter** are GATE, Stanford
-
-## parser.
+Good **freeware Part of Speech tagger, tokenizer, and sentence splitter** are GATE, Stanford parser.
 
 ## GENERAL NLP TOOLS
 
 ## Apache OpenNLP
 
-You can read about Apache OpenNLP at https://opennlp.apache.org/). From the Apache OpenNLP website: “The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. It supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. Apache OpenNLP also includes maximum entropy and perceptron based machine learning.”
+You can read about [Apache OpenNLP](https://opennlp.apache.org/). From the Apache OpenNLP website: “The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. It supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. Apache OpenNLP also includes maximum entropy and perceptron based machine learning.”
 
 ## ClearNLP
 
-ClearNLP is not directly supported in PC-ACE. You can read about it at https://code.google.com/archive/p/clearnlp/ and download it at https://github.com/clir/clearnlp.
+ClearNLP is not part of the NLP Suite. You can read about it at [ClearNLP's archived project page](https://code.google.com/archive/p/clearnlp/) and download it at [GitHub](https://github.com/clir/clearnlp).
 
-From the ClearNLP website: "This project provides fast and robust NLP components implemented in Java."
+From the ClearNLP website: “This project provides fast and robust NLP components implemented in Java.”
 
 It appears that the last updates date back to 2013.
 
 ## GATE
 
-GATE, an NLP tool developed at the University of Sheffield, UK, can be downloaded at
-
-https://gate.ac.uk/  From the GATE website: “GATE is an open source software toolkit capable of solving almost any text processing problem. It has a mature and extensive community of developers, users, educators, students and scientists. It is used by corporations, SMEs, research labs and Universities worldwide. It has a world-class team of language processing developers.
+GATE, an NLP tool developed at the University of Sheffield, UK, can be downloaded at [GATE](https://gate.ac.uk/). From the GATE website: “GATE is an open source software toolkit capable of solving almost any text processing problem. It has a mature and extensive community of developers, users, educators, students and scientists. It is used by corporations, SMEs, research labs and Universities worldwide. It has a world-class team of language processing developers.”
 
 ## NLTK
 
-NLTK  (Natural Language Toolkit) can download it at http://www.nltk.org/install.html. From the NLTK website: “NLTK is a leading platform for building Python programs to work with human language data. It provides easy-to-use interfaces to over 50 corpora and lexical resources such as WordNet, along with a suite of text processing libraries for classification, tokenization, stemming, tagging, parsing, and semantic reasoning, wrappers for industrial-strength NLP libraries.
-
-### NLTK IS NO LONGER SUPPORTED AND UPDATED.
+You can download NLTK (Natural Language Toolkit) at [nltk.org](http://www.nltk.org/install.html). From the NLTK website: “NLTK is a leading platform for building Python programs to work with human language data. It provides easy-to-use interfaces to over 50 corpora and lexical resources such as WordNet, along with a suite of text processing libraries for classification, tokenization, stemming, tagging, parsing, and semantic reasoning, wrappers for industrial-strength NLP libraries.”
 
 ## Stanford CoreNLP
 
 Several different (mostly freeware) tools are available in computational linguistics. But, certainly, the freeware, open source, Stanford CoreNLP, provides the gold standard in NLP.
 
-We read on the Stanford CoreNLP website (http://nlp.stanford.edu/software/corenlp.shtml):
+We read on the [Stanford CoreNLP website](https://stanfordnlp.github.io/CoreNLP/):
 
-Stanford CoreNLP provides a set of natural language analysis tools which can take raw text input and give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, and mark up the structure of sentences in terms of phrases and word dependencies, indicate which noun phrases refer to the same entities,
-
-indicate sentiment, etc. Stanford CoreNLP is an integrated framework. Its goal is to make it very easy to apply a bunch of linguistic analysis tools to a piece of text. Starting from plain text, you can run all the tools on it with just two lines of code. It is designed to be highly flexible and extensible. With a single option you can change which tools should be enabled and which should be disabled. Its analyses provide the foundational building blocks for higher-level and domain-specific text understanding applications.
+> Stanford CoreNLP provides a set of natural language analysis tools which can take raw text input and give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, and mark up the structure of sentences in terms of phrases and word dependencies, indicate which noun phrases refer to the same entities, indicate sentiment, etc. Stanford CoreNLP is an integrated framework. Its goal is to make it very easy to apply a bunch of linguistic analysis tools to a piece of text. Starting from plain text, you can run all the tools on it with just two lines of code. It is designed to be highly flexible and extensible. With a single option you can change which tools should be enabled and which should be disabled. Its analyses provide the foundational building blocks for higher-level and domain-specific text understanding applications.
 
 Stanford CoreNLP is written in Java and licensed under the GNU General Public License (v3 or later; in general Stanford NLP code is GPL v2+, but CoreNLP uses several Apache-licensed libraries, and so the composite is v3+). Source is included. Note that this is the full GPL, which allows many free uses, but not its use in proprietary software which is distributed to others. The download is 260 MB and requires Java 1.8+.
 
-The Stanford CoreNLP provides the gold standard among NLP parsers. The Stanford CoreNLP parser uses a state-of-the-art Probabilistic Context free Grammar (PCFG) (Klein and Manning 2003).
+The Stanford CoreNLP parser uses a state-of-the-art Probabilistic Context free Grammar (PCFG) (Klein and Manning 2003).
 
-Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.” In _Proceedings of the 41st Annual Meeting on Association for Computational Linguistics_ , pp. 423–430. Association for Computational Linguistics.
+Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.” In _Proceedings of the 41st Annual Meeting on Association for Computational Linguistics_, pp. 423–430. Association for Computational Linguistics.
 
-**To run the Stanford CoreNLP you need to download and install the freeware Java and Stanford CoreNLP and other CoreNLP components. See relevant TIPS file.**
+**Stanford CoreNLP is optional. The downloaded NLP Suite comes with Java, so you only download Stanford CoreNLP, from the menu’s Setup for external software. See [Installing Stanford CoreNLP](<TIPS_NLP_Stanford CoreNLP download install run.pdf>).**
 
-![](media/TIPS_NLP_NLP_software_options/0003-05.png)
+If Java stops with the error below, CoreNLP was given more memory than Java can use; see [Stanford CoreNLP: memory problems](<TIPS_NLP_Stanford CoreNLP memory issues.pdf>).
+
+```
+Invalid maximum heap size: -Xmx4g
+The specified size exceeds the maximum representable size.
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+```
 
 ## CoreNLP and its multiple NLP tools
 
@@ -76,21 +77,21 @@ Stanford CoreNLP integrates many of our NLP tools, including the part-of-speech 
 
 ## CoreNLP and the languages it can deal with
 
-The basic distribution provides model files for the analysis of English, but the engine is compatible with models for other languages. Below you can find packaged models for Chinese and Spanish, and Stanford NLP models for German and Arabic are usable inside CoreNLP.
+The basic distribution provides model files for the analysis of English, but the engine is compatible with models for other languages. Stanford also distributes models for other languages (Arabic, Chinese, French, German, Hungarian, Italian, Spanish); see [Stanford CoreNLP: languages](<TIPS_NLP_Stanford CoreNLP supported languages.pdf>).
 
 ## FURTHER TEXTUAL ANALYSIS  TOOLS
 
 ## AntCONC
 
-AntCONC is a freeware textual analysis software developed by Lawrence Anthony. From the AntCONC website (http://www.laurenceanthony.net/software.html) we read: “A freeware corpus analysis toolkit for concordancing and text analysis.”
+AntCONC is a freeware textual analysis software developed by Laurence Anthony. From the [AntCONC website](http://www.laurenceanthony.net/software.html) we read: “A freeware corpus analysis toolkit for concordancing and text analysis.”
 
-Automap
+## AutoMap
 
-From the Automap website (http://www.casos.cs.cmu.edu/projects/automap/) one reads: Extract, Analyze and Represent Relational Data from Texts
+From the [AutoMap website](http://web.archive.org/web/20250429043040/http://casos.cs.cmu.edu/projects/automap/) (an archived copy; CMU has taken the page down) one reads: Extract, Analyze and Represent Relational Data from Texts
 
 AutoMap is a text mining tool developed by CASOS at Carnegie Mellon. Input: one or more unstructured texts.
 
-Output: DyNetML files and CS files. AutoMap is designed to work seamlessly with ORA.
+Output: DyNetML files and csv files. AutoMap is designed to work seamlessly with ORA.
 
 AutoMap enables the extraction of information from texts using Network Text Analysis methods. AutoMap supports the extraction of several types of data from unstructured documents. The type of information that can be extracted includes: content analytic data (words and frequencies), semantic network data (the network of concepts), meta-network data (the cross classification of concepts into their ontological category such as people, places and things and the connections among these classified concepts), and sentiment data (attitudes, beliefs).
 
@@ -104,21 +105,19 @@ AutoMap subsumes classical Content Analysis by analyzing the existence, frequenc
 
 ## KNIME
 
-KNIME Analytics Platform can download at https://www.knime.org/downloads/overview. From the KNIME website: “KNIME® Analytics Platform is the leading open solution for data-driven innovation, helping you discover the potential hidden in your data, mine for fresh insights, or predict new futures. Our enterprise-grade, open source platform is fast to deploy, easy to scale and intuitive to learn. With more than 1000 modules, hundreds of ready-to-run examples, a comprehensive range of integrated tools, and the widest choice of advanced algorithms available, KNIME Analytics Platform is the perfect toolbox for any data scientist. Our steady course on unrestricted open source is your passport to a global community of data scientists, their expertise, and their active contributions.”
+KNIME Analytics Platform can download at [knime.com](https://www.knime.org/downloads/overview). From the KNIME website: “KNIME® Analytics Platform is the leading open solution for data-driven innovation, helping you discover the potential hidden in your data, mine for fresh insights, or predict new futures. Our enterprise-grade, open source platform is fast to deploy, easy to scale and intuitive to learn. With more than 1000 modules, hundreds of ready-to-run examples, a comprehensive range of integrated tools, and the widest choice of advanced algorithms available, KNIME Analytics Platform is the perfect toolbox for any data scientist. Our steady course on unrestricted open source is your passport to a global community of data scientists, their expertise, and their active contributions.”
 
 ## Linguistic Inquiry and Word Count (LIWC)
 
-Contrary to the other NLP programs described here, LIWC is not free, although a license for 2 computers costs about $100. If you don’t want to pay that price, you can try out LIWC online for free (http://liwc.net/liwcresearch07.php) but, be aware that LIWC will keep a copy of your data.
+Contrary to the other NLP programs described here, LIWC is not free, although a license for 2 computers costs about $100. If you don’t want to pay that price, you can try out [LIWC online](https://www.liwc.app/) for free, but be aware that LIWC keeps a copy of your data.
 
-From the LIWC website (http://liwc.wpengine.com/) one reads:
+From the [LIWC website](http://liwc.wpengine.com/) one reads:
 
-The way that the Linguistic Inquiry and Word Count (LIWC) program works is fairly simple. Basically, it reads a given text and counts the percentage of words that reflect different emotions, thinking styles, social
-
-concerns, and even parts of speech. Because LIWC was developed by researchers with interests in social, clinical, health, and cognitive psychology, the language categories were created to capture people’s social and psychological states.
+The way that the Linguistic Inquiry and Word Count (LIWC) program works is fairly simple. Basically, it reads a given text and counts the percentage of words that reflect different emotions, thinking styles, social concerns, and even parts of speech. Because LIWC was developed by researchers with interests in social, clinical, health, and cognitive psychology, the language categories were created to capture people’s social and psychological states.
 
 ### HOW DOES LIWC ANALYZE LANGUAGE?
 
-The LIWC program includes the main text analysis module along with a group of built-in dictionaries. The text analysis module was created in the Java programming language and runs identically on PC and Mac computers. LIWC reads written or transcribed verbal texts which have been stored in a digital, computerreadable form (such as text files). The text analysis module then then compares each word in the text against a user-defined dictionary. As described below, the dictionary identifies which words are associated with which psychologically-relevant categories.
+The LIWC program includes the main text analysis module along with a group of built-in dictionaries. The text analysis module was created in the Java programming language and runs identically on PC and Mac computers. LIWC reads written or transcribed verbal texts which have been stored in a digital, computer-readable form (such as text files). The text analysis module then compares each word in the text against a user-defined dictionary. As described below, the dictionary identifies which words are associated with which psychologically-relevant categories.
 
 After the processing module has read and accounted for all words in a given text, it calculates the percentage of total words that match each of the dictionary categories. For example, if LIWC analyzed a single speech that was 2,000 words and compared them to the built-in LIWC2015 dictionary, it might find that there were 150 pronouns and 84 positive emotion words used. It would convert these numbers to percentages, 7.5% pronouns and 4.2% positive emotion words.
 
@@ -128,7 +127,7 @@ Whereas the text analysis module identifies and categorizes words, the heart of 
 
 For every LIWC dimension, we have built a separate list or dictionary made up of relevant words. LIWC2015, for example, measures the degree to which texts reveal interests in power, status, and dominance using its Power dictionary. By definition, someone who is concerned with power is more likely to be sizing other people up in terms of their relative status. Such a person will be more likely to use words such as boss, underling, president, Dr., strong, and poor when compared with someone who simply doesn’t care about power and status.
 
-The hard part of building a power-related dictionary is in determining what words should be in the dictionary and which ones to omit. When first coming up with a Power dictionary , we relied exclusively on human judges. We started with well-known standard dictionaries and thesauruses and, later, asked our research team to generate every word they could think of related to power, dominance, and status. Once a master list of power-related words were collected, a new group of judges evaluated each word and decided if it truly reflected the overarching concept. Each word would be retained in the original dictionary only if the judges all agreed that it was appropriate.
+The hard part of building a power-related dictionary is in determining what words should be in the dictionary and which ones to omit. When first coming up with a Power dictionary, we relied exclusively on human judges. We started with well-known standard dictionaries and thesauruses and, later, asked our research team to generate every word they could think of related to power, dominance, and status. Once a master list of power-related words were collected, a new group of judges evaluated each word and decided if it truly reflected the overarching concept. Each word would be retained in the original dictionary only if the judges all agreed that it was appropriate.
 
 As with past versions of the dictionary, LIWC2015 took advantage of the judges’ ratings in determining the core of each word category. Unlike previous version of LIWC, however, we added several steps to refine the dictionary creation process. Using very large data sets, we tested to see if each of the words of a dictionary were in fact related to each other in a statistically valid way. This allowed us to evaluate if each word in the Power category (and all other categories) was truly related to the other words in a way that we would expect. Finally, we could then use our Power dictionary to identify other common words that we may have missed, or exhibited a more specific relationship with Power as a concept.
 
@@ -136,7 +135,7 @@ As with past versions of the dictionary, LIWC2015 took advantage of the judges�
 
 When first built in the 1990s, we drew from the dominant theories in psychology, business, and medicine as well as common sense. Over the years, the theories changed and we learned that some psychological states were more closely related to language than others. We also listened to LIWC users to get a sense of what behaviors, needs, thinking styles, or other psychological states they felt that language might reflect.
 
-## HOW DO WE KNOW IF WORD USE VALIDLY REFLECTS PEOPLE’S PSYCHOLOGICAL STATES?
+### HOW DO WE KNOW IF WORD USE VALIDLY REFLECTS PEOPLE’S PSYCHOLOGICAL STATES?
 
 Let’s rephrase that: If a person is using a high rate of anger words, are they really angry? This is a tough question to answer directly. It also points to the importance of hundreds of scientific studies that have been conducted since the early 1990s.
 
@@ -164,17 +163,17 @@ Pennebaker, J.W. (2011). The Secret Life of Pronouns: What Our Words Say About U
 
 Tausczik, Y.R., & Pennebaker, J.W. (2010). The psychological meaning of words: LIWC and computerized text analysis methods. Journal of Language and Social Psychology, 29, 24-54.
 
-SEANCE (SENTIMENT ANALYSIS AND COGNITION ENGINE)
+## SEANCE (Sentiment Analysis and Cognition Engine)
 
-SEANCE - SENTIMENT ANALYSIS AND COGNITION ENGINE - is not directly supported in PC-ACE. You can download it at <http://www.kristopherkyle.com/seance.html.>
+SEANCE (Sentiment Analysis and Cognition Engine) is not part of the NLP Suite. You can download it at [SEANCE's website](https://www.linguisticanalysistools.org/seance.html).
 
 From the SEANCE website:
 
 SEANCE is an easy to use tool that includes 254 core indices and 20 component indices based on recent advances in sentiment analysis. In addition to the core indices, SEANCE allows for a number of customized indices including filtering for particular parts of speech and controlling for instances of negation. SEANCE takes plain text files as input (it will process all plain text files in a particular folder) and produces a comma separated values (.csv) spreadsheet that is easily read by any spreadsheet software.
 
-TACIT (Text Analysis, Collection and Interpretation Tool)
+## TACIT (Text Analysis, Collection and Interpretation Tool)
 
-From the TACIT website (http://tacit.usc.edu) one reads: “Text analysis has become increasingly important for psychological research, and measuring psychological and demographic properties using computational text analysis is slowly becoming a field norm.
+From the [TACIT website](http://tacit.usc.edu) one reads: “Text analysis has become increasingly important for psychological research, and measuring psychological and demographic properties using computational text analysis is slowly becoming a field norm.
 
 Though several limited-method tools for text analysis are already available (e.g. LIWC), and some have become part of standard statistical packages (e.g., SPSS Text Analytics), a unified, open-source architecture for gathering, managing and analyzing text does not exist.
 
@@ -188,19 +187,19 @@ TACIT's plugin architecture has three main components:
 
 - Corpus management, for applying standard text preprocessing to prepare and store corpora.
 
-TACIT’s open-source plugin platform allows the architecture to easily adapt with the rapid developments text analysis.
+TACIT’s open-source plugin platform allows the architecture to easily adapt with the rapid developments in text analysis.”
 
-Citation - Dehghani, M., Johnson, K., M., Garten, J., Balasubramanian, V., Singh, A., Shankar, Y., Rajkumar, A., Parmar, N. J., Hoover, J., Pulickal, L. and Boghrati, R., Tacit: An Open-Source Text Analysis, Crawling and Interpretation Tool. Available at SSRN: <http://ssrn.com/abstract=2660651.>
+Citation: Dehghani, M., Johnson, K., M., Garten, J., Balasubramanian, V., Singh, A., Shankar, Y., Rajkumar, A., Parmar, N. J., Hoover, J., Pulickal, L. and Boghrati, R., Tacit: An Open-Source Text Analysis, Crawling and Interpretation Tool. Available at [SSRN](http://ssrn.com/abstract=2660651).
 
 ## Voyant
 
-Voyant is available for textual analysis online at: https://voyant-tools.org/
+Voyant is available for textual analysis online at: [voyant-tools.org](https://voyant-tools.org/)
 
-## From the Voyant website (https://voyant-tools.org/docs/#!/guide/about) we read: “
+From the [Voyant website](https://voyant-tools.org/docs/#!/guide/about) we read:
 
-Voyant Tools is a web-based text reading and analysis environment. It is a scholarly project that is designed to facilitate reading and interpretive practices for digital humanities students and scholars as well as for the general public.
+> Voyant Tools is a web-based text reading and analysis environment. It is a scholarly project that is designed to facilitate reading and interpretive practices for digital humanities students and scholars as well as for the general public.
 
-## **What you can do with Voyant** :
+### What you can do with Voyant
 
 - Use it to learn how computers-assisted analysis works. Check out our examples that show you how to do real academic tasks with Voyant.
 
@@ -218,12 +217,10 @@ Lexical resources are data structures/dictionaries that contain various informat
 
 ## FrameNet
 
-In computational linguistics, FrameNet is a project housed at the International Computer Science Institute in Berkeley, California which produces an electronic resource based on a theory of meaning called frame semantics. FrameNet reveals for example that the sentence "John sold a car to Mary" essentially describes the same basic situation (semantic frame) as "Mary bought a car from John", just from a different perspective. A semantic frame can be thought of as a conceptual structure describing an event, relation, or object and the participants in it. The FrameNet lexical database contains around 1,200 semantic frames, 13,000 lexical units (a pairing of a word with a meaning; polysemous words are represented by several lexical units) and over 190,000 example sentences. FrameNet is largely the creation of Charles J. Fillmore, who developed the theory of frame semantics that the project is based on, and was initially the project leader when the project began in 1997.[1] Collin Baker became the project manager in 2000.[2] The FrameNet project has been influential in both linguistics and natural language processing, where it led to the task of automatic **Semantic Role Labeling** .
+In computational linguistics, FrameNet is a project housed at the International Computer Science Institute in Berkeley, California which produces an electronic resource based on a theory of meaning called frame semantics. FrameNet reveals for example that the sentence “John sold a car to Mary” essentially describes the same basic situation (semantic frame) as “Mary bought a car from John”, just from a different perspective. A semantic frame can be thought of as a conceptual structure describing an event, relation, or object and the participants in it. The FrameNet lexical database contains around 1,200 semantic frames, 13,000 lexical units (a pairing of a word with a meaning; polysemous words are represented by several lexical units) and over 190,000 example sentences. FrameNet is largely the creation of Charles J. Fillmore, who developed the theory of frame semantics that the project is based on, and was initially the project leader when the project began in 1997. Collin Baker became the project manager in 2000. The FrameNet project has been influential in both linguistics and natural language processing, where it led to the task of automatic **Semantic Role Labeling**.
 
 To disambiguate, e.g., kill a person (violence) or an argument (communication)
 
 ## WordNet
 
-WordNet is a lexical database for the English language.[1] It groups English words into sets of synonyms called synsets, provides short definitions and usage examples, and records a number of relations among these synonym sets or their members. WordNet can thus be seen as a combination of dictionary and thesaurus. While it is accessible to human users via a web browser, its primary use is in automatic text
-
-analysis and artificial intelligence applications. The database and software tools have been released under a BSD style license and are freely available for download Lexical the WordNet website. Both the lexicographic data (lexicographer files) and the compiler (called grind) for producing the distributed database are available.
+WordNet is a lexical database for the English language. It groups English words into sets of synonyms called synsets, provides short definitions and usage examples, and records a number of relations among these synonym sets or their members. WordNet can thus be seen as a combination of dictionary and thesaurus. While it is accessible to human users via a web browser, its primary use is in automatic text analysis and artificial intelligence applications. The database and software tools have been released under a BSD style license and are freely available for download from the WordNet website. Both the lexicographic data (lexicographer files) and the compiler (called grind) for producing the distributed database are available.

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="e0472cced52c45fcbb7583c175004be8-0" class="displacy" width="723" height="123.0" direction="ltr" style="max-width: none; height: 123.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">Forces</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="129">engaged</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="129"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="228">in</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="228"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="327">fighting</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="327"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="426">after</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="426"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="525">insurgents</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="525"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="624">attacked</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="624"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-e0472cced52c45fcbb7583c175004be8-0-0" stroke-width="1.5px" d="M436,51.0 436,34.5 624.0,34.5 624.0,51.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-e0472cced52c45fcbb7583c175004be8-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">mark</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M436,53.0 L432,45.0 440,45.0" fill="currentColor"/>
+</g>
+</svg>

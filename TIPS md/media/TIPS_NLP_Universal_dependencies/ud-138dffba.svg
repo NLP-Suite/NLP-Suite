@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="bcf1143c2a1c4c42b2a98ce56438f52a-0" class="displacy" width="278" height="135.5" direction="ltr" style="max-width: none; height: 135.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="87.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">etsiä</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">to_search</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="87.5">
+    <tspan class="displacy-word" fill="currentColor" x="154">johtolangatta</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="154">clue.ABESSIVE</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-bcf1143c2a1c4c42b2a98ce56438f52a-0-0" stroke-width="1.5px" d="M40,63.5 40,42.83333333333333 154.0,42.83333333333333 154.0,63.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-bcf1143c2a1c4c42b2a98ce56438f52a-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">obl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M154.0,65.5 L158.0,57.5 150.0,57.5" fill="currentColor"/>
+</g>
+</svg>

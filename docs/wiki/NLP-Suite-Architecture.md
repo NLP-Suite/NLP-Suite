@@ -10,15 +10,15 @@ The TIPS complement, with far more extensive explanations, the online HELP, Read
 The Python scripts in the NLP Suite have filenames that clearly identify the Suite architecture.
 Filename suffixes designate two different types of files: main and util.
 
-## *_main* files
+## `_main` files
 
 Each _main file includes the tkinter Graphical User Interface (GUI) that makes complex tasks available to non-specialists at the click of a button. Each GUI comes with a set of ?HELP buttons that provide minimal help for a specific line in the GUI, a ReadMe button for overall help on the tools available for the GUI, a set of pdf TIPS files for detailed help, and reminders for the novice.
 
-## *_util* files
+## `_util` files
 
 The _util files do all the computational heavy lifting behind each _main script.
 
-## *Filename* prefixes
+## Filename prefixes
 
 Filename prefixes cluster together scripts used for the same purpose. Thus, `html_annotator` identifies all files dealing with html annotation, via DBpedia, YAGO, or dictionary files; `GIS` all files dealing with geographic maps.
 

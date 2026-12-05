@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="0b2772584fa94462bb6aaf21c328a2ea-0" class="displacy" width="930" height="118.5" direction="ltr" style="max-width: none; height: 118.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">the</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="120">leader</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="120"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="210">of</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="210"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="300">the</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="300"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="390">militant</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="390"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="480">Lebanese</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="480"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="570">Shiite</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="570"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="660">group</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="660"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="750">Hassan</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="750"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="70.5">
+    <tspan class="displacy-word" fill="currentColor" x="840">Nasrallah</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="840"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0b2772584fa94462bb6aaf21c328a2ea-0-0" stroke-width="1.5px" d="M130,46.5 130,31.5 750.0,31.5 750.0,46.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0b2772584fa94462bb6aaf21c328a2ea-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">appos</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M750.0,48.5 L754.0,40.5 746.0,40.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-0b2772584fa94462bb6aaf21c328a2ea-0-1" stroke-width="1.5px" d="M760,46.5 760,31.5 840.0,31.5 840.0,46.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-0b2772584fa94462bb6aaf21c328a2ea-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">flat</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M840.0,48.5 L844.0,40.5 836.0,40.5" fill="currentColor"/>
+</g>
+</svg>

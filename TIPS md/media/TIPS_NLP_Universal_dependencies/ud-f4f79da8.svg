@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="3f26d8faa6714284b186f2202036ce24-0" class="displacy" width="921" height="172.5" direction="ltr" style="max-width: none; height: 172.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">These</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="129">links</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="129"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="228">present</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="228"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="327">the</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="327"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="426">many</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="426"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="525">viewpoints</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="525"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="624">that</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="624"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="723">existed</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="723"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="124.5">
+    <tspan class="displacy-word" fill="currentColor" x="822">.</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="822"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3f26d8faa6714284b186f2202036ce24-0-0" stroke-width="1.5px" d="M535,100.5 535,67.5 723.0,67.5 723.0,100.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3f26d8faa6714284b186f2202036ce24-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">acl:relcl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M723.0,102.5 L727.0,94.5 719.0,94.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3f26d8faa6714284b186f2202036ce24-0-1" stroke-width="1.5px" d="M634,100.5 634,84.0 720.5,84.0 720.5,100.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3f26d8faa6714284b186f2202036ce24-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">nsubj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M634,102.5 L630,94.5 638,94.5" fill="currentColor"/>
+</g>
+</svg>

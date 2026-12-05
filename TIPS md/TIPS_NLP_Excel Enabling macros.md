@@ -1,16 +1,16 @@
 ---
-title: "Excel Enabling macros"
+title: "Excel: enabling macros"
 ---
 
 # Enabling Excel Macros for Point-by-Point Series Labels in a Text Box
 
 ## Excel chart hover-over effect: What is it?
 
-The following Excel chart, when hovering over a data point with the mouse, will display the sentence at that point. It is called the **hover over effect** . Of course, the chart could display other information the script passes to it, but in this case, it is the sentence.
+The following Excel chart, when hovering over a data point with the mouse, will display the sentence at that point. It is called the **hover over effect**. Of course, the chart could display other information the script passes to it, but in this case, it is the sentence.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0002-00.png)
 
-What Excel will display is found at the bottom left-hand side in the sheet **Labels** .
+What Excel will display is found at the bottom left-hand side in the sheet **Labels**.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0002-02.png)
 
@@ -24,13 +24,15 @@ One Sentence for each line on the chart. The sentence is repeated since you may 
 
 If you have tasks in Microsoft Excel that you do repeatedly, you can record a macro to automate those tasks. A macro is something you run repeatedly. When you create a macro, you are automating a set of mouse clicks and keystrokes. **But… you need to enable macros or… your chart area will be blank.**
 
-![](media/TIPS_NLP_Excel_Enabling_macros/0003-01.png)
+![An Excel chart opened with macros disabled: the chart area is blank.](media/TIPS_NLP_Excel_Enabling_macros/0003-01.png)
+
+_An Excel chart opened with macros disabled: the chart area is blank._
 
 **Enabling Excel macros. How do you do that?**
 
-## _Windows OS_
+## Windows OS
 
-_Step 1: Enabling macros_
+### Step 1: Enabling macros
 
 In order to display in a text box point-by-point information for a data series in an Excel chart, you need first to do the following:
 
@@ -56,9 +58,9 @@ In order to display in a text box point-by-point information for a data series i
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0005-01.png)
 
-_Step 2: Copy the VBA code for chart macro_
+#### Step 2: Copy the VBA code for chart macro
 
-The next step is to copy the VBA code. So, at the top, click on the tab **Developer** and then **View Code**
+The charts the NLP Suite writes already carry this macro. Only if Chart 1’s code window is empty do you need to copy the VBA code. So, at the top, click on the tab **Developer** and then **View Code**
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0006-00.png)
 
@@ -70,9 +72,9 @@ And here is what you see.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0007-00.png)
 
-## _Mac OS: Enabling Excel macros_
+## Mac OS: Enabling Excel macros
 
-_Step 1: Enabling macros_
+### Step 1: Enabling macros
 
 1. Open Excel.
 
@@ -88,17 +90,19 @@ _Step 1: Enabling macros_
 
 7. Click the check mark for ‘Developer’ under “Main Tabs”
 
-8. Return to your excel sheet and click on the developer tab on the top toolbar, then click on “visual basic” in the leftmost part of the toolbar.
+8. Return to your Excel sheet and click on the developer tab on the top toolbar, then click on “visual basic” in the leftmost part of the toolbar.
 
-9. Double click on “chart1” on the left hand side. (this should be blank if your charts is not working properly.)
+9. Double click on “chart1” on the left hand side. The charts the NLP Suite writes already carry the macro; the code window is empty only if your chart is not working properly.
 
-10. Insert the chart code.
+10. Only if the code window is empty, paste in the VBA code below.
 
-11. SAVE the excel sheet.
+11. SAVE the Excel sheet.
 
-12. Close the excel sheet and reopen. Your chart should now be visible.
+12. Close the Excel sheet and reopen. Your chart should now be visible.
 
-1. Open excel and click on preferences.
+The same steps, with screenshots:
+
+1. Open Excel and click on Preferences.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0008-00.png)
 
@@ -114,45 +118,124 @@ _Step 1: Enabling macros_
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0009-03.png)
 
-_Step 2: Copy the VBA code for chart macro_
+#### Step 2: Copy the VBA code for chart macro
 
-Double click on chart1 which appears on the left side. Copy and paste the following code into the chart1. NO SPACES BETWEEN LINES.
+The charts the NLP Suite writes already carry this macro. Only if chart1’s code window is empty, double click on chart1 on the left side and paste the following code into it. NO SPACES BETWEEN LINES.
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0010-02.png)
 
 ## VBA code for chart macro
 
-Private Sub Chart_Activate() On Error Resume Next
+```vb
+Private Sub Chart_Activate()
+On Error Resume Next
+Dim n As Integer, rng1 As Range, arr1, n3 As Integer, _
+    n4 As Integer, i As Integer, n5 As Integer
+n = 2
+n5 = ActiveChart.FullSeriesCollection.Count
+ActiveChart.ChartArea.Select
+Do While n <= n5
+    ActiveChart.FullSeriesCollection(2).Delete
+    n = n + 1
+Loop
+n3 = Sheets(3).Range("A1").End(xlToRight).Column
+n4 = 3
+Do While n4 <= n3
+    ActiveChart.SeriesCollection.NewSeries
+    ActiveChart.FullSeriesCollection(n4 - 1).Values = _
+        Sheets(3).Cells(2, n4).Resize(Sheets(3).Cells(2, n4).End(xlDown).Row - 1, 1)
+    ActiveChart.FullSeriesCollection(n4 - 1).XValues = _
+        Sheets(3).Cells(2, 1).Resize(Sheets(3).Cells(1, 1).End(xlDown).Row - 1, 1)
+    ActiveChart.FullSeriesCollection(n4 - 1).Name = _
+        Sheets(3).Range("A1").Offset(0, n4 - 1)
+    n4 = n4 + 1
+Loop
+ActiveChart.FullSeriesCollection(1).Values = _
+    Sheets(3).Cells(2, 2).Resize(Sheets(3).Cells(2, 2).End(xlDown).Row - 1, 1)
+ActiveChart.FullSeriesCollection(1).XValues = _
+    Sheets(3).Cells(2, 1).Resize(Sheets(3).Cells(1, 1).End(xlDown).Row - 1, 1)
+ActiveChart.FullSeriesCollection(n4 - 1).Name = Sheets(3).Range("B1")
+End Sub
 
-Dim n As Integer, rng1 As Range, arr1, n3 As Integer, n4 As Integer, i As Integer, n5 As Integer n = 2
-
-n5 = ActiveChart.FullSeriesCollection.Count ActiveChart.ChartArea.Select Do While n <= n5 ActiveChart.FullSeriesCollection(2).Delete n = n + 1 Loop
-
-n3 = Sheets(3).Range("A1").End(xlToRight).Column n4 = 3 Do While n4 <= n3 ActiveChart.SeriesCollection.NewSeries ActiveChart.FullSeriesCollection(n4 - 1).Values = Sheets(3).Cells(2,
-
-n4).Resize(Sheets(3).Cells(2, n4).End(xlDown).Row - 1, 1) ActiveChart.FullSeriesCollection(n4 - 1).XValues = Sheets(3).Cells(2, 1).Resize(Sheets(3).Cells(1, 1).End(xlDown).Row - 1, 1)
-
-ActiveChart.FullSeriesCollection(n4 - 1).Name = Sheets(3).Range("A1").Offset(0, n4 - 1)
-
-n4 = n4 + 1 Loop ActiveChart.FullSeriesCollection(1).Values = Sheets(3).Cells(2, 2).Resize(Sheets(3).Cells(2, 2).End(xlDown).Row - 1, 1) ActiveChart.FullSeriesCollection(1).XValues = Sheets(3).Cells(2, 1).Resize(Sheets(3).Cells(1, 1).End(xlDown).Row - 1, 1) ActiveChart.FullSeriesCollection(n4 - 1).Name = Sheets(3).Range("B1") End Sub Private Sub Chart_MouseMove(ByVal Button As Long, ByVal Shift As Long, ByVal x As Long, ByVal y As Long) Dim ElementID As Long Dim Arg1 As Long Dim Arg2 As Long Dim chart_data As Variant Dim chart_label As Variant Dim chrt As Chart Dim ser As Series Dim sht As Worksheet Dim rng As Range Dim lastCol As Long On Error Resume Next Me.GetChartElement x, y, ElementID, Arg1, Arg2 Application.ScreenUpdating = False Set chrt = ActiveChart Set ser = ActiveChart.SeriesCollection(Arg1) Set sht = ActiveWorkbook.Sheets("Labels") chart_data = ser.Values chart_label = ser.XValues Set txtbox = ActiveSheet.Shapes("hover") If ElementID = xlSeries And ActiveSheet.Shapes.Count = 0 Then If Err.Number Then Set txtbox = ActiveSheet.Shapes.AddTextbox(msoTextOrientationHorizontal, x - 150, y - 150, 100, 100) txtbox.Name = "hover" txtbox.Fill.Solid txtbox.Fill.ForeColor.SchemeColor = 9 txtbox.Line.DashStyle = msoLineSolid 'get last column lastCol = sht.Cells(1, sht.Columns.Count).End(xlToLeft).Column 'get appropriate column labelCol = 1 chrt.Shapes("hover").TextFrame.Characters.Text = sht.Cells((Arg2 + 1), Arg1).Value With chrt.Shapes("hover").TextFrame.Characters.Font .Name = "Arial" .Size = 12
-
-.ColorIndex = 1 End With With chrt.Shapes("hover") .Width = 300 End With With chrt.Shapes("hover").TextFrame2 .AutoSize = msoAutoSizeShapeToFitText .WordWrap = True End With End If txtbox.Left = x - 100 txtbox.Top = y - 100 Else txtbox.Delete End If ActiveChart.ChartTitle.Select
-
-Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz1") ActiveChart.Axes(xlValue).AxisTitle.Select Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz2") ActiveChart.Axes(xlCategory).AxisTitle.Select Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz3") ActiveChart.ChartArea.Select Application.ScreenUpdating = True End Sub
+Private Sub Chart_MouseMove(ByVal Button As Long, ByVal Shift As Long, _
+    ByVal x As Long, ByVal y As Long)
+Dim ElementID As Long
+Dim Arg1 As Long
+Dim Arg2 As Long
+Dim chart_data As Variant
+Dim chart_label As Variant
+Dim chrt As Chart
+Dim ser As Series
+Dim sht As Worksheet
+Dim rng As Range
+Dim lastCol As Long
+On Error Resume Next
+Me.GetChartElement x, y, ElementID, Arg1, Arg2
+Application.ScreenUpdating = False
+Set chrt = ActiveChart
+Set ser = ActiveChart.SeriesCollection(Arg1)
+Set sht = ActiveWorkbook.Sheets("Labels")
+chart_data = ser.Values
+chart_label = ser.XValues
+Set txtbox = ActiveSheet.Shapes("hover")
+If ElementID = xlSeries And ActiveSheet.Shapes.Count = 0 Then
+    If Err.Number Then
+        Set txtbox = ActiveSheet.Shapes.AddTextbox(msoTextOrientationHorizontal, _
+            x - 150, y - 150, 100, 100)
+        txtbox.Name = "hover"
+        txtbox.Fill.Solid
+        txtbox.Fill.ForeColor.SchemeColor = 9
+        txtbox.Line.DashStyle = msoLineSolid
+        'get last column
+        lastCol = sht.Cells(1, sht.Columns.Count).End(xlToLeft).Column
+        'get appropriate column
+        labelCol = 1
+        chrt.Shapes("hover").TextFrame.Characters.Text = _
+            sht.Cells((Arg2 + 1), Arg1).Value
+        With chrt.Shapes("hover").TextFrame.Characters.Font
+            .Name = "Arial"
+            .Size = 12
+            .ColorIndex = 1
+        End With
+        With chrt.Shapes("hover")
+            .Width = 300
+        End With
+        With chrt.Shapes("hover").TextFrame2
+            .AutoSize = msoAutoSizeShapeToFitText
+            .WordWrap = True
+        End With
+    End If
+    txtbox.Left = x - 100
+    txtbox.Top = y - 100
+Else
+    txtbox.Delete
+End If
+ActiveChart.ChartTitle.Select
+Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz1")
+ActiveChart.Axes(xlValue).AxisTitle.Select
+Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz2")
+ActiveChart.Axes(xlCategory).AxisTitle.Select
+Selection.Format.TextFrame2.TextRange.Characters.Text = Sheet2.Range("zz3")
+ActiveChart.ChartArea.Select
+Application.ScreenUpdating = True
+End Sub
+```
 
 **Save and the macro VBA code will create all your Excel charts with hover-over effects.**
 
-**FAQ** **_My Excel chart is empty: Why?_**
+## FAQ
+
+### My Excel chart is empty: Why?
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0013-00.png)
 
-## Two reasons.
+Two reasons.
 
-**1. You have NOT enabled the macros.**
+1. **You have not enabled the macros.**
 
 2. **Even after enabling the macros, when Excel opens on a chart, you need to hover the mouse over the chart area to display the content properly.**
 
-**_My Excel chart has no title: Why?_**
+#### My Excel chart has no title: Why?
 
 ![](media/TIPS_NLP_Excel_Enabling_macros/0014-00.png)
 

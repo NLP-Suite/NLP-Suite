@@ -1,17 +1,17 @@
 ---
-title: "Wordclouds Tagcrowd"
+title: "Word clouds with TagCrowd"
 ---
 
-# Tagcrowd
+# TagCrowd
 
-## Tagcrowd works the same way as Wordle but with some advantages:
+[TagCrowd](https://tagcrowd.com/), one of the online word cloud services offered in the Wordclouds GUI, has some useful options:
 
-- a. You can lemmatize words, i.e., consider some words as the same word (e.g., worked, work, works, working)
+- You can lemmatize words, i.e., consider some words as the same word (e.g., worked, work, works, working)
 
-- b. You can exclude a set of words by copying and pasting a list of words NOT be counted for graphing.
+- You can exclude a set of words by copying and pasting a list of words **not** to be counted for graphing.
 
-- c. You can show the word count next to each word.
+- You can show the word count next to each word.
 
 ![](media/TIPS_NLP_Wordclouds_Tagcrowd/0001-05.png)
 
-Contrary to Wordle where you can only copy and paste data, in TagCrowd you can upload data via a TEXT file. Only plain text files are accepted!!!
+In TagCrowd you can paste text, give a web page URL or upload a file. Only plain text (.txt) files can be uploaded.

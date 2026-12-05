@@ -776,7 +776,7 @@ TIPS_lookup = {
     "Extracting locations: NER (Named Entity Recognition)": "TIPS_NLP_NER tags across packages.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "Geocoding": "TIPS_NLP_GIS_Geocoding.pdf",
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
 }
 TIPS_options = (

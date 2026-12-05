@@ -1,5 +1,5 @@
 ---
-title: "QGIS Change style of displayed data"
+title: "QGIS: style of displayed data"
 ---
 
 # Change style of displayed data
@@ -10,15 +10,15 @@ title: "QGIS Change style of displayed data"
 
 2. Select “Properties”
 
-3. In the new window, click “Style” on the left side of the screen. This is where you will be able to select options for how your variables from your excel chart are displayed.
+3. In the new window, click “Symbology” (“Style” in QGIS 2) on the left side of the screen. This is where you will be able to select options for how the variables in your data file are displayed.
 
 ![](media/TIPS_NLP_QGIS_Change_style_of_displayed_data/0001-05.png)
 
 ![](media/TIPS_NLP_QGIS_Change_style_of_displayed_data/0002-00.png)
 
-The default is **“Single Symbol”.** It just shows the shape file completely filled.
+The default is **“Single symbol”**. It just shows the shape file completely filled.
 
-**“Categorized”** shows different colors for different categories within the variable. For example, the variable has a 0 for if a county does not have access to water and a 1 if it does. These are two distinct categories that could be displayed with two different colors. To automatically add categories, click the “classify” button. The first image below shows the result.
+**“Categorized”** shows different colors for different categories within the variable. For example, the variable has a 0 for if a county does not have access to water and a 1 if it does. These are two distinct categories that could be displayed with two different colors. To automatically add categories, click the “Classify” button. The first image below shows the result.
 
 ![](media/TIPS_NLP_QGIS_Change_style_of_displayed_data/0002-03.png)
 
@@ -34,7 +34,7 @@ You have many options for which range of numbers each color will represent. Thes
 
 ![](media/TIPS_NLP_QGIS_Change_style_of_displayed_data/0003-00.png)
 
-For automatic classifications, select the mode you would like, how many classes you would like it to be broken into and hit “classify”.
+For automatic classifications, select the mode you would like, how many classes you would like it to be broken into and click “Classify”.
 
 ![](media/TIPS_NLP_QGIS_Change_style_of_displayed_data/0003-02.png)
 

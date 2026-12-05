@@ -163,7 +163,6 @@ Each PR carries before/after screenshots from `tests/gui_gallery.py` (in `robert
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1671 | BERT word embeddings are context-free | Design | Each word is encoded alone, so vectors do not depend on the corpus. Affects a homework question. Decided (Cora, 3 Dec): encode in context, 1.6.53 |
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1599 | PC-ACE analyzer: complex-object frequencies count identifiers | Enhancement | |
@@ -181,7 +180,6 @@ Every student bug report from those years was closed as stale on 2–3 Dec, with
 - File spell checker: colloquial gerunds (tellin') flagged as typos (#1523).
 
 **1.6.53: analysis.**
-- BERT word embeddings in context: average each word's contextual vector over its occurrences in the corpus (#1671).
 - Speed: pandas instead of per-record loops (#1507). Goes with the profiling item (5.2).
 
 **1.6.54 and on: larger features.**

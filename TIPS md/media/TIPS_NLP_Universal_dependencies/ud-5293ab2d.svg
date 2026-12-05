@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="d6bb2ab8542a4ddf88ac1802be5245fd-0" class="displacy" width="921" height="123.0" direction="ltr" style="max-width: none; height: 123.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">There</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="129">are</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="129"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="228">many</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="228"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="327">online</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="327"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="426">sites</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="426"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="525">offering</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="525"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="624">booking</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="624"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="723">facilities</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="723"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="75.0">
+    <tspan class="displacy-word" fill="currentColor" x="822">.</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="822"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-d6bb2ab8542a4ddf88ac1802be5245fd-0-0" stroke-width="1.5px" d="M436,51.0 436,34.5 525.0,34.5 525.0,51.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-d6bb2ab8542a4ddf88ac1802be5245fd-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">acl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M525.0,53.0 L529.0,45.0 521.0,45.0" fill="currentColor"/>
+</g>
+</svg>

@@ -18,7 +18,7 @@ No GitHub account needed.
 | Resource | Minimum |
 |----------|---------|
 | Free disk space | **5 GB minimum**; **8 GB** with BERT features; **~10 GB** with all optional software (see breakdown below) |
-| Internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
+| internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
 | RAM | 4 GB (8 GB recommended for large corpora) |
 
 #### Disk space breakdown
@@ -29,7 +29,7 @@ No GitHub account needed.
 | Extracted application | About 2.3 GB | On extraction |
 | Stanza English model | About 1 GB | First time you run a Stanza analysis |
 | spaCy English model | ~50 MB | First time you run a spaCy analysis |
-| NLTK data (wordnet, punkt, etc.) | A few MB | Downloaded automatically the first time a tool needs it |
+| NLTK data (WordNet, punkt, etc.) | A few MB | Downloaded automatically the first time a tool needs it |
 | BERT models (NER, similarity, topic modeling, WSI) | Up to ~3 GB | Only if you use BERT features, downloaded on first use of each |
 | MALLET (topic modeling) | ~50 MB | Only if you use MALLET; external download (see below) |
 | Stanford CoreNLP | ~550 MB | Only if you use CoreNLP instead of Stanza; the Java runtime it needs is included |
@@ -101,7 +101,7 @@ The standalone distribution bundles everything the NLP Suite needs:
 
 | Tool | When needed | What to do |
 |------|------------|------------|
-| Stanford CoreNLP | Only if you select CoreNLP as your NLP package, or use a CoreNLP-only annotator (gender, quote, normalized dates, OpenIE) | [Download from Stanford](https://stanfordnlp.github.io/CoreNLP/). Java is already included. **Stanza** (included) covers parsing, NER and sentiment without it |
+| Stanford CoreNLP | Only if you select CoreNLP as your NLP package, or use a CoreNLP-only annotator (gender, quote, normalized dates, OpenIE) | Download [from Stanford](https://stanfordnlp.github.io/CoreNLP/). Java is already included. **Stanza** (included) covers parsing, NER and sentiment without it |
 | MALLET | Only for MALLET topic modeling | Download from the Setup external software window, or use **Gensim** (included) |
 | Google Earth Pro | Only for KML/Google Earth map visualizations | [Download](https://www.google.com/earth/about/versions/#earth-pro), or use **Folium** (included) as an alternative |
 | Google Maps API key | Only for Google Maps visualizations | [Get an API key](https://developers.google.com/maps/documentation/javascript/get-api-key), or use **Folium** (included) |

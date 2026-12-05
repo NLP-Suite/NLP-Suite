@@ -1377,7 +1377,7 @@ videos_lookup = {"No videos available": ""}
 videos_options = "No videos available"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Geocoding": "TIPS_NLP_GIS_Geocoding.pdf",
     "Geocoding: How to Improve Nominatim": "TIPS_NLP_GIS_Geocoding Nominatim.pdf",
     "Google Earth Pro": "TIPS_NLP_GIS_Google Earth Pro.pdf",

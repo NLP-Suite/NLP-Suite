@@ -1,14 +1,16 @@
 ---
-title: "Word similarity (Levenshtein edit distance)"
+title: "Word similarity (Levenshtein distance)"
 ---
 
 # Word Similarity (Levenshtein Distance)
 
 ## Proper noun spelling checker
 
-The algorithm uses two different sets of tools (a NER, Named Entity Recognition, annotator and Levenshtein's word/edit distance) to check for possible misspellings in proper names, i.e., names that would be tagged as NNP or NNPS in the POSTAG values of the CoNLL table.
+The algorithm uses two different sets of tools (a NER, Named Entity Recognition, annotator and Levenshtein’s word/edit distance) to check for possible misspellings in proper names, i.e., names that would be tagged as NNP or NNPS in the POSTAG values of the CoNLL table.
 
 ![](media/TIPS_NLP_Word_similarity_Levenshtein_edit_distance/0001-05.png)
+
+In the Spelling Checker GUI, tick “Run Levensthein' distance algorithm” (so spelled in the GUI), then “Check words by their NER tag”, pick the tags under “Select NER tag for computing word similarity”, and set the similarity threshold in “Enter word length for computing similarity” (default 80, on a scale from 0 to 100, where 100 means identical).
 
 ## NER (Named Entity Recognition) annotator
 
@@ -20,9 +22,9 @@ Named entity results differ between packages more generally, because each packag
 
 ## Levenshtein’s word/edit distance
 
-The Levenshtein’s word or edit distance is defined as the smallest number of insertions, deletions, and substitutions required to change one string or tree into another. (2) A Θ(m × n) algorithm to compute the distance between strings, where m and n are the lengths of the strings (Levenshtein 1966).
+The Levenshtein’s word or edit distance is defined as the smallest number of insertions, deletions, and substitutions required to change one string into another (Levenshtein 1966). A Θ(m × n) algorithm computes the distance between two strings, where m and n are the lengths of the strings.
 
-The NLP Suite computes the edit distance directly, in its string_similarity_util module, rather than through an external library (for a long list of implementations, in different programming languages, see the webpage at the US National Institute of Standards, NIS, https://xlinux.nist.gov/dads/HTML/Levenshtein.html). Earlier releases called the fuzzywuzzy package, which computes a true Levenshtein distance only when the optional pythonLevenshtein C library is installed and otherwise falls back, with nothing more than a warning, to a different algorithm altogether (the Ratcliff/Obershelp matcher of the difflib library). The same corpus could therefore be scored differently on two installations, and on any machine without that C library the tool was not computing a Levenshtein distance at all. Computing the distance inside the Suite removes the dependency: results are now identical on every installation. The distance is scaled to a similarity score running from 0 to 100, where 100 means identical. The comparison ignores case and word order, so that COBB and Cobb, and Jim Cobb and Cobb, Jim, are recognized as the same name; when several candidate spellings pass the threshold, it is the closest one that is reported.
+The NLP Suite computes the edit distance directly, in its string_similarity_util module, rather than through an external library (for a long list of implementations, in different programming languages, see the webpage at the US National Institute of Standards and Technology, NIST, [NIST's Dictionary of Algorithms and Data Structures](https://xlinux.nist.gov/dads/HTML/Levenshtein.html)). Earlier releases called the fuzzywuzzy package, which computes a true Levenshtein distance only when the optional python-Levenshtein C library is installed and otherwise falls back, with nothing more than a warning, to a different algorithm altogether (the Ratcliff/Obershelp matcher of the difflib library). The same corpus could therefore be scored differently on two installations, and on any machine without that C library the tool was not computing a Levenshtein distance at all. Computing the distance inside the Suite removes the dependency: results are now identical on every installation. The distance is scaled to a similarity score running from 0 to 100, where 100 means identical. The comparison ignores case and word order, so that COBB and Cobb, and Jim Cobb and Cobb, Jim, are recognized as the same name; when several candidate spellings pass the threshold, it is the closest one that is reported.
 
 Be aware that a single similarity threshold behaves differently on short and on long words. On a short surname one edit already costs a large share of the score (Lee and Loe score 67), so a genuine typo may fall below the threshold; two genuinely distinct short names, meanwhile, may sit above it (Macon and Bacon score 80). On longer strings the opposite holds: Atlanta Constitution and Atlanta Constitutional score 95 in spite of two edits. Inspect the suggested variants, therefore, rather than accepting them wholesale.
 
@@ -46,6 +48,8 @@ Figure 2 – Event subdirectories structure
 
 ## OUTPUT
 
+The algorithm writes two csv files whose names contain WordSimil, the threshold you entered and Edit_dist_algo: a Full-table with every occurrence and a Concise-table with each word once per document. Each row gives the word, its NER tag, its frequency, the similar word found and that word’s frequency, the similarity score and edit distance, and the sentence and document where the word occurs.
+
 ## References
 
-- Levenshtein, Vladimir I. 1966. “Binary Codes Capable of Correcting Deletions, Insertions, and Reversals,” Doklady Akademii Nauk SSSR, 163(4):845-848, 1965 (Russian). English translation in _Soviet Physics Doklady_ , 10(8):707-710, 1966. (Doklady is Russian for "Report". Sometimes transliterated in English as Doclady or Dokladi.)
+- Levenshtein, Vladimir I. 1966. “Binary Codes Capable of Correcting Deletions, Insertions, and Reversals,” Doklady Akademii Nauk SSSR, 163(4):845-848, 1965 (Russian). English translation in _Soviet Physics Doklady_, 10(8):707-710, 1966. (Doklady is Russian for “Report”. Sometimes transliterated in English as Doclady or Dokladi.)

@@ -1,12 +1,12 @@
 ---
-title: "PC-ACE - Export ACCESS tables to Excel"
+title: "PC-ACE: export Access tables to Excel"
 ---
 
 # Export PC-ACE ACCESS Tables to Excel
 
 ## PC-ACE relational database
 
-PC-ACE (Program for Computer-Assisted Coding of Events) was developed by Roberto Franzosi (see references) to carry out “quantitative narrative analysis,” i.e., the analysis of narrative data in quantitative ways, exploiting the invariant structure of narrative best captured by the 5Ws + H (who, what, when, where, why, and how), already known in ancient rhetoric.
+PC-ACE (Program for Computer-Assisted Coding of Events) was developed by Roberto Franzosi (see References at the end) to carry out “quantitative narrative analysis,” i.e., the analysis of narrative data in quantitative ways, exploiting the invariant structure of narrative best captured by the 5Ws + H (who, what, when, where, why, and how), already known in ancient rhetoric.
 
 ![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0001-05.png)
 
@@ -14,9 +14,9 @@ PC-ACE is built on Microsoft Access as a relational database. In fact, it includ
 
 ![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0002-00.png)
 
-The _data_ database is composed of several tables, related to one other (see chart below):
+The _data_ database is composed of several tables, related to one another (see chart below):
 
-1. 6 setup tables that allowed the user to setup the structure and names of the objects to be used in a specific study, e.g., event, semantic triplet, individual actor;
+1. 6 setup tables that allow the user to set up the structure and names of the objects to be used in a specific study, e.g., event, semantic triplet, individual actor;
 
 2. 18 data tables where the information taken from document sources (e.g., newspapers) is stored;
 
@@ -28,7 +28,7 @@ The _userlog_ database is composed of 2 tables.
 
 ## Exporting the tables: How to do it?
 
-## _Data database_
+## Data database
 
 Click on data.mdb database to open it.
 
@@ -46,17 +46,15 @@ Select the table to be exported (e.g., data:Complex) and select the Excel option
 
 Click OK to save the export to the Excel file.
 
-If you open the Excel file for the data:Complex table it will look something like this (with your data **�** , instead of Franzosi’s Georgia lynching project data).
+If you open the Excel file for the data:Complex table it will look something like this (with your data, instead of Franzosi’s Georgia lynching project data).
 
 ![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0005-00.png)
 
-**You will need to export to Excel all 18 data tables and 6 setup tables. Of the 4 utility tables you will need to export the utility:Security table.**
+**You will need to export to Excel all 18 data tables and 6 setup tables. Of the 4 utility tables you will need to export the utility:Security table.** Save all the exported files in one folder, keeping the names Access proposes (data:Complex becomes data_Complex.xlsx), and select that folder as the INPUT directory in the NLP Suite’s PC-ACE data analysis GUI.
 
-![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0005-02.png)
+## Userlog database
 
-## _Userlog database_
-
-To open the _Userlog_ database, repeat the same operations as for the data database. The Userlog database password is **pcaceuserlogbackend.**
+To open the _Userlog_ database, repeat the same operations as for the data database. The Userlog database password is **pcaceuserlogbackend**.
 
 ![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0005-05.png)
 
@@ -66,10 +64,14 @@ The UserLog database contains 2 tables. The utility:UserLog table stores informa
 
 ## Why bother converting? Three good reasons…
 
-There are two reasons for converting the PC-ACE data to Python.
+There are three reasons for converting the PC-ACE data to Excel files the NLP Suite can read.
 
 1. PC-ACE is based on a database developed in Microsoft Access. As a result PC-ACE cannot run in a Mac OS environment. The data stored in a PC-ACE database cannot be analyzed in a Mac OS environment. **If you are a Mac user and have a PC-ACE database to analyze, you would not be able to do it.**
 
 2. PC-ACE has not been supported by Franzosi for some years.
 
-3. Most importantly, **once the PC-ACE database tables are converted to Pandas dataframes in the NLP Suite, a large set of data analysis and data visualization tools available in the NLP Suite can be used** .
+3. Most importantly, **once the PC-ACE database tables are converted to Pandas dataframes in the NLP Suite, a large set of data analysis and data visualization tools available in the NLP Suite can be used**.
+
+## References
+
+Franzosi, Roberto. 2010. _Quantitative Narrative Analysis_. Thousand Oaks, CA: Sage.
