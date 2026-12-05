@@ -1024,7 +1024,7 @@ NLP_Suite_pre_processing_tools_menu = (
     "Similarities between documents (via Python difflib)",
     "Similarities between words (Levenshtein distance)",
     "Spelling checkers",
-    "Spelling checker cleaner (file content) (Find & Replace string)",
+    "Spelling checker cleaner (Find & Replace string)",
 )
 
 # 'CoreNLP annotator - date (NER normalized date)',
@@ -1062,7 +1062,6 @@ NLP_Suite_corpus_document_tools_menu = (
     "CoreNLP annotator - gender (male & female names; via CoreNLP and dictionaries)",
     "CoreNLP annotator - quote",
     "Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)",
-    "Hedge/uncertainty annotator",
     "HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)",
     "",
     "Specialized tools --------------------------------------------------------------------------------",
@@ -1079,7 +1078,7 @@ NLP_Suite_corpus_document_tools_menu = (
     "SRL Semantic Role Labeling",
     "SVO (Subject-Verb-Object) extractor & visualization",
     "Wordclouds (ALL options GUI)",
-    "WordNet",
+    "Semantic aggregation (WordNet, VerbNet, FrameNet)",
     "Word embeddings (Word2Vec) (via BERT & Gensim)",
     "Document embeddings (Semantic similarity & clustering) (via SBERT)",
     "Word Sense Disambiguation (WSD) via CoNLL",

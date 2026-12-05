@@ -1154,7 +1154,7 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         90,
         GUI_IO_util.labels_x_coordinate,
         "Use the dropdown menu to select the INPUT/OUTPUT configuration you want to use to run the algorithms behind this GUI.\nThe default configuration is the one that applies to ALL GUIs in the NLP Suite. Select the option 'Select any I/O csv config file' to select any of the available config files stored in the config subdirectory.\n"
-        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup NPUT/OUTPUT configuration.'",
+        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup INPUT/OUTPUT configuration.'",
     )
 
     # @@@
@@ -2373,7 +2373,7 @@ def GUI_bottom(
                 "Normalize by document size",
                 "Ln",
                 "Log",
-                "Square rooot",
+                "Square root",
                 "Z score",
             ]
             data_transformation_options_widget.set("No transformation")
@@ -2499,7 +2499,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.watch_videos_x_coordinate,
-        "Use the dropdown menu to select the video to watch.\nWhen videos are available the 'Watch videos' widget is red, otherwise black.",
+        "Use the dropdown menu to select the video to watch.",
     )
     if not GUI_IO_util.grid_layout_enabled:
         # the old fixed layout moves what is right of the ⓘ further left than Read Me, which sits in the ⓘ column
@@ -2539,7 +2539,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.open_TIPS_x_coordinate,
-        "Use the dropdown menu to select the TIPS file to display.\nJust like for the reminders, only the TIPS files available for the current GUI are displayed.\nWhen TIPS are available the 'Open TIPS files' widget is red, otherwise black.",
+        "Use the dropdown menu to select the TIPS file to display.\nJust like for the reminders, only the TIPS files available for the current GUI are displayed.",
     )
     # tips_menu_lb.place(x=GUI_IO_util.open_TIPS_x_coordinate,y=GUI_IO_util.basic_y_coordinate+GUI_IO_util.y_step*y_multiplier_integer)
 
@@ -2589,7 +2589,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.open_TIPS_x_coordinate,
-        "Use the dropdown menu to select the reminder to display and turn ON/OFF.\nJust like for the TIPS, only the reminders available for the current GUI are displayed.\nWhen reminders are available the 'Open reminders' widget is red, otherwise black.",
+        "Use the dropdown menu to select the reminder to display and turn ON/OFF.\nJust like for the TIPS, only the reminders available for the current GUI are displayed.",
     )
 
     def trace_reminders_dropdown(*args):

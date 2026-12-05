@@ -678,7 +678,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.statistics_csv_show_csv_button_pos,
-    "Click the 'Show' button to display the currrently selected csv field, group-by field and hover-over field",
+    "Click the 'Show' button to display the currently selected csv field, group-by field and hover-over field",
 )
 
 csv_field_lb = tk.Label(window, text="csv field")

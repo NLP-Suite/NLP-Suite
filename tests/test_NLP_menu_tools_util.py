@@ -265,3 +265,35 @@ class TestToolDescriptions:
 
     def test_descriptions_fit_on_one_line(self):
         assert [label for label, text in tools.TOOL_DESCRIPTIONS.items() if len(text) > 80] == []
+
+
+def _menu_pydict_keys():
+    """Every key NLP_menu_main.py assigns in pydict, read with ast (values may span several lines)."""
+    import ast
+
+    menu = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "NLP_menu_main.py")
+    with open(menu, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    keys = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Subscript):
+            target = node.targets[0]
+            if getattr(target.value, "id", "") == "pydict" and isinstance(target.slice, ast.Constant):
+                keys.add(target.slice.value)
+    return keys
+
+
+def test_every_menu_label_has_a_script_entry():
+    """A label with no pydict key is listed as '(not available yet)' though its tool may exist (the spelling
+    checker cleaner and WordNet were)."""
+    import constants_util
+
+    keys = _menu_pydict_keys()
+    missing = [
+        item
+        for name in dir(constants_util)
+        if name.startswith("NLP_Suite_") and name.endswith("_menu")
+        for item in getattr(constants_util, name)
+        if item and "-----" not in item and item not in keys
+    ]
+    assert not missing, missing
