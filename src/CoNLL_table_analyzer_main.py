@@ -1831,7 +1831,7 @@ if conll_from_argv:
     GUI_util.run_button.configure(state="normal")
 elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inputFilename.get())[-4:] != ".csv"):
     GUI_util.run_button.configure(state="disabled")
-    # said in the red line under RUN (GUI_util.show_run_status), not in a popup when the window opens (6.2 #9)
+    # no popup when the window opens: a click on the disabled RUN says why (GUI_util._explain_disabled_run)
     GUI_util.last_input_problem = (
         "the CoNLL table analyzer needs a CoNLL table (csv, from Stanford CoreNLP, Stanza or spaCy) in INPUT"
     )

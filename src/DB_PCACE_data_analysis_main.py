@@ -22,7 +22,7 @@ import IO_user_interface_util
 import reminders_util
 import run_script_util
 import TIPS_util
-import window_header_util
+import window_title_util
 
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -664,10 +664,11 @@ GUI_IO_util.place_help_button(
 
 # Shell ? HELP for the launcher/notebook row (the classic per-row ? HELP column was dropped with the
 # window-level help_buttons()). sameY, so it sits left of the launcher dropdown rather than on its own row.
-_shell_help_button = GUI_IO_util.help_mark(
+_shell_help_button = tk.Button(
     window,
-    "NLP Suite Help",
-    (
+    text="? HELP",
+    command=lambda: GUI_IO_util.display_help_button_info(
+        "NLP Suite Help",
         "PC-ACE Tables Analyzer -- all PC-ACE analysis in one window, in two tabs.\n\n"
         "Grammar tab: view table relations; view the grammar as text or as an interactive tree; update the "
         "grammar and identifiers; and rename / remove / merge grammar objects.\n\n"
@@ -675,7 +676,7 @@ _shell_help_button = GUI_IO_util.help_mark(
         "headers, Parents & children, Document sources, Comments) and Simplex objects (Export values, Charts, "
         "Time chart, GIS map); search simplex values; and list parents/children.\n\n"
         "Use the 'Open ... GUI' dropdown to launch related PC-ACE tools (SQL, data validation, data "
-        "manipulation, statistics, corpus checker)." + GUI_IO_util.msg_Esc
+        "manipulation, statistics, corpus checker)." + GUI_IO_util.msg_Esc,
     ),
 )
 GUI_IO_util.placeWidget(
@@ -721,7 +722,7 @@ tab_help_x = GUI_IO_util.close_button_x_coordinate - GUI_IO_util.labels_x_coordi
 def tab_help(parent, y, message, x=6):
     # ? HELP in the tab's LEFT margin (content starts at labels_x_coordinate), mirroring the classic
     # left ? HELP column so it never overlaps the row's widgets.
-    btn = GUI_IO_util.help_mark(parent, "NLP Suite Help", message)
+    btn = tk.Button(parent, text="? HELP", command=lambda m=message: mb.showinfo("NLP Suite Help", m))
     btn.place(x=x, y=y)
 
 
@@ -1427,8 +1428,7 @@ comments_menu.grid(row=1, column=2, sticky="w", padx=4, pady=1)
 # identifier (right of the combobox) stays on the combobox row; the row counter is bumped past the
 # frame just before the Simplex row below.
 complex_options_frame.place(
-    x=GUI_IO_util.legacy_x(GUI_IO_util.labels_x_coordinate + 90),
-    y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_complex_y_row + 1),
+    x=GUI_IO_util.labels_x_coordinate + 90, y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_complex_y_row + 1)
 )
 
 complex_identifiers_lb = tk.Label(query_tab, text="Complex identifier")
@@ -1613,8 +1613,7 @@ simplex_GIS_checkbox.grid(row=0, column=3, sticky="w", padx=4, pady=1)
 # kept so the dynamic GIS "last updated" hover-over (bound below) still resolves a row
 _gis_checkbox_y_row = _setup_simplex_y_row
 simplex_options_frame.place(
-    x=GUI_IO_util.legacy_x(GUI_IO_util.labels_x_coordinate + 90),
-    y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_simplex_y_row + 1),
+    x=GUI_IO_util.labels_x_coordinate + 90, y=GUI_IO_util.basic_y_coordinate + 40 * (_setup_simplex_y_row + 1)
 )
 
 simplex_values_var = tk.StringVar()
@@ -2043,7 +2042,7 @@ def changed_filename(*args):
         inputDirSV = GUI_util.input_main_dir_path.get()
         # Show the selected database name immediately in the window title
         db_folder_name = os.path.basename(inputDirSV)
-        window.title(window_header_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
         window.update_idletasks()
         inputDocs = IO_files_util.getFileList("", GUI_util.input_main_dir_path.get(), fileType=".xlsx", silent=True)
         nDocs = len(inputDocs)
@@ -2227,7 +2226,7 @@ def changed_filename(*args):
         _update_last_updated_hovers(inputDir.get(), outputDir.get())
 
         # Update window title to show loaded database name
-        window.title(window_header_util.with_corpus(GUI_util.GUI_label, db_folder_name))
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, db_folder_name))
     elif inputFilename.get() != "":
         simplex_value_type_menu.configure(state="disabled")
         GUI_util.run_button.configure(state="disabled")

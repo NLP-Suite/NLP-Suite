@@ -895,7 +895,7 @@ tab_help_x = GUI_IO_util.close_button_x_coordinate - GUI_IO_util.labels_x_coordi
 
 
 def tab_help(parent, y, message):
-    btn = GUI_IO_util.help_mark(parent, "NLP Suite Help", message)
+    btn = tk.Button(parent, text="? HELP", command=lambda: mb.showinfo("NLP Suite Help", message))
     btn.place(x=tab_help_x, y=y)
 
 
@@ -1828,7 +1828,7 @@ tab_help(
     "Geographic visualization: map where your corpus's entities are, and how they move.\n\n"
     "Geocodable space (real map coordinates) via the GIS / Google Earth GUIs; non-geocodable\n"
     "space (house, field, forest - no coordinates) via the Symbolic Space GUI. Use the per-row\n"
-    "ⓘ for each option below.",
+    "? HELP buttons for each option below.",
 )
 tab_help(
     tab_geographic,
@@ -1991,7 +1991,7 @@ tab_help(
     10,
     "Build an interactive hierarchical tree from a csv with parent-child columns - family\n"
     "trees / genealogy, org charts, PC-ACE grammar hierarchies, narrative structure, dependency\n"
-    "trees. Map the columns below and click RUN. Use the per-row ⓘ for each column.",
+    "trees. Map the columns below and click RUN. Use the per-row ? HELP for each column.",
 )
 tab_help(
     tab_tree,

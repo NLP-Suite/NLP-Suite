@@ -353,7 +353,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "Tick the checkbox if the filename(s) used as your corpus embed multiple items.\nThe filename New York Time_01-15-1999_4_3 contains "
     "the newspaper name, the date of publication, the page number, and the column number."
-    "\nPoint at or click the ⓘ for more information.",
+    "\nClick on the ?HELP button for more information.",
 )
 
 items_separator_lb = tk.Label(window, text="Separator ")
@@ -434,7 +434,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_indented_coordinate,
     "Enter the character(s) that separates different items embedded in filenames (default _)."
     "\nIn New York Time_01-15-1999_4_3, _ is the character separating the 3 items embedded in filename: newspaper name, date, page number, column number."
-    "\nPoint at or click the ⓘ for more information.",
+    "\nClick on the ?HELP button for more information.",
 )
 
 sort_order_lb = tk.Label(window, text="Sort order ")
@@ -463,7 +463,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.open_TIPS_x_coordinate,
     "Select the position in the filename for sorting filenames, with multiple embedded items, when read into any NLP Suite algorithms."
     "\nDefault order is alphabetical. When sorting by one item (e.g., a date in item position 3), enter 3 and the rest will be added automatically."
-    "\nPoint at or click the ⓘ for more information.",
+    "\nClick on the ?HELP button for more information.",
 )
 
 set_default_options()
@@ -491,7 +491,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "Tick the checkbox if the filename(s) used as your corpus embed a date (e.g, New York Time_01-15-1999_4_3)."
     "\nThe NLP Suite will use the date information in various algorithms (e.g., Ngrams VIEWER, dynamic Gephi network graphs, dynamic GIS maps, interactive timeline charts)."
-    "\nPoint at or click the ⓘ for more information.",
+    "\nClick on the ?HELP button for more information.",
 )
 
 
@@ -562,7 +562,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.open_reminders_x_coordinate,
     "Select the position in the filename of the date item, starting with 1 if the date is the first item in the filename."
     "\nIn New York Time_01-15-1999_4_3, 2 is the date position as the second embedded item."
-    "\nPoint at or click the ⓘ for more information.",
+    "\nClick on the ?HELP button for more information.",
 )
 
 # activate_fields()

@@ -37,19 +37,3 @@ def test_file_or_directory_is_one_item():
 
 def test_it_names_the_button():
     assert "Setup INPUT/OUTPUT configuration button" in r.reason("Output files directory\n", "")
-
-
-def test_short_line_for_missing_io():
-    line = r.short("Input files directory\nOutput files directory\n", "")
-    assert line == (
-        "RUN is disabled: set the Input files directory; Output files directory (Setup INPUT/OUTPUT configuration)."
-    )
-
-
-def test_short_line_for_an_input_problem():
-    line = r.short("", "The script 'x_main.py' requires a csv FILE in INPUT.\n\nBut the input file is a txt file.\n\n")
-    assert line == "RUN is disabled: this tool requires a csv FILE in INPUT."
-
-
-def test_short_line_otherwise():
-    assert r.short("", "") == "RUN is disabled until you choose an option above."

@@ -19,7 +19,7 @@ tk9_fonts_util.apply()  # its popups are built at Tk 8.6 font sizes too (macOS +
 NLP_Suite_website_name = "NLP Suite GitHub"
 # HELP messages
 
-introduction_main = 'Welcome to this Python 3 script.\nFor brief general information about this script, click on the "Read Me" button.\nFor brief information on specific lines, point at or click any ⓘ.\nFor longer information on various aspects of the script, click on the "Open TIPS files" button and select the pdf help file to view.\nAfter selecting an option, click on "RUN" (the RUN button is disabled until all I/O information has been entered).   Click on "CLOSE" to exit.'
+introduction_main = 'Welcome to this Python 3 script.\nFor brief general information about this script, click on the "Read Me" button.\nFor brief information on specific lines click on any of the "?HELP" buttons.\nFor longer information on various aspects of the script, click on the "Open TIPS files" button and select the pdf help file to view.\nAfter selecting an option, click on "RUN" (the RUN button is disabled until all I/O information has been entered).   Click on "CLOSE" to exit.'
 # msg_fileButtonDisabled="\n\nIf the Select INPUT file button is greyed out because you previously selected an INPUT directory but you now wish to use a file as input, click on the Select INPUT directory button and press ESCape to make all INPUT options available."
 # msg_dirButtonDisabled="\n\nIf the Select INPUT directory button is greyed out because you previously selected an INPUT file but you now wish to use a directory as input, click on the Select INPUT file button and press ESCape to make all INPUT options available."
 msg_openExplorer = "\n\nA small button appears next to the select directory button. Click on the button to open the directory displayed in File Explorer (Finder on a Mac), if one is displayed, or on the directory where the NLP script is saved."
@@ -131,19 +131,8 @@ remindersPath = os.path.join(NLPPath, "reminders")
 
 
 # The function places and displays a message for each ? HELP button in the GUIs
-HELP_MARK = "\u24d8"  # ⓘ, in place of the "? HELP" button that started every row (docs/future-work.md 6.2 #2)
-
-
-def help_mark(parent, text_title, text_info):
-    """The ⓘ that opens a row's help in a window when clicked; the caller places it."""
-    mark = tk.Label(parent, text=HELP_MARK, foreground="gray40", cursor="hand2", font=("TkDefaultFont", 18))
-    mark.bind("<Button-1>", lambda e: display_help_button_info(text_title, text_info))
-    return mark
-
-
 def place_help_button(window, x_coordinate, y_coordinate, text_title, text_info):
-    # An ⓘ, not a button: hovering shows the row's help at once, a click opens it in a window as before.
-    help_button = help_mark(window, text_title, text_info)
+    help_button = tk.Button(window, text="? HELP", command=lambda: display_help_button_info(text_title, text_info))
     # place widget with hover-over info
     y_multiplier_integer = placeWidget(
         window,
@@ -156,7 +145,8 @@ def place_help_button(window, x_coordinate, y_coordinate, text_title, text_info)
         False,
         90,
         help_button_x_coordinate,
-        text_info,
+        "Press the ?HELP button to get information about what you can do on this line of the GUI.\n"
+        "Press the Read Me button to get general information about what the algorithms behind this GUI are meant to do.",
     )
 
     # y_multiplier_integer = placeWidget(window,x_coordinate,y_coordinate,help_button,False,False,True)
@@ -519,22 +509,6 @@ grid_layout_enabled = True
 #   'darwin' -> macOS only. Grid fits Windows, but its width-expansion (Mac's wider default font) overflows
 #               the smaller Mac screen, so on Mac these keep the compact hand-tuned .place coordinates.
 # To add a Windows-/Linux-only opt-out later, just use scope 'win32' / 'linux'.
-# GUIs whose RUN makes no chart: GUI_bottom leaves out the chart package, chart type and data transformation
-# menus, which did nothing there (docs/future-work.md 6.2 #5). tests/test_no_chart_guis.py fails if one of these
-# starts reading a chart setting, so the list cannot hide a menu a GUI uses.
-NO_CHART_GUIS = {
-    "charts_Excel_main.py",
-    "data_manipulation_main.py",
-    "file_manager_main.py",
-    "file_matcher_main.py",
-    "file_merger_main.py",
-    "GIS_symbolic_main.py",
-    "narrative_analysis_ALL_main.py",
-    "text_classifier_main.py",
-    "wordclouds_main.py",
-}
-
-
 GRID_OPT_OUT = {
     "DB_PCACE_data_analysis_main.py": "all",
     "DB_PCACE_data_validation_main.py": "all",
@@ -568,7 +542,6 @@ _GRID_LEFT_MARGIN = 18
 # Span used by full-width (centerX) rows and by the intro header. Grid creates columns on demand and
 # empty ones collapse to zero width, so a span past the last real column costs nothing.
 _GRID_TOTAL_COLUMNS = 64
-_HELP_COLUMN_WIDTH = 26  # the ⓘ column (place_help_button), with a small gap before the row's label
 # No horizontal padding: the spacing between widgets comes from the per-column minimum widths that
 # finalize_grid_layout derives from the legacy x-coordinates. Padding on top of those would be charged
 # on both sides of every column -- ~220px across a GUI with 28 of them -- and push the last widgets on
@@ -579,18 +552,6 @@ _GRID_PAD_Y = 3
 _grid_placements = {}  # row -> [(x, widget), ...] in placement order
 _grid_centered = []  # [(row, widget), ...] for centerX rows
 _grid_columns = {}  # x -> column, built by finalize_grid_layout
-
-
-def legacy_x(x):
-    """Where a GUI on the old fixed layout (grid opted out) places an x-coordinate: shifted left as the grid GUIs
-    are (Cora, 4 Dec: the ⓘ is much narrower than "? HELP", so the GUI can move left). Everything moves by the
-    grid's margin saving; what is right of the ⓘ moves also by the ⓘ column's saving. Relative positions within
-    the content do not change, so the hand-tuned (and deliberately overlapping) PC-ACE layouts stay as they were."""
-    margin_saving = help_button_x_coordinate - _GRID_LEFT_MARGIN
-    if x <= help_button_x_coordinate:
-        return max(int(x) - margin_saving, 2)
-    column_saving = max(labels_x_coordinate - help_button_x_coordinate - _HELP_COLUMN_WIDTH, 0)
-    return int(x) - margin_saving - column_saving
 
 
 def _reset_grid_layout():
@@ -661,17 +622,9 @@ def finalize_grid_layout(window):
     try:
         window.grid_columnconfigure(0, minsize=left_margin)
         for i in range(len(x_values) - 1):
-            gap = int(x_values[i + 1] - x_values[i])
-            if x_values[i] == help_button_x_coordinate:
-                # the ⓘ column: its gap was sized for the old "? HELP" button, about 70 px wide
-                gap = min(gap, _HELP_COLUMN_WIDTH)
-            window.grid_columnconfigure(i + 1, minsize=gap)
+            window.grid_columnconfigure(i + 1, minsize=int(x_values[i + 1] - x_values[i]))
         # the last column has no following x to measure against: let its content decide
         window.grid_columnconfigure(len(x_values), minsize=0)
-        # an empty column after it takes whatever width the window has beyond the grid's, so the centred rows
-        # (the welcome text) are centred on the window: centred on the columns alone, they sat up to 120 px
-        # left of centre in the tools whose window is wider than their columns (Cora, 4 Dec)
-        window.grid_columnconfigure(last_column, weight=1)
     except Exception:
         pass  # a minimum is an optimisation; the layout still works without it
 
@@ -685,19 +638,11 @@ def finalize_grid_layout(window):
             column = _grid_columns[x]
             try:
                 widget.grid_configure(row=row, column=column, columnspan=max(1, end_column - column))
-                if x == help_button_x_coordinate and end_column - column > 1:
-                    # a wide widget in the ⓘ column (Read Me, in the bottom row) spans into the next column;
-                    # Tk would spread its extra width over both and widen the ⓘ column in every row. Charge
-                    # it to the next column, which is empty on that row, so the content sits close to the ⓘ.
-                    needed = widget.winfo_reqwidth() - _HELP_COLUMN_WIDTH
-                    current = int(window.grid_columnconfigure(column + 1)["minsize"])
-                    if needed > current:
-                        window.grid_columnconfigure(column + 1, minsize=needed)
             except Exception:
                 pass  # a GUI may have destroyed or re-placed the widget since; layout is cosmetic
     for row, widget in _grid_centered:
         try:
-            widget.grid_configure(row=row, column=0, columnspan=last_column + 1)
+            widget.grid_configure(row=row, column=0, columnspan=max(last_column, 1))
         except Exception:
             pass
 
@@ -723,7 +668,6 @@ def placeWidget(
     # spread them, and by how much depends on exact per-machine widget metrics, so the same code that
     # fits here can run off the edge elsewhere. For those, absolute placement is the honest choice.
     if not grid_layout_enabled:
-        x_coordinate = legacy_x(x_coordinate)
         y = basic_y_coordinate + 40 * y_multiplier_integer  # 40 = the legacy line-by-line increment
         if centerX:
             widget_name.place(relx=0.5, anchor=tk.CENTER, y=y)

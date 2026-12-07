@@ -122,10 +122,10 @@ import config_util
 import GUI_IO_util
 import IO_files_util
 import IO_internet_util
-import window_header_util
 import reminders_util
 import run_disabled_reason_util
 import run_script_util
+import window_title_util
 import TIPS_util
 import usage_util
 
@@ -163,7 +163,7 @@ except KeyError:
 def set_window(size, label, config, config_option):
     global GUI_size, GUI_label, config_filename, config_input_output_numeric_options
 
-    label = window_header_util.window_title(label)
+    label = window_title_util.window_title(label)
     GUI_size, GUI_label, config_filename, config_input_output_numeric_options = size, label, config, config_option
     # window.geometry(GUI_size)
     # window.title(GUI_label)
@@ -178,7 +178,7 @@ def set_window(size, label, config, config_option):
         dir_path = input_main_dir_path.get()
         if dir_path and os.path.isdir(dir_path):
             folder_name = os.path.basename(os.path.normpath(dir_path))
-            window.title(window_header_util.with_corpus(GUI_label, folder_name))
+            window.title(window_title_util.with_corpus(GUI_label, folder_name))
         else:
             window.title(GUI_label)
 
@@ -298,41 +298,14 @@ def _track_run_click(event):
 run_button.bind("<ButtonRelease-1>", _track_run_click, add="+")
 
 
-def show_run_status():
-    """Say why RUN is disabled in a line under it, in place of the popups some GUIs showed on opening (6.2 #9).
-
-    RUN is enabled and disabled by GUI_util and by each GUI's own callbacks, so the line follows the button's
-    state rather than any one of them. A click on the disabled RUN still gives the full message.
-    """
-    status = tk.Label(window, text="", foreground="#b3261e", cursor="hand2")
-    status.place(relx=1.0, rely=1.0, anchor="se", x=-24, y=-6)
-    status.bind("<Button-1>", lambda e: _explain_disabled_run_message())
-
-    def update():
-        try:
-            disabled = str(run_button.cget("state")) == "disabled"
-            text = run_disabled_reason_util.short(last_missing_IO, last_input_problem) if disabled else ""
-            if status.cget("text") != text:
-                status.configure(text=text)
-            window.after(500, update)
-        except tk.TclError:  # the window was closed
-            return
-
-    update()
-
-
-def _explain_disabled_run_message():
-    mb.showinfo(
-        title="Why RUN is disabled",
-        message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
-    )
-
-
 def _explain_disabled_run(event):
     # A disabled Tk button ignores clicks: say why RUN is disabled instead of doing nothing (future-work 6.2 #8)
     inside = 0 <= event.x < event.widget.winfo_width() and 0 <= event.y < event.widget.winfo_height()
     if inside and str(run_button.cget("state")) == "disabled":
-        _explain_disabled_run_message()
+        mb.showinfo(
+            title="Why RUN is disabled",
+            message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
+        )
 
 
 run_button.bind("<ButtonRelease-1>", _explain_disabled_run, add="+")
@@ -433,8 +406,10 @@ def display_logo():
             # the ? HELP column's left edge, minus the ~12px of built-in whitespace on the logo's left, so
             # the mark sits flush above the ? HELP buttons: the reduced grid margin, or the legacy x for a
             # GUI that opted out of grid and still places ? HELP at help_button_x_coordinate.
-            # both layouts start at the same left margin (GUI_IO_util.legacy_x shifts the old fixed one)
-            logo.place(x=max(GUI_IO_util._GRID_LEFT_MARGIN - 12, 2), y=6)
+            if GUI_IO_util.grid_layout_enabled:
+                logo.place(x=max(GUI_IO_util._GRID_LEFT_MARGIN - 12, 2), y=10)
+            else:
+                logo.place(x=GUI_IO_util.help_button_x_coordinate - 12, y=10)
     except Exception:
         pass  # Logo is cosmetic; skip silently if PIL/ImageTk is unavailable or incompatible
 
@@ -462,7 +437,27 @@ def get_GitHub_release_version(silent=True):
     return GitHub_newest_release
 
 
-parse_release_version = window_header_util.parse_release_version
+def parse_release_version(version_string):
+    """'1.6.22' -> (1, 6, 22), so releases can be compared numerically.
+
+    The previous parser sliced every SECOND character ([i:i+1] for i in range(0, len, 2)), which silently
+    assumed SINGLE-DIGIT parts: it read '5.3.4' correctly but truncated '1.6.22' to ('1','6','2') -- making
+    1.6.21 and 1.6.22 indistinguishable and any two-digit release un-announceable.
+
+    Returns (0, 0, 0) for anything unparseable (empty file, 'Not Found', '0.0.0' offline sentinel) so a
+    malformed value NEVER nags the user -- this is a non-essential check. Tolerates a leading 'v' and
+    trailing whitespace/newlines, and pads short versions ('1.7' -> (1, 7, 0))."""
+    s = str(version_string or "").strip().lstrip("vV")
+    parts = []
+    for p in s.split("."):
+        p = p.strip()
+        if not p.isdigit():
+            return (0, 0, 0)
+        parts.append(int(p))
+    if not parts:
+        return (0, 0, 0)
+    parts = (parts + [0, 0, 0])[:3]
+    return tuple(parts)
 
 
 def check_GitHub_release(local_release_version: str, silent=False, GitHub_newest_release=None):
@@ -516,33 +511,36 @@ def display_release():
     #
     release_version_var.set(local_release_version)
 
+    if sys.platform == "darwin":  # Mac OS
+        y_multiplier_integer = -0.8
+    else:
+        y_multiplier_integer = -0.9
+
     local_shown = str(release_version_var.get().replace("\n", ""))
-    # the release on GitHub is checked on a thread (below): until it answers, the label says it is checking
-    # one line without the word "Version", a size smaller than the window's text
-    release_lb = tk.Label(
-        window,
-        text=window_header_util.label(local_shown),
-        foreground=window_header_util.colour(local_shown),
-        justify="center",
-        font=("TkDefaultFont", 11),
-    )
-    # Kept OUT of the grid flow, like the .place'd logo, so it floats under the logo at the top-left in both layouts
-    # (the old fixed layout is shifted to the same left margin, GUI_IO_util.legacy_x). display_release() runs at
-    # the END (GUI_bottom, after finalize_grid_layout): gridding it dropped it into a row below the intro, and its
-    # width forced the narrow left column wide. One line, its left edge under the logo's mark (the logo has ~12 px
-    # of white on its left): centred, the longer texts ran off the window's left edge.
-    release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN - 2, y=58, anchor="nw")
-    GUI_IO_util.hover_over_widget(
-        window,
-        None,
-        None,
-        release_lb,
-        False,
-        False,
-        None,
-        "The NLP Suite release on your machine, and the newest release on GitHub when it is newer.\n"
-        "Without internet the newest release cannot be checked.",
-    )
+    # the release on GitHub is checked on a thread (below): until it answers, "..." stands in for it
+    release_lb = tk.Label(window, text="Release " + local_shown + "/...", foreground="red")  # height=1,
+    if GUI_IO_util.grid_layout_enabled:
+        # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats under the
+        # logo at the top-left. display_release() runs at the END (GUI_bottom, after finalize_grid_layout),
+        # so gridding it dropped it into a row BELOW the tall intro (far-left, y~94), and its ~107px width
+        # also forced the narrow left column wide. .place touches no column and reproduces the classic
+        # .place header exactly: release tucked under the logo.
+        release_lb.place(x=GUI_IO_util._GRID_LEFT_MARGIN, y=62)
+    else:
+        # place widget with hover-over info
+        y_multiplier_integer = GUI_IO_util.placeWidget(
+            window,
+            GUI_IO_util.help_button_x_coordinate,
+            y_multiplier_integer,
+            release_lb,
+            True,
+            False,
+            False,
+            False,
+            90,
+            GUI_IO_util.help_button_x_coordinate,
+            "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannot be retrieved and is displayed as 0.0.0.",
+        )
     # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
     # about 30 s). The thread touches no Tk; the main thread picks up its answer.
     answer = {}
@@ -559,10 +557,7 @@ def display_release():
             return
         GitHub_newest_release = answer.get("release", "0.0.0")
         try:
-            release_lb.config(
-                text=window_header_util.label(local_shown, GitHub_newest_release),
-                foreground=window_header_util.colour(local_shown, GitHub_newest_release),
-            )
+            release_lb.config(text="Release " + local_shown + "/" + GitHub_newest_release)
         except tk.TclError:  # the window was closed before GitHub answered
             return
         # check and display a possible warning message
@@ -570,8 +565,8 @@ def display_release():
             GitHub_release_version_var.set(GitHub_newest_release)
             check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
         else:
-            # no popup: the label top-left already says the check could not be made
-            print("The newest NLP Suite release on GitHub could not be checked (no internet).")
+            # no popup: the 0.0.0 top-left already says it, and its hover text explains it
+            print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
 
     window.after(50, show_answer)
     # the release on GitHub, if this session already knows it (it is shown when the thread answers)
@@ -768,8 +763,8 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
     run_button_state, _open_ignored = config_util.check_missing_IO(
         window, config_filename, scriptName, IO_setup_display_brief, missing_IO, silent=True
     )
-    # Other GUIs say why RUN is disabled in the line under RUN (show_run_status), not in a popup on opening;
-    # the menu has no such line and keeps its warnings.
+    # Tool windows do not warn about missing I/O when they open: a click on the disabled RUN says why it is
+    # disabled (_explain_disabled_run). The menu keeps its warnings.
     if missing_IO != "" and not silent and scriptName == "NLP_menu_main.py":
 
         def _deferred_missing_IO(cf=config_filename, mio=missing_IO):
@@ -1167,9 +1162,8 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
     # else:
     #     config_filename = config_filename_selected_config.get()
     # setup button to open a pop-up text entry widget where users can paste text to be used instead of an input file
-    # the old .place layout leaves this button only its old blank button's width: "Paste text" would be cut off
     openTextWidget_button = tk.Button(
-        window, text="Paste text" if GUI_IO_util.grid_layout_enabled else "Paste", command=open_paste_text_popup
+        window, width=GUI_IO_util.open_file_directory_button_width, text="", command=open_paste_text_popup
     )
     # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -2298,111 +2292,106 @@ def GUI_bottom(
         # create_chart_output_checkbox.set(1)
         # y_multiplier_integer=y_multiplier_integer+1
         # y_multiplier_integer=y_multiplier_integer+1
+        charts_package_options = ["No charts", "Excel", "Python Plotly (dynamic)", "Python Plotly (static)"]
+        # TODO EXCEL widget (same as open reminders)
         charts_package_options_widget.set("Excel")
-        charts_type_options_widget.set("Bar chart")
-        data_transformation_options_widget.set("No transformation")
-        makes_charts = os.path.basename(scriptName) not in GUI_IO_util.NO_CHART_GUIS
-        if makes_charts:
-            charts_package_options = ["No charts", "Excel", "Python Plotly (dynamic)", "Python Plotly (static)"]
-            # TODO EXCEL widget (same as open reminders)
-            charts_package_options_widget.set("Excel")
-            charts_package_menu_lb = tk.OptionMenu(window, charts_package_options_widget, *charts_package_options)
-            y_multiplier_integer = GUI_IO_util.placeWidget(
-                window,
-                GUI_IO_util.open_TIPS_x_coordinate,
-                y_multiplier_integer,
-                charts_package_menu_lb,
-                True,
-                False,
-                False,
-                False,
-                90,
-                GUI_IO_util.open_TIPS_x_coordinate,
-                "Select the package you wish to use to visualize charts: Excel or Plotly (dynamic/static).\nSelect the 'No charts' option if you do not wish to compute and visualize charts.",
-            )
+        charts_package_menu_lb = tk.OptionMenu(window, charts_package_options_widget, *charts_package_options)
+        y_multiplier_integer = GUI_IO_util.placeWidget(
+            window,
+            GUI_IO_util.open_TIPS_x_coordinate,
+            y_multiplier_integer,
+            charts_package_menu_lb,
+            True,
+            False,
+            False,
+            False,
+            90,
+            GUI_IO_util.open_TIPS_x_coordinate,
+            "Select the package you wish to use to visualize charts: Excel or Plotly (dynamic/static).\nSelect the 'No charts' option if you do not wish to compute and visualize charts.",
+        )
 
-            # TODO chart type widget (same as setup)
-            if scriptName == "data_visualization_main.py":
-                charts_type_options = [
-                    "_________________ Excel & Python options",
-                    "Bar chart",
-                    "Line chart",
-                    "Pie chart",
-                    "_________________ Open GUI",
-                    "Geographic maps (Open GUI)",
-                    "Wordcloud (Open GUI)",
-                ]
-            else:
-                charts_type_options = [
-                    "_________________ Excel & Python options",
-                    "Bar chart",
-                    "Line chart",
-                    "Pie chart",
-                    "_________________ Open GUI",
-                    "Bubble, Radar, Scatter plots (Open GUI)",
-                    "Boxplot (Open GUI)",
-                    "Colormap (Open GUI)",
-                    "Comparative bar charts (Open GUI)",
-                    "Geographic maps (Open GUI)",
-                    "Gephi (Open GUI)",
-                    "Sankey flowchart (Open GUI)",
-                    "Sunburst chart (Open GUI)",
-                    "Time mapper (Open GUI)",
-                    "Treemap chart (Open GUI)",
-                    "Wordcloud (Open GUI)",
-                ]
-            charts_type_options_widget.set("Bar chart")
-            charts_type_menu_lb = tk.OptionMenu(window, charts_type_options_widget, *charts_type_options)
-            # place widget with hover-over info
-            y_multiplier_integer = GUI_IO_util.placeWidget(
-                window,
-                GUI_IO_util.open_reminders_x_coordinate,
-                y_multiplier_integer,
-                charts_type_menu_lb,
-                True,
-                False,
-                False,
-                False,
-                90,
-                GUI_IO_util.open_TIPS_x_coordinate,
-                "Charts can be visualized automatically as bar, line, or pie charts. Select your preferred option.\nMany more chart types are available in the specialized GUI data_visualization_main.py.\nOpen that GUI and select the csv file and variable you wish to chart.",
-            )
-
-            data_transformation_options = [
-                "No transformation",
-                "Normalize by document size",
-                "Ln",
-                "Log",
-                "Square root",
-                "Z score",
+        # TODO chart type widget (same as setup)
+        if scriptName == "data_visualization_main.py":
+            charts_type_options = [
+                "_________________ Excel & Python options",
+                "Bar chart",
+                "Line chart",
+                "Pie chart",
+                "_________________ Open GUI",
+                "Geographic maps (Open GUI)",
+                "Wordcloud (Open GUI)",
             ]
-            data_transformation_options_widget.set("No transformation")
-            data_transformation_menu_lb = tk.OptionMenu(
-                window, data_transformation_options_widget, *data_transformation_options
-            )
-            # place widget with hover-over info
-            y_multiplier_integer = GUI_IO_util.placeWidget(
-                window,
-                GUI_IO_util.open_setup_x_coordinate,
-                y_multiplier_integer,
-                data_transformation_menu_lb,
-                True,
-                False,
-                False,
-                False,
-                90,
-                GUI_IO_util.open_reminders_x_coordinate,
-                "Select the type of data transformation you wish to apply in plotting charts.\nAll charts involving multiple documents are automatically normalized by document size.",
-            )
+        else:
+            charts_type_options = [
+                "_________________ Excel & Python options",
+                "Bar chart",
+                "Line chart",
+                "Pie chart",
+                "_________________ Open GUI",
+                "Bubble, Radar, Scatter plots (Open GUI)",
+                "Boxplot (Open GUI)",
+                "Colormap (Open GUI)",
+                "Comparative bar charts (Open GUI)",
+                "Geographic maps (Open GUI)",
+                "Gephi (Open GUI)",
+                "Sankey flowchart (Open GUI)",
+                "Sunburst chart (Open GUI)",
+                "Time mapper (Open GUI)",
+                "Treemap chart (Open GUI)",
+                "Wordcloud (Open GUI)",
+            ]
+        charts_type_options_widget.set("Bar chart")
+        charts_type_menu_lb = tk.OptionMenu(window, charts_type_options_widget, *charts_type_options)
+        # place widget with hover-over info
+        y_multiplier_integer = GUI_IO_util.placeWidget(
+            window,
+            GUI_IO_util.open_reminders_x_coordinate,
+            y_multiplier_integer,
+            charts_type_menu_lb,
+            True,
+            False,
+            False,
+            False,
+            90,
+            GUI_IO_util.open_TIPS_x_coordinate,
+            "Charts can be visualized automatically as bar, line, or pie charts. Select your preferred option.\nMany more chart types are available in the specialized GUI data_visualization_main.py.\nOpen that GUI and select the csv file and variable you wish to chart.",
+        )
 
-            def run_data_transformation(*args):
-                if "Normalize" in data_transformation_options_widget.get():
-                    mb.showwarning(
-                        title="Warning",
-                        message="All charts involving multiple documents are automatically normalized by document size",
-                    )
+        data_transformation_options = [
+            "No transformation",
+            "Normalize by document size",
+            "Ln",
+            "Log",
+            "Square root",
+            "Z score",
+        ]
+        data_transformation_options_widget.set("No transformation")
+        data_transformation_menu_lb = tk.OptionMenu(
+            window, data_transformation_options_widget, *data_transformation_options
+        )
+        # place widget with hover-over info
+        y_multiplier_integer = GUI_IO_util.placeWidget(
+            window,
+            GUI_IO_util.open_setup_x_coordinate,
+            y_multiplier_integer,
+            data_transformation_menu_lb,
+            True,
+            False,
+            False,
+            False,
+            90,
+            GUI_IO_util.open_reminders_x_coordinate,
+            "Select the type of data transformation you wish to apply in plotting charts.\nAll charts involving multiple documents are automatically normalized by document size.",
+        )
 
-            data_transformation_options_widget.trace_add("write", run_data_transformation)
+        def run_data_transformation(*args):
+            if "Normalize" in data_transformation_options_widget.get():
+                mb.showwarning(
+                    title="Warning",
+                    message="All charts involving multiple documents are automatically normalized by document size",
+                )
+
+        data_transformation_options_widget.trace_add("write", run_data_transformation)
 
         def open_GUI(*args):
             if "Geographic" in charts_type_options_widget.get():
@@ -2412,8 +2401,7 @@ def GUI_bottom(
             if "_____________" in charts_type_options_widget.get():
                 charts_type_options_widget.set("Bar chart")
 
-        if makes_charts:
-            charts_type_options_widget.trace_add("write", open_GUI)
+        charts_type_options_widget.trace_add("write", open_GUI)
 
         # if not 'data_manipulation_main.py' in scriptName and not 'data_visualization_1_main.py' in scriptName :
         data_tools_options = ["Data/corpus sampling", "Data manipulation", "Data statistics", "Data visualization"]
@@ -2472,7 +2460,7 @@ def GUI_bottom(
         90,
         GUI_IO_util.read_button_x_coordinate,
         "Press the Read Me button to get general information about what the algorithms behind this GUI are meant to do.\n"
-        "Point at or click any ⓘ to get more specific information about what you can do at each line of the GUI.",
+        "Press individual ?HELP buttons to get more specific information about what you can do at each line of the GUI.",
     )
 
     # GUI_IO_util.placeWidget(window,GUI_IO_util.read_button_x_coordinate,y_multiplier_integer,readme_button,True,False,True)
@@ -2501,13 +2489,6 @@ def GUI_bottom(
         GUI_IO_util.watch_videos_x_coordinate,
         "Use the dropdown menu to select the video to watch.",
     )
-    if not GUI_IO_util.grid_layout_enabled:
-        # the old fixed layout moves what is right of the ⓘ further left than Read Me, which sits in the ⓘ column
-        # (GUI_IO_util.legacy_x): keep Watch videos clear of Read Me's right edge
-        window.update_idletasks()
-        clear_x = int(readme_button.place_info().get("x", 0)) + readme_button.winfo_reqwidth() + 8
-        if int(videos_menu_lb.place_info().get("x", 0)) < clear_x:
-            videos_menu_lb.place_configure(x=clear_x)
     # the video names are set in each GUI with these commands
     #   videos_lookup = {'Setup NLP package & language options': 'https://www.youtube.com/watch?v=-F8C22F_T_E_###'}
     #   videos_options = 'Setup NLP package & language options'
@@ -2693,16 +2674,13 @@ def GUI_bottom(
             # it -- large on short GUIs, none on tall ones. reqheight already includes the bar, so
             # reqheight + a fixed margin gives every GUI the same breathing room under its bottom row.
             # (Width keeps its floor: that is the Mac clipping fix and doesn't cause this.)
-            # 30, not 12: the strip under the bottom row holds the "RUN is disabled: ..." line (show_run_status)
-            _BOTTOM_MARGIN = 30
+            _BOTTOM_MARGIN = 12
             height = min(window.winfo_reqheight() + _BOTTOM_MARGIN, window.winfo_screenheight() - 80)
             window.geometry("%dx%d" % (width, height))
         except Exception:
             pass  # keep the hand-tuned geometry if anything about the measurement fails
 
     # Any message should be displayed after the whole GUI has been displayed
-    if run_button.winfo_manager():  # GUIs without a RUN button (setup and ALL GUIs) have nothing to explain
-        show_run_status()
 
     # although the release version appears in the top part of the GUI,
     #   it is run here otherwise a message will be displayed with an incomplete GUI

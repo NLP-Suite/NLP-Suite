@@ -1,8 +1,8 @@
 """No tool window opens with a popup about its INPUT (docs/future-work.md 6.2 #9).
 
-Why RUN is disabled is said in the red line under RUN (GUI_util.show_run_status). This reads every *_main.py
-and lists the dialogs in code that runs when the window opens (outside any function); only the files below may
-have one, each for a reason the RUN line cannot give.
+Why RUN is disabled is said when the disabled RUN is clicked (GUI_util._explain_disabled_run). This reads every
+*_main.py and lists the dialogs in code that runs when the window opens (outside any function); only the files
+below may have one, each for a reason a click on RUN cannot give.
 """
 
 import ast
@@ -24,7 +24,7 @@ ALLOWED = {
     "style_analysis_main.py",
     "syntactic_analysis_ALL_main.py",
     "wordclouds_main.py",
-    # the setup windows and the menu have no RUN line of this kind
+    # the setup windows and the menu keep their warnings
     "NLP_menu_main.py",
     "NLP_setup_IO_main.py",
     "NLP_setup_external_software_main.py",
@@ -59,7 +59,7 @@ def test_no_new_popups_when_a_tool_opens():
             if lines:
                 offenders[name] = lines
     assert not offenders, (
-        "a dialog runs when these windows open; say it in the RUN line instead "
+        "a dialog runs when these windows open; say it on a click on the disabled RUN instead "
         "(set GUI_util.last_input_problem) or add the file to ALLOWED with the reason: " + str(offenders)
     )
 

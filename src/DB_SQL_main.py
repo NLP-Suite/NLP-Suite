@@ -5,7 +5,7 @@ import sys
 
 import GUI_util
 import IO_libraries_util
-import window_header_util
+import window_title_util
 
 if (
     IO_libraries_util.install_all_Python_packages(
@@ -545,7 +545,7 @@ def _auto_build_sqlite(*args):
                 "",
                 False,
             )
-        window.title(window_header_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
         window.update_idletasks()
         result = _build_sqlite(in_dir, out_dir)
         if result != -1:
@@ -950,7 +950,7 @@ def _show_active_db(*args):
     the user selects directly) -- the build branch alone used to set the title, so a REUSED database
     never showed at all."""
     db = select_SQLite_DB_var.get()
-    window.title(window_header_util.with_corpus(GUI_util.GUI_label, os.path.basename(db) if db else ""))
+    window.title(window_title_util.with_corpus(GUI_util.GUI_label, os.path.basename(db) if db else ""))
 
 
 select_SQLite_DB_var.trace_add("write", _show_active_db)
@@ -1920,12 +1920,11 @@ def _align_widgets_to_close(event=None):
     # Align Save SQL query button so its right edge matches
     window.update_idletasks()
     save_btn_width = save_query_button.winfo_reqwidth()
-    # legacy_x: this GUI is on the old fixed layout, which placeWidget shifts left (the CLOSE button included)
-    save_query_button.place(x=GUI_IO_util.legacy_x(target_right) - save_btn_width)
+    save_query_button.place(x=target_right - save_btn_width)
 
     # Align Generate and + Target buttons to same right edge as Save SQL query
     gen_btn_width = generate_cross_btn.winfo_reqwidth()
-    generate_cross_btn.place(x=GUI_IO_util.legacy_x(target_right) - gen_btn_width)
+    generate_cross_btn.place(x=target_right - gen_btn_width)
     # No alignment needed for + button (it sits inline)
 
 
