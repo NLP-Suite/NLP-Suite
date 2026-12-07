@@ -694,15 +694,17 @@ def test_stanza_resources_dir_without_stanza_matches_stanza(monkeypatch):
     import subprocess
     import sys
 
+    import pytest
+
     monkeypatch.delenv("STANZA_RESOURCES_DIR", raising=False)
     src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
     code = (
-        "import sys; sys.path.insert(0, %r)\n"
+        f"import sys; sys.path.insert(0, {src!r})\n"
         "try:\n    from stanza.resources.common import DEFAULT_MODEL_DIR\nexcept ImportError:\n    print('SKIP'); raise SystemExit\n"
         "import importlib.util, os\n"
-        "spec = importlib.util.spec_from_file_location('iu', os.path.join(%r, 'IO_internet_util.py'))\n"
+        f"spec = importlib.util.spec_from_file_location('iu', os.path.join({src!r}, 'IO_internet_util.py'))\n"
         "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
-        "print(m._stanza_resources_dir_without_stanza() == DEFAULT_MODEL_DIR)" % (src, src)
+        "print(m._stanza_resources_dir_without_stanza() == DEFAULT_MODEL_DIR)"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120).stdout.strip()
     if out.endswith("SKIP"):

@@ -1,6 +1,13 @@
 """MALLET_HOME is set from Setup's MALLET folder without popups."""
 
 import os
+import sys
+from unittest.mock import MagicMock
+
+try:
+    import file_converter_util  # noqa: F401
+except ImportError:  # CI installs no pdfminer, docx or striprtf; setting MALLET_HOME does not use them
+    sys.modules["file_converter_util"] = MagicMock()
 
 import topic_modeling_mallet_util as mallet
 
