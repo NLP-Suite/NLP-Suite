@@ -17,6 +17,21 @@ if not IO_libraries_util.install_all_Python_packages(GUI_util.window, "GIS_Googl
 
 # called from GIS_GUI
 # must be connected to the internet
+def unused_styling(*, group, icon, specific_icon, name, color):
+    """The Google Earth GUI's styling options set away from their defaults. None of them reaches the map yet
+    (#1603): every place is a red pushpin, described by its location, date, document and sentence."""
+    unused = []
+    if group:
+        unused.append("Icon for group of values")
+    if (icon, specific_icon) != ("Pushpins", "red"):
+        unused.append("ICON (" + str(icon) + ", " + str(specific_icon) + ")")
+    if name:
+        unused.append("NAME")
+    if color:
+        unused.append("Color")
+    return unused
+
+
 def pin_icon_select(icon_type, icon_style):
     icon_url = "http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png"
     if icon_type == "Directions":

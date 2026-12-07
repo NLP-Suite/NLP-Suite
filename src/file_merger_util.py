@@ -21,6 +21,14 @@ import IO_user_interface_util
 # 4.  You should have a file in the corpus directory called combined.txt with all of the text from every text file.
 
 
+def filename_line(filename, embed_in_separators, startString, endString):
+    """The line before each merged document: its filename, wrapped in startString/endString only when
+    "Embed filename in separators" is ticked (the setting was never read: #1826)."""
+    if embed_in_separators:
+        return "\n" + startString + filename + endString + ".\n"
+    return "\n" + filename + ".\n"
+
+
 # The script merges together in a single document several txt documents found in a directory (txt ---> txt)
 # can insert filename or not
 def file_merger(
@@ -99,11 +107,11 @@ def file_merger(
                     tempFilename = os.path.join(head, tempFilename)
                 else:
                     tempFilename = doc
-                outfile.write("\n" + startString + tempFilename + endString + ".\n")
+                outfile.write(filename_line(tempFilename, merge_separator, startString, endString))
             try:
                 with open(doc, encoding="utf-8", errors="ignore") as infile:
                     outfile.write(infile.read())
-            except:
+            except Exception:
                 fileError += 1
                 if fileError <= 1:
                     IO_user_interface_util.timed_alert(

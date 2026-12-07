@@ -22,39 +22,6 @@ if not getattr(sys, "frozen", False):
         print("The NLP Suite menu needs customtkinter. Installing it now (one time only)...")  # noqa: T201 (no window yet)
         subprocess.call([sys.executable, "-m", "pip", "install", "customtkinter==6.0.0"])
 
-# Show welcome screen for the first 3 launches, then go straight to the menu.
-# --from-welcome flag is passed by NLP_welcome_main to avoid a redirect loop.
-# This runs BEFORE import GUI_util: the redirect needs only json, os and run_script_util, and importing GUI_util
-# first cost the new user several seconds and left a second Tk process waiting while the welcome screen was
-# open (docs/future-work.md 6.7).
-import json as _json
-import os as _os
-
-if "--from-welcome" not in sys.argv:
-    _launch_count_file = _os.path.join(
-        _os.path.dirname(_os.path.abspath(__file__)), "..", "config", "launch_count.json"
-    )
-    try:
-        with open(_launch_count_file) as _f:
-            _launch_data = _json.load(_f)
-        _launch_count = _launch_data.get("count", 0)
-    except (FileNotFoundError, ValueError):
-        _launch_count = 0
-
-    _launch_count += 1
-    try:
-        _os.makedirs(_os.path.dirname(_launch_count_file), exist_ok=True)
-        with open(_launch_count_file, "w") as _f:
-            _json.dump({"count": _launch_count}, _f)
-    except Exception:
-        pass
-
-    if _launch_count <= 3:
-        import run_script_util as _rsu
-
-        _rsu.run_script("NLP_welcome_main.py")
-        sys.exit(0)
-
 import GUI_util
 import IO_libraries_util
 
@@ -65,12 +32,12 @@ import os
 from sys import platform
 import tkinter as tk
 import tkinter.messagebox as mb
-import webbrowser
 
 import customtkinter as ctk
 
 import config_util
 import constants_util
+import first_open_warmup_util
 import GUI_IO_util
 import IO_files_util
 import NLP_menu_tools_util
@@ -123,9 +90,7 @@ GUI_height = 630  # height of GUI with full I/O display
 GUI_size = str(GUI_width) + "x" + str(GUI_height)
 
 # GUI_size='1150x670'
-GUI_label = (
-    "Graphical User Interface (GUI) for a suite of tools of Natural Language Processing (NLP) & Data Visualization"
-)
+GUI_label = "NLP Suite: Natural Language Processing (NLP) & Data Visualization tools"
 # there is currently NO way to setup a specific I/O config for the NLP_menu_main; it can only have the default setup
 # config_filename='NLP_config.csv'
 # overwrite the standard way of setting up config_filename, since NLP_menu_main saves to default_config
@@ -164,7 +129,6 @@ script_to_run = ""
 IO_values = ""
 
 software = ""
-missing_external_software = ""
 
 
 def clear(e):
@@ -190,18 +154,18 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a filename; check filename
         if IO_values_local == 1 and inputFilename == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename. The filename is currrently blank.\n\nPlease, select a valid INPUT filename and try again.",
+                + " requires a valid INPUT filename. The filename is currently blank.\n\nPlease, select a valid INPUT filename and try again.",
             )
             return False
         if IO_values_local == 3 and inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currrently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
             )
         # RF return False
         # check file extension
@@ -209,7 +173,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
             fExtension = inputFilename.split(".")[-1]
             if fExtension not in fileExtension:
                 mb.showwarning(
-                    title="Fatal error",
+                    title="Warning",
                     message="The script "
                     + script
                     + " requires a valid INPUT file with extension "
@@ -223,10 +187,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a directory; check directory
         if input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT directory. The directory is currrently blank.\n\nPlease, select a valid INPUT directory and try again.",
+                + " requires a valid INPUT directory. The directory is currently blank.\n\nPlease, select a valid INPUT directory and try again.",
             )
             return False
 
@@ -234,10 +198,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # already checked above
         if inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Fatal error",
+                title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currrently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
             )
             return False
 
@@ -275,7 +239,7 @@ pydict["CoreNLP annotator - gender (male & female names; via CoreNLP and diction
     1,
 ]
 pydict["CoreNLP annotator - quote"] = ["parsers_annotators_main.py", 1]
-pydict["CoreNLP annotator - coreference (pronominal)"] = ["coreference_main.py", 1]
+pydict["Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)"] = ["coreference_main.py", 1]
 pydict["SVO (Subject-Verb-Object) extractor & visualization"] = ["SVO_main.py", 1]
 pydict["Knowledge graphs: DBpedia, YAGO & Wikipedia"] = ["knowledge_graphs_main.py", 1]
 pydict["HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)"] = [
@@ -283,7 +247,6 @@ pydict["HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All optio
     1,
 ]
 pydict["HTML annotator extractor"] = ["html_annotator_main.py", 1]
-pydict["Annotator - hedge/uncertainty"] = ["", 0]
 pydict["CoNLL table analyzer - Search the CoNLL table"] = ["CoNLL_table_analyzer_main.py", 1]
 pydict["CoNLL table analyzer - Clause, noun, verb, function words frequencies"] = ["CoNLL_table_analyzer_main.py", 1]
 pydict["Statistics (csv files)"] = ["statistics_csv_main.py", 1]
@@ -295,9 +258,8 @@ pydict["Statistics (txt files): Number of nouns, verbs, adjectives, pronouns, ..
     "statistics_txt_main.py",
     1,
 ]  # ["style_analysis_main.py", 1]
-pydict["Co-Reference PRONOMINAL resolution (via Stanford CoreNLP)"] = ["parsers_annotators_main.py", 1]
+pydict["Co-Reference PRONOMINAL resolution (Stanza, BERT, CoreNLP)"] = ["coreference_main.py", 1]
 pydict["Co-Occurrences VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
-pydict["N-grams VIEWER"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["Co-Occurrences"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["N-grams search"] = ["NGrams_CoOccurrences_main.py", 1]
@@ -328,7 +290,7 @@ pydict["File cleaner (file content) (Remove blank lines from txt file(s))"] = [
 pydict[
     "File cleaner (file content) (Add full stop . at the end of paragraphs without end-of-paragraph punctuation)"
 ] = ["file_checker_converter_cleaner_main.py", 1]
-pydict["File cleaner (file content) (Pronominal resolution via CoreNLP)"] = ["coreference_main.py", 1]
+pydict["File cleaner (file content) (Pronominal resolution)"] = ["coreference_main.py", 1]
 pydict["File classifier (dumb classifier via embedded date) (file name)"] = ["file_classifier_main.py", 1]
 # the wording constants_util.NLP_Suite_data_file_handling_tools_menu lists it under
 pydict["File classifier (file name) (dumb classifier via embedded date)"] = ["file_classifier_main.py", 1]
@@ -363,6 +325,7 @@ pydict["NER (Named Entity Recognition) annotator"] = ["NER_main.py", 1]
 pydict["Newspaper article/Document titles"] = ["file_checker_converter_cleaner_main.py", 1]
 pydict["N-grams & Co-occurrences"] = ["NGrams_CoOccurrences_main.py", 1]
 pydict["Nominalization"] = ["nominalization_main.py", 1]
+pydict["Text classifier (label some documents, classify the rest)"] = ["text_classifier_main.py", 1]
 pydict["Sample corpus (ALL options GUI)"] = ["sample_corpus_main.py", 1]
 pydict["File handler (ALL options GUI)"] = ["file_handler_ALL_main.py", 1]
 pydict["Search (ALL options GUI)"] = ["file_search_ALL_main.py", 1]
@@ -400,7 +363,8 @@ pydict["Stanford CoreNLP"] = ["parsers_annotators_main.py", 1]
 pydict["Semantic analysis"] = ["semantic_analysis_main.py", 1]
 pydict["Syntactic analysis (ALL)"] = ["syntactic_analysis_ALL_main.py", 1]
 pydict["Semantic analysis (ALL)"] = ["semantic_analysis_ALL_main.py", 1]
-pydict["SRL Semantic Role Labeling"] = ["", 0]
+# SRL needs its own conda Python 3.8 environment, which the downloaded NLP Suite cannot set up
+pydict["SRL Semantic Role Labeling"] = ["", 0] if IO_libraries_util.downloaded_build() else ["SRL_main.py", 1]
 pydict["Dictionary items by sentence index"] = ["sentence_analysis_util.dictionary_items_bySentenceID", 0, 3, "txt"]
 pydict["Topic modeling (via MALLET & Gensim)"] = ["topic_modeling_main.py", 1]
 pydict["utf-8 compliance"] = ["file_checker_converter_cleaner_main.py", 1]
@@ -473,15 +437,12 @@ def _setup_parsers_and_recheck():
     setup_parsers_annotators_checkbox(NLP_package_language_config)
 
 
-software_dir = ""
-
-
 def setup_external_programs_checkbox():
     # If the config file doesn't exist, external software is not set up
     ext_config = GUI_IO_util.configPath + os.sep + "NLP_setup_external_software_config.csv"
     if not os.path.isfile(ext_config):
         setup_external_software_OK_checkbox_var.set(0)
-        return ""
+        return
     # get the software_dir and software_url for the selected software_name from the config file
     software_dir, software_url, missing_software, error_found = IO_libraries_util.get_external_software_dir(
         "NLP_menu_main", "", silent=True, only_check_missing=True, install_download="download"
@@ -490,30 +451,6 @@ def setup_external_programs_checkbox():
         setup_external_software_OK_checkbox_var.set(0)
     else:
         setup_external_software_OK_checkbox_var.set(1)
-    return missing_external_software
-
-
-def callback(software: str):
-    # print('IN CALLBACK')
-    software_setup_var.set(software)
-    setup_external_programs_checkbox()
-
-
-def setup_external_software_warning():
-    global software
-    mb.showwarning(
-        "External software option",
-        "Please, select next the external software that you would like to download/install using the dropdown menu.",
-    )
-    software = GUI_IO_util.dropdown_menu_widget(
-        window,
-        "Please, select the external software to setup using the dropdown menu on the left, then click OK to accept your selection",
-        ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "MALLET", "WordNet"],
-        "Stanford CoreNLP",
-        callback,
-    )
-    if software != None:
-        setup_external_programs_checkbox()
 
 
 def setup_external_software():
@@ -1082,24 +1019,12 @@ show_category(current_category)
 select_tool(None)
 
 
-def openYouTube(video_url):
-    if video_url != "":
-        webbrowser.open_new_tab(video_url)
-    else:
-        mb.showwarning(
-            title="Warning",
-            message="The YouTube video "
-            + video_url
-            + " could not be found in the NLP Suite YouTube channel.\n\nPlease, warn the NLP Suite developers.",
-        )
-
-
 videos_lookup = {"Setup the NLP Suite": "https://www.youtube.com/watch?v=W56SU9oAbpc"}
 videos_options = "Setup the NLP Suite"
 
 TIPS_lookup = {
     "NLP Suite: Package description": "TIPS_NLP_NLP Suite Package description.pdf",
-    "pip install & Anaconda environments": "TIPS_NLP_Anaconda NLP environment pip.pdf",
+    "From source code: pip install & Anaconda environments": "TIPS_NLP_Anaconda NLP environment pip.pdf",
     "Things to do with words: NLP approach": "TIPS_NLP_Things to do with words NLP approach.pdf",
     "Setup Input/Output configuration for your corpus": "TIPS_NLP_Setup INPUT-OUTPUT options.pdf",
     "Setup external software (e.g., MALLET)": "TIPS_NLP_Setup external software.pdf",
@@ -1118,15 +1043,15 @@ TIPS_lookup = {
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
-    "Python: download, install, run": "TIPS_NLP_Python download install run.pdf",
-    "Anaconda & pip useful commands": "TIPS_NLP_Anaconda & pip useful commands.pdf",
+    "From source code: Python download, install, run": "TIPS_NLP_Python download install run.pdf",
+    "From source code: Anaconda & pip useful commands": "TIPS_NLP_Anaconda & pip useful commands.pdf",
     "NLP software options": "TIPS_NLP_NLP software options.pdf",
     "Acknowledgments: external programs": "TIPS_NLP_Acknowledgments External Programs.pdf",
     "Web scraping (background reading)": "TIPS_NLP_Web scraping.pdf",
 }
+# the downloaded NLP Suite needs neither Python nor Anaconda: those TIPS are for running from source code, last
 TIPS_options = (
     "NLP Suite: Package description",
-    "pip install & Anaconda environments",
     "Text encoding (utf-8)",
     "Excel - Enabling Macros",
     "csv files - Problems & solutions",
@@ -1145,11 +1070,12 @@ TIPS_options = (
     "Things to do with words: Rhetoric (Arguments)",
     "Things to do with words: Rhetoric (Tropes & Figures)",
     "Style analysis",
-    "Python: download, install, run",
-    "Anaconda & pip useful commands",
     "NLP software options",
     "Acknowledgments: external programs",
     "Web scraping (background reading)",
+    "From source code: pip install & Anaconda environments",
+    "From source code: Python download, install, run",
+    "From source code: Anaconda & pip useful commands",
 )
 
 
@@ -1277,22 +1203,21 @@ def ensure_default_configs():
 configs_created = ensure_default_configs()
 # the new version started, so the copy of the old one kept by the updater can go
 NLP_setup_self_update_util.remove_previous_version(GUI_IO_util.NLPPath)
+# the first open of a new install or update: import the heavy libraries once in the background, so the first
+#   tool run does not pay for the system's first read of their files (first_open_warmup_util)
+first_open_warmup_util.start(
+    run_script_util._find_python(),
+    GUI_IO_util.configPath,
+    GUI_util.get_local_release_version(),
+    run_script_util._is_frozen(),
+)
 
 # check for missing I/O configuration options
 setup_IO_checkbox()
 setup_parsers_annotators_checkbox(NLP_package_language_config)
 
-# check for missing external software
-missing_external_software = setup_external_programs_checkbox()
-
-if missing_external_software != "":
-    reminders_util.checkReminder(
-        scriptName,
-        reminders_util.title_options_missing_external_software_NLP_main_GUI,
-        reminders_util.message_missing_external_software_NLP_main_GUI,
-        True,
-    )
-    routine_options = reminders_util.getReminders_list(scriptName)
+# check for missing external software (ticks or clears the Setup panel's checkbox)
+setup_external_programs_checkbox()
 
 if not setup_IO_OK_checkbox_var.get() or not setup_parsers_annotators_OK_checkbox_var.get():
     mb.showwarning(

@@ -34,6 +34,8 @@ FileNotFoundError.
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
 # conftest stubs config_util (it is infra for other modules under test); this file tests the real one.
@@ -197,3 +199,20 @@ class TestResolveRelativeConfigPaths:
     def test_short_or_empty_rows_do_not_crash(self):
         assert config_util.resolve_relative_config_paths([[]], BASE) == [[]]
         assert config_util.resolve_relative_config_paths([["label only"]], BASE) == [["label only"]]
+
+
+# --- the "Select any I/O csv config file" dialog (#1619) --------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("chosen", "action"),
+    [
+        ("", "setup"),  # Cancel: the dialog says "Press CANCEL to setup new I/O configuration options"
+        ("/x/config/NLP_default_package_language_config.csv", "restricted"),
+        ("/x/config/license_config.csv", "restricted"),
+        ("/x/config/NLP_setup_external_software_config.csv", "restricted"),
+        ("/x/config/NLP_file_checker_converter_cleaner_config.csv", "use"),
+    ],
+)
+def test_config_file_choice(chosen, action):
+    assert config_util.config_file_choice(chosen) == action

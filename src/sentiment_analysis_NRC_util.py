@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import charts_util
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 import nrclex_util
@@ -295,9 +296,8 @@ def main(inputFilename, inputDir, outputDir, chartPackage="Excel", dataTransform
     filesToOpen.append(outputFilename)
 
     # aggregate scores across all sentences for the wheel visualizations
-    import pandas as pd
 
-    df = pd.read_csv(outputFilename)
+    df = csv_words_util.read_csv(outputFilename)
     emotion_cols = [e.capitalize() for e in EIGHT_EMOTIONS]
     avg_scores = {e.lower(): df[e].mean() for e in emotion_cols}
 

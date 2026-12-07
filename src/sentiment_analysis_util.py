@@ -34,10 +34,17 @@ _LABELS = (
 )
 
 
+def is_heading(menu_value):
+    """True for a heading of the algorithm menu (it ends with a colon) or a blank spacer line."""
+    return menu_value.strip() == "" or menu_value.rstrip().endswith(":")
+
+
 def selected_algorithms(menu_value):
     """The set of algorithms that a value of the algorithm menu runs; an empty set for a heading or blank line."""
     if menu_value == "*":
         return set(ALL_ALGORITHMS)
+    if is_heading(menu_value):
+        return set()
     for text, algorithm in _LABELS:
         if text in menu_value:
             return {algorithm}

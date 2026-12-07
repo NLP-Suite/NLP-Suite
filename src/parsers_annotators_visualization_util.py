@@ -139,7 +139,7 @@ def parsers_annotators_visualization(
                 NER_tag = "DATES"
             else:
                 NER_tag = str(kwargs["NERs"])
-        except:
+        except Exception:
             NER_tag = "ALL NERs"
 
         if IO_csv_util.get_csvfile_headers(outputFilename, False)[1] == "NER":

@@ -24,6 +24,7 @@ import tkinter.messagebox as mb
 import pandas as pd
 
 import charts_util
+import csv_words_util
 import data_manipulation_util
 import IO_user_interface_util
 import reminders_util
@@ -31,7 +32,37 @@ import reminders_util
 IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/wordnet", "wordnet")
 from nltk.corpus import wordnet as wn
 
+import missing_sentence_ids_util
+import wordnet_language_util
+import wordnet_version_util
+
 filesToOpen = []
+_lang = wordnet_language_util.ENGLISH  # the OMW language words are read and listed in (wordnet_language_util)
+
+
+def _use_configured_wordnet():
+    """Point wn at the WordNet chosen in the Parser & language setup: WordNet 3.0 (default) or Open English
+    WordNet (NLTK's english_wordnet, downloaded the first time). Same reader, so the code below is unchanged.
+    A corpus in another language reads its words through the Open Multilingual WordNet (#722, #948), which is
+    linked to WordNet 3.0, so it always uses 3.0."""
+    global wn, _lang
+    _lang, language = wordnet_language_util.wordnet_language()
+    corpus = wordnet_version_util.nltk_corpus()
+    if _lang != wordnet_language_util.ENGLISH:
+        IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/omw-2.0", "omw-2.0")
+        if corpus == "english_wordnet":
+            print("Open Multilingual WordNet (" + language + ") is linked to WordNet 3.0: using WordNet 3.0.")  # noqa: T201
+        corpus = "wordnet"
+    elif language.lower() != "english":
+        print("No wordnet for " + language + " in the Open Multilingual WordNet: using English WordNet.")  # noqa: T201
+    if corpus == "english_wordnet":
+        IO_libraries_util.import_nltk_resource(GUI_util.window, "corpora/english_wordnet", "english_wordnet")
+        from nltk.corpus import english_wordnet as chosen
+    else:
+        from nltk.corpus import wordnet as chosen
+    wn = chosen
+    print("WordNet used:", "Open English WordNet" if corpus == "english_wordnet" else "WordNet 3.0", "language:", _lang)  # noqa: T201 (in the run log)
+
 
 NOUN_TOP_SYNSETS = {
     "act",
@@ -80,11 +111,28 @@ VERB_TOP_SYNSETS = {
 }
 
 
+def _synsets(term, pos):
+    """A category or keyword's synsets: in the corpus language, else in English (WordNet's category names, such
+    as person or motion, are English)."""
+    found = wn.synsets(term, pos=pos, lang=_lang) if _lang != wordnet_language_util.ENGLISH else []
+    return found or wn.synsets(term, pos=pos)
+
+
 def _get_wn_pos(noun_verb):
     return wn.VERB if noun_verb == "VERB" else wn.NOUN
 
 
+def _by_name(synsets):
+    """Synsets in name order. NLTK 3.9+ returns a synset's relations (hyponyms(), hypernyms()) in set order,
+    which changes with Python's per-process string hashing; NLTK 3.8 sorted them by name. Without this, the
+    Zoom IN/DOWN list came out in a different order on every run, and a word with two hypernyms could reach
+    a different anchor in Zoom OUT/UP ("caravan": group or act)."""
+    return sorted(synsets, key=lambda s: s.name())
+
+
 def _get_all_hyponyms(synset):
+    """(term, synset, count) for every lemma of synset and of all its hyponyms, top down; count is the lemma's own
+    frequency in WordNet's sense-tagged corpus (#1840: each row used to carry the whole synset's total)."""
     result = []
     queue = [synset]
     seen = set()
@@ -93,9 +141,12 @@ def _get_all_hyponyms(synset):
         if s in seen:
             continue
         seen.add(s)
-        for lemma in s.lemmas():
-            result.append((lemma.name().replace("_", " "), s))
-        queue.extend(s.hyponyms())
+        # the synset's lemmas, in the corpus language when it is not English (Open Multilingual WordNet), each with
+        # its own count (#1840); WordNet counts only English lemmas, so another language's count is 0
+        lemmas = s.lemmas() if _lang == wordnet_language_util.ENGLISH else s.lemmas(lang=_lang)
+        for lemma in lemmas:
+            result.append((lemma.name().replace("_", " "), s, lemma.count()))
+        queue.extend(_by_name(s.hyponyms()))
     return result
 
 
@@ -110,7 +161,7 @@ def _climb_to_top(synset, top_synsets):
         lexname = current.lexname().split(".")[-1] if "." in current.lexname() else current.lexname()
         if lexname in top_synsets:
             return lexname, path
-        for parent in current.hypernyms():
+        for parent in _by_name(current.hypernyms()):
             queue.append((path + [parent.name()], parent))
     return "unknown", [synset.name()]
 
@@ -133,7 +184,7 @@ def _resolve_anchor_synsets(anchor_terms, pos):
             except Exception:
                 unresolved.append(term)
                 continue
-        syns = wn.synsets(key, pos=pos)
+        syns = _synsets(key, pos)
         if syns:
             anchors.add(syns[0])  # first (most frequent) sense
         else:
@@ -154,13 +205,14 @@ def _climb_to_target(synset, target_synsets, top_synsets):
         visited.add(current)
         if current in target_synsets:
             return current.lemmas()[0].name().replace("_", " "), path
-        for parent in current.hypernyms():
+        for parent in _by_name(current.hypernyms()):
             queue.append((path + [parent.name()], parent))
     category, path = _climb_to_top(synset, top_synsets)
     return "(other) " + category, path
 
 
 def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_verb):
+    _use_configured_wordnet()
     filesToOpen = []
     pos = _get_wn_pos(noun_verb)
 
@@ -185,16 +237,15 @@ def disaggregate_GoingDOWN(WordNetDir, outputDir, wordNet_keyword_list, noun_ver
     not_found = []
 
     for keyword in wordNet_keyword_list:
-        synsets = wn.synsets(keyword, pos=pos)
+        synsets = _synsets(keyword, pos)
         if not synsets:
             not_found.append(keyword)
             continue
         synset = synsets[0]
         hyponyms = _get_all_hyponyms(synset)
-        for term, syn in hyponyms:
+        for term, syn, freq in hyponyms:
             definition = syn.definition()
             examples = "; ".join(syn.examples()) if syn.examples() else ""
-            freq = sum(l.count() for l in syn.lemmas())
             all_terms.append(
                 {
                     "Term": term,
@@ -262,10 +313,14 @@ def aggregate_GoingUP(
     language_var="",
     target_terms=None,
 ):
+    _use_configured_wordnet()
     filesToOpen = []
 
     head, scriptName = os.path.split(os.path.basename(__file__))
-    if language_var == "" or language_var != "English":
+    # a language the Open Multilingual WordNet covers is read in that language (wordnet_language_util)
+    if language_var == "" or (
+        language_var != "English" and wordnet_language_util.omw_code(language_var.split(",")[0]) is None
+    ):
         reminders_util.checkReminder(
             scriptName,
             reminders_util.title_options_English_language_WordNet,
@@ -326,7 +381,7 @@ def aggregate_GoingUP(
         True,
     )
 
-    data = pd.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFile, encoding="utf-8", on_bad_lines="skip")
     words = data.iloc[:, 0].dropna().unique().tolist()
 
     fileName = os.path.basename(inputFile).split(".")[0]
@@ -339,7 +394,7 @@ def aggregate_GoingUP(
 
     for word in words:
         word_clean = str(word).strip().lower()
-        synsets = wn.synsets(word_clean, pos=pos)
+        synsets = wn.synsets(word_clean, pos=pos, lang=_lang)
         if not synsets:
             not_found_count += 1
             rows.append({"Word": word_clean, "WordNet Category": "Not found", "Intermediate synset 1": ""})
@@ -491,12 +546,12 @@ def Wordnet_bySentenceID(
     else:  # both noun and verb (Penn or Universal POS tags)
         pos_match = lambda p: CoNLL_util.is_noun_POS(p) or CoNLL_util.is_verb_POS(p)
     # read in the CoreNLP CoNLL table
-    connl = pd.read_csv(ConnlTable, encoding="utf-8", on_bad_lines="skip")
+    connl = csv_words_util.read_csv(ConnlTable, encoding="utf-8", on_bad_lines="skip")
     # read in the dictionary file to be used to filter CoNLL values
     # The file is expected to have 2 columns with headers: Word, WordNet Category
     try:
-        wn_dict = pd.read_csv(wordnetDict, encoding="utf-8", on_bad_lines="skip")
-    except:
+        wn_dict = csv_words_util.read_csv(wordnetDict, encoding="utf-8", on_bad_lines="skip")
+    except Exception:
         mb.showwarning(
             "Warning",
             "The file \n\n"
@@ -507,7 +562,7 @@ def Wordnet_bySentenceID(
     # set up the double list conll from the conll data
     try:
         connl = connl[["Form", "Lemma", "POS", "Sentence ID", "Document ID", "Document"]]
-    except:
+    except Exception:
         mb.showwarning(
             "Warning",
             "The file \n\n"
@@ -515,6 +570,10 @@ def Wordnet_bySentenceID(
             + "\n\ndoes not appear to be a CoNLL table with expected column names: Form,Lemma,POS, SentenceID, DocumentID, Document.\n\nPlease, select the right input file and try again.",
         )
         return
+    # each document's number of sentences, before keeping only nouns or verbs (#765)
+    sentence_counts = missing_sentence_ids_util.counts_from_conll(
+        connl[["Sentence ID", "Document ID"]].values.tolist(), ["Sentence ID", "Document ID"]
+    )
     # filter the list by noun or verb
     connl = connl[connl["POS"].apply(pos_match)]
     # detect the word column (Term/Word/Lemma) and the category column for ANY resource
@@ -544,32 +603,10 @@ def Wordnet_bySentenceID(
     # put headers on conll list
     connl.columns = ["Form", "Lemma", "POS", "Category", "Sentence ID", "Document ID", "Document"]
 
-    Row_list = []
-    # Iterate over each row
-    for index, rows in connl.iterrows():
-        # Create list for the current row
-        my_list = [
-            rows.Form,
-            rows.Lemma,
-            rows.POS,
-            rows.Category,
-            rows["Sentence ID"],
-            rows["Document ID"],
-            rows.Document,
-        ]
-        # append the list to the final list
-        Row_list.append(my_list)
-    for index, row in enumerate(Row_list):
-        if index == 0 and row[4] != 1:
-            for i in range(row[4] - 1, 0, -1):
-                Row_list.insert(0, ["", "", "", "", i, row[5], row[6]])
-        elif index < len(Row_list) - 1 and Row_list[index + 1][4] - row[4] > 1:
-            for i in range(Row_list[index + 1][4] - 1, row[4], -1):
-                Row_list.insert(index + 1, ["", "", "", "", i, row[5], row[6]])
-    df = pd.DataFrame(
-        Row_list, columns=["Form", "Lemma", "POS", category_label, "Sentence ID", "Document ID", "Document"]
-    )
-    outputFilename = charts_util.add_missing_IDs(df, outputFilename)
+    # a row for every sentence, 0 where it has no noun (or verb) of the dictionary (missing_sentence_ids_util)
+    df = connl.reset_index(drop=True)
+    df.columns = ["Form", "Lemma", "POS", category_label, "Sentence ID", "Document ID", "Document"]
+    outputFilename = charts_util.add_missing_IDs(df, outputFilename, sentence_counts)
     if outputFilename:
         filesToOpen.append(outputFilename)  # the by-sentence category data table
 
@@ -578,17 +615,17 @@ def Wordnet_bySentenceID(
         # 'Frequency_<col>' columns but pivots on a plain 'Frequency' it never creates - see tech-debt notes).
         # Count each category per sentence, pivot to one column per category, and line-chart across sentence index.
         try:
-            freq = (
-                df.groupby(["Document ID", "Document", "Sentence ID", category_label])
-                .size()
-                .reset_index(name="Frequency")
-            )
-            pivot = freq.pivot_table(
-                index=["Document ID", "Document", "Sentence ID"],
-                columns=category_label,
-                values="Frequency",
-                fill_value=0,
-            ).reset_index()
+            # counted from the filled table, so a sentence without a category has a row of zeros (#765)
+            ids = ["Document ID", "Document", "Sentence ID"]
+            filled = csv_words_util.read_csv(outputFilename, encoding="utf-8", on_bad_lines="skip")
+            categorized = filled[filled[category_label].fillna("").astype(str) != ""]
+            freq = categorized.groupby(ids + [category_label]).size().reset_index(name="Frequency")
+            pivot = freq.pivot_table(index=ids, columns=category_label, values="Frequency", fill_value=0).reset_index()
+            pivot.columns.name = None
+            pivot = filled[ids].drop_duplicates().merge(pivot, how="left", on=ids)
+            counts = [c for c in pivot.columns if c not in ids]
+            pivot[counts] = pivot[counts].fillna(0).astype(int)
+            pivot = pivot.sort_values(["Document ID", "Sentence ID"], kind="mergesort")
             freqFilename = os.path.join(
                 outputDir, os.path.splitext(os.path.basename(outputFilename))[0] + "_by_sentence_frequency.csv"
             )
@@ -644,36 +681,3 @@ def Wordnet_bySentenceID(
 #   several intermediate synsets under the same column header Intermediate Synsets
 #   causing problems to pandas
 #   The list of Intermediate Synsets mustt be separated and ut under separate headings
-
-
-def complete_csv_header(inputFilename, padding_base_name):
-    max_length = 0
-    new_header = []
-    # find the longest row
-    with open(inputFilename, newline="", encoding="utf-8", errors="ignore") as f:
-        reader = csv.reader(f)
-        for row in reader:
-            if max_length < len(row):
-                max_length = len(row)
-    with open(inputFilename, newline="", encoding="utf-8", errors="ignore") as f:
-        reader = csv.reader(f)
-        # only read the first line
-        for row in reader:
-            max_length = max_length - len(row)
-            new_header = row
-            for i in range(1, max_length + 1):
-                new_header.append(padding_base_name + " " + str(i + 1))
-            break
-    tempFile = os.path.splitext(inputFilename)[0] + "_modified.csv"
-    os.rename(inputFilename, tempFile)
-    with (
-        open(tempFile, newline="") as fr,
-        open(inputFilename, "w", newline="", encoding="utf-8", errors="ignore") as fw,
-    ):
-        r = csv.reader(fr)
-        w = csv.writer(fw)
-        w.writerow(new_header)
-        next(r, None)
-        for row in r:
-            w.writerow(row)
-    os.remove(tempFile)

@@ -105,3 +105,86 @@ class TestBestMatch:
 
     def test_empty_candidates(self):
         assert sim.best_match("Fleming", [], 80) is None
+
+
+# The spell checker's edit-distance option (file_spell_checker_util.check_for_typo; #1521, #1519)
+
+
+def test_typos_are_rarer_variants_of_frequent_words_in_the_group():
+    from string_similarity_util import possible_typos
+
+    counts = {"Fleming": 9, "Flemming": 1, "Flemin": 1, "Grant": 4, "Cobb": 3, "COBB": 1, "Smith": 1}
+    found = possible_typos(counts, 80)
+    assert found["Flemming"][:2] == ("Fleming", 9)
+    assert found["Flemin"][0] == "Fleming"
+    assert found["COBB"][0] == "Cobb"  # the same name written two ways
+    assert "Fleming" not in found and "Grant" not in found  # the frequent form is not its own typo
+    assert "Smith" not in found  # nothing like it
+
+
+def test_typos_skip_listed_words_and_respect_the_threshold():
+    from string_similarity_util import possible_typos
+
+    counts = {"house": 5, "houses": 1, "hoose": 1}
+    assert set(possible_typos(counts, 80, skip={"houses"})) == {"hoose"}
+    assert possible_typos(counts, 99) == {}
+
+
+def test_typos_against_a_dictionary():
+    from string_similarity_util import possible_typos
+
+    counts = {"Hogwartz": 2, "Hogwarts": 5, "hogwarts": 1, "castle": 3}
+    found = possible_typos(counts, 80, reference={"Hogwarts": "", "Expelliarmus": ""})
+    assert set(found) == {"Hogwartz"}  # dictionary words, in any case, are correct; 'castle' is like nothing
+    assert found["Hogwartz"][:2] == ("Hogwarts", "")
+
+
+def test_merge_entities_joins_consecutive_tokens_with_the_same_tag():
+    from string_similarity_util import merge_entities
+
+    pairs = [
+        ("Rebecca", "PERSON"),
+        ("Pepper", "PERSON"),
+        ("Sinkler", "PERSON"),
+        ("of", "O"),
+        ("Baltimore", "LOCATION"),
+        ("and", "O"),
+        ("Anne", "PERSON"),
+    ]
+    assert merge_entities(pairs) == [
+        ("Rebecca Pepper Sinkler", "PERSON"),
+        ("Baltimore", "LOCATION"),
+        ("Anne", "PERSON"),
+    ]
+
+
+def test_typo_words_keep_contractions_and_drop_possessives_and_soft_hyphens():
+    from string_similarity_util import typo_words
+
+    text = "Rowling’s novel weren't Fin­der's, nor Junior's 1999 draft-copy."
+    assert typo_words(text) == ["Rowling", "novel", "weren't", "Finder", "nor", "Junior", "draft", "copy"]
+    assert typo_words("Rebecca Pepper Sinkler's") == ["Rebecca", "Pepper", "Sinkler"]
+
+
+def test_strip_possessive():
+    from string_similarity_util import strip_possessive
+
+    assert strip_possessive("Anne Tyler's") == "Anne Tyler"
+    assert strip_possessive("Rowling’s") == "Rowling"
+    assert strip_possessive("Ross") == "Ross"
+
+
+# Colloquial gerunds (#1523) -----------------------------------------------------------------------------------
+
+
+def test_colloquial_gerunds_keep_their_apostrophe():
+    words = sim.typo_words("I was tellin' him, nothin’ doin'. 'Tis rock 'n' roll; the 'garden' was fine.")
+    assert "tellin'" in words and "nothin’" in words and "doin'" in words
+    assert "garden" in words and "garden'" not in words
+
+
+def test_colloquial_gerunds_are_not_typos():
+    assert sim.possible_typos({"tellin'": 1, "telling": 5}, 80) == {}
+    assert sim.possible_typos({"tellin'": 1}, 80, reference={"telling": ""}) == {}
+    # a real typo is still found
+    assert "tellng" in sim.possible_typos({"tellng": 1, "telling": 5}, 80)

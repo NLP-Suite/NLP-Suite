@@ -5,6 +5,7 @@ import string
 
 import IO_csv_util
 import IO_internet_util
+import stopwords_util
 
 punctuation = string.punctuation
 
@@ -20,18 +21,6 @@ called = 0
 #     else:
 #         hapax_label=""
 #         hapax_header=""
-
-
-def process_hapax(ngramsList, frequency, excludePunctuation):
-    if excludePunctuation:
-        freq_col = 1
-    else:
-        freq_col = 2
-    if frequency == 1:  # hapax
-        # for hapax legomena keep rows with frequency=1 only; exclude items with frequency>1, i.e. i[1] > 1
-        ngramsList_new = list(filter(lambda a: a[freq_col] == 1, ngramsList))
-        ngramsList = ngramsList_new
-    return ngramsList
 
 
 import re
@@ -86,9 +75,7 @@ def removedt(original_sentence):
 
 
 def removestop(original_sentence):
-    stopwords_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "wordLists", "stopwords.txt")
-    with open(stopwords_path) as fin:
-        stops = list(set(fin.read().splitlines()))
+    stops = sorted(stopwords_util.stopword_set())  # the user's file or the corpus language's list
     dets_pattern = r"\b(?:" + "|".join(map(re.escape, stops)) + r")\b\s*"
     filtered_sentence = re.sub(dets_pattern, "", original_sentence, flags=re.IGNORECASE)
     final_sentence = filtered_sentence.strip()

@@ -15,21 +15,18 @@ if (
     sys.exit(0)
 
 import os
-import subprocess
 import tkinter as tk
 from tkinter import filedialog, ttk
 import tkinter.messagebox as mb
 
-import pandas as pd
-
+import csv_words_util
 import DB_PCACE_data_analysis_util
 import file_filename_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
-import Stanza_util
-import statistics_csv_util
+import run_script_util
 
 # Track whether the database has been loaded
 _database_loaded = False
@@ -60,6 +57,8 @@ def _ensure_database_loaded(inputDir):
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import statistics_csv_util
+
     inputFilename = GUI_util.inputFilename.get() if hasattr(GUI_util.inputFilename, "get") else ""
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()
@@ -124,7 +123,7 @@ def run():
             matplotlib.use("Agg")
             import matplotlib.pyplot as plt
 
-            dupes_df = pd.read_csv(dupes_csv)
+            dupes_df = csv_words_util.read_csv(dupes_csv)
             n_flagged = dupes_df["Value"].nunique() if "Value" in dupes_df.columns else len(dupes_df)
             n_correct = max(0, n_total - n_flagged)
             fig, ax = plt.subplots(figsize=(6, 4))
@@ -263,7 +262,7 @@ def run():
             False,
         )
         lang_name = lemmatize_lang_var.get()
-        lang_code = Stanza_util.lang_dict_rev.get(lang_name, "en")
+        lang_code = _stanza_codes.get(lang_name, "en")  # display name -> code (was a miss for variants)
 
         # Get selected simplex types from the + button lists
         # Also include the currently selected dropdown value if not already added
@@ -552,8 +551,7 @@ GUI_util.GUI_top(config_input_output_numeric_options, config_filename, IO_setup_
 
 def _open_sql_gui():
     """Launch the DB SQL GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_SQL_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_SQL_main.py"]
     # hand over OUR I/O config: it is what DB_SQL renders its INPUT/OUTPUT DIR box from, so passing the
     # dirs alone would open it DISPLAYING the default config while operating on ours.
     if GUI_util.config_filename_selected_config.get():
@@ -564,33 +562,31 @@ def _open_sql_gui():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_pcace_analyzer():
     """Launch the PC-ACE data analysis GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_PCACE_data_analysis_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_PCACE_data_analysis_main.py"]
     in_dir = inputDir.get() if hasattr(inputDir, "get") else inputDir
     if in_dir:
         cmd.extend(["--inputdir", in_dir])
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     in_dir = inputDir.get() if hasattr(inputDir, "get") else inputDir
     if in_dir:
         cmd.extend(["--inputdir", in_dir])
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_statistics_csv():
@@ -599,8 +595,7 @@ def _open_statistics_csv():
     No csv is handed over: unlike DB_SQL -- whose RUN drops the query result straight into an INPUT CSV
     widget -- this GUI has no query result to pass, so statistics_csv opens with its INPUT CSV field empty
     for the user to fill (its 'Select INPUT CSV file' button offers this corpus's csv files)."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     # hand over OUR I/O config: it is what statistics_csv renders its INPUT/OUTPUT box from, so without it
     # the GUI would open displaying the DEFAULT config instead of the corpus we are working on.
     if GUI_util.config_filename_selected_config.get():
@@ -608,7 +603,7 @@ def _open_statistics_csv():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_corpus_checker():
@@ -618,8 +613,7 @@ def _open_corpus_checker():
     corpus checker expects the DOCUMENT corpus those tables were coded from -- one subdirectory per event,
     each holding that event's txt articles. Seeding it with our inputDir would prefill a path of the wrong
     shape, so the corpus checker opens on its own configured directories."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corpus_checker_PCACE_data_main.py")
-    subprocess.Popen([sys.executable, script_path])
+    run_script_util.run_script_detached("corpus_checker_PCACE_data_main.py")
 
 
 def _on_open_gui_selected(choice):
@@ -783,10 +777,9 @@ def _apply_changes():
             title="Apply changes", message="Could not load the PC-ACE database. Please check the input directory."
         )
         return
-    import pandas as pd
 
     try:
-        cols = set(pd.read_csv(csv_path, nrows=0).columns)
+        cols = set(csv_words_util.read_csv(csv_path, nrows=0).columns)
     except Exception as e:
         mb.showerror(title="Apply changes", message=f"Could not read CSV headers:\n\n{e}")
         return
@@ -941,11 +934,17 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     "Reduces inflected forms to base forms (e.g., 'went' → 'go', 'colpirono' → 'colpire').\n\n"
     "Select which simplex types contain nouns and which contain verbs\n"
     "from the two lists below (populated from your database).\n\n"
-    "Produces a review CSV — review before applying.",
+    "Produces a review csv to check before applying.",
 )
 
 # Language selection — all languages supported by Stanza
-_stanza_languages = Stanza_util.list_all_languages()
+# Stanza's languages from its resources.json, without importing Stanza (it took about 2 s at every open)
+import IO_internet_util  # noqa: E402
+import NLP_package_languages_util  # noqa: E402
+
+_stanza_lang_dict = IO_internet_util.stanza_languages()[0]
+_stanza_codes = NLP_package_languages_util.stanza_display_codes(_stanza_lang_dict)
+_stanza_languages = NLP_package_languages_util.stanza_display_names(_stanza_lang_dict.values())
 lemmatize_lang_var = tk.StringVar()
 lemmatize_lang_var.set("English")
 lemmatize_lang_menu = ttk.Combobox(

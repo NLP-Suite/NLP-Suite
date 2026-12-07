@@ -36,10 +36,10 @@ def _tokenize_sentences(text):
 def _compute_bigram_stats(sentences, min_freq=2, stop_words=None):
     if stop_words is None:
         try:
-            from nltk.corpus import stopwords
+            import stopwords_util  # the user's file or the corpus language's list (English: NLTK's)
 
-            stop_words = set(stopwords.words("english"))
-        except:
+            stop_words = stopwords_util.stopword_set(english="nltk")
+        except (ImportError, LookupError, OSError):
             stop_words = set()
 
     word_freq = Counter()

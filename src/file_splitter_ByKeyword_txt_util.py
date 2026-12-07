@@ -23,8 +23,8 @@ import csv
 import os
 
 from nltk.corpus import wordnet  # lemmatization
-import pandas as pd
 
+import csv_words_util
 from Stanza_functions_util import (
     lemmatize_stanza_word,
     sentence_split_stanza_text,
@@ -103,7 +103,7 @@ def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True
             )
             docIndex = 1
         else:
-            df = pd.read_csv(csvtitle, encoding="ISO-8859-1", on_bad_lines="skip")
+            df = csv_words_util.read_csv(csvtitle, encoding="ISO-8859-1", on_bad_lines="skip")
             if len(df) == 0:
                 docIndex = 1
             else:

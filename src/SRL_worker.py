@@ -14,7 +14,7 @@ import sys
 import urllib.parse
 
 # NOTE: transformer_srl is imported LAZILY inside main() (not at module top), so this script stays
-# importable under the Suite's Python 3.11 bundle (e.g. a PyInstaller import audit). transformer_srl
+# importable under the Suite's Python 3.13 bundle (e.g. a PyInstaller import audit). transformer_srl
 # only loads when the worker is actually RUN as a subprocess in the isolated Python 3.8 SRL env.
 
 # Fallback only; SRL_util passes the resolved model path as argv[3]. Default to <NLP-Suite>/lib/SRL/.
@@ -296,14 +296,6 @@ def extract_date(filename):
     if m:
         return "%s-%s-%s" % (m.group(2), m.group(3), m.group(1))
     return ""
-
-
-def dress_hyperlink(path):
-    """Wrap a file path as an Excel hyperlink, matching the NLP Suite convention used in every
-    output CSV (=hyperlink("path") - click opens the source document). Falls back to the bare
-    filename if the formula would exceed Excel's 255-character hyperlink limit."""
-    link = '=hyperlink("' + str(path) + '")'
-    return link if len(link) <= 255 else os.path.basename(path)
 
 
 def write_html_duplicate(html_dir, doc_name, sentences):

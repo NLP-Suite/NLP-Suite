@@ -180,7 +180,7 @@ if config_input_output_numeric_options[0] != 0:
                 + str(config_input_output_alphabetic_options[0][5])
                 + ")"
             )
-        except:
+        except Exception:
             Error = True
 
     # head, tail = os.path.split(config_input_output_alphabetic_options[0][1])
@@ -249,7 +249,7 @@ if config_input_output_numeric_options[1] != 0:  # input dir
                 + str(config_input_output_alphabetic_options[1][5])
                 + ")"
             )
-        except:
+        except Exception:
             Error = True
     if "Date:" not in config_input_output_alphabetic_options[1][1]:
         GUI_util.input_main_dir_path.set(config_input_output_alphabetic_options[1][1] + label)
@@ -539,7 +539,7 @@ try:
         and config_input_output_alphabetic_options[list_item][5] != "0"
     ):
         date_position_var.set(config_input_output_alphabetic_options[list_item][5])
-except:
+except Exception:
     current_IO_configuration_str = ["", "", "", ""]
     # config_input_output_alphabetic_options[list_item].append(config_input_output_alphabetic_options[list_item][4])
 # if config_input_output_alphabetic_options[list_item][5]!='':
@@ -1165,7 +1165,7 @@ if os.path.isfile(os.path.join(GUI_IO_util.configPath, config_filename)):
         # check that any of the input options - file and dir, have the nex 5 fields that include the sort order
         config_input_output_alphabetic_options[0][5]  # test last field of input file, date position
         config_input_output_alphabetic_options[1][5]  # test last field of input dir, date position
-    except:
+    except Exception:
         mb.showwarning(
             title="Warning",
             message='The config file is an old file without the new "Sort order" field.\n\nPlease, select the appropriate values for the "Filename embeds multiple items" and "Filename embeds date" and save any changes when clicking on CLOSE.',

@@ -16,8 +16,7 @@ import os
 import re
 import tkinter as tk
 
-import pandas as pd
-
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 
@@ -95,7 +94,7 @@ def dictionary_items_bySentenceID(
     nRecords, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(input_dictionary_file)
 
     if nColumns == 2:
-        dic = pd.read_csv(input_dictionary_file, encoding="utf-8", on_bad_lines="skip")
+        dic = csv_words_util.read_csv(input_dictionary_file, encoding="utf-8", on_bad_lines="skip")
         dic_value = dic.iloc[:, 0].tolist()
         dic_sec_value = dic.iloc[:, 1].tolist()
         dic = [(dic_value[i], dic_sec_value[i]) for i in range(len(dic_value))]
@@ -139,7 +138,7 @@ def dictionary_items_bySentenceID(
                 ["Dict_value", "Dict_second_value", "Frequency", "Sentence ID", "Sentence", "Document ID", "Document"],
             )
     else:
-        dic = pd.read_csv(input_dictionary_file, encoding="utf-8", on_bad_lines="skip")
+        dic = csv_words_util.read_csv(input_dictionary_file, encoding="utf-8", on_bad_lines="skip")
         dic_value = dic.iloc[:, 0].tolist()
         if chart_title == "":
             chart_title = "Dictionary value"

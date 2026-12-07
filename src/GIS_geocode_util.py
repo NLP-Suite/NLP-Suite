@@ -2,6 +2,7 @@ import sys
 
 import pandas as pd
 
+import csv_words_util
 import GUI_util
 import IO_libraries_util
 
@@ -61,7 +62,7 @@ def extract_date_from_filename(filename):
             if match:
                 return match.group(0)  # Return matched date string
         return ""
-    except:
+    except Exception:
         return ""
 
 
@@ -160,13 +161,13 @@ def _nominatim_featuretype(location_str, NER_Tag):
 
 # multi_name_locations is provided in the NLP Suite lib/wordLists to make sure that multiple name locations are processed correctly
 # e.g., China, People's Republic of China, US, U.S., United States, United States of America
-multi_name_locations = pd.read_csv(os.path.join(GUI_IO_util.wordLists_libPath, "multi_name_locations.csv"))
+multi_name_locations = csv_words_util.read_csv(os.path.join(GUI_IO_util.wordLists_libPath, "multi_name_locations.csv"))
 
 # Build lookup dictionary for fast location alias matching (instead of iterating through rows for every location)
 _location_alias_lookup = {}
 try:
     for _, row in multi_name_locations.iterrows():
-        multi_name_location = str(row[0]).split(", ")
+        multi_name_location = str(row.iloc[0]).split(", ")
         standard_name = row["Location single name"]
         ner_tag = row.get("NER_Tag", "")
         ner_tag_nominatim = row.get("NER_Tag_Nominatim", "")
@@ -229,6 +230,21 @@ def get_geolocator(geocoder, Google_API=""):
 
 
 # Country specification; uses 2-digit lowercase ISO_3166 country codes
+# Nominatim usage policy: at most 1 request a second. Wait only for what is left of the second since the previous
+# request started; sleeping a full second after each request added the request's own time on top.
+_NOMINATIM_INTERVAL = 1.0
+_nominatim_last_request = [None]
+
+
+def _nominatim_wait():
+    now = time.monotonic()
+    last = _nominatim_last_request[0]
+    if last is not None and now - last < _NOMINATIM_INTERVAL:
+        time.sleep(_NOMINATIM_INTERVAL - (now - last))
+        now = time.monotonic()
+    _nominatim_last_request[0] = now
+
+
 def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=False, timeout=4, featuretype=None):
     # https://geopy.readthedocs.io/en/stable/#geopy.geocoders.options
     # this will renew the SSL certificate indefinitely
@@ -260,10 +276,10 @@ def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=F
     # bounded can take values 0 (No, do not restrict results) or 1 (Yes, restrict results)
     # def string_to_tuples(string: str):
     """
-	This function converts a string of tuples into a list of tuples
-	:param string: a string of tuples, e.g. '(1,2.3),(4,5.5)'
-	:return: a list of tuples, e.g. [(1,2.3),(4,5.5)]
-	"""
+    This function converts a string of tuples into a list of tuples
+    :param string: a string of tuples, e.g. '(1,2.3),(4,5.5)'
+    :return: a list of tuples, e.g. [(1,2.3),(4,5.5)]
+    """
     # return [tuple(map(float, t.strip('()').split(','))) for t in string.split('),(')]
 
     # a retry passes back the already-parsed area (None or a list), so only parse a string
@@ -277,6 +293,7 @@ def nominatim_geocode(geolocator, loc, country_bias="", box_tuple="", restrict=F
         # 					30.770444751951388, -81.5219744485591 (lower right)
 
     try:
+        _nominatim_wait()
         return geolocator.geocode(
             loc,
             language="en",
@@ -315,13 +332,11 @@ def nominatim_geocode_any_type(geolocator, loc, *, country_bias, box_tuple, rest
     location = nominatim_geocode(
         geolocator, loc=loc, country_bias=country_bias, box_tuple=box_tuple, restrict=restrict, featuretype=featuretype
     )
-    # Nominatim usage policy: max 1 request/second
-    time.sleep(1.0)
+    # nominatim_geocode keeps requests a second apart (Nominatim usage policy)
     if location is None and featuretype:
         location = nominatim_geocode(
             geolocator, loc=loc, country_bias=country_bias, box_tuple=box_tuple, restrict=restrict
         )
-        time.sleep(1.0)
     return location
 
 
@@ -347,6 +362,20 @@ def google_geocode(geolocator, loc, region=None, timeout=10):
 # called by GIS_Google_Earth_util
 # return 2 filenames of csv files of geocoded and non-geocoded locations
 # filenames are '' if empty, perhaps for a permission error
+
+
+def pin_description(fields):
+    """The html description of a Google Earth pin: one bold label and value per field that has a value; empty
+    fields, None and NaN (an empty cell pandas read) are left out, and a date keeps only its day (#1289)."""
+    parts = []
+    for label, value in fields:
+        text = "" if value is None else str(value).strip()
+        if text == "" or text.lower() == "nan":
+            continue
+        if label == "Date":
+            text = text.split(" ")[0]
+        parts.append("<i><b>" + label + "</b></i>: " + text + "<br/><br/>")
+    return "".join(parts)
 
 
 def process_geocoded_data_for_kml(
@@ -381,7 +410,7 @@ def process_geocoded_data_for_kml(
     # 	but in the regular output directory
     kmloutputFilename = outputDir + os.sep + tail
 
-    input_df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+    input_df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     # input_df = input_df[['Location', 'Latitude', 'Longitude']]
     input_df = input_df.reset_index()
     for index, row in input_df.iterrows():
@@ -432,27 +461,23 @@ def process_geocoded_data_for_kml(
         pnt.style.labelstyle.scale = "1"
         # pnt.style.labelstyle.color = simplekml.Color.rgb(int(r_value), int(g_value), int(b_value))
         # the code would break if no sentence is passed (e.g., from DB_PC-ACE)
-        try:
-            description = "<i><b>Location</b></i>: " + location + "<br/><br/>"
-            if datePresent:
-                # show the date only, not any 00:00:00 time component
-                description = description + "\n" + "<i><b>Date</b></i>: " + str(date).split(" ")[0] + "<br/><br/>"
-            if document != "":
-                description = description + "\n" + "<i><b>Document</b></i>: " + document + "<br/><br/>"
-            if summary != "":
-                description = description + "\n" + "<i><b>Summary</b></i>: " + summary + "<br/><br/>"
-            if sentence != "":
-                description = description + "\n" + "<i><b>Sentence</b></i>: " + sentence + "<br/><br/>"
-            if event != "":
-                description = description + "\n" + "<i><b>Event</b></i>: " + event + "<br/><br/>"
-            pnt.description = description
-        except:
-            print("Error processing ", location.upper(), ". No sentence available for description field.")
+        # an empty field (pandas reads it as NaN, a float) made the string concatenation fail, and the description
+        #   was dropped altogether: pins showed no Location, Date or Document (#1289)
+        pnt.description = pin_description(
+            [
+                ("Location", location),
+                ("Date", date if datePresent else ""),
+                ("Document", document),
+                ("Summary", summary),
+                ("Sentence", sentence),
+                ("Event", event),
+            ]
+        )
         # TODO MINO GIS date option
         if datePresent:
             try:
                 GEPdateFormat = convertToGEP(date)
-            except:
+            except Exception:
                 print(date)
                 GEPdateFormat = ""
             pnt.timespan.begin = GEPdateFormat
@@ -460,7 +485,7 @@ def process_geocoded_data_for_kml(
 
     try:
         kml.save(kmloutputFilename)
-    except:
+    except Exception:
         mb.showwarning(
             title="kml file save failure",
             message="Saving the kml file failed. A typical cause of failure is is bad characters in the input text/csv file(s) (e.g, 'LINE TABULATION' or 'INFORMATION SEPARATOR ONE' characters).\n\nThe GIS KML script will now try to automattically clean the kml file, save it in safe mode, and open the kml file in Google Earth Pro.\n\nIf the file cleaning was successful, the map will display correctly. If not, Google Earth Pro will open exactly on the bad character position. Remove the character and save the file. But, you should really clean the original input txt/csv file.",
@@ -529,7 +554,7 @@ def geocode(
     inputIsCoNLL, inputIsGeocoded, withHeader, headers, datePresent, filenamePositionInCoNLLTable = (
         GIS_file_check_util.CoNLL_checker(inputFilename)
     )
-    input_df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+    input_df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
 
     startTime = IO_user_interface_util.timed_alert(
         window,
@@ -697,6 +722,7 @@ def geocode(
     index_locations = 0
     for item in locations:
         index_locations += 1  # items in locations are NOT DISTINCT
+        date = sentence = document = ""  # not every input has them (e.g., a csv of locations without dates)
         if skipNext:
             continue
         if not pd.isna(item[0]) and str(item[0]) != "":
@@ -740,7 +766,7 @@ def geocode(
                         try:
                             doc = item[4] if len(item) > 4 else ""
                             date = extract_date_from_filename(doc)
-                        except:
+                        except Exception:
                             date = ""
                 if NER_Tag == "COUNTRY":
                     NER_Tag_Nominatim = "country"
@@ -756,7 +782,7 @@ def geocode(
                     try:
                         sentence = item[2]
                         document = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(item[3]))[1]
-                    except:
+                    except Exception:
                         sentence = ""
                         document = ""
             # avoid repetition so as not to access the geocoder service several times for the same location;
@@ -857,7 +883,7 @@ def geocode(
                             location.address,
                         )  # extracting lat from the request results
                         print(f" -> ({lat}, {lng})")
-                    except:
+                    except Exception:
                         lat, lng, address = 0, 0, " LOCATION NOT FOUND BY " + geocoder
                         locationsNotFound = locationsNotFound + 1
                         geowriterNotFound.writerow([itemToGeocode, NER_Tag])
@@ -925,26 +951,14 @@ def geocode(
                 # pnt.style.labelstyle.color = simplekml.Color.rgb(int(r_value), int(g_value), int(b_value))
                 # build the description from only the fields that have a value (skip empty Date/
                 # Document/Sentence so we never print a bare 'Sentence:' label, e.g. for NER output)
-                try:
-
-                    def _has(v):
-                        return v is not None and str(v).strip() != "" and str(v).strip().lower() != "nan"
-
-                    _parts = ["<i><b>Location</b></i>: " + str(itemToGeocode)]
-                    if _has(date):
-                        _parts.append("<i><b>Date</b></i>: " + str(date))
-                    if _has(document):
-                        _parts.append("<i><b>Document</b></i>: " + str(document))
-                    if _has(sentence):
-                        _parts.append("<i><b>Sentence</b></i>: " + str(sentence))
-                    pnt.description = "<br/><br/>".join(_parts) + "<br/><br/>"
-                except:
-                    pnt.description = "<i><b>Location</b></i>: " + str(itemToGeocode) + "<br/><br/>"
+                pnt.description = pin_description(
+                    [("Location", itemToGeocode), ("Date", date), ("Document", document), ("Sentence", sentence)]
+                )
 
                 if datePresent:
                     try:
                         GEPdateFormat = convertToGEP(date)
-                    except:
+                    except Exception:
                         print(date)
                         GEPdateFormat = ""
                     pnt.timespan.begin = GEPdateFormat
@@ -996,7 +1010,7 @@ def geocode(
     if geocoded_count > 0:
         try:
             kml.save(kmloutputFilename)
-        except:
+        except Exception:
             mb.showwarning(
                 title="kml file save failure",
                 message="Saving the kml file failed. A typical cause of failure is is bad characters in the input text/csv file(s) (e.g, 'LINE TABULATION' or 'INFORMATION SEPARATOR ONE' characters).\n\nThe GIS KML script will now try to automattically clean the kml file, save it in safe mode, and open the kml file in Google Earth Pro.\n\nIf the file cleaning was successful, the map will display correctly. If not, Google Earth Pro will open exactly on the bad character position. Remove the character and save the file. But, you should really clean the original input txt/csv file.",
@@ -1168,7 +1182,7 @@ def convertToGEP(date):
                     pass
         try:
             currentDateFormat = dateutil.parser.parse(date)
-        except:
+        except Exception:
             mb.showerror(
                 title="Date error",
                 message="There was an error in processing the date '"
@@ -1181,7 +1195,7 @@ def convertToGEP(date):
         # pre 1900 dates may give a problem in Windows: ValueError: format %y requires year >= 1900 on Windows
         try:
             GEPdateFormat = currentDateFormat.strftime("%Y-%m-%d")
-        except:
+        except Exception:
             mb.showerror(
                 title="Date error",
                 message="There was an error in processing the date '"

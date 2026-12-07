@@ -14,6 +14,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import IO_files_util
 
 
@@ -24,7 +25,7 @@ def _normalize(val):
 
 
 def _load_svo(filepath):
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     for col in ["Subject (S)", "Verb (V)", "Object (O)"]:
         if col not in df.columns:
             mb.showerror(title="Missing column", message=f'Column "{col}" not found in\n{filepath}')

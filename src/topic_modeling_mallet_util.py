@@ -40,6 +40,7 @@ from sys import platform
 import tkinter.messagebox as mb
 
 import charts_util
+import csv_words_util
 import file_converter_util
 import IO_files_util
 import IO_user_interface_util
@@ -83,6 +84,19 @@ def mallet_commands(
     return import_cmd, train_cmd
 
 
+def java_env(java_executable, environ):
+    """The environment for bin/mallet, which runs plain `java`: the bundled JRE (or NLP_JAVA_HOME/JAVA_HOME) first
+    on the PATH, and JAVA_HOME set to it. Without it MALLET ran only where Java was installed separately, which the
+    bundled JRE is there to make unnecessary. A bare "java" (none found) leaves the environment as it is."""
+    if not os.path.isabs(java_executable):
+        return environ
+    java_bin = os.path.dirname(java_executable)
+    env = dict(environ)
+    env["PATH"] = os.pathsep.join([java_bin] + [p for p in environ.get("PATH", "").split(os.pathsep) if p])
+    env["JAVA_HOME"] = os.path.dirname(java_bin)
+    return env
+
+
 def mallet_outputs_missing(keys_file, composition_file):
     """The expected MALLET outputs that do not exist. EITHER missing means MALLET failed (the check used
     to fire only when BOTH were missing)."""
@@ -90,6 +104,22 @@ def mallet_outputs_missing(keys_file, composition_file):
 
 
 # RUN section __________________________________________________________________________________________________________
+
+
+def set_MALLET_HOME(MALLETDir):
+    """Point MALLET_HOME at the MALLET folder chosen in Setup, for this run. Returns True if it changed.
+
+    There is nothing for the user to do, so the console says it; three popups used to, two of them calling it
+    a "TEMPORARY FIX".
+    """
+    previous = os.environ.get("MALLET_HOME", "")
+    if previous.replace("\\", "/").lower() == MALLETDir.replace("\\", "/").lower():
+        return False
+    os.environ["MALLET_HOME"] = MALLETDir
+    print(  # noqa: T201
+        "MALLET_HOME set to " + MALLETDir + " for this run" + (" (it was " + previous + ")" if previous else "") + "."
+    )
+    return True
 
 
 def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransformation, OptimizeInterval, numTopics):
@@ -110,50 +140,7 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     if MALLETDir == None or MALLETDir == "":
         return
 
-    MALLETPath = ""
-    try:
-        # if MALLET_HOME has been set up os.getenv returns the MALLET installation path
-        MALLETPath = os.getenv("MALLET_HOME", "MALLET_HOME")
-        if MALLETPath == "MALLET_HOME":
-            # the env variable has not been setup
-            MALLETPath = ""
-            mb.showwarning(
-                title="MALLET-HOME environment variable",
-                message="The value MALLET-HOME needed by MALLET to run was not found in the environment "
-                "variables.\n\nThe MALLET_HOME value was added programmatically to your "
-                "environment variables.\n\nTHIS IS A TEMPORARY FIX VALID FOR RUNNING THE MALLET AS "
-                "LONG AS THIS GUI REMAINS OPEN. For a more permanent solution, please read the "
-                "TIPS on MALLET installation and setting MALLET environment variables.",
-            )
-            # add environment variable
-            os.environ["MALLET_HOME"] = MALLETDir
-        else:
-            MALLETDir = MALLETDir.replace("\\", "/")
-            MALLETPath = MALLETPath.replace("\\", "/")
-            if str(MALLETPath).lower() != str(MALLETDir).lower():
-                # add updated environment variable
-                os.environ["MALLET_HOME"] = MALLETDir
-                mb.showwarning(
-                    title="MALLET environment variable path update",
-                    message="The value MALLET-HOME in the environment variables was changed from\n\n  "
-                    + MALLETPath
-                    + "\n\nto\n\n  "
-                    + MALLETDir,
-                )
-    except BaseException:
-        mb.showwarning(
-            title="MALLET-HOME environment variable",
-            message="The value MALLET-HOME needed by MALLET to run was not found in the environment "
-            "variables.\n\nThe MALLET_HOME value was added programmatically to your environment "
-            "variables.\n\nTHIS IS A TEMPORARY FIX VALID FOR RUNNING THE MALLET AS LONG AS THIS "
-            "GUI REMAINS OPEN. For a more permanent solution, please read the TIPS on MALLET "
-            "installation and setting MALLET environment variables.",
-        )
-        MALLETDir = MALLETDir.replace("\\", "/")
-        MALLETPath = MALLETPath.replace("\\", "/")
-        if str(MALLETPath).lower() != str(MALLETDir).lower():
-            # add environment variable
-            os.environ["MALLET_HOME"] = MALLETDir
+    set_MALLET_HOME(MALLETDir)
 
     filesToOpen = []
 
@@ -261,10 +248,11 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
         Composition_FileName,
     )
     use_shell = platform == "win32"
+    env = java_env(IO_libraries_util.get_java_executable(), os.environ)
 
     # FIRST STEP
     # The output file MALLETFormatted_TXTFiles.mallet contains all corpus TXT files properly formatted for MALLET
-    import_rc = subprocess.call(import_cmd, shell=use_shell)
+    import_rc = subprocess.call(import_cmd, shell=use_shell, env=env)
 
     # SECOND STEP
     # The output file Composition_FileName is a tsv file indicating the breakdown, by percentage,
@@ -274,7 +262,7 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     # see www.gzip.org on how to unzip this
     # Interval Optimization leads to better results according to
     # http://programminghistorian.org/lessons/topic-modeling-and-mallet
-    train_rc = subprocess.call(train_cmd, shell=use_shell)
+    train_rc = subprocess.call(train_cmd, shell=use_shell, env=env)
 
     IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis end", "Finished running MALLET Topic modeling at ", True, "", True, startTime
@@ -305,9 +293,8 @@ def run_MALLET(inputDir, outputDir, openOutputFiles, chartPackage, dataTransform
     header.extend(Topic_Weight_in_Document)
     Composition_FileName = file_converter_util.tsv_converter(GUI_util.window, Composition_FileName, outputDir, header)
     # Composition files from MALLET contain file:
-    import pandas as pd
 
-    df = pd.read_csv(Composition_FileName, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(Composition_FileName, encoding="utf-8", on_bad_lines="skip")
     # new_df = df[df['Document'].isin(included_tags)]
     # import IO_csv_util
     # item = IO_csv_util.dressFilenameForCSVHyperlink(item)

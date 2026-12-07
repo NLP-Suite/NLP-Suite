@@ -21,6 +21,7 @@ import tkinter.messagebox as mb
 import webbrowser
 
 import CoNLL_util
+import csv_words_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
@@ -310,33 +311,6 @@ def do_compare(input_list, file_end, sort_order, compare_split, date_format, dat
     return sorted(input_list, key=functools.cmp_to_key(compare))
 
 
-def getFileListOld(inputFile, inputDir, fileType=".*", silent=False):
-    files = []
-    if inputDir != "":
-        if not checkDirectory(inputDir):
-            return files
-        for path in Path(inputDir).glob("*" + fileType):
-            files.append(str(path))
-        if len(files) == 0:
-            mb.showwarning(
-                title="Input files error",
-                message="No files of type " + fileType + " found in the directory\n\n" + inputDir,
-            )
-    else:
-        if not checkFile(inputFile):
-            return files
-        if inputFile.endswith(fileType):
-            files = [inputFile]
-        else:
-            mb.showwarning(
-                title="Input file error",
-                message="The input file type expected by the algorithm is "
-                + fileType
-                + ".\n\nPlease, select the expected file type and try again.",
-            )
-    return files
-
-
 # Files the Suite (or Windows) drops INTO a corpus folder, which are not documents and must never be
 # analysed as if they were. _pkl_version.txt is the worst of them because it ends in .txt: a corpus of
 # five newspaper articles was being read as six documents, the sixth being a version number.
@@ -385,11 +359,10 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
         head, tail = os.path.split(configFileName)
         if head == "":
             configFileName = GUI_IO_util.configPath + os.sep + configFileName
-        import pandas as pd
 
         try:
-            a = pd.read_csv(configFileName, index_col=False, encoding="utf-8", on_bad_lines="skip")
-        except:
+            a = csv_words_util.read_csv(configFileName, index_col=False, encoding="utf-8", on_bad_lines="skip")
+        except Exception:
             if configFileName == "NLP_default_IO_config.csv":
                 if not silent:
                     mb.showwarning(
@@ -410,7 +383,7 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
         a = a.dropna(subset=["Sort order"])
         try:
             sort_order = str(a["Sort order"][1])
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             sort_order = 0
 
@@ -432,12 +405,12 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
             aa = float(sort_order)
             aa = int(aa)
             sort_order = str(aa)
-        except:
+        except Exception:
             pass
 
         try:
             separator = a["Item separator character(s)"][1]
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             separator = ""
 
@@ -446,17 +419,17 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
 
         try:
             date_format = a["Date format"][1]
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             date_format = ""
 
         try:
             date_pos = int(a["Date position"][1])
-        except:
+        except Exception:
             # using an old config without Sort order field, the code would break
             try:
                 date_pos = int(a["Date position"][1])  # changed to 0 from 1
-            except:
+            except Exception:
                 date_pos = 9e999
 
         files = sort_by_filename_settings(files, fileType, sort_order, separator, date_format, date_pos)
@@ -966,6 +939,42 @@ def openFile(window, inputFilename):
 
 # open a set of output files (csv, txt,...) stored as a list in filesToOpen []
 # filesToOpen is a single list []
+def _open_each(window, files):
+    """Open each output file; [(file, reason)] for those that could not be opened."""
+    failed = []
+    for file in files:
+        if file is None or file == "":
+            continue
+        # the length first: on Windows a path this long is not even found
+        if len(file) > 256:
+            failed.append((file, "its path is longer than the 256 characters Windows allows (" + str(len(file)) + ")"))
+            continue
+        if not os.path.isfile(file):
+            failed.append((file, "not found"))
+            continue
+        try:
+            if file.endswith(".kml"):
+                open_kmlFile(window, file)
+            else:
+                openFile(window, file)
+        except Exception as e:
+            failed.append((file, str(e) or type(e).__name__))
+    return failed
+
+
+def _report_unopened(failed):
+    """One warning listing the output files that could not be opened, and why; nothing if none."""
+    if not failed:
+        return
+    lines = "\n\n".join(os.path.basename(f) + ": " + reason + "\n   " + f for f, reason in failed)
+    mb.showwarning(
+        title="Output files not opened",
+        message="These output files could not be opened automatically:\n\n"
+        + lines
+        + "\n\nThey are listed with their folder: open them from there.",
+    )
+
+
 def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName="", filesToOpenSubset=[]):
     if filesToOpen == None:
         return
@@ -1123,10 +1132,7 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
                     if file.endswith(".kml"):
                         open_kmlFile(window, file)
                     elif file.endswith(".html") and "Folium" in file:
-                        try:
-                            openFile(window, file)
-                        except:
-                            pass
+                        _report_unopened(_open_each(window, [file]))
         return
 
     if len(filesToOpen) == 1:
@@ -1153,28 +1159,8 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
         )
         if isinstance(filesToOpen[0], list):
             filesToOpen = filesToOpen[0]
-        for file in filesToOpen:
-            if not os.path.isfile(file):
-                print("The file could not be found by Windows:", file)
-                continue
-            if len(file) > 256:
-                print(
-                    "The file, with path, has length > then the 256 characters allowed by Windows: ",
-                    str(len(file)),
-                    file,
-                )
-                continue
-            if file == None or file == "":
-                continue
-            if os.path.isfile(file):
-                if file.endswith(".kml"):
-                    open_kmlFile(window, file)
-                else:
-                    try:
-                        openFile(window, file)
-                    except:
-                        print()
-            # once printed empty array
+        _report_unopened(_open_each(window, filesToOpen))
+        # once printed empty array
         # if len(filesToOpen)>0:
         #     filesToOpen.clear()
 
@@ -1465,7 +1451,7 @@ def getScript(pydict, script):
 
     try:
         val = pydict[script]
-    except:
+    except Exception:
         if "---------------------" in script or len(script) == 0:
             mb.showwarning(
                 title="Warning",

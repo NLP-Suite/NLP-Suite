@@ -26,21 +26,11 @@ import IO_files_util
 import IO_user_interface_util
 import word2vec_distances_util
 
-_stopwords_cache = None
-
-
 def _load_stopwords():
-    global _stopwords_cache
-    if _stopwords_cache is not None:
-        return _stopwords_cache
-    stopwords_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "wordLists", "stopwords.txt")
-    try:
-        with open(stopwords_path) as f:
-            _stopwords_cache = set(f.read().splitlines())
-    except FileNotFoundError:
-        print(f"Warning: stopwords file not found at {stopwords_path}")
-        _stopwords_cache = set()
-    return _stopwords_cache
+    """The user's stopword file, or the corpus language's list (stopwords_util)."""
+    import stopwords_util
+
+    return stopwords_util.stopword_set()
 
 
 def is_noise_token(text):

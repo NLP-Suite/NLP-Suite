@@ -14,9 +14,8 @@ import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
 
-import CoNLL_k_sentences_util
-import CoNLL_table_search_util
 import CoNLL_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -33,8 +32,15 @@ import Stanford_CoreNLP_tags_util
 
 
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
+CHARACTER_NETWORK = "Character network (characters named in the same sentence)"
+QUOTE_ATTRIBUTION = "Quote attribution (who says what)"
+
+
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import CoNLL_k_sentences_util
+    import CoNLL_table_search_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -131,6 +137,8 @@ def run():
     # Detect source package and normalize columns to canonical (CoreNLP) order
     # so all downstream positional indexing works regardless of package
     source_package = CoNLL_util.detect_CoNLL_package(header)
+    # the table as read, before normalization drops the columns that are not canonical (Multi-Word Expression)
+    raw_header, raw_data = list(header), data
     # normalize_to_canonical also maps Universal POS (Stanza/spaCy) -> Penn tags, so every parser's
     # table works with the Penn-based analyses below.
     header, data = CoNLL_util.normalize_to_canonical(header, data)
@@ -271,6 +279,21 @@ def run():
             )
             if outputFiles != None:
                 filesToOpen.extend(outputFiles)
+
+        if all_analyses.get() == "*" or all_analyses.get() == "NER and DepRel analysis":
+            # named entities (whole: New York) and dependency relations from the table, any parser (#1479, #816)
+            outputDir_temp = IO_files_util.make_output_subdirectory(
+                inputFilename, "", outputDirSV, label="CoNLL_NER_DepRel", silent=True
+            )
+            if outputDir_temp == "":
+                return
+            outputDir = outputDir_temp
+            import CoNLL_NER_DepRel_analysis_util
+
+            outputFiles = CoNLL_NER_DepRel_analysis_util.NER_DepRel_stats(
+                inputFilename, outputDir, raw_header, raw_data, openOutputFiles, chartPackage, dataTransformation
+            )
+            filesToOpen.extend(outputFiles)
 
         if all_analyses.get() == "*" or all_analyses.get() == "Adverb analysis":
             # create a subdirectory of the output directory; should create a subdir with increasing number to avoid writing ver
@@ -469,6 +492,40 @@ def run():
                         filesToOpen.append(outFiles)
                     else:
                         filesToOpen.extend(outFiles)
+        if sel == "*" or sel == CHARACTER_NETWORK:
+            # characters named in the same sentence, with the network in the browser (#1496); also the pairs
+            # within five words of each other, the window of Hutchinson, Datla and Louwerse (2012)
+            import character_network_util
+            import charts_util
+
+            try:
+                pairs, characters, edges = character_network_util.run(
+                    inputFilename, adv_outputDir, character_network_util.SENTENCE
+                )
+                pairs5, _, _ = character_network_util.run(
+                    inputFilename, adv_outputDir, character_network_util.WORDS, 5, base="NLP_character_network_5_words"
+                )
+            except ValueError as e:
+                mb.showwarning(
+                    "Character network", "The CoNLL table cannot be used for a character network:\n\n" + str(e)
+                )
+            else:
+                filesToOpen.extend([pairs, characters, pairs5])
+                filesToOpen.extend(
+                    charts_util.network_graph_visjs(
+                        edges, adv_outputDir, "Character 1", "Co-occurs with", "Character 2", top_n_per_role=30
+                    )
+                )
+        if sel == "*" or sel == QUOTE_ATTRIBUTION:
+            # quotations and their speakers from the table's quotation marks, speech verbs and their subjects (#736)
+            import quote_attribution_util
+
+            try:
+                filesToOpen.extend(quote_attribution_util.run(inputFilename, adv_outputDir))
+            except ValueError as e:
+                mb.showwarning(
+                    "Quote attribution", "The CoNLL table cannot be used for quote attribution:\n\n" + str(e)
+                )
         if sel == "*" or sel == "Beginning-End K sentences analyzer (repetition finder)":
             # Begin K / End K come from the GUI entry fields (shown when the repetition finder is
             # selected; default 2/2). Guard against an empty/0 field by falling back to 2.
@@ -515,8 +572,7 @@ def run():
         else:
             postag = "*"
         if deprel != "*":
-            deprel = str(deprel).split(" - ")[0]
-            deprel = deprel.strip()
+            deprel = CoNLL_table_search_util.ud_deprel(str(deprel).split(" - ")[0].strip())
         else:
             deprel = "*"
         if co_postag != "*":
@@ -525,8 +581,7 @@ def run():
         else:
             co_postag = "*"
         if co_deprel != "*":
-            co_deprel = str(co_deprel).split(" - ")[0]
-            co_deprel = co_deprel.strip()
+            co_deprel = CoNLL_table_search_util.ud_deprel(str(co_deprel).split(" - ")[0].strip())
         else:
             co_deprel = "*"
 
@@ -558,7 +613,7 @@ def run():
         if len(data) <= 1000000:
             try:
                 data = sorted(data, key=lambda x: int(x[recordID_position]))
-            except:
+            except Exception:
                 mb.showwarning(
                     title="CoNLLL table ill formed",
                     message="The CoNLL table is ill formed. You may have tinkered with it. Please, rerun the parser (Stanford CoreNLP, Stanza, or spaCy) since many scripts rely on the CoNLL table.",
@@ -597,9 +652,7 @@ def run():
         if outputDir == "":
             return
 
-        import pandas as pd
-
-        df = pd.read_csv(inputFilename)
+        df = csv_words_util.read_csv(inputFilename)
         df_nouns = df[df["POS"].isin(["NN", "NNPS", "NNP", "NNS"])][["Lemma", "POS"]]
         inputFilename_nouns = outputDir + os.sep + "CoNLL_nouns_forWordNet.csv"
         df_nouns.to_csv(inputFilename_nouns, index=False)  # , header=None
@@ -1003,6 +1056,7 @@ all_analyses_menu = tk.OptionMenu(
     "Adverb analysis",
     "Function (junk/stop) words analysis",
     "Content/Function ratio analysis",
+    "NER and DepRel analysis",
 )
 all_analyses_menu.configure(state="disabled")
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1031,6 +1085,8 @@ advanced_analyses_menu = tk.OptionMenu(
     "Beginning-End K sentences analyzer (repetition finder)",
     "Word Sense Disambiguation (WSD)",
     "Zoom OUT/UP by Sentence Index",
+    CHARACTER_NETWORK,
+    QUOTE_ATTRIBUTION,
 )
 advanced_analyses_menu.configure(state="disabled")
 # sameY=True: keep the dropdown on the Advanced-analyses checkbox row and let the repetition-finder
@@ -1259,7 +1315,7 @@ co_deprel_menu = (
     "appos - appositional modifier",
     "arg - argument",
     "aux - auxiliary",
-    "auxpass - passive auxiliary",
+    "aux:pass - passive auxiliary",
     "case - case marking",
     "cc - coordinating conjunction",
     "ccomp - clausal complement with internal subject",
@@ -1269,13 +1325,13 @@ co_deprel_menu = (
     "conj - conjunct",
     "cop - copula conjunction",
     "csubj - clausal subject",
-    "csubjpass - clausal passive subject",
+    "csubj:pass - clausal passive subject",
     "dep - unspecified dependency",
     "det - determiner",
     "det:predet - predeterminer",
     "discourse - discourse element",
     "dislocated - dislocated element",
-    "dobj - direct object",
+    "obj - direct object",
     "expl - expletive",
     "foreign - foreign words",
     "goeswith - goes with",
@@ -1294,7 +1350,7 @@ co_deprel_menu = (
     "nummod - numeric modifier",
     "npadvmod - noun phrase adverbial modifier",
     "nsubj - nominal subject",
-    "nsubjpass - passive nominal subject",
+    "nsubj:pass - passive nominal subject",
     "num - numeric modifier",
     "number - element of compound number",
     "parataxis - parataxis",
@@ -1347,9 +1403,18 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 def changed_filename(tracedInputFile):
     global error
     if os.path.isfile(tracedInputFile):
-        if not CoNLL_util.check_CoNLL(tracedInputFile, True):
+        problem = CoNLL_util.CoNLL_input_problem(tracedInputFile)
+        if problem:
             error = True
             GUI_util.run_button.configure(state="normal" if run_parser_var.get() else "disabled")
+            # #1607: RUN used to turn grey here without a word, so clicking it "did nothing"
+            if not run_parser_var.get():
+                mb.showwarning(
+                    title="Input file",
+                    message=problem
+                    + "\n\nRUN stays disabled until a CoNLL table is selected (Setup INPUT/OUTPUT configuration), "
+                    "or until you tick 'Run the default parser' to parse your texts first.",
+                )
             return
         else:
             error = False
@@ -1601,6 +1666,8 @@ TIPS_lookup = {
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "Network Graphs (via Gephi)": "TIPS_NLP_Gephi network graphs.pdf",
+    "Character network": "TIPS_NLP_Character network.pdf",
+    "Quote attribution": "TIPS_NLP_Quote attribution.pdf",
 }
 TIPS_options = (
     "CoNLL Table",
@@ -1620,6 +1687,8 @@ TIPS_options = (
     "Excel smoothing data series",
     "Statistical measures",
     "Network Graphs (via Gephi)",
+    "Character network",
+    "Quote attribution",
 )
 
 # add all the lines to the end to every special GUI
@@ -1667,7 +1736,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick the checkbox to analyze the CoNLL table for different types of clauses (e.g., noun-phrase, NP, verb phrase, VP), nouns (singular, plural, proper nouns, subject and object), verbs (modality, tense, voice), functions words (or junk/stop words) (e.g., articles/determinants, auxiliaries, conjunctions, prepositions, pronouns), adjectives, adverbs, and ratios of word classes (e.g., content words vs. junk words).\n\nThe CoNLL table analyzer works with CoNLL tables produced by any parser (spaCy, Stanford CoreNLP, Stanza).\n\nDEPENDENCY vs. CONSTITUENCY PARSING\nAll parsers (spaCy, Stanza, Stanford CoreNLP) produce dependency parse trees, which represent word-to-word grammatical relations (e.g., nsubj, obj, advmod). These relations power noun, verb, function word, and search analyses.\n\nConstituency parsing produces phrase-structure trees that group words into nested phrases (NP, VP, S, SBAR, PP, etc.). ONLY the Stanford CoreNLP PCFG parser and the Stanza constituency parser produce clause tags. No other parser provides clause tags. Without clause tags, the Clause analysis option will be skipped.\n\nCLAUSE TAGS\nClause tags label each token with its lowest enclosing phrase type (e.g., S for main clause, SBAR for subordinate clause, NP for noun phrase, VP for verb phrase). These tags enable analysis of clause types, clause length, and clause distribution across a text.\n\nTHE 'feats' COLUMN (Stanza only)\nStanza exports morphological features in the 'feats' column (e.g., Mood=Ind, Tense=Past, VerbForm=Fin, Number=Sing). This enables analysis of verb mood (indicative, imperative, subjunctive), verb tense (past, present, future), verb form (finite, infinitive, participle, gerund), and noun number (singular, plural). Neither spaCy nor Stanford CoreNLP export this information. These features are especially valuable for languages with rich morphology (e.g., Italian, German, French).\n\nNote: The Stanford CoreNLP neural network parser does NOT produce clause tags (only the PCFG parser - Probabilistic Context Free Grammar). spaCy does not support constituency parsing."
+        "Please, tick the checkbox to analyze the CoNLL table for different types of clauses (e.g., noun-phrase, NP, verb phrase, VP), nouns (singular, plural, proper nouns, subject and object), verbs (modality, tense, voice), functions words (or junk/stop words) (e.g., articles/determinants, auxiliaries, conjunctions, prepositions, pronouns), adjectives, adverbs, and ratios of word classes (e.g., content words vs. junk words), named entities (whole names: New York, not New and York) and dependency relations (DepRel), without running the parser or the NER GUI again.\n\nThe CoNLL table analyzer works with CoNLL tables produced by any parser (spaCy, Stanford CoreNLP, Stanza).\n\nDEPENDENCY vs. CONSTITUENCY PARSING\nAll parsers (spaCy, Stanza, Stanford CoreNLP) produce dependency parse trees, which represent word-to-word grammatical relations (e.g., nsubj, obj, advmod). These relations power noun, verb, function word, and search analyses.\n\nConstituency parsing produces phrase-structure trees that group words into nested phrases (NP, VP, S, SBAR, PP, etc.). ONLY the Stanford CoreNLP PCFG parser and the Stanza constituency parser produce clause tags. No other parser provides clause tags. Without clause tags, the Clause analysis option will be skipped.\n\nCLAUSE TAGS\nClause tags label each token with its lowest enclosing phrase type (e.g., S for main clause, SBAR for subordinate clause, NP for noun phrase, VP for verb phrase). These tags enable analysis of clause types, clause length, and clause distribution across a text.\n\nTHE 'feats' COLUMN (Stanza only)\nStanza exports morphological features in the 'feats' column (e.g., Mood=Ind, Tense=Past, VerbForm=Fin, Number=Sing). This enables analysis of verb mood (indicative, imperative, subjunctive), verb tense (past, present, future), verb form (finite, infinitive, participle, gerund), and noun number (singular, plural). Neither spaCy nor Stanford CoreNLP export this information. These features are especially valuable for languages with rich morphology (e.g., Italian, German, French).\n\nNote: The Stanford CoreNLP neural network parser does NOT produce clause tags (only the PCFG parser - Probabilistic Context Free Grammar). spaCy does not support constituency parsing."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -1675,7 +1744,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick 'Advanced CoNLL analyses' and pick an option from the dropdown:\n\n- Classification of Nouns & Verbs: aggregate the nouns/verbs in the CoNLL table into FrameNet, VerbNet, and WordNet categories.\n- Word Sense Disambiguation (WSD): disambiguate each noun/verb in its sentence context (Lesk algorithm) and aggregate to the context-correct WordNet category.\n- Zoom OUT/UP by Sentence Index: using an aggregation dictionary (a Zoom OUT/UP output mapping words to categories), plot where those WordNet/VerbNet/FrameNet categories occur across the sentences.\n- Beginning-End K sentences (repetition finder): content words that repeat in BOTH the first K and the last K sentences of a document (bookend repetition), plus counts/proportions of word classes in those sentences.\n\nBoth nouns and verbs are processed by default; use the NOUN/VERB selector to restrict to one.\n\nCAVEAT: For VERBS, the WordNet 'stative' category includes the auxiliary 'be' and 'possession' includes 'have'/'get'; you may wish to exclude these auxiliaries from frequencies."
+        "Please, tick 'Advanced CoNLL analyses' and pick an option from the dropdown:\n\n- Classification of Nouns & Verbs: aggregate the nouns/verbs in the CoNLL table into FrameNet, VerbNet, and WordNet categories.\n- Word Sense Disambiguation (WSD): disambiguate each noun/verb in its sentence context (Lesk algorithm) and aggregate to the context-correct WordNet category.\n- Zoom OUT/UP by Sentence Index: using an aggregation dictionary (a Zoom OUT/UP output mapping words to categories), plot where those WordNet/VerbNet/FrameNet categories occur across the sentences.\n- Beginning-End K sentences (repetition finder): content words that repeat in BOTH the first K and the last K sentences of a document (bookend repetition), plus counts/proportions of word classes in those sentences.\n- Character network: the characters (PERSON names, with variants such as Harry, Mr. Potter and Harry Potter folded into one) named in the same sentence, as an interactive network in your browser and a Gephi file, with tables of the pairs and of the characters and their name variants; also the pairs named within five words of each other (Hutchinson, Datla and Louwerse 2012). The CoNLL table must have NER tags.\n- Quote attribution: the quotations in the text and who says them, from the subject of a speech verb next to the quotation (\"Hawkshaw said\", \"said the barber\"), the last subject of the narration for he or she, or the previous speaker when the attribution sits between two quotations; the Method column says which, so the guesses can be checked. A table of the speakers and how much each says goes with it.\n\nBoth nouns and verbs are processed by default; use the NOUN/VERB selector to restrict to one.\n\nCAVEAT: For VERBS, the WordNet 'stative' category includes the auxiliary 'be' and 'possession' includes 'have'/'get'; you may wish to exclude these auxiliaries from frequencies."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -1708,7 +1777,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Please, select POSTAG value for searched token (e.g., NN for noun; RETURN for ANY POSTAG value).\n\n"
-        "Select DEPREL value for searched token (e.g., nsubjpass for passive nouns that are subjects; RETURN for ANY DEPREL value)."
+        "Select DEPREL value for searched token (e.g., nsubj:pass for passive nouns that are subjects; RETURN for ANY DEPREL value)."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -1717,7 +1786,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Please, select POSTAG value for token co-occurring in the same sentence (e.g., NN for noun; RETURN for ANY POSTAG value).\n\n"
-        "Select DEPREL value for token co-occurring in the same sentence (e.g., DEPREL nsubjpass for passive nouns that are subjects; RETURN for ANY DEPREL value)."
+        "Select DEPREL value for token co-occurring in the same sentence (e.g., DEPREL nsubj:pass for passive nouns that are subjects; RETURN for ANY DEPREL value)."
         + GUI_IO_util.msg_Esc,
     )
     # y_multiplier_integer = GUI_IO_util.place_help_button(window, help_button_x_coordinate, y_multiplier_integer, "NLP Suite Help",
@@ -1732,7 +1801,7 @@ y_multiplier_integer = y_multiplier_integer = help_buttons(window, GUI_IO_util.h
 
 # change the value of the readMe_message
 readMe_message = (
-    "This Python 3 script will allow you to analyze in depth the contents of a CoNLL table (CoNLL U format) produced by Stanford CoreNLP, Stanza, or spaCy. You can do several things in this GUI.\n\nYou can get frequency distributions of various types of linguistic objects: clauses (CoreNLP or Stanza with constituency parsing), nouns, verbs, and function words.\n\nYou can search all the tokens (i.e., words) related to a user-supplied keyword, found in either FORM or LEMMA of a user-supplied CoNLL table. You can filter your search by specific POSTAG and DEPREL values for both searched and co-occurring tokens (e.g., POSTAG ‘NN for nouns, DEPREL nsubjpass for passive nouns that are subjects.)\n\nYou can get frequency distributions of words and nouns, verbs, adjectives, and proper nouns in the first and last K sentences.\n\nIn INPUT the script expects a CoNLL table generated by Stanford CoreNLP, Stanza, or spaCy. \n\nIn OUTPUT the script creates a tab-separated csv file with a user-supplied filename and path.\n\nThe script also displays the same infomation in the command line."
+    "This Python 3 script will allow you to analyze in depth the contents of a CoNLL table (CoNLL U format) produced by Stanford CoreNLP, Stanza, or spaCy. You can do several things in this GUI.\n\nYou can get frequency distributions of various types of linguistic objects: clauses (CoreNLP or Stanza with constituency parsing), nouns, verbs, and function words.\n\nYou can search all the tokens (i.e., words) related to a user-supplied keyword, found in either FORM or LEMMA of a user-supplied CoNLL table. You can filter your search by specific POSTAG and DEPREL values for both searched and co-occurring tokens (e.g., POSTAG ‘NN for nouns, DEPREL nsubj:pass for passive nouns that are subjects.)\n\nYou can get frequency distributions of words and nouns, verbs, adjectives, and proper nouns in the first and last K sentences.\n\nIn INPUT the script expects a CoNLL table generated by Stanford CoreNLP, Stanza, or spaCy. \n\nIn OUTPUT the script creates a tab-separated csv file with a user-supplied filename and path.\n\nThe script also displays the same infomation in the command line."
     + GUI_IO_util.msg_multipleDocsCoNLL
 )
 readMe_command = lambda: GUI_IO_util.display_help_button_info("NLP Suite Help", readMe_message)
@@ -1762,9 +1831,9 @@ if conll_from_argv:
     GUI_util.run_button.configure(state="normal")
 elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inputFilename.get())[-4:] != ".csv"):
     GUI_util.run_button.configure(state="disabled")
-    mb.showwarning(
-        title="Input file",
-        message="The CoNLL Table Analyzer scripts require in input a csv CoNLL table created by Stanford CoreNLP, Stanza, or spaCy.\n\nAll options and RUN button are disabled until a valid CoNLL file is selected in input.\n\nPlease, click on the button Setup INPUT/OUTPUT configuration to select a CoNLL file in input.",
+    # no popup when the window opens: a click on the disabled RUN says why (GUI_util._explain_disabled_run)
+    GUI_util.last_input_problem = (
+        "the CoNLL table analyzer needs a CoNLL table (csv, from Stanford CoreNLP, Stanza or spaCy) in INPUT"
     )
     error = True
     activate_all_options()

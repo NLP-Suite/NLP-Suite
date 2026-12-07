@@ -52,10 +52,12 @@ import pandas as pd
 from pycorenlp import StanfordCoreNLP
 
 import charts_util
+import csv_words_util
 import file_splitter_ByLength_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import ner_spans_util
 import parsers_annotators_visualization_util
 import reminders_util
 import Stanford_CoreNLP_clause_util
@@ -135,7 +137,7 @@ def create_output_directory(
                 NER_tag = "DATES"
             else:
                 NER_tag = str(kwargs["NERs"])
-        except:
+        except Exception:
             NER_tag = "ALL NERs"
         outputDir = IO_files_util.make_output_subdirectory(
             inputFilename, inputDir, outputDir, label=annotator + "_" + NER_tag + "_CoreNLP", silent=silent
@@ -908,7 +910,11 @@ def CoreNLP_annotate(
             stderr=subprocess.DEVNULL,
         )
 
-    time.sleep(5)
+    # wait until the server answers (the default port, 9000), not a fixed 5 s
+    import IO_internet_util
+
+    if not IO_internet_util.wait_for_server(9000, process=CoreNLP_nlp):
+        print("Stanford CoreNLP: the server did not answer on port 9000; trying anyway.")  # noqa: T201
 
     if "POS" in str(annotator_params) or "NER" in str(annotator_params):
         reminders_util.checkReminder(
@@ -1150,7 +1156,7 @@ def CoreNLP_annotate(
                 sentenceID += len(
                     CoreNLP_output["sentences"]
                 )  # update the sentenceID of the first sentence of the next split file
-            except:
+            except Exception:
                 print("Error processing sentence #: ", sentenceID_SV + 1, " in document ", tail)
 
     # generate output csv files and write output -----------------------------------------------
@@ -1232,7 +1238,7 @@ def CoreNLP_annotate(
                         outputFilename_tag = "DATES"
                     else:
                         outputFilename_tag = NERs
-                except:
+                except Exception:
                     NERs = "PERSON, ORGANIZATION, MISC, MONEY, NUMBER, ORDINAL, PERCENT, DATE, TIME, DURATION, SET, EMAIL, URL, CITY,STATE_OR_PROVINCE, COUNTRY, LOCATION, NATIONALITY, RELIGION, TITLE, IDEOLOGY, CRIMINAL_CHARGE,CAUSE_OF_DEATH"
                     outputFilename_tag = "ALL_NER"
                 outputFilename = IO_files_util.generate_output_file_name(
@@ -1270,6 +1276,9 @@ def CoreNLP_annotate(
                 if extract_date_from_text_var or filename_embeds_date_var:
                     # 'Date' added at the end of the column list for SVO, for instance
                     output_format.append("Date")
+                if annotator_chosen in ("parser (pcfg)", "parser (nn)"):
+                    # each named entity's full text on its first token, last so no column moves (#1450)
+                    output_format = output_format + ["Multi-Word Expression"]
                 # save csv file with the expected header (i.e., output_format)
                 df = pd.DataFrame(run_output, columns=output_format)
                 IO_csv_util.df_to_csv(GUI_util.window, df, outputFilename, headers=output_format, index=False)
@@ -1314,7 +1323,7 @@ def CoreNLP_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 outputFilename = filesToVisualize[j]
                 # when multiple annotators are selected (e.g., quote, gender, normalized-date)
@@ -1612,7 +1621,7 @@ def process_json_normalized_date(config_filename, documentID, document, sentence
                     norm_date = token["normalizedNER"]
                     try:
                         tid = token["timex"]["tid"]
-                    except:
+                    except Exception:
                         print("   tid error")
                         tid = ""
                     # tense = date_get_tense(norm_date)
@@ -1650,7 +1659,7 @@ def process_json_normalized_date(config_filename, documentID, document, sentence
                     norm_date = token["normalizedNER"]
                     try:
                         tid = token["timex"]["tid"]
-                    except:
+                    except Exception:
                         print("   tid error")
                         tid = ""
                     info = date_get_info(norm_date)
@@ -1746,7 +1755,7 @@ def check_NER_tokenBegin_tokenEnd(NER):
         try:
             beginToken_nextRow = NER[index + 1][2]
             NERtag_nextRow = NER[index + 1][1]
-        except:
+        except Exception:
             beginToken_nextRow = None
             NERtag_nextRow = None
         # the NER values must have the same beginning/ending values AND
@@ -1879,7 +1888,7 @@ def process_json_ner(config_filename, documentID, document, sentenceID, json, **
                         else:
                             # date did not match required format
                             norm_date = ""
-                    except:
+                    except Exception:
                         print("normalizedNER not available.")
                         norm_date = ""
                     temp.append(norm_date)
@@ -2661,7 +2670,7 @@ def process_json_SVO_enhanced_dependencies(
         fn = kwargs["gender_filename"]
         # TODO MINO: properly read and save csv without additional row of headers
         if os.path.isfile(fn):
-            original_df = pd.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
+            original_df = csv_words_util.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
             merge_df = pd.concat([original_df, merge_df], ignore_index=True)
         outputFilename = IO_csv_util.df_to_csv(GUI_util.window, merge_df, fn, columns, False, language_encoding)
         # merge_df.to_csv(fn, index=False, encoding=language_encoding)
@@ -2702,7 +2711,7 @@ def process_json_SVO_enhanced_dependencies(
         fn = kwargs["quote_filename"]
         # TODO MINO: properly read and save csv without additional row of headers
         if os.path.isfile(fn):
-            original_df = pd.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
+            original_df = csv_words_util.read_csv(fn, encoding=language_encoding, on_bad_lines="skip")
             merge_df = pd.concat([original_df, merge_df], ignore_index=True)
         outputFilename = IO_csv_util.df_to_csv(GUI_util.window, merge_df, fn, columns, False, language_encoding)
         # merge_df.to_csv(fn, index=False, encoding=language_encoding)
@@ -2744,7 +2753,7 @@ def process_json_openIE(config_filename, documentID, document, sentenceID, json,
                 # T_S.append(token['normalizedNER'])
                 try:
                     T_S.append(token["normalizedNER"])
-                except:
+                except Exception:
                     print("normalizedNER not available.")
             if token["ner"] == "PERSON":
                 person_list.append(token["word"])
@@ -2850,7 +2859,7 @@ def process_json_openIE(config_filename, documentID, document, sentenceID, json,
         #     locations.append(el)
         try:
             visualize_GIS_maps(kwargs, locations, documentID, document, date_str)
-        except:
+        except Exception:
             print("GIS maps are currently not produced for OpenIE")
     return openIE  # 12 items returned
 
@@ -3034,55 +3043,6 @@ def process_json_deprel(config_filename, documentID, document, sentenceID, recor
     return result, recordID
 
 
-# processes both lemma and POS
-def process_json_single_annotation(
-    config_filename, documentID, document, sentenceID, recordID, annotation, json, **kwargs
-):
-    print("   Processing Json output file for All POS tags and Lemma")
-    filename_embeds_date_var = False
-    for key, value in kwargs.items():
-        if key == "filename_embeds_date_var" and value == True:
-            filename_embeds_date_var = True
-
-    # get date string of this sub file
-    date_str = date_in_filename(document, **kwargs)
-    result = []
-
-    for i in range(len(json["sentences"])):
-        # print("*************")
-        # print("The ", i, "th Sentence in ", document)
-        # print("OutputSentenceID: ", )
-        sentenceID += 1
-        # print("OutputSentenceID: ", sentenceID)
-        # result = []
-
-        tokens = json["sentences"][i]["tokens"]
-
-        for row in tokens:
-            recordID += 1
-            # if row["ner"]=="DATE":
-            #     print("NER normalized DATE ",row["normalizedNER"])
-            temp = []
-            temp.append(row["index"])
-            temp.append(row["word"])
-            if "All POS" in annotation:
-                temp.append(row["pos"])
-            elif "Lemma" in annotation:
-                temp.append(row["lemma"])
-            temp.append(str(recordID))
-            temp.append(str(sentenceID))
-            temp.append(str(documentID))
-            # temp.append(file)
-            temp.append(IO_csv_util.dressFilenameForCSVHyperlink(document))
-            if filename_embeds_date_var:
-                temp.append(date_str)
-            result.append(temp)
-
-        check_sentence_length(len(tokens), sentenceID, config_filename)
-
-    return result, recordID
-
-
 # processes one document at a time
 def process_json_parser(config_filename, documentID, document, sentenceID, recordID, pcfg, json, **kwargs):
     head, tail = os.path.split(document)
@@ -3157,7 +3117,11 @@ def process_json_parser(config_filename, documentID, document, sentenceID, recor
 
             keys.append(item["dependent"])
         depID = 1
-        for row in tokens:
+        # CoreNLP tags one entity type per token; consecutive tokens of one type are one entity (#1450)
+        entity_spans = ner_spans_util.entity_spans(
+            [row["word"] for row in tokens], ner_spans_util.tags_from_types([row.get("ner", "O") for row in tokens])
+        )
+        for token_index, row in enumerate(tokens):
             recordID += 1
             # if row["ner"]=="DATE":
             #     print("NER normalized DATE ",row["normalizedNER"])
@@ -3197,6 +3161,7 @@ def process_json_parser(config_filename, documentID, document, sentenceID, recor
             temp.append(IO_csv_util.dressFilenameForCSVHyperlink(document))
             if filename_embeds_date_var:
                 temp.append(date_str)
+            temp.append(entity_spans[token_index])
             result.append(temp)
 
     return result, subtree_string, recordID
@@ -3220,17 +3185,6 @@ def similar_string_floor_filter(str1, str2):
         return True
     else:
         return False
-
-
-# From Tony Chen Gu to Everyone 10:03 PM
-def get_csv_column_unique_val_list(inputFilename, col):
-    """
-    inputFilename (str) : csv file path
-    col (int)           : the column number of the desired colum
-    returns (list)      : list of unique values in the csv file
-    """
-    data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-    return list(set(data.iloc[:col]))
 
 
 def visualize_GIS_maps(kwargs, locations, documentID, document, date_str):
@@ -3314,7 +3268,7 @@ def check_pronouns(
     all_pronouns: int,
 ):
     return_files = []
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     if df.empty:
         return return_files
     # pronoun cases:
@@ -3408,7 +3362,7 @@ def check_pronouns(
                     # some pronouns extracted by CoreNLP coref as such may not be in the list
                     #   e.g., "we both" leading to error
                     pronouns_count[row["Pronoun"].lower()] += 1
-                except:
+                except Exception:
                     continue
         else:
             print("Wrong Option value!")

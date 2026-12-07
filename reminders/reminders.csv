@@ -67,7 +67,7 @@ sentiment_analysis,Stanford CoreNLP Sentiment Analysis system requirements,"The 
 
 1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.
 
-2. CoreNLP, in turn, requires to have the FREEWARE Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/",OFF
+2. CoreNLP, in turn, requires Java 17 or later. The downloaded NLP Suite includes it; if you run the NLP Suite from its source code, install Java 17 or later from https://adoptium.net/temurin/releases/?version=17",OFF
 file_checker_converter_cleaner,NLP setup options,"Some of the algorithms behind this GUI rely on a specific NLP package to carry out basic NLP functions (e.g., sentence splitting, tokenizing, lemmatizing) for a specific language your corpus is written in.
 
 Your selected corpus language is English.
@@ -373,7 +373,7 @@ A better way to obtain frequency distributions of NER values is to run the NER a
 
 1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.
 
-2. CoreNLP, in turn, requires to have the FREEWARE Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/",OFF
+2. CoreNLP, in turn, requires Java 17 or later. The downloaded NLP Suite includes it; if you run the NLP Suite from its source code, install Java 17 or later from https://adoptium.net/temurin/releases/?version=17",OFF
 *,CoreNLP neural network parser timing,"Beware that the CoreNLP neural network parser algortithm on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, takes approximately 1 hour and 40 minutes on a standard laptop.",OFF
 *,CoNLL table - Verb modality,"The categories of Verb modality (Obligation, Will/would, Can/may) computed from the CoNLL table are NOT mutually exclusive. The same verb may appear in several categories.",OFF
 *,subprocess.call(cmd) error,"subprocess.call(cmd) error

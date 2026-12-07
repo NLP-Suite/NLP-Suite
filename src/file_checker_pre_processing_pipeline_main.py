@@ -22,11 +22,9 @@ import pandas as pd
 import config_util
 import file_checker_util
 import file_cleaner_util
-import file_spell_checker_util
 import GUI_IO_util
 import IO_files_util
 import run_script_util
-import statistics_txt_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -34,6 +32,9 @@ import statistics_txt_util
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import file_spell_checker_util
+    import statistics_txt_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -395,7 +396,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_coordinate,
-    "Tick the checkbox to run different language detection algorithms: LANGDETECT, LANGID, spaCY, Stanza",
+    "Tick the checkbox to run different language detection algorithms: LANGDETECT, LANGID, spaCy, Stanza",
 )
 
 
@@ -522,12 +523,10 @@ TIPS_lookup = {
     "Word similarity (Levenshtein edit distance)": "TIPS_NLP_Word similarity (Levenshtein edit distance).pdf",
     "File checker, converter, cleaner": "TIPS_NLP_File checker & converter & cleaner.pdf",
     "Filename checker": "TIPS_NLP_Filename checker.pdf",
-    "Text encoding": "TIPS_NLP_Text encoding.pdf",
     "utf-8 text encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Spelling checker": "TIPS_NLP_Spelling checker.pdf",
 }
 TIPS_options = (
-    "Text encoding",
     "utf-8 text encoding",
     "Spelling checker",
     "Word similarity (Levenshtein edit distance)",
@@ -578,7 +577,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick checkbox to run various algorithms of language detection: LANGDETECT, LANGID, spaCY, Stanza.",
+        "Please, tick checkbox to run various algorithms of language detection: LANGDETECT, LANGID, spaCy, Stanza.",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,

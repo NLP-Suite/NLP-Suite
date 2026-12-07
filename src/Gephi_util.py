@@ -197,9 +197,6 @@ class Graph:
         """deprecated"""
         pass
 
-    def checkNodeAttribute(self, id, value, start, end):
-        """deprecated"""
-        pass
         # check conformity with type is missing
         #  if id in self._nodesAttributes.keys() :
         #             if self._nodesAttributes[id]["mode"]=="static" and ( not start=="" or not end=="") :
@@ -212,10 +209,6 @@ class Graph:
         return self._attributes.declareAttribute("edge", type, defaultValue, title, mode, force_id)
 
     def addDefaultAttributesToEdge(self, edge):
-        """deprecated"""
-        pass
-
-    def checkEdgeAttribute(self, id, value, start, end):
         """deprecated"""
         pass
 
@@ -852,334 +845,6 @@ class Edge:
         self.b = b
 
 
-class GexfImport:
-    # class coded by elie Rotenberg, médialab 20/07/2010
-    # deprecated : import XML codes are now included to the Gexf, Graph, Attribute, Node, Edge classes
-
-    def __init__(self, file_like):
-        # same hardening as importXML above: entity resolution and network access off
-        parser = etree.XMLParser(
-            ns_clean=True, resolve_entities=False, no_network=True, load_dtd=False, huge_tree=False
-        )
-        tree = etree.parse(file_like, parser)
-        gexf_xml = tree.getroot()
-        tag = self.ns_clean(gexf_xml.tag).lower()
-        if tag != "gexf":
-            self.msg_unexpected_tag("gexf", tag)
-            return
-        self.gexf_obj = None
-        for child in gexf_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "meta":
-                meta_xml = child
-                self.gexf_obj = self.extract_gexf_obj(meta_xml)
-            if tag == "graph":
-                graph_xml = child
-                if self.gexf_obj == None:
-                    self.msg_unexpected_tag("meta", tag)
-                    return
-                self.graph_obj = self.extract_graph_obj(graph_xml)
-
-    def ns_clean(self, token):
-        i = token.find("}")
-        return token[i + 1 :]
-
-    def msg_unexpected_tag(self, expected, got):
-        print(f"Error : incorrect xml. Expected tag {expected}, not {got}.")
-
-    def extract_gexf_obj(self, meta_xml):
-        for child in meta_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "creator":
-                creator = child.text
-            if tag == "description":
-                description = child.text
-        return Gexf(creator=creator, description=description)
-
-    def extract_graph_obj(self, graph_xml):
-        type = ""
-        mode = ""
-        label = ""
-        timeformat = "double"
-        for attr in graph_xml.attrib:
-            attr = attr.lower()
-            if attr == "defaultedgetype":
-                type = graph_xml.attrib[attr]
-            if attr == "mode":
-                mode = graph_xml.attrib[attr]
-            if attr == "label":
-                label = graph_xml.attrib[attr]
-            if attr == "timeformat":
-                timeformat = graph_xml.attrib[attr]
-
-        self.graph_obj = self.gexf_obj.addGraph(type=type, mode=mode, label=label, timeformat=timeformat)
-
-        for child in graph_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attributes":
-                attributes_xml = child
-                self.extract_attributes(attributes_xml)
-            if tag == "nodes":
-                nodes_xml = child
-                self.extract_nodes(nodes_xml)
-            if tag == "edges":
-                edges_xml = child
-                self.extract_edges(edges_xml)
-
-    def extract_attributes(self, attributes_xml):
-        attr_class = None
-        mode = ""
-        for attr in attributes_xml.attrib:
-            attr = attr.lower()
-            if attr == "class":
-                attr_class = attributes_xml.attrib[attr].lower()
-            if attr == "mode":
-                mode = attributes_xml.attrib[attr]
-
-        for child in attributes_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attribute":
-                attribute_xml = child
-                self.extract_attribute(attribute_xml, attr_class, mode)
-
-    def extract_attribute(self, attribute_xml, attr_class, mode):
-        id = ""
-        title = ""
-        type = ""
-
-        for attr in attribute_xml.attrib:
-            attr = attr.lower()
-            if attr == "id":
-                id = attribute_xml.attrib[attr]
-            if attr == "title":
-                title = attribute_xml.attrib[attr]
-            if attr == "type":
-                type = attribute_xml.attrib[attr]
-
-        default = ""
-
-        for child in attribute_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "default":
-                default = child.text
-
-        if attr_class == "node":
-            self.graph_obj.addNodeAttribute(title, default, type, mode, force_id=id)
-
-        if attr_class == "edge":
-            self.graph_obj.addEdgeAttribute(title, default, type, mode, force_id=id)
-
-    def extract_nodes(self, nodes_xml):
-        for child in nodes_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "node":
-                node_xml = child
-                self.extract_node(node_xml)
-
-    def extract_node(self, node_xml):
-        id = ""
-        label = ""
-        start = ""
-        startopen = False
-        end = ""
-        endopen = False
-        pid = ""
-        r = ""
-        g = ""
-        b = ""
-
-        for attr in node_xml.attrib:
-            attr = attr.lower()
-            if attr == "id":
-                id = node_xml.attrib[attr]
-            if attr == "label":
-                label = node_xml.attrib[attr]
-            if attr == "start":
-                start = node_xml.attrib[attr]
-            if attr == "end":
-                start = node_xml.attrib[attr]
-            if attr == "startopen":
-                start = node_xml.attrib[attr]
-                startopen = True
-            if attr == "endopen":
-                end = node_xml.attrib[attr]
-                endopen = True
-            if attr == "pid":
-                pid = node_xml.attrib[attr]
-
-        attvalues_xmls = []
-        spells = []
-
-        for child in node_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attvalues":
-                attvalues_xmls.append(child)
-            if tag == "viz:color":
-                r = child.attrib["r"]
-                g = child.attrib["g"]
-                b = child.attrib["b"]
-            if tag == "spells":
-                spells = [spell.attrib for spell in child]
-
-        self.node_obj = self.graph_obj.addNode(
-            id=id,
-            label=label,
-            start=start,
-            end=end,
-            startopen=startopen,
-            endopen=endopen,
-            pid=pid,
-            r=r,
-            g=g,
-            b=b,
-            spells=spells,
-        )
-
-        for attvalues_xml in attvalues_xmls:
-            self.extract_node_attvalues(attvalues_xml)
-
-    def extract_node_attvalues(self, attvalues_xml):
-        for child in attvalues_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attvalue":
-                attvalue_xml = child
-                self.extract_node_attvalue(attvalue_xml)
-
-    def extract_node_attvalue(self, attvalue_xml):
-        id = ""
-        value = ""
-        start = ""
-        startopen = False
-        end = ""
-        endopen = False
-        for attr in attvalue_xml.attrib:
-            attr = attr.lower()
-            if attr == "for":
-                id = attvalue_xml.attrib[attr]
-            if attr == "value":
-                value = attvalue_xml.attrib[attr]
-            if attr == "start":
-                start = attvalue_xml.attrib[attr]
-            if attr == "end":
-                end = attvalue_xml.attrib[attr]
-            if attr == "startopen":
-                start = attvalue_xml.attrib[attr]
-                startopen = True
-            if attr == "endopen":
-                end = attvalue_xml.attrib[attr]
-                endopen = True
-        self.node_obj.addAttribute(id=id, value=value, start=start, end=end, startopen=startopen, endopen=endopen)
-
-    def extract_edges(self, edges_xml):
-        for child in edges_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "edge":
-                edge_xml = child
-                self.extract_edge(edge_xml)
-
-    def extract_edge(self, edge_xml):
-        id = ""
-        source = ""
-        target = ""
-        weight = ""
-        start = ""
-        startopen = False
-        end = ""
-        endopen = False
-        label = ""
-        r = ""
-        g = ""
-        b = ""
-
-        for attr in edge_xml.attrib:
-            attr = attr.lower()
-            if attr == "id":
-                id = edge_xml.attrib[attr]
-            if attr == "source":
-                source = edge_xml.attrib[attr]
-            if attr == "target":
-                target = edge_xml.attrib[attr]
-            if attr == "weight":
-                weight = edge_xml.attrib[attr]
-            if attr == "start":
-                start = edge_xml.attrib[attr]
-            if attr == "end":
-                end = edge_xml.attrib[attr]
-            if attr == "startopen":
-                start = edge_xml.attrib[attr]
-                startopen = True
-            if attr == "endopen":
-                end = edge_xml.attrib[attr]
-                endopen = True
-            if attr == "label":
-                label = edge_xml.attrib[attr]
-
-        spells = []
-        attvalues_xml = []
-        for child in edge_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attvalues":
-                attvalues_xml = child
-            if tag == "spells":
-                spells = [spell.attrib for spell in child]
-            if tag == "viz:color":
-                r = child.attrib["r"]
-                g = child.attrib["g"]
-                b = child.attrib["b"]
-
-        self.edge_obj = self.graph_obj.addEdge(
-            id=id,
-            source=source,
-            target=target,
-            weight=weight,
-            start=start,
-            end=end,
-            startopen=startopen,
-            endopen=endopen,
-            label=label,
-            r=r,
-            g=g,
-            b=b,
-            spells=spells,
-        )
-        self.extract_edge_attvalues(attvalues_xml)
-
-    def extract_edge_attvalues(self, attvalues_xml):
-        for child in attvalues_xml:
-            tag = self.ns_clean(child.tag).lower()
-            if tag == "attvalue":
-                attvalue_xml = child
-                self.extract_edge_attvalue(attvalue_xml)
-
-    #    def addAttribute(self,id,value,start="",end="") :
-
-    def extract_edge_attvalue(self, attvalue_xml):
-        id = ""
-        value = ""
-        start = ""
-        startopen = True
-        end = ""
-        endopen = True
-        for attr in attvalue_xml.attrib:
-            if attr == "for":
-                id = attvalue_xml.attrib[attr]
-            if attr == "value":
-                value = attvalue_xml.attrib[attr]
-            if attr == "start":
-                start = attvalue_xml.attrib[attr]
-            if attr == "end":
-                end = attvalue_xml.attrib[attr]
-            if attr == "startopen":
-                startopen = attvalue_xml.attrib[attr]
-            if attr == "endopen":
-                endopen = attvalue_xml.attrib[attr]
-
-        self.edge_obj.addAttribute(id=id, value=value, start=start, end=end, startopen=startopen, endopen=endopen)
-
-    def gexf(self):
-        return self.gexf_obj
-
-
 #   use Sentence ID to display a dynamic model by sentence
 #   passing the three headers that need to be displayed
 #   processing Sentence ID optional with a Dynamic boolean
@@ -1245,7 +910,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                         import dateutil.parser
 
                         date_obj = dateutil.parser.parse(date_str)
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",
@@ -1264,7 +929,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                     # date_format = "%Y-%m-%d"  # Old code
                     try:
                         date_obj = datetime.datetime.strptime(date_str, date_format)
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",
@@ -1324,7 +989,7 @@ def create_gexf(window, fileBase, OutputDir, inputFilename, col1, col2, col3, sp
                                     #     .strftime(GEXF_DATE_FORMAT)}
                                 ],
                             )
-                    except:
+                    except Exception:
                         if "/" in row[spellCol] and spellCol == "Date":
                             mb.showwarning(
                                 title="Warning",

@@ -75,3 +75,39 @@ class TestPunctuateTitle:
         # a headline glued to the first sentence is the bug the routine exists for
         headline = fc.punctuate_title("THREE NEGROES LYNCHED")
         assert headline.split(".")[0] == "THREE NEGROES LYNCHED"
+
+
+# Find & Replace string (via csv file) (#1524): which (old, new) pairs a csv gives
+
+
+def test_replacement_pairs_first_two_columns_any_header():
+    rows = [["old string", "new string", "notes"], ["colour", "color", "x"], ["teh", "the"], ["", "skip"], ["N.Y.", ""]]
+    assert fc.replacement_pairs(rows) == [("colour", "color"), ("teh", "the"), ("N.Y.", "")]
+
+
+def test_replacement_pairs_spell_checker_headers_in_any_order():
+    rows = [["Document", "Corrected", "Original"], ["a.txt", "receive", "recieve"], ["a.txt", "", "wierd"]]
+    assert fc.replacement_pairs(rows) == [("recieve", "receive"), ("wierd", "")]
+
+
+def test_replacement_pairs_too_few_columns():
+    assert fc.replacement_pairs([["only"], ["one"]]) is None
+    assert fc.replacement_pairs([]) is None
+
+
+# Remove end-of-line typesetting hyphenation (#1520): the text in, the joined text and the count out
+
+
+def test_join_hyphenation_moves_the_first_part_to_the_next_line():
+    text, n = fc.join_hyphenation("the mob gath-\nered in the square and con-\ntinued\n")
+    assert (text, n) == ("the mob\ngathered in the square and\ncontinued\n", 2)
+
+
+def test_join_hyphenation_keeps_a_dash_after_a_space_and_the_last_line():
+    # a line ending in ' -' was dropped from the output; a hyphen on the last line lost its word part
+    text, n = fc.join_hyphenation("a pause -\nthen more\nend of the docu-")
+    assert (text, n) == ("a pause -\nthen more\nend of the docu-", 0)
+
+
+def test_join_hyphenation_without_hyphens_changes_nothing():
+    assert fc.join_hyphenation("no hyphens here\nat all\n") == ("no hyphens here\nat all\n", 0)

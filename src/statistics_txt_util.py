@@ -41,16 +41,14 @@ import nltk
 from nltk.draw import TreeView
 from nltk.stem.porter import PorterStemmer
 from nltk.tree import Tree
+import pandas as pd
 
 # from gensim.utils import lemmatize
-import pandas as pd
+import csv_words_util
 
 # import ast
 # import textstat
 # import subprocess
-import spacy
-import stanza
-
 import IO_internet_util
 
 # For objectivity/subjectivity
@@ -76,9 +74,11 @@ import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import punctuation_share_util
 import reminders_util
 import statistics_csv_util
 import statistics_statistical_tests_util
+import stopwords_util
 import TIPS_util
 
 # https://github.com/nltk/nltk/wiki/Frequently-Asked-Questions-(Stackoverflow-Edition)
@@ -157,9 +157,8 @@ def word_count(text):
 
 
 def excludeStopWords_list(words):
-    # stop_words = stopwords.words('english')
-    fin = open("../lib/wordLists/stopwords.txt")
-    stop_words = set(fin.read().splitlines())
+    # the user's stopword file, or the corpus language's list (stopwords_util; English: lib/wordLists/stopwords.txt)
+    stop_words = stopwords_util.stopword_set()
     # since stop_words are lowercase exclude initial-capital words (He, I)
     words_excludeStopWords = [word for word in words if word.lower() not in stop_words]
     words = words_excludeStopWords
@@ -411,16 +410,6 @@ def Extract(lst):
     return [item[0] for item in lst]
 
 
-def same_document_check(jgram):
-    documentID = jgram[0][1]
-    for token in jgram:
-        if token[1] != documentID:
-            return False
-        else:
-            continue
-    return True
-
-
 def _find_matching_conll_table(inputDocs, search_dirs):
     """Path to a CoNLL parse table that covers EXACTLY this corpus, so sentence length can be DERIVED from
     it (grouping on Sentence ID) rather than re-parsed. '' when none clearly matches.
@@ -431,8 +420,6 @@ def _find_matching_conll_table(inputDocs, search_dirs):
     the sentence-length output itself and derived artifacts (frequency / binned / chart / by-doc)."""
     import glob
     import re as _re
-
-    import pandas as pd
 
     want = {os.path.splitext(os.path.basename(str(d)))[0].lower() for d in inputDocs if str(d)}
     if not want:
@@ -464,7 +451,7 @@ def _find_matching_conll_table(inputDocs, search_dirs):
             ):
                 continue
             try:
-                cols = set(pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip").columns)
+                cols = set(csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip").columns)
             except Exception:
                 continue
             # a genuine PER-TOKEN parse table (the profiler's own signature): 'Form' + a parse annotation
@@ -478,7 +465,7 @@ def _find_matching_conll_table(inputDocs, search_dirs):
                 continue
             try:
                 docvals = (
-                    pd.read_csv(p, usecols=["Document"], encoding="utf-8", on_bad_lines="skip")["Document"]
+                    csv_words_util.read_csv(p, usecols=["Document"], encoding="utf-8", on_bad_lines="skip")["Document"]
                     .astype(str)
                     .unique()
                 )
@@ -502,10 +489,9 @@ def _sentence_length_from_conll(conll_path, outputFilename, csv_headers):
     """Derive the sentence-length table by GROUPING an existing CoNLL parse (one token row each, carrying
     Sentence ID + Document ID) -- the canonical 'parse once -> analyze' flow, no re-parse. Writes the same
     columns compute_sentence_length writes. Returns the sentence count, or -1 if the table is unusable."""
-    import pandas as pd
 
     try:
-        df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         return -1
     formcol = "Form" if "Form" in df.columns else ("Word" if "Word" in df.columns else None)
@@ -908,24 +894,6 @@ def compute_character_word_ngrams(
     return outputFiles, outputDir
 
 
-def process_punctuation(inputFilename, inputDir, excludePunctuation, ngrams_list, ctr_document, documentID):
-    ngrams_list = []
-
-    for item in ctr_document:  # item is every token in the document
-        if item in string.punctuation and excludePunctuation:
-            continue
-        if inputDir == "":
-            ngrams_list.append(
-                [item, ctr_document[item], documentID, IO_csv_util.dressFilenameForCSVHyperlink(inputFilename)]
-            )
-        else:
-            # insert 0 for corpus frequency to be updated at a later point
-            ngrams_list.append(
-                [item, ctr_document[item], 0, documentID, IO_csv_util.dressFilenameForCSVHyperlink(inputFilename)]
-            )
-    return ngrams_list
-
-
 import NGrams_util
 
 # hapax_words is True when the user selevcts too export ONLY words, False when hapax will also include numebrs, symbiols, etc.
@@ -1214,74 +1182,21 @@ def yule(window, inputFilename, inputDir, outputDir, configFileName, hideMessage
 
     return filesToOpen
 
-
-def print_results(
-    window,
-    words,
-    class_word_list,
-    header,
-    inputFilename,
-    outputDir,
-    excludestowords,
-    fileLabel,
-    hideMessage,
-    filesToOpen,
-):
-    if excludestowords:
-        stopMsg = "(excluding stopwords)"
-    else:
-        stopMsg = "(including stopwords)"
-    # outputFilename = IO_files_util.generate_output_file_name(inputFilename, '', outputDir, '.csv', fileLabel)
-    # # class_word_list.insert(0, header,IO_csv_util.dressFilenameForCSVHyperlink(inputFilename))
-    # class_word_list.insert(0, header)
-    # IO_error=IO_csv_util.list_to_csv(window, class_word_list, outputFilename)
-    # if IO_error:
-    #     outputFilename=''
-
-    if hideMessage == False:
-        # do not count header
-        mb.showinfo(
-            title="Results",
-            message="Total word count "
-            + stopMsg
-            + ": "
-            + str(len(words))
-            + "\n\nTotal word count for "
-            + header
-            + " "
-            + stopMsg
-            + ": "
-            + str(len(class_word_list) - 1),
-        )
-    # print results
-    print("\nTotal word count " + stopMsg + ": " + str(len(words)))
-    # do not count header
-    print("Total word count for " + header + " " + stopMsg + ": " + str(len(class_word_list) - 1))
-    print("\n\nList of " + header + " " + stopMsg + "\n\n", class_word_list)
     # if outputFilename != '':
     #     filesToOpen.append(outputFilename)
     # return filesToOpen
 
 
 # called by sentence_analysis_main and style_analysis_main
-_spacy_textblob_nlp = None
+def textblob_subjectivity(sentence):
+    """TextBlob's subjectivity score of a sentence (0 objective to 1 subjective).
 
-
-def spacy_textblob_pipeline():
-    """spaCy's English model with the spacytextblob pipe, loaded once per process.
-
-    spacytextblob registers its "spacytextblob" factory only when spacytextblob.spacytextblob is imported, so
-    add_pipe failed with E002 "Can't find factory" without that import (#1720). The model used to be loaded
-    again for every sentence.
+    The spacytextblob pipe this used scores TextBlob(doc.text), and doc.text is the sentence itself, so the score is
+    the same without running spaCy's tagger, parser and named entities on every sentence first (#1506).
     """
-    global _spacy_textblob_nlp
-    if _spacy_textblob_nlp is None:
-        import spacytextblob.spacytextblob  # noqa: F401  (registers the factory)
+    from textblob import TextBlob
 
-        nlp = spacy.load("en_core_web_sm")
-        nlp.add_pipe("spacytextblob")
-        _spacy_textblob_nlp = nlp
-    return _spacy_textblob_nlp
+    return TextBlob(sentence).sentiment.subjectivity
 
 
 def repetition_k(k_str, default):
@@ -1302,6 +1217,42 @@ def repetition_k(k_str, default):
     if k < 1:
         return default, "K must be 1 or more: the default K = " + str(default) + " was used."
     return k, ""
+
+
+def _punctuation_share_table(
+    window, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, punctuation_counts
+):
+    """! and ? as percentages of all punctuation marks, by document and for the corpus, and its chart (#1573)."""
+    files = []
+    rows = punctuation_share_util.share_rows(
+        [
+            (doc_id, IO_csv_util.dressFilenameForCSVHyperlink(doc), e, q, n)
+            for doc_id, (doc, e, q, n) in sorted(punctuation_counts.items())
+        ]
+    )
+    outputFilename = IO_files_util.generate_output_file_name(
+        inputFilename, inputDir, outputDir, ".csv", "punctuation_share"
+    )
+    if IO_csv_util.list_to_csv(window, [punctuation_share_util.HEADER] + rows, outputFilename):
+        return files
+    files.append(outputFilename)
+    if chartPackage != "No charts":
+        outputFiles = charts_util.run_all(
+            [[1, 5], [1, 6]],
+            outputFilename,
+            outputDir,
+            outputFileLabel="punct_share",
+            chartPackage=chartPackage,
+            dataTransformation=dataTransformation,
+            chart_type_list=["bar"],
+            chart_title="Exclamation and Question Marks as a Share of All Punctuation Marks",
+            column_xAxis_label_var="Document",
+            column_yAxis_label_var="% of punctuation marks",
+            hover_info_column_list=[],
+        )
+        if outputFiles:
+            files.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
+    return files
 
 
 def process_words(
@@ -1329,6 +1280,7 @@ def process_words(
     exclamation_punctuation = 0
     question_punctuation = 0
     punctuation_docs = []
+    punctuation_counts = {}  # documentID -> [document, !, ?, all punctuation marks] (pathos; #1573)
     header = []
     fileLabel = ""
     columns_to_be_plotted_xAxis = []
@@ -1341,8 +1293,6 @@ def process_words(
     word_list_temp = []
     word_list_temp3 = []
 
-    fin = open("../lib/wordLists/stopwords.txt")
-    stops = set(fin.read().splitlines())
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
@@ -1518,6 +1468,12 @@ def process_words(
             else:
                 words = tokenize_stanza_text(stanzaPipeLine(s))
             words_with_stop = [word for word in words if word.isalpha()]
+            if "pathos" in processType.lower():
+                _e, _q, _n = punctuation_share_util.count(words)
+                _c = punctuation_counts.setdefault(documentID, [doc, 0, 0, 0])
+                _c[1] += _e
+                _c[2] += _q
+                _c[3] += _n
             # print(words_with_stop)
             # don't process stopwords
             filtered_words = words
@@ -1538,7 +1494,6 @@ def process_words(
                 # annotator_available = spaCy_util.check_spaCy_annotator_availability(['Objectivity/subjectivity'], language, silent=False)
                 # if not annotator_available:
                 #     return
-                nlp = spacy_textblob_pipeline()
 
                 header = ["Subjectivity Score", "Sentence ID", "Sentence", "Document ID", "Document"]
                 select_col = ["Subjectivity Scores"]
@@ -1550,9 +1505,7 @@ def process_words(
                 chart_title_bySentID = "Frequency of subjectivity scores by Sentence ID"
                 column_xAxis_label = "Subjectivity scores"
 
-                # process sentence
-                d = nlp(s)
-                subjectivity_score = d._.blob.subjectivity
+                subjectivity_score = textblob_subjectivity(s)
 
                 word_list.append(
                     [subjectivity_score, sentenceID, s, documentID, IO_csv_util.dressFilenameForCSVHyperlink(doc)]
@@ -1968,6 +1921,13 @@ def process_words(
             else:
                 filesToOpen.extend(outputFiles)
 
+    if "pathos" in processType.lower() and punctuation_counts:
+        filesToOpen.extend(
+            _punctuation_share_table(
+                window, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, punctuation_counts
+            )
+        )
+
     if "Repetition" in processType and chartPackage != "No charts":
         import pandas as _pd
 
@@ -2026,25 +1986,6 @@ def process_words(
         )
 
     return filesToOpen
-
-
-# n is n most common words
-# text is the plain text read in from a file
-def n_most_common_words(n, text):
-    cleaned_words, common_words = [], []
-    for word in text.split():
-        fin = open("../lib/wordLists/stopwords.txt")
-        stop_words = set(fin.read().splitlines())
-        if word not in stop_words and "'" not in word and '"' not in word:
-            cleaned_words.append(word)
-    # print(cleaned_words)
-    counts = Counter(cleaned_words)
-    # print(cleaned_words)
-    # print(str(n), ' most common words in the repeated phrases:')
-    for key, value in counts.most_common(n):
-        common_words.append([key, value])
-        # print(key, value)
-    return common_words
 
 
 # https://pypi.org/project/textstat/
@@ -2420,6 +2361,8 @@ def compute_sentence_text_readability(
 # written by Siyan Pu October 2021
 # edited by Roberto Franzosi October 2021
 def sentence_structure_tree(inputFilename, outputDir):
+    import spacy
+
     if inputFilename == "":
         sentences = GUI_IO_util.enter_value_widget(
             "Enter sentence                                                                               ", "Enter", 1
@@ -2506,6 +2449,8 @@ def compute_sentence_complexity(
     window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
 ):
     ## list for csv file
+    import stanza
+
     columns = []
     documentID = []
     document = []
@@ -2585,7 +2530,7 @@ def compute_sentence_complexity(
         # stanza is 1.10+, and pip is not available in the frozen build.
         stanza.download("en", verbose=False)
         nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,constituency", use_gpu=False)
-    op = pd.DataFrame(columns=columns)
+    rows = []  # one dict per sentence; the table is built once at the end (it was re-copied for every sentence)
     for idx, txt in enumerate(all_input_docs.items()):
         doc = nlp(txt[1])
         tail = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(document[idx]))[1]
@@ -2594,42 +2539,20 @@ def compute_sentence_complexity(
             sentence_length = len(sentence.words)
             yAvg, ySum, fAvg, fSum = sentence_complexity_scores(str(sentence.constituency))
 
-            # new ordering
-            # op = op.append({
-            #     'Sentence length (No. of words)': sentence_length,
-            #     'Yngve score': yAvg,
-            #     'Yngve sum': ySum,
-            #     'Frazier score': fAvg,
-            #     'Frazier sum': fSum,
-            #     'Sentence ID': i + 1,
-            #     'Sentence': sentence.text,
-            #     'Document ID': idx + 1,
-            #     'Document': document[idx],
-            # },ignore_index=True)
-            # op = op.append({ deprecated
-            # https://stackoverflow.com/questions/75956209/dataframe-object-has-no-attribute-append
-            # df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
-            op = pd.concat(
-                [
-                    op,
-                    pd.DataFrame(
-                        [
-                            {
-                                "Sentence length (No. of words)": sentence_length,
-                                "Yngve score": yAvg,
-                                "Yngve sum": ySum,
-                                "Frazier score": fAvg,
-                                "Frazier sum": fSum,
-                                "Sentence ID": i + 1,
-                                "Sentence": sentence.text,
-                                "Document ID": idx + 1,
-                                "Document": document[idx],
-                            }
-                        ]
-                    ),
-                ],
-                ignore_index=True,
+            rows.append(
+                {
+                    "Sentence length (No. of words)": sentence_length,
+                    "Yngve score": yAvg,
+                    "Yngve sum": ySum,
+                    "Frazier score": fAvg,
+                    "Frazier sum": fSum,
+                    "Sentence ID": i + 1,
+                    "Sentence": sentence.text,
+                    "Document ID": idx + 1,
+                    "Document": document[idx],
+                }
             )
+    op = pd.DataFrame(rows, columns=columns)
     # not necessary sorted already
     # op.sort_values(by=['Document ID', 'Sentence ID'], ascending=True, inplace=True)
 
@@ -2660,277 +2583,6 @@ def compute_sentence_complexity(
 
     IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis end", "Finished running Sentence Complexity at", True, "", True, startTime
-    )
-    if openOutputFiles == True:
-        IO_files_util.OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir)
-
-
-def compute_subordination_ratio(
-    window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
-):
-    """Calculate subordination ratio (subordinate clauses / total clauses) for each sentence."""
-    columns = []
-    documentID = []
-    document = []
-
-    outputDir = IO_files_util.make_output_subdirectory(
-        inputFilename, inputDir, outputDir, label="subordination", silent=True
-    )
-    if outputDir == "":
-        return
-
-    all_input_docs = {}
-    dId = 0
-    filesToOpen = []
-
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Started running Subordination Ratio at", True
-    )
-
-    if len(inputFilename) > 0:
-        numFiles = 1
-        doc = inputFilename
-        if doc.endswith(".txt"):
-            with open(doc, encoding="utf-8", errors="ignore") as file:
-                dId += 1
-                head, tail = os.path.split(doc)
-                print("Processing file " + str(dId) + "/" + str(numFiles) + tail)
-                text = file.read()
-                documentID.append(dId)
-                document.append(IO_csv_util.dressFilenameForCSVHyperlink(os.path.join(inputDir, doc)))
-                all_input_docs[dId] = text
-    else:
-        inputDocs = IO_files_util.getFileList(
-            inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
-        )
-        numFiles = len(inputDocs)
-        if numFiles == 0:
-            return
-
-        for doc in inputDocs:
-            if doc.endswith(".txt"):
-                head, tail = os.path.split(doc)
-                with open(os.path.join(inputDir, doc), encoding="utf-8", errors="ignore") as file:
-                    dId += 1
-                    print("Importing filename " + str(dId) + "/" + str(numFiles) + " " + tail)
-                    text = file.read()
-                    documentID.append(dId)
-                    document.append(IO_csv_util.dressFilenameForCSVHyperlink(os.path.join(inputDir, doc)))
-                    all_input_docs[dId] = text
-
-    document_df = pd.DataFrame({"Document ID": documentID, "Document": document})
-    document_df = document_df.astype("str")
-
-    columns = ["Subordination Ratio", "Sentence ID", "Sentence", "Document ID", "Document"]
-
-    try:
-        nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,depparse", use_gpu=False)
-    except Exception:
-        # download the stanza models and retry -- never pip-downgrade stanza at runtime (see note above)
-        stanza.download("en", verbose=False)
-        nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,depparse", use_gpu=False)
-
-    op = pd.DataFrame(columns=columns)
-
-    # Subordination markers in dependency relations
-    subordination_deps = {"acl", "advcl", "mark", "csubj", "ccomp", "xcomp"}
-
-    for idx, txt in enumerate(all_input_docs.items()):
-        doc = nlp(txt[1])
-        tail = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(document[idx]))[1]
-        print("Processing file " + str(idx + 1) + "/" + str(numFiles) + " " + tail)
-
-        for i, sentence in enumerate(doc.sentences):
-            total_deps = len(sentence.dependencies)
-            if total_deps == 0:
-                subordination_ratio = 0
-            else:
-                subordinate_count = 0
-                for dep in sentence.dependencies:
-                    if dep[2] in subordination_deps:
-                        subordinate_count += 1
-                subordination_ratio = round(subordinate_count / total_deps, 4)
-
-            op = pd.concat(
-                [
-                    op,
-                    pd.DataFrame(
-                        [
-                            {
-                                "Subordination Ratio": subordination_ratio,
-                                "Sentence ID": i + 1,
-                                "Sentence": sentence.text,
-                                "Document ID": idx + 1,
-                                "Document": document[idx],
-                            }
-                        ]
-                    ),
-                ],
-                ignore_index=True,
-            )
-
-    outputFilename = IO_files_util.generate_output_file_name(
-        inputFilename, inputDir, outputDir, ".csv", "SubordinationRatio"
-    )
-    IO_csv_util.df_to_csv(window, op, outputFilename, columns, False, "utf-8")
-    filesToOpen.append(outputFilename)
-
-    outputFiles = charts_util.plot(
-        outputFilename,
-        outputDir,
-        columns=["Subordination Ratio"],
-        title="Distribution of Subordination Ratios",
-        x_label="Subordination Ratio",
-        count=0,
-        plot_list=["Subordination Ratio"],
-        title_label="Subordination Ratio",
-        y_label="Frequency",
-    )
-
-    if outputFiles != None:
-        if isinstance(outputFiles, str):
-            filesToOpen.append(outputFiles)
-        else:
-            filesToOpen.extend(outputFiles)
-
-    IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis end", "Finished running Subordination Ratio at", True, "", True, startTime
-    )
-    if openOutputFiles == True:
-        IO_files_util.OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir)
-
-
-def compute_dependency_distance(
-    window, inputFilename, inputDir, outputDir, configFileName, openOutputFiles, chartPackage, dataTransformation
-):
-    """Calculate average dependency distance (word distance in parse tree) for each sentence."""
-    columns = []
-    documentID = []
-    document = []
-
-    outputDir = IO_files_util.make_output_subdirectory(
-        inputFilename, inputDir, outputDir, label="dep_distance", silent=True
-    )
-    if outputDir == "":
-        return
-
-    all_input_docs = {}
-    dId = 0
-    filesToOpen = []
-
-    startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Started running Dependency Distance at", True
-    )
-
-    if len(inputFilename) > 0:
-        numFiles = 1
-        doc = inputFilename
-        if doc.endswith(".txt"):
-            with open(doc, encoding="utf-8", errors="ignore") as file:
-                dId += 1
-                head, tail = os.path.split(doc)
-                print("Processing file " + str(dId) + "/" + str(numFiles) + tail)
-                text = file.read()
-                documentID.append(dId)
-                document.append(IO_csv_util.dressFilenameForCSVHyperlink(os.path.join(inputDir, doc)))
-                all_input_docs[dId] = text
-    else:
-        inputDocs = IO_files_util.getFileList(
-            inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
-        )
-        numFiles = len(inputDocs)
-        if numFiles == 0:
-            return
-
-        for doc in inputDocs:
-            if doc.endswith(".txt"):
-                head, tail = os.path.split(doc)
-                with open(os.path.join(inputDir, doc), encoding="utf-8", errors="ignore") as file:
-                    dId += 1
-                    print("Importing filename " + str(dId) + "/" + str(numFiles) + " " + tail)
-                    text = file.read()
-                    documentID.append(dId)
-                    document.append(IO_csv_util.dressFilenameForCSVHyperlink(os.path.join(inputDir, doc)))
-                    all_input_docs[dId] = text
-
-    document_df = pd.DataFrame({"Document ID": documentID, "Document": document})
-    document_df = document_df.astype("str")
-
-    columns = ["Avg Dependency Distance", "Sentence ID", "Sentence", "Document ID", "Document"]
-
-    try:
-        nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,depparse", use_gpu=False)
-    except Exception:
-        # download the stanza models and retry -- never pip-downgrade stanza at runtime (see note above)
-        stanza.download("en", verbose=False)
-        nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,pos,depparse", use_gpu=False)
-
-    op = pd.DataFrame(columns=columns)
-
-    for idx, txt in enumerate(all_input_docs.items()):
-        doc = nlp(txt[1])
-        tail = os.path.split(IO_csv_util.undressFilenameForCSVHyperlink(document[idx]))[1]
-        print("Processing file " + str(idx + 1) + "/" + str(numFiles) + " " + tail)
-
-        for i, sentence in enumerate(doc.sentences):
-            if len(sentence.words) <= 1:
-                avg_distance = 0
-            else:
-                distances = []
-                for word in sentence.words:
-                    if word.head > 0:  # head > 0 means it has a dependency (0 is root)
-                        distance = abs(word.id - word.head)
-                        distances.append(distance)
-
-                if distances:
-                    avg_distance = round(sum(distances) / len(distances), 2)
-                else:
-                    avg_distance = 0
-
-            op = pd.concat(
-                [
-                    op,
-                    pd.DataFrame(
-                        [
-                            {
-                                "Avg Dependency Distance": avg_distance,
-                                "Sentence ID": i + 1,
-                                "Sentence": sentence.text,
-                                "Document ID": idx + 1,
-                                "Document": document[idx],
-                            }
-                        ]
-                    ),
-                ],
-                ignore_index=True,
-            )
-
-    outputFilename = IO_files_util.generate_output_file_name(
-        inputFilename, inputDir, outputDir, ".csv", "DependencyDistance"
-    )
-    IO_csv_util.df_to_csv(window, op, outputFilename, columns, False, "utf-8")
-    filesToOpen.append(outputFilename)
-
-    outputFiles = charts_util.plot(
-        outputFilename,
-        outputDir,
-        columns=["Avg Dependency Distance"],
-        title="Distribution of Dependency Distances",
-        x_label="Avg Dependency Distance",
-        count=0,
-        plot_list=["Avg Dependency Distance"],
-        title_label="Avg Dependency Distance",
-        y_label="Frequency",
-    )
-
-    if outputFiles != None:
-        if isinstance(outputFiles, str):
-            filesToOpen.append(outputFiles)
-        else:
-            filesToOpen.extend(outputFiles)
-
-    IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis end", "Finished running Dependency Distance at", True, "", True, startTime
     )
     if openOutputFiles == True:
         IO_files_util.OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir)

@@ -24,7 +24,9 @@ def test_recipe_names_are_unique_and_inputs_known():
     assert len(names) == len(set(names))
     fixtures = os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "sweep_docs"))
     for r in tr.RECIPES:
-        assert r.input in ("articles", "stories", "docs") or r.input.startswith(("file:", "from:", "docs:")), r.name
+        assert r.input in ("articles", "stories", "docs", "pcace") or r.input.startswith(("file:", "from:", "docs:")), (
+            r.name
+        )
         assert r.csv == "" or r.csv.startswith("from:"), r.name
         if r.input.startswith("docs:"):
             assert r.input[5:] in fixtures, r.name
@@ -114,6 +116,17 @@ def test_compare_flags_lost_status_and_lost_files_only(tmp_path):
     assert results["c"][0] == []  # a recipe that now runs is not a regression
     text, regressions = tc.format_comparison(tc.compare_sweeps(base, cand))
     assert regressions == 2 and "REGRESSION  a" in text and "REGRESSION  b" in text
+
+
+def test_files_removed_on_purpose_are_not_lost(tmp_path):
+    rec = [{"recipe": "semantic_WSI_BERT", "status": "ok"}]
+    base = _sweep(
+        tmp_path, "base", rec, {"semantic_WSI_BERT/output/centroids/book.npy": "x", "semantic_WSI_BERT/k.csv": "a\n"}
+    )
+    cand = _sweep(tmp_path, "cand", rec, {"semantic_WSI_BERT/k.csv": "a\n"})
+    results = {name: problems for name, problems, _ in tc.compare_sweeps(base, cand)}
+    assert results["semantic_WSI_BERT"] == []
+    assert not tc.removed_on_purpose("parser_spaCy", "x/book.npy")
 
 
 def test_slower_only_when_both_ratio_and_seconds_are_crossed():

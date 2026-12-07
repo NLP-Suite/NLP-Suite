@@ -34,6 +34,8 @@ import pandas as pd
 import stanza
 
 import constants_util
+import coref_names_util
+import csv_words_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
@@ -41,8 +43,9 @@ import IO_csv_util
 # from tenacity import retry_unless_exception_type
 import IO_files_util
 import IO_internet_util
-import NLP_package_languages_util
 import IO_user_interface_util
+import ner_spans_util
+import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import Stanford_CoreNLP_clause_util
 
@@ -399,14 +402,14 @@ def Stanza_annotate(
         Stanza_output = []
         try:
             Stanza_output = nlp(text)
-        except:
+        except Exception:
             if "multilingual" in language:
                 try:
                     nlp = IO_internet_util.stanza_multilingual_pipeline(
                         lang_id_config={"langid_lang_subset": ["en", "multilingual"]}
                     )
                     Stanza_output = nlp(text)
-                except:
+                except Exception:
                     mb.showinfo(
                         "Warning",
                         "Stanza encountered an error trying to download the language pack "
@@ -510,7 +513,7 @@ def Stanza_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 # inputFilename is the original file
                 # outputFilename is the csv file containing the fields to be visualized
@@ -564,7 +567,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
             for i in range(len(dicts)):
                 temp_df = pd.DataFrame.from_dict([dicts[i]])
                 out_df = pd.concat([out_df, temp_df], ignore_index=True)
-        except:
+        except Exception:
             dicts = stanza_doc.to_dict()
             for i in range(len(dicts)):
                 temp_df = pd.DataFrame.from_dict(dicts[i])
@@ -658,7 +661,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
                     and sentences[0].constituency is not None
                 ):
                     has_constituency = True
-            except:
+            except Exception:
                 pass
             if has_constituency:
                 clause_tags_all = []
@@ -668,7 +671,7 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
                         full_list, _ = Stanford_CoreNLP_clause_util.clausal_info_extract_from_string(tree_str)
                         for tag_list in full_list:
                             clause_tags_all.append(tag_list[0] if isinstance(tag_list, list) else "")
-                    except:
+                    except Exception:
                         for _ in sent.words:
                             clause_tags_all.append("")
                 if len(clause_tags_all) == len(out_df):
@@ -676,62 +679,24 @@ def convertStanzaDoctoDf(stanza_doc, inputFilename, inputDir, tail, docID, annot
 
         i = 0
         sidx = 1
-        max_idx = len(out_df) - 1
         for row in out_df.iterrows():
             if i != 0 and row[1]["ID"] == 1:
                 sidx += 1
             out_df.at[i, "Record ID"] = i + 1
             out_df.at[i, "Sentence ID"] = sidx
-            if "NER" in annotator_params and language == "la":
-                open_Stanza_website(
-                    "Stanza does not currently support the NER annotator for Latin."
-                    + '\n\nYou can change the selected language using the Setup dropdown menu at the bottom of this GUI, select the "Setup NLP package (parsers & annotators) and corpus language" to open the GUI where you can change the language option.'
-                )
-            if ("NER" in annotator_params or "depparse" in str(annotator_params)) and language != "la":
-                curr_ner = str(out_df.at[i, "NER"])
-                # process each  NER tag based on BIOES representation
-                if curr_ner.startswith("S"):
-                    # print(out_df.at[i, 'Form'])
-                    out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                elif curr_ner.startswith("B"):
-                    tmp_ner = curr_ner
-                    tmp_idx = i
-                    # find the final index that starts with E
-                    # if tmp_ner=='B-Time':
-                    #     print('@@@ 1')
-                    while str(tmp_ner).startswith("E") is False:
-                        tmp_ner = out_df.at[tmp_idx, "NER"]
-                        tmp_idx += 1
-                    tmp_idx += 1
-                    # handle possible edge case where the next NER tag starts with S or current tag is a single tag
-                    if tmp_idx == i + 1 or (i <= max_idx and str(out_df.at[i + 1, "NER"]).startswith("S")):
-                        out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                    else:
-                        # reversely iterate through the MWE from final index to current index, and update MWE accordingly
-                        for j in reversed(range(i, tmp_idx - 1)):
-                            if j == tmp_idx - 2:
-                                out_df.at[j, "Multi-Word Expression"] = (
-                                    out_df.at[j - 1, "Form"] + " " + out_df.at[j, "Form"]
-                                )
-                            elif str(out_df.at[j, "NER"]).startswith("B") or str(out_df.at[j, "NER"]).startswith("S"):
-                                out_df.at[j, "Multi-Word Expression"] = out_df.at[j + 1, "Multi-Word Expression"]
-                                # when finally reach the first tag (B), update existing MWE with complete MWE
-                                for k in reversed(range(i, tmp_idx - 1)):
-                                    if k == i:
-                                        out_df.at[k, "Multi-Word Expression"] = out_df.at[j, "Multi-Word Expression"]
-                                    else:
-                                        out_df.at[k, "Multi-Word Expression"] = ""
-                            elif str(out_df.at[j, "NER"]).startswith("I"):
-                                if (out_df.at[j + 1, "Multi-Word Expression"]) is None:
-                                    out_df.at[j, "Multi-Word Expression"] = out_df.at[j - 1, "Form"] + " "
-                                else:
-                                    try:
-                                        out_df.at[j, "Multi-Word Expression"] = (
-                                            out_df.at[j - 1, "Form"] + " " + out_df.at[j + 1, "Multi-Word Expression"]
-                                        )
-                                    except:
-                                        print()
             i += 1
+        if "NER" in annotator_params and language == "la":
+            open_Stanza_website(
+                "Stanza does not currently support the NER annotator for Latin."
+                + '\n\nYou can change the selected language using the Setup dropdown menu at the bottom of this GUI, select the "Setup NLP package (parsers & annotators) and corpus language" to open the GUI where you can change the language option.'
+            )
+        if ("NER" in annotator_params or "depparse" in str(annotator_params)) and language != "la":
+            # each entity's full text on its first token (Stanza's NER tags are BIOES): ner_spans_util
+            out_df["Multi-Word Expression"] = ner_spans_util.entity_spans(
+                list(out_df["Form"]),
+                list(out_df["NER"]) if "NER" in out_df.columns else [None] * len(out_df),
+                skip_untagged=True,  # the words of a multi-word token ("Kuntaw's": Kuntaw, 's) have no NER
+            )
 
         if "Language" in out_df.columns:
             out_df = out_df[[col for col in out_df.columns if col != "Language"] + ["Language"]]
@@ -1768,54 +1733,29 @@ def Stanza_coref(
             continue
 
         # ── Build coreferenced text ──────────────────────────────
-        # Collect pronoun → referent replacements from coref chains
-        # Each chain: list of mentions; the first mention with a non-pronoun
-        # head is the canonical referent.
-        replacements = {}  # token key (sent_idx, word_idx) → replacement string
+        # Each chain's pronouns are replaced by the chain's name (coref_names_util: the name used most often in
+        # it, else its first description), by character position, so the text keeps its paragraphs and spacing
+        replacements = []  # (start char, end char, new words)
 
         if hasattr(doc, "coref") and doc.coref is not None:
             for chain in doc.coref:
-                # Find the canonical (non-pronoun) mention
-                canonical = None
+                spans = []
                 for mention in chain.mentions:
-                    # CorefMention has start_word, end_word, sentence (indices)
                     sent = doc.sentences[mention.sentence]
-                    mention_text = " ".join(w.text for w in sent.words[mention.start_word : mention.end_word])
-                    if mention_text and mention_text.lower() not in _PRONOUNS:
-                        canonical = mention_text
-                        break
+                    words = sent.words[mention.start_word : mention.end_word]
+                    spans.append((mention, sent, words, " ".join(w.text for w in words)))
+                canonical = coref_names_util.canonical_mention([m[3] for m in spans])
                 if canonical is None:
                     continue  # all mentions are pronouns; nothing to resolve
-
-                # Mark each pronoun mention for replacement
-                for mention in chain.mentions:
-                    sent = doc.sentences[mention.sentence]
-                    mention_text = " ".join(w.text for w in sent.words[mention.start_word : mention.end_word])
+                for mention, sent, words, mention_text in spans:
                     if mention_text and mention_text.lower() in _PRONOUNS:
-                        # Record for coref table
-                        sent_idx = mention.sentence
-                        sent_text = sent.text
-                        coref_rows.append([mention_text, canonical, sent_idx + 1, sent_text, docID, doc_path])
+                        coref_rows.append([mention_text, canonical, mention.sentence + 1, sent.text, docID, doc_path])
+                        start, end = words[0].start_char, words[-1].end_char
+                        if start is None or end is None:  # a word inside a multi-word token: use the token's span
+                            start, end = words[0].parent.start_char, words[-1].parent.end_char
+                        replacements.append((start, end, coref_names_util.replacement(mention_text, canonical)))
 
-                        # Collect token-level replacements
-                        for wi in range(mention.start_word, mention.end_word):
-                            replacements[(sent_idx, wi)] = canonical if wi == mention.start_word else ""
-
-        # Reconstruct text with replacements
-        corefed_tokens = []
-        for si, sent in enumerate(doc.sentences):
-            sent_tokens = []
-            for wi, word in enumerate(sent.words):
-                key = (si, wi)
-                if key in replacements:
-                    rep = replacements[key]
-                    if rep:  # first token of replaced mention
-                        sent_tokens.append(rep)
-                    # else: subsequent tokens of multi-word pronoun mention → skip
-                else:
-                    sent_tokens.append(word.text)
-            corefed_tokens.append(" ".join(sent_tokens))
-        corefed_text = " ".join(corefed_tokens)
+        corefed_text = coref_names_util.apply_replacements(text, replacements)
 
         # Save coreferenced txt file
         corefed_filename = os.path.join(outputCorefedDir, tail)

@@ -17,9 +17,8 @@
 
 import csv
 import os
+import sys
 import tkinter.messagebox as mb
-
-import pandas as pd
 
 import GUI_IO_util
 import IO_user_interface_util
@@ -28,81 +27,22 @@ import run_script_util
 defaultConfigFilename = "NLP_default_IO_config.csv"
 
 
-# fileName with path, the value saved in config_filename
-def checkConfigFileExists(config_filename, fileName, IO):
-    error = False
-    # check that the config file exists first, after adding path to file
-    if not os.path.isfile(os.path.join(GUI_IO_util.configPath, config_filename)):
-        error = True
-        mb.showwarning(
-            title="File error",
-            message='The "'
-            + config_filename
-            + '" config file does not exist. It must have been never created, deleted, or moved.\n\nYou must re-create the file by selecting the appropriate I/O options, save them, and try again!',
-        )
-        fileName = ""
-    elif fileName != "":
-        if not os.path.isfile(fileName):
-            # must pass the right config filename in case there is only the default config
-            if not os.path.isfile(config_filename) and os.path.isfile(
-                os.path.join(GUI_IO_util.configPath, defaultConfigFilename)
-            ):
-                config_filename = defaultConfigFilename
-            mb.showwarning(
-                title="File error",
-                message="The "
-                + IO
-                + " file saved in "
-                + config_filename
-                + "\n\n"
-                + fileName
-                + "\n\nno longer exists. It must have been deleted or moved.\n\nPlease, select a new "
-                + IO
-                + " file and try again!",
-            )
-            fileName = ""
-    return error, fileName
-
-
-# dirName, the value saved in config_filename
-def checkConfigDirExists(config_filename, dirName, IO):
-    # the error variable is used to avoid checking repeatedly, with repeated error messages, when checking the config file
-    error = False
-    # check that the config file exists first, after adding path to file
-    if not os.path.isfile(os.path.join(GUI_IO_util.configPath, config_filename)):
-        error = True
-        mb.showwarning(
-            title="File error",
-            message='The "'
-            + config_filename
-            + '" config file does not exist. It must have been never created, deleted, or moved.\n\nYou must re-create the file by selecting the appropriate I/O options, save them, and try again!',
-        )
-
-        dirName = ""
-    elif dirName != "":
-        if not os.path.isdir(dirName):
-            # must pass the right config filename in case there is only the default config
-            if not os.path.isfile(config_filename) and os.path.isfile(
-                os.path.join(GUI_IO_util.configPath, defaultConfigFilename)
-            ):
-                config_filename = defaultConfigFilename
-            mb.showwarning(
-                title="Directory error",
-                message="The "
-                + IO
-                + " directory saved in "
-                + config_filename
-                + "\n\n"
-                + dirName
-                + "\n\nno longer exists. It must have been deleted or moved.\n\nPlease, select a new "
-                + IO
-                + " directory and try again!",
-            )
-            dirName = ""
-    return error, dirName
-
-
 # config_input_output_numeric_options is a list
+# config files that hold settings, not I/O options: picking one as an I/O config disables RUN
+RESTRICTED_CONFIG_FILES = ("license", "package_language", "external_software")
+
+
+def config_file_choice(chosen):
+    """What to do with the file picked in the "Select any I/O csv config file" dialog: "setup" when it was
+    cancelled (the dialog says "Press CANCEL to setup new I/O configuration options", which the code had stopped
+    doing, so no new input could be chosen: #1619), "restricted" for a settings file, else "use"."""
+    if not chosen:
+        return "setup"
+    if any(name in os.path.basename(chosen) for name in RESTRICTED_CONFIG_FILES):
+        return "restricted"
+    return "use"
+
+
 def getFiletype(config_input_output_numeric_options):
     if config_input_output_numeric_options[0] == 1:
         fileType = "Input csv CoNLL filename with path"
@@ -117,47 +57,41 @@ def getFiletype(config_input_output_numeric_options):
     return fileType
 
 
-def write_external_software_config_file(
-    window, config_filename, currently_selected_options, currently_selected_parsers
-):
-    # check that the config directory exists inside the NLP main directory
-    if os.path.isdir(GUI_IO_util.configPath) is False:
-        try:
-            os.mkdir(GUI_IO_util.configPath)
-        except:
-            mb.showwarning(
-                title="Permission error?",
-                message="The command failed to create the Config directory.\n\nIf you look at your command line and you see a 'Permission error', it means that the folder where you installed your NLP Suite is Read only.\n\nOn Windows, you can check whether that's the case by right clicking on the folder name, clicking on 'Properties'. Make sure that the 'Attributes' setting, the last one on the display window, is NOT set to 'Read only'. If so, click on the checkbox until the Read only is cleared, click on 'Apply' and then 'OK', exit the NLP Suite and try again.\n\nOn a Mac, select the folder in Finder, choose File > Get Info, and make sure that under 'Sharing & Permissions' you have 'Read & Write' access; then exit the NLP Suite and try again.",
-            )
-            return
+def _first_csv_row(filename):
+    """The first data row of a csv file, as pandas read it (on_bad_lines="skip"): a row with more fields
+    than the header is skipped, a short one padded. Read with the csv module so that opening a GUI does
+    not import pandas. Raises ValueError when there is no data row."""
+    with open(filename, newline="", encoding="utf-8-sig") as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if not header:
+            raise ValueError("No columns to parse from file")
+        for row in reader:
+            if row and len(row) <= len(header):
+                return row + [""] * (len(header) - len(row))
+    raise ValueError("No data row")
 
-    config_filename_path = os.path.join(GUI_IO_util.configPath, config_filename)
-    try:
-        # TODO any change in the labels MAIN NLP PACKAGE, LEMMATIZER PACKAGE, and LANGUAGE(S) must be carried out
-        #   several times in this scripts (search for instance for MAIN NLP PACKAGE and change
-        #   they also need to be changed in one line in NLP_setup_package_language_main.py
-        csv_file = pd.DataFrame()
-        csv_file.at[0, "Software"] = currently_selected_options["MAIN NLP PACKAGE"]
-        csv_file.at[0, "Path"] = {currently_selected_parsers}
-        csv_file.at[0, "Download_link)"] = currently_selected_options["LEMMATIZER PACKAGE"]
 
-        csv_file.to_csv(config_filename_path, encoding="utf-8", index=False)
-        csv_file.to_csv(config_filename_path, encoding="utf-8", index=False)
+def _config_value(row, i):
+    # pandas read an empty field as NaN, and using it raised, so the caller fell back to its defaults
+    if row[i] == "":
+        raise ValueError(f"empty field {i + 1}")
+    return row[i]
 
-        IO_user_interface_util.timed_alert(
-            window,
-            2000,
-            "Warning",
-            "NLP external software options have been saved to\n\n   " + config_filename_path,
-            False,
-        )
-    except:
-        mb.showwarning(
-            title="Permission error?",
-            message="The command failed to save the config file\n\n"
-            + config_filename
-            + "\n\nIf you look at your command line and you see a 'Permission error', it means that the folder where you installed your NLP Suite is Read only.\n\nOn Windows, you can check whether that's the case by right clicking on the folder name, clicking on 'Properties'. Make sure that the 'Attributes' setting, the last one on the display window, is NOT set to 'Read only'. If so, click on the checkbox until the Read only is cleared, click on 'Apply' and then 'OK', exit the NLP Suite and try again.\n\nOn a Mac, select the folder in Finder, choose File > Get Info, and make sure that under 'Sharing & Permissions' you have 'Read & Write' access; then exit the NLP Suite and try again.",
-        )
+
+# A tool reads the parser config many times while its window is built (52 calls in 28 files); with no config
+# file each read warned again, 3 to 5 times per window. Warn once per process, and not
+# in the Parser & language setup GUI itself, which shows its own message.
+_missing_package_config_warned = False
+_SETUP_PACKAGE_GUI = "NLP_setup_package_language_main.py"
+
+
+def _should_warn_missing_package_config():
+    global _missing_package_config_warned
+    if _missing_package_config_warned or os.path.basename(sys.argv[0] if sys.argv else "") == _SETUP_PACKAGE_GUI:
+        return False
+    _missing_package_config_warned = True
+    return True
 
 
 def read_NLP_package_language_config():
@@ -171,34 +105,36 @@ def read_NLP_package_language_config():
     limit_document_length_var = 90000
     limit_sentence_length_var = 100
     config_filename = GUI_IO_util.configPath + os.sep + "NLP_default_package_language_config.csv"
-    # dataset = pd.read_csv(config_filename, sep='\t')
     error = False
     if not os.path.exists(config_filename):
-        mb.showwarning(
-            title="Warning",
-            message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options: click on 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup dropdown menu at the bottom of any GUI.",
-        )
+        if _should_warn_missing_package_config():
+            mb.showwarning(
+                title="Warning",
+                message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options: click on 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup dropdown menu at the bottom of any GUI.",
+            )
         error = True
     else:
         try:
-            dataset = pd.read_csv(config_filename, encoding="utf-8", on_bad_lines="skip")
-            package = dataset.iat[0, 0]
-            parsers = dataset.iat[0, 1].split(",")
-            basics_package = dataset.iat[0, 2]
-            language = dataset.iat[0, 3]
-            encoding_var = dataset.iat[0, 4]
-            export_json_var = int(dataset.iat[0, 5])
-            memory_var = int(dataset.iat[0, 6])
-            limit_document_length_var = int(dataset.iat[0, 7])
-            limit_sentence_length_var = int(dataset.iat[0, 8])
+            row = _first_csv_row(config_filename)
+            package = _config_value(row, 0)
+            parsers = _config_value(row, 1).split(",")
+            basics_package = _config_value(row, 2)
+            language = _config_value(row, 3)
+            encoding_var = _config_value(row, 4)
+            # pandas read 0.0 as a number; the csv module gives the text "0.0"
+            export_json_var = int(float(_config_value(row, 5)))
+            memory_var = int(float(_config_value(row, 6)))
+            limit_document_length_var = int(float(_config_value(row, 7)))
+            limit_sentence_length_var = int(float(_config_value(row, 8)))
             # TODO any change in the labels MAIN NLP PACKAGE, LEMMATIZER PACKAGE, and LANGUAGE(S) must be carried out
             #   several times in this scripts (search for instance for MAIN NLP PACKAGE and change
             #   they also need to be changed in one line in NLP_setup_package_language_main.py
             # package_display_area_value = f"MAIN NLP PACKAGE: {package}, LEMMATIZER PACKAGE: {basics_package}, LANGUAGE(S): {language}"
-        except:
+        except Exception:
             # setup default values if config is not available for first tme users
-            package = "Stanford CoreNLP"
-            parsers = ["Neural Network", "Probabilistic Context Free Grammar (PCFG)"]
+            # Stanza needs no Java, so it works on every machine
+            package = "Stanza"
+            parsers = ["Dependency parser", "Constituency parser"]
             basics_package = "Stanza"
             language = ""
             encoding_var = "utf-8"
@@ -229,6 +165,16 @@ def read_NLP_package_language_config():
     )
 
 
+def default_coref_package(language):
+    """The coreference package a GUI preselects: BERT (fastcoref) for English, Stanford CoreNLP for Chinese, which
+    only it resolves, otherwise Stanza (no Java). On 100 English documents fastcoref took 28 s and Stanza, whose
+    model is an XLM-RoBERTa large, 13 to 34 minutes (tool sweep, 4 Dec 2026). For languages no package covers,
+    the GUI's RUN says so."""
+    if language == "English":
+        return "BERT"
+    return "Stanford CoreNLP" if language == "Chinese" else "Stanza"
+
+
 def write_NLP_package_language_config_file(
     window,
     config_filename,
@@ -241,10 +187,12 @@ def write_NLP_package_language_config_file(
     limit_sentence_length,
 ):
     # check that the config directory exists inside the NLP main directory
+    import pandas as pd
+
     if os.path.isdir(GUI_IO_util.configPath) is False:
         try:
             os.mkdir(GUI_IO_util.configPath)
-        except:
+        except Exception:
             mb.showwarning(
                 title="Permission error?",
                 message="The command failed to create the Config directory.\n\nIf you look at your command line and you see a 'Permission error', it means that the folder where you installed your NLP Suite is Read only.\n\nOn Windows, you can check whether that's the case by right clicking on the folder name, clicking on 'Properties'. Make sure that the 'Attributes' setting, the last one on the display window, is NOT set to 'Read only'. If so, click on the checkbox until the Read only is cleared, click on 'Apply' and then 'OK', exit the NLP Suite and try again.\n\nOn a Mac, select the folder in Finder, choose File > Get Info, and make sure that under 'Sharing & Permissions' you have 'Read & Write' access; then exit the NLP Suite and try again.",
@@ -276,7 +224,7 @@ def write_NLP_package_language_config_file(
             "NLP package and language options have been saved to\n\n  " + config_filename_path,
             False,
         )
-    except:
+    except Exception:
         mb.showwarning(
             title="Permission error?",
             message="The command failed to save the config file\n\n"
@@ -323,24 +271,6 @@ def save_NLP_package_language_config(
 # each sublist has four items: path, date format, date separator, date position
 # e.g., [['C:/Users/rfranzo/Desktop/NLP-Suite/lib/sampleData/The Three Little Pigs.txt', '', '', ''], ['', '', '', ''], ['', '', '', ''], ['C:\\Program Files (x86)\\NLP_backup\\Output', '', '', '']]
 # 5 fields: label/path + sort order + 3 date items (Item separator character(s), Date format, Date position)
-
-
-# function not used
-def get_config_filenameget_config_filename_from_alphabetic_options(config_input_output_alphabetic_options):
-    if config_input_output_alphabetic_options[0][1] != "":
-        # head is path, tail is filename
-        head, tail = os.path.split(config_input_output_alphabetic_options[0][1])
-        config_filename = str(tail)
-    # else:
-    # check input directory config_input_output_numeric_options[1]!=0:
-    if config_input_output_alphabetic_options[1][1] != "":
-        config_filename = str(os.path.basename(os.path.normpath(config_input_output_alphabetic_options[1][1])))
-
-    # both filename [1] and input Dir [2] are empty
-    if (config_input_output_alphabetic_options[0][1] == "") and (config_input_output_alphabetic_options[1][1] == ""):
-        config_filename = ""
-
-    return config_filename
 
 
 def get_template_config_csv_file(config_input_output_numeric_options, config_input_output_alphabetic_options):
@@ -452,7 +382,7 @@ def read_config_file(config_filename, config_input_output_numeric_options):
         config_input_output_alphabetic_options.pop(0)  # skip header
         try:
             list_lenght = len(config_input_output_alphabetic_options[0])
-        except:
+        except Exception:
             mb.showwarning(
                 title="Ill formatted config filename",
                 message="The config filename\n\n"
@@ -652,7 +582,7 @@ def check_missing_IO(window, config_filename, scriptName, IO_setup_display_brief
         run_button_state = "normal"
     try:
         window.focus_force()
-    except:
+    except Exception:
         pass
     return run_button_state, open_setup_IO_GUI
 
@@ -672,7 +602,7 @@ def write_IO_config_file(
     if os.path.isdir(GUI_IO_util.configPath) == False:
         try:
             os.mkdir(GUI_IO_util.configPath)
-        except:
+        except Exception:
             mb.showwarning(
                 title="Permission error?",
                 message="The command failed to create the Config directory.\n\nIf you look at your command line and you see a 'Permission error', it means that the folder where you installed your NLP Suite is Read only.\n\nOn Windows, you can check whether that's the case by right clicking on the folder name, clicking on 'Properties'. Make sure that the 'Attributes' setting, the last one on the display window, is NOT set to 'Read only'. If so, click on the checkbox until the Read only is cleared, click on 'Apply' and then 'OK', exit the NLP Suite and try again.\n\nOn a Mac, select the folder in Finder, choose File > Get Info, and make sure that under 'Sharing & Permissions' you have 'Read & Write' access; then exit the NLP Suite and try again.",
@@ -703,7 +633,7 @@ def write_IO_config_file(
             get_input_file_directory(config_filename)
         )
         # os.rename(config_filename_path,input_dir)
-    except:
+    except Exception:
         mb.showwarning(
             title="Permission error?",
             message="The command failed to save the config file\n\n"

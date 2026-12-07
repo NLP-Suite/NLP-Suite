@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="35fa43f8dfd04b459402b516d3de3fd5-0" class="displacy" width="833" height="146.5" direction="ltr" style="max-width: none; height: 146.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">Er</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">He</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="103">kam</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="103">came</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="176">wieder</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="176">again</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="249">,</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="249">,</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="322">um</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="322">so-that</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="395">das</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="395">the</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="468">Werk</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="468">work</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="541">zu</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="541">to</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="614">Ende</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="614">end</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="687">zu</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="687">to</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="98.5">
+    <tspan class="displacy-word" fill="currentColor" x="760">bringen</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="760">bring</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-35fa43f8dfd04b459402b516d3de3fd5-0-0" stroke-width="1.5px" d="M332,74.5 332,50.16666666666667 760.0,50.16666666666667 760.0,74.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-35fa43f8dfd04b459402b516d3de3fd5-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">mark</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M332,76.5 L328,68.5 336,68.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-35fa43f8dfd04b459402b516d3de3fd5-0-1" stroke-width="1.5px" d="M697,74.5 697,62.333333333333336 757.5,62.333333333333336 757.5,74.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-35fa43f8dfd04b459402b516d3de3fd5-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">mark</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M697,76.5 L693,68.5 701,68.5" fill="currentColor"/>
+</g>
+</svg>

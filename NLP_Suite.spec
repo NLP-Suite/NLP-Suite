@@ -73,20 +73,18 @@ a = Analysis(
     excludes=[
         # Libraries only the TOOLS use (they run on python-env). The menu's modules mention them inside
         # functions that the menu process never calls, so PyInstaller would otherwise pack them.
-        # NOT excluded, because the menu's language advisor imports spaCy_util in-process: spacy, numpy,
-        # pandas, scipy, matplotlib, plotly, openpyxl.
         'tensorflow', 'tensorflow_hub', 'tensorflow_intel',
         'torch', 'torchvision', 'torchaudio',
         'transformers', 'tokenizers', 'sentence_transformers', 'huggingface_hub', 'hf_xet', 'safetensors',
         'stanza',    # needs torch, so it could not load in the menu even before 1.6.43
         'sklearn', 'gensim', 'bertopic', 'umap', 'hdbscan', 'pyLDAvis', 'fastcoref',
         'nltk',      # nltk downloads its data at runtime, in the tools
-        'textblob', 'textstat', 'pyphen', 'nrclex', 'langdetect', 'langid', 'spacy_langdetect', 'spacytextblob',
-        'autocorrect', 'spellchecker', 'fuzzywuzzy', 'wn', 'emoji',
+        'textblob', 'textstat', 'pyphen', 'nrclex', 'langdetect', 'langid', 'fast_langdetect', 'fasttext', 'spacy_langdetect', 'spacytextblob',
+        'autocorrect', 'spellchecker', 'wn', 'emoji',
         'seaborn', 'wordcloud', 'folium', 'geopy', 'simplekml', 'kaleido',
         'pdfminer', 'pypdf', 'docx', 'striprtf', 'pycorenlp', 'stanfordcorenlp',
         'IPython', 'jedi', 'parso', 'ipywidgets', 'h5py',
-        # optional pandas back ends, installed in the build env by umap (numba) and fastcoref's datasets (pyarrow):
+        # optional pandas back ends, installed in the build env by umap (numba) and, before 1.6.52, fastcoref's datasets (pyarrow):
         # 245 MB of the first CI build's _internal/ on the Mac. pandas works without them
         'pyarrow', 'numba', 'llvmlite',
         'gmaps', 'contextualSpellCheck', 'pygit2',
@@ -94,6 +92,10 @@ a = Analysis(
         # this bundle. src/SRL_worker.py ships as a data script and imports them lazily at run
         # time, so it never needs to import here. Exclude them so the legacy stack is never pulled in.
         'transformer_srl', 'allennlp',
+        # Until 1.6.52 these stayed, because the menu's language advisor imported spaCy_util in-process; since #1732
+        # it runs on python-env. 144 -> 60 MB of _internal/ (Mac, 3 Dec), bundle_gate.py clean. The menu's own
+        # modules reach pandas only inside IO_files_util.getFileList, which the menu process never calls.
+        'spacy', 'thinc', 'numpy', 'pandas', 'scipy', 'matplotlib', 'plotly', 'openpyxl',
     ],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,

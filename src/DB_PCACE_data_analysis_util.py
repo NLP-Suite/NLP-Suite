@@ -71,6 +71,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
@@ -282,7 +283,7 @@ def check_missing(fileName):
         csv_path = os.path.splitext(fileName)[0] + ".csv"
         if os.path.isfile(csv_path):
             print(f"  Reading CSV fallback: {os.path.basename(csv_path)}")
-            fileName_lib = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+            fileName_lib = csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
             return fileName_lib
         mb.showwarning(
             title="Warning",
@@ -522,7 +523,7 @@ def build_libraries(inputDir, outputDir):
         data_SimplexDate_lib = create_pkl_file(inputDir, name, "Value", True)
         try:
             data_SimplexDate_lib = data_SimplexDate_lib.rename(columns={"ID": "ID_data_date_number_text"})
-        except:
+        except Exception:
             pass
 
     name = "data_Complex"
@@ -680,7 +681,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_DateValues = data_Simplex_DateValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_DateValues = data_Simplex_DateValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # NUMBER records
@@ -705,7 +706,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_NumberValues = data_Simplex_NumberValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_NumberValues = data_Simplex_NumberValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # STRING records
@@ -727,7 +728,7 @@ def build_data_simplex_values_ALL_lib(inputDir, outputDir):
         data_Simplex_StringValues = data_Simplex_StringValues.drop("Locked_y", axis=1)
         # rename column Locked_x to Locked
         data_Simplex_StringValues = data_Simplex_StringValues.rename(columns={"Locked_x": "Locked"})
-    except:
+    except Exception:
         pass
 
     # combine all three date, number, text dataframes into one
@@ -824,7 +825,7 @@ def build_data_xref_simplex_complex_ALL_lib(inputDir, outputDir):
                 # rename columns _x
                 xref_simplex_complex = xref_simplex_complex.rename(columns={"Order_x": "Order"})
                 xref_simplex_complex = xref_simplex_complex.rename(columns={"ID_setup_simplex_x": "ID_setup_simplex"})
-            except:
+            except Exception:
                 pass
 
             xref_simplex_complex = xref_simplex_complex.rename(columns={"Name": "Simplex name (xref)"})
@@ -1664,7 +1665,7 @@ def get_required_value(object_type, object_name):
             # Could also be a top-level complex (HigherComplex)
             # Check if it appears as HigherComplex
             print(f"  '{object_name}' (ID {complex_id}) not found as LowerComplex in setup_xref_Complex-Complex.")
-            print("  It may be a top-level complex with no parent — REQUIRED is not applicable.")
+            print("  It may be a top-level complex with no parent, so REQUIRED does not apply.")
             return None, None
         raw_val = xref_rows.iloc[0].get("Required", False)
         if isinstance(raw_val, str):
@@ -2845,291 +2846,6 @@ def generate_cross_complex_query(
     return query, path
 
 
-def generate_source_only_query(
-    source_name,
-    source_filter_simplex=None,
-    source_filter_value=None,
-    source_filter_operator="LIKE",
-    where_simplex=None,
-    source_child=None,
-    source_extra_children=None,
-    source_document_simplex=None,
-):
-    """Generate a SQL query that extracts simplex attributes of a single complex type.
-
-    This is the \"no target\" variant — only Object 1 + Object 2, no Object 3/4.
-
-    Parameters
-    ----------
-    source_name : str
-        Name of the source complex type (e.g. 'Individual', 'Event').
-    source_filter_simplex : str, optional
-        Name of a simplex attribute to filter/display.
-    source_filter_value : str, optional
-        Value or pattern for the WHERE filter.
-    source_filter_operator : str, optional
-        SQL operator: 'LIKE', '=', '!=', 'NOT LIKE'. Default 'LIKE'.
-    where_simplex : str, optional
-        Simplex name to apply the WHERE filter on.
-    source_child : str, optional
-        Child complex to drill into for simplex extraction.
-    source_extra_children : set or None
-        Additional child complex names to COALESCE with the primary source child.
-
-    Returns
-    -------
-    (query_string, info_dict) or (None, error_message)
-    """
-    id_lookup = dict(zip(setup_Complex_lib["Name"], setup_Complex_lib["ID_setup_complex"].astype(int)))
-    name_lookup = dict(zip(setup_Complex_lib["ID_setup_complex"].astype(int), setup_Complex_lib["Name"]))
-
-    source_id = id_lookup.get(source_name)
-    if source_id is None:
-        return None, f"Unknown complex type: {source_name}"
-
-    source_child_id = id_lookup.get(source_child) if source_child else None
-    if source_child and source_child_id is None:
-        return None, f"Unknown source child complex: {source_child}"
-
-    effective_source = source_child or source_name
-    source_has_simplexes = len(get_cross_complex_simplex_names(effective_source)) > 0
-
-    src_sx_alias = "src_child" if source_child else "src"
-
-    # ---- Extra-children COALESCE pre-processing ----
-    _src_has_extras = bool(source_extra_children and source_child and source_has_simplexes)
-    src_extra_info = []
-    src_primary_simplex_id = None
-    src_primary_order = None
-    if _src_has_extras:
-        source_child_id_val = id_lookup.get(source_child)
-        if source_filter_simplex and source_child_id_val is not None:
-            simplex_row = setup_Simplex_lib[setup_Simplex_lib["Name"] == source_filter_simplex]
-            if not simplex_row.empty:
-                src_primary_simplex_id = int(simplex_row["ID_setup_simplex"].iloc[0])
-                xref_match = setup_xref_simplex_complex_lib[
-                    (setup_xref_simplex_complex_lib["ID_setup_simplex"] == src_primary_simplex_id)
-                    & (setup_xref_simplex_complex_lib["ID_setup_complex"] == source_child_id_val)
-                ]
-                if not xref_match.empty and "Order" in xref_match.columns:
-                    src_primary_order = int(xref_match["Order"].iloc[0])
-        for extra_child_name in sorted(source_extra_children):
-            ex_child_id = id_lookup.get(extra_child_name)
-            if ex_child_id is None:
-                continue
-            ex_path = find_cross_complex_path(source_name, extra_child_name)
-            if ex_path is None or len(ex_path) < 2:
-                continue
-            ex_simplex_id = None
-            if src_primary_order is not None:
-                ex_xref = setup_xref_simplex_complex_lib[
-                    (setup_xref_simplex_complex_lib["ID_setup_complex"] == ex_child_id)
-                    & (setup_xref_simplex_complex_lib["Order"] == src_primary_order)
-                ]
-                if not ex_xref.empty:
-                    ex_simplex_id = int(ex_xref["ID_setup_simplex"].iloc[0])
-            src_extra_info.append((extra_child_name, ex_child_id, ex_simplex_id, ex_path))
-
-    if _src_has_extras and src_primary_order is None:
-        _src_has_extras = False
-        src_extra_info = []
-
-    # ---- Value expression ----
-    src_primary_val = "COALESCE(src_vt.Value, src_vn.Value, DATE(src_vd.Value))"
-    if _src_has_extras and src_extra_info:
-        parts = [src_primary_val]
-        for ei, _ in enumerate(src_extra_info):
-            parts.append(f"COALESCE(src_ex{ei}_vt.Value, src_ex{ei}_vn.Value, DATE(src_ex{ei}_vd.Value))")
-        src_value_expr = "COALESCE({})".format(", ".join(parts))
-    else:
-        src_value_expr = src_primary_val
-
-    # ---- SELECT ----
-    _src_label = source_child or source_name
-    select_parts = ["    src_dc.ID_data_complex     AS Source_ID"]
-    if source_has_simplexes:
-        if source_filter_simplex:
-            _src_alias = f"{_src_label} > {source_filter_simplex}"
-            select_parts.append(f"    {src_value_expr} AS [{_src_alias}]")
-        else:
-            select_parts.append(f"    src_ss.Name                AS [{_src_label} > Simplex]")
-            select_parts.append(f"    {src_value_expr} AS [{_src_label} > Value]")
-
-    # ---- FROM + JOINs ----
-    from_parts = ["    data_Complex src_dc"]
-
-    # Child navigation
-    src_child_jt = "LEFT JOIN" if _src_has_extras else "CROSS JOIN"
-    if source_child:
-        child_path = find_cross_complex_path(source_name, source_child)
-        if child_path and len(child_path) > 1:
-            src_prev = "src"
-            for ci in range(1, len(child_path)):
-                cp_id, cp_dir = child_path[ci]
-                xalias = f"src_ch_xref{ci}"
-                dcalias = f"src_ch{ci}_dc"
-                from_parts.append(
-                    f"    {src_child_jt} data_xref_Complex_Complex {xalias}\n"
-                    f"        ON {xalias}.ID_data_complex_higher = {src_prev}_dc.ID_data_complex\n"
-                    f"    {src_child_jt} data_Complex {dcalias}\n"
-                    f"        ON {dcalias}.ID_data_complex = {xalias}.ID_data_complex_lower\n"
-                    f"        AND {dcalias}.ID_setup_complex = {cp_id}"
-                )
-                src_prev = f"src_ch{ci}"
-            src_sx_alias = src_prev
-
-    # Extra child LEFT JOIN chains
-    for ei, (ex_name, ex_child_id, ex_simplex_id, ex_path) in enumerate(src_extra_info):
-        ex_prefix = f"src_ex{ei}"
-        ex_prev = "src"
-        for ci in range(1, len(ex_path)):
-            cp_id, cp_dir = ex_path[ci]
-            xalias = f"{ex_prefix}_xref{ci}"
-            dcalias = f"{ex_prefix}_ch{ci}_dc"
-            from_parts.append(
-                f"    LEFT JOIN data_xref_Complex_Complex {xalias}\n"
-                f"        ON {xalias}.ID_data_complex_higher = {ex_prev}_dc.ID_data_complex\n"
-                f"    LEFT JOIN data_Complex {dcalias}\n"
-                f"        ON {dcalias}.ID_data_complex = {xalias}.ID_data_complex_lower\n"
-                f"        AND {dcalias}.ID_setup_complex = {cp_id}"
-            )
-            ex_prev = f"{ex_prefix}_ch{ci}"
-        ex_sx_filter = ""
-        if ex_simplex_id is not None:
-            ex_sx_filter = f"\n        AND {ex_prefix}_ds.ID_setup_simplex = {ex_simplex_id}"
-        from_parts.append(
-            f"    LEFT JOIN [data_xref_Simplex_Complex] {ex_prefix}_sxc\n"
-            f"        ON {ex_prefix}_sxc.ID_data_complex = {ex_prev}_dc.ID_data_complex\n"
-            f"    LEFT JOIN data_Simplex {ex_prefix}_ds\n"
-            f"        ON {ex_prefix}_ds.ID_data_simplex = {ex_prefix}_sxc.ID_data_simplex{ex_sx_filter}\n"
-            f"    LEFT JOIN setup_Simplex {ex_prefix}_ss\n"
-            f"        ON {ex_prefix}_ss.ID_setup_simplex = {ex_prefix}_ds.ID_setup_simplex\n"
-            f"    LEFT JOIN data_SimplexText   {ex_prefix}_vt ON {ex_prefix}_vt.ID_data_date_number_text = {ex_prefix}_ds.ID_data_date_number_text AND {ex_prefix}_ss.ValueType = 1\n"
-            f"    LEFT JOIN data_SimplexNumber {ex_prefix}_vn ON {ex_prefix}_vn.ID_data_date_number_text = {ex_prefix}_ds.ID_data_date_number_text AND {ex_prefix}_ss.ValueType = 2\n"
-            f"    LEFT JOIN data_SimplexDate   {ex_prefix}_vd ON {ex_prefix}_vd.ID_data_date_number_text = {ex_prefix}_ds.ID_data_date_number_text AND {ex_prefix}_ss.ValueType = 3"
-        )
-
-    # Source simplex extraction
-    if source_has_simplexes:
-        src_sx_jt = "LEFT JOIN" if _src_has_extras else "JOIN"
-        src_ds_filter = ""
-        if _src_has_extras and src_primary_simplex_id is not None:
-            src_ds_filter = f"\n        AND src_ds.ID_setup_simplex = {src_primary_simplex_id}"
-        from_parts.append(
-            f"    {src_sx_jt} [data_xref_Simplex_Complex] src_sxc\n"
-            f"        ON src_sxc.ID_data_complex = {src_sx_alias}_dc.ID_data_complex\n"
-            f"    {src_sx_jt} data_Simplex src_ds\n"
-            f"        ON src_ds.ID_data_simplex = src_sxc.ID_data_simplex{src_ds_filter}\n"
-            f"    {src_sx_jt} setup_Simplex src_ss\n"
-            "        ON src_ss.ID_setup_simplex = src_ds.ID_setup_simplex\n"
-            "    LEFT JOIN data_SimplexText   src_vt ON src_vt.ID_data_date_number_text = src_ds.ID_data_date_number_text AND src_ss.ValueType = 1\n"
-            "    LEFT JOIN data_SimplexNumber src_vn ON src_vn.ID_data_date_number_text = src_ds.ID_data_date_number_text AND src_ss.ValueType = 2\n"
-            "    LEFT JOIN data_SimplexDate   src_vd ON src_vd.ID_data_date_number_text = src_ds.ID_data_date_number_text AND src_ss.ValueType = 3"
-        )
-
-    # ---- Document simplex JOINs ----
-    # Uses data_xref_Simplex_Simplex_Document (not data_xref_Simplex_Document which is empty in most DBs)
-    if source_document_simplex:
-        _src_doc_sx_row = setup_Simplex_lib[setup_Simplex_lib["Name"] == source_document_simplex]
-        if not _src_doc_sx_row.empty:
-            _src_doc_sx_id = int(_src_doc_sx_row["ID_setup_simplex"].iloc[0])
-            _src_doc_xref_filter = ""
-            if setup_xref_Simplex_Document_lib is not None:
-                _sxsd_col = (
-                    "ID_setup_simplex" if "ID_setup_simplex" in setup_xref_Simplex_Document_lib.columns else "Simplex"
-                )
-                _xref_row = setup_xref_Simplex_Document_lib[
-                    setup_xref_Simplex_Document_lib[_sxsd_col] == _src_doc_sx_id
-                ]
-                if not _xref_row.empty:
-                    _id_col = (
-                        "ID_setup_xref_simplex_document"
-                        if "ID_setup_xref_simplex_document" in _xref_row.columns
-                        else "ID"
-                    )
-                    _xref_id = int(_xref_row[_id_col].iloc[0])
-                    _src_doc_xref_filter = f"\n        AND src_doc_ssd.ID_setup_xref_simplex_document = {_xref_id}"
-            from_parts.append(
-                "    LEFT JOIN data_xref_Complex_Document src_doc_xcd\n"
-                "        ON src_doc_xcd.ID_data_complex = src_dc.ID_data_complex\n"
-                "    LEFT JOIN data_xref_Simplex_Simplex_Document src_doc_ssd\n"
-                f"        ON src_doc_ssd.ID_data_document = src_doc_xcd.ID_data_document{_src_doc_xref_filter}\n"
-                "    LEFT JOIN data_Simplex src_doc_ds\n"
-                "        ON src_doc_ds.ID_data_simplex = src_doc_ssd.ID_data_simplex\n"
-                "    LEFT JOIN setup_Simplex src_doc_ss\n"
-                "        ON src_doc_ss.ID_setup_simplex = src_doc_ds.ID_setup_simplex\n"
-                "    LEFT JOIN data_SimplexText   src_doc_vt ON src_doc_vt.ID_data_date_number_text = src_doc_ds.ID_data_date_number_text AND src_doc_ss.ValueType = 1\n"
-                "    LEFT JOIN data_SimplexNumber src_doc_vn ON src_doc_vn.ID_data_date_number_text = src_doc_ds.ID_data_date_number_text AND src_doc_ss.ValueType = 2\n"
-                "    LEFT JOIN data_SimplexDate   src_doc_vd ON src_doc_vd.ID_data_date_number_text = src_doc_ds.ID_data_date_number_text AND src_doc_ss.ValueType = 3"
-            )
-            _src_doc_val = "COALESCE(src_doc_vt.Value, src_doc_vn.Value, DATE(src_doc_vd.Value))"
-            select_parts.append(f"    {_src_doc_val} AS [Doc > {source_document_simplex}]")
-
-    # ---- WHERE ----
-    where_parts = [f"    src_dc.ID_setup_complex = {source_id}"]
-    if source_filter_simplex and source_has_simplexes and not _src_has_extras:
-        where_parts.append(f"    AND src_ss.Name = '{source_filter_simplex}'")
-    _filter_simplex = where_simplex or source_filter_simplex
-    if source_filter_value and _filter_simplex and source_has_simplexes:
-        _op = source_filter_operator.upper() if source_filter_operator else "LIKE"
-        if _op in ("LIKE", "NOT LIKE"):
-            where_parts.append(f"    AND LOWER({src_value_expr}) {_op} LOWER('{source_filter_value}')")
-        else:
-            where_parts.append(f"    AND {src_value_expr} {_op} '{source_filter_value}'")
-        if where_simplex and where_simplex != source_filter_simplex and not _src_has_extras:
-            where_parts.append(f"    AND src_ss.Name = '{where_simplex}'")
-    if _src_has_extras and src_extra_info:
-        coalesce_check_parts = ["src_ds.ID_data_simplex"]
-        for ei in range(len(src_extra_info)):
-            coalesce_check_parts.append(f"src_ex{ei}_ds.ID_data_simplex")
-        where_parts.append("    AND COALESCE({}) IS NOT NULL".format(", ".join(coalesce_check_parts)))
-
-    # ---- Comment header ----
-    src_desc = f"{source_name} -> {source_child}" if source_child else source_name
-    comment = f"-- Auto-generated source-only query\n-- Source: {src_desc} (setup_complex={source_id})\n"
-    if source_child:
-        comment += f"-- Source child: {source_child} (setup_complex={source_child_id})\n"
-    if _src_has_extras:
-        comment += "-- Source COALESCE children: {}\n".format(", ".join(n for n, _, _, _ in src_extra_info))
-        if src_primary_order is not None:
-            comment += f"--   Matched by simplex Order={src_primary_order}\n"
-    if _filter_simplex and source_filter_value:
-        comment += "-- WHERE: {} {} '{}'\n".format(
-            _filter_simplex, source_filter_operator or "LIKE", source_filter_value
-        )
-    elif source_filter_simplex:
-        comment += f"-- Filter simplex: {source_filter_simplex}\n"
-    if not source_has_simplexes:
-        children = get_children_with_simplexes(effective_source)
-        comment += f"-- Note: {effective_source} has no simplex attributes; source IDs only\n"
-        if children:
-            comment += "--   Try drilling into: {}\n".format(", ".join(children))
-
-    # ---- ORDER BY ----
-    if source_has_simplexes:
-        order_by = "ORDER BY src_dc.ID_data_complex, src_ss.Name"
-    else:
-        order_by = "ORDER BY src_dc.ID_data_complex"
-
-    query = "{comment}\nSELECT\n{select_}\nFROM\n{from_}\nWHERE\n{where}\n{order_by}\n".format(
-        comment=comment,
-        select_=",\n".join(select_parts),
-        from_="\n".join(from_parts),
-        where="\n".join(where_parts),
-        order_by=order_by,
-    )
-
-    warnings = []
-    if not source_has_simplexes:
-        children = get_children_with_simplexes(effective_source)
-        msg = f"'{effective_source}' has no simplex attributes."
-        if children:
-            msg += "\nTry: {}".format(", ".join(children))
-        warnings.append(msg)
-
-    return query, {"warnings": warnings}
-
-
 def generate_multi_target_query(
     source_name,
     source_simplex=None,
@@ -3575,42 +3291,6 @@ def get_setup_complex_setup_ID(complex_name):
 # return: grammar_path to generated csv or None if data is missing
 
 
-def get_data_simplex_frequencies(inputDir, outputDir, simplex_name):
-    if any(df is None or df.empty for df in [setup_Simplex_lib, data_Simplex_lib, data_xref_simplex_complex_lib]):
-        return None
-
-    if simplex_name == "":  # ALL simplex
-        list_simplex_name = setup_Simplex_lib["Name"].dropna().tolist()
-        output_file_type = "all_simplex_freq"
-    # simplex_name must be a list
-    elif isinstance(simplex_name, str):
-        list_simplex_name = [simplex_name]
-        output_file_type = simplex_name + "_simplex_freq"
-
-    # Aiden, this function is under SETUP group but the next line uses data:
-    merged_data = pd.merge(data_xref_simplex_complex_lib, data_Simplex_lib, how="left", on="ID_data_simplex")
-
-    all_rows = []
-    for name in list_simplex_name:
-        simplex_info = get_setup_simplex_ID([name])
-        simplex_ID = simplex_info.iloc[0, 0]
-
-        filtered_data = merged_data[merged_data["ID_setup_simplex"] == simplex_ID]
-        all_rows.append([name, len(filtered_data)])
-
-    count = pd.DataFrame(all_rows, columns=["Simplex setup name", "Frequency of data occurrences"])
-
-    extension = ".csv"  # change to '.xlsx' if necessary
-
-    output_file_name = IO_files_util.generate_output_file_name("", inputDir, outputDir, extension, output_file_type)
-    if extension == ".csv":
-        count.to_csv(output_file_name, encoding="utf-8", index=False)
-    else:
-        count.to_excel(output_file_name, encoding="utf-8", index=False)
-
-    return output_file_name
-
-
 def get_data_simplex_values_listing(inputDir, outputDir, simplex_name):
     """List all actual data values for a given simplex name (e.g., 'City name')
     with their frequencies.  Returns the path to the output CSV, or None."""
@@ -3681,7 +3361,7 @@ def _load_table_from_dir(db_dir, table_name):
         elif os.path.isfile(xlsx_path):
             return pd.read_excel(xlsx_path)
         elif os.path.isfile(csv_path):
-            return pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+            return csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not load {table_name} from {db_dir}: {e}")
     return pd.DataFrame()
@@ -3951,7 +3631,7 @@ def build_crosstab(side_by_side_csv, outputDir, original_col, aggregate_cols):
     list of str
         Paths to output CSV files.
     """
-    df = pd.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
     if original_col not in df.columns:
         print(f"  Crosstab: column '{original_col}' not found")
         return []
@@ -4061,7 +3741,7 @@ def build_coverage_heatmap(side_by_side_csv, outputDir, simplex_cols):
     import matplotlib.pyplot as plt
     import seaborn as sns
 
-    df = pd.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(side_by_side_csv, encoding="utf-8", on_bad_lines="skip")
     cols_present = [c for c in simplex_cols if c in df.columns]
     if not cols_present:
         print("  Coverage heatmap: none of the simplex columns found")
@@ -4129,8 +3809,6 @@ def lemmatize_simplex_values(inputDir, outputDir, simplex_name="", language="en"
     str or None
         Path to the review CSV, or None if nothing to lemmatize.
     """
-    import stanza
-
     global data_simplex_values_ALL_lib
     if data_simplex_values_ALL_lib is None or data_simplex_values_ALL_lib.empty:
         print("  WARNING: data_simplex_values_ALL_lib not available for lemmatization.")
@@ -4150,11 +3828,8 @@ def lemmatize_simplex_values(inputDir, outputDir, simplex_name="", language="en"
     if text_data.empty:
         return None
 
-    # Initialize Stanza pipeline with lemma + POS processors
-    try:
-        stanza.download(language, processors="tokenize,pos,lemma", verbose=False)
-    except Exception:
-        pass
+    # Stanza pipeline with lemma + POS processors; it downloads only the models that are missing (it used to
+    # call stanza.download first on every run, which needs the internet and hid its failure)
     nlp = IO_internet_util.stanza_pipeline(lang=language, processors="tokenize,mwt,pos,lemma", verbose=False)
 
     results = []
@@ -4237,7 +3912,7 @@ def apply_lemmatization_corrections(review_csv_path, inputDir):
         print(f"  ERROR: Review CSV not found: {review_csv_path}")
         return -1
 
-    review_df = pd.read_csv(review_csv_path, encoding="utf-8")
+    review_df = csv_words_util.read_csv(review_csv_path, encoding="utf-8")
 
     required = {"Original value", "Lemmatized form", "Accept?"}
     if not required.issubset(set(review_df.columns)):
@@ -4284,7 +3959,7 @@ def apply_lemmatization_corrections(review_csv_path, inputDir):
             print(f"    Lemma added: '{old_val}' -> '{new_val}' ({n_matches} occurrence(s))")
 
     if total_changed == 0:
-        print("  No matching values found in data_SimplexText — nothing changed.")
+        print("  No matching values found in data_SimplexText; nothing changed.")
         return 0
 
     import shutil
@@ -4518,7 +4193,7 @@ def apply_spell_check_corrections(review_csv_path, inputDir):
         print(f"  ERROR: Review CSV not found: {review_csv_path}")
         return -1
 
-    review_df = pd.read_csv(review_csv_path, encoding="utf-8")
+    review_df = csv_words_util.read_csv(review_csv_path, encoding="utf-8")
 
     # Validate required columns
     required = {"Value", "Suggested correction", "Accept?"}
@@ -4569,7 +4244,7 @@ def apply_spell_check_corrections(review_csv_path, inputDir):
             print(f"    Corrected: '{old_val}' -> '{new_val}' ({n_matches} occurrence(s))")
 
     if total_changed == 0:
-        print("  No matching values found in data_SimplexText — nothing changed.")
+        print("  No matching values found in data_SimplexText; nothing changed.")
         return 0
 
     # Write back to xlsx and pkl (write to temp first for safety)
@@ -4633,7 +4308,7 @@ def apply_aggregate_corrections(edited_csv_path, inputDir, original_csv_path=Non
     if hasattr(inputDir, "get"):
         inputDir = inputDir.get()
 
-    edited_df = pd.read_csv(edited_csv_path, encoding="utf-8")
+    edited_df = csv_words_util.read_csv(edited_csv_path, encoding="utf-8")
     if "ID_data_complex" not in edited_df.columns:
         print("  ERROR: edited CSV missing ID_data_complex column")
         return -1
@@ -4645,7 +4320,7 @@ def apply_aggregate_corrections(edited_csv_path, inputDir, original_csv_path=Non
         return -1
 
     if original_csv_path and os.path.isfile(original_csv_path):
-        orig_df = pd.read_csv(original_csv_path, encoding="utf-8")
+        orig_df = csv_words_util.read_csv(original_csv_path, encoding="utf-8")
     else:
         orig_df = None
 
@@ -5092,32 +4767,6 @@ def get_simplex_values_by_name(simplex_name):
 # returns a dataframe with the first element as the higher & lower ID
 
 
-def get_data_complex_ID(complex_name):
-    # get data xref IDs
-    # search_complex_setup_xref_ID df with
-    #   the first element has the xref setup value and the second element as the ID for the complex name
-    #   e.g., in the lynching DB actor has left values ID 35 and right values 30, 35, 36, 45, 48, 49
-    search_complex_setup_xref_ID = setup_xref_Complex_Complex_lib.loc[
-        (setup_xref_Complex_Complex_lib["Name"] == complex_name), ["ID_setup_xref_complex_complex", "LowerComplex"]
-    ]
-
-    complex_data_xref_ID_df = search_complex_setup_xref_ID.merge(
-        data_xref_Complex_Complex_lib,
-        left_on="ID_setup_xref_complex_complex",
-        right_on="ID_setup_xref_complex_complex",
-        how="left",
-    )
-
-    # print('\n\nNumber of xref records for complex ' + complex_name + ': ' + str(len(complex_data_xref_ID_df)))
-
-    # the first element is all the xref setup values (e.g., 30, 35, 36, 45, 48, 49)
-    # the second element is the xref ID of the searched complex (e.g., 35, always the same value)
-    # the third element is all the ID of the data_xref_complex-complex
-    # the successive elements have all the higher and lower data complex IDs
-
-    return complex_data_xref_ID_df
-
-
 # given a complex data ID value, returns its setup ID and name
 def get_setup_complex_ID_Name_from_data_complex_ID(data_complex_ID):
     try:
@@ -5125,7 +4774,7 @@ def get_setup_complex_ID_Name_from_data_complex_ID(data_complex_ID):
             data_Complex_lib["ID_data_complex"] == data_complex_ID, "ID_setup_complex"
         ]
         setup_complex_ID = setup_complex_ID.iloc[0]
-    except:
+    except Exception:
         setup_complex_ID = -1
         mb.showwarning(
             title="Warning",
@@ -5148,7 +4797,7 @@ def get_setup_simplex_ID_Name_from_simplex_value_ID(data_simplex_ID):
             data_Simplex_lib["ID_data_simplex"] == data_simplex_ID, "ID_setup_simplex"
         ]
         setup_simplex_ID = setup_simplex_ID.iloc[0]
-    except:
+    except Exception:
         setup_simplex_ID = -1
         mb.showwarning(
             title="Warning",

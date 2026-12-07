@@ -18,20 +18,21 @@ import tkinter as tk
 import tkinter.messagebox as mb
 
 import config_util
-import file_spell_checker_util
 import GUI_IO_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import Stanza_util
-import statistics_txt_util
-import style_analysis_abstract_concreteness_analysis_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import style_analysis_abstract_concreteness_analysis_util
+    import file_spell_checker_util
+    import statistics_txt_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -992,7 +993,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
     # this will display the correct hover-over info after the python call, in case options were changed

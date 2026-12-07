@@ -32,15 +32,34 @@ import warnings
 import pandas as pd
 
 import constants_util
+import csv_words_util
 import GUI_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import reminders_util
+import spacy_model_util
 
 warnings.simplefilter(action="ignore", category=FutureWarning)
+
+
+def model_download_error(language, model_name, error):
+    """The warning when a spaCy language model cannot be downloaded: the language by name (it arrives as a list,
+    which printed as ['English']), the model, and the reason (#1440)."""
+    if isinstance(language, (list, tuple)):
+        language = ", ".join(str(x) for x in language)
+    return (
+        "spaCy could not download the language model "
+        + model_name
+        + " for "
+        + str(language)
+        + ".\n\n"
+        + str(error)
+        + "\n\nCheck your internet connection, and that spaCy has a model for this language."
+    )
 
 
 # list available languages of spaCy
@@ -187,32 +206,25 @@ def spaCy_annotate(
 
     # set up spaCy pipeline
     # load selected spaCy language model (download only if not already installed)
-    model_default = "_core_web_sm"
-    model_name = lang + model_default
+    # the small model, or the transformer one when the setup says "spaCy (transformer)" (spacy_model_util)
+    transformer = spacy_model_util.setup_wants_transformer()
+    model_name = spacy_model_util.model_name(lang, transformer)
+    if not spacy_model_util.installed(model_name):
+        IO_user_interface_util.timed_alert(
+            GUI_util.window,
+            6000,
+            "spaCy model download",
+            'Downloading the spaCy language model "'
+            + model_name
+            + '" for the first time.\n\nThis is a one-time download. Please be patient.',
+            False,
+        )
     try:
-        nlp = spacy.load(model_name)
-    except OSError:
-        # model not installed yet — download once
-        try:
-            IO_user_interface_util.timed_alert(
-                GUI_util.window,
-                6000,
-                "spaCy model download",
-                'Downloading the spaCy language model "'
-                + model_name
-                + '" for the first time.\n\nThis is a one-time download. Please be patient.',
-                False,
-            )
-            subprocess.check_call([sys.executable, "-m", "spacy", "download", model_name])
-            nlp = spacy.load(model_name)
-        except Exception:
-            mb.showinfo(
-                "Warning",
-                "spaCy encountered an error trying to download the language pack "
-                + str(language)
-                + "\n\nCheck if this language is available in spaCy.",
-            )
-            return filesToOpen
+        # a fresh pipeline: the sentiment option below adds a component to it
+        nlp = spacy_model_util.load(lang, transformer, notify=lambda t, m: mb.showinfo(t, m), fresh=True)
+    except OSError as e:
+        mb.showwarning("spaCy model download", model_download_error(language, model_name, e))
+        return filesToOpen
     try:
         if "sentiment" in annotator_params:
             # importing it registers the "spacytextblob" factory; without it add_pipe failed with E002 (#1720)
@@ -325,7 +337,7 @@ def spaCy_annotate(
     for j in range(len(filesToVisualize)):
         # 02/27/2021; eliminate the value error when there's no information from certain annotators
         if filesToVisualize[j][-4:] == ".csv":
-            file_df = pd.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
+            file_df = csv_words_util.read_csv(filesToVisualize[j], encoding="utf-8", on_bad_lines="skip")
             if not file_df.empty:
                 # inputFilename is the original file
                 # outputFilename is the csv file containing the fields to be visualized
@@ -351,53 +363,15 @@ def spaCy_annotate(
 
 
 def get_mwe(out_df):
-    # enter Record and Sentence IDs
-    i = 0
-    sidx = 1
-    max_idx = len(out_df) - 1
-    for row in out_df.iterrows():
-        # if i != 0 and row[1]['is_sent_start'] == True:
-        #     sidx+=1
-        # # out_df.at[i, 'Record ID'] = int(row[1]['id'])
-        # out_df.at[i, 'Sentence ID'] = int(sidx)
-
-        # process IOB tags for Multi-Word Expression column
-        mwe = out_df.at[i, "Multi-Word Expression"]
-        if mwe == "B":
-            tmp = mwe
-            tmp_idx = i
-            # find the last index of this MWE
-            while tmp != "O" and tmp_idx < max_idx:
-                tmp = out_df.at[tmp_idx, "Multi-Word Expression"]
-                tmp_idx += 1
-            # if the tag of the next token is B or if it's a single tag with one B, MWE is itself
-            if i == max_idx and out_df.at[i, "Multi-Word Expression"] == "B":
-                out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                # out_df.at[i, 'Multi-Word Expression'] = out_df.at[i, 'Word']
-            elif tmp_idx == i + 2 or (i <= max_idx and out_df.at[i + 1, "Multi-Word Expression"] == "B"):
-                out_df.at[i, "Multi-Word Expression"] = out_df.at[i, "Form"]
-                # out_df.at[i, 'Multi-Word Expression'] = out_df.at[i, 'Word']
-            else:
-                # iterate reversely from the last tag to the first tag, and update the MWE
-                for j in reversed(range(i, tmp_idx - 1)):
-                    if j == tmp_idx - 2:
-                        out_df.at[j, "Multi-Word Expression"] = out_df.at[j - 1, "Form"] + " " + out_df.at[j, "Form"]
-                        # out_df.at[j, 'Multi-Word Expression'] = out_df.at[j - 1, 'Word'] + ' ' + out_df.at[j, 'Word']
-                    elif out_df.at[j, "Multi-Word Expression"] == "B":
-                        out_df.at[j, "Multi-Word Expression"] = out_df.at[j + 1, "Multi-Word Expression"]
-                        # when finally reach the first tag (B), update existing MWE with complete MWE
-                        for k in reversed(range(i, tmp_idx - 1)):
-                            if k == i:
-                                out_df.at[k, "Multi-Word Expression"] = out_df.at[j, "Multi-Word Expression"]
-                            else:
-                                out_df.at[k, "Multi-Word Expression"] = "O"
-                    elif out_df.at[j, "Multi-Word Expression"] == "I":
-                        out_df.at[j, "Multi-Word Expression"] = (
-                            out_df.at[j - 1, "Form"] + " " + out_df.at[j + 1, "Multi-Word Expression"]
-                        )
-                        # out_df.at[j, 'Multi-Word Expression'] = out_df.at[j - 1, 'Word'] + ' ' + out_df.at[
-                        #     j + 1, 'Multi-Word Expression']
-        i += 1
+    # The Multi-Word Expression column arrives holding spaCy's IOB tags (token.ent_iob_); it leaves with each
+    # entity's full text on its first token and "O" on the other tokens (ner_spans_util; "" stays "" where spaCy
+    # gave no IOB tag)
+    iobs = list(out_df["Multi-Word Expression"])
+    tags = ner_spans_util.iob_tags(iobs, list(out_df["NER"]))
+    spans = ner_spans_util.entity_spans(list(out_df["Form"]), tags, blank="O")
+    out_df["Multi-Word Expression"] = [
+        "" if (span == "O" and not (isinstance(iob, str) and iob)) else span for span, iob in zip(spans, iobs)
+    ]
     # drop 'is_sent_start' column
     out_df = out_df.drop(columns=["is_sent_start"])
     return out_df
@@ -480,11 +454,11 @@ def convertSpacyDoctoDf(spacy_doc, inputFilename, inputDir, tail, docID, annotat
             for j, token in enumerate(sent):
                 rows.append(
                     {
-                        "ID": int(j),
+                        "ID": int(j) + 1,
                         "Form": token.text,
                         "Lemma": token.lemma_,
                         "POS": token.pos_,
-                        "Head": token.head.i,
+                        "Head": conll_head(token, sent),
                         "DepRel": token.dep_,
                         "is_sent_start": token.is_sent_start,
                         "NER": token.ent_type_,
@@ -517,6 +491,16 @@ def convertSpacyDoctoDf(spacy_doc, inputFilename, inputDir, tail, docID, annotat
         return out_df
 
     return pd.DataFrame()
+
+
+# CoNLL HEAD for a spaCy token: the 1-based ID of its head within the sentence, 0 for the root.
+# spaCy's token.head.i counts tokens from the start of the DOCUMENT, and spaCy points the root at itself,
+#   so the raw value cannot be matched against the sentence-level IDs that the CoNLL search and the other
+#   parsers (CoreNLP, Stanza) use.
+def conll_head(token, sent):
+    if token.head.i == token.i:
+        return 0
+    return token.head.i - sent.start + 1
 
 
 # extract and returns SVO from spaCy doc

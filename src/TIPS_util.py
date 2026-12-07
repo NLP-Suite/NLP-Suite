@@ -1,7 +1,6 @@
 # Written by Jack Hester and Roberto Franzosi
 
 import os
-import subprocess
 from subprocess import call
 import sys
 import tkinter.messagebox as mb
@@ -18,7 +17,7 @@ def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
     try:
         if len(lookup[selected_TIPS]) == 0:
             pass
-    except:
+    except Exception:
         mb.showinfo(
             title="TIPS keyError",
             message="There was an error in the TIPS dictionary lookup for \n\n"
@@ -40,7 +39,7 @@ def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
         else:
             TIPSFile_Exists = True
             if sys.platform in ["win32", "cygwin", "win64"]:
-                subprocess.Popen([GUI_IO_util.TIPSPath + os.sep + lookup[selected_TIPS]], shell=True)
+                os.startfile(GUI_IO_util.TIPSPath + os.sep + lookup[selected_TIPS])  # type: ignore[attr-defined]  # Windows only
             else:
                 call(["open", GUI_IO_util.TIPSPath + os.sep + lookup[selected_TIPS]])
         return TIPSFile_Exists
@@ -105,7 +104,7 @@ def open_TIPS(selected_TIPS):
     else:
         TIPSFile_Exists = True
         if sys.platform in ["win32", "cygwin", "win64"]:
-            subprocess.Popen([GUI_IO_util.TIPSPath + os.sep + selected_TIPS], shell=True)
+            os.startfile(GUI_IO_util.TIPSPath + os.sep + selected_TIPS)  # type: ignore[attr-defined]  # Windows only
         else:
             call(["open", GUI_IO_util.TIPSPath + os.sep + selected_TIPS])
     return TIPSFile_Exists

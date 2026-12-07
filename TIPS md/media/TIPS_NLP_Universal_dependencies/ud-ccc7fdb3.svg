@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="3b1fa16676a94bd680abc98dbfa40605-0" class="displacy" width="898" height="259.5" direction="ltr" style="max-width: none; height: 259.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">Της</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">PRON.Fem.Gen</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="154">τον</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="154">PRON.Masc.Acc</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="278">έδωσε</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="278">gave</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="402">της</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="402">ART.Fem.Gen</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="526">Καίτης</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="526">Keti.Gen</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="650">τον</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="650">ART.Masc.Acc</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="211.5">
+    <tspan class="displacy-word" fill="currentColor" x="774">αναπτήρα</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="774">lighter.Acc</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-0" stroke-width="1.5px" d="M40,187.5 40,146.16666666666666 275.5,146.16666666666666 275.5,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">expl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M40,189.5 L36,181.5 44,181.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-1" stroke-width="1.5px" d="M288,187.5 288,146.16666666666666 523.5,146.16666666666666 523.5,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">iobj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M523.5,189.5 L527.5,181.5 519.5,181.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-2" stroke-width="1.5px" d="M412,187.5 412,166.83333333333334 521.0,166.83333333333334 521.0,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-2" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">det</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M412,189.5 L408,181.5 416,181.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-3" stroke-width="1.5px" d="M164,187.5 164,166.83333333333334 273.0,166.83333333333334 273.0,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-3" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">expl</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M164,189.5 L160,181.5 168,181.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-4" stroke-width="1.5px" d="M288,187.5 288,125.5 774.0,125.5 774.0,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-4" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">obj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M774.0,189.5 L778.0,181.5 770.0,181.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-3b1fa16676a94bd680abc98dbfa40605-0-5" stroke-width="1.5px" d="M660,187.5 660,166.83333333333334 769.0,166.83333333333334 769.0,187.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-3b1fa16676a94bd680abc98dbfa40605-0-5" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">det</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M660,189.5 L656,181.5 664,181.5" fill="currentColor"/>
+</g>
+</svg>

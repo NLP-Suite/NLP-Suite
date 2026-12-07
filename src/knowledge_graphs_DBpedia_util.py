@@ -197,7 +197,7 @@ def DBpedia_annotate(
                             outfile.write(infile.read())
                     try:
                         os.remove(htmlDoc)
-                    except:
+                    except Exception:
                         continue
                 if os.path.exists(splitFilesDir):
                     shutil.rmtree(splitFilesDir)
@@ -328,7 +328,7 @@ def _sparql_fallback(uri, annotationTypes, session):
             bindings = r.json().get("results", {}).get("bindings", [])
             if bindings:
                 return bindings[0].get("t", {}).get("value", "")
-    except:
+    except Exception:
         pass
     return None
 

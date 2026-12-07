@@ -4,6 +4,7 @@ from sys import platform
 
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 import csv
+import importlib.util
 import subprocess
 import tkinter as tk
 import tkinter.messagebox as mb
@@ -67,7 +68,6 @@ import IO_internet_util
 import IO_user_interface_util
 import reminders_util
 import run_script_util
-import TIPS_util
 
 # import pip not used
 # def install(software_name):
@@ -93,6 +93,20 @@ def missing_modules_message(calling_script, missing_modules):
         "\n\nIf you do not work on the code, use the download from"
         " https://github.com/NLP-Suite/NLP-Suite/releases instead: it needs no Python installation."
     )
+
+
+def external_software_choices(downloaded=None):
+    """The software Setup external software offers to download or install.
+
+    Java is left out in the downloaded NLP Suite, which brings its own (the 'jre' folder) and uses it whatever
+    is installed on the machine.
+    """
+    choices = ["Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"]
+    if downloaded is None:
+        downloaded = downloaded_build()
+    if downloaded:
+        choices.remove("Java (JDK)")
+    return choices
 
 
 def downloaded_build(NLPPath=None, frozen=None):
@@ -128,40 +142,51 @@ def nltk_download_message(resource, frozen):
 
 
 # return false if missing modules
+# the name a module is installed under, where it differs from the name it is imported by
+_INSTALL_NAMES = {
+    "pdfminer": "pdfminer.six",  # the specific pdfminer the Suite needs
+    "docx": "python-docx",
+    "vlc": "python-vlc",
+    "spellchecker": "pyspellchecker",
+    "PIL": "pillow",
+}
+
+
+def _find_top_level(name):
+    """The import spec of a module's top-level package, or None. Finds it without importing it."""
+    top = name.split(".")[0]
+    if top in sys.modules:
+        return True
+    try:
+        return importlib.util.find_spec(top)
+    except (ImportError, ValueError):
+        return None
+
+
+def missing_python_modules(modules_to_try, _find=_find_top_level):
+    """The packages to install for the modules in modules_to_try that are not installed.
+
+    Looks the modules up without importing them: importing every package a GUI might use, only to check
+    it is there, cost seconds each time a GUI opened. A package that is
+    installed but broken now fails where it is first used, with its own error.
+    """
+    missing = []
+    for module in modules_to_try:
+        if _find(module) is None:
+            missing.append(next((v for k, v in _INSTALL_NAMES.items() if k in module), module))
+    return missing
+
+
 def install_all_Python_packages(window, calling_script, modules_to_try):
     # In a PyInstaller frozen build all packages are already bundled;
-    # skip the import check to avoid picking up stale system packages.
+    # skip the check to avoid picking up stale system packages.
     if getattr(sys, "frozen", False):
         return True
-    errorFound = False
-    missingModules = []
-    for module in modules_to_try:
-        # import module
-        try:
-            i = __import__(module, fromlist=[""])
-            # __import__(module)
-        except ImportError as e:
-            print(e)
-            # passing pdfminer.six to this function, would ALWAYS fail the import
-            # so we need to pass only pdfminer but then tell the user which pdfminer to install
-            if "pdfminer" in module:
-                module = "pdfminer.six"  # we need this specific version of pdfminer
-            if "docx" in module:
-                module = "python-docx"  # python-docx would always break the code; must pass docx
-            if "vlc" in module:
-                module = "python-vlc"
-            missingModules.append(module)
-            if "spellchecker" in missingModules:
-                # rename the module to the software_name to be installed
-                missingModules = ["pyspellchecker" if x == "spellchecker" else x for x in missingModules]
-            if "PIL" in missingModules:
-                # rename the module to the software_name to be installed
-                missingModules = ["pillow" if x == "PIL" else x for x in missingModules]
+    missingModules = missing_python_modules(modules_to_try)
     if missingModules:
-        errorFound = True
         window.withdraw()
         mb.showerror(title="Module import error", message=missing_modules_message(calling_script, missingModules))
-    return not errorFound
+    return not missingModules
 
 
 # modules_to_try has the following format: ['re','glob',...]
@@ -304,7 +329,7 @@ def check_java_installation(script):
             "utf-8"
         )  # This is what you see when you run "java -version" in your command line
         java_version = get_java_version(system_output)
-    except:
+    except Exception:
         error_code = 1
 
     url = "https://adoptium.net/temurin/releases/?version=17"
@@ -353,20 +378,6 @@ def check_java_installation(script):
             reminder_message=reminder_message,
         )
 
-    if system_output != "":
-        # checking for 64 bits windows machines
-        if platform == "win32" and "CoreNLP" in script:
-            for info in system_output.split(" "):
-                if "-Bit" in info:  # find the information about bit
-                    if info[:2] != "64":  # check if it's 64 bit
-                        message = "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nAfter checking the Java version installed in your machine, if 32-Bit you will need to uninstall it and download and install the Java 64-Bit version,\n\nTHE PROGRAM WILL EXIT.\n\nDo you want to open the TIPS file now?"
-                        answer = tk.messagebox.askyesno(
-                            "Java version Error",
-                            "You are not using JAVA 64-Bit version.\n\nThis will cause an error running Stanford CoreNLP: Could not create the Java Virtual Machine.\n\nPlease, configure your machine to use JAVA 64-Bit.\n\nPlease, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.\n\nDo you want to open the TIPS file now?",
-                        )
-                        if answer:
-                            TIPS_util.open_TIPS("TIPS_NLP_Stanford CoreNLP memory issues.pdf")
-                        Java_errorFound = True
     return Java_errorFound, error_code, system_output, java_version
 
 
@@ -409,13 +420,13 @@ def check_CoreNLPVersion(CoreNLPdir, calling_script="", silent=False):
     # connection froze the GUI indefinitely (docs/future-work.md 6.6)
     try:
         response = requests.get("https://api.github.com/repos/stanfordnlp/CoreNLP/releases/latest", timeout=5)
-    except:
+    except Exception:
         # no internet
         return
     try:
         # for bizarre reasons, the code sometimes breaks with keyerror on "name"
         github_version = response.json()["name"][1:]
-    except:
+    except Exception:
         return
     # get local stanford corenlp version
     onlyfiles = [f for f in os.listdir(CoreNLPdir) if os.path.isfile(os.path.join(CoreNLPdir, f))]
@@ -637,7 +648,9 @@ def check_inputExternalProgramFile(calling_script, software_dir, programName, re
             wrong_dir_msg
             + "\n\nThe "
             + programName.upper()
-            + " directory should contain, among other things, the subdirectories 'bin' and 'class'"
+            + " directory should contain, among other things, the subdirectories 'bin' and 'class'.\n\nMALLET 2.1"
+            " (a folder with 'bin' and 'lib' but no 'class') is not supported yet: it needs a full Java Development Kit,"
+            " which the NLP Suite does not include. Use MALLET 2.0.8 from " + MALLET_download
         )
         message = directory_content + unarchive_msg + select_directory_msg
 
@@ -727,14 +740,6 @@ def initialize_software_config_fields(existing_software_config: list) -> list:
     return existing_software_config
 
 
-def delete_software_config(existing_software_config, software):
-    for index, row in enumerate(existing_software_config):
-        if row[0] == software:
-            (existing_software_config[index])[1] = ""
-            break
-    return existing_software_config
-
-
 def get_existing_software_config(external_software_config_file=""):
     if external_software_config_file == "":
         external_software_config_file = "NLP_setup_external_software_config.csv"
@@ -743,62 +748,9 @@ def get_existing_software_config(external_software_config_file=""):
     try:
         csv_file = open(software_config, newline="")
         existing_software_config = list(csv.reader(csv_file, delimiter=","))
-    except:
+    except Exception:
         existing_software_config = list()
         existing_software_config = initialize_software_config_fields(existing_software_config)
-    return existing_software_config
-
-
-# gets a string of either missing or wrongly installed external software listed in config file:
-#   CoreNLP, Gephi, Google Earth Pro, MALLET, WordNet
-# warn user only if the specific software_name required to run a script is missing
-def get_missing_external_software_list(calling_script, external_software_config_file, software_name, silent=False):
-    if external_software_config_file == "":
-        external_software_config_file = get_existing_software_config(external_software_config_file)
-    index = 0
-    missing_index = 0
-    missing_software = ""
-    # external_software_config_file=external_software_config_file[1:]  # skip header line
-    for row in external_software_config_file[1:]:  # skip header line
-        software_name = row[0]
-        software_dir = row[1]
-        index = index + 1
-        ExternalProgramFile_result = check_inputExternalProgramFile(
-            calling_script, software_dir, software_name, True, silent
-        )
-        if (
-            external_software_config_file[index][1] == ""
-            or os.path.isdir(software_dir) == False
-            or ExternalProgramFile_result == False
-        ):
-            missing_index = missing_index + 1
-            # missing_software = missing_software + '  ' + str(missing_index) + '. ' + str(software_name).upper() + '\n\n'
-            if missing_software == "":
-                missing_software = str(software_name).upper() + "\n\n"
-            else:
-                missing_software = missing_software + str(software_name).upper() + "\n\n"
-                # missing_software = missing_software + ',  ' + str(software_name).upper() + '\n\n'
-        # if calling_script!='NLP_setup_external_software_main.py' and missing_software!='':
-        #     run_script_util.run_script("NLP_setup_external_software_main.py")
-
-    return missing_software
-
-
-def get_software_config(softwareDir, software_name, existing_software_config):
-    software_config = GUI_IO_util.configPath + os.sep + "NLP_setup_external_software_config.csv"
-    if not os.path.isfile(software_config):
-        csv_fields = get_existing_software_config(software_config)
-        with open(software_config, "w+", newline="") as csv_file:
-            writer = csv.writer(csv_file)
-            writer.writerows(csv_fields)
-
-    # read the existing values of csv
-    csv_fields = get_existing_software_config()
-    for i, row in enumerate(csv_fields):
-        if row[0] == software_name:
-            csv_fields[i][1] = softwareDir  # update path of csv_fields
-        else:
-            csv_fields[i][1] = row[1]  # copy current value
     return existing_software_config
 
 
@@ -1307,9 +1259,8 @@ def display_download_installation_messages(
             if "Java" in software_name:
                 # since Stanford CoreNLP, Gephi, and MALLET need Java, check for Java installation
                 Java_errorFound, error_code, system_output, java_version = check_java_installation(software_name)
-                # RF 8/30
-                # if not Java_errorFound:
-                if Java_errorFound:
+                # Java answered "java -version": it is installed (the test was inverted, "RF 8/30")
+                if not Java_errorFound:
                     software_dir = "Java version " + str(java_version) + " installed"
                     # @@@
                     mb.showwarning(

@@ -23,7 +23,7 @@ import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _SRC = os.path.join(os.path.dirname(_HERE), "src")
-_NOT_GUI = ("NLP_menu_main", "NLP_welcome_main", "NLP_setup_")  # not standard placeWidget GUIs
+_NOT_GUI = ("NLP_menu_main", "NLP_setup_")  # not standard placeWidget GUIs
 # GUIs that don't build headless even under real libs (Java/CoreNLP resource probes at import) -- same
 # spirit as gui_smoke's KNOWN_SKIP. Verify these by launching.
 _KNOWN_SKIP = {"file_checker_pre_processing_pipeline_main.py"}
@@ -68,7 +68,7 @@ def walk(widget, ox, oy):
     for ch in widget.winfo_children():
         try:
             cx, cy = ox + ch.winfo_x(), oy + ch.winfo_y()
-            rects.append((cx, cy, cx + ch.winfo_width(), cy + ch.winfo_height(), ch.winfo_class()))
+            rects.append((cx, cy, cx + ch.winfo_width(), cy + ch.winfo_height(), ch.winfo_class(), str(ch)))
             if ch.winfo_class() != 'TNotebook':
                 walk(ch, cx, cy)
         except Exception:
@@ -101,6 +101,9 @@ for i in range(len(S)):
         # this gate reported overlaps=0. The exemption now requires the same class AND near the same
         # width, which a real layered stack has and a collision does not.
         if abs(a[0] - b[0]) <= 6 and a[4] == b[4] and abs((a[2] - a[0]) - (b[2] - b[0])) <= 6:
+            continue
+        # a frame and the widgets inside it (the I/O box: its text and open buttons) are one widget, not a collision
+        if b[5].startswith(a[5] + ".") or a[5].startswith(b[5] + "."):
             continue
         if v_overlap(a, b) and min(a[2], b[2]) - max(a[0], b[0]) > 8:
             overlaps += 1

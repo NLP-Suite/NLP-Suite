@@ -6,6 +6,8 @@
   so every algorithm after spaCy was skipped without a word.
 """
 
+import pytest
+
 import sentiment_analysis_util as u
 
 
@@ -90,3 +92,25 @@ class TestShapeOfStoriesScoresReady:
     def test_folder_of_csv_without_step_1(self, tmp_path):
         (tmp_path / "a.csv").write_text("x", encoding="utf-8")
         assert u.sentiment_scores_ready(0, str(tmp_path), "", str(tmp_path))
+
+
+# --- the menu's headings, including "Legacy" (future-work 12.1) ------------------------------
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["Large Language Models (LLM):", "Dictionary approaches:", "Legacy (older models, kept for comparison):", ""],
+)
+def test_headings_and_spacers_run_nothing(value):
+    assert u.is_heading(value)
+    assert u.selected_algorithms(value) == set()
+
+
+def test_a_heading_naming_a_tool_does_not_run_it():
+    assert u.selected_algorithms("Legacy (Stanford CoreNLP, Stanza):") == set()
+
+
+@pytest.mark.parametrize(("value", "algorithm"), [("   Stanford CoreNLP", "CoreNLP"), ("   spaCy (TextBlob)", "spaCy")])
+def test_indented_options_are_not_headings(value, algorithm):
+    assert not u.is_heading(value)
+    assert u.selected_algorithms(value) == {algorithm}

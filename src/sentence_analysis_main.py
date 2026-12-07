@@ -19,13 +19,14 @@ import tkinter.messagebox as mb
 import GUI_IO_util
 import IO_files_util
 import run_script_util
-import statistics_txt_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import statistics_txt_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()

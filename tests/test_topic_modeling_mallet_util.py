@@ -63,3 +63,22 @@ def test_shares_gensim_corpus_size_advice():
     assert mallet.corpus_size_advice(1)[0] == "error"
     assert mallet.corpus_size_advice(20)[0] == "advice"
     assert mallet.corpus_size_advice(872)[0] == ""
+
+
+# bin/mallet calls plain `java`: the bundled JRE goes first on its PATH, or MALLET fails wherever Java is not
+# installed separately (the computers the bundled JRE is for)
+
+
+def test_the_bundled_java_goes_first_on_the_path(tmp_path):
+    java = os.path.join(str(tmp_path), "jre", "bin", "java")
+    env = mallet.java_env(java, {"PATH": "/usr/bin", "HOME": "/h"})
+    assert env["PATH"].split(os.pathsep)[0] == os.path.dirname(java)
+    assert env["PATH"].split(os.pathsep)[1:] == ["/usr/bin"]
+    assert env["JAVA_HOME"] == os.path.dirname(os.path.dirname(java))
+    assert env["HOME"] == "/h"
+
+
+def test_a_bare_java_leaves_the_environment_alone():
+    environ = {"PATH": "/usr/bin"}
+    assert mallet.java_env("java", environ) == environ
+    assert mallet.java_env("java.exe", environ) == environ

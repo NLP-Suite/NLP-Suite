@@ -11,6 +11,7 @@ import pandas as pd
 
 import charts_util
 import CoNLL_util  # is_noun_POS / is_verb_POS / is_adjective_POS - handle both Penn and Universal POS tags
+import csv_words_util
 import IO_files_util
 
 
@@ -43,7 +44,7 @@ def k_sent(inputFilename, outputDir, chartPackage, dataTransformation, Begin_K_s
     if outputDir == "":
         return outputDir, filesToOpen
 
-    conll = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    conll = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
 
     def _content_lemmas(rows):
         """[(lemma_lowercased, Form, Sentence ID), ...] for alphabetic content words (nouns/verbs/adjectives,

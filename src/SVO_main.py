@@ -23,7 +23,7 @@ import tkinter.messagebox as mb
 #   pip3 install stanfordnlp
 # import stanfordnlp
 import config_util
-import GIS_pipeline_util
+import csv_words_util
 import GUI_IO_util
 
 # import wordclouds_util
@@ -31,14 +31,8 @@ import IO_csv_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import semantic_aggregation_WordNet_util
-import spaCy_util
-import Stanford_CoreNLP_coreference_util
-import Stanford_CoreNLP_util
-import Stanza_util
-import statistics_csv_util
+import spacy_model_util
 import SVO_compare_util
-import SVO_util
 
 
 def main_SVO_csv(svo_dir):
@@ -62,6 +56,15 @@ def main_SVO_csv(svo_dir):
 def run(package=None):
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
     # package: set only by the '*' option below, which runs each parser in turn
+    import GIS_pipeline_util
+    import semantic_aggregation_WordNet_util
+    import spaCy_util
+    import Stanford_CoreNLP_coreference_util
+    import Stanford_CoreNLP_util
+    import Stanza_util
+    import statistics_csv_util
+    import SVO_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -481,7 +484,7 @@ def run(package=None):
 
     # spaCY _____________________________________________________
 
-    if package_var == "spaCy" and inputFilename[-4:] != ".csv":
+    if spacy_model_util.is_spacy(package_var) and inputFilename[-4:] != ".csv":
         document_length_var = 1
         limit_sentence_length_var = 1000
         annotator = "SVO"
@@ -693,7 +696,7 @@ def run(package=None):
     for _svo_file in svo_result_list:
         try:
             if _svo_file and str(_svo_file).lower().endswith(".csv") and os.path.isfile(_svo_file):
-                _df = pd.read_csv(_svo_file, encoding="utf-8", on_bad_lines="skip")
+                _df = csv_words_util.read_csv(_svo_file, encoding="utf-8", on_bad_lines="skip")
                 _changed = False
                 for _col in ("Subject (S)", "Object (O)"):
                     if _col in _df.columns and _df[_col].astype(str).str.contains("@#", regex=False).any():
@@ -740,6 +743,12 @@ def run(package=None):
                         )
                         if gexf_file != None and gexf_file != "":
                             filesToOpen.append(gexf_file)
+                        # the same network in the browser, no Gephi needed (#566)
+                        filesToOpen.extend(
+                            charts_util.network_graph_visjs(
+                                inputFilename, tempOutputDir, "Subject (S)", "Verb (V)", "Object (O)", gexf=False
+                            )
+                        )
                     else:
                         nRecords, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(svo_result_list[0])
                         if nRecords > 1:  # including headers; file is empty
@@ -755,6 +764,17 @@ def run(package=None):
                             )
                             if gexf_file != None and gexf_file != "":
                                 filesToOpen.append(gexf_file)
+                            # the same network in the browser, no Gephi needed (#566)
+                            filesToOpen.extend(
+                                charts_util.network_graph_visjs(
+                                    svo_result_list[0],
+                                    tempOutputDir,
+                                    "Subject (S)",
+                                    "Verb (V)",
+                                    "Object (O)",
+                                    gexf=False,
+                                )
+                            )
 
                     Sankey_limit1_var = 5
                     Sankey_limit2_var = 10
@@ -810,6 +830,13 @@ def run(package=None):
                         if "CoreNLP" in f or "spaCy" in f or "Stanza" in f:
                             if gexf_file != None and gexf_file != "":
                                 filesToOpen.append(gexf_file)
+                            # the same network in the browser, no Gephi needed (#566)
+                            filesToOpen.extend(
+                                charts_util.network_graph_visjs(
+                                    f, tempOutputDir, "Subject (S)", "Verb (V)", "Object (O)", gexf=False
+                                )
+                            )
+
                         if not save_intermediate_file:
                             inputDocs = IO_files_util.getFileList(
                                 inputFilename, inputDir, fileType=".txt", silent=False, configFileName=config_filename
@@ -974,7 +1001,7 @@ def run(package=None):
         else:
             svo_file = svo_result_list[0]
         try:
-            svo_df = pd.read_csv(svo_file, encoding="utf-8", on_bad_lines="skip")
+            svo_df = csv_words_util.read_csv(svo_file, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             svo_df = pd.DataFrame()
         if "Subject (S)" in svo_df.columns and "Location" in svo_df.columns:
@@ -1789,7 +1816,8 @@ SRL_checkbox = tk.Checkbutton(
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.run_button_x_coordinate, y_multiplier_integer, SRL_checkbox
 )
-SRL_checkbox.configure(state="normal")
+# the downloaded NLP Suite cannot set up SRL (it needs its own conda Python 3.8 environment)
+SRL_checkbox.configure(state="disabled" if IO_libraries_util.downloaded_build() else "normal")
 
 gephi_var.set(1)
 gephi_checkbox = tk.Checkbutton(window, text="Visualize SVO relations ", variable=gephi_var, onvalue=1, offvalue=0)
@@ -1815,6 +1843,8 @@ wordcloud_var.set(1)
 
 
 def check_NER(first_time=False):
+    import Stanza_util
+
     NER_available = True
     if package_var.get() == "Stanza":
         short_lang_list, long_lang_list = Stanza_util.get_language_list([language])
@@ -1958,7 +1988,7 @@ videos_lookup = {"SVO": "https://www.youtube.com/watch?v=QsMD6Kqpjas"}
 videos_options = "SVO"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",
@@ -2066,7 +2096,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, using the dropdown menu, select the NLP package to be used to extract SVOs from your corpus.\nYour package selection is independent of the NLP package currently selected in Setup.\n\nSelecting * will run all three main parsers (spaCy, Stanford CoreNLP, Stanza) on your corpus and automatically compare the SVO results across all pairs of parsers. This may take a very long time depending on corpus size.\n\nThe comparison produces:\n  1. A summary csv with triple overlap percentage (Jaccard), unique triple counts, and recall rates.\n  2. A differences csv listing all (S, V, O) triples found by one parser but not the other.\n  3. A shared csv listing all triples found by both parsers.\n\nIMPORTANT: Do not expect a perfect match across parsers. Different NLP packages build different dependency trees from the same sentence, so they will naturally extract different SVO triples. A low overlap rate does not necessarily mean one parser is wrong — it reflects genuine differences in how each parser analyzes syntax. The comparison is meant to highlight the differences for manual review, not to produce a pass/fail score.\n\nYou can also compare any two existing SVO csv files using the 'Compare SVO results' checkbox below. When you tick that checkbox and click RUN, two file dialogs will prompt you to select the first and second SVO csv files to compare."
+        "Please, using the dropdown menu, select the NLP package to be used to extract SVOs from your corpus.\nYour package selection is independent of the NLP package currently selected in Setup.\n\nSelecting * will run all three main parsers (spaCy, Stanford CoreNLP, Stanza) on your corpus and automatically compare the SVO results across all pairs of parsers. This may take a very long time depending on corpus size.\n\nThe comparison produces:\n  1. A summary csv with triple overlap percentage (Jaccard), unique triple counts, and recall rates.\n  2. A differences csv listing all (S, V, O) triples found by one parser but not the other.\n  3. A shared csv listing all triples found by both parsers.\n\nIMPORTANT: Do not expect a perfect match across parsers. Different NLP packages build different dependency trees from the same sentence, so they will naturally extract different SVO triples. A low overlap rate does not necessarily mean one parser is wrong; it reflects genuine differences in how each parser analyzes syntax. The comparison is meant to highlight the differences for manual review, not to produce a pass/fail score.\n\nYou can also compare any two existing SVO csv files using the 'Compare SVO results' checkbox below. When you tick that checkbox and click RUN, two file dialogs will prompt you to select the first and second SVO csv files to compare."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -2133,7 +2163,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick the checkbox to compare two existing SVO csv files produced by different NLP packages (e.g., CoreNLP vs Stanza vs spaCy).\n\nWhen you click RUN with this option checked, two file dialogs will prompt you to select the first SVO csv file (e.g., from CoreNLP) and the second SVO csv file (e.g., from Stanza).\n\nThe comparison produces:\n  1. A summary csv with triple overlap percentage (Jaccard), unique triple counts, and recall rates.\n  2. A differences csv listing all (S, V, O) triples found by one parser but not the other.\n  3. A shared csv listing all triples found by both parsers.\n\nTriples are normalized (lowercase, trimmed) before comparison.\n\nIMPORTANT: Do not expect a perfect match. Different parsers build different dependency trees, so they will naturally extract different SVO triples. A low overlap rate does not mean one parser is wrong — it reflects genuine differences in syntactic analysis. Use the differences file to review the most significant discrepancies manually."
+        "Please, tick the checkbox to compare two existing SVO csv files produced by different NLP packages (e.g., CoreNLP vs Stanza vs spaCy).\n\nWhen you click RUN with this option checked, two file dialogs will prompt you to select the first SVO csv file (e.g., from CoreNLP) and the second SVO csv file (e.g., from Stanza).\n\nThe comparison produces:\n  1. A summary csv with triple overlap percentage (Jaccard), unique triple counts, and recall rates.\n  2. A differences csv listing all (S, V, O) triples found by one parser but not the other.\n  3. A shared csv listing all triples found by both parsers.\n\nTriples are normalized (lowercase, trimmed) before comparison.\n\nIMPORTANT: Do not expect a perfect match. Different parsers build different dependency trees, so they will naturally extract different SVO triples. A low overlap rate does not mean one parser is wrong; it reflects genuine differences in syntactic analysis. Use the differences file to review the most significant discrepancies manually."
         + GUI_IO_util.msg_Esc,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
@@ -2260,7 +2290,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
 

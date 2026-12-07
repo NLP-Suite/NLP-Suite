@@ -1,3 +1,5 @@
+import csv_words_util
+
 #!/usr/bin/env Python
 """
 Created on Wed Jun 10 21:37:40 2020
@@ -28,9 +30,9 @@ import shutil  # for copy of files
 import tkinter.messagebox as mb
 
 import charts_util
+import csv_hyperlink_util
 import IO_csv_util
 import IO_files_util
-import IO_internet_util
 import IO_user_interface_util
 
 
@@ -105,18 +107,6 @@ def find_k_adjacent_tokens(tokenized_sentence, search_word, exact_word_match, km
     return left, mid, right
 
 
-def csv_escape(input_string):
-    # Check if the string contains a comma, newline, or double quote
-    if "," in input_string or "\n" in input_string or '"' in input_string:
-        # Escape double quotes by replacing one double quote with two
-        escaped_string = input_string.replace('"', '""')
-        # Enclose the string in double quotes
-        return f'"{escaped_string}"'
-    else:
-        # Return the string unchanged if it doesn't contain any special characters
-        return input_string
-
-
 def get_words_minus_K_plus_K(
     docText, search_keyword, exact_word_match, minus_K_words_var, plus_K_words_var, lemmatize, form_lemma_pair, lang
 ):
@@ -137,23 +127,125 @@ def get_words_minus_K_plus_K(
     for i in range(len(mid)):
         try:
             a = [left[i], right[i]]  # If you would like to retain, just follow the 4 lines above and you can do that.
-        except:
+        except Exception:
             a = ["", ""]
             # print('error')
     # a is the word list used for a wordcloud of the set of -K and +K words
     return a
 
 
-# not used
-def get_lemma(form_lemma_pair, lang, keyword):
-    if keyword not in form_lemma_pair:
-        nlp = IO_internet_util.stanza_pipeline(lang=lang, processors="tokenize, lemma")
-        doc = nlp(keyword)
-        lemma_value = doc.sentences[0].words[0].lemma
-        form_lemma_pair[keyword] = lemma_value
-    else:
-        lemma_value = form_lemma_pair[keyword]
-    return form_lemma_pair, lemma_value
+def found_keywords(records, minusK_records, *, within_sentence):
+    """The search words a document's found records show were found (#1516). A document search records every word
+    with its frequency (word, frequency, ...); a sentence search records only the sentences a word is in, with the
+    word first, with or without the -K/+K words (they come last, #1403)."""
+    if not within_sentence:
+        return {r[0] for r in records if int(r[1]) > 0}
+    return {r[0] for r in records} | {r[0] for r in minusK_records}
+
+
+def sentence_search_header(minus_K, plus_K):
+    """The columns of the sentence-search csv. The -K/+K words, when asked for, are added at the end: they were
+    inserted around the search word, so every column moved with the K values (#1403)."""
+    header = [
+        "Search Word in Sentence",
+        "Number of sentences",
+        "Sentence ID of first occurrence",
+        "Relative position in document",
+        "Frequency of occurrence",
+        "Sentence ID",
+        "Sentence",
+        "Document ID",
+        "Document",
+    ]
+    if minus_K > 0 or plus_K > 0:
+        header += [f"Minus K words ({minus_K})", f"Plus K words ({plus_K})"]
+    return header
+
+
+def search_word_totals(rows):
+    """For the document search's chart: each search word's frequency summed over the documents, and the number of
+    documents it is in. rows: (search word, frequency, document ID, document), as in the search's csv."""
+    totals = {}
+    for word, frequency, *_ in rows:
+        total = totals.setdefault(word, [0, 0])
+        total[0] += int(frequency)
+        total[1] += int(frequency) > 0
+    header = ["Search Word in Document", "Frequency of occurrence", "Documents with the search word"]
+    return [header] + [[word, n, docs] for word, (n, docs) in totals.items()]
+
+
+def search_word_by_document(header, rows):
+    """Each search word's frequency in each document (#1564): [Document ID, Document, Search word, Frequency] rows
+    with a header, by Document ID then word. Documents are plain paths (hyperlinks undressed) for the chart.
+    header, rows: a search csv (document or sentence search), with a search-word column, 'Frequency of
+    occurrence', 'Document ID' and 'Document'."""
+    word_i = next(i for i, h in enumerate(header) if h.startswith("Search Word in"))
+    freq_i, id_i, doc_i = (header.index(h) for h in ("Frequency of occurrence", "Document ID", "Document"))
+    totals = {}
+    for row in rows:
+        doc = csv_hyperlink_util.undress(row[doc_i])
+        key = (int(row[id_i]), doc, row[word_i])
+        totals[key] = totals.get(key, 0) + int(float(row[freq_i] or 0))
+    body = [[i, d, w, n] for (i, d, w), n in sorted(totals.items(), key=lambda kv: (kv[0][0], kv[0][2]))]
+    return [["Document ID", "Document", "Search word", "Frequency"]] + body
+
+
+def _search_word_by_document_files(
+    search_csv, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, label
+):
+    """NLP_search_word_byDoc csv (documents as hyperlinks) and a chart of each word's frequency by document,
+    grouped bars with a legend naming the words, or word totals when there are too many to read (#1564)."""
+    files = []
+    with open(search_csv, encoding="utf-8", errors="ignore", newline="") as f:
+        records = list(csv.reader(f))
+    if len(records) < 2:
+        return files
+    table = search_word_by_document(records[0], records[1:])
+    outputFilename = IO_files_util.generate_output_file_name(
+        inputFilename, inputDir, outputDir, ".csv", "search_word_byDoc_" + label
+    )
+    with open(outputFilename, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(
+            [table[0]] + [[i, IO_csv_util.dressFilenameForCSVHyperlink(d), w, n] for i, d, w, n in table[1:]]
+        )
+    files.append(outputFilename)
+    if chartPackage == "No charts" or len({row[0] for row in table[1:]}) < 2:
+        return files
+    import pandas as pd
+
+    import chart_shape_util
+    import statistics_csv_util
+
+    data = pd.DataFrame(table[1:], columns=table[0])
+    shape = chart_shape_util.choose_grouped_chart(data, "Document", "Search word", "Frequency")
+    chart_file = outputFilename[:-4] + "_chart.csv"
+    chart_data = shape["chart_data"]
+    if shape["x_field"] == "Document":
+        chart_data = chart_data.assign(
+            Document=[os.path.splitext(os.path.basename(str(d)))[0] for d in chart_data["Document"]]
+        )
+    chart_data.to_csv(chart_file, encoding="utf-8", index=False)
+    outputFiles = charts_util.run_all(
+        statistics_csv_util.get_columns_to_be_plotted(chart_file, shape["columns_list"]),
+        chart_file,
+        outputDir,
+        outputFileLabel="search_word_byDoc",
+        chartPackage=chartPackage,
+        dataTransformation=dataTransformation,
+        chart_type_list=["bar"],
+        chart_title="Frequency of Each Search Word by Document",
+        column_xAxis_label_var=shape["x_field"],
+        column_yAxis_label_var="Frequency of occurrence",
+        count_var=0,
+    )
+    if outputFiles:
+        files.extend([outputFiles] if isinstance(outputFiles, str) else outputFiles)
+    return files
+
+
+def keywords_not_found(searched, found):
+    """The distinct search words found in no document or sentence, in the order they were entered."""
+    return [k for k in dict.fromkeys(searched) if k not in found]
 
 
 def search_in_document(
@@ -180,19 +272,10 @@ def search_in_document(
     all_found_csv_words_records_oneDoc = []
     all_found_csv_words_minusK_plusK_records_oneDoc = []
 
-    from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text
-    # SIMON cache
-    # import hashfile
-
     search_keywords_NOT_found = []
     search_keywords_found = False
 
-    words_ = tokenize_stanza_text(stanzaPipeLine(docText))
-    # hashmap[hashfile.calculate_checksum(file)+"case"+str(case_sensitive)] = words_
-    # hashfile.writehash(hashmap, hashOutputDir)
-    # print("   Building cache...")
-
-    # wordCounter = collections.Counter(words_)
+    # the keywords are counted in docText below: no Stanza run over the whole document (its words were unused, #1507)
 
     # @@@@@
     # if exact_word_match:
@@ -317,16 +400,14 @@ def search_in_all_sentences_oneDoc(
                     all_adjacent_words_oneDoc.extend(minus_plus_K_words)
                     try:
                         left_words = minus_plus_K_words[0]
-                    except:
+                    except Exception:
                         left_words = ""
                     try:
                         right_words = minus_plus_K_words[1]
-                    except:
+                    except Exception:
                         right_words = ""
                     temp_csv_record_oneSentence = [
-                        left_words,
                         search_word,
-                        right_words,
                         str(num_sentences),
                         str(sentences.index(sentence)),
                         str(document_percent_position),
@@ -335,6 +416,8 @@ def search_in_all_sentences_oneDoc(
                         sentence,
                         str(docIndex),
                         IO_csv_util.dressFilenameForCSVHyperlink(file),
+                        left_words,
+                        right_words,
                     ]
                     all_found_csv_words_minusK_plusK_records_oneDoc.append(temp_csv_record_oneSentence)
                 if minus_K_var == 0 and plus_K_var == 0:
@@ -393,8 +476,6 @@ def search_sentences_documents(
     dataTransformation,
 ):
 
-    import pandas as pd
-
     filesToOpen = []
     outputFiles = []
 
@@ -416,7 +497,7 @@ def search_sentences_documents(
         case_sensitive = True
     # when processing an input csv file must create the search_keywords_list
     if search_by_dictionary:
-        df = pd.read_csv(selectedCsvFile)
+        df = csv_words_util.read_csv(selectedCsvFile)
         colname = df.columns[0]
         search_keywords_list = df[colname].tolist()
         search_keywords_str = ", ".join(search_keywords_list)
@@ -473,6 +554,7 @@ def search_sentences_documents(
     all_adjacent_sentences_allDocs = ""
     all_found_sentences_allDocs = ""
     all_search_keywords_NOT_found = []
+    keywords_found_anywhere = set()  # for the distinct search words NOT found (#1516)
     all_found_csv_sentences_records_allDocs = []
     all_found_csv_words_minusK_plusK_records_allDocs = []
     all_found_csv_words_minusK_plusK_records_oneDoc = []
@@ -549,8 +631,8 @@ def search_sentences_documents(
                 )
             )
 
+            keywords_found_anywhere |= found_keywords(all_found_csv_sentences_records_oneDoc, [], within_sentence=False)
             if len(search_keywords_NOT_found) > 0:
-                # @@
                 all_search_keywords_NOT_found.extend(search_keywords_NOT_found)
             if len(all_found_csv_sentences_records_oneDoc) > 0:
                 all_found_csv_sentences_records_allDocs.append(all_found_csv_sentences_records_oneDoc)
@@ -587,6 +669,11 @@ def search_sentences_documents(
                 plus_K_var,
             )
 
+            keywords_found_anywhere |= found_keywords(
+                all_found_csv_sentences_records_oneDoc,
+                all_found_csv_words_minusK_plusK_records_oneDoc,
+                within_sentence=True,
+            )
             # csv output files
             if len(search_keywords_NOT_found) > 0:
                 all_search_keywords_NOT_found.extend(search_keywords_NOT_found)
@@ -621,32 +708,8 @@ def search_sentences_documents(
         inputFilename, inputDir, outputDir, ".csv", "distinct_search_word_NOT_found" + label
     )
 
-    # keywords NOT found applies to both documents and sentences searches
-    # convert list to set to produce distinct values
-    # all_search_keywords_NOT_found_set = set(all_search_keywords_NOT_found)
-    # # convert set back to list
-    # all_search_keywords_NOT_found=list(all_search_keywords_NOT_found_set)
-    # sort the list of keywords not found
-    all_search_keywords_NOT_found.sort()
-    df = pd.DataFrame(all_search_keywords_NOT_found)
-    # insert column names in dataframe
-    # df.columns = ['Searched keyword NOT found', 'Document ID', 'Document']
-
-    # 0 is the column 'Searched keyword NOT found'
-    # group and compute the frequency of 'Searched keyword NOT found' (column 0) in dataframe
-    df.groupby([0]).count()
-    df["Frequency"] = df[0].map(df[0].value_counts())
-    # keywords with a frequency equal to the number of files in corpus signals keywords not found anywhere in the corpus
-    # nfile as criterion only works for document searches!!!
-    df = df.loc[df["Frequency"] == nFile]
-    series = df.iloc[:, 0]
-    # convert series into a dataframe
-    df = series.to_frame().reset_index()
-    # drop the index column introduced by the conversion
-    df = df.drop("index", axis=1)
-    # drop any duplicate keywords; we just a list of distinct values
-    df = df.drop_duplicates()
-    distinct_keywords_not_found_list = df[0].to_list()
+    # the distinct search words found in no document (document search) or no sentence (sentence search)
+    distinct_keywords_not_found_list = keywords_not_found(search_keywords_list, keywords_found_anywhere)
     distinct_keywords_not_found_list.insert(0, "Searched keyword NOT found")
     IO_error = IO_csv_util.list_to_csv(
         GUI_util.window, distinct_keywords_not_found_list, outputFilename_csv_distinct_word_NOT_found
@@ -701,7 +764,7 @@ def search_sentences_documents(
                         # document search works for Jiang Li
                         # document search works for CGWR
                         # writer.writerow(all_found_csv_sentences_records_allDocs[i][0])
-                    except:
+                    except Exception:
                         continue
 
     # search in sentence
@@ -715,32 +778,8 @@ def search_sentences_documents(
         if not IO_error:
             filesToOpen.append(outputFilename_csv_word_NOT_found)
 
-        # headers for csv file for word FOUND
-        header = [
-            search_word_header,
-            "Number of sentences",
-            "Sentence ID of first occurrence",
-            "Relative position in document",
-            "Frequency of occurrence",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-        ]
-
-        header_minusK_plusK = [
-            "Minus K Value of Words (" + str(minus_K_var) + ")",
-            search_word_header,
-            "Plus K Value of Words (" + str(plus_K_var) + ")",
-            "Number of sentences",
-            "Sentence ID of first occurrence",
-            "Relative position in document",
-            "Frequency of occurrence",
-            "Sentence ID",
-            "Sentence",
-            "Document ID",
-            "Document",
-        ]
+        # headers for csv file for word FOUND: the same columns whatever the K values, -K/+K words last (#1403)
+        header = sentence_search_header(minus_K_var, plus_K_var)
 
         if extract_sentences:
             # setup output text files
@@ -754,7 +793,7 @@ def search_sentences_documents(
             writer = csv.writer(f_csv)
 
             if minus_K_var > 0 or plus_K_var > 0:
-                writer.writerow(header_minusK_plusK)  # write out all the csv file records found
+                writer.writerow(header)  # write out all the csv file records found
                 # [i][j] sentence search works for Jiang Li (len 1, 13) -K + K 2 2
                 # [i][j] sentence search works for newspaper articles (2, 1) -K + K 2 2
                 # [i][j] sentence search works for CGWR (50, 19) -K + K 2 2
@@ -762,7 +801,7 @@ def search_sentences_documents(
                     for j in range(len(all_found_csv_words_minusK_plusK_records_allDocs[i])):
                         try:
                             writer.writerow(all_found_csv_words_minusK_plusK_records_allDocs[i][j])
-                        except:
+                        except Exception:
                             continue
             else:
                 writer.writerow(header)  # write out all the csv file records found
@@ -771,7 +810,7 @@ def search_sentences_documents(
                         try:
                             # [i][j] works for Jiang Li (len 1, 13), newspaper articles (2, 1), CGWR (50, 19)
                             writer.writerow(all_found_csv_sentences_records_allDocs[i][j])
-                        except:
+                        except Exception:
                             continue
 
             if extract_sentences:
@@ -802,18 +841,39 @@ def search_sentences_documents(
     # visualize results for document searches ---------------------------------------------------------------
 
     if not search_within_sentence:
-        outputFiles = charts_util.plot(
-            outputFilename_csv_word,
+        # each search word's frequency summed over the documents: plot() counted the values of the numeric
+        #   frequency column and stopped with TypeError
+        with open(outputFilename_csv_word, encoding="utf-8", errors="ignore", newline="") as f:
+            totals = search_word_totals(list(csv.reader(f))[1:])
+        totalsFilename = IO_files_util.generate_output_file_name(
+            inputFilename, inputDir, outputDir, ".csv", "search_word_totals_doc"
+        )
+        with open(totalsFilename, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(totals)
+        filesToOpen.append(totalsFilename)
+        outputFiles = charts_util.run_all(
+            [[0, 1]],
+            totalsFilename,
             outputDir,
-            columns=["Frequency of occurrence"],
-            title=chart_title,
-            x_label=search_keywords_str,
+            outputFileLabel="search_word_totals",
+            chartPackage=chartPackage,
+            dataTransformation=dataTransformation,
+            chart_type_list=["bar"],
+            chart_title=chart_title,
+            column_xAxis_label_var="Search word",
+            column_yAxis_label_var="Frequency of occurrence",
+            count_var=0,
         )
         if outputFiles != None:
             if isinstance(outputFiles, str):
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+        filesToOpen.extend(
+            _search_word_by_document_files(
+                outputFilename_csv_word, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, "doc"
+            )
+        )
 
     # visualize results for within sentence searches ---------------------------------------------------------------
 
@@ -828,28 +888,36 @@ def search_sentences_documents(
         outputFilename_csv_word = ""
     else:
         try:
-            df = pd.read_csv(outputFilename_csv_word)
+            df = csv_words_util.read_csv(outputFilename_csv_word)
         except UnicodeEncodeError:
             # mb.showwarning(title='Output file error', message="Could not write the file " + outputFilename + "\n\nA file with the same name is already open. Please, close the Excel file and then click OK to resume.")
             mb.showwarning(
                 title="Input file error",
                 message="Could not read the file " + outputFilename_csv_word + "\n\nThe file is not utf-8",
             )
-            df = pd.read_csv(outputFilename_csv_word, encoding="ISO-8859-1")
+            df = csv_words_util.read_csv(outputFilename_csv_word, encoding="ISO-8859-1")
         # except UnicodeEncodeError:
         #     print('   Filename ' + outputFilename_csv_word + ' is not utf-8')
+        filesToOpen.extend(
+            _search_word_by_document_files(
+                outputFilename_csv_word, inputFilename, inputDir, outputDir, chartPackage, dataTransformation, "sent"
+            )
+        )
         unique_words = df["Search Word in Sentence"].unique()
         # Save separate CSVs for each unique search word
         file_paths = []
         for word in unique_words:
             filtered_df = df[df["Search Word in Sentence"] == word]
-            output_filename = f"outputFilename_csv_word_{word}.csv"
-            output_path = os.path.join(outputDir, output_filename)
+            # was named outputFilename_csv_word_<word>.csv, the variable's name, without the NLP_ prefix
+            output_path = IO_files_util.generate_output_file_name(
+                inputFilename, inputDir, outputDir, ".csv", "search_word_" + str(word)
+            )
             filtered_df.to_csv(output_path, index=False)
             file_paths.append(output_path)
-        for outputFilename_csv_word in file_paths:
+        for word, outputFilename_csv_word in zip(unique_words, file_paths, strict=True):
             # bar charts ----------------------------------------------------------------------
-            chart_title = "Frequency Distribution of Search Words\n" + search_keywords_str
+            # each file holds one search word: the chart names it (#1564)
+            chart_title = "Frequency Distribution of the Search Word " + str(word)
             outputFiles = charts_util.visualize_chart(
                 chartPackage,
                 dataTransformation,
@@ -861,7 +929,7 @@ def search_sentences_documents(
                 count_var=1,  # 1 for alphabetic fields that need to be coounted;  1 for numeric fields (e.g., frequencies, scorers)
                 hover_label=[],
                 outputFileNameType="",
-                column_xAxis_label=search_keywords_str,
+                column_xAxis_label=str(word),
                 groupByList=["Document"],
                 plotList=[],
                 chart_title_label="",

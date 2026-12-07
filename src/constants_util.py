@@ -1008,11 +1008,9 @@ NLP_Suite_pre_processing_tools_menu = (
     "File cleaner (file content) (Find & Replace string)",
     "File cleaner (file content) (Remove blank lines from txt file(s))",
     "File cleaner (file content) (Add full stop . at the end of paragraphs without end-of-paragraph punctuation)",
-    "File cleaner (file content) (Pronominal resolution via CoreNLP)",
+    "File cleaner (file content) (Pronominal resolution)",
     "File finder (file name)",
     "File manager (file name) (List, Rename, Copy, Move, Delete, Count, Split)",
-)
-(
     "File merger (file content)",
     "File splitter (file content)",
     "File splitter (file name)",
@@ -1022,12 +1020,11 @@ NLP_Suite_pre_processing_tools_menu = (
     "Find non-related documents",
     "Language detection",
     "Newspaper article/Document titles",
-    "Sample corpus (ALL options GUI)",
     "Similarities between documents (via TF-IDF)",
     "Similarities between documents (via Python difflib)",
     "Similarities between words (Levenshtein distance)",
     "Spelling checkers",
-    "Spelling checker cleaner (file content) (Find & Replace string)",
+    "Spelling checker cleaner (Find & Replace string)",
 )
 
 # 'CoreNLP annotator - date (NER normalized date)',
@@ -1041,10 +1038,10 @@ NLP_Suite_pre_processing_tools_menu = (
 
 NLP_Suite_corpus_tools_menu = (
     "Co-Occurrences VIEWER",
-    "N-grams VIEWER",
     "Shape of stories",
     "Similarities between documents (via Python difflib)",
     "Similarities between documents (via TF-IDF)",
+    "Text classifier (label some documents, classify the rest)",
     "Topic modeling (via MALLET & Gensim)",
 )
 
@@ -1064,8 +1061,7 @@ NLP_Suite_corpus_document_tools_menu = (
     "CoreNLP annotator - date (normalized NER date)",
     "CoreNLP annotator - gender (male & female names; via CoreNLP and dictionaries)",
     "CoreNLP annotator - quote",
-    "CoreNLP annotator - coreference (pronominal)",
-    "Hedge/uncertainty annotator",
+    "Coreference annotator (pronominal) (Stanza, BERT, CoreNLP)",
     "HTML annotator - dictionary, gender, DBpedia, YAGO, WordNet - (All options GUI)",
     "",
     "Specialized tools --------------------------------------------------------------------------------",
@@ -1082,7 +1078,7 @@ NLP_Suite_corpus_document_tools_menu = (
     "SRL Semantic Role Labeling",
     "SVO (Subject-Verb-Object) extractor & visualization",
     "Wordclouds (ALL options GUI)",
-    "WordNet",
+    "Semantic aggregation (WordNet, VerbNet, FrameNet)",
     "Word embeddings (Word2Vec) (via BERT & Gensim)",
     "Document embeddings (Semantic similarity & clustering) (via SBERT)",
     "Word Sense Disambiguation (WSD) via CoNLL",

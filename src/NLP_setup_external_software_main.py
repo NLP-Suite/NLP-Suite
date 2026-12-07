@@ -16,7 +16,6 @@ if (
 #   def external_software_install(calling_script, software_name, existing_software_config):
 
 import os
-import time
 import tkinter as tk
 import tkinter.messagebox as mb
 import webbrowser
@@ -98,7 +97,6 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def openConfigFile():
     IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
 
 
 openInputConfigFile_button = tk.Button(
@@ -126,9 +124,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 software_download_var.set("")
 # temporarily excluded '*'
-software_download_menu = tk.OptionMenu(
-    window, software_download_var, "Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"
-)
+software_download_menu = tk.OptionMenu(window, software_download_var, *IO_libraries_util.external_software_choices())
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window,
@@ -221,9 +217,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 software_install_var.set("")
 # temporarily excluded '*'
-software_install_menu = tk.OptionMenu(
-    window, software_install_var, "Stanford CoreNLP", "Gephi", "Google Earth Pro", "Java (JDK)", "MALLET", "WordNet"
-)
+software_install_menu = tk.OptionMenu(window, software_install_var, *IO_libraries_util.external_software_choices())
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window,
@@ -461,11 +455,11 @@ videos_options = "Setup external software"
 
 TIPS_lookup = {
     "Stanford CoreNLP download install run": "TIPS_NLP_Stanford CoreNLP download install run.pdf",
-    "Topic modeling MALLET installation": "TIPS_NLP_Topic modeling Mallet installation.pdf",
+    "Topic modeling MALLET installation": "TIPS_NLP_Topic modeling MALLET installation.pdf",
     "Java download install": "TIPS_NLP_Java download install run.pdf",
     "Google API Key": "TIPS_NLP_GIS_Google API Key.pdf",
     "Gephi": "TIPS_NLP_Gephi network graphs.pdf",
-    "MALLET": "TIPS_NLP_Topic modeling Mallet.pdf",
+    "MALLET": "TIPS_NLP_Topic modeling MALLET.pdf",
     "WordNet": "TIPS_NLP_WordNet.pdf",
 }
 TIPS_options = (

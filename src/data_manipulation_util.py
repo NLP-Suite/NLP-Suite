@@ -17,6 +17,7 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import IO_files_util
 
 
@@ -80,24 +81,6 @@ def listToString(s, sep):
     return str1[:-1]
 
 
-def get_comparator(phrase: str) -> str:
-    if phrase == "not equals":
-        return "!="
-    elif phrase == "equals":
-        return "=="
-    elif phrase == "greater than":
-        return ">"
-    elif phrase == "greater than or equals":
-        return ">="
-    elif phrase == "less than":
-        return "<"
-    elif phrase == "less than or equals":
-        return "<="
-    else:
-        return ""
-        # assert False, "Invalid comparator phrase"
-
-
 def check_fields_selected(headers, operation):
     """False, with an explanation, when any record carries no field name.
 
@@ -121,12 +104,12 @@ def select_csv(files, cols=None):
     for file in files:
         try:
             if cols == None:
-                df = pd.read_csv(
+                df = csv_words_util.read_csv(
                     file, encoding="utf-8", on_bad_lines="skip"
                 )  # gives error on CoNLL table ,on_bad_lines='error')
             else:
-                df = pd.read_csv(file, usecols=cols, encoding="utf-8", on_bad_lines="skip")
-        except:
+                df = csv_words_util.read_csv(file, usecols=cols, encoding="utf-8", on_bad_lines="skip")
+        except Exception:
             # https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html
             mb.showwarning(
                 title="Missing field(s)",
@@ -394,13 +377,13 @@ def MERGE(outputDir, operation_results_text_list):
 
     size = len(csv_lst)
     try:
-        df1 = pd.read_csv(csv_lst[0], encoding="utf-8", on_bad_lines="skip")
-        df2 = pd.read_csv(csv_lst[1], encoding="utf-8", on_bad_lines="skip")
+        df1 = csv_words_util.read_csv(csv_lst[0], encoding="utf-8", on_bad_lines="skip")
+        df2 = csv_words_util.read_csv(csv_lst[1], encoding="utf-8", on_bad_lines="skip")
         df = pd.merge(df1, df2, on=param_lst, how="inner", suffixes=("", "_"))
         df = drop_suffixCol(df)
         if size > 2:
             for i in range(2, size):
-                tdf = pd.read_csv(csv_lst[i], encoding="utf-8", on_bad_lines="skip")
+                tdf = csv_words_util.read_csv(csv_lst[i], encoding="utf-8", on_bad_lines="skip")
                 df = pd.merge(df, tdf, on=param_lst, how="inner", suffixes=("", "_"))
                 df = drop_suffixCol(df)
     except (ValueError, TypeError) as err:
@@ -433,7 +416,7 @@ def drop(outputDir, operation_results_text_list):
         )
         return
     filepath = operation_results_text_list[0].split(",")[0]
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     queryStr = ""
     prev_and_or = "and"
     for s in operation_results_text_list:
@@ -494,7 +477,7 @@ def split_field(outputDir, operation_results_text_list):
             message="The SPLIT operation requires a character separator.\n\nPlease, enter the separator and try again.",
         )
         return
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     if field not in df.columns:
         mb.showwarning(title="Field error", message='Field "' + field + '" was not found in the input file.')
         return
@@ -523,7 +506,7 @@ def sort_rows(outputDir, operation_results_text_list):
     if not fields:
         mb.showwarning(title="Missing field", message="The SORT operation requires at least one field.")
         return
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     missing = [f for f in fields if f not in df.columns]
     if missing:
         mb.showwarning(title="Field error", message="Field(s) not found in the input file: " + ", ".join(missing))
@@ -547,7 +530,7 @@ def deduplicate(outputDir, operation_results_text_list):
         return
     filepath = operation_results_text_list[0].split(",")[0]
     fields = [s.split(",")[1] for s in operation_results_text_list if s.split(",")[1] != ""]
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     if fields:
         missing = [f for f in fields if f not in df.columns]
         if missing:
@@ -582,7 +565,7 @@ def rename_field(outputDir, operation_results_text_list):
             message="The RENAME operation requires a new field name.\n\nPlease, type the new name in the Character separator box and try again.",
         )
         return
-    df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
     if field not in df.columns:
         mb.showwarning(title="Field error", message='Field "' + field + '" was not found in the input file.')
         return

@@ -29,8 +29,6 @@ def sample_doc_beginning_middle_end(
     fileLabel_middle = "middle " + str(Begin_K_sent) + "_" + str(End_K_sent)
     fileLabel_last = "last " + str(End_K_sent)
     filesToOpen = []
-    fin = open("../lib/wordLists/stopwords.txt")
-    stops = set(fin.read().splitlines())
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )

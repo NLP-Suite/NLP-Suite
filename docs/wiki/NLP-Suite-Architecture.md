@@ -10,15 +10,15 @@ The TIPS complement, with far more extensive explanations, the online HELP, Read
 The Python scripts in the NLP Suite have filenames that clearly identify the Suite architecture.
 Filename suffixes designate two different types of files: main and util.
 
-## *_main* files
+## `_main` files
 
 Each _main file includes the tkinter Graphical User Interface (GUI) that makes complex tasks available to non-specialists at the click of a button. Each GUI comes with a set of ?HELP buttons that provide minimal help for a specific line in the GUI, a ReadMe button for overall help on the tools available for the GUI, a set of pdf TIPS files for detailed help, and reminders for the novice.
 
-## *_util* files
+## `_util` files
 
 The _util files do all the computational heavy lifting behind each _main script.
 
-## *Filename* prefixes
+## Filename prefixes
 
 Filename prefixes cluster together scripts used for the same purpose. Thus, `html_annotator` identifies all files dealing with html annotation, via DBpedia, YAGO, or dictionary files; `GIS` all files dealing with geographic maps.
 
@@ -27,12 +27,6 @@ Filename prefixes cluster together scripts used for the same purpose. Thus, `htm
 If you run the NLP Suite from source code (see the [Developer Setup](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite#developer-setup-run-from-source)), every script suffixed by `main` can be run independently of `NLP_menu_main.py`. For instance, `python src/wordclouds_main.py` opens the word clouds GUI without the menu. In the standalone build, open every GUI from the NLP Suite menu.
 
 ## The look of the NLP Suite
-
-## Welcome to the NLP Suite Window
-
-The first few times you start the NLP Suite you will see the following window with the rolling banner "Go from texts to visuals at the simple click of a button!" and rotating images of what the NLP Suite produces in output.
-
-![NLP Suite Welcome Page](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/lib/images/nlp-welcome.png?raw=true)
 
 ## NLP Suite Menu Window
 

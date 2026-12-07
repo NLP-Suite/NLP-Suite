@@ -13,11 +13,18 @@ on:
       baseline:
         description: Last published release to compare against (e.g. 1.6.48)
         required: true
+      sweep:
+        description: Run the tool sweep (off only when the candidate changes no analysis code and no python-env)
+        type: boolean
+        default: true
   workflow_call:  # so another workflow can run these checks (the test branch did, 28 Nov)
     inputs:
       baseline:
         type: string
         required: true
+      sweep:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -32,9 +39,11 @@ env:
 jobs:
   build:
     uses: ./.github/workflows/build-installers.yml
-    # its release job asks for contents: write; it only runs on a v* tag, never on this branch
+    # Its release job asks for contents: write and its checked-zips job for actions: read. Both only run on a
+    # v* tag push, never here, but a called workflow may not ask for more than the caller grants, so grant both.
     permissions:
       contents: write
+      actions: read
 
   check:
     needs: build
@@ -69,7 +78,7 @@ jobs:
           cp lib/config_defaults/*.csv config/
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install pyinstaller
 
       - name: A 1920x1080 screen on Windows (the runner's 1024x768 squeezes every 1350 px window)
@@ -119,15 +128,24 @@ jobs:
           done
           exit $rc
 
-      - name: Screenshot gallery on both Pythons
+      - name: Screenshot gallery of both zips (each zip's own src/ on its own Python)
         continue-on-error: true
         timeout-minutes: 60
         run: |
           for d in base cand; do
-            NLP_GALLERY_NO_BROWSER=1 "$d/NLP_Suite/${{ matrix.py }}" tests/gui_gallery.py 2>&1 | tee "results/gallery-$d.txt"
+            mkdir -p "$d/NLP_Suite/config"
+            cp lib/config_defaults/*.csv "$d/NLP_Suite/config/"
+            NLP_GALLERY_SRC="$PWD/$d/NLP_Suite/src" NLP_GALLERY_NO_BROWSER=1 "$d/NLP_Suite/${{ matrix.py }}" tests/gui_gallery.py 2>&1 | tee "results/gallery-$d.txt"
             mkdir -p "results/gallery-$d"
             mv tests/gui_gallery.html tests/gui_screenshots "results/gallery-$d/" 2>/dev/null || true
           done
+
+      - name: Gallery, candidate against baseline (the GUIs whose screenshots differ; also in the job summary)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install pillow
+          python .github/release-checks/gallery_diff.py results/gallery-base/gui_screenshots results/gallery-cand/gui_screenshots 2>&1 | tee results/gallery-diff.txt
 
       - name: Summary (probes, bundle_gate verdict, layout and gallery counts)
         if: always()
@@ -137,6 +155,7 @@ jobs:
             echo "===== layout-$d: $(grep -E '^[0-9]+ GUIs:' results/layout-$d.txt 2>/dev/null)"
             echo "===== gallery-$d: $(ls results/gallery-$d/gui_screenshots 2>/dev/null | wc -l) screenshots"
           done
+          echo "===== results/gallery-diff.txt"; cat results/gallery-diff.txt 2>/dev/null || echo "(missing)"
 
       - name: Upload results
         if: always()
@@ -147,8 +166,10 @@ jobs:
           retention-days: 30
 
   # Tool sweep: each tool's real run() on lib/sampleData, on each zip's own python-env and src/.
+  # Off with sweep: false (docs/future-work.md section 14). The tag's publish step accepts a run either way.
   sweep:
     needs: build
+    if: inputs.sweep
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -207,7 +228,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install openpyxl
 
       - name: Sweep
@@ -226,7 +247,7 @@ jobs:
 
   sweep-compare:
     needs: sweep
-    if: always()
+    if: always() && inputs.sweep
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -244,7 +265,7 @@ jobs:
           merge-multiple: true
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: pip install openpyxl
       - name: Compare
         run: |
@@ -261,7 +282,7 @@ jobs:
           path: sweep-compare.txt
           retention-days: 30
 
-  # The self-updater (docs/future-work.md §14): the baseline's own updater installs the candidate.
+  # The self-updater (docs/future-work.md, Release checks): the baseline's own updater installs the candidate.
   self-update:
     needs: build
     timeout-minutes: 120
@@ -285,7 +306,7 @@ jobs:
         run: mkdir -p base_zip && curl -fSL -o "base_zip/${{ matrix.artifact }}.zip" "https://github.com/NLP-Suite/NLP-Suite/releases/download/v$BASE/${{ matrix.artifact }}.zip"
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - name: Update ${{ env.BASE }} to the candidate with ${{ env.BASE }}'s own updater
         run: |
           set -o pipefail

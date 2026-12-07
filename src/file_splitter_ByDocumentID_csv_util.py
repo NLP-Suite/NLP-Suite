@@ -4,8 +4,7 @@
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
+import csv_words_util
 import IO_files_util
 
 
@@ -13,7 +12,7 @@ import IO_files_util
 # should at least contain a column called 'Document ID'
 # the script would group by it and then save them separately
 def split_NLP_Suite_csv_output_by_document_id(inputFilename, outputDir):
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     head, tail = os.path.split(inputFilename)
     base_name = tail[:-4] + "_Document_"
     grouped = df.groupby(["Document ID"])

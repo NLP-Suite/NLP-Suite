@@ -1,0 +1,9 @@
+# How build_tips.py turns a TIPS .md file into its pdf. The look (page, type, title, tables, pictures) is in
+# tips.typst, a Typst template for pandoc; html.lua keeps the bits of HTML the .md files use.
+from: gfm+yaml_metadata_block
+pdf-engine: typst
+template: tips.typst
+variables:
+  toc-depth: 2
+filters:
+  - html.lua

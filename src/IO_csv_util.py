@@ -8,8 +8,7 @@ import csv
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
+import csv_words_util
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -102,9 +101,12 @@ def get_csvfile_headers(csvFile, ask_Question=False):
 def get_csvfile_headers_pandas(inputFilename):
     # index_col = 0 excludes the first column, an ID column; but... we need that column
     # headers = pd.read_csv(inputFilename, index_col=0, nrows=0).columns.tolist()
+
     try:
-        headers = pd.read_csv(inputFilename, nrows=0, encoding="utf-8", on_bad_lines="skip").columns.tolist()
-    except:
+        headers = csv_words_util.read_csv(
+            inputFilename, nrows=0, encoding="utf-8", on_bad_lines="skip"
+        ).columns.tolist()
+    except Exception:
         headers = []
     return headers
 
@@ -152,10 +154,8 @@ def get_headerValue_from_columnNumber(headers, column_number=0):
 # returns a sorted list of DISTINCT values or a string of comma-separated values (to be used, for instance, for a wordcloud)
 # since a set contains only unique values, it cannot be used as such to construct wordclouds images
 def get_csv_field_values(inputFilename, column_name, uniqueValues=True, returnList=True):
-    if uniqueValues:
-        unique_values = set()
-    else:
-        unique_values = ""
+    """A column's values: uniqueValues, the distinct values sorted (capitalized names first); otherwise the
+    non-empty values as one string, last row first, each followed by ", ". [""] for no file or column."""
     if inputFilename == "" or column_name == "":
         return [""]
 
@@ -166,16 +166,11 @@ def get_csv_field_values(inputFilename, column_name, uniqueValues=True, returnLi
         col_num = get_columnNumber_from_headerValue(fields, column_name, inputFilename)
         if col_num == None:
             return [""]
-        for row in csvreader:
-            if uniqueValues:
-                unique_values.add(row[col_num])
-                # convert set to list; to obtain a string of values simply str(sorted_unique_values)
-                # the list is sorted with proper names, with capital initial first, then the improper names
-                sorted_unique_values = sorted(unique_values)
-                list(sorted_unique_values)
-            elif row[col_num] != "":
-                unique_values = row[col_num] + ", " + unique_values
-    return unique_values
+        values = [row[col_num] for row in csvreader]
+    # sorted once at the end: sorting after every row took minutes on a 30,000-term dictionary (#517)
+    if uniqueValues:
+        return sorted(set(values))
+    return "".join(value + ", " for value in reversed(values) if value != "")
 
 
 # get the number of records and columns of a csv file
@@ -192,11 +187,14 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
     entire file into a DataFrame just to take .shape off it.
 
     Columns come from the header alone, so a header-only file still reports its column count."""
+
     nRecords = 0
     nColumns = 0
     try:
-        nColumns = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, nrows=0).shape[1]
-        for chunk in pd.read_csv(
+        nColumns = csv_words_util.read_csv(
+            inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, nrows=0
+        ).shape[1]
+        for chunk in csv_words_util.read_csv(
             inputFilename, encoding=encodingValue, on_bad_lines="skip", dtype=str, chunksize=100000
         ):
             nRecords += len(chunk)
@@ -208,10 +206,11 @@ def GetNumberOf_Records_Columns_inCSVFile(inputFilename, encodingValue="utf-8"):
 
 # inputFile has path
 def GetMaxValueInCSVField(inputFilename, algorithm="", columnHeader="Document ID", encodingValue="utf-8"):
+
     maxvalue = 0
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-    except:
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    except Exception:
         mb.showwarning(
             title="csv file error",
             message="Decoding error encountered due to non-ASCII characters in the file\n\n"
@@ -221,7 +220,7 @@ def GetMaxValueInCSVField(inputFilename, algorithm="", columnHeader="Document ID
         return 0
     try:
         column = df[columnHeader]
-    except:
+    except Exception:
         if algorithm != "":
             msg = (
                 "\n\nThe '"
@@ -257,7 +256,7 @@ def df_to_csv(window, data_frame, outputFilename, headers=None, index=False, lan
             if headers != None:
                 data_frame.to_csv(outputFilename, columns=headers, index=index, encoding=language_encoding)
             else:
-                data_frame = data_frame.applymap(
+                data_frame = data_frame.map(  # applymap before pandas 2.1, removed in 3
                     lambda x: x.encode("utf-8", "replace").decode("utf-8") if isinstance(x, str) else x
                 )
                 data_frame.to_csv(outputFilename, columns=headers, header=None, index=index, encoding=language_encoding)
@@ -286,6 +285,8 @@ def df_to_csv(window, data_frame, outputFilename, headers=None, index=False, lan
 
 # TODO this is a quick way to still use the old-fashioned way of saving a csv fle
 def list_to_csv(window, list_output, outputFilename, colnum=0, encoding="utf-8"):
+    import pandas as pd
+
     error = False
     if not isinstance(list_output, list):
         return True
@@ -333,6 +334,8 @@ def openCSVOutputFile(outputCSVFilename, IO="w", encoding="utf-8", errors="ignor
 
 
 def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=None):
+    import pandas as pd
+
     import IO_files_util
 
     # TODO must check for data_files passed
@@ -340,26 +343,9 @@ def extract_from_csv(inputFilename, outputDir, data_files, columns_to_export=Non
         inputFilename, "", outputDir, ".csv", "extract", "", "", "", "", False, True
     )
 
-    df = pd.DataFrame(pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip"))
+    df = pd.DataFrame(csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip"))
     # TODO must extract columns by specific values passed
     df.to_csv(outputFilename, encoding="utf-8", columns=columns_to_export, index=False)
-    return outputFilename
-
-
-# convert an xlsx file to csv
-def convert_Excel_to_csv(inputFilename, outputDir, headers=None):
-    # importing pandas as pd
-    # Read and store content of an excel file
-    read_file = pd.read_excel(inputFilename)
-
-    # Write the dataframe object
-    # into csv file
-    outputFilename = outputDir + os.sep + "Test.csv"
-    read_file.to_csv(outputFilename, encoding="utf-8", index=None, header=True)
-
-    # read csv file and convert into a dataframe object
-    df = pd.DataFrame(pd.read_csv(outputFilename, encoding="utf-8", on_bad_lines="skip"))
-    df.to_csv(outputFilename, encoding="utf-8", columns=headers, index=False)
     return outputFilename
 
     # show the dataframe
@@ -368,7 +354,8 @@ def convert_Excel_to_csv(inputFilename, outputDir, headers=None):
 # sort a csv file by a set of columns
 # headers_tobe_sorted is a list of type ['Document ID','Sentence ID']
 def sort_csvFile_by_columns(inputFilename, outputFilename, headers_tobe_sorted):
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     df = df.sort_values(by=headers_tobe_sorted)
     df.to_csv(outputFilename, encoding="utf-8", index=False)
 
@@ -391,7 +378,7 @@ def dressFilenameForCSVHyperlink(fileName):
 def undressFilenameForCSVHyperlink(fileName):
     try:
         fileName = fileName.replace('=hyperlink("', "")
-    except:
+    except Exception:
         return fileName
     fileName = fileName.replace('")', "")
     return fileName
@@ -401,24 +388,26 @@ def undressFilenameForCSVHyperlink(fileName):
 #   the function will remove the hyperlinks from every col & row
 # returns a boolean True and the filename no_hyperlink_filename
 def remove_hyperlinks(inputFilename):
+    import pandas as pd
+
     try:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except pd.errors.ParserError:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter")
-    except:
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter")
+    except Exception:
         print("Error: failed to read the csv file named: " + inputFilename)
         return False, ""
     # data = pd.read_csv(inputFilename)
     try:
         document = data["Document"]
-    except:
+    except Exception:
         no_hyperlink_filename = inputFilename
         return True, no_hyperlink_filename
     new_document = []
     for i in document:
         try:
             new_document.append(IO_files_util.getFilename(i)[2])  # 0 for tail; 2 for full path
-        except:
+        except Exception:
             continue
     data["Document"] = new_document
     no_hyperlink_filename = (
@@ -432,6 +421,7 @@ def remove_hyperlinks(inputFilename):
 # header1 is old header, header2 is new header
 # returns True if header is changed successfully; otherwise false
 def rename_header(inputFilename, header1, header2):
+
     headerFound = False
     if not inputFilename.endswith(".csv"):
         mb.showwarning(
@@ -449,7 +439,7 @@ def rename_header(inputFilename, header1, header2):
         if header1 == header:
             ID = get_columnNumber_from_headerValue(headers, header1, inputFilename)
             # If Column A is 'Word' (coming from CoreNLP NER annotator), rename to 'Location'
-            temp = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+            temp = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
             if temp.columns[ID] == header1:
                 temp = temp.rename(columns={header1: header2})
                 temp.to_csv(inputFilename, encoding="utf-8", index=False)
@@ -467,78 +457,6 @@ def rename_header(inputFilename, header1, header2):
             + "'.\n\nPlease, check the file and try again.",
         )
     return headerFound
-
-
-def export_csv_to_text(inputFilename, outputDir, column=None, column_list=[]):
-    filename, file_extension = os.path.splitext(inputFilename)
-
-    if inputFilename == "" or file_extension != ".csv":
-        mb.showwarning(
-            title="File type error",
-            message="The file\n\n"
-            + inputFilename
-            + "\n\nis not an expected csv file. Please, check the file and try again.",
-        )
-        return
-    if column != None and len(column_list) != 0:
-        mb.showwarning(
-            title="Field(s) input error",
-            message="Cannot have field and field_list as filter at the same time.\n\nPlease, select one and try again.",
-        )
-        return
-    if column == None and len(column_list) == 0:
-        # reading csv file
-        text = open(inputFilename, encoding="utf-8", errors="ignore")
-
-        # joining with space content of text
-        text = " ".join([i for i in text])
-        # replacing ',' by space
-        text = text.replace(",", " ")
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
-
-    elif len(column_list) == 0:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-        if column not in df.columns:
-            mb.showwarning(
-                title="csv file error",
-                message="The selected csv file\n\n"
-                + inputFilename
-                + "\n\ndoes not contain the column header\n\n"
-                + column,
-            )
-            return
-
-        a = list(df[column])
-        # converting list into string and then joining it with space
-        text = "\n".join(str(e) for e in a)
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
-    else:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
-
-        for column in column_list:
-            if column not in df.columns:
-                mb.showwarning(
-                    title="csv file error",
-                    message="The selected csv file\n\n"
-                    + inputFilename
-                    + "\n\ndoes not contain the column header\n\n"
-                    + column,
-                )
-                return
-
-        text = df[column_list].to_csv(encoding="utf-8", index=False)
-        # replacing ',' by space
-        text = text.replace(",", " ")
-        with open(
-            outputDir + "/" + os.path.basename(inputFilename) + ".txt", "w", encoding="utf-8", errors="ignore"
-        ) as text_file:
-            text_file.write(text)
 
 
 def df_to_list_w_header(df):
@@ -561,6 +479,8 @@ def df_to_list(df):
 
 
 def list_to_df(tag_list):
+    import pandas as pd
+
     header = tag_list[0]
     df = pd.DataFrame(tag_list[1:], columns=header)
     return df
@@ -570,6 +490,8 @@ def header_check(inputFile):
     # Canonical version (was duplicated in charts_util). Returns the column positions of
     # Sentence ID, Document ID, Document, any Frequency-like columns (Frequency/Number of/Score -
     # possibly several, hence a list), and the full header list. inputFile may be a csv path or a df.
+    import pandas as pd
+
     sentenceID_pos = ""
     docCol_pos = ""
     docName_pos = ""
@@ -594,38 +516,6 @@ def header_check(inputFile):
         try:
             for i in range(0, len(result)):
                 frequency_pos.append(header.index(result[i]))
-        except:
+        except Exception:
             pass
     return sentenceID_pos, docCol_pos, docName_pos, frequency_pos, header
-
-
-def sort_by_column(input, column):
-    if isinstance(input, pd.DataFrame):
-        df = input
-    else:
-        df = pd.read_csv(input, encoding="utf-8", on_bad_lines="skip")
-    col_list = set(df[column].tolist())
-    df_list = [df[df[column] == value] for value in col_list]
-    return df_list
-
-
-def slicing_dataframe(df, columns):
-    df = df[columns]
-    return df
-
-
-def rename_df(df, col):
-    for index, row in df.iterrows():
-        if row[col] != "":
-            name = row[col]
-            break
-    df.rename(columns={"Frequency": name + " Frequency"}, inplace=True)
-    df = df.drop(columns=[col])
-    return df
-
-
-# sortOrder = True (descending 3, 2, 1)
-# sortOrder = False (ascending 1, 2, 3)
-def sort_data(ExcelChartData, sortColumn, sortOrder):
-    sorted_data = sorted(ExcelChartData, key=lambda tup: tup[sortColumn], reverse=sortOrder)
-    return sorted_data

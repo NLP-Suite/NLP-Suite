@@ -110,18 +110,11 @@ def _stanza_basic_many(texts, lang):
 
 
 def _spacy_model(lang):
-    import spacy
-
     if lang not in _spacy_nlp:
-        model = lang + "_core_web_sm"
-        try:
-            _spacy_nlp[lang] = spacy.load(model)
-        except OSError:
-            import subprocess
-            import sys
+        import spacy_model_util
 
-            subprocess.check_call([sys.executable, "-m", "spacy", "download", model])
-            _spacy_nlp[lang] = spacy.load(model)
+        # the small model: lemmas and POS tags, where the transformer one would be slower for the same answer
+        _spacy_nlp[lang] = spacy_model_util.load(lang, transformer=False)
     return _spacy_nlp[lang]
 
 

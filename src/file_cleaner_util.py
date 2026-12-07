@@ -219,6 +219,26 @@ def check_typesetting_hyphenation(
 
 
 # replace - followed by a hard carriage return \r at the end of a line with a blank joined to the beginning of the next line
+def join_hyphenation(text):
+    """Join the words split by an end-of-line typesetting hyphen (#1520): 'gath-' at the end of a line and 'ered'
+    at the start of the next become 'gathered' at the start of the next. A dash after a space is not hyphenation,
+    and a hyphen on the last line has nothing to join. Returns (text, number of hyphens joined)."""
+    lines = text.split("\n")
+    out = []
+    holdover = ""
+    joined = 0
+    for i, line in enumerate(lines):
+        line = holdover + line
+        holdover = ""
+        is_last = i == len(lines) - 1 or (i == len(lines) - 2 and lines[-1] == "")
+        if line.endswith("-") and len(line) >= 2 and line[-2] not in " -" and not is_last:
+            line, _, part = line.rpartition(" ")
+            holdover = part[:-1]
+            joined += 1
+        out.append(line)
+    return "\n".join(out), joined
+
+
 def remove_typeseting_hyphenation(
     window,
     inputFilename,
@@ -261,54 +281,53 @@ def remove_typeseting_hyphenation(
         )
         return
 
-    docID = 0
     files = IO_files_util.getFileList(
         inputFilename, inputDir, fileType="txt", silent=False, configFileName=configFileName
     )
     nDocs = len(files)
     if nDocs == 0:
         return
-    for infile in files:
-        docID = docID + 1
+    removed_hyphens = 0
+    changed = 0
+    for docID, infile in enumerate(files, start=1):
         head, tail = os.path.split(infile)
-        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)
-        removed_hyphens = 0
-        # remove_typeseting_hyphenation
+        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)  # noqa: T201
+        with open(infile, encoding="utf-8", errors="ignore") as source:
+            text, n = join_hyphenation(source.read())
+        if n == 0:  # only the files with typesetting hyphens are written (#1520)
+            continue
+        removed_hyphens += n
+        changed += 1
         if inputDir != "":
             # do not modify the filename when processing multiple files in a directory
             #   this way, they can be copied directly over the inputDir
             outfile = outputDir + os.sep + tail
         else:
             outfile = outputDir + os.sep + tail.replace(".txt", label + ".txt")
-        # outfile = outputDir + os.sep + tail.replace('.txt',label+'.txt')
-        with (
-            open(infile, encoding="utf-8", errors="ignore") as source,
-            open(outfile, "w", encoding="utf-8", errors="ignore") as dest,
-        ):
-            holdover = ""
-            for line in source.readlines():
-                line = line.rstrip("\n")
-                if line.endswith("-"):
-                    if len(line) >= 2:
-                        if line[-2] == " ":  # do not convert - preceded by a space
-                            continue
-                    removed_hyphens += 1
-                    lin, _, e = line.rpartition(" ")
-                else:
-                    lin, e = line, ""
-                dest.write(f"{holdover}{lin}\n")
-                holdover = e[:-1]
+        with open(outfile, "w", encoding="utf-8", errors="ignore") as dest:
+            dest.write(text)
     if removed_hyphens > 0:
         if inputDir != "":
             save_msg = (
-                "\n\nOutput files saved in the subdirectory " + outputDir + " of the same directory of input files."
+                "\n\nThe "
+                + str(changed)
+                + " file(s) with hyphens removed are saved in the subdirectory "
+                + outputDir
+                + " of the same directory of input files; the other files are unchanged and not copied."
             )
         else:
             save_msg = "\n\nOutput file saved in the same directory of the input file with " + label + ".txt ending."
     else:
-        save_msg = ""
+        save_msg = "\n\nNo file was written."
     mb.showwarning(
-        "Warning", str(removed_hyphens) + " end-line typesetting hyphens removed from the input file(s)." + save_msg
+        "Warning",
+        str(removed_hyphens)
+        + " end-line typesetting hyphens removed from "
+        + str(changed)
+        + " of "
+        + str(nDocs)
+        + " input file(s)."
+        + save_msg,
     )
     # always open outputDir
     IO_files_util.openExplorer(window, head)
@@ -1186,36 +1205,25 @@ def convert_2_ASCII(window, inputFilename, inputDir, outputDir, configFileName):
 
 # TODO to be completed w/o opening and closing the txt file for every string processed
 # Finished
-# def find_replace_string_csvINPUT(window, inputFilename_txt, inputFilename_csv, outputDir, openOutputFiles):
-# 	df = pd.read_csv(inputFilename_csv)
-# 	try:
-# 		original = df['Original']
-# 		corrected = df['Corrected']
-# 	except:
-# 		mb.showwarning(title='CSV Spelling File',
-# 					   message='Please, select a csv file with spelling correction information, or check the headers of that csv file for Original and Corrected')
-# 		print(
-# 			"Please select a csv file with spelling correction information, or check the header of that csv file for Original and Corrected")
-# 		return
+def replacement_pairs(rows):
+    """The (old, new) string pairs of a Find & Replace csv file, read as rows with the header first (#1524).
 
-# 	# loop through input spelling csv file for each spelling error to replaced
-# 	l = len(original)
-# 	outputstring = ''
-# 	outputFilename = IO_files_util.generate_output_file_name(inputFilename_txt, '', outputDir, '.txt', "spelling","corrected")
-# 	with open(inputFilename_txt, 'r+',encoding='utf_8',errors='ignore') as file:
-# 		fullText = file.read()
-# 	for i in range(l):
-# 		if corrected[i] != '':
-# 			print('Original: ', original[i], ' Corrected: ', corrected[i])
-# # 			find_replace_string(window, inputFilename_txt, inputDir, outputDir, openOutputFiles,
-# # 												  string_IN=original[i], string_OUT=corrected[i])
-
-# 		if (string_IN in fullText):
-# 			fullText = str(fullText).replace(str(string_IN), str(string_OUT))
-# 			docError = docError + 1
-# 			file.seek(0)
-# 			file.write(fullText)
-# 			file.close()
+    The spell checker's csv files have 'Original' and 'Corrected' columns, used wherever they are; any other csv
+    gives its first two columns, whatever their headers, and the rest are ignored. An empty new string deletes
+    the old one; a row with no old string is skipped. None if the file has fewer than two columns."""
+    if not rows or len(rows[0]) < 2:
+        return None
+    header = [h.strip() for h in rows[0]]
+    if "Original" in header and "Corrected" in header:
+        old_col, new_col = header.index("Original"), header.index("Corrected")
+    else:
+        old_col, new_col = 0, 1
+    pairs = []
+    for row in rows[1:]:
+        old = row[old_col].strip() if len(row) > old_col else ""
+        if old:
+            pairs.append((old, row[new_col].strip() if len(row) > new_col else ""))
+    return pairs
 
 
 def find_replace_string(

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="97726c0e55dc41249303a1178f2f5ec2-0" class="displacy" width="142" height="101.5" direction="ltr" style="max-width: none; height: 101.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="53.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">Le</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="53.5">
+    <tspan class="displacy-word" fill="currentColor" x="86">Japon</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="86"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-97726c0e55dc41249303a1178f2f5ec2-0-0" stroke-width="1.5px" d="M40,29.5 40,20.166666666666664 86.0,20.166666666666664 86.0,29.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-97726c0e55dc41249303a1178f2f5ec2-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">det</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M40,31.5 L36,23.5 44,23.5" fill="currentColor"/>
+</g>
+</svg>

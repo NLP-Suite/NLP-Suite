@@ -15,7 +15,6 @@ if (
 
 import csv
 import os
-import re
 import tkinter.messagebox as mb
 
 import matplotlib.patches as mpatches
@@ -23,6 +22,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import character_names_util
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 import IO_internet_util
@@ -61,103 +62,12 @@ def _extract_persons_from_sentence(sent):
     return persons
 
 
-def _strip_possessive(name):
-    """ "Harry's" and "Harrys" are Harry. NER hands back the possessive form of a
-    name often enough that leaving it alone produced a separate character with
-    1,890 sentences of its own in the Harry Potter corpus."""
-    name = name.strip()
-    for suffix in ("’s", "'s", "’", "'"):
-        if name.endswith(suffix) and len(name) > len(suffix) + 1:
-            return name[: -len(suffix)].strip()
-    if len(name) > 2 and name.endswith("s") and not name.endswith("ss"):
-        return name  # 'Harrys' -> left alone here; the map below folds it in
-    return name
-
-
-# Words that are not part of a name, and must not be what two names are matched on.
-_TITLES = {
-    "mr",
-    "mrs",
-    "ms",
-    "miss",
-    "dr",
-    "doctor",
-    "professor",
-    "prof",
-    "sir",
-    "lady",
-    "lord",
-    "madam",
-    "madame",
-    "uncle",
-    "aunt",
-    "auntie",
-    "the",
-    "a",
-    "an",
-    "of",
-    "and",
-}
-
-
-def _name_tokens(name):
-    """The words of a name that identify a person: no titles, no punctuation."""
-    cleaned = re.sub(r"[^\w\s]", " ", name.lower())
-    return {w for w in cleaned.split() if w and w not in _TITLES}
-
-
-def _normalize_character_name(name, canonical_map):
-    """Fold a name into the one already seen for that person.
-
-    Matching is on WORDS, and only when one name's words are all contained in
-    the other's: "Harry" and "Mr. Potter" both fold into "Harry Potter". It used
-    to be a raw substring test, which is a different thing entirely - "ron" is
-    inside "the leaky cauld-RON", and "gran" inside "hermione GRAN-ger", so Ron
-    and Hermione were absorbed into a pub and a grandmother.
-
-    A name that could belong to two different people already seen is left alone.
-    Uniqueness is the safeguard: guessing which character a mention belongs to
-    would be worse than reporting them separately, and the CSV shows the split.
-
-    *canonical_map* is shared by the WHOLE corpus. Rebuilt per document, each of
-    199 Harry Potter files chose its own canonical form, so one person came out
-    as Harry, Harry's, Harry Potter, Harrys and The Cave Harry.
-    """
-    name = _strip_possessive(name)
-    lower = name.lower().strip()
-    if not lower:
-        return name
-    # every entry is (the name to use, the tokens of THAT name) - an alias keeps
-    # its canonical form's tokens, so aliases never widen what will match next
-    if lower in canonical_map:
-        return canonical_map[lower][0]
-
-    tokens = _name_tokens(name)
-    if tokens:
-        candidates = {}
-        for canon, canon_tokens in canonical_map.values():
-            if canon_tokens and (tokens <= canon_tokens or canon_tokens <= tokens):
-                candidates[canon] = canon_tokens
-        if len(candidates) == 1:
-            canon, canon_tokens = next(iter(candidates.items()))
-            canonical_map[lower] = (canon, canon_tokens)
-            return canon
-
-    canonical_map[lower] = (name, tokens)
-    return name
-
-
-def characters_of_sentence(persons, canonical_map):
-    """The characters one sentence's PERSON mentions stand for, in alphabetical order.
-
-    The first variant registered in *canonical_map* names the character for the whole corpus, so the order
-    matters: *persons* is a set, whose order changes with each run's hash seed, and a sentence with "Robin"
-    and "Robin Ellacott" named her either way from one run to the next. The mentions are taken fullest name
-    first (most name words, then longest), then alphabetically, so the same corpus always gives the same names.
-    """
-    ordered = sorted(persons, key=lambda p: (-len(_name_tokens(p)), -len(p), p))
-    characters = {_normalize_character_name(p, canonical_map) for p in ordered}
-    return sorted(characters) or ["_NARRATOR/UNATTRIBUTED_"]
+# the name folding moved to character_names_util, shared with the character network and quote attribution
+_strip_possessive = character_names_util._strip_possessive
+_TITLES = character_names_util._TITLES
+_name_tokens = character_names_util._name_tokens
+_normalize_character_name = character_names_util._normalize_character_name
+characters_of_sentence = character_names_util.characters_of_sentence
 
 
 def analyze_file(filepath, nlp_pipeline, doc_id, canonical_map=None):
@@ -200,9 +110,8 @@ def analyze_conll_table(conll_path):
     same (fast, lexicon-based) NRC scoring. Per (document, sentence, PERSON character) a row with the 8 NRC
     emotion scores; character names are normalized across the WHOLE corpus, exactly as analyze_file does
     it. Returns [] if the table lacks the needed columns (the caller then parses)."""
-    import pandas as pd
 
-    df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
     formcol = "Form" if "Form" in df.columns else ("Word" if "Word" in df.columns else None)
     if not formcol or not {"NER", "Sentence ID", "Document ID"}.issubset(df.columns):
         return []
@@ -338,7 +247,7 @@ def plot_character_arcs(df, character, outputDir, base_name, window_size=5):
     fig.suptitle(f"Emotion Arc — {character}   ({base_name})", fontsize=13)
     # fig.text, not fig.supxlabel: the latter needs matplotlib 3.4 and this suite pins older
     # versions in places, where it would be an AttributeError at chart time
-    fig.text(0.5, 0.012, f"{character}'s appearances, in order — {xnote}", ha="center", fontsize=10)
+    fig.text(0.5, 0.012, f"{character}'s appearances, in order ({xnote})", ha="center", fontsize=10)
     fig.text(0.008, 0.5, "Emotion Intensity", va="center", rotation="vertical", fontsize=10)
     fig.tight_layout(rect=(0.02, 0.03, 1, 0.96))
 
@@ -540,7 +449,7 @@ _ARC_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8">
   <b>Reading these numbers</b>
   <p>An emotion score belongs to the <b>sentence the character appears in</b>, not to the character.
      The NRC lexicon scores the whole sentence, so a calm character standing in a frightening room
-     scores fear. This measures the emotional colour of the prose <i>around</i> a character — a real
+     scores fear. This measures the emotional colour of the prose <i>around</i> a character, which is a real
      thing, but not the character's own feeling, and it should not be reported as one.</p>
   <p>Characters in the same book <b>tend to come out looking alike</b>, because the ranking largely
      reflects the book's vocabulary rather than a difference between them. Compare the SHAPE of an
@@ -720,7 +629,7 @@ function subtitle(){
     el.textContent = DATA.base + ' · ' + picked.join(' vs ') + ' · ' + emo + ' · ' +
       (byCorpus
          ? 'lined up in the book, so the same x is the same moment'
-         : 'each arc over its OWN appearances — the same x is NOT the same moment');
+         : 'each arc over its own appearances, so the same x is not the same moment');
     return;
   }
   var c = chart();
@@ -826,7 +735,7 @@ function redraw(){ subtitle(); draw(); }
       // "all eight" across several characters is sixteen-plus lines; refuse and say why
       this.value = emo;
       document.getElementById('sub').textContent =
-        'Comparing characters needs ONE emotion — remove a character to see all eight.';
+        'Comparing characters needs one emotion; remove a character to see all eight.';
       return;
     }
     emo = this.value;
@@ -1052,7 +961,7 @@ def plot_dominant_emotion_timeline(df, character, outputDir, base_name):
         ax.set_ylim(0, 1)
         ax.set_ylabel("share of emotion words", fontsize=9)
         ax.set_xlabel(
-            f"{character} across the narrative — {n_bins} stretches of about {per_bin} appearances each ({n} in all)",
+            f"{character} across the narrative: {n_bins} stretches of about {per_bin} appearances each ({n} in all)",
             fontsize=10,
         )
 
@@ -1153,7 +1062,7 @@ def main(
         writer.writerows(all_rows)
     filesToOpen.append(outputFilename)
 
-    df = pd.read_csv(outputFilename)
+    df = csv_words_util.read_csv(outputFilename)
     # one sentence axis for the corpus, so the charts can put the characters on
     # the same x and a gap means the character is absent
     df = add_corpus_position(df)

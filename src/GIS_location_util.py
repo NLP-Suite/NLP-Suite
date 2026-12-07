@@ -16,6 +16,7 @@ import tkinter.messagebox as mb
 import pandas as pd
 
 import CoNLL_util
+import csv_words_util
 import IO_csv_util
 
 # multi_word_location_prefix = "Republic of, People's, Kingdom of, south, South, north, North, west, east, los, new, san, las, la, hong, Soviet"
@@ -39,8 +40,8 @@ def extract_index(inputFilename, InputCodedCsvFile, encodingValue, location_var_
     # startTime = IO_user_interface_util.timed_alert(GUI_util.window, 3000, 'GIS extract_index ', 'Started running extract_index algorithm at',
     # 											   True, '', True, '', silent=True)
 
-    inputfile = pd.read_csv(InputCodedCsvFile, encoding=encodingValue, on_bad_lines="skip")
-    data = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+    inputfile = csv_words_util.read_csv(InputCodedCsvFile, encoding=encodingValue, on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     headers = data.columns.values.tolist()
     if len(inputfile) == 0:
         return []
@@ -70,7 +71,7 @@ def extract_NER_locations(window, conllFile, encodingValue, datePresent):
     # multi_word_location_prefix = re.sub("[^\w]", " ",  multi_word_location_prefix).split()
     if encodingValue == "":
         encodingValue = "utf-8"
-    dt = pd.read_csv(conllFile, encoding=encodingValue, on_bad_lines="skip")
+    dt = csv_words_util.read_csv(conllFile, encoding=encodingValue, on_bad_lines="skip")
     numDocs = dt["Document ID"].max()
     numRecords = dt["Record ID"].max()
     currentRecord = 0
@@ -178,7 +179,7 @@ def save_location(datePresent, currLocation, sentence, document, row):
             # NER may not be present when an external input csv file of locations is passed
             # locList.append([currLocation, row["Date"], row["NER"]])
             locList.append([currLocation, row["Date"], row["NER"], row["Sentence"], row["Document"]])
-        except:
+        except Exception:
             locList.append([currLocation, row["Date"], row["Sentence"], row["Document"]])
     else:
         locList.append([currLocation, row["NER"], row["Sentence"], row["Document"]])
@@ -197,10 +198,10 @@ def extract_csvFile_locations(
 
     # latin-1 for the Italian or the code will break
     try:
-        dt = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        dt = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
         count_row = dt.shape[0]  # gives number of row count
         # count_col = dt.shape[1]  # gives number of col count
-    except:
+    except Exception:
         mb.showerror(
             title="Input file error",
             message="There was an error in the function 'Extract csv locations' reading the input csv file\n"
@@ -272,7 +273,7 @@ def extract_csvFile_locations(
                         # check next row
                         try:
                             nextrow = dt.iloc[index + 1]
-                        except:
+                        except Exception:
                             nextrow = row
                         # spaCy and Stanza do not contain tokenEnd tokenBegin headers; code would break
                         # spaCy/Stanza NER output may also lack a 'Sentence' column
@@ -293,13 +294,13 @@ def extract_csvFile_locations(
                                 currLocation = row["Location"]
                             # sentence = row["Sentence"]
                             # document = row["Document"]
-                        except:
+                        except Exception:
                             currLocation = row["Location"]
                             pass
                         # locList.append(save_location(datePresent, currLocation, row)[0])
                         locList.append(save_location(datePresent, currLocation, sentence, document, row)[0])
                         currLocation = ""
-                except:
+                except Exception:
                     currLocation = row["Location"]
                     locList.append([row[locationColumnNumber], row[1]])
                     currLocation = ""

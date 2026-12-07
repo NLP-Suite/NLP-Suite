@@ -78,3 +78,50 @@ def test_voice_leaves_the_table_rows_alone():
     # the voice lists used to write 'was eaten' into the CoNLL row itself, which the tense list then showed
     assert [r[1] for r in rows] == ["It", "was", "eaten", "and", "they", "have", "gone"]
     assert tense_column(rows)["eaten"] == "Past Principle/Passive"
+
+
+# Modal tables (#1830) ---------------------------------------------------------------------------------------
+
+
+def modality(rows):
+    out = verb_util.verb_modality_data_preparation(rows)
+    return dict(out[3][1:]), dict(out[5][1:])
+
+
+def test_modals_are_matched_whatever_their_case():
+    types, values = modality(table(("Must", "MD"), ("we", "PRP"), ("go", "VB")))
+    assert types["Obligation"] == 1 and values["High-value Modals"] == 1
+
+
+def test_contracted_will_counts_as_will_would():
+    for form in ("'ll", "’ll", "'d", "’d"):
+        types, values = modality(table(("They", "PRP"), (form, "MD"), ("go", "VB")))
+        assert types["Will/Would"] == 1, form
+    types, values = modality(table(("They", "PRP"), ("'ll", "MD"), ("go", "VB")))
+    assert values["Median-value Modals"] == 1
+
+
+def test_ought_is_obligation_and_high_value():
+    types, values = modality(table(("You", "PRP"), ("ought", "MD"), ("to", "TO"), ("go", "VB")))
+    assert types["Obligation"] == 1 and values["High-value Modals"] == 1
+
+
+def test_have_to_and_be_to_are_high_value():
+    # semi-modals: not tagged MD, matched as have/be + to + verb
+    _, values = modality(table(("You", "PRP"), ("have", "VBP"), ("to", "TO"), ("go", "VB")))
+    assert values["High-value Modals"] == 1
+    rows = table(("He", "PRP"), ("is", "VBZ"), ("to", "TO"), ("leave", "VB"))
+    rows[1][2] = "be"  # the parser's lemma
+    _, values = modality(rows)
+    assert values["High-value Modals"] == 1
+
+
+def test_have_to_needs_a_verb_after_to():
+    # "went to the house": no modal; "have to the left" is not one either
+    _, values = modality(table(("I", "PRP"), ("have", "VBP"), ("to", "IN"), ("Paris", "NNP")))
+    assert values["High-value Modals"] == 0
+
+
+def test_form_is_not_a_modal():
+    types, _ = modality(table(("form", "MD")))
+    assert types["Obligation"] == 0

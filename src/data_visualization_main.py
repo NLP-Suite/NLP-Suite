@@ -18,7 +18,6 @@ import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
 
-import charts_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -56,6 +55,8 @@ def run_relational(
     Sankey_limit2_var,
     Sankey_limit3_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -183,6 +184,8 @@ def run_categorical(
     csv_files_list,
     csv_field_visualization_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -385,6 +388,8 @@ def run_temporal(
     calendar_date_var,
     calendar_value_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -491,6 +496,8 @@ def run_numeric(
     violin_points_var,
     violin_category_var,
 ):
+    import charts_util
+
     filesToOpen = []
     if inputFilename == "" or os.path.basename(inputFilename)[-4:] != ".csv":
         mb.showwarning(
@@ -1010,18 +1017,6 @@ reset_button_relational = tk.Button(
 reset_button_relational.place(x=620, y=42)
 
 
-def show_Gephi_options_list():
-    if len(csv_file_relational_field_list) == 0:
-        mb.showwarning(title="Warning", message="There are no currently selected Gephi options.")
-    else:
-        mb.showwarning(
-            title="Warning",
-            message="The currently selected Gephi options are:\n\n  "
-            + "\n  ".join(csv_file_relational_field_list)
-            + "\n\nPlease, press the Reset button (or ESCape) to start fresh.",
-        )
-
-
 # Gephi/vis.js row
 tab_help(
     tab_relational,
@@ -1108,7 +1103,7 @@ tab_help(
     tab_categorical,
     10,
     "Select a chart type from the dropdown menu: * (all), Colormap/heatmap, Comparative bar charts, Grouped bar, Stacked bar, Sunburst, Treemap, or Waffle chart.\n\n"
-    "STACKED BAR / GROUPED BAR / SUNBURST / TREEMAP / WAFFLE CHART: just select the chart type and press RUN — no extra options needed.\n\n"
+    "STACKED BAR / GROUPED BAR / SUNBURST / TREEMAP / WAFFLE CHART: just select the chart type and press RUN; no extra options are needed.\n\n"
     "COLORMAP/HEATMAP: configure Max rows, colors, and normalization on the Colormap row below.\n\n"
     "COMPARATIVE BAR CHARTS: select csv files to compare on the Comparative row below.\n\n"
     "Select * to run all available options.",
@@ -1462,7 +1457,7 @@ categorical_menu_var.trace_add("write", callback=lambda x, y, z: activate_csv_fi
 tab_help(
     tab_temporal,
     10,
-    "Select a visualization type:\n  Calendar heatmap — days × weeks grid colored by value; reveals seasonal patterns.\n  Time mapper — interactive HTML timeline.\n  Timeline plot — line chart via Excel/Plotly.",
+    "Select a visualization type:\n  Calendar heatmap: days × weeks grid colored by value; reveals seasonal patterns.\n  Time mapper: interactive HTML timeline.\n  Timeline plot: line chart via Excel/Plotly.",
 )
 
 temporal_options_lb = tk.Label(tab_temporal, text="Visualize temporal data")
@@ -1574,7 +1569,7 @@ tab_help(
     tab_numeric,
     10,
     "Select a visualization type: Boxplots, Bubble chart, Correlation heatmap, Excel/Plotly charts, Histogram, or Violin plot.\n\n"
-    "CORRELATION HEATMAP uses all numeric columns automatically — no Y-axis selection needed.",
+    "CORRELATION HEATMAP uses all numeric columns automatically, so no Y-axis selection is needed.",
 )
 
 visualization_basic_options_lb = tk.Label(tab_numeric, text="Visualization options")
@@ -2257,8 +2252,9 @@ def activate_all_options(*args):
     is_comparative = "Comparative" in cat_sel
     is_sunburst_treemap = "Sunburst" in cat_sel or "Treemap" in cat_sel
 
-    # Search field row — needed for all except Colormap (which uses its own row)
-    search_state = "normal" if (not is_colormap or is_all) else "disabled"
+    # Search field row: every chart reads it, Colormap included (its GroupBy, WHERE and displayed fields;
+    # greying it out for Colormap left RUN asking for fields that could not be entered: #1827)
+    search_state = "normal"
     csv_field_categorical_menu.configure(state=search_state)
     case_sensitive_checkbox.configure(state=search_state)
     search_values_categorical.configure(state=search_state)
@@ -2360,6 +2356,8 @@ temporal_menu_var.trace_add("write", activate_all_options)
 
 
 def run_command():
+    import charts_util
+
     active_tab = notebook.index(notebook.select())
     inputFile = input_csv_file_var.get() if input_csv_file_var.get() else GUI_util.inputFilename.get()
     outputDir = GUI_util.output_dir_path.get()

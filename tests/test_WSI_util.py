@@ -48,3 +48,39 @@ class TestSplitFoundMissing:
     def test_whole_words_only(self):
         sents = [(0, "the banker left", "a.txt")]
         assert WSI_util.split_found_missing(sents, ["bank"]) == ([], ["bank"])
+
+
+def test_a_rare_keyword_is_skipped_not_fatal(monkeypatch, tmp_path):
+    """A keyword too rare to cluster stopped the whole run with an uncaught ValueError, after its error box,
+    and the other keywords got nothing (tool sweep, 4 Dec 2026: "book" on a 100-document corpus). Now it is
+    skipped, the others are clustered, and one warning names the skipped words."""
+    import WSI_classes
+
+    class FakeClusterer:
+        def __init__(self, *a):
+            pass
+
+        def get_batches(self, seq, batch_size):
+            return seq, None, None, None
+
+        def get_embeddings(self, data, *a):
+            return data, False
+
+        def group_wordpiece(self, embeddings, w, do_wordpiece):
+            return embeddings
+
+        def cluster_embeddings(self, data, k_range, w, lamb=10000):
+            if w == "book":
+                raise WSI_classes.TooFewOccurrences(w, len(data), 2)
+            return {"k": 2}
+
+    warned = []
+    monkeypatch.setattr(WSI_util, "Clusterer", FakeClusterer)
+    monkeypatch.setattr(WSI_util, "_bert_first_download_alert_wsi", lambda: None)
+    monkeypatch.setattr(WSI_util.mb, "showwarning", lambda **k: warned.append(k["message"]))
+    monkeypatch.setattr(WSI_util.np, "save", lambda *a: None)
+    monkeypatch.setattr(WSI_util, "tqdm", lambda items, **k: items)  # stubbed in this file
+    sents = [(0, "the bank of the river"), (1, "a bank loan"), (2, "one book")]
+    kept = WSI_util.get_centroids(sents, ["bank", "book"], str(tmp_path), (2, 3))
+    assert kept == ["bank"]
+    assert len(warned) == 1 and '"book"' in warned[0]

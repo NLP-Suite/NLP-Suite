@@ -15,34 +15,30 @@ if (
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
-# Ignore error coming from df['Date'][index] = saved_date
-pd.options.mode.chained_assignment = None
-
 import tkinter as tk
 from tkinter import ttk
 
-import BERT_util
 import config_util  # used for Google API
 import CoNLL_util
 import constants_util
 import GIS_file_check_util
-import GIS_pipeline_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import spaCy_util
-import Stanford_CoreNLP_util
-import Stanza_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import GIS_pipeline_util
+    import Stanford_CoreNLP_util
+    import BERT_util
+    import spaCy_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -825,6 +821,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def activate_Google_API_geocode(*args):
     if geocoder_var.get() == "Google":
+        import GIS_pipeline_util  # here, not at the top: it imports pandas and geopy, and this runs at open
+
         key = GIS_pipeline_util.getGoogleAPIkey(window, "Google-geocode-API_config.csv")
         if key == "" or key == None:
             geocoder_var.set("Nominatim")
@@ -1057,16 +1055,25 @@ open_API_config_var.set("Google Maps")
 API = tk.OptionMenu(window, open_API_config_var, "Google Maps", "Google geocoding")
 y_multiplier_integer = GUI_IO_util.placeWidget(window, GUI_IO_util.label_columns, y_multiplier_integer, API, True)
 
-open_API_config_button = tk.Button()
-if "Maps" in open_API_config_var.get():
-    config_file = "Google-Maps-API_config.csv"
-else:
-    config_file = "Google-geocode-API_config.csv"
+
+def _view_Google_API_key(config_file):
+    import GIS_pipeline_util
+
+    GIS_pipeline_util.getGoogleAPIkey(window, config_file, True)
+
+
+def _selected_API_config_file():
+    # read at click time: the key file follows the menu beside the button (#1824)
+    if "Maps" in open_API_config_var.get():
+        return "Google-Maps-API_config.csv"
+    return "Google-geocode-API_config.csv"
+
+
 open_API_config_button = tk.Button(
     window,
     width=GUI_IO_util.open_file_directory_button_width,
     text="",
-    command=lambda: GIS_pipeline_util.getGoogleAPIkey(window, config_file, True),
+    command=lambda: _view_Google_API_key(_selected_API_config_file()),
 )
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1118,6 +1125,8 @@ def activate_Google_API_Google_Maps(*args):
             )
         return
     if "Maps" in GIS_package_var.get():
+        import GIS_pipeline_util  # here, not at the top: it imports pandas and geopy, and this runs at open
+
         key = GIS_pipeline_util.getGoogleAPIkey(window, "Google-Maps-API_config.csv")
         if key == "" or key == None:
             GIS_package_var.set("Google Earth Pro")
@@ -1142,7 +1151,7 @@ videos_lookup = {"GIS: From texts to maps": "https://www.youtube.com/watch?v=kIg
 videos_options = "GIS: From texts to maps"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "GIS (Geographic Information System): Mapping Locations": "TIPS_NLP_GIS (Geographic Information System).pdf",

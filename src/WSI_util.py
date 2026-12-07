@@ -34,6 +34,7 @@ import os
 import pickle
 import random
 import re
+import shutil
 
 import numpy as np
 import spacy
@@ -41,7 +42,8 @@ from tqdm import tqdm
 from transformers import BertModel, BertTokenizer
 
 import IO_files_util
-from WSI_classes import Clusterer, Matcher
+from WSI_classes import Clusterer, Matcher, TooFewOccurrences
+import WSI_senses_util
 
 SEED = 0
 batch_size = 32
@@ -222,7 +224,8 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
     c_path = f"{Word2Vec_Dir}/output/centroids"
     if not os.path.exists(c_path):
         os.makedirs(c_path)
-    # get centroids
+    # get centroids; a keyword too rare to cluster is skipped (it used to stop the whole run)
+    too_few = []
     for w in tqdm(all_vocab, total=len(all_vocab), desc="Generating sense centroids..."):
         if sample is None:
             seq = [tpl for tpl in all_sent if w in tpl[1].split()]
@@ -231,10 +234,22 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
         batched_data, batched_words, batched_masks, batched_users = model.get_batches(seq, batch_size)
         embeddings, do_wordpiece = model.get_embeddings(batched_data, batched_words, batched_masks, batched_users, w)
         data = model.group_wordpiece(embeddings, w, do_wordpiece)
-        centroids = model.cluster_embeddings(data, k_range, w, lamb=10000)
+        try:
+            centroids = model.cluster_embeddings(data, k_range, w, lamb=10000)
+        except TooFewOccurrences as e:
+            too_few.append(e)
+            continue
         np.save(f"{c_path}/{w}.npy", centroids)
-
-    return all_vocab
+    if too_few:
+        mb.showwarning(
+            title="Keywords too rare",
+            message="Word sense induction needs a keyword to occur at least as often as the smallest number of "
+            "sense clusters, so these keywords are skipped:\n\n"
+            + "\n".join(f'"{e.word}": {e.occurrences} occurrence(s), {e.needed} needed' for e in too_few)
+            + "\n\nLower the range of sense clusters, choose more frequent words, or use a larger corpus.",
+        )
+    skipped = {e.word for e in too_few}
+    return [w for w in all_vocab if w not in skipped]
 
 
 def match_embeddings(all_sent, all_vocab, Word2Vec_Dir):
@@ -256,12 +271,13 @@ def match_embeddings(all_sent, all_vocab, Word2Vec_Dir):
     print("\nWord sense induction finished. Producing output files...\n")
 
 
-def get_cluster_sentences(Word2Vec_Dir):
-    # should export the file as a csv file so that items can be used for analyzing, sorting, opening exported filenames with hyperlinks
-    # should use the dressFilenameForCSVHyperlink in the filename IO_csv_util.dressFilenameForCSVHyperlink(tail)
+def get_cluster_sentences(Word2Vec_Dir, doc_paths=()):
+    """The per-keyword cluster text files and NLP_WSI_senses.csv (WSI_senses_util, #1575): every occurrence with
+    its sense, sentence and document (a hyperlink). doc_paths: the input documents in reading order."""
     s_paths = []
-    with open(f"{Word2Vec_Dir}/output/senses") as f:
-        tokens = f.read().split("\n")[:-1]
+    with open(f"{Word2Vec_Dir}/output/senses", encoding="utf-8") as f:
+        sense_lines = f.read().split("\n")[:-1]
+    tokens = sense_lines
     vocab = sorted(set([tok.split("\t")[1] for tok in tokens]))
     tokens = [tok.split("\t") for tok in tokens]
     d = {}
@@ -301,7 +317,25 @@ def get_cluster_sentences(Word2Vec_Dir):
     with open(f"{Word2Vec_Dir}/output/d.pickle", "wb") as f:
         pickle.dump(d, f)
 
+    sentences_by_document = {}
+    for path in doc_paths:
+        name = os.path.basename(path)
+        pickled = os.path.join(Word2Vec_Dir, "output", os.path.splitext(name)[0], "sentences.pickle")
+        if os.path.isfile(pickled):
+            with open(pickled, "rb") as f:
+                sentences_by_document[name] = pickle.load(f)
+    rows = WSI_senses_util.sense_rows(sense_lines, sentences_by_document, list(doc_paths))
+    s_paths.insert(0, WSI_senses_util.write(os.path.join(Word2Vec_Dir, WSI_senses_util.FILE_NAME), rows))
+
     return s_paths
+
+
+def remove_working_files(Word2Vec_Dir):
+    """Delete WSI's working folder (output/: sentence pickles, NumPy centroids, the raw senses file) once every
+    result is written; the results are in NLP_WSI_senses.csv and results/ (#1575)."""
+    working = os.path.join(Word2Vec_Dir, "output")
+    if os.path.isdir(working):
+        shutil.rmtree(working)
 
 
 def main():

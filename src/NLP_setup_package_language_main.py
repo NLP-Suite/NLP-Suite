@@ -4,11 +4,12 @@ from tkinter import ttk
 import tkinter.messagebox as mb
 
 import config_util
+import embedding_model_util
 import GUI_IO_util
 import GUI_util
 import reminders_util
-import spaCy_util
-import Stanza_util
+import stopwords_util
+import wordnet_version_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -20,8 +21,8 @@ IO_setup_display_brief = True
 GUI_size, y_multiplier_integer, increment = GUI_IO_util.GUI_settings(
     IO_setup_display_brief,
     GUI_width=GUI_IO_util.get_GUI_width(1),
-    GUI_height_brief=480,  # height at brief display
-    GUI_height_full=520,  # height at full display
+    GUI_height_brief=600,  # height at brief display
+    GUI_height_full=640,  # height at full display
     y_multiplier_integer=GUI_util.y_multiplier_integer,
     y_multiplier_integer_add=1,  # to be added for full display
     increment=1,
@@ -153,25 +154,26 @@ def display_available_options():
             language = "English"
         language_var.set(language)
     if package_var.get() == "Stanza":
-        try:
-            import stanza
+        # download the language's model only when it is not on disk (#1704): stanza.download() fetched Stanza's
+        # resource list from GitHub and re-checked the model every time this window opened (about 10 s)
+        import IO_internet_util
+        import NLP_package_languages_util
 
-            # lang_dict_rev will use alias, instead of lang_name, as found in resources.json
-            # e.g., stanza.download(Stanza_util.lang_dict_rev['en'])
-            stanza.download(Stanza_util.lang_dict_rev[language])
-        except:
-            import stanza.resources.common
-
-            DEFAULT_MODEL_DIR = stanza.resources.common.DEFAULT_MODEL_DIR
-            resources_path = os.path.join(DEFAULT_MODEL_DIR, "resources.json")
-            if not os.path.exists(resources_path):
-                mb.showwarning(
-                    title="Warning",
-                    message="The Stanza language models could not be downloaded. The file-path\n\n"
-                    + resources_path
-                    + "\n\ncould not be found.\n\nStanza is part of the NLP Suite, but its language models are downloaded the first time they are used. Please, make sure you are connected to the internet and try again.",
-                )
-                return
+        lang_dict, _ = IO_internet_util.stanza_languages()
+        # the menu lists display names (Chinese_Simplified for Stanza's Simplified_Chinese)
+        code_of = {NLP_package_languages_util.stanza_display_name(name): code for code, name in lang_dict.items()}
+        if language not in code_of:
+            mb.showwarning(
+                title="Warning",
+                message="The list of Stanza languages could not be read (its file, resources.json, is downloaded "
+                "from the internet the first time).\n\nPlease, make sure you are connected to the internet and "
+                "try again.",
+            )
+            return
+        if not IO_internet_util.ensure_stanza_model(
+            "NLP_setup_package_language_main.py", lang=code_of[language], window=window, language_name=language
+        ):
+            return  # the download failure has been shown
     memory_var.set(int(memory))
     document_length_var.set(int(document_length))
     limit_sentence_length_var.set(int(limit_sentence_length))
@@ -227,12 +229,9 @@ def get_str_package_display_area_value():
 
 
 def openConfigFile():
-    import time
-
     import IO_files_util
 
     IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
     # display_IO_setup(window, IO_setup_display_brief, temp_config_filename,
     #                  config_input_output_numeric_options, scriptName, silent)
 
@@ -346,13 +345,18 @@ global language_menu
 
 
 def get_available_languages():
+    # the language names only: spaCy_util and Stanza_util would load spaCy, Stanza and pandas (about 15 s)
+    import IO_internet_util
+    import NLP_package_languages_util
+
     languages_available = []
     if package_var.get() == "Stanford CoreNLP":
         languages_available = ["Arabic", "Chinese", "English", "German", "Hungarian", "Italian", "Spanish"]
     if package_var.get() in ("spaCy", "spaCy (transformer)"):
-        languages_available = spaCy_util.list_all_languages()
+        languages_available = NLP_package_languages_util.spacy_language_names()
     if package_var.get() == "Stanza":
-        languages_available = Stanza_util.list_all_languages()
+        lang_dict, _ = IO_internet_util.stanza_languages()
+        languages_available = NLP_package_languages_util.stanza_display_names(lang_dict.values())
     # languages_available is a list []
     return languages_available
 
@@ -546,6 +550,135 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 )
 
 
+embedding_model_lb = tk.Label(window, text="Embedding model")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, embedding_model_lb, True
+)
+
+embedding_model_var = tk.StringVar()
+embedding_model_var.set(embedding_model_util.label_for(embedding_model_util.read_choice(GUI_IO_util.configPath)))
+embedding_model_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=embedding_model_var,
+    values=embedding_model_util.labels(),
+)
+
+
+def save_embedding_model(*args):
+    # saved at once, in its own file (config/NLP_embedding_model_config.csv), not with CLOSE
+    embedding_model_util.save_choice(GUI_IO_util.configPath, embedding_model_var.get())
+
+
+embedding_model_menu.bind("<<ComboboxSelected>>", save_embedding_model)
+embedding_model_menu.bind("<Return>", save_embedding_model)
+embedding_model_menu.bind("<FocusOut>", save_embedding_model)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    embedding_model_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The sentence-embedding model used by BERTopic topic modeling, semantic similarity, BERT word embeddings and the text classifier's Meaning features\n"
+    "Each tool's own model (the default) keeps the model each tool always used; pick another, or type any Hugging Face sentence-transformers model ID\n"
+    "A model is downloaded the first time a tool uses it",
+)
+
+wordnet_lb = tk.Label(window, text="WordNet")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, wordnet_lb, True
+)
+
+wordnet_var = tk.StringVar()
+wordnet_var.set(wordnet_version_util.label_for(wordnet_version_util.read_choice(GUI_IO_util.configPath)))
+wordnet_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=wordnet_var,
+    values=wordnet_version_util.labels(),
+    state="readonly",
+)
+
+
+def save_wordnet_version(*args):
+    # saved at once, in its own file (config/NLP_wordnet_config.csv), not with CLOSE
+    wordnet_version_util.save_choice(GUI_IO_util.configPath, wordnet_var.get())
+
+
+wordnet_menu.bind("<<ComboboxSelected>>", save_wordnet_version)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    wordnet_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The WordNet used by the WordNet aggregation tools (zoom in, zoom out), also from SVO and the corpus profiler\n"
+    "Open English WordNet continues WordNet 3.0 (2006) with newer words and revised hierarchies (see HELP); SentiWordNet always uses 3.0",
+)
+
+stopwords_lb = tk.Label(window, text="Stopwords")
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, stopwords_lb, True
+)
+
+stopwords_var = tk.StringVar()
+stopwords_var.set(stopwords_util.label_for(stopwords_util.read_choice(GUI_IO_util.configPath)))
+stopwords_menu = ttk.Combobox(
+    window,
+    width=GUI_IO_util.language_widget_width,
+    textvariable=stopwords_var,
+    values=[stopwords_util.DEFAULT_LABEL, stopwords_util.OWN_FILE_LABEL],
+    state="readonly",
+)
+
+
+def save_stopwords_choice(*args):
+    # saved at once, in its own file (config/NLP_stopwords_config.csv), not with CLOSE
+    if stopwords_var.get() == stopwords_util.OWN_FILE_LABEL:
+        from tkinter import filedialog
+
+        path = filedialog.askopenfilename(
+            title="Select your stopword file (a txt file: one word per line or separated by spaces)",
+            filetypes=[("txt files", "*.txt"), ("All files", "*.*")],
+        )
+        if not path:  # cancelled: keep the current choice
+            stopwords_var.set(stopwords_util.label_for(stopwords_util.read_choice(GUI_IO_util.configPath)))
+            return
+    else:
+        path = ""
+    stopwords_util.save_choice(GUI_IO_util.configPath, path)
+    stopwords_var.set(stopwords_util.label_for(path))
+
+
+stopwords_menu.bind("<<ComboboxSelected>>", save_stopwords_choice)
+# place widget with hover-over info
+y_multiplier_integer = GUI_IO_util.placeWidget(
+    window,
+    GUI_IO_util.all_widget_pos,
+    y_multiplier_integer,
+    stopwords_menu,
+    False,
+    False,
+    False,
+    False,
+    90,
+    GUI_IO_util.labels_x_coordinate,
+    "The stopwords the tools remove when you ask them to: your own file, or the corpus language's list (English: the NLP Suite's own list)",
+)
+
+
 def save_NLP_config(parsers):
     encoding = encoding_var.get()
     export_json = export_json_var.get()
@@ -672,10 +805,10 @@ def changed_NLP_package(*args):
     if package_var.get() == "Stanford CoreNLP" and not _corenlp_and_java_installed():
         mb.showwarning(
             title="Stanford CoreNLP not installed",
-            message="Stanford CoreNLP requires Java and the CoreNLP engine, which are NOT installed on "
-            "this machine. The NLP Suite does not bundle them — like Google Earth or Gephi, you "
-            "install them once.\n\nInstall Stanford CoreNLP (and Java, if missing) from  Setup ▸ Setup "
-            "external software , then select Stanford CoreNLP here again.\n\nThe package "
+            message="Stanford CoreNLP is not installed on this machine. Like Google Earth or Gephi, it is "
+            "installed once, from  Setup ▸ Setup external software . The downloaded NLP Suite already "
+            "includes Java; if you run it from source, install Java 17 as well.\n\nOnce CoreNLP is "
+            "installed, select Stanford CoreNLP here again.\n\nThe package "
             "has been reset to Stanza, which needs no Java and runs the parser, POS, lemmas, NER "
             "and SVO. (Gender, dialogue/quotes and normalized dates are the only CoreNLP-only "
             "features.)",
@@ -865,6 +998,41 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "The performance of different NLP tools (e.g., Stanford CoreNLP) is affected by various issues: memory size of your computer, document size, sentence length\n\nPlease, select the memory size Stanford CoreNLP will use. Default memory is 4. Lower this value if CoreNLP runs out of resources.\n   For CoreNLP co-reference resolution you may wish to increase the memory size when processing larger files (compatibly with the memory size of your machine).\n\nLonger documents affect performace. Stanford CoreNLP has a limit of 100,000 characters processed (the NLP Suite limits this to 90,000 as default). If you run into performance issues you may wish to further reduce the document size.\n\nSentence length also affect performance. The Stanford CoreNLP recommendation is to limit sentence length to 70 or 100 words.\n   You may wish to compute the sentence length of your document(s) so that perhaps you can edit the longer sentences.\n\nOn these issues, please, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf."
         + GUI_IO_util.msg_Esc
         + GUI_IO_util.msg_save_uponClose,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the sentence-embedding model used by four tools: BERTopic topic modeling, semantic similarity, BERT word embeddings and the text classifier (its Meaning features).\n\n"
+        "Each tool's own model (the default) keeps the model each tool has always used (all-MiniLM-L6-v2 for BERTopic, semantic similarity and the text classifier, all-distilroberta-v1 for word embeddings), so your results do not change.\n\n"
+        "Any other choice is used by all four tools. The multilingual models handle 50+ languages; the BGE models (2023) are newer and usually better on English. "
+        "You can also type the ID of any Hugging Face sentence-transformers model. A model is downloaded the first time a tool uses it.\n\n"
+        "Word sense induction (WSI) is not affected: it needs a BERT model and keeps bert-base-uncased.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_embedding_model_config.csv." + GUI_IO_util.msg_Esc,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the WordNet used by the WordNet aggregation tools (zoom in to the words under a category, zoom out from words to their categories), which SVO and the corpus profiler also use.\n\n"
+        "WordNet 3.0 (Princeton, 2006) is the default: your results do not change.\n\n"
+        "Open English WordNet (2025) continues WordNet 3.0 with about 3,000 more synsets, words 3.0 does not have (e.g., emoji, hashtag) and revised hierarchies. Two differences change the results: many roles (worker, protester, the professions) are no longer under person but under actor (someone who acts), so zooming in from person finds far fewer words; and a word's senses are not ordered by how common they are, so the first sense, which zoom out uses, can be a rare one (the first doctor is a Doctor of the Church). It is downloaded (about 11 MB) the first time a tool uses it.\n\n"
+        "SentiWordNet sentiment always uses WordNet 3.0, whose synsets its scores belong to.\n\n"
+        "A corpus in another language: the WordNet tools read its words through the Open Multilingual WordNet, which has wordnets for about 30 languages (among them Italian, French, Spanish, Portuguese, Catalan, Dutch, Polish, Japanese, Chinese, Arabic; not German or Russian), linked to WordNet 3.0. Zoom out finds the category of an Italian word (cane: animal); zoom in lists the Italian words under a category. The categories keep their English names. These languages always use WordNet 3.0, and the Open Multilingual WordNet is downloaded (29 MB) the first time.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_wordnet_config.csv." + GUI_IO_util.msg_Esc,
+    )
+    y_multiplier_integer = GUI_IO_util.place_help_button(
+        window,
+        help_button_x_coordinate,
+        y_multiplier_integer,
+        "NLP Suite Help",
+        "Please, using the dropdown menu, select the stopwords (the, of, and...) that the tools remove when you tick their stopword option (n-grams, word embeddings, topic modeling, word statistics and others).\n\n"
+        "Default: the list for the corpus language selected above. For English, each tool keeps the list it has always used (the NLP Suite's lib/wordLists/stopwords.txt; NLTK's for topic modeling with Gensim and collocations), so your results do not change. For another language, spaCy's list for that language (about 75 languages); a language spaCy has no list for gets the English one.\n\n"
+        "My own file: select a txt file with your stopwords, one per line or separated by spaces (lines starting with # are ignored). Every tool then uses it, whatever the language. Start from lib/wordLists/stopwords.txt to add or remove words.\n\n"
+        "Lexicon-based sentiment and concreteness tools (ANEW, hedonometer, SentiWordNet, VADER, concreteness, iconicity) score English word lists and keep the English stopwords.\n\n"
+        "The choice is saved as soon as you make it, in config/NLP_stopwords_config.csv." + GUI_IO_util.msg_Esc,
     )
     return y_multiplier_integer
 

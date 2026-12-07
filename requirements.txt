@@ -6,9 +6,9 @@
 # Platform-specific extras live in requirements-windows.txt and requirements-mac.txt.
 
 # Core data science
-# pandas < 3: Python 3.10 held it at 2.x; on 3.11 it would resolve to 3.x (string dtype, copy-on-write), a migration
-# of its own, not part of the 1.6.47 security release
-pandas>=2.2,<3
+# pandas 3 since 1.6.52 (a fresh build resolves to 3.1): every sweep recipe was compared on pandas 2.3.3 and 3.1.2
+# (3 Dec 2026) and the four breaks fixed; 2.x still works, for development environments built earlier
+pandas>=2.2,<4
 numpy
 scipy
 # floor: Shape of Stories' Hierarchical Clustering passes AgglomerativeClustering(metric=...), which 1.2 added
@@ -25,13 +25,16 @@ spacy
 nltk
 gensim
 textblob
-textstat
+# floor: 0.7.13 clamps the readability consensus to grades 1-18; older versions wrote "-1th and 0th grade" (#1592)
+textstat>=0.7.13
 nrclex
 langdetect
 langid
+# fastText's 176-language identifier (language detection); runs on fasttext-predict, which has wheels for
+# Python 3.13 and 3.14 (fastText itself was archived in 2024)
+fast-langdetect>=1.2
 autocorrect
 pyspellchecker
-fuzzywuzzy[speedup]
 sacremoses
 sentencepiece
 wn
@@ -44,15 +47,17 @@ spacy-langdetect
 # 4.51.3 by bert-extractive-summarizer, which is gone (nothing called it).
 transformers>=5.10
 sentence-transformers
+# GLiNER: zero-shot NER, the NER GUI's GLiNER option (GLiNER_util); only gliner itself is new, its other
+# requirements (torch, transformers, huggingface-hub) are already here. 0.2.30 resolves with transformers 5.22.
+gliner>=0.2.30,<0.3
 # TensorFlow (tensorflow, tensorflow-hub, tf-keras, h5py) is not installed: nothing imports it. transformers,
-# sentence-transformers, BERTopic and fastcoref run on torch.
+# sentence-transformers, BERTopic and the vendored fastcoref run on torch.
 
 # Coreference resolution (neural engine for the Coreference GUI)
-# fastcoref -> the 'BERT' option (SpanBERT/LingMess); its model self-downloads on first use. 2.1.6 (unmaintained) needs
-# coreference_neural_util.patch_fastcoref_post_init to load on transformers 5.
+# The 'BERT' option is fastcoref's F-coref model, vendored in src/fastcoref_vendored.py since 1.6.52 (fastcoref 2.1.6 was
+# unmaintained and needed datasets and pyarrow, 110 MB, only to batch texts); its model self-downloads on first use.
 # NOTE: coreferee (the former 'spaCy' option) was removed - it pins spacy<3.6, which forces the
 # whole suite's spaCy stack down into un-buildable source dists and breaks the PyInstaller build.
-fastcoref
 # peft -> the 'Stanza' option: Stanza's coreference model is XLM-RoBERTa with LoRA adapters, loaded through peft.
 # stanza lists peft only under its "transformers" extra, so a plain `stanza` install leaves it out and the zip's
 # Stanza coreference stopped with "No module named 'peft'" (1.6.46). 0.22 needs Python 3.11 and is the first
@@ -73,8 +78,10 @@ wordcloud
 kaleido
 
 # GIS / Maps
-# folium < 1: 3.11 would lift it to 1.0; kept at 0.x so the GIS maps change only when tested for it
-folium<1
+# folium 1 (1.6.52): the GIS recipes give the same markers, popups and data as 0.20; only folium's page scaffolding
+#   changed (map sized in vw/vh, the marker icon font inlined instead of netdna's Bootstrap css, which shrank the
+#   time slider's text). The time-slider patch (folium_time_slider_util) still finds its three anchors
+folium>=1,<2
 geopy
 simplekml
 
@@ -105,9 +112,11 @@ psutil
 # pypdf: decodes the images embedded in a pdf for the pdf --> docx converter; pdfminer's own
 #   ImageWriter fails on ordinary png images ('unrecognized image mode') and what it writes,
 #   python-docx then refuses
-# pdf2image + pytesseract are NOT listed: the OCR converter (v1.6.34) also needs the Tesseract +
-#   poppler BINARIES, which the frozen installers do not ship; the tool tells the user what to install
+# pdf2image + pytesseract: the OCR converter (scanned pdf --> txt). Small, pure Python, so the zip ships them; the
+#   Tesseract and poppler PROGRAMS they call are not shipped, and the tool tells the user how to install them
 pdfminer.six
+pdf2image
+pytesseract
 pypdf
 python-docx
 striprtf
@@ -129,8 +138,8 @@ tkcolorpicker
 # the NLP_menu_main setup panel and tool browser (the other GUIs are plain tkinter)
 customtkinter==6.0.0
 
-# IPython: topic_modeling_gensim_util calls pyLDAvis.display, which imports it
-ipython<9
+# IPython is not installed: topic modeling opens pyLDAvis's saved page instead of calling pyLDAvis.display
+# (tests/test_no_ipython.py); with it went jedi, parso, prompt-toolkit and the rest (68 MB).
 
 # Not installed, because nothing in src/ imports them (docs/future-work.md 2.3): geopandas, shapely, gmaps,
 # googlemaps, geojson and geocoder (GIS_Google_Maps_util writes its own JS), SPARQLWrapper, pywsd, mpld3, ipywidgets, and

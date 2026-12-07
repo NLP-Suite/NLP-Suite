@@ -5,6 +5,7 @@ import sys
 
 import GUI_util
 import IO_libraries_util
+import window_title_util
 
 if (
     IO_libraries_util.install_all_Python_packages(
@@ -16,18 +17,19 @@ if (
 
 import os
 import sqlite3
-import subprocess
 import tkinter as tk
 from tkinter import ttk
 import tkinter.messagebox as mb
 
 import pandas as pd
 
+import csv_words_util
 import DB_PCACE_data_analysis_util as DB_PCACE_data_analyzer_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
+import run_script_util
 import TIPS_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -89,7 +91,7 @@ def _build_sqlite(inpath_str, outpath_str):
             if ext == "xlsx":
                 df = pd.read_excel(filepath)
             else:
-                df = pd.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
+                df = csv_words_util.read_csv(filepath, encoding="utf-8", on_bad_lines="skip")
             # Apply the same column renames that the analyzer uses
             # so that SQL queries are compatible across both paths
             if table_name in rename_lookup:
@@ -483,9 +485,9 @@ def _auto_build_sqlite(*args):
                 "nothing to query.\n\nThis script needs an INPUT DIRECTORY that is ONE of:\n\n"
                 "1. a PC-ACE export folder (the usual case: its tables also get the PC-ACE "
                 "column names); or\n\n"
-                "2. ANY folder of xlsx/csv data files sharing overlapping ID fields — this "
-                "script is NOT limited to PC-ACE data — from which an SQLite database is "
-                "built automatically; or\n\n"
+                "2. any folder of xlsx/csv data files sharing overlapping ID fields, from which an "
+                "SQLite database is built automatically (the script is not limited to PC-ACE "
+                "data); or\n\n"
                 "3. a folder that already contains an SQLite (.sqlite) database.\n\n"
                 "Please, select such an input directory and try again.",
             )
@@ -543,7 +545,7 @@ def _auto_build_sqlite(*args):
                 "",
                 False,
             )
-        window.title(GUI_label + "  —  Loading " + db_folder_name + "...")
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
         window.update_idletasks()
         result = _build_sqlite(in_dir, out_dir)
         if result != -1:
@@ -602,8 +604,7 @@ def open_pcace_analyzer():
     # DB_PCACE_data_analyzer_main.py does NOT exist -- the module is DB_PCACE_data_analysis_main.py (every
     # other caller uses that name). Spawning the wrong name failed in the CHILD process, so the click did
     # nothing at all, with no error anywhere the user could see it.
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_PCACE_data_analysis_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_PCACE_data_analysis_main.py"]
     # hand over OUR I/O config -- see the --config note at the top of this script
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
@@ -611,7 +612,7 @@ def open_pcace_analyzer():
         cmd.extend(["--inputdir", in_dir])
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def open_statistics_csv():
@@ -620,8 +621,7 @@ def open_statistics_csv():
     DB_SQL PRODUCES what statistics_csv CONSUMES: RUN writes the query result and drops it into the INPUT
     CSV widget, so hand that csv straight over (--csvfile) and it lands pre-selected. Falls back to simply
     opening the GUI when no query has been run yet."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
     csv_file = csv_file_var.get()
@@ -630,13 +630,12 @@ def open_statistics_csv():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     # hand over OUR I/O config -- see the --config note at the top of this script
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
@@ -646,7 +645,7 @@ def open_data_manipulation():
     out_dir = outputDir.get() if hasattr(outputDir, "get") else outputDir
     if out_dir:
         cmd.extend(["--outputdir", out_dir])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _on_open_gui_selected(choice):
@@ -774,7 +773,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 # Get the setup names for the dropdowns (may be empty if no DB loaded yet)
 try:
     _sql_setup_complex_menu, _sql_setup_simplex_menu = DB_PCACE_data_analyzer_util.get_setup_complex_simplex_names()
-except:
+except Exception:
     _sql_setup_complex_menu, _sql_setup_simplex_menu = [], []
 
 
@@ -823,7 +822,7 @@ def _update_required_object_dropdown_sql(*args):
     _ensure_libraries_loaded()
     try:
         c_menu, s_menu = DB_PCACE_data_analyzer_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         required_object_sql["values"] = c_menu
@@ -951,7 +950,7 @@ def _show_active_db(*args):
     the user selects directly) -- the build branch alone used to set the title, so a REUSED database
     never showed at all."""
     db = select_SQLite_DB_var.get()
-    window.title(GUI_label + ("  —  " + os.path.basename(db) if db else ""))
+    window.title(window_title_util.with_corpus(GUI_util.GUI_label, os.path.basename(db) if db else ""))
 
 
 select_SQLite_DB_var.trace_add("write", _show_active_db)
@@ -1580,19 +1579,6 @@ def _insert_or_replace_placeholder(value, is_table=True):
         SQL_query_entry.configure(state="disabled")
 
 
-def _flat_to_tk_index(text, flat_pos):
-    """Convert a flat character offset to a tkinter 'row.col' index string."""
-    row = 1
-    col = 0
-    for i in range(flat_pos):
-        if i < len(text) and text[i] == "\n":
-            row += 1
-            col = 0
-        else:
-            col += 1
-    return f"{row}.{col}"
-
-
 def get_table_fields_list(*args):
     tableName = select_DB_tables_var.get()
     if tableName == "":
@@ -1971,7 +1957,7 @@ def display_SQL(*args):
     elif auto_SQL_var.get() == "SQL duplicates":
         SQL_text = (
             SQL_text
-            + "[1].[field1], [1].[field2], [1].[field3], ...\n  FROM [table] AS [1] INNER JOIN (SELECT [table].[Field1]\n  GROUP BY [table].[Field1]\n  HAVING (COUNT([table].[Field1]) > 1)) AS [2] ON [1].[Field1]=[2].[Field1]\n  ORDER BY [1].[Field1], [1].[Field2], [1].[Field3], ... DESC;"
+            + "[1].[field1], [1].[field2], [1].[field3], ...\n  FROM [table] AS [1] INNER JOIN (SELECT [table].[Field1]\n  FROM [table]\n  GROUP BY [table].[Field1]\n  HAVING (COUNT([table].[Field1]) > 1)) AS [2] ON [1].[Field1]=[2].[Field1]\n  ORDER BY [1].[Field1], [1].[Field2], [1].[Field3], ... DESC;"
         )
     elif auto_SQL_var.get() == "SQL unmatched":
         SQL_text = (

@@ -38,11 +38,28 @@ import pytest
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
 
+def _with_mocked_modules(fn, namespace):
+    """The GUIs import their util modules inside the function that uses them, so a
+    mock handed in through the namespace must also be what `import X` finds in sys.modules while fn runs."""
+    import functools
+    import sys
+    from unittest.mock import NonCallableMock, patch
+
+    mocked = {k: v for k, v in namespace.items() if isinstance(v, NonCallableMock)}
+
+    @functools.wraps(fn)
+    def call(*args, **kwargs):
+        with patch.dict(sys.modules, mocked):
+            return fn(*args, **kwargs)
+
+    return call
+
+
 def _function(filename, name, namespace):
     source = open(os.path.join(SRC, filename), encoding="utf-8-sig").read()
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name)
     exec(ast.get_source_segment(source, node), namespace)
-    return namespace[name]
+    return _with_mocked_modules(namespace[name], namespace)
 
 
 def _run_numeric(points="all", split=0, category="", color=""):
@@ -109,7 +126,7 @@ def _function(filename, name, namespace):
     source = open(os.path.join(SRC, filename), encoding="utf-8-sig").read()
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name)
     exec(ast.get_source_segment(source, node), namespace)
-    return namespace[name]
+    return _with_mocked_modules(namespace[name], namespace)
 
 
 def _sankey_call(fields):
@@ -196,10 +213,21 @@ def real_pd():
     _real_pandas.swap_out(saved)
 
 
+def _csv_words_util():
+    """The real shared csv reader (charts_util reads its tables with csv_words_util.read_csv)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("csv_words_util_real", os.path.join(SRC, "csv_words_util.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _chart_namespace(pd):
     import re
 
     ns = {"pd": pd, "re": re, "os": os, "mb": MagicMock(), "px": MagicMock(), "go": MagicMock()}
+    ns["csv_words_util"] = _csv_words_util()
     ns["IO_csv_util"] = MagicMock()
     ns["IO_csv_util"].get_csvfile_headers.side_effect = lambda path: list(pd.read_csv(path, nrows=0).columns)
     _function("charts_util.py", "frequency_table", ns)
@@ -286,3 +314,77 @@ def test_a_field_without_search_values_filters_nothing(real_pd):
     where_data = _function("charts_util.py", "where_data", {"pd": real_pd})
     df = real_pd.DataFrame({"Document ID": [1, 2]})
     assert len(where_data(df, where_column={"Document ID": []})) == 2
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [("135, 207, 236", (135, 207, 236)), ("135 207 236", (135, 207, 236)), ((0, 0, 255), (0, 0, 255))],
+)
+def test_parse_rgb_reads_typed_and_picked_colours(value, expected):
+    """The colormap colours were eval()'d: a colour picked from the palette ("135 207 236") fell back to the default."""
+    assert _function("charts_util.py", "parse_rgb", {"re": re})(value) == expected
+
+
+@pytest.mark.parametrize("value", ["", "red", "1, 2", "300, 0, 0", "__import__('os')"])
+def test_parse_rgb_rejects_what_is_not_a_colour(value):
+    with pytest.raises(ValueError):
+        _function("charts_util.py", "parse_rgb", {"re": re})(value)
+
+
+# ---- An empty table reaches the chart code (empty word-class lists, a tool that found nothing) --------
+
+
+def _visualize_chart_namespace(pd):
+    io_csv = MagicMock()
+    io_csv.get_csvfile_headers_pandas.side_effect = lambda path: (
+        list(pd.read_csv(path, nrows=0).columns) if os.path.getsize(path) else []
+    )
+    return {
+        "pd": pd,
+        "csv_words_util": _csv_words_util(),
+        "os": os,
+        "IO_csv_util": io_csv,
+        "IO_user_interface_util": MagicMock(),
+        "GUI_util": MagicMock(),
+        "run_all": MagicMock(return_value=["chart.xlsx"]),
+    }
+
+
+@pytest.mark.parametrize("content", ["", "Document ID,Document,Verb\n"])
+def test_visualize_chart_on_an_empty_table_charts_nothing(real_pd, tmp_path, content):
+    """A file with no rows (or nothing at all) returns no charts and never reaches run_all."""
+    csv = tmp_path / "NLP_empty.csv"
+    csv.write_text(content, encoding="utf-8")
+    ns = _visualize_chart_namespace(real_pd)
+    visualize_chart = _function("charts_util.py", "visualize_chart", ns)
+    out = visualize_chart(
+        "Excel", "", str(csv), str(tmp_path), [], ["Verb"], "Verbs", True, [], "verbs", "", ["Document"], [], "Verbs"
+    )
+    assert out == []
+    ns["run_all"].assert_not_called()
+    assert ns["IO_user_interface_util"].timed_alert.called == (content == "")
+
+
+# ---- charts that could not be made are reported, not only printed --------------------------------------------
+
+
+def test_every_chart_warning_is_also_reported():
+    """In _auto_chart_cross_complex each "WARNING: <chart>" printed to the console is followed by failed.append, so
+    the wrapper's window lists it; and the wrapper reports what was collected."""
+    src = open(
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "charts_util.py"),
+        encoding="utf-8",
+    ).read()
+    tree = ast.parse(src)
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    inner = funcs["_auto_chart_cross_complex"]
+    warned = appended = 0
+    for node in ast.walk(inner):
+        if isinstance(node, ast.ExceptHandler):
+            texts = [ast.unparse(s) for s in node.body]
+            if any("WARNING:" in t and t.startswith("print(") for t in texts):
+                warned += 1
+                appended += any(t.startswith("failed.append(") for t in texts)
+    assert warned >= 5
+    assert appended == warned
+    assert "report_not_produced" in ast.unparse(funcs["auto_chart_cross_complex"])

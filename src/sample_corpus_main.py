@@ -40,6 +40,40 @@ def run():
     # filename_embeds_date_var, date_format_var, items_separator_var, date_position_var, config_file_exists = config_util.get_date_options(
     #     config_filename, config_input_output_numeric_options)
 
+    filesToOpen = []
+    if sample_by_documentID:
+        if selectedFile == "":
+            mb.showwarning(
+                title="Warning",
+                message="Select the csv file whose Document field lists the files of the subcorpus, and try again.",
+            )
+            return
+        import sample_corpus_util
+
+        sample_corpus_util.sample_corpus_by_document_id(window, selectedFile, inputDir)
+        return
+    if sample_by_date:
+        if date_menu == "" or comparator == "" or date_value_var.get().strip() == "":
+            mb.showwarning(
+                title="Warning",
+                message="Complete the WHERE clause: the date part (entire date, year, month or day), the comparator "
+                "and the value, and try again.",
+            )
+            return
+        import sample_corpus_util
+
+        sample_corpus_util.sample_corpus_by_date(
+            window,
+            inputDir,
+            config_filename,
+            config_input_output_numeric_options,
+            date_menu,
+            comparator,
+            date_value_var.get(),
+            date_distance_value,
+            date_type or "day",
+        )
+        return
     if sample_by_keywords_inFilename:
         if keywords_inFilename == "":
             mb.showwarning(
@@ -92,8 +126,6 @@ def run():
 
     if openOutputFiles == True:
         IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir, scriptName)
-
-    # sample_corpus_util.sample_corpus_by_document_id(selectedFile, inputDir, outputDir)
 
 
 # the values of the GUI widgets MUST be entered in the command otherwise they will not be updated
@@ -156,10 +188,6 @@ window.bind("<Escape>", clear)
 
 
 # setup GUI widgets
-
-
-def option_not_available():
-    mb.showwarning(title="Warning", message="The selected option is not available yet.\n\nSorry!")
 
 
 def get_file(window, title, fileType):
@@ -403,7 +431,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.IO_configuration_menu + 100,
-    "Enter the distance as an integer value to be used in computing the distance between dates (e.g., 1, 6 for a distance of 1 or 6 day/month/year)",
+    "Optional, with the entire date and = or <>: keep the files dated within (=) or outside (<>) this many days, months or years of the date (e.g., 6 with month)",
 )
 
 date_type_lb = tk.Label(window, text="Date type ")

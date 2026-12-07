@@ -1,6 +1,11 @@
 name: Build NLP Suite Installers
 
-# Trigger: manually from the Actions tab, or on tagged releases
+# Two paths:
+#   not a tag push (Actions tab, or release-checks.yml through workflow_call): `build` builds both zips as artifacts.
+#   a v* tag push: nothing is built. `checked-zips` takes the zips of the passing "Release candidate checks"
+#   run for the tagged commit and `release` publishes those, so users download the zips that were checked.
+#   It refuses when there is no such run (run the checks on the release branch first; PLAN "How a release goes").
+#   Before 1.6.50 the tag rebuilt the zips, which resolved unpinned packages again (docs/future-work.md section 14).
 on:
   workflow_dispatch:
   # release-checks.yml builds the candidate through this workflow
@@ -14,7 +19,103 @@ permissions:
   contents: read
 
 jobs:
+  # The checks a tag must pass before anything is published; seconds, so they run before the zips are fetched.
+  verify-tag:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # A v* tag MUST ship a matching lib/release_version.txt. The app's exit-time check compares the
+      # INSTALLED file against the copy on current-stable, so when the two drift the check silently lies:
+      # that is exactly how the file sat at 5.3.4 for seven weeks while v1.6.19..v1.6.22 shipped, telling
+      # every user they were up to date. Bumping it is manual, so guard it here.
+      - name: Verify release_version.txt matches the tag
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          FILE_VERSION="$(tr -d ' \t\r\n' < lib/release_version.txt)"
+          echo "tag=${GITHUB_REF_NAME} -> expected '${TAG_VERSION}' | lib/release_version.txt='${FILE_VERSION}'"
+          if [ "${TAG_VERSION}" != "${FILE_VERSION}" ]; then
+            echo "::error::lib/release_version.txt says '${FILE_VERSION}' but the tag is '${GITHUB_REF_NAME}'. Set lib/release_version.txt to '${TAG_VERSION}', commit it, run the release checks on that commit, delete and re-create the tag there. Shipping them out of sync breaks the in-app update check."
+            exit 1
+          fi
+          echo "OK: release_version.txt matches the tag."
+
+      # The release job pastes the TOP CHANGELOG.md section (without its heading) into the release page
+      # as "What's new". If the top is still an "## Unreleased" section, the page shows it under the wrong
+      # version, and a second section below it (there were two "Unreleased" sections on the 1.6.43 and
+      # 1.6.44 branches) is left out without any sign.
+      - name: Verify the top CHANGELOG.md section is this release
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TOP="$(grep -m1 '^## ' CHANGELOG.md | tr -d '\r')"
+          echo "tag=${GITHUB_REF_NAME} | top CHANGELOG heading: '${TOP}'"
+          # "## v1.6.43" alone or followed by text ("## v1.6.43: a smaller download"), but not "## v1.6.430"
+          if ! printf '%s\n' "${TOP}" | grep -Eq "^## v${TAG_VERSION//./\\.}([^0-9.]|$)"; then
+            echo "::error::The top CHANGELOG.md heading is '${TOP}', but the tag is '${GITHUB_REF_NAME}'. Merge this release's sections into one, headed '## ${GITHUB_REF_NAME}', commit it, run the release checks on that commit, delete and re-create the tag there. Otherwise the release page shows the wrong notes."
+            exit 1
+          fi
+          echo "OK: the top CHANGELOG.md section is ${GITHUB_REF_NAME}."
+
+  # The zips the release checks built and checked for this exact commit, passed on to `release` as this run's
+  # artifacts (same names as `build` uploads, so `release` does not care which path made them).
+  checked-zips:
+    needs: verify-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read   # list another workflow's runs and download its artifacts
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Find the passing release-checks run for ${{ github.sha }}
+        id: run
+        run: |
+          set -euo pipefail
+          # The newest successful run on this commit. "success" is the run's conclusion after any
+          # `gh run rerun --failed`: build, sweep-compare (when the sweep ran) and self-update passed.
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow release-checks.yml --commit "$GITHUB_SHA" \
+                  --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$RUN" ]; then
+            echo "::error::No successful 'Release candidate checks' run for $GITHUB_SHA. Nothing was published. Run release-checks.yml on the release branch at this commit (baseline = the last published version), wait for it to pass, then re-run this workflow (Re-run all jobs)."
+            exit 1
+          fi
+          echo "Publishing the zips of https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          echo "id=$RUN" >> "$GITHUB_OUTPUT"
+      - name: Download its zips
+        run: |
+          set -euo pipefail
+          for a in NLP-Suite-windows-x64 NLP-Suite-mac-arm64; do
+            if ! gh run download "${{ steps.run.outputs.id }}" -R "$GITHUB_REPOSITORY" -n "$a" -D "$a"; then
+              echo "::error::Run ${{ steps.run.outputs.id }} has no artifact $a (artifacts expire after 30 days). Run the release checks again on this commit."
+              exit 1
+            fi
+          done
+      - name: Each zip is this version
+        run: |
+          set -euo pipefail
+          for a in NLP-Suite-windows-x64 NLP-Suite-mac-arm64; do
+            V=$(unzip -p "$a/$a.zip" "NLP_Suite/lib/release_version.txt" | tr -d ' \t\r\n')
+            echo "$a.zip: lib/release_version.txt = $V"
+            [ "$V" = "${GITHUB_REF_NAME#v}" ] || { echo "::error::$a.zip says $V, the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NLP-Suite-windows-x64
+          path: NLP-Suite-windows-x64/NLP-Suite-windows-x64.zip
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NLP-Suite-mac-arm64
+          path: NLP-Suite-mac-arm64/NLP-Suite-mac-arm64.zip
+          retention-days: 30
+
   build:
+    # Not on a tag push: a tag publishes the checked zips (checked-zips above). In workflow_call,
+    # github.event_name is the caller's (workflow_dispatch), so release-checks.yml always builds.
+    if: github.event_name != 'push'
     # A normal build takes about 20 minutes; this stops a hung download or pip install from holding
     # the runner for GitHub's default 6 hours.
     timeout-minutes: 90
@@ -24,10 +125,10 @@ jobs:
         include:
           - os: windows-latest
             artifact: NLP-Suite-windows-x64
-            python-version: '3.11'
+            python-version: '3.13'
           - os: macos-15          # Apple Silicon (M1+); macos-14 was retired by GitHub on 2 Nov 2026
             artifact: NLP-Suite-mac-arm64
-            python-version: '3.11'
+            python-version: '3.13'
 
     runs-on: ${{ matrix.os }}
 
@@ -39,43 +140,6 @@ jobs:
       # The release job below already checks out the tag, so the two now agree.
       - name: Checkout code
         uses: actions/checkout@v7
-
-      # A v* tag MUST ship a matching lib/release_version.txt. The app's exit-time check compares the
-      # INSTALLED file against the copy on current-stable, so when the two drift the check silently lies:
-      # that is exactly how the file sat at 5.3.4 for seven weeks while v1.6.19..v1.6.22 shipped, telling
-      # every user they were up to date. Bumping it is manual, so guard it here -- this costs seconds and
-      # fails BEFORE the ~20-minute PyInstaller build, rather than publishing installers that misreport
-      # their own version. `shell: bash` because the Windows runner defaults to pwsh.
-      - name: Verify release_version.txt matches the tag
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          FILE_VERSION="$(tr -d ' \t\r\n' < lib/release_version.txt)"
-          echo "tag=${GITHUB_REF_NAME} -> expected '${TAG_VERSION}' | lib/release_version.txt='${FILE_VERSION}'"
-          if [ "${TAG_VERSION}" != "${FILE_VERSION}" ]; then
-            echo "::error::lib/release_version.txt says '${FILE_VERSION}' but the tag is '${GITHUB_REF_NAME}'. Set lib/release_version.txt to '${TAG_VERSION}', commit it, delete and re-create the tag on that commit. Shipping them out of sync breaks the in-app update check."
-            exit 1
-          fi
-          echo "OK: release_version.txt matches the tag."
-
-      # The release job pastes the TOP CHANGELOG.md section (without its heading) into the release page
-      # as "What's new". If the top is still an "## Unreleased" section, the page shows it under the wrong
-      # version, and a second section below it (there were two "Unreleased" sections on the 1.6.43 and
-      # 1.6.44 branches) is left out without any sign. Check the heading here, before the long build.
-      - name: Verify the top CHANGELOG.md section is this release
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          TOP="$(grep -m1 '^## ' CHANGELOG.md | tr -d '\r')"
-          echo "tag=${GITHUB_REF_NAME} | top CHANGELOG heading: '${TOP}'"
-          # "## v1.6.43" alone or followed by text ("## v1.6.43: a smaller download"), but not "## v1.6.430"
-          if ! printf '%s\n' "${TOP}" | grep -Eq "^## v${TAG_VERSION//./\\.}([^0-9.]|$)"; then
-            echo "::error::The top CHANGELOG.md heading is '${TOP}', but the tag is '${GITHUB_REF_NAME}'. Merge this release's sections into one, headed '## ${GITHUB_REF_NAME}', commit it, delete and re-create the tag on that commit. Otherwise the release page shows the wrong notes."
-            exit 1
-          fi
-          echo "OK: the top CHANGELOG.md section is ${GITHUB_REF_NAME}."
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
@@ -112,13 +176,14 @@ jobs:
         run: |
           set -euo pipefail
           DIST="dist/NLP_Suite/python-env"
-          # From 20260113 on, python-build-standalone's Mac 3.11 builds carry Tcl/Tk 9 (20261124: 3.11.18, Tcl 9.0.4);
-          # its Windows 3.11 builds keep Tcl/Tk 8.6 (20261124: 8.6.15). Windows gets Tk 9 only with Python 3.14.
+          # Python 3.13 since 1.6.52 (3.11's support ends October 2027, 3.13's October 2029). Not 3.14: gensim's last
+          # release (4.4.0, October 2025) has wheels up to 3.13 only. python-build-standalone's Mac builds carry
+          # Tcl/Tk 9 (20261124: 3.13.18); its Windows 3.13 builds keep Tcl/Tk 8.6. Windows gets Tk 9 only with 3.14.
           # Tcl 9 removed `trace variable`; src/ uses trace_add since 1.6.49 (tests/test_tk9_compat.py), so the
           # GUIs run on 9. 1.6.47-1.6.48 stayed on 20251217 (3.11.14, the last with 8.6). The check below
           # enforces Tcl 9, so a PBS_TAG change cannot slip back to 8.6 unnoticed.
           PBS_TAG="20261124"
-          PY_VER="3.11.18"
+          PY_VER="3.13.18"
 
           if [ "$RUNNER_OS" = "macOS" ]; then
             ARCH=$(uname -m)
@@ -135,8 +200,8 @@ jobs:
           # https://github.com/astral-sh/python-build-standalone/releases/download/<PBS_TAG>/SHA256SUMS
           PBS_FILE="$(basename "$PBS_URL")"
           case "$PBS_FILE" in
-            cpython-3.11.18+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz)  PBS_SHA=e9840948169972436f80241773458cdb95923a639f652c01bdc3f1066e45f113 ;;
-            cpython-3.11.18+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz) PBS_SHA=ae1f5a86e700982f23eefec97fd71622a5719b5b7b952c0a43bad94c63a47825 ;;
+            cpython-3.13.18+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz)  PBS_SHA=296f0903cccda15a5c9d3d8393cd2204718aeffd9b095a00f812d75c7b1c0967 ;;
+            cpython-3.13.18+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz) PBS_SHA=a455077dd29dd8637b3ab6d745fc0a210d3504a0dd6bd31195ce1e11a81ec9ae ;;
             *) echo "::error::No SHA256 listed for $PBS_FILE. Add it to this step from the release's SHA256SUMS."; exit 1 ;;
           esac
 
@@ -161,7 +226,7 @@ jobs:
           fi
 
           # The tools' GUIs run on this Python's tkinter, checked on Tcl/Tk 9 (see PBS_TAG above)
-          # python-build-standalone 20261124: the Mac CPython 3.11.18 carries Tcl/Tk 9, the Windows one Tcl/Tk 8.6.15
+          # python-build-standalone 20261124: the Mac CPython 3.13.18 carries Tcl/Tk 9, the Windows one Tcl/Tk 8.6
           if [ "$RUNNER_OS" = "macOS" ]; then WANT_TK="9."; else WANT_TK="8.6."; fi
           "$PYTHON" -c "import sys, tkinter; v = tkinter.Tcl().eval('info patchlevel'); print('python-env Tcl/Tk', v); sys.exit(0 if v.startswith('$WANT_TK') else 'python-env has Tcl/Tk ' + v + ', expected $WANT_TK on $RUNNER_OS')"
           "$PYTHON" -m pip install --upgrade pip
@@ -177,6 +242,37 @@ jobs:
           "$PYTHON" -m spacy download en_core_web_sm
           # Verify (including that the spaCy English model actually loads)
           "$PYTHON" -c "import pandas, requests, numpy, matplotlib, scipy, sklearn, stanza, spacy, nltk, plotly, seaborn, folium, gensim, wordcloud, transformers, sentence_transformers, bertopic, PIL; spacy.load('en_core_web_sm'); print('All critical packages + en_core_web_sm OK')"
+          # pyLDAvis 3.4.1's wheel carries a stray virtualenv (pyLDAvis/lib/python3.11/site-packages, whatever the Python: its own
+          # pip and setuptools, 1,421 files, 20 MB) that it never imports; it held the zip's longest paths (#1653)
+          "$PYTHON" -c "import os, shutil, pyLDAvis; d = os.path.join(os.path.dirname(pyLDAvis.__file__), 'lib'); shutil.rmtree(d, ignore_errors=True); print('removed', d)"
+          "$PYTHON" -c "import pyLDAvis, pyLDAvis.gensim_models; print('pyLDAvis OK')"
+          # The packages' own test suites (folders named tests or test: pandas, gensim, scipy, sympy, numpy...) and
+          # torch's C++ headers (torch/include, for compiling extensions) are never used by the NLP Suite: about
+          # 240 MB unpacked, 78 MB of the zip (measured on the 1.6.52 Mac candidate, 3 Dec). Nothing imports them
+          # at run time (numexpr imports its tests only inside numexpr.test(); numba only in a help command);
+          # bundle_gate.py and the tool sweep in the release checks are the check.
+          "$PYTHON" - <<'PY'
+          import os, shutil, sysconfig
+          site = sysconfig.get_paths()["purelib"]
+          removed = 0
+          def drop(path):
+              global removed
+              for root, _dirs, files in os.walk(path):
+                  removed += sum(os.path.getsize(os.path.join(root, f)) for f in files)
+              shutil.rmtree(path)
+          for top in os.listdir(site):
+              pkg = os.path.join(site, top)
+              if not os.path.isdir(pkg) or top.endswith((".dist-info", ".data")):
+                  continue
+              for root, dirs, _files in os.walk(pkg):
+                  for d in [d for d in dirs if d in ("tests", "test")]:
+                      drop(os.path.join(root, d))
+                      dirs.remove(d)
+          if os.path.isdir(os.path.join(site, "torch", "include")):
+              drop(os.path.join(site, "torch", "include"))
+          print(f"removed the packages' test suites and torch's headers: {removed / 2**20:.0f} MB")
+          PY
+          "$PYTHON" -c "import pandas, numpy, scipy, sklearn, gensim, nltk, torch, transformers, spacy, stanza, bertopic, numba, joblib, sympy; print('imports OK after removing tests')"
           echo "Bundled portable Python environment"
 
       - name: Bundle Java runtime (JRE) for Stanford CoreNLP tools
@@ -387,6 +483,11 @@ jobs:
           sys.exit(1 if bad or len(files) < 100 else 0)
           "
 
+      - name: Check no path is too long to unzip on Windows
+        if: runner.os == 'Windows'  # the 260-character limit is Windows'; the Mac's python-env is one level deeper
+        shell: bash
+        run: python tests/build_path_budget.py dist/NLP_Suite
+
       # Last step before zipping: the release's own file list (path, size, hash) in lib/. The in-app
       # self-updater compares the installed folder against it to find the user's own files (added
       # anywhere, or release files they edited) and keeps them. Anything added to dist/ after this
@@ -445,8 +546,8 @@ jobs:
 
   # Create a GitHub Release with both builds when triggered by a tag
   release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: checked-zips
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -477,6 +578,15 @@ jobs:
             awk '/^## /{n++} n==1 && !/^## /{print}' CHANGELOG.md >> RELEASE_BODY.md
           fi
 
+      # The zips' checksums as a release file. The self-updater checks the download against GitHub's own digest from
+      # the API; when a campus network has used up GitHub's 60 API calls an hour, it reads this file instead (a
+      # release file, not an API call), and without either it installs nothing (docs/future-work.md 11).
+      - name: Write SHA256SUMS.txt
+        run: |
+          ( cd NLP-Suite-windows-x64 && sha256sum NLP-Suite-windows-x64.zip ) > SHA256SUMS.txt
+          ( cd NLP-Suite-mac-arm64 && sha256sum NLP-Suite-mac-arm64.zip ) >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
       # Each artifact is already a permission-preserving zip built on its native runner.
       # download-artifact@v4 places each into a directory named after the artifact, so attach
       # those zips directly - do NOT re-zip (re-zipping on Linux would strip the Mac exec bits).
@@ -489,3 +599,4 @@ jobs:
           files: |
             NLP-Suite-windows-x64/NLP-Suite-windows-x64.zip
             NLP-Suite-mac-arm64/NLP-Suite-mac-arm64.zip
+            SHA256SUMS.txt

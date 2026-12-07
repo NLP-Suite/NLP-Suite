@@ -37,6 +37,7 @@ from geopy.distance import great_circle
 import pandas as pd
 
 import charts_util
+import csv_words_util
 import GIS_geocode_util
 
 # from geopy.extra.rate_limiter import RateLimiter
@@ -75,7 +76,7 @@ def createCharts(distanceoutputFilename, outputDir, filesToOpen, chartPackage, d
     xlsxFilename = outputFiles.replace(".xlsx", "_Geodesic.xlsx")
     try:
         os.rename(outputFiles, xlsxFilename)
-    except:
+    except Exception:
         # the file already exists and must be removed
         if os.path.isfile(xlsxFilename):
             os.remove(xlsxFilename)
@@ -108,7 +109,7 @@ def createCharts(distanceoutputFilename, outputDir, filesToOpen, chartPackage, d
     xlsxFilename = outputFiles.replace(".xlsx", "_GreatCircle.xlsx")
     try:
         os.rename(outputFiles, xlsxFilename)
-    except:
+    except Exception:
         # the file already exists and must be removed
         if os.path.isfile(xlsxFilename):
             os.remove(xlsxFilename)
@@ -129,7 +130,7 @@ def create_distance_distribution_charts(distanceoutputFilename, outputDir, files
         print("GIS_distance distribution charts: matplotlib/numpy unavailable:", e)
         return filesToOpen
     try:
-        df = pd.read_csv(distanceoutputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(distanceoutputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception as e:
         print("GIS_distance distribution charts: cannot read", distanceoutputFilename, e)
         return filesToOpen
@@ -209,7 +210,7 @@ def computePairwiseDistances(
         True,
     )
     try:
-        df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception:
         mb.showerror(
             title="Input file error",
@@ -357,6 +358,23 @@ def computePairwiseDistances(
 #       otherwise it will geocode the location names
 
 
+def geocode_locations(window, locations, *, inputFilename, outputDir, locationColumnName, geocoder, encodingValue):
+    """Geocode locations with no country bias or area; (geocoded csv, not-found csv), both '' without internet."""
+    geocoded, not_found, _not_found_all, _kml = GIS_geocode_util.geocode(
+        window,
+        locations,
+        inputFilename,
+        outputDir,
+        locationColumnName,
+        geocoder,
+        country_bias="",
+        area="",
+        restrict=False,
+        encodingValue=encodingValue,
+    )
+    return geocoded, not_found
+
+
 def computeDistancesFromSpecificLocation(
     window,
     inputFilename,
@@ -409,7 +427,10 @@ def computeDistancesFromSpecificLocation(
     # so read its coordinates directly instead of re-geocoding (the CoNLL_checker flag can
     # miss Suite-format geocoded files -> without this they wrongly enter the geocoding branch)
     try:
-        _cols = {str(c).strip().lower() for c in pd.read_csv(inputFilename, nrows=0, encoding=encodingValue).columns}
+        _cols = {
+            str(c).strip().lower()
+            for c in csv_words_util.read_csv(inputFilename, nrows=0, encoding=encodingValue).columns
+        }
         if any("latitude" in c for c in _cols) and any("longitude" in c for c in _cols):
             InputIsGeocoded = True
     except Exception:
@@ -448,13 +469,22 @@ def computeDistancesFromSpecificLocation(
         if locations == None or len(locations) == 0:
             filesToOpen.append("")
             return filesToOpen
-        geocodedLocationsoutputFilename, locationsNotFoundFilename = GIS_geocode_util.geocode(
-            window, locations, inputFilename, outputDir, locationColumnName, geocoder, "", encodingValue
+        geocodedLocationsoutputFilename, locationsNotFoundFilename = geocode_locations(
+            window,
+            locations,
+            inputFilename=inputFilename,
+            outputDir=outputDir,
+            locationColumnName=locationColumnName,
+            geocoder=geocoder,
+            encodingValue=encodingValue,
         )
+        if geocodedLocationsoutputFilename == "":  # no internet: the geocoder has already said so
+            filesToOpen.append("")
+            return filesToOpen
 
         try:
-            dt = pd.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")
-        except:
+            dt = csv_words_util.read_csv(geocodedLocationsoutputFilename, encoding=encodingValue, on_bad_lines="skip")
+        except Exception:
             mb.showerror(
                 title="File error",
                 message="There was an error in the function 'Compute GIS distance from specific location' reading the output file\n"
@@ -482,8 +512,8 @@ def computeDistancesFromSpecificLocation(
     # geocoded input
     else:
         try:
-            dt = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
-        except:
+            dt = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        except Exception:
             mb.showerror(
                 title="Input file error",
                 message="There was an error in the function 'Compute GIS distance from specific location' reading the input file\n"
@@ -640,7 +670,7 @@ def computeConsecutiveDistances(
         True,
     )
     try:
-        df = pd.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding=encodingValue, on_bad_lines="skip")
     except Exception:
         mb.showerror(
             title="Input file error",

@@ -9,10 +9,9 @@ import sys
 import tkinter as tk
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import charts_util
 import config_util
+import csv_words_util
 import GIS_file_check_util
 import GIS_folium_util
 import GIS_geocode_util
@@ -100,6 +99,11 @@ def has_google_api_key(Google_config):
         return False
 
 
+def default_geocoder():
+    """Google when a Google geocoder API key is set up, else Nominatim (Google refuses requests without a key)."""
+    return "Google" if has_google_api_key("Google-geocode-API_config.csv") else "Nominatim"
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # GIS settings — per-database country bias, area, restrict
 # Saved as GIS_settings.json in the INPUT directory alongside the Excel files.
@@ -157,7 +161,7 @@ def normalize_NER_csv_for_GIS(
     date_position=2,
 ):
     try:
-        df = pd.read_csv(ner_csv, encoding=encodingValue, on_bad_lines="skip")
+        df = csv_words_util.read_csv(ner_csv, encoding=encodingValue, on_bad_lines="skip")
     except Exception:
         return ""
     # token column: 'Form' (spaCy/Stanza) or 'Word' (CoreNLP) -> 'Location'
@@ -385,7 +389,7 @@ def GIS_pipeline(
         # rebuild the real locations from the file for ANY geocoder (this was previously gated
         # to Nominatim only, leaving Google with the placeholder [[locationColumnName]] -> 0 geocoded)
         if not inputIsGeocoded:
-            nom_df = pd.read_csv(inputFilename)
+            nom_df = csv_words_util.read_csv(inputFilename)
             # the NER csv holds the location strings in the engine's token column
             # ('Form' for spaCy/Stanza, 'Word' for CoreNLP) = locationColumnName, not a
             # literal 'Location' column; expose it under the name this block expects.
@@ -631,7 +635,7 @@ def GIS_pipeline(
         coordList = []
 
         print(f"  Google Maps heatmap: reading geocoded CSV: {geocodedLocationsOutputFilename}")
-        df = pd.read_csv(geocodedLocationsOutputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(geocodedLocationsOutputFilename, encoding="utf-8", on_bad_lines="skip")
         print(f"  Google Maps heatmap: CSV columns: {list(df.columns)}")
         print(f"  Google Maps heatmap: CSV rows: {len(df)}")
 

@@ -1,4 +1,4 @@
-"""src/ runs on Tcl/Tk 9 as well as 8.6 (docs/future-work.md §3.3, 1.6.49).
+"""src/ runs on Tcl/Tk 9 as well as 8.6 (docs/future-work.md, Tcl/Tk 9 on the Mac).
 
 Tcl 9 removed `trace variable`, which tkinter's Variable.trace() / trace_variable() call: in the first 1.6.47
 candidate, built on a Python with Tcl/Tk 9, every GUI with a `.trace("w", ...)` crashed as it opened (54 GUIs).

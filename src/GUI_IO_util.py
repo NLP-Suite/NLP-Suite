@@ -168,7 +168,7 @@ def display_widget_info(window, e, x_coordinate, y_coordinate, x_coordinate_hove
     if _tooltip_window is not None:
         try:
             _tooltip_window.destroy()
-        except:
+        except Exception:
             pass
         _tooltip_window = None
 
@@ -267,7 +267,7 @@ def delete_display_widget_lb(window, e, text_info):
     if _tooltip_window is not None:
         try:
             _tooltip_window.destroy()
-        except:
+        except Exception:
             pass
         _tooltip_window = None
 
@@ -1192,10 +1192,6 @@ def GUI_settings(
 from tkinter import Toplevel
 
 
-def Dialog2Display(title: str):
-    Dialog2 = Toplevel(height=1000, width=1000)
-
-
 def message_box_widget(window, message_title, message_text, buttonType="OK", timeout=3000):
     global yes_no_button
     yes_no_button = ""
@@ -1209,21 +1205,20 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
     #        return yes_no_button
     if buttonType != "OK":
         message_title = "Reminder: " + message_title
-    global top_message
+    # a window of its own, not a module global: OK alerts no longer wait (below), so several can be open,
+    # and each countdown must close its own
     top_message = tk.Toplevel()
     top_message.title(message_title)
 
     # define the countdown func.
     def countdown(countdown_timer):
-        if countdown_timer == 0:
-            try:
-                top_message.destroy()
-            except:
-                print("Closing message due to timeout.")
+        if not top_message.winfo_exists():  # closed with OK or Yes/No
+            return
+        if countdown_timer <= 0:
+            top_message.destroy()
         else:
-            countdown_timer -= 1
             countdownLabel2.configure(text=f"{countdown_timer}")
-            countdownLabel2.after(1000, lambda: countdown(countdown_timer))
+            countdownLabel2.after(1000, lambda: countdown(countdown_timer - 1))
 
     # timer
     def wait_for_answer(button_type):
@@ -1257,12 +1252,9 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
 
         button.place(x=5, y=screen_height - 35)
 
-        denominator1 = 1000
-        denominator2 = 500
-
-        if "Started running" in message_text or "Finished running" in message_text:
-            denominator1 = 2000
-            denominator2 = 1500
+        # the countdown is the timeout given; it used to run timeout/500 s (timeout/1500 s for "Started/Finished
+        # running") while showing timeout/1000
+        seconds = max(1, round(timeout / 1000))
 
         countdownLabel1 = tk.Label(
             top_message,
@@ -1270,7 +1262,7 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
         )
         countdownLabel2 = tk.Label(
             top_message,
-            text=f"{int(timeout / denominator1)}",
+            text=f"{seconds}",
             fg="red",
         )
 
@@ -1296,7 +1288,7 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
             y=screen_height - 35,
         )
 
-        countdown(int(timeout / denominator2))
+        countdown(seconds)
 
     elif buttonType == "Yes-No":
         mbox = tk.Message(top_message, width=600, text=message_text + "\n\n\n\n")
@@ -1385,7 +1377,12 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
         question.place(x=10, y=screen_height - 60)
         countdown(int(timeout / 1000))
 
-    # TODO MINO
+    if buttonType == "OK":
+        # An OK alert only informs: show it and return, so the analysis starts (or the outputs open) at once
+        # instead of after the countdown. It closes itself, or with OK, whenever the
+        # event loop runs; while an analysis keeps the loop busy it stays on screen. Questions still wait.
+        top_message.update()
+        return yes_no_button
     top_message.wait_window()
     if yes_no_button != "":
         mbox.after_cancel(mbox)

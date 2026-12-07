@@ -214,6 +214,9 @@ CACHE_NAMES = {
     "_cache_put",
     "_CONTINENTS",
     "_nominatim_featuretype",
+    "_NOMINATIM_INTERVAL",
+    "_nominatim_last_request",
+    "_nominatim_wait",
     "nominatim_geocode",
 }
 
@@ -241,7 +244,7 @@ def ns(tmp_path):
     namespace = {
         "os": os,
         "json": json,
-        "time": MagicMock(),
+        "time": MagicMock(monotonic=lambda: 0.0),  # no real waiting between fake requests
         "GUI_IO_util": MagicMock(configPath=str(tmp_path / "config")),
         "GeocoderInsufficientPrivileges": Blocked,
         "GeocoderRateLimited": RateLimited,
@@ -353,3 +356,43 @@ def test_a_csv_without_dates_has_the_tag_second():
 def test_a_conll_table_has_the_tag_second_even_with_dates():
     item = ["Chicago", "CITY", 3, "A sentence.", 1, "doc.txt", "1893-04-12"]
     assert location_NER_tag(item, inputIsCoNLL=True, datePresent=True) == "CITY"
+
+
+# Google Earth pins (#1289): a field pandas read as NaN (an empty Sentence) made the description fail, and the
+# exception dropped it all, so pins showed no Location, Date or Document either
+
+
+def test_pin_description_skips_empty_and_nan_fields():
+    pin_description = _load("GIS_geocode_util.py", {"pin_description"}, {})["pin_description"]
+
+    text = pin_description(
+        [("Location", "Baltimore"), ("Date", "2015-02-13 00:00:00"), ("Document", "a.txt"), ("Sentence", float("nan"))]
+    )
+    assert text == (
+        "<i><b>Location</b></i>: Baltimore<br/><br/><i><b>Date</b></i>: 2015-02-13<br/><br/>"
+        "<i><b>Document</b></i>: a.txt<br/><br/>"
+    )
+    assert "Sentence" not in pin_description([("Location", "Rome"), ("Sentence", ""), ("Event", None)])
+
+
+def test_nominatim_requests_start_a_second_apart_without_extra_waiting():
+    """Nominatim allows 1 request a second. The tool slept a full second AFTER each request, on top of the request's
+    own time (1.45 s per lookup, 148 s for 102 lookups on 100 documents, tool sweep 4 Dec 2026). Now it waits only
+    until a second has passed since the previous request started."""
+    clock = {"now": 100.0}
+    slept = []
+
+    def sleep(s):
+        slept.append(round(s, 3))
+        clock["now"] += s
+
+    ns = {"time": MagicMock(monotonic=lambda: clock["now"], sleep=sleep)}
+    _load("GIS_geocode_util.py", {"_NOMINATIM_INTERVAL", "_nominatim_last_request", "_nominatim_wait"}, ns)
+    ns["_nominatim_wait"]()  # the first request: no wait
+    clock["now"] += 0.4  # the request took 0.4 s
+    ns["_nominatim_wait"]()
+    clock["now"] += 1.5  # a slow request: no wait after it
+    ns["_nominatim_wait"]()
+    assert slept == [0.6]
+    source = open(os.path.join(SRC, "GIS_geocode_util.py"), encoding="utf-8-sig").read()
+    assert "time.sleep(1.0)" not in source

@@ -18,20 +18,21 @@ import tkinter as tk
 import tkinter.messagebox as mb
 
 import config_util
-import file_spell_checker_util
 import GUI_IO_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import Stanza_util
-import statistics_txt_util
-import style_analysis_abstract_concreteness_analysis_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import style_analysis_abstract_concreteness_analysis_util
+    import file_spell_checker_util
+    import statistics_txt_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -137,10 +138,11 @@ def run():
         if not all_vocab:
             return
         WSI_util.match_embeddings(all_sent, all_vocab, Word2Vec_Dir)
-        s_paths = WSI_util.get_cluster_sentences(Word2Vec_Dir)
+        s_paths = WSI_util.get_cluster_sentences(Word2Vec_Dir, doc_paths=list(docs))
         v_paths = WSI_viz.sense_bar_chart(Word2Vec_Dir)
         n = int(ngrams_menu_var.get().split("-")[0])
         k_paths = WSI_keyterms.get_keyterms(Word2Vec_Dir, topn=top_keywords_var.get(), ngram_range=(1, n))
+        WSI_util.remove_working_files(Word2Vec_Dir)
         filesToOpen = s_paths + v_paths + k_paths
 
     if WSD_var:
@@ -1065,6 +1067,9 @@ SRL_checkbox = tk.Checkbutton(
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, SRL_checkbox, False
 )
+# the downloaded NLP Suite cannot set up SRL (it needs its own conda Python 3.8 environment)
+if IO_libraries_util.downloaded_build():
+    SRL_checkbox.configure(state="disabled")
 
 SSC_var.set(0)
 SSC_checkbox = tk.Checkbutton(
@@ -1354,7 +1359,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
     # this will display the correct hover-over info after the python call, in case options were changed

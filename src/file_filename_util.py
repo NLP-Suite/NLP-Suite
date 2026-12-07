@@ -15,7 +15,6 @@ if (
     sys.exit(0)
 
 import csv
-import datetime
 from datetime import datetime
 import os
 import os.path
@@ -26,6 +25,22 @@ import tkinter.messagebox as mb
 
 import IO_csv_util
 import IO_files_util
+
+
+# files a run skipped, with the reason; the GUI that ran it reports them once at the end (take_skipped)
+skipped_files = []
+
+
+def _skip(filename, reason):
+    print("The file " + str(filename) + " was skipped from processing: " + str(reason))
+    skipped_files.append((filename, reason))
+
+
+def take_skipped():
+    """The files skipped since the last call, [(file, reason)]; the list is emptied."""
+    out = list(skipped_files)
+    skipped_files.clear()
+    return out
 
 
 def backup_files(inputFilename, inputDir, scripName, fileType=".txt", configFileName=""):
@@ -46,28 +61,28 @@ def backup_files(inputFilename, inputDir, scripName, fileType=".txt", configFile
         return True
     inputDocs = IO_files_util.getFileList(inputFilename, inputDir, fileType, False, configFileName)
     nDocs = len(inputDocs)
-    docID = 0
-    for doc in inputDocs:
-        docID = docID + 1
-        head, tail = os.path.split(doc)
-        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + tail)
+    failed = []
+    for docID, doc in enumerate(inputDocs, start=1):
+        print("Processing file " + str(docID) + "/" + str(nDocs) + " " + os.path.basename(doc))
         try:
             shutil.copy(doc, backup_path + os.sep + os.path.split(doc)[1])
-        except:
-            print(
-                "The file "
-                + doc
-                + " was skipped from processing. An unexpected error occurred when processing the file."
-            )
-            fileFound = False
-        fileFound = True
-    if nDocs != docID:
-        # IO_user_interface_util.timed_alert(GUI_util.window, 2000, 'Warning',
-        #                                    str(nDocs-docID) + ' could not be backed up. Check files and try again.)
-        mb.warning("Warning", str(nDocs - docID) + " could not be backed up. Check files and try again.")
+        except Exception as e:
+            print("   backup failed: " + str(e))
+            failed.append((doc, str(e) or type(e).__name__))
+    if failed:
+        # stop: the caller is about to modify these files, and they have no backup
+        mb.showwarning(
+            title="Backup failed",
+            message=str(len(failed))
+            + " of "
+            + str(nDocs)
+            + " file(s) could not be backed up, so nothing was changed:\n\n"
+            + "\n".join("   " + os.path.basename(d) + ": " + r for d, r in failed[:10])
+            + ("\n   ..." if len(failed) > 10 else "")
+            + "\n\nCheck that the input folder is not read-only and try again.",
+        )
         return False
-    else:
-        return True
+    return True
 
 
 def dateGreater(d1, d2):
@@ -79,49 +94,6 @@ def dateGreater(d1, d2):
         dt1 = datetime.strptime(d1, "%m/%d/%Y")
         dt2 = datetime.strptime(d2, "%m/%d/%Y")
         return dt1.date() > dt2.date()
-
-
-def purge_duplicate_rows_byFilename(window, inputFilename, outputDir, openOutputFiles, filenameCol):
-    bestFiles = {}
-    filenameColNum = 2
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        filenameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, filenameCol, inputFilename)
-        if header is not None:
-            for row in csv_reader:
-                head, fName = os.path.split(row[filenameColNum])
-                # First, check if the file at hand exists in the dictionary
-                if fName in bestFiles:
-                    # File exists, compare it's modification date to the one in the dictionary currently
-                    dictDate = get_creation_date(bestFiles.get(fName)[filenameColNum])[1]
-                    testDate = get_creation_date(row[filenameColNum])[1]
-                    if dateGreater(testDate, dictDate):
-                        # The current row has a newer file, update the value in dictionary to this row
-                        bestFiles[fName] = row
-                else:
-                    # File is not yet in dictionary, add it in
-                    bestFiles[fName] = row
-
-    deleteList = []
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        if header is not None:
-            for row in csv_reader:
-                head, fName = os.path.split(row[filenameColNum])
-                # fName = row[0]
-                if fName in bestFiles:
-                    # Only print rows NOT in bestFiles. We want to output the old files (they are the ones to be deleted).
-                    if row != bestFiles.get(fName):
-                        # The above line performs the filtering and skips the deletion of the files we want to KEEP.
-                        deleteList.append([row[filenameColNum]])
-
-    # Now, we can call list_to_csv so that we can generate a new CSV with the list of files to be deleted
-    filesToOpen = [outputDir + os.sep + "files_to_delete.csv"]
-    IO_csv_util.list_to_csv(window, deleteList, outputDir + os.sep + "files_to_delete.csv", colnum=0)
-    if openOutputFiles:
-        IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
 
 
 def fill_dictionary(row, file_dict, nameColNum=0, filenameColNum=2):
@@ -138,51 +110,6 @@ def fill_dictionary(row, file_dict, nameColNum=0, filenameColNum=2):
                 file_dict[name] = row
     else:
         file_dict[name] = row
-
-
-def purge_partial_matches(window, inputFilename, outputDir, openOutputFiles, nameCol, filenameCol):
-    pdfdict = {}
-    docxdict = {}
-    nameColNum = 0
-    filenameColNum = 2
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        nameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, nameCol, inputFilename)
-        filenameColNum = IO_csv_util.get_columnNumber_from_headerValue(header, filenameCol, inputFilename)
-        print(nameColNum, filenameColNum)
-        if header is not None:
-            for row in csv_reader:
-                if os.path.splitext(row[filenameColNum])[1].lower() == ".pdf":
-                    fill_dictionary(row, pdfdict, nameColNum, filenameColNum)
-                elif os.path.splitext(row[filenameColNum])[1].lower() == ".docx":
-                    fill_dictionary(row, docxdict, nameColNum, filenameColNum)
-                else:
-                    print("Unrecognized file:", row[filenameColNum])
-
-    deleteList = []
-    with open(inputFilename, encoding="utf-8", errors="ignore") as read_obj:
-        csv_reader = csv.reader(read_obj)
-        header = next(csv_reader)
-        if header is not None:
-            for row in csv_reader:
-                # Go through the csv file again, this time picking out the files that are NOT in the dictionary
-                name = row[nameColNum]
-                head, fName = os.path.split(row[filenameColNum])
-                if os.path.splitext(fName)[1].lower() == ".pdf":
-                    # We are in the pdf dictionary
-                    if row != pdfdict.get(name):
-                        # This file is not in the dictionary, so we should delete it! Add it to the list.
-                        deleteList.append([row[filenameColNum]])
-                elif os.path.splitext(fName)[1].lower() == ".docx":
-                    if row != docxdict.get(name):
-                        deleteList.append([row[filenameColNum]])
-
-    # Now, we can call list_to_csv so that we can generate a new CSV with the list of files to be deleted
-    filesToOpen = [outputDir + os.sep + "files_to_delete.csv"]
-    IO_csv_util.list_to_csv(window, deleteList, outputDir + os.sep + "files_to_delete.csv", colnum=0)
-    if openOutputFiles:
-        IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir)
 
 
 def writeOutput(
@@ -246,7 +173,7 @@ def writeOutput(
                     ID = ID + 1
             try:
                 writer.writerow(printLine)
-            except:
+            except Exception:
                 # mb.showwarning(title="Filename error",
                 #                message=split_string + "\n\nERROR! The current file has more embedded items than the number of fields first created in the output csv file (" + str(ID) + ").\n\nPlease, check the filename and edit it.")
                 print(
@@ -400,7 +327,7 @@ def processFile(
         if fileFound == True:  # always True when Renaming the file
             try:
                 os.rename(inputPath + os.sep + filename, inputPath + os.sep + filenameOut)
-            except:
+            except Exception:
                 print(
                     "Cannot rename file '"
                     + filenameOut
@@ -412,33 +339,21 @@ def processFile(
     if "HYPERLINK" in filename:
         filename = IO_csv_util.undressFilenameForCSVHyperlink(filename)
     if len(filename) > 255:
-        print(
-            "The file "
-            + filename
-            + " was skipped from processing. The combined length of filename + path exceeds the maximum of 255 characters."
-        )
+        _skip(filename, "The combined length of filename + path exceeds the maximum of 255 characters.")
         return False, len(filename), "", "", "", "", ""
 
     if copy_var == 1:
         if hasFullPath:
             try:
                 shutil.copy(filename, outputPath + os.sep + os.path.split(filename)[1])
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
         elif fileFound == True:
             try:
                 shutil.copy(inputPath + os.sep + filename, outputPath + os.sep + filename)
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if move_var == 1:
@@ -446,43 +361,27 @@ def processFile(
             try:
                 shutil.move(filename, outputPath + os.sep + os.path.split(filename)[1])
                 fileFound = False
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
         elif fileFound == True:
             try:
                 shutil.move(inputPath + os.sep + filename, outputPath + os.sep + filename)
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if delete_var == 1:
         if hasFullPath:
             try:
                 os.unlink(filename)
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
         elif fileFound == True:
             try:
                 os.unlink(inputPath + os.sep + filename)
-            except:
-                print(
-                    "The file "
-                    + filename
-                    + " was skipped from processing. An unexpected error occurred when processing the file."
-                )
+            except Exception as e:
+                _skip(filename, str(e) or type(e).__name__)
                 fileFound = False
 
     if split_var == 1:
@@ -594,7 +493,7 @@ def get_author(path_to_file):
             doc = lxml.etree.fromstring(zf.read("docProps/core.xml"), parser=parser)
             ns = {"dc": "http://purl.org/dc/elements/1.1/"}
             creator = doc.xpath("//dc:creator", namespaces=ns)[0].text
-    except:
+    except Exception:
         creator = ""
     # ALWAYS a string. An element whose only child is an unresolved entity has .text of None, so
     # hardening the parser turned "no author" into None for exactly the hostile files this is meant
@@ -643,11 +542,11 @@ def get_creation_date(path_to_file):
         named_tuple = time.ctime(os.path.getctime(path_to_file))
         try:
             creation_date = datetime.strptime(named_tuple, "%a %b %d %H:%M:%S %Y").strftime("%m/%d/%Y")
-        except:
+        except Exception:
             creation_date = ""
         try:
             modification_date = datetime.fromtimestamp(os.path.getmtime(path_to_file)).strftime("%m/%d/%Y")
-        except:
+        except Exception:
             modification_date = ""
         if creation_date is None or modification_date is None:
             creation_date = modification_date = ""

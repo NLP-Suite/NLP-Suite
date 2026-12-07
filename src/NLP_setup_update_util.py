@@ -28,7 +28,7 @@ window = GUI_util.window
 # current_config_input_output_alphabetic_options value returned in GUI_util by config_util.read_config_file
 
 
-# called from GUI_util, NLP_welcome_main, and the 3 NLP_setup scripts since they handle their own CLOSE
+# called from GUI_util and the 3 NLP_setup scripts since they handle their own CLOSE
 def exit_window():
     global local_release_version, GitHub_release_version  # so that it can be used in the sub-function exit_handler()
     local_release_version = GUI_util.get_local_release_version()
@@ -57,7 +57,7 @@ def exit_window():
                 # if not answer:
                 #     return
                 update_self(GitHub_release_version)
-            # should test for stack and not print if 'NLP_menu_main' or 'NLP_welcome_main' are open
+            # should test for stack and not print if 'NLP_menu_main' is open
             # import psutil
             # proc = psutil.Process()
             # print(proc.open_files())

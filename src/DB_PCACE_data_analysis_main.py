@@ -3,7 +3,6 @@ import datetime
 # if IO_libraries_util.install_all_Python_packages(GUI_util.window, "DB_PC-ACE_data_analyzer_main.py", ['os', 'tkinter','pandas'])==False:
 #     sys.exit(0)
 import os
-import subprocess
 import sys
 import tkinter
 import tkinter as tk
@@ -12,19 +11,18 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
-import charts_util
+import csv_words_util
 import DB_PCACE_data_analysis_util
 import file_filename_util
-import GIS_pipeline_util
 import GUI_IO_util
 import GUI_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
 import reminders_util
-import Stanza_util
-import statistics_csv_util
+import run_script_util
 import TIPS_util
+import window_title_util
 
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
@@ -42,6 +40,9 @@ def run():
 
 def _run_analysis():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import charts_util
+    import GIS_pipeline_util
+
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()
@@ -581,8 +582,7 @@ def open_sql_query():
     so it validates its OWN input. It builds the SQLite itself from the xlsx/csv in the input directory,
     applying the same DB_PCACE_data_analyzer_util.reading_list column renames -- which made the old
     export-then-pre-select step redundant."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DB_SQL_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["DB_SQL_main.py"]
     # hand over OUR I/O config: it is what DB_SQL renders its INPUT/OUTPUT DIR box from, so passing the
     # dirs alone would open it DISPLAYING the default config while operating on ours.
     if GUI_util.config_filename_selected_config.get():
@@ -591,7 +591,7 @@ def open_sql_query():
         cmd.extend(["--inputdir", inputDir.get()])
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 # Data validation is now a tab in this GUI (see the Data validation tab), so there is no launcher for a
@@ -600,11 +600,10 @@ def open_sql_query():
 
 def _open_data_manipulation():
     """Launch the data manipulation GUI."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_manipulation_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["data_manipulation_main.py"]
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_statistics_csv():
@@ -613,15 +612,14 @@ def _open_statistics_csv():
     No csv is handed over: unlike DB_SQL -- whose RUN drops the query result straight into an INPUT CSV
     widget -- this GUI has no query result to pass, so statistics_csv opens with its INPUT CSV field empty
     for the user to fill (its 'Select INPUT CSV file' button offers this corpus's csv files)."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statistics_csv_main.py")
-    cmd = [sys.executable, script_path]
+    cmd = ["statistics_csv_main.py"]
     # hand over OUR I/O config: it is what statistics_csv renders its INPUT/OUTPUT box from, so without it
     # the GUI would open displaying the DEFAULT config instead of the corpus we are working on.
     if GUI_util.config_filename_selected_config.get():
         cmd.extend(["--config", GUI_util.config_filename_selected_config.get()])
     if outputDir.get():
         cmd.extend(["--outputdir", outputDir.get()])
-    subprocess.Popen(cmd)
+    run_script_util.run_script_detached(*cmd)
 
 
 def _open_corpus_checker():
@@ -631,8 +629,7 @@ def _open_corpus_checker():
     corpus checker expects the DOCUMENT corpus those tables were coded from -- one subdirectory per event,
     each holding that event's txt articles. Seeding it with our inputDir would prefill a path of the wrong
     shape, so the corpus checker opens on its own configured directories."""
-    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corpus_checker_PCACE_data_main.py")
-    subprocess.Popen([sys.executable, script_path])
+    run_script_util.run_script_detached("corpus_checker_PCACE_data_main.py")
 
 
 def _on_open_gui_selected(choice):
@@ -805,6 +802,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 
 def visualize_grammar_tree():
+    import charts_util
+
     outputDir_val = GUI_util.output_dir_path.get()
     inputDir_val = inputDir.get()
     if not inputDir_val:
@@ -946,7 +945,7 @@ def _update_required_object_dropdown(*args):
     obj_type = object_type_var.get()
     try:
         c_menu, s_menu = DB_PCACE_data_analysis_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         required_object["values"] = c_menu
@@ -1113,7 +1112,7 @@ def _merge_grammar_objects():
     # Get the list of possible targets (all objects of same type except source)
     try:
         c_menu, s_menu = DB_PCACE_data_analysis_util.get_setup_complex_simplex_names()
-    except:
+    except Exception:
         c_menu, s_menu = [], []
     if obj_type == "Complex":
         targets = [n for n in c_menu if n != source_name]
@@ -1193,7 +1192,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "Rename the selected Complex or Simplex grammar object.\n"
     "Select the object type and name in the row above, then click Rename.\n\n"
-    "Only the name in the setup table is changed — data references use IDs\n"
+    "Only the name in the setup table is changed, since data references use IDs\n"
     "and are not affected.",
 )
 
@@ -1732,7 +1731,7 @@ simplex_value.configure(state="disabled")
 
 try:
     simplex_list = DB_PCACE_data_analysis_util.get_data_simplex_text_date_number(simplex_value_type_var.get())
-except:
+except Exception:
     simplex_list = []
 simplex_value_menu = simplex_list
 simplex_value["values"] = simplex_value_menu
@@ -2043,7 +2042,7 @@ def changed_filename(*args):
         inputDirSV = GUI_util.input_main_dir_path.get()
         # Show the selected database name immediately in the window title
         db_folder_name = os.path.basename(inputDirSV)
-        window.title(GUI_label + "  —  Loading " + db_folder_name + "...")
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, "loading " + db_folder_name + "\u2026"))
         window.update_idletasks()
         inputDocs = IO_files_util.getFileList("", GUI_util.input_main_dir_path.get(), fileType=".xlsx", silent=True)
         nDocs = len(inputDocs)
@@ -2227,7 +2226,7 @@ def changed_filename(*args):
         _update_last_updated_hovers(inputDir.get(), outputDir.get())
 
         # Update window title to show loaded database name
-        window.title(GUI_label + "  —  " + db_folder_name)
+        window.title(window_title_util.with_corpus(GUI_util.GUI_label, db_folder_name))
     elif inputFilename.get() != "":
         simplex_value_type_menu.configure(state="disabled")
         GUI_util.run_button.configure(state="disabled")
@@ -2484,7 +2483,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "NLP Suite Help",
         "RENAME: change the name of a Complex or Simplex grammar object.\n"
         "REMOVE: delete an empty grammar object (must have 0 data instances).\n"
-        "MERGE: consolidate a grammar object into another — all data is reassigned.\n\n"
+        "MERGE: consolidate a grammar object into another, reassigning all its data.\n\n"
         "Select the Object type and name in the row above first." + GUI_IO_util.msg_Esc,
     )
     # Row: From data ID to setup ID
@@ -2635,6 +2634,8 @@ def _ensure_database_loaded(inputDir):
 
 def run_validation():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import statistics_csv_util
+
     inputFilename = GUI_util.inputFilename.get() if hasattr(GUI_util.inputFilename, "get") else ""
     outputDir = GUI_util.output_dir_path.get()
     openOutputFiles = GUI_util.open_csv_output_checkbox.get()
@@ -2699,7 +2700,7 @@ def run_validation():
             matplotlib.use("Agg")
             import matplotlib.pyplot as plt
 
-            dupes_df = pd.read_csv(dupes_csv)
+            dupes_df = csv_words_util.read_csv(dupes_csv)
             n_flagged = dupes_df["Value"].nunique() if "Value" in dupes_df.columns else len(dupes_df)
             n_correct = max(0, n_total - n_flagged)
             fig, ax = plt.subplots(figsize=(6, 4))
@@ -2838,7 +2839,7 @@ def run_validation():
             False,
         )
         lang_name = lemmatize_lang_var.get()
-        lang_code = Stanza_util.lang_dict_rev.get(lang_name, "en")
+        lang_code = _stanza_codes.get(lang_name, "en")  # display name -> code (was a miss for variants)
 
         # Get selected simplex types from the + button lists
         # Also include the currently selected dropdown value if not already added
@@ -3186,10 +3187,9 @@ def _apply_changes():
             title="Apply changes", message="Could not load the PC-ACE database. Please check the input directory."
         )
         return
-    import pandas as pd
 
     try:
-        cols = set(pd.read_csv(csv_path, nrows=0).columns)
+        cols = set(csv_words_util.read_csv(csv_path, nrows=0).columns)
     except Exception as e:
         mb.showerror(title="Apply changes", message=f"Could not read CSV headers:\n\n{e}")
         return
@@ -3346,11 +3346,17 @@ valid_y = GUI_IO_util.placeWidget(
     "Reduces inflected forms to base forms (e.g., 'went' → 'go', 'colpirono' → 'colpire').\n\n"
     "Select which simplex types contain nouns and which contain verbs\n"
     "from the two lists below (populated from your database).\n\n"
-    "Produces a review CSV — review before applying.",
+    "Produces a review csv to check before applying.",
 )
 
 # Language selection — all languages supported by Stanza
-_stanza_languages = Stanza_util.list_all_languages()
+# Stanza's languages from its resources.json, without importing Stanza (it took about 2 s at every open)
+import IO_internet_util  # noqa: E402
+import NLP_package_languages_util  # noqa: E402
+
+_stanza_lang_dict = IO_internet_util.stanza_languages()[0]
+_stanza_codes = NLP_package_languages_util.stanza_display_codes(_stanza_lang_dict)
+_stanza_languages = NLP_package_languages_util.stanza_display_names(_stanza_lang_dict.values())
 lemmatize_lang_var = tk.StringVar()
 lemmatize_lang_var.set("English")
 lemmatize_lang_menu = ttk.Combobox(

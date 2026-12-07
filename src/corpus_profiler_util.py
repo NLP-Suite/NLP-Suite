@@ -20,6 +20,8 @@
 import html as _html
 import os
 
+import csv_words_util
+
 # ---------------------------------------------------------------------------------------------
 # Category metadata (order + user-question titles). Adding/moving categories is done here.
 # ---------------------------------------------------------------------------------------------
@@ -37,10 +39,10 @@ CATEGORY_ORDER = [
 
 CATEGORY_TITLE = {
     "counts": "How big / how varied?  (Counts, measures, vocabulary & entities)",
-    "syntax": "Grammar & structure — parts of speech  (Syntax)",
+    "syntax": "Grammar & structure: parts of speech  (Syntax)",
     "semantics": "What do the words mean?  (Semantics)",
     "topics": "What is it about?  (Topics)",
-    "entities": "Who said what, and when?  (gender, dialogue, dates — CoreNLP)",
+    "entities": "Who said what, and when?  (gender, dialogue, dates; CoreNLP)",
     "spatial": "Where does it all happen?  (geocodable and symbolic space)",
     "narrative": "Who did what to whom?  (Narrative)",
     "sentiment": "How does it feel?  (Sentiment)",
@@ -158,7 +160,7 @@ def _sentence_length_from_conll(conll_path, c):
         import charts_util
         import IO_files_util
 
-        df = pd.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(conll_path, encoding="utf-8", on_bad_lines="skip")
         if not {"Form", "Sentence ID", "Document ID"}.issubset(df.columns):
             return []
         outdir = IO_files_util.make_output_subdirectory(
@@ -235,23 +237,6 @@ def _run_sentence_length(c):
     )
 
 
-def _run_line_length(c):
-    import statistics_txt_util
-
-    return _files(
-        statistics_txt_util.compute_line_length(
-            c["window"],
-            c["config_filename"],
-            c["inputFilename"],
-            c["inputDir"],
-            c["outputDir"],
-            False,
-            c["chartPackage"],
-            c["dataTransformation"],
-        )
-    )
-
-
 # NOTE: _run_language_detection() was REMOVED from the profiler (2026-07-16). It ran THREE detectors
 # (langdetect, langid, spaCy) over EVERY file -- slow on a large corpus -- to re-confirm the language the
 # user already declared in the I/O configuration (the summary header states it). Nothing interpreted its
@@ -299,10 +284,6 @@ def _run_word_shape(keyword):
         )
 
     return runner
-
-
-def _run_hapax(c):
-    return _run_word_shape("Hapax legomena")(c)
 
 
 def _run_unusual_words(c):
@@ -643,8 +624,6 @@ def _find_existing_parse_csv(c, must, required_columns, exclude=(), kind=""):
         return []
     import glob
 
-    import pandas as pd
-
     # 'lemma' is here for a measured reason, not tidiness: a Stanza SVO run writes BOTH
     # NLP_SVO_Stanza_Dir_<corpus>.csv (0.23MB, the canonical table) and NLP_SVO_lemma_Stanza_Dir_<corpus>.csv
     # (0.24MB, a lemmatised variant) with IDENTICAL columns -- the variant is LARGER, so 'largest wins'
@@ -669,7 +648,7 @@ def _find_existing_parse_csv(c, must, required_columns, exclude=(), kind=""):
         if not all(m in b for m in must) or any(x in b for x in skip):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or not all(col in head.columns for col in required_columns):
@@ -738,8 +717,6 @@ def _find_existing_ner_csv(c):
         return []
     import glob
 
-    import pandas as pd
-
     tag = _configured_parser_tag(c)
     best, best_size = None, 0
     for p in glob.glob(os.path.join(outdir, "**", "*.csv"), recursive=True):
@@ -766,7 +743,7 @@ def _find_existing_ner_csv(c):
         ):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or "NER" not in head.columns:
@@ -1007,8 +984,6 @@ def _find_existing_pos_csv(c):
         return []
     import glob
 
-    import pandas as pd
-
     best, best_size = None, 0
     for p in glob.glob(os.path.join(outdir, "**", "*.csv"), recursive=True):
         b = os.path.basename(p).lower()
@@ -1017,7 +992,7 @@ def _find_existing_pos_csv(c):
         if any(x in b for x in ("binned", "frequency", "chart", "no_hyperlinks", "group", "bydoc", "stats", "lemma")):
             continue
         try:
-            head = pd.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=5, encoding="utf-8", on_bad_lines="skip")
         except Exception:
             continue
         if head.empty or "POS" not in head.columns:
@@ -1346,11 +1321,10 @@ def _run_topics(c):
             _analysis_dir(c, "topics_Gensim"),
             c["config_filename"],
             10,
-            True,
-            True,
-            False,
-            False,
-            False,
+            True,  # remove stopwords
+            True,  # lemmatize
+            False,  # nouns only
+            False,  # open output files
             c["chartPackage"],
             c["dataTransformation"],
             force=True,
@@ -1430,7 +1404,7 @@ def _run_spatial_symbolic(c):
     try:
         import pandas as pd
 
-        df = pd.read_csv(events_csv, encoding="utf-8-sig", on_bad_lines="skip")
+        df = csv_words_util.read_csv(events_csv, encoding="utf-8-sig", on_bad_lines="skip")
     except Exception as e:
         print("Corpus Profiler: symbolic events written but not readable back (%s)" % e)
         return out
@@ -1515,9 +1489,7 @@ def _run_character_movement(c):
     map_dir = os.path.dirname(track_csv)
     map_input = track_csv
     try:
-        import pandas as pd
-
-        df = pd.read_csv(track_csv)
+        df = csv_words_util.read_csv(track_csv)
         if "Location" in df.columns and df["Location"].nunique() > 40:
             top_locs = df["Location"].value_counts().head(40).index
             capped = os.path.join(map_dir, "NLP_character_movement_top40_locations.csv")
@@ -1648,25 +1620,25 @@ REGISTRY = {
         category="spatial",
         kind="batch",
         run=_run_spatial_map,
-        label="Geocodable space — proportional-symbol map of corpus locations (Nominatim/Google)",
+        label="Geocodable space: proportional-symbol map of corpus locations (Nominatim/Google)",
     ),
     "spatial_gis": dict(
         category="spatial",
         kind="gui",
         gui_script="GIS_main.py",
-        label="Full geocoding & mapping — geocoder choice, API key, Google Earth / folium / distances  (opens GIS GUI)",
+        label="Full geocoding & mapping: geocoder choice, API key, Google Earth / folium / distances  (opens GIS GUI)",
     ),
     "spatial_symbolic": dict(
         category="spatial",
         kind="batch",
         run=_run_spatial_symbolic,
-        label="Symbolic space — actors in NON-geocodable space (house, field, forest, threshold)",
+        label="Symbolic space: actors in non-geocodable space (house, field, forest, threshold)",
     ),
     "spatial_symbolic_more": dict(
         category="spatial",
         kind="gui",
         gui_script="GIS_symbolic_main.py",
-        label="Symbolic space: distribution & movement — needs an actor attribute you choose  (opens Symbolic Space GUI)",
+        label="Symbolic space: distribution & movement, which needs an actor attribute you choose  (opens Symbolic Space GUI)",
     ),
     # --- semantics (snapshot: WordNet noun/verb classes; deeper tools via the Semantic GUI) ---
     "semantic_classes": dict(
@@ -1676,7 +1648,7 @@ REGISTRY = {
         category="semantics",
         kind="batch",
         run=_run_embeddings,
-        label="Word embeddings (BERT) — interactive 2-D t-SNE semantic map",
+        label="Word embeddings (BERT): interactive 2-D t-SNE semantic map",
     ),
     "semantics_more": dict(
         category="semantics",
@@ -1689,7 +1661,7 @@ REGISTRY = {
         category="syntax",
         kind="batch",
         run=_run_pos_stats,
-        label="Parts of speech — nouns, verbs, adjectives, adverbs, pronouns (Stanza POS)",
+        label="Parts of speech: nouns, verbs, adjectives, adverbs, pronouns (Stanza POS)",
     ),
     "syntax_more": dict(
         category="syntax",
@@ -1741,35 +1713,6 @@ def analyses_in_category(category):
     return [aid for aid in REGISTRY if REGISTRY[aid]["category"] == category]
 
 
-# ---------------------------------------------------------------------------------------------
-# run_profile: execute the selected analyses, collect their output files.
-#   ctx        shared args (window, inputFilename, inputDir, outputDir, config_filename,
-#              chartPackage, dataTransformation, language, export_json_var, memory_var,
-#              document_length_var, limit_sentence_length_var, ...)
-#   selected   list of analysis ids to run (already expanded from the GUI '*' menus)
-# Returns a `results` list of dicts: {id, category, label, kind, files, error}
-# ---------------------------------------------------------------------------------------------
-# ---------------------------------------------------------------------------------------------
-# Shared PARSE CACHE. Each parser-dependent dimension used to launch its OWN full parse of the
-# corpus, so a battery re-parsed all files ~8 times (CoreNLP/Java is the slow one). Parse ONCE per
-# parser up front and let the dimensions read the cached annotations:
-#   * ONE combined CoreNLP pass (NER + gender + quote + normalized-date + POS + SVO) replaces up to
-#     three, routed to Entities / Semantics / Narrative by output filename.
-#   * ONE NER location-tracking pass shared by Spatial and Characters-movement.
-# Best-effort: on any failure a cache stays empty and the dimension falls back to its own parse, so
-# this can never make a run less correct -- only faster. (Stanza can't combine annotators in one call,
-# so POS/sentiment stay separate; the big win is folding the 3 CoreNLP passes into 1.)
-# ---------------------------------------------------------------------------------------------
-def _cache_pick(files, *substrs, exclude=()):
-    """Cached files whose basename contains ALL substrs and none of exclude (case-insensitive)."""
-    out = []
-    for f in files or []:
-        b = os.path.basename(str(f)).lower()
-        if all(s.lower() in b for s in substrs) and not any(x.lower() in b for x in exclude):
-            out.append(f)
-    return out
-
-
 def _cache_pick_any(files, *substrs):
     """Cached files whose basename contains ANY of substrs (case-insensitive)."""
     out = []
@@ -1818,12 +1761,12 @@ def _reusable_artifacts(target_dir):
     labels = []
     try:
         if _find_existing_corenlp_files(ctx):
-            labels.append("a completed Stanford CoreNLP pass (gender / dialogue / dates) — hours to recompute")
+            labels.append("a completed Stanford CoreNLP pass (gender / dialogue / dates), hours to recompute")
     except Exception:
         pass
     try:
         if _find_existing_pos_csv(ctx):
-            labels.append("a Stanza parts-of-speech table — up to ~an hour to recompute")
+            labels.append("a Stanza parts-of-speech table, up to ~an hour to recompute")
     except Exception:
         pass
     return labels
@@ -2459,14 +2402,16 @@ def parsed_sentence_count(outputDir, n_docs=0, parser_tag=""):
         if tag and tag not in b:
             continue
         try:
-            head = pd.read_csv(p, nrows=1, encoding="utf-8", on_bad_lines="skip")
+            head = csv_words_util.read_csv(p, nrows=1, encoding="utf-8", on_bad_lines="skip")
             columns = set(head.columns)
             # a real parse: one token per row
             if not {"Document ID", "Sentence ID"}.issubset(columns):
                 continue
             if not ({"Form", "Word"} & columns):
                 continue
-            df = pd.read_csv(p, usecols=["Document ID", "Sentence ID"], encoding="utf-8", on_bad_lines="skip")
+            df = csv_words_util.read_csv(
+                p, usecols=["Document ID", "Sentence ID"], encoding="utf-8", on_bad_lines="skip"
+            )
             if n_docs and df["Document ID"].nunique() != n_docs:
                 continue
             total = int(pd.to_numeric(df["Sentence ID"], errors="coerce").groupby(df["Document ID"]).max().sum())
@@ -2538,7 +2483,7 @@ def build_report(outputDir, corpus_name, results, header_stats, run_config):
     parts.append(
         """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corpus Profile — %s</title>
+<title>Corpus Profile: %s</title>
 <style>
   :root { color-scheme: light dark; }
   body { font-family: 'Segoe UI', system-ui, Arial, sans-serif; margin: 0; line-height: 1.5;
@@ -2575,7 +2520,7 @@ def build_report(outputDir, corpus_name, results, header_stats, run_config):
     )
 
     parts.append(
-        "<header><h1>Corpus Profile — %s</h1>"
+        "<header><h1>Corpus Profile: %s</h1>"
         '<div class="sub">%s</div>'
         '<div class="sub" style="margin-top:8px">📄 Prefer the narrative? Read the '
         '<a href="NLP_corpus_profile_summary.html" style="color:#cfe0f5;font-weight:600">'
@@ -2616,13 +2561,13 @@ def build_report(outputDir, corpus_name, results, header_stats, run_config):
                 '<tr><td class="analysis" colspan="2">%s%s</td></tr>'
                 % (
                     _esc(r["label"]),
-                    (' <span class="err">— failed: %s</span>' % _esc(r["error"])) if r["error"] else "",
+                    (' <span class="err">(failed: %s)</span>' % _esc(r["error"])) if r["error"] else "",
                 )
             )
             if r.get("kind") == "gui":
                 parts.append(
                     '<tr><td style="width:60px"></td>'
-                    '<td class="empty">→ has its own options — open the <b>%s</b> tool from the NLP Suite menu.</td></tr>'
+                    '<td class="empty">→ has its own options: open the <b>%s</b> tool from the NLP Suite menu.</td></tr>'
                     % _esc(r.get("gui_script", "").replace("_main.py", "").replace("_", " "))
                 )
             elif r["files"]:
@@ -2661,9 +2606,9 @@ _CATEGORY_LEAD = {
     "counts": "How big and how varied is the corpus? The profiler measured its size and spread, and looked "
     "at vocabulary richness, frequency, word shape and document similarity.",
     "syntax": "How is the language built? Every word was POS-tagged, so the corpus can be read as a "
-    "distribution of parts of speech — nouns, verbs, adjectives, adverbs, pronouns.",
-    "semantics": "What do the words mean? Nouns and verbs were aggregated up to three knowledge bases — "
-    "WordNet classes, VerbNet verb classes and FrameNet frames — and the most frequent words "
+    "distribution of parts of speech: nouns, verbs, adjectives, adverbs, pronouns.",
+    "semantics": "What do the words mean? Nouns and verbs were aggregated up to three knowledge bases "
+    "(WordNet classes, VerbNet verb classes and FrameNet frames), and the most frequent words "
     "were embedded with BERT into a 2-D t-SNE semantic map.",
     "topics": "What is the corpus about? Topics were surveyed.",
     "entities": "Who said what, and when? Gender, speaker-attributed dialogue/quotes and normalized dates "
@@ -2781,14 +2726,13 @@ _LIGHT_VERBS = frozenset(
 
 def _read_csv(path):
     """Version-tolerant CSV read -> DataFrame or None (never raises)."""
-    import pandas as pd
 
     try:
-        return pd.read_csv(path)
+        return csv_words_util.read_csv(path)
     except Exception:
         for kw in ({"engine": "python", "on_bad_lines": "skip"}, {"engine": "python", "error_bad_lines": False}):
             try:
-                return pd.read_csv(path, **kw)
+                return csv_words_util.read_csv(path, **kw)
             except Exception:
                 continue
     return None
@@ -2829,7 +2773,7 @@ def _interp_counts(files):
     if sent is None or words is None or not len(sent) or sent.sum() == 0:
         return []
     tot_s, tot_w = int(sent.sum()), int(words.sum())
-    line = "The corpus runs to %s words across %s sentences — about %.1f words per sentence." % (
+    line = "The corpus runs to %s words across %s sentences, about %.1f words per sentence." % (
         _thousands(tot_w),
         _thousands(tot_s),
         tot_w / tot_s if tot_s else 0,
@@ -2854,7 +2798,7 @@ def _interp_vocabulary(files):
         return []
     return [
         (
-            "Vocabulary richness (Yule’s K — lower means a more varied, less repetitive vocabulary) "
+            "Vocabulary richness (Yule’s K; lower means a more varied, less repetitive vocabulary) "
             "averages %.1f across the documents, ranging from %.1f (richest) to %.1f (most repetitive)."
             % (k.mean(), k.min(), k.max())
         )
@@ -2961,7 +2905,7 @@ def _interp_entities(files):
             tcol = next((c for c in df.columns if str(c).lower().strip() == "date type"), None)
             if tcol:
                 vc = df[tcol].astype(str).value_counts()
-                typ = " — mostly " + ", ".join("%s %s" % (int(v), k.lower()) for k, v in vc.head(3).items())
+                typ = ", mostly " + ", ".join("%s %s" % (int(v), k.lower()) for k, v in vc.head(3).items())
             findings.append("%s time expressions were extracted and normalized%s." % (_thousands(len(df)), typ))
     if not findings:
         # The row ran but produced nothing -> CoreNLP + Java aren't installed (these features are CoreNLP-
@@ -2972,7 +2916,7 @@ def _interp_entities(files):
             "require Stanford CoreNLP and Java, which are not installed on this machine. "
             "Install both from  Setup ▸ Setup external software  (Java, then "
             "Stanford CoreNLP); the profiler will then extract them automatically on the next "
-            "run — no need to change the NLP package. (People, organizations and locations are "
+            "run, with no need to change the NLP package. (People, organizations and locations are "
             "still extracted, under Counts, with your configured parser.)"
         )
     return findings
@@ -3050,14 +2994,14 @@ def _interp_semantics(files):
     ):
         findings.append(
             "BERT (all-distilroberta-v1) embedded the corpus’s most frequent words and projected them "
-            "into an interactive 2-D t-SNE semantic map — words placed near each other are used in "
+            "into an interactive 2-D t-SNE semantic map, where words placed near each other are used in "
             "similar contexts (open the interactive chart below)."
         )
     if findings:
         # AGENCY callout (red/bold), the semantic twin of the passive-voice note in Syntax.
         findings.append(
-            _EMPH + "NOMINALIZATION — recasting an action as a thing (“they decided” → “the "
-            "decision”, “they migrated” → “the migration”) — hides who acted, the semantic twin "
+            _EMPH + "NOMINALIZATION, recasting an action as a thing (“they decided” → “the "
+            "decision”, “they migrated” → “the migration”), hides who acted. It is the semantic twin "
             "of the passive and another marker of the DENIAL OF AGENCY. Run nominalization "
             "analysis in the Semantic Analysis GUI."
         )
@@ -3073,7 +3017,7 @@ def _interp_narrative(files):
         df = _read_csv(fs)
         if df is not None and len(df):
             findings.append(
-                "Subject–Verb–Object extraction produced %s triples — the backbone of "
+                "Subject–Verb–Object extraction produced %s triples, the backbone of "
                 "“who did what to whom.”" % _thousands(len(df))
             )
 
@@ -3164,7 +3108,7 @@ def _interp_topics(files):
         return []
     return [
         "Gensim LDA distilled %d topics; the leading ones cluster around %s." % (len(df), "; ".join(preview)),
-        "Topic modeling needs many documents for authoritative results — on a small corpus these are indicative.",
+        "Topic modeling needs many documents for authoritative results; on a small corpus these are only indicative.",
         "The profiler runs Gensim LDA (pure Python, nothing to install); MALLET (Java-based, often gives "
         "sharper topics) and BERTopic, plus coherence tuning to choose the number of topics, are available "
         "in the dedicated Topic Modeling GUI.",
@@ -3248,14 +3192,14 @@ def _arc_strength(df, characters, n_bins=20, min_per_bin=3):
             "leading characters%s. Read as noise around a constant, not as a story shape." % (biggest, scale)
         )
     elif biggest < 0.15:
-        verdict = "These arcs show MODEST movement: the largest swing is %.2f — %s, %s%s." % (
+        verdict = "These arcs show modest movement: the largest swing is %.2f (%s, %s%s)." % (
             biggest,
             emotion,
             who,
             scale,
         )
     else:
-        verdict = "These arcs show PRONOUNCED movement: the largest swing is %.2f — %s, %s%s." % (
+        verdict = "These arcs show pronounced movement: the largest swing is %.2f (%s, %s%s)." % (
             biggest,
             emotion,
             who,
@@ -3374,8 +3318,8 @@ def _interp_syntax(files):
     # lexical density: content words (nouns, proper nouns, verbs, adjectives, adverbs) as a share of tokens
     content = g("NOUN") + g("PROPN") + g("VERB") + g("ADJ") + g("ADV")
     findings.append(
-        "Lexical density — content words (nouns, verbs, adjectives, adverbs) as a share of all "
-        "tokens — is %.0f%%; the remainder are function words (pronouns, auxiliaries, determiners, "
+        "Lexical density, the share of all tokens that are content words (nouns, verbs, adjectives, "
+        "adverbs), is %.0f%%; the remainder are function words (pronouns, auxiliaries, determiners, "
         "prepositions) that carry grammar rather than content." % (100 * content / total)
     )
     # how heavily things are modified
@@ -3385,7 +3329,7 @@ def _interp_syntax(files):
     # auxiliaries: tense/aspect/mood, and (with passives) voice
     if g("AUX"):
         findings.append(
-            "Auxiliaries make up %s tokens (%.0f%%) — the be/have/do and modal verbs that mark "
+            "Auxiliaries make up %s tokens (%.0f%%). These are the be/have/do and modal verbs that mark "
             "tense, aspect, mood and voice; a high share often signals passives, perfects and "
             "hedged/modal writing." % (_thousands(g("AUX")), 100 * g("AUX") / total)
         )
@@ -3393,7 +3337,7 @@ def _interp_syntax(files):
         # AGENCY callout (red/bold): passive voice can't be read off POS counts — it needs the dependency
         # parse. Flag it prominently because, with nominalization, it is a marker of the denial of agency.
         findings.append(
-            _EMPH + "PASSIVE VOICE — “X was killed” with no killer named — backgrounds or erases "
+            _EMPH + "PASSIVE VOICE (“X was killed” with no killer named) backgrounds or erases "
             "the actor, a classic marker of the DENIAL OF AGENCY. It is invisible in POS counts "
             "alone; the dependency parse detects it. Run it in the CoNLL Table Analyzer GUI "
             "(dependency · clause · complexity · readability)."
@@ -3526,7 +3470,7 @@ def _interp_spatial(files):
 
     if symbolic:
         out.append(
-            "%s of them (%s mentions) are a KIND of space rather than a point on earth — %s. "
+            "%s of them (%s mentions) are a kind of space rather than a point on earth: %s. "
             "These have no coordinates and never will; they are what the symbolic-space "
             "analysis reads, and they include the most-named places in the corpus."
             % (_thousands(len(symbolic)), _thousands(_mentions(symbolic)), _listing(symbolic))
@@ -3552,7 +3496,7 @@ def _interp_spatial(files):
         )
     if unresolved:
         out.append(
-            "The remaining %s (%s mentions) — %s — were named but not placed: an invented "
+            "The remaining %s (%s mentions) were named but not placed (%s): an invented "
             "place has no coordinates to find."
             % (_thousands(len(unresolved)), _thousands(_mentions(unresolved)), _listing(unresolved))
         )
@@ -3561,7 +3505,7 @@ def _interp_spatial(files):
     # quote first if they ranked high.
     if ambiguous:
         out.append(
-            "Check %s of the mapped pins before quoting them — %s %s also used as "
+            "Check %s of the mapped pins before quoting them: %s %s also used as "
             "character name%s in this corpus, so the geocoder may have found a real place "
             "that merely shares the name."
             % (
@@ -3573,7 +3517,7 @@ def _interp_spatial(files):
         )
 
     out.append(
-        "This is a quick snapshot — the GIS GUI offers geocoder choice, an API key for "
+        "This is a quick snapshot. The GIS GUI offers geocoder choice, an API key for "
         "speed, Google Earth / folium output and manual review."
     )
     return out
@@ -3786,7 +3730,7 @@ def _chart_specs(category, files):
                             if v == v
                         ]
                         if pairs:
-                            specs.append(("Vocabulary richness — Yule's K per document (lower = richer)", pairs))
+                            specs.append(("Vocabulary richness: Yule's K per document (lower = richer)", pairs))
         return specs
     except Exception as e:
         print('Corpus Profiler: chart specs for "%s" skipped: %s' % (category, e))
@@ -3888,7 +3832,7 @@ def build_paper_summary(
         "This report profiles the corpus <b>%s</b>, comprising <b>%s</b> document%s totaling "
         "<b>%s</b> sentences%s and <b>%s</b> words (%s characters), an average of <b>%s</b> words and "
         "<b>%s</b> sentences per document. "
-        "The Corpus Profiler ran <b>%d</b> automated analys%s across <b>%d</b> dimension%s — %s — "
+        "The Corpus Profiler ran <b>%d</b> automated analys%s across <b>%d</b> dimension%s (%s), "
         "producing <b>%s</b> output file%s. "
         '<span style="color:#c1121f;font-weight:700">The findings are summarized below; every figure '
         "links to the source data, and the full navigable index of all outputs is available in the "
@@ -3918,7 +3862,7 @@ def build_paper_summary(
     parts.append(
         """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corpus Profile — a paper-style summary — %s</title>
+<title>Corpus Profile, a paper-style summary: %s</title>
 <style>
   :root{
     --bg:#fbfaf8; --ink:#1c1b19; --muted:#6b6862; --rule:#e4e1da; --card:#ffffff;
@@ -4010,7 +3954,7 @@ def build_paper_summary(
             '<li><span class="tnum">%d.</span><a href="#sec-%d">%s</a></li>' % (_i, _i, _esc(CATEGORY_TITLE[_cat]))
         )
     _toc.append(
-        '<li><span class="tnum">+</span><a href="#sec-stats">Going further — statistics on these results</a></li>'
+        '<li><span class="tnum">+</span><a href="#sec-stats">Going further: statistics on these results</a></li>'
     )
     _toc.append("</ol></nav>")
     parts.append("".join(_toc))
@@ -4033,7 +3977,7 @@ def build_paper_summary(
     if _wc_uri:
         parts.append(
             '<figure class="wordcloud"><img src="%s" alt="corpus wordcloud" loading="lazy">'
-            "<figcaption>The corpus at a glance — its most frequent words.</figcaption></figure>" % _wc_uri
+            "<figcaption>The corpus at a glance: its most frequent words.</figcaption></figure>" % _wc_uri
         )
 
     # ---- numbered sections, one per dimension that produced results ----
@@ -4138,7 +4082,7 @@ def build_paper_summary(
         if gui_ptrs and not all_imgs and not srcs:
             parts.append(
                 '<p class="note" style="color:#c1121f;font-weight:700">This dimension is explored '
-                "interactively — open the <b>%s</b> tool from the NLP Suite menu.</p>" % _esc(", ".join(gui_ptrs))
+                "interactively: open the <b>%s</b> tool from the NLP Suite menu.</p>" % _esc(", ".join(gui_ptrs))
             )
 
         # failures surfaced, never swallowed
@@ -4151,23 +4095,23 @@ def build_paper_summary(
     #      These are NOT run in the batch (they need the user to choose columns/groups), but the profiler
     #      produces exactly the data they consume -- so we advertise them, with a red/bold how-to-run. ----
     parts.append(
-        '<section class="dim" id="sec-stats"><h2 class="dim"><span class="num">+</span>Going further — '
+        '<section class="dim" id="sec-stats"><h2 class="dim"><span class="num">+</span>Going further: '
         "statistics on these results</h2>"
         '<p class="lead-p">Every table above is a csv you can test statistically. The suite\'s '
         "<b>Statistical Analyses of csv Files</b> tool runs, on any of these outputs:</p>"
         "<ul>"
-        "<li><b>Mann-Whitney U / Kruskal-Wallis</b> — do two or more groups differ?</li>"
-        "<li><b>Log-likelihood</b> — which words are over-represented vs. another corpus (keyness)?</li>"
-        "<li><b>Chi-square (independence)</b> — is a cross-tabulated association significant?</li>"
-        "<li><b>Correlation (Spearman / Kendall)</b> — do two measures move together?</li>"
-        "<li><b>Mann-Kendall</b> — is there a monotonic trend over time?</li>"
-        "<li><b>Change-point detection</b> — when does a temporal series shift?</li>"
-        "<li><b>Permutation test</b> — a distribution-free difference between two groups</li>"
-        "<li><b>Inter-annotator agreement</b> — Cohen's / Fleiss' kappa</li>"
+        "<li><b>Mann-Whitney U / Kruskal-Wallis</b>: do two or more groups differ?</li>"
+        "<li><b>Log-likelihood</b>: which words are over-represented vs. another corpus (keyness)?</li>"
+        "<li><b>Chi-square (independence)</b>: is a cross-tabulated association significant?</li>"
+        "<li><b>Correlation (Spearman / Kendall)</b>: do two measures move together?</li>"
+        "<li><b>Mann-Kendall</b>: is there a monotonic trend over time?</li>"
+        "<li><b>Change-point detection</b>: when does a temporal series shift?</li>"
+        "<li><b>Permutation test</b>: a distribution-free difference between two groups</li>"
+        "<li><b>Inter-annotator agreement</b>: Cohen's / Fleiss' kappa</li>"
         "</ul>"
         '<p class="finding" style="color:#c1121f;font-weight:700">To run any of these, open the '
         "<b>Statistical Analyses of csv Files</b> GUI from the NLP Suite menu and choose one of this "
-        "profile's csv outputs as input — the profiler produces the data; the Statistics GUI tests it.</p>"
+        "profile's csv outputs as input: the profiler produces the data, and the Statistics GUI tests it.</p>"
         "</section>"
     )
 

@@ -87,7 +87,7 @@ def get_hover_column_numbers(withHeader_var, headers, hover_info_column_list):
         else:  # NO headers
             try:
                 x = int(hover_info_column_list[i])
-            except:
+            except Exception:
                 mb.showwarning(
                     title="Series No." + str(i + 1) + " " + hover_info_column_list[i] + " Hover Data Header",
                     message="The input csv file has no header so the expected hover-over column header should be numbers(o for A, 1 for B,...) but the ENTERED hover-over data column for series No."
@@ -335,7 +335,7 @@ def create_excel_chart(
                                 x = float(i[0])
                                 y = float(i[1])
                                 new_data_to_be_plotted[l].append((x, y))
-                        except:
+                        except Exception:
                             mb.showwarning(
                                 title="Scatter Chart error",
                                 message="If you selected a scatter chart as the intended chart type to display data, both X-axis and Y-axis can only contain numeric values. Among the columns selected, at least one contains non-numeric values.\n\nPlease, check your input and try again!",

@@ -10,7 +10,7 @@ classified for a person to review: identical, numbers that moved (with the large
 changed, rows or columns that changed. Only regressions make `compare` fail; content changes are listed,
 because a new library version (transformers in 1.6.46) moves model scores on purpose.
 
-NOISE lists what is known to differ from one run to the next of the same code (docs/future-work.md §14).
+NOISE lists what is known to differ from one run to the next of the same code (docs/future-work.md, Release checks).
 """
 
 import csv
@@ -37,9 +37,8 @@ REL_TOL = 1e-9
 #   names      the file names themselves vary from run to run: such files are compared by count, not name
 # Found by running the same zip twice (22 Nov, 1.6.45): everything else was identical.
 NOISE = [
-    # langdetect's confidence and vocd-D's sampling are random
+    # langdetect's confidence is random (vocd-D's sampling is seeded since 1.6.52)
     ("*", "*anguage*detect*", "ignore", ("Probability", "Confidence", "langdetect probability")),
-    ("*", "*exical*iversity*", "ignore", ("vocd-D", "vocd_D", "VOCD-D")),
     # CoreNLP's speed assessment is a timing
     ("*", "*speed*assess*", "skip", ()),
     # Character Emotion Arcs builds a sentence's characters from a set: their order, and which of
@@ -107,6 +106,21 @@ def files_of(folder):
                 continue
             found.append(os.path.relpath(os.path.join(root, n), folder))
     return sorted(found)
+
+
+# Files a release stops writing on purpose: (recipe pattern, file pattern, release, why). Not counted as lost.
+# An entry can go once the baseline is that release or later.
+REMOVED = [
+    # WSI's working files (#1575): the sentences and sense assignments are in NLP_WSI_senses.csv now
+    ("semantic_WSI_*", "*.pickle", "1.6.53", "WSI working files"),
+    ("semantic_WSI_*", "*.npy", "1.6.53", "WSI working files"),
+    ("semantic_WSI_*", "senses", "1.6.53", "WSI working files"),
+]
+
+
+def removed_on_purpose(recipe, rel):
+    name = os.path.basename(rel).lower()
+    return any(fnmatch.fnmatch(recipe, r) and fnmatch.fnmatch(name, f.lower()) for r, f, _, _ in REMOVED)
 
 
 def rule_for(recipe, rel):
@@ -245,7 +259,7 @@ def compare_sweeps(base_dir, cand_dir):
             )
         files_a = [f for f in files_a if f not in unstable_a]
         files_b = [f for f in files_b if f not in unstable_b]
-        lost = [f for f in files_a if f not in files_b]
+        lost = [f for f in files_a if f not in files_b and not removed_on_purpose(recipe, f)]
         if lost:
             problems.append(f"{len(lost)} file(s) missing: {', '.join(lost[:5])}")
         slower = timing(a, b)

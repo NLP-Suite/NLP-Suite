@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd  # Angel
 from sklearn.decomposition import PCA
 
+import csv_words_util
 import IO_csv_util  # Angel
 
 """
@@ -46,7 +47,7 @@ class Vectorizer:
             with codecs.open(narrativeFile, mode="r", encoding="utf-8", errors="ignore") as csv_file:
                 reader = csv.DictReader(csv_file)
                 readerList = list(reader)
-                df = pd.read_csv(narrativeFile, encoding="utf-8", on_bad_lines="skip")  # ANGEL
+                df = csv_words_util.read_csv(narrativeFile, encoding="utf-8", on_bad_lines="skip")  # ANGEL
                 if len(readerList) == 0 or "Sentiment score" not in df.columns:
                     messagebox.showwarning(
                         title="Sentiment Analysis Score Error",
@@ -182,7 +183,7 @@ class Vectorizer:
         scoresFile_list = {}
         # Create a list of input dataframes to standardize inputDir and inputFile
         with codecs.open(self.narrative_file_paths[0], mode="r", encoding="utf-8", errors="ignore") as nF1:
-            merged_df = pd.read_csv(nF1, encoding="utf-8", on_bad_lines="skip")
+            merged_df = csv_words_util.read_csv(nF1, encoding="utf-8", on_bad_lines="skip")
         # Add sentimentscores Filenames as a column
         merged_df["scoresFilename"] = [self.narrative_file_paths[0]] * merged_df.shape[0]
         if (
@@ -196,7 +197,7 @@ class Vectorizer:
             for narrativeNum, narrativeFile in enumerate(self.narrative_file_paths, start=1):
                 if narrativeNum > 1:
                     with codecs.open(narrativeFile, mode="r", encoding="utf-8", errors="ignore") as narrativeFile1:
-                        dfff = pd.read_csv(narrativeFile1, encoding="utf-8", on_bad_lines="skip")
+                        dfff = csv_words_util.read_csv(narrativeFile1, encoding="utf-8", on_bad_lines="skip")
                         dfff["scoresFilename"] = [narrativeFile] * dfff.shape[0]
                         if "Document" not in dfff.columns:  # sometimes "Document" sometimes "Document Name"
                             dfff["Document"] = dfff["Document Name"]
@@ -223,7 +224,7 @@ class Vectorizer:
                 try:
                     # Divides left hand operand by right hand operand and returns remainder
                     mod = i % addIndex  # decides which bucket the row goes into
-                except:
+                except Exception:
                     pass
                 if mod == 0 and bucket > 0:
                     bucket -= 1  # go to the next bucket

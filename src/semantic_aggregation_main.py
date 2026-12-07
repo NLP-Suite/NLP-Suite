@@ -29,8 +29,6 @@ import html_annotator_dictionary_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import semantic_aggregation_util
-import semantic_aggregation_WordNet_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -41,6 +39,9 @@ pd.set_option("display.max_columns", 500)
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import semantic_aggregation_WordNet_util
+    import semantic_aggregation_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -671,6 +672,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 def activate_keyword_menu():
     # '+' button: add the current Combobox pick(s) to the list, then clear the box for the next pick
+    import semantic_aggregation_util
+
     global wordNet_keyword_list
     box = keyWord_entry_var.get().strip()
     if not box:
@@ -1162,6 +1165,8 @@ activate_all_options(noun_verb_menu_var.get())
 
 # set menu values
 def setNounVerbMenu(*args):
+    import semantic_aggregation_util
+
     global noun_verb_menu_options
     noun_verb_menu_optionsSV = noun_verb_menu_options
     if noun_verb_menu_var.get() == "NOUN":
@@ -1191,6 +1196,8 @@ setNounVerbMenu()
 
 def filter_category_combobox(event):
     # type-to-filter the Combobox dropdown against the current Knowledge base's categories
+    import semantic_aggregation_util
+
     if event.keysym in ("Up", "Down", "Return", "Left", "Right", "Escape", "Tab"):
         return
     typed = keyWord_entry_var.get().strip().lower()
@@ -1349,7 +1356,7 @@ y_multiplier_integer = help_buttons(window, GUI_IO_util.help_button_x_coordinate
 
 # GUI_util.select_inputFilename_button.configure(state="disabled")
 readMe_message = (
-    "These scripts interface with the WordNet lexical database (bundled via NLTK — no separate download required) to find semantically related words.\n\nThe GUI widgets allow you to zoom IN/DOWN and zoom OUT/UP in the WordNet hierarchy and to display WordNet categories by sentence index.\n\nWhen zooming IN/DOWN, you take a closer look at a term, going down the hierarchy (e.g., 'person' would give a list of words such as 'police', 'woman', ... or anyone who is a member of the group 'person').\n\nWhen zooming OUT/UP, you find terms' higher-level aggregates (e.g., 'walk', 'run', 'flee' as verbs of a higher-level verb aggregate 'motion')."
+    "These scripts interface with the WordNet lexical database (bundled via NLTK, so no separate download is required) to find semantically related words.\n\nThe GUI widgets allow you to zoom IN/DOWN and zoom OUT/UP in the WordNet hierarchy and to display WordNet categories by sentence index.\n\nWhen zooming IN/DOWN, you take a closer look at a term, going down the hierarchy (e.g., 'person' would give a list of words such as 'police', 'woman', ... or anyone who is a member of the group 'person').\n\nWhen zooming OUT/UP, you find terms' higher-level aggregates (e.g., 'walk', 'run', 'flee' as verbs of a higher-level verb aggregate 'motion')."
     + webSearch
     + "\n\nIn INPUT different algorithms in this GUI will use\n1. no files at all (e.g., Zoom IN/DOWN);\n2. a csv file (e.g., Zoom OUT/UP);\n3. a single txt file or set of txt files (e.g., Zoom OUT/UP (classify/aggregate input text document(s) ...))."
     "\n\nIn OUTPUT the different algorithms produce\n1. HTML files (e.g., Annotate corpus (using csv output file from Zoom IN/DOWN));\n2. csv files (all other algorithms)."

@@ -146,6 +146,12 @@ def stanza_display_names(lang_names):
     return sorted(name for name in names if "Chinese_Traditional" not in name)
 
 
+def stanza_display_codes(lang_dict):
+    """{display name: Stanza code} for a {code: Stanza language name} dict (IO_internet_util.stanza_languages),
+    so a name picked from a list of stanza_display_names() finds its code."""
+    return {stanza_display_name(name): code for code, name in lang_dict.items()}
+
+
 def spacy_language_names():
     """Sorted full names of the languages spaCy has a model for."""
     import constants_util

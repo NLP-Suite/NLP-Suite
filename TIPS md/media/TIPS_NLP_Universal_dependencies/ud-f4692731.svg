@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="b8929d509984458e92877a9869209a21-0" class="displacy" width="687" height="110.0" direction="ltr" style="max-width: none; height: 110.0px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="30">ton</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="103">kserume</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="103"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="176">oli</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="176"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="249">mas</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="249"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="322">edho</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="322"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="395">poli</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="395"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="468">kala,</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="468"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="541">to</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="541"></tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="62.0">
+    <tspan class="displacy-word" fill="currentColor" x="614">jani</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="614"></tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-b8929d509984458e92877a9869209a21-0-0" stroke-width="1.5px" d="M113,38.0 113,25.833333333333336 614.0,25.833333333333336 614.0,38.0" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-b8929d509984458e92877a9869209a21-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">dislocated</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M614.0,40.0 L618.0,32.0 610.0,32.0" fill="currentColor"/>
+</g>
+</svg>

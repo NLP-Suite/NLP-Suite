@@ -612,3 +612,124 @@ def test_no_multilingual_pipeline_in_src_is_built_directly():
             ):
                 direct.append(f"{os.path.basename(path)}:{n.lineno}")
     assert direct == [], "build it with IO_internet_util.stanza_multilingual_pipeline: " + ", ".join(direct)
+
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+
+def test_release_check_asks_github_once_per_session(monkeypatch):
+    # every window used to ask GitHub before it could be used; the first answer is
+    # kept in the environment, which the windows the menu starts inherit
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    calls = []
+    requests = types.SimpleNamespace(get=lambda url, timeout: calls.append(url) or _Resp(200, "1.6.50\n\n"))
+    monkeypatch.setitem(sys.modules, "requests", requests)
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert IO_internet_util.fetch_GitHub_release_version() == "1.6.50"
+    assert len(calls) == 1
+    assert os.environ[IO_internet_util.GITHUB_RELEASE_ENV] == "1.6.50"
+
+
+def test_release_check_failure_is_not_remembered(monkeypatch):
+    import IO_internet_util
+
+    monkeypatch.delenv(IO_internet_util.GITHUB_RELEASE_ENV, raising=False)
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: False)
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    monkeypatch.setattr(IO_internet_util, "internet_on", lambda: True)
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(get=lambda url, timeout: _Resp(404, "")))
+    assert IO_internet_util.fetch_GitHub_release_version() == "0.0.0"
+    assert IO_internet_util.GITHUB_RELEASE_ENV not in os.environ
+
+
+def test_wait_for_server_returns_as_soon_as_the_port_answers():
+    # CoreNLP used to be given a fixed 5 s to start: often too long, sometimes too short
+    import socket
+
+    import IO_internet_util
+
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    threading.Timer(0.3, server.listen).start()
+    start = time.time()
+    try:
+        assert IO_internet_util.wait_for_server(port, timeout=10)
+    finally:
+        server.close()
+    assert time.time() - start < 3
+
+
+def test_wait_for_server_stops_when_the_server_process_has_died():
+    import socket
+
+    import IO_internet_util
+
+    free = socket.socket()
+    free.bind(("127.0.0.1", 0))
+    port = free.getsockname()[1]
+    free.close()  # nothing listens on port now
+    dead = types.SimpleNamespace(poll=lambda: 1)
+    start = time.time()
+    assert not IO_internet_util.wait_for_server(port, process=dead, timeout=10)
+    assert time.time() - start < 2
+    assert not IO_internet_util.wait_for_server(port, timeout=0.5)
+
+
+def test_stanza_resources_dir_honours_STANZA_RESOURCES_DIR(monkeypatch, tmp_path):
+    import IO_internet_util
+
+    monkeypatch.setenv("STANZA_RESOURCES_DIR", str(tmp_path))
+    assert IO_internet_util._stanza_resources_dir_without_stanza() == str(tmp_path)
+
+
+def test_stanza_resources_dir_without_stanza_matches_stanza(monkeypatch):
+    """The Parser & language setup GUI lists Stanza's languages without importing Stanza (3.4 s): the folder it
+    computes must be Stanza's own DEFAULT_MODEL_DIR."""
+    import subprocess
+    import sys
+
+    import pytest
+
+    monkeypatch.delenv("STANZA_RESOURCES_DIR", raising=False)
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    code = (
+        f"import sys; sys.path.insert(0, {src!r})\n"
+        "try:\n    from stanza.resources.common import DEFAULT_MODEL_DIR\nexcept ImportError:\n    print('SKIP'); raise SystemExit\n"
+        "import importlib.util, os\n"
+        f"spec = importlib.util.spec_from_file_location('iu', os.path.join({src!r}, 'IO_internet_util.py'))\n"
+        "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+        "print(m._stanza_resources_dir_without_stanza() == DEFAULT_MODEL_DIR)"
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120).stdout.strip()
+    if out.endswith("SKIP"):
+        pytest.skip("stanza not installed")
+    assert out.endswith("True")
+
+
+def test_stanza_download_only_as_a_fallback():
+    """stanza.download() fetches resources.json from GitHub on every call. Before a pipeline it is not needed
+    (IO_internet_util.stanza_pipeline downloads only what is missing), and offline it fails: only call it in
+    an except handler, after the pipeline could not be built (DB_PCACE's lemmatizer called it every run)."""
+    import ast
+    import os
+
+    _SRC = os.path.join(os.path.dirname(__file__), "..", "src")
+    bad = []
+    for f in sorted(os.listdir(_SRC)):
+        if not f.endswith(".py") or f in ("IO_internet_util.py", "NLP_setup_package_language_main.py"):
+            continue
+        tree = ast.parse(open(os.path.join(_SRC, f), encoding="utf-8").read())
+        handled = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ExceptHandler):
+                handled |= {id(n) for n in ast.walk(node)}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "stanza.download" and id(node) not in handled:
+                bad.append(f"{f}:{node.lineno}")
+    assert not bad, bad

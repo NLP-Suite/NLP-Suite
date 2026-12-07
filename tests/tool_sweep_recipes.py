@@ -116,6 +116,7 @@ for key, label in (
 # ------------------------------------------------------------------ NER
 for key, label in (
     ("BERT", "BERT (English language model)"),
+    ("GLiNER", "GLiNER (zero-shot, English)"),
     ("spaCy", "spaCy"),
     ("Stanza", "Stanza"),
     ("CoreNLP", "Stanford CoreNLP"),
@@ -141,7 +142,7 @@ for key, label in (("BERT_fastcoref", "BERT"), ("Stanza", "Stanza"), ("CoreNLP",
     )
 
 # ------------------------------------------------------------------ topic modeling
-TM_OFF = dict(BERT_var=0, Gensim_var=0, MALLET_var=0, Gensim_MALLET_var=0)
+TM_OFF = dict(BERT_var=0, Gensim_var=0, MALLET_var=0)
 add(
     R(
         "topics_BERTopic_split",
@@ -233,6 +234,27 @@ for package in ("Stanza", "spaCy", "Stanford CoreNLP"):
             needs=("corenlp",) if package == "Stanford CoreNLP" else (),
         )
     )
+
+# SVO after CoreNLP coreference: the option #1589 reported broken (its coref_CoreNLP output folder was not found)
+add(
+    R(
+        "SVO_CoreNLP_coref",
+        "SVO_main",
+        set=dict(
+            package_var="Stanford CoreNLP",
+            coref_var=1,
+            manual_coref_var=0,
+            SRL_var=0,
+            compare_svo_var=0,
+            gephi_var=0,
+            google_earth_var=0,
+            wordcloud_var=0,
+            map_characters_var=0,
+        ),
+        args=("Stanford CoreNLP",),
+        needs=("corenlp",),
+    )
+)
 
 # ------------------------------------------------------------------ style (each vocabulary option)
 STYLE = {
@@ -337,6 +359,22 @@ add(
         set={**CONLL_OFF, "advanced_analyses_var": 1, "advanced_analyses": "*"},
     ),
     R(
+        "CoNLL_character_network",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={
+            **CONLL_OFF,
+            "advanced_analyses_var": 1,
+            "advanced_analyses": "Character network (characters named in the same sentence)",
+        },
+    ),
+    R(
+        "CoNLL_quote_attribution",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={**CONLL_OFF, "advanced_analyses_var": 1, "advanced_analyses": "Quote attribution (who says what)"},
+    ),
+    R(
         "CoNLL_search_token",
         "CoNLL_table_analyzer_main",
         input=CONLL_STANZA,
@@ -347,6 +385,23 @@ add(
             "searchedCoNLLField_var": "FORM",
             "postag_var": "*",
             "deprel_var": "*",
+            "co_postag_var": "*",
+            "co_deprel_var": "*",
+        },
+    ),
+    # passive constructions (#1561): 'was' as passive auxiliary, as the menu offers it (the menu listed the old
+    #   Stanford label auxpass, which matches nothing in a table of Universal Dependencies labels)
+    R(
+        "CoNLL_search_passive",
+        "CoNLL_table_analyzer_main",
+        input=CONLL_STANZA,
+        set={
+            **CONLL_OFF,
+            "search_token_var": 1,
+            "searchField_kw_var": "was",
+            "searchedCoNLLField_var": "FORM",
+            "postag_var": "*",
+            "deprel_var": "aux:pass - passive auxiliary",
             "co_postag_var": "*",
             "co_deprel_var": "*",
         },
@@ -570,6 +625,18 @@ for key, option in (
     )
 add(
     R(
+        "dataviz_temporal_time_mapper",
+        "data_visualization_main",
+        call="run_command",
+        tab=2,
+        input=VADER,
+        set=dict(
+            temporal_menu_var="Time mapper", csv_field_relational_var="Sentiment label", date_format_var="mm-dd-yyyy"
+        ),
+    ),
+)
+add(
+    R(
         "dataviz_relational_Sankey",
         "data_visualization_main",
         call="run_command",
@@ -626,6 +693,21 @@ add(
     ),
 )
 
+# ------------------------------------------------------------------ PC-ACE (a synthetic database: tests/fixtures/pcace_mock.py)
+# the analyzer writes pkl files beside the tables it reads, hence own_input
+add(
+    *(
+        R(
+            f"PCACE_complex_{name}",
+            "DB_PCACE_data_analysis_main",
+            input="pcace",
+            own_input=True,
+            set={"setup_complex_var": "Participant-S", flag: 1},
+        )
+        for name, flag in (("identifiers", "identifiers_var"), ("values", "extended_headers_var"))
+    ),
+)
+
 # ------------------------------------------------------------------ file tools
 add(
     R("file_merger", "file_merger_main", set=dict(merge_subdir_var=0, merge_save_fileName_var=1)),
@@ -639,6 +721,76 @@ add(
             extract_sentences_var=1,
             coOccurring_keywords_var=0,
             create_subcorpus_var=0,
+        ),
+    ),
+    # the distinct search words NOT found, in sentence and in document searches (#1516): 'zeppelin' is in no article
+    R(
+        "file_search_not_found_sentences",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, zeppelin, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+        ),
+    ),
+    R(
+        "file_search_not_found_documents",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, zeppelin, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+            search_options_list=["Search within document"],
+            search_options_menu_var="",
+        ),
+    ),
+    # the sentence-search csv has the same columns whatever the -K/+K words around the search word (#1403)
+    R(
+        "file_search_K_0",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+            minus_K_words_sentences_var=0,
+            plus_K_words_sentences_var=0,
+        ),
+    ),
+    R(
+        "file_search_K_minus",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+            minus_K_words_sentences_var=2,
+            plus_K_words_sentences_var=0,
+        ),
+    ),
+    R(
+        "file_search_K_plus",
+        "file_search_byWord_main",
+        set=dict(
+            search_by_dictionary_var=0,
+            search_by_keyword_var=1,
+            keyword_value_var="book, novel",
+            extract_sentences_var=0,
+            coOccurring_keywords_var=0,
+            create_subcorpus_var=0,
+            minus_K_words_sentences_var=0,
+            plus_K_words_sentences_var=2,
         ),
     ),
     R(
@@ -688,6 +840,39 @@ add(
         "file_spell_checker_main",
         call="run_similarity_command",
         set=dict(spelling_checker_var=1, checker_value_var="*", bydictionary_value_var=0, byNER_value_var=0),
+    ),
+    # the edit-distance (Levenshtein) checker: possible typos among the named entities, all words, or against a
+    #   dictionary (#1521, #1519)
+    R(
+        "spell_checker_edit_distance_NER",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(
+            spelling_checker_var=0,
+            by_all_words_var=0,
+            bydictionary_value_var=0,
+            byNER_value_var=1,
+            NER_list=["PERSON", "ORGANIZATION"],
+            similarity_value_var=80,
+        ),
+    ),
+    R(
+        "spell_checker_edit_distance_words",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(spelling_checker_var=0, by_all_words_var=1, bydictionary_value_var=0, byNER_value_var=0),
+    ),
+    R(
+        "spell_checker_edit_distance_dictionary",
+        "file_spell_checker_main",
+        call="run_similarity_command",
+        set=dict(
+            spelling_checker_var=0,
+            by_all_words_var=0,
+            bydictionary_value_var=1,
+            selectedCsvFile_var="{lib}/namesGender/NLTK.csv",
+            byNER_value_var=0,
+        ),
     ),
     R(
         "sample_corpus_by_keyword",
@@ -783,6 +968,17 @@ add(
             plot_var=0,
         ),
     ),
+    R(  # Social Security frequencies of first names by year of birth, and their chart (#995)
+        "html_annotator_gender_SS_year",
+        "html_annotator_gender_main",
+        set=dict(
+            CoreNLP_gender_annotator_var=0,
+            annotator_dictionary_var=0,
+            plot_var=1,
+            year_state_var="Year of birth",
+            firstName_entry_var="Leslie, Mary",
+        ),
+    ),
     R(
         "knowledge_graph_Wikipedia",
         "knowledge_graphs_main",
@@ -791,10 +987,29 @@ add(
     ),
 )
 
+add(
+    R(
+        "text_classifier",
+        "text_classifier_main",
+        input="stories",
+        set={"labels_csv_var": "{lib}/sampleData/classifier_labels_sample.csv", "template_var": 0},
+    ),
+    R(
+        "text_classifier_embeddings",
+        "text_classifier_main",
+        input="stories",
+        set={
+            "labels_csv_var": "{lib}/sampleData/classifier_labels_sample.csv",
+            "template_var": 0,
+            "features_var": "Meaning (sentence embeddings): better with few labels",
+        },
+    ),
+    R("text_classifier_template", "text_classifier_main", input="stories", set={"template_var": 1}),
+)
+
 # Tools without a recipe yet, and why. test_tool_sweep.py fails when a *_main.py is in neither list.
 NOT_COVERED = {
     "NLP_menu_main": "the menu: bundle_gate.py starts it",
-    "NLP_welcome_main": "the welcome screen: bundle_gate.py builds it",
     "NLP_setup_IO_main": "setup GUI, no RUN",
     "NLP_setup_package_language_main": "setup GUI, no RUN",
     "NLP_setup_external_software_main": "setup GUI, no RUN",
@@ -802,7 +1017,6 @@ NOT_COVERED = {
     "file_search_ALL_main": "opens other GUIs only",
     "semantic_analysis_ALL_main": "opens other GUIs only",
     "sentiments_emotions_ALL_main": "opens other GUIs only",
-    "DB_PCACE_data_analysis_main": "needs a PC-ACE SQLite database",
     "DB_PCACE_data_validation_main": "needs a PC-ACE SQLite database",
     "DB_SQL_main": "needs a PC-ACE SQLite database",
     "corpus_checker_PCACE_data_main": "needs PC-ACE data",

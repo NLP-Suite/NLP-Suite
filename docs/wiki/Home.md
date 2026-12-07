@@ -6,7 +6,7 @@ The NLP Suite provides humanists and social scientists a wide range of computati
 
 ## Get Started
 
-**[Download and install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
+**Download [and install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
 
 Available for:
 - **Windows** 10/11 (64-bit)
@@ -23,7 +23,7 @@ The NLP Suite offers 50+ GUIs covering:
 - **Knowledge graphs:** WordNet aggregation, DBpedia, YAGO
 - **Data visualization:** geographic maps (Google Earth, Folium), network graphs (Gephi, vis.js), word clouds, Sankey charts, sunburst charts, boxplots, treemaps, heatmaps, timelines, and more
 - **Corpus tools:** n-grams, co-occurrences, text readability, style analysis
-- **File handling & pre-processing:** file conversion (PDF/DOCX/RTF to TXT), file merging/splitting, spell checking, filename standardization, file searching, duplicate detection, encoding validation
+- **File handling & pre-processing:** file conversion (PDF/DOCX/RTF to txt), file merging/splitting, spell checking, filename standardization, file searching, duplicate detection, encoding validation
 - **Style analysis & corpus statistics:** sentence complexity (Yngve, Frazier, subordination ratio, dependency distance), lexical diversity (TTR, MTLD, vocd-D), readability scores (Flesch, Gunning Fog, Coleman-Liau), character emotion arcs, entity timelines, frequency distributions, word type/token ratio
 
 ## Key Features

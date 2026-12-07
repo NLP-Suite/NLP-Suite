@@ -20,7 +20,6 @@ if (
 
 import builtins
 from enum import Enum
-import tkinter as tk
 import tkinter.messagebox as mb
 
 import pandas as pd
@@ -36,26 +35,6 @@ dict_POSTAG, dict_DEPREL = Stanford_CoreNLP_tags_util.dict_POSTAG, Stanford_Core
 noResults = "No results found matching your search criteria for your input CoNLL file. Please, try different search criteria.\n\nTypical reasons for this warning are:\n   1.  You are searching for a Token_Word not found in the FORM or LEMMA fields (e.g., 'child' in FORM when in fact FORM contains 'children', or 'children' in LEMMA when in fact LEMMA contains 'child'; the same would be true for the verbs 'running' in LEMMA instead of 'run');\n   2. you are searching for a token that is a noun (e.g., 'children'), but you select the POS value 'VB', i.e., verb, for the POSTAG of searched token."
 
 filesToOpen = []  # Store all files that are to be opened once finished
-
-
-# deep search
-def find_children(sentence_children, ind_keyword, searchedCoNLLField):
-    list_children = []
-    list_children_index = []
-    for ind, tok in enumerate(sentence_children):
-        head_num = int(tok[5])
-        if head_num == ind_keyword:
-            token_index = int(tok[0])
-
-            if searchedCoNLLField == "FORM":
-                token_form = tok[1]
-            else:
-                token_form = tok[2]
-            token_postag = tok[3]
-            token_deprel = tok[6]
-            list_children.append((token_form, token_postag, token_deprel))
-            list_children_index.append(token_index)
-    return list_children, list_children_index
 
 
 # Chen
@@ -115,7 +94,7 @@ def search_deps(token_id_in_sentence, sentence_CoNLL_records, searchedCoNLLField
     """
     try:
         token = sentence_CoNLL_records[int(token_id_in_sentence) - 1]
-    except:
+    except Exception:
         mb.showwarning(
             title="CoNLL table error",
             message="The records in the CoNLL table appear to be out of sequence, leading to computing errors. Please, make sure that you haven't tinkered with the file sorting the data by any columns other than RecordID.\n\nSort the data by RecordID (col. 9) and try again.",
@@ -174,14 +153,6 @@ def search_governors(sentence_CoNLL_records, searchedCoNLLField, target, target_
     return res
 
 
-# Chen
-# NOT USED
-def deep_search(related_list):
-    # TODO: implement search for "conj".
-    #      prevent infinite loop by adding a list.
-    pass
-
-
 # return all indices of the input word
 
 """
@@ -194,11 +165,11 @@ def deep_search(related_list):
 
 """
 The 11 indexed items are created in the function search_CoNLL_table:
-	item[0] form/lemma, item[1] postag, item[2] deprel, item[3] is_head, item[4] Document_ID, 
-	item[5] Sentence_ID, item[6] Document, item[7] whole_sent, 
-	item[8] keyword[1]/SEARCHED TOKEN, 
-	item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
-	item[10] keyword[6]/'SEARCHED TOKEN DEPREL'))
+    item[0] form/lemma, item[1] postag, item[2] deprel, item[3] is_head, item[4] Document_ID, 
+    item[5] Sentence_ID, item[6] Document, item[7] whole_sent, 
+    item[8] keyword[1]/SEARCHED TOKEN, 
+    item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
+    item[10] keyword[6]/'SEARCHED TOKEN DEPREL'))
 """
 
 
@@ -238,6 +209,16 @@ def filter_list_by_POStag(keyword_list, kw_desired_postag="*"):
 
 
 # Chen
+# the old Stanford dependency labels the DEPREL menus listed, and the Universal Dependencies labels CoreNLP, Stanza
+#   and spaCy write in the CoNLL table (#1561)
+_UD_DEPREL = {"auxpass": "aux:pass", "nsubjpass": "nsubj:pass", "csubjpass": "csubj:pass", "dobj": "obj"}
+
+
+def ud_deprel(label):
+    """The label as the CoNLL table has it: 'auxpass' is 'aux:pass' there, and a search for it found nothing."""
+    return _UD_DEPREL.get(label, label)
+
+
 def filter_list_by_deprel(keyword_list, kw_desired_deprel="*"):
     if kw_desired_deprel == "*":
         keyword_list = keyword_list
@@ -401,31 +382,6 @@ class CoNLLFilter:
     search_field: SearchField
     should_be_false: bool = False
     is_and: bool
-
-
-def do_include_word(word: list[str], filters: list[CoNLLFilter]) -> bool:
-    # Note: if the filter relationship is "AND", then the flag is true at start,
-    # and changes to false whenever the condition does not meet. On the other hand,
-    # if the filter relationship is "OR," then the flag is false at start, and changes
-    # to true whenever the condition meets.
-    do_include = filters[0].is_and
-    is_and = do_include
-    search_filter: CoNLLFilter
-    for search_filter in filters:
-        if (
-            search_filter.search_type.satisfies(
-                word, search_filter.search_field.get_index(), search_filter.searched_term
-            )
-            ^ search_filter.should_be_false
-        ):
-            # The condition is met.
-            if not is_and:
-                do_include = True
-        # The condition is not met
-        elif is_and:
-            do_include = False
-
-    return do_include
 
 
 # Chen
@@ -702,6 +658,17 @@ def search_CoNLL_table(
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
+        # the same network in the browser, no Gephi needed (#566)
+        filesToOpen.extend(
+            charts_util.network_graph_visjs(
+                outputFilename,
+                outputDir,
+                "Searched Token_Word",
+                "POS Tag of Searched Token_Word",
+                "Co-occurring Token_Word",
+                gexf=False,
+            )
+        )
 
         # wordclouds graphs _________________________________________________
 
@@ -828,12 +795,6 @@ Print all the output.
 """
 
 
-def print_result(_list_queried_):
-    if len(_list_queried_) == 0:
-        print(noResults)
-        tk.messagebox.showinfo("NO RESULTS", noResults)
-
-
 # %%
 
 """
@@ -845,24 +806,24 @@ put all the output in a csv file.
 """
 The 11 indexed items are created in the function search_CoNLL_table:
 
-			#item[8] keyword[1]/SEARCHED TOKEN 
-			#item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
-			#item[10] keyword[6]/'SEARCHED TOKEN DEPREL')
-			list_queried.append((tok_form,tok_postag,tok_deprel,is_head,str(tok_Document_ID)[:-2],
-				tok_Sentence_ID,tok_Document,
-				whole_sent,keyword[1],keyword[3],keyword[6]))
+            #item[8] keyword[1]/SEARCHED TOKEN 
+            #item[9] keyword[3]/SEARCHED TOKEN POSTAG, 
+            #item[10] keyword[6]/'SEARCHED TOKEN DEPREL')
+            list_queried.append((tok_form,tok_postag,tok_deprel,is_head,str(tok_Document_ID)[:-2],
+                tok_Sentence_ID,tok_Document,
+                whole_sent,keyword[1],keyword[3],keyword[6]))
 
-	item[0] form/lemma
-	item[1] postag
-	item[2] deprel
-	item[3] is_head
-	item[4] Document_ID 
-	item[5] Sentence_ID
-	item[6] Document
-	item[7] whole_sent 
-	item[8] keyword[1]/SEARCHED TOKEN 
-	item[9] keyword[3]/SEARCHED TOKEN POSTAG 
-	item[10] keyword[6]/'SEARCHED TOKEN DEPREL'
+    item[0] form/lemma
+    item[1] postag
+    item[2] deprel
+    item[3] is_head
+    item[4] Document_ID 
+    item[5] Sentence_ID
+    item[6] Document
+    item[7] whole_sent 
+    item[8] keyword[1]/SEARCHED TOKEN 
+    item[9] keyword[3]/SEARCHED TOKEN POSTAG 
+    item[10] keyword[6]/'SEARCHED TOKEN DEPREL'
 """
 
 
@@ -915,16 +876,16 @@ def output_list(list_queried, searchedCoNLLField, documentId_position):
 
 """
 def check_searchField(*args):
-	select_output_file_button.configure(state='active')
-	if searchField_kw.get()!='':
-		outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
-		outputFilename.set(outputfile)
-		setup_IO_configArray(window,input_output_options)
+    select_output_file_button.configure(state='active')
+    if searchField_kw.get()!='':
+        outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
+        outputFilename.set(outputfile)
+        setup_IO_configArray(window,input_output_options)
 searchField_kw.trace_add("write", check_searchField)
 
 def check_searchedCoNLLField(*args):
-	outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
-	outputFilename.set(outputfile)
-	setup_IO_configArray(window,input_output_options)
+    outputfile=IO_util.generate_output_file_name(inputFilename.get(),'.csv',"QC",searchField_kw.get() + "_" + searchedCoNLLField.get())
+    outputFilename.set(outputfile)
+    setup_IO_configArray(window,input_output_options)
 searchedCoNLLField.trace_add("write",check_searchedCoNLLField)
 """

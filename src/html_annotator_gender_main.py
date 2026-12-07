@@ -21,16 +21,16 @@ import tkinter.messagebox as mb
 import config_util
 import GUI_IO_util
 import GUI_util
-import html_annotator_dictionary_util
-import html_annotator_gender_dictionary_util
 import IO_files_util
-import Stanford_CoreNLP_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_util
+    import html_annotator_gender_dictionary_util
+
     inputFilename = GUI_util.inputFilename.get()
     input_main_dir_path = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -122,44 +122,68 @@ def run():
     elif annotator_dictionary_var == True:
         if IO_libraries_util.check_inputPythonJavaProgramFile("html_annotator_gender_dictionary_util.py") == False:
             return
-        # csvValue_color_list, bold_var, tagAnnotations, '.txt'
+
         if "CMU" in annotator_dictionary_file_var:  # CMU column name for Name is Names
             csv_field1_var = ["Names"]
         else:
             csv_field1_var = ["Name"]
-        if "SS" in annotator_dictionary_file_var:  # US SS classify gender names as F M rather than Female or Male
-            csvValue_color_list = ["Gender", "|", "F", "red", "|", "M", "blue", "|"]
-        else:
-            csvValue_color_list = ["Gender", "|", "Female", "red", "|", "Male", "blue", "|"]
-        tagAnnotations = ['<span style="color: blue; font-weight: bold">', "</span>"]
-        fileSubsc = "gender"
-        output = html_annotator_dictionary_util.dictionary_annotate(
-            inputFilename,
-            input_main_dir_path,
-            outputDir,
-            config_filename,
-            annotator_dictionary_file_var,
-            csv_field1_var,
-            csvValue_color_list,
-            True,
-            tagAnnotations,
-            ".txt",
-            fileSubsc,
-        )
-        if len(output) > 0:
-            # output=output[0]
-            filesToOpen.append(output)
+        # colour only the first names that the configured parser's NER tags PERSON, where they occur:
+        #   the name lists contain 'In', 'My', 'May', 'Will', which colour every such word of the text
+        import config_aware_parser_util
+
+        CoreNLPDir = ""
+        if config_aware_parser_util.requires_CoreNLP():
+            CoreNLPDir, _, errorFound = IO_libraries_util.external_software_install(
+                "html_annotator_gender_main", "Stanford CoreNLP", "", silent=False, errorFound=False
+            )
+            if errorFound or not CoreNLPDir:
+                return
+        try:
+            parser = config_aware_parser_util.get_parser(CoreNLPDir)
+        except Exception as e:
+            mb.showerror(
+                title="NLP package error",
+                message="The NLP package selected in the setup could not be started:\n\n" + str(e),
+            )
+            return
+        try:
+            output = html_annotator_gender_dictionary_util.NER_gender_annotate(
+                inputFilename,
+                input_main_dir_path,
+                outputDir,
+                config_filename,
+                annotator_dictionary_file_var,
+                name_column=csv_field1_var[0],
+                colors={"Female": "red", "Male": "blue"},
+                parser=parser,
+            )
+        finally:
+            parser.close()
+        filesToOpen.extend(output)
+        # charts of the names found: how many of each gender, and how often each first name occurs (#995)
+        csv_files = [f for f in output if f.endswith(".csv")]
+        if csv_files:
+            import charts_util
+
+            for column, title in (("gender", "Gender of the first names found"), ("first_name", "First names found")):
+                charts = charts_util.plot(
+                    csv_files[0],
+                    outputDir,
+                    columns=[column],
+                    title=title,
+                    x_label=column.replace("_", " ").capitalize(),
+                    group_by=None,
+                    file_label=column,
+                    package=chartPackage,
+                    transform=dataTransformation,
+                )
+                if charts:
+                    filesToOpen.extend([charts] if isinstance(charts, str) else charts)
 
     # plot annotate
     elif plot_var == True:
-        if len(new_SS_folders) > 0:
-            print(new_SS_folders)
-            try:
-                html_annotator_gender_dictionary_util.build_dictionary_state_year(new_SS_folders[0])
-                html_annotator_gender_dictionary_util.build_dictionary_yob(new_SS_folders[1])
-            except:
-                html_annotator_gender_dictionary_util.build_dictionary_state_year(new_SS_folders[1])
-                html_annotator_gender_dictionary_util.build_dictionary_yob(new_SS_folders[0])
+        if len(new_SS_folders) > 0:  # national and/or state data, in either order
+            html_annotator_gender_dictionary_util.build_SS_dictionaries(new_SS_folders)
         if year_state_var == "" or firstName_entry_var == "":
             mb.showwarning(
                 title="Warning",
@@ -168,7 +192,7 @@ def run():
             return
         else:
             outputFiles = html_annotator_gender_dictionary_util.SSA_annotate(
-                year_state_var, firstName_entry_var, outputDir
+                year_state_var, firstName_entry_var, outputDir, chartPackage, dataTransformation
             )
             if outputFiles != None:
                 if isinstance(outputFiles, str):
@@ -714,7 +738,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, tick the DOWNLOAD checkbox to dowload the Stanford CoreNLP gender file for editing.\n\nTick the UPLOAD checkbox to upload the edited Stanford CoreNLP gender file.\n\nThe CoreNLP gender file has the format JOHN\\MALE with one NAME\\GENDER entry per line. The CoreNLP gender file is found in The default gender mappings file is in the stanford-corenlp-3.5.2-models.jar file. It is called tmp-stanford-models-expanded/edu/stanford/nlp/models/gender/first_name_map_small",
+        "Please, tick the DOWNLOAD checkbox to dowload the Stanford CoreNLP gender file for editing.\n\nTick the UPLOAD checkbox to upload the edited Stanford CoreNLP gender file.\n\nThe CoreNLP gender file has the format JOHN\\MALE with one NAME\\GENDER entry per line. The default gender mappings file is in the Stanford CoreNLP models jar (stanford-corenlp-<version>-models.jar, in the CoreNLP folder set up in Setup external software), as edu/stanford/nlp/models/gender/first_name_map_small",
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(
         window,

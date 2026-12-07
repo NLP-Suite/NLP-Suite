@@ -24,48 +24,14 @@ import tkinter.messagebox as mb
 
 import matplotlib.pyplot as plt  # pip install matplotlib
 import numpy as np
-import pandas as pd
 from PIL import Image
 from wordcloud import STOPWORDS, WordCloud
 
+import csv_words_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
-
-
-# written by Tony Chen Gu Feb 22, 2022
-# this function is to tell whether the machine is Mac or Windows
-def get_os_type():
-    if os.name == "posix":
-        return "Mac"
-    else:
-        return "Windows"
-
-
-# get the font installation location on the machine base on the OS
-def get_font_installed():
-    os_type = get_os_type()
-    if os_type == "Mac":
-        # location where Mac OS X stores the fonts
-        font_path = "/Library/Fonts/"
-    else:
-        # location where Windows stores the fonts
-        font_path = "C:/Windows/Fonts/"
-    return font_path
-
-
-# get list of font installed on the machine
-def get_font_list():
-    font_list = os.listdir(get_font_installed())
-    # the Default should be the first font in the list
-    # it means not specifying any font for the python wordcloud, the font_path will be set to None
-    font_list = [
-        font[:-4]
-        for font in font_list
-        if font.endswith(".ttf") or font.endswith(".otf") or font.endswith(".TTF") or font.endswith(".OTF")
-    ]
-    font_list.insert(0, "Default")
-    return font_list
+from wordclouds_fonts_util import get_font_installed, get_font_list, get_os_type  # noqa: E402, F401
 
 
 # when users select the font, try both ttf and otf
@@ -192,7 +158,7 @@ def SVOWordCloud(svoFile, inputFilename, outputDir, transformed_image_mask, word
     wordcloud_title = get_wordcloud_title(inputFilename, "", wordcloud_title)
 
     # read SVO result in
-    svo_df = pd.read_csv(svoFile, encoding="utf-8", on_bad_lines="skip")
+    svo_df = csv_words_util.read_csv(svoFile, encoding="utf-8", on_bad_lines="skip")
     svo_df = svo_df.fillna("")
     words_list = []
     # RGB color codes: red for S, blue for V, green for O
@@ -675,7 +641,7 @@ def python_wordCloud(
         # The way the masking functions works is that it requires all white part of the mask should be 255 not 0 (integer type). This value represents the "intensity" of the pixel. Values of 255 are pure white, whereas values of 1 are black. Here, you can use the provided function below to transform your mask if your mask has the same format as above. Notice if you have a mask that the background is not 0, but 1 or 2, adjust the function to match your mask.
         try:
             img = Image.open(selectedImage)
-        except:
+        except Exception:
             mb.showwarning(
                 title="Image file error",
                 message="An error was encountered opening the input image file\n\n"
@@ -824,7 +790,7 @@ def python_wordCloud(
                 #   with the option of selecting specific colors and display them in selected colors
                 try:
                     # this assumes that the input csv file is a CoNLL table
-                    df = pd.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
+                    df = csv_words_util.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
                     forms_ = df["Form"]
                     lemmas_ = df["Lemma"]
                     postags_ = df["POS"]
@@ -839,7 +805,7 @@ def python_wordCloud(
                         currenttext = (" ").join(forms_)
                         words_ = forms_
 
-                    df = pd.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
+                    df = csv_words_util.read_csv(doc, encoding="utf-8", on_bad_lines="skip")
                     df = df.dropna(subset=["Form", "Lemma", "POS"])
                     text_words = []
                     for row in df.itertuples():
@@ -884,7 +850,7 @@ def python_wordCloud(
                     #     if 'NN' in postags_[j][0:2] or 'VB' in postags_[j][0:2] or \
                     #             postags_[j][0:2] == "JJ" or postags_[j][0:2] == "RB":
                     #         textToProcess = textToProcess + ' ' + words_[j]
-                except:
+                except Exception:
                     mb.showwarning(
                         title="Not a CoNLL table",
                         message=doc

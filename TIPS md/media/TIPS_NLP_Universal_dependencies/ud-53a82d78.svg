@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" id="f83647e9390443e6bba4c2e7021ba408-0" class="displacy" width="766" height="257.5" direction="ltr" style="max-width: none; height: 257.5px; color: #000000; background: #ffffff; font-family: Libertinus Serif, serif; direction: ltr">
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="209.5">
+    <tspan class="displacy-word" fill="currentColor" x="30">Umukoóbwa</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="30">girl</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="209.5">
+    <tspan class="displacy-word" fill="currentColor" x="214">a-ra-andik-iish-a</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="214">1-PRS-write-APPL-ASP</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="209.5">
+    <tspan class="displacy-word" fill="currentColor" x="398">íbárúwa</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="398">letter</tspan>
+</text>
+
+<text class="displacy-token" fill="currentColor" text-anchor="middle" y="209.5">
+    <tspan class="displacy-word" fill="currentColor" x="582">íkárámu</tspan>
+    <tspan class="displacy-tag" dy="2em" fill="currentColor" x="582">pen</tspan>
+</text>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-f83647e9390443e6bba4c2e7021ba408-0-0" stroke-width="1.5px" d="M224,185.5 224,154.83333333333334 395.5,154.83333333333334 395.5,185.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-f83647e9390443e6bba4c2e7021ba408-0-0" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">obj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M395.5,187.5 L399.5,179.5 391.5,179.5" fill="currentColor"/>
+</g>
+
+<g class="displacy-arrow">
+    <path class="displacy-arc" id="arrow-f83647e9390443e6bba4c2e7021ba408-0-1" stroke-width="1.5px" d="M224,185.5 224,124.16666666666666 582.0,124.16666666666666 582.0,185.5" fill="none" stroke="currentColor"/>
+    <text dy="1.25em" style="font-size: 0.8em; letter-spacing: 1px">
+        <textPath xlink:href="#arrow-f83647e9390443e6bba4c2e7021ba408-0-1" class="displacy-label" startOffset="50%" side="left" fill="currentColor" text-anchor="middle">iobj</textPath>
+    </text>
+    <path class="displacy-arrowhead" d="M582.0,187.5 L586.0,179.5 578.0,179.5" fill="currentColor"/>
+</g>
+</svg>

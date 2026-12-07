@@ -1,0 +1,917 @@
+---
+title: "YAGO (schema.org) ontology classes"
+---
+
+# schema.org full hierarchy
+
+Source: [Schema.org's full class hierarchy](https://schema.org/docs/full.html) (the current schema.org release, retrieved 4 December 2026; types still under discussion, in the “pending” area, are left out).
+
+Schema.org is defined as two hierarchies: one for textual property values, and one for the things that they describe.
+
+This is the main schema.org hierarchy: a collection of types (or “classes”), each of which has one or more parent types. Although a type may have more than one super-type, here we show each type in one branch of the tree only, under the first of its parents in alphabetical order. There is also a parallel hierarchy for data types. A class marked + also appears under another parent.
+
+## Thing
+
+Every type is a kind of Thing. Its direct subtypes head the sections below.
+
+## Action
+
+- AchieveAction
+  - LoseAction
+  - TieAction
+  - WinAction
+- AssessAction
+  - ChooseAction
+    - VoteAction
+  - IgnoreAction
+  - ReactAction
+    - AgreeAction
+    - DisagreeAction
+    - DislikeAction
+    - EndorseAction
+    - LikeAction
+    - WantAction
+  - ReviewAction
+- ConsumeAction
+  - DrinkAction
+  - EatAction
+  - InstallAction
+  - ListenAction
+  - PlayGameAction
+  - ReadAction
+  - UseAction
+    - WearAction
+  - ViewAction
+  - WatchAction
+- ControlAction
+  - ActivateAction
+  - DeactivateAction
+  - ResumeAction
+  - SuspendAction
+- CreateAction
+  - CookAction
+  - DrawAction
+  - FilmAction
+  - PaintAction
+  - PhotographAction
+  - WriteAction
+- FindAction
+  - CheckAction
+  - DiscoverAction
+  - TrackAction
+- InteractAction
+  - BefriendAction
+  - CommunicateAction
+    - AskAction
+    - CheckInAction
+    - CheckOutAction
+    - CommentAction
+    - InformAction
+      - ConfirmAction
+      - RsvpAction
+    - InviteAction
+    - ReplyAction
+    - ShareAction
+  - FollowAction
+  - JoinAction
+  - LeaveAction
+  - MarryAction
+  - RegisterAction
+  - SubscribeAction
+  - UnRegisterAction
+- MoveAction
+  - ArriveAction
+  - DepartAction
+  - TravelAction
+- OrganizeAction
+  - AllocateAction
+    - AcceptAction
+    - AssignAction
+    - AuthorizeAction
+    - RejectAction
+  - ApplyAction
+  - BookmarkAction
+  - PlanAction
+    - CancelAction
+    - ReserveAction
+    - ScheduleAction
+- PlayAction
+  - ExerciseAction
+  - PerformAction
+- SearchAction
+- TradeAction
+  - BuyAction
+  - OrderAction
+  - PayAction
+  - PreOrderAction
+  - QuoteAction
+  - RentAction
+  - SellAction
+  - TipAction
+- TransferAction
+  - BorrowAction
+  - DonateAction
+  - DownloadAction
+  - GiveAction
+  - LendAction
+  - MoneyTransfer
+  - ReceiveAction
+  - ReturnAction
+  - SendAction
+  - TakeAction
+- UpdateAction
+  - AddAction
+    - InsertAction
+      - AppendAction
+      - PrependAction
+  - DeleteAction
+  - ReplaceAction
+
+## CreativeWork
+
+- ArchiveComponent
+- Article
+  - AdvertiserContentArticle
+  - NewsArticle
+    - AnalysisNewsArticle
+    - AskPublicNewsArticle
+    - BackgroundNewsArticle
+    - OpinionNewsArticle
+    - ReportageNewsArticle
+  - Report
+  - SatiricalArticle
+  - ScholarlyArticle
+    - MedicalScholarlyArticle
+  - SocialMediaPosting
+    - BlogPosting
+      - LiveBlogPosting
+    - DiscussionForumPosting
+  - TechArticle
+    - APIReference
+- Atlas
+- Blog
+- Book
+  - SequentialArt +
+- Certification
+- Chapter
+- Claim
+- Clip
+  - MovieClip
+  - RadioClip
+  - TVClip
+  - VideoGameClip
+- Collection
+  - ProductGroup +
+- ComicStory
+  - ComicCoverArt +
+- Comment
+  - Answer
+  - CorrectionComment
+  - Question
+- Conversation
+- Course
+- CreativeWorkSeason
+  - RadioSeason
+- CreativeWorkSeries +
+  - BookSeries
+  - MovieSeries
+  - Periodical
+    - ComicSeries
+    - Newspaper
+  - RadioSeries
+  - VideoGameSeries
+- DataCatalog
+- Dataset
+  - DataFeed
+    - CompleteDataFeed
+- DefinedTermSet
+  - CategoryCodeSet
+- Diet +
+- DigitalDocument
+  - NoteDigitalDocument
+  - PresentationDigitalDocument
+  - SpreadsheetDigitalDocument
+  - TextDigitalDocument
+- Drawing
+- Episode
+  - RadioEpisode
+  - TVEpisode
+- ExercisePlan +
+- Game
+  - VideoGame +
+- Guide
+- HowTo
+  - Recipe
+- HowToDirection +
+- HowToSection +
+- HowToStep +
+- HowToTip +
+- Legislation
+  - LegislationObject +
+- Manuscript
+- Map
+- MediaObject
+  - 3DModel
+  - AudioObject
+    - Audiobook +
+    - AudioObjectSnapshot
+  - DataDownload
+  - ImageObject
+    - Barcode
+    - ImageObjectSnapshot
+  - MusicVideoObject
+  - TextObject
+  - VideoObject
+    - VideoObjectSnapshot
+- MediaReviewItem
+- Menu
+- MenuSection
+- Message
+  - EmailMessage
+- Movie
+- MusicComposition
+- MusicPlaylist
+  - MusicAlbum
+  - MusicRelease
+- MusicRecording
+- Painting
+- Photograph
+- Play
+- Poster
+- PublicationIssue
+  - ComicIssue
+- PublicationVolume
+- Review
+  - ClaimReview
+  - CriticReview
+    - ReviewNewsArticle +
+  - MediaReview
+  - Recommendation
+  - UserReview
+- Sculpture
+- SheetMusic
+- ShortStory
+- SoftwareApplication
+  - MobileApplication
+  - WebApplication
+- SoftwareSourceCode
+- SpecialAnnouncement
+- Statement
+- Thesis
+- TVSeason +
+- TVSeries +
+- VisualArtwork
+  - CoverArt
+- WebPage
+  - AboutPage
+  - CheckoutPage
+  - CollectionPage
+    - MediaGallery
+      - ImageGallery
+      - VideoGallery
+  - ContactPage
+  - FAQPage
+  - ItemPage
+  - MedicalWebPage
+  - ProfilePage
+  - QAPage
+  - SearchResultsPage
+- WebPageElement
+  - SiteNavigationElement
+  - Table
+  - WPAdBlock
+  - WPFooter
+  - WPHeader
+  - WPSideBar
+- WebSite
+
+## Event
+
+- BusinessEvent
+- ChildrensEvent
+- ComedyEvent
+- CourseInstance
+- DanceEvent
+- DeliveryEvent
+- EducationEvent
+- EventSeries +
+- ExhibitionEvent
+- Festival
+- FoodEvent
+- Hackathon
+- LiteraryEvent
+- MusicEvent
+- PublicationEvent
+  - BroadcastEvent
+  - OnDemandEvent
+- SaleEvent
+- ScreeningEvent
+- SocialEvent
+- SportsEvent
+- TheaterEvent
+- VisualArtsEvent
+
+## Intangible
+
+- ActionAccessSpecification
+- AlignmentObject
+- Audience
+  - BusinessAudience
+  - EducationalAudience
+  - MedicalAudience +
+    - Patient +
+  - PeopleAudience
+    - ParentAudience
+  - Researcher
+- BedDetails
+- Brand
+- BroadcastChannel
+  - RadioChannel
+    - AMRadioChannel
+    - FMRadioChannel
+  - TelevisionChannel
+- BroadcastFrequencySpecification
+- Class
+- ComputerLanguage
+- ConstraintNode
+  - StatisticalVariable
+- DataFeedItem
+- DefinedTerm
+  - CategoryCode
+    - MedicalCode +
+- Demand
+- DigitalDocumentPermission
+- EducationalOccupationalProgram
+  - WorkBasedProgram
+- EnergyConsumptionDetails
+- EntryPoint
+- Enumeration
+  - BoardingPolicyType
+  - BookFormatType
+  - BusinessEntityType
+  - BusinessFunction
+  - CarUsageType
+  - CertificationStatusEnumeration
+  - ContactPointOption
+  - DayOfWeek
+  - DeliveryMethod
+  - DigitalDocumentPermissionType
+  - DigitalPlatformEnumeration
+  - EnergyEfficiencyEnumeration
+    - EnergyStarEnergyEfficiencyEnumeration
+    - EUEnergyEfficiencyEnumeration
+  - EventAttendanceModeEnumeration
+  - FulfillmentTypeEnumeration
+  - GameAvailabilityEnumeration
+  - GamePlayMode
+  - GenderType
+  - GovernmentBenefitsType
+  - HealthAspectEnumeration
+  - IncentiveQualifiedExpenseType
+  - IncentiveStatus
+  - IncentiveType
+  - ItemAvailability
+  - ItemListOrderType
+  - LegalValueLevel
+  - MapCategoryType
+  - MeasurementMethodEnum
+  - MeasurementTypeEnumeration
+    - BodyMeasurementTypeEnumeration
+    - WearableMeasurementTypeEnumeration
+  - MediaEnumeration
+    - IPTCDigitalSourceEnumeration
+  - MediaManipulationRatingEnumeration
+  - MedicalEnumeration
+    - DrugCostCategory
+    - DrugPregnancyCategory
+    - DrugPrescriptionStatus
+    - InfectiousAgentClass
+    - MedicalAudienceType
+    - MedicalDevicePurpose
+    - MedicalEvidenceLevel
+    - MedicalImagingTechnique
+    - MedicalObservationalStudyDesign
+    - MedicalProcedureType
+    - MedicalSpecialty +
+    - MedicalStudyStatus
+    - MedicalTrialDesign
+    - MedicineSystem
+    - PhysicalExam +
+  - MerchantReturnEnumeration
+  - MusicAlbumProductionType
+  - MusicAlbumReleaseType
+  - MusicReleaseFormatType
+  - NonprofitType
+    - NLNonprofitType
+    - UKNonprofitType
+    - USNonprofitType
+  - OfferItemCondition
+  - PaymentMethodType
+  - PhysicalActivityCategory
+  - PriceComponentTypeEnumeration
+  - PriceTypeEnumeration
+  - PurchaseType
+  - QualitativeValue
+    - BedType
+    - DriveWheelConfigurationValue
+    - SizeSpecification
+    - SteeringPositionValue
+  - RefundTypeEnumeration
+  - RestrictedDiet
+  - ReturnFeesEnumeration
+  - ReturnLabelSourceEnumeration
+  - ReturnMethodEnumeration
+  - RsvpResponseType
+  - SizeGroupEnumeration
+    - WearableSizeGroupEnumeration
+  - SizeSystemEnumeration
+    - WearableSizeSystemEnumeration
+  - Specialty
+  - StatusEnumeration
+    - ActionStatusType
+    - EventStatusType
+    - GameServerStatus
+    - LegalForceStatus
+    - OrderStatus
+    - PaymentStatusType
+    - ReservationStatusType
+  - TierBenefitEnumeration
+  - WarrantyScope
+- FinancialIncentive
+- FloorPlan
+- GameServer
+- Grant
+  - MonetaryGrant
+- Invoice
+- ItemList
+  - BreadcrumbList
+  - OfferCatalog
+- JobPosting
+- Language
+- ListItem
+  - HowToItem
+    - HowToSupply
+    - HowToTool
+- MediaSubscription
+- MemberProgram
+- MemberProgramTier
+- MenuItem
+- MerchantReturnPolicy
+- MerchantReturnPolicySeasonalOverride
+- Observation +
+- Occupation
+- Offer
+  - AggregateOffer
+- Order
+- ParcelDelivery
+- PaymentMethod
+- Permit
+  - GovernmentPermit
+- ProgramMembership
+- Property
+- PropertyValueSpecification
+- Rating
+  - AggregateRating
+    - EmployerAggregateRating
+  - EndorsementRating
+- Reservation
+  - BoatReservation
+  - BusReservation
+  - EventReservation
+  - FlightReservation
+  - FoodEstablishmentReservation
+  - LodgingReservation
+  - RentalCarReservation
+  - ReservationPackage
+  - TaxiReservation
+  - TrainReservation
+- Role
+  - LinkRole
+  - OrganizationRole
+    - EmployeeRole
+  - PerformanceRole
+- Schedule
+- Seat
+- Series
+- Service
+  - BroadcastService
+    - RadioBroadcastService
+  - CableOrSatelliteService
+  - FinancialProduct
+    - BankAccount
+      - DepositAccount +
+    - CurrencyConversionService
+    - InvestmentOrDeposit
+      - BrokerageAccount
+      - InvestmentFund
+    - LoanOrCredit
+      - CreditCard +
+      - MortgageLoan
+    - PaymentCard +
+    - PaymentService +
+  - FoodService
+  - GovernmentService
+  - TaxiService
+  - WebAPI
+- ServiceChannel
+- SpeakableSpecification
+- StatisticalPopulation
+- StructuredValue
+  - CDCPMDRecord
+  - ContactPoint
+    - PostalAddress
+  - EngineSpecification
+  - ExchangeRateSpecification
+  - GeoCoordinates
+  - GeoShape
+    - GeoCircle
+  - InteractionCounter
+  - MonetaryAmount
+  - NutritionInformation
+  - OfferShippingDetails
+  - OpeningHoursSpecification
+  - OrderItem
+  - OwnershipInfo
+  - PostalCodeRangeSpecification
+  - PriceSpecification
+    - CompoundPriceSpecification
+    - DeliveryChargeSpecification
+    - PaymentChargeSpecification
+    - UnitPriceSpecification
+  - PropertyValue
+    - LocationFeatureSpecification
+  - QuantitativeValue
+  - QuantitativeValueDistribution
+    - MonetaryAmountDistribution
+  - RepaymentSpecification
+  - ServicePeriod
+  - ShippingConditions
+  - ShippingDeliveryTime
+  - ShippingRateSettings
+  - ShippingService
+  - TypeAndQuantityNode
+  - WarrantyPromise
+- Ticket
+- Trip
+  - BoatTrip
+  - BusTrip
+  - Flight
+  - TrainTrip
+- VirtualLocation
+
+## MedicalEntity
+
+- AnatomicalStructure
+  - Bone
+  - BrainStructure
+  - Joint
+  - Ligament
+  - Muscle
+  - Nerve
+  - Vessel
+    - Artery
+    - LymphaticVessel
+    - Vein
+- AnatomicalSystem
+- DrugClass
+- DrugCost
+- LifestyleModification
+  - PhysicalActivity
+- MedicalCause
+- MedicalCondition
+  - InfectiousDisease
+  - MedicalSignOrSymptom
+    - MedicalSign
+      - VitalSign
+    - MedicalSymptom
+- MedicalContraindication
+- MedicalDevice
+- MedicalGuideline
+  - MedicalGuidelineContraindication
+  - MedicalGuidelineRecommendation
+- MedicalIndication
+  - ApprovedIndication
+  - PreventionIndication
+  - TreatmentIndication
+- MedicalIntangible
+  - DDxElement
+  - DoseSchedule
+    - MaximumDoseSchedule
+    - RecommendedDoseSchedule
+    - ReportedDoseSchedule
+  - DrugLegalStatus
+  - DrugStrength
+  - MedicalConditionStage
+- MedicalProcedure
+  - DiagnosticProcedure
+  - PalliativeProcedure +
+  - SurgicalProcedure
+  - TherapeuticProcedure
+    - MedicalTherapy
+      - OccupationalTherapy
+      - PhysicalTherapy
+      - RadiationTherapy
+      - RespiratoryTherapy
+    - PsychologicalTreatment
+- MedicalRiskEstimator
+  - MedicalRiskCalculator
+  - MedicalRiskScore
+- MedicalRiskFactor
+- MedicalStudy
+  - MedicalObservationalStudy
+  - MedicalTrial
+- MedicalTest
+  - BloodTest
+  - ImagingTest
+  - MedicalTestPanel
+  - PathologyTest
+- Substance
+- SuperficialAnatomy
+
+## Organization
+
+- Airline
+- Consortium
+- Cooperative
+- Corporation
+- FundingScheme
+- GovernmentOrganization
+- LibrarySystem
+- LocalBusiness +
+  - AnimalShelter
+  - ArchiveOrganization
+  - AutomotiveBusiness
+    - AutoBodyShop
+    - AutoDealer
+    - AutoPartsStore +
+    - AutoRental
+    - AutoRepair
+    - AutoWash
+    - GasStation
+    - MotorcycleDealer
+    - MotorcycleRepair
+  - ChildCare
+  - Dentist +
+  - DryCleaningOrLaundry
+  - EmergencyService
+  - EmploymentAgency
+  - EntertainmentBusiness
+    - AdultEntertainment
+    - AmusementPark
+    - ArtGallery
+    - Casino
+    - ComedyClub
+    - NightClub
+  - FinancialService
+    - AccountingService
+    - AutomatedTeller
+    - BankOrCreditUnion
+    - InsuranceAgency
+  - FoodEstablishment
+    - Bakery
+    - BarOrPub
+    - Brewery
+    - CafeOrCoffeeShop
+    - Distillery
+    - FastFoodRestaurant
+    - IceCreamShop
+    - Restaurant
+    - Winery
+  - GovernmentOffice
+    - PostOffice
+  - HealthAndBeautyBusiness
+    - BeautySalon
+    - DaySpa
+    - HairSalon
+    - HealthClub +
+    - NailSalon
+    - TattooParlor
+  - HomeAndConstructionBusiness
+    - Electrician
+    - GeneralContractor
+    - HousePainter
+    - HVACBusiness
+    - Locksmith
+    - MovingCompany
+    - Plumber
+    - RoofingContractor
+  - InternetCafe
+  - LegalService
+    - Attorney
+    - Notary
+  - Library
+  - LodgingBusiness
+    - BedAndBreakfast
+    - Hostel
+    - Hotel
+    - Motel
+    - Resort
+      - SkiResort +
+    - VacationRental
+  - MedicalBusiness
+    - Audiology
+    - CommunityHealth
+    - Dermatology
+    - DietNutrition
+    - Emergency
+    - Geriatric
+    - Gynecologic
+    - MedicalClinic +
+      - CovidTestingFacility
+    - Midwifery
+    - Nursing
+    - Obstetric
+    - Oncologic
+    - Ophthalmology
+    - Optician
+    - Optometric
+    - Otolaryngologic
+    - Pediatric
+    - Pharmacy +
+    - Physician +
+      - IndividualPhysician
+      - PhysiciansOffice
+    - Physiotherapy
+    - PlasticSurgery
+    - Podiatric
+    - PrimaryCare
+    - Psychiatric
+    - PublicHealth
+  - ProfessionalService
+  - RadioStation
+  - RealEstateAgent
+  - RecyclingCenter
+  - SelfStorage
+  - ShoppingCenter
+  - SportsActivityLocation
+    - BowlingAlley
+    - ExerciseGym
+    - GolfCourse
+    - PublicSwimmingPool
+    - SportsClub
+    - TennisComplex
+  - Store
+    - BikeStore
+    - BookStore
+    - ClothingStore
+    - ComputerStore
+    - ConvenienceStore
+    - DepartmentStore
+    - ElectronicsStore
+    - Florist
+    - FurnitureStore
+    - GardenStore
+    - GroceryStore
+    - HardwareStore
+    - HobbyShop
+    - HomeGoodsStore
+    - JewelryStore
+    - LiquorStore
+    - MensClothingStore
+    - MobilePhoneStore
+    - MovieRentalStore
+    - MusicStore
+    - OfficeEquipmentStore
+    - OutletStore
+    - PawnShop
+    - PetStore
+    - ShoeStore
+    - SportingGoodsStore
+    - TireShop
+    - ToyStore
+    - WholesaleStore
+  - TelevisionStation
+  - TouristInformationCenter
+  - TravelAgency
+- MedicalOrganization
+  - DiagnosticLab
+  - VeterinaryCare
+- NewsMediaOrganization
+- NGO
+- OnlineBusiness
+  - OnlineStore
+    - OnlineMarketplace
+- PerformingGroup
+  - DanceGroup
+  - MusicGroup
+  - TheaterGroup
+- PoliticalParty
+- Project
+  - FundingAgency
+  - ResearchProject
+- SportsOrganization
+  - SportsTeam
+- WorkersUnion
+
+## Person
+
+
+## Place
+
+- Accommodation
+  - Apartment
+  - CampingPitch
+  - House
+    - SingleFamilyResidence
+  - Room
+    - HotelRoom
+    - MeetingRoom
+  - Suite
+- AdministrativeArea
+  - City
+  - Country
+  - State
+- CivicStructure
+  - Airport
+  - Aquarium
+  - Beach
+  - BoatTerminal
+  - Bridge
+  - BusStation
+  - BusStop
+  - Campground +
+  - Cemetery
+  - Crematorium
+  - EducationalOrganization +
+    - CollegeOrUniversity
+    - ElementarySchool
+    - HighSchool
+    - MiddleSchool
+    - Preschool
+    - School
+  - EventVenue
+  - FireStation +
+  - GovernmentBuilding
+    - CityHall
+    - Courthouse
+    - DefenceEstablishment
+    - Embassy
+    - LegislativeBuilding
+  - Hospital +
+  - MovieTheater +
+  - Museum
+  - MusicVenue
+  - Park
+  - ParkingFacility
+  - PerformingArtsTheater
+  - PlaceOfWorship
+    - BuddhistTemple
+    - Church
+      - CatholicChurch
+    - HinduTemple
+    - Mosque
+    - Synagogue
+  - Playground
+  - PoliceStation +
+  - PublicToilet
+  - RVPark
+  - StadiumOrArena +
+  - SubwayStation
+  - TaxiStand
+  - TrainStation
+  - Zoo
+- DefinedRegion +
+- Landform
+  - BodyOfWater
+    - Canal
+    - LakeBodyOfWater
+    - OceanBodyOfWater
+    - Pond
+    - Reservoir
+    - RiverBodyOfWater
+    - SeaBodyOfWater
+    - Waterfall
+  - Continent
+  - Mountain
+  - Volcano
+- LandmarksOrHistoricalBuildings
+- Residence
+  - ApartmentComplex
+  - GatedResidenceCommunity
+- TouristAttraction
+
+## Product
+
+- DietarySupplement +
+- Drug +
+- IndividualProduct
+- ProductModel
+- SomeProducts
+- Vehicle
+  - BusOrCoach
+  - Car
+  - Motorcycle
+  - MotorizedBicycle
+
+## Data types
+
+- Boolean
+- Date
+- DateTime
+- Number
+  - Float
+  - Integer
+- Text
+  - PronounceableText
+  - URL
+- Time

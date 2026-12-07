@@ -46,3 +46,17 @@ def test_co_occurring_tokens_of_the_kept_token_only():
     found = search_util.search_in_sentence("say", SENTENCE, "LEMMA", "*", "ccomp")
     # 'we' (its subject) and 'say' #2 (its governor) relate to the ccomp 'say'; 'They' belongs to the ROOT one
     assert sorted(str(related) for related, _, _ in found) == ["2", "3"]
+
+
+# #1561: the DEPREL menus listed the old Stanford labels (auxpass, nsubjpass, dobj); CoreNLP, Stanza and spaCy write
+# Universal Dependencies (aux:pass, nsubj:pass, obj), so a search for passive auxiliaries found nothing
+
+
+def test_ud_deprel_translates_the_old_stanford_labels():
+    ud_deprel = search_util.ud_deprel
+    assert ud_deprel("auxpass") == "aux:pass"
+    assert ud_deprel("nsubjpass") == "nsubj:pass"
+    assert ud_deprel("csubjpass") == "csubj:pass"
+    assert ud_deprel("dobj") == "obj"
+    assert ud_deprel("aux:pass") == "aux:pass"
+    assert ud_deprel("*") == "*"

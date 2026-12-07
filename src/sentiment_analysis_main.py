@@ -14,7 +14,6 @@ import os
 import tkinter as tk
 import tkinter.messagebox as mb
 
-import character_emotion_arcs_util
 import config_util
 import GUI_IO_util
 import IO_files_util
@@ -22,12 +21,7 @@ import IO_user_interface_util
 import lib_util
 import reminders_util
 import run_script_util
-import sentiment_analysis_ANEW_util
-import sentiment_analysis_hedonometer_util
-import sentiment_analysis_NRC_util
-import sentiment_analysis_SentiWordNet_util
 import sentiment_analysis_util
-import sentiment_analysis_VADER_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -38,6 +32,13 @@ def run():
     # widgets are all module-level, so that parameter list only added a second arg list to keep
     # in sync.) Options whose value name equals the module-level widget of the same name are read
     # through globals() to avoid the local-shadows-global UnboundLocalError.
+    import sentiment_analysis_VADER_util
+    import sentiment_analysis_SentiWordNet_util
+    import sentiment_analysis_NRC_util
+    import sentiment_analysis_hedonometer_util
+    import sentiment_analysis_ANEW_util
+    import character_emotion_arcs_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -789,7 +790,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 
 
 def display_reminder(*args):
-    if "Neural network" in SA_algorithm_var.get() or "Dictionar" in SA_algorithm_var.get():
+    if SA_algorithm_var.get().strip() and sentiment_analysis_util.is_heading(SA_algorithm_var.get()):
         mb.showwarning(
             "Warning",
             SA_algorithm_var.get()
@@ -826,7 +827,7 @@ def display_reminder(*args):
             "spaCy (TextBlob) Sentiment",
             "spaCy sentiment analysis uses TextBlob under the hood, which is a pattern-based dictionary approach (not a neural network).\n\n"
             "It computes polarity scores on a scale of -1.0 (most negative) to +1.0 (most positive).\n\n"
-            "For more accurate neural-network-based sentiment analysis, consider using Stanford CoreNLP or Stanza.\n\n"
+            "For more accurate sentiment analysis, consider BERT.\n\n"
             "For dictionary-based sentiment analysis, VADER generally outperforms TextBlob on most benchmarks.",
         )
 
@@ -842,20 +843,21 @@ SA_algorithms = [
     "   BERT (English model)",
     "   BERT (Multilingual model)",
     "",
-    "Neural network approaches:",
-    "   Stanford CoreNLP",
-    "   Stanza",
-    "",
     "Dictionary approaches:",
     "   ANEW",
     "   hedonometer",
     "   NRC (emotion wheel)",
-    "   spaCy (TextBlob)",
-    "   SentiWordNet",
     "   VADER",
     "",
     "Character-level:",
     "   Character Emotion Arcs (NER + NRC)",
+    "",
+    # older models, kept so earlier results can be reproduced and compared (* still runs them all)
+    "Legacy (older models, kept for comparison):",
+    "   Stanford CoreNLP",
+    "   Stanza",
+    "   spaCy (TextBlob)",
+    "   SentiWordNet",
 ]
 
 SA_algorithm_var.set("*")
@@ -1032,7 +1034,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "Please, using the dropdown menu, select the algorithm to be used for computing sentiment analysis.\n\nSelect * to run ALL algorithms.\n\nThe neural network approaches (BERT, Stanford CoreNLP, Stanza) typically achieve better results than the dictionary-based ones (ANEW, hedonometer, NRC, SentiWordNet, spaCy with TextBlob, VADER).\n\nBERT, spaCy, Stanford CoreNLP, and Stanza compute mean values only for each sentence on a scale 0-4 (minimum-maximum).\n\nANEW (Affective Norms for English Words) computes sentiment/arousal/dominance mean/median values for each sentence using the ANEW ratings for SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL) by Bradley, M.M. & Lang, P.J. (2017). Affective Norms for English Words (ANEW): Instruction manual and affective ratings. Technical Report C-3. Gainesville, FL:UF Center for the Study of Emotion and Attention.\n\nContrary to all other approaches, the ANEW script computes three different measures, for SENTIMENT, AROUSAL, and DOMINANCE:\nSENTIMENT or VALENCE measures how pleasant/unpleasant a word makes us feel;\nAROUSAL measures how calm/excited a word makes us feel;\nDOMINANCE or CONTROL measures how dominated/in control a word makes us feel.\n\nTHE SCRIPT EXPECTS TO FIND THE FILE EnglishShortenedANEW.csv IN A "
+        "Please, using the dropdown menu, select the algorithm to be used for computing sentiment analysis.\n\nSelect * to run ALL algorithms.\n\nThe neural network approaches (BERT, Stanford CoreNLP, Stanza) typically achieve better results than the dictionary-based ones (ANEW, hedonometer, NRC, SentiWordNet, spaCy with TextBlob, VADER).\n\nBERT, spaCy, Stanford CoreNLP, and Stanza compute mean values only for each sentence on a scale 0-4 (minimum-maximum).\n\nANEW (Affective Norms for English Words) computes sentiment/arousal/dominance mean/median values for each sentence using ratings of SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL) for 13,915 English lemmas: the norms that extended Bradley & Lang's ANEW (about 1,000 words) on the same 1-9 scales, by Warriner, A.B., Kuperman, V. & Brysbaert, M. (2013). Norms of valence, arousal, and dominance for 13,915 English lemmas. Behavior Research Methods 45(4): 1191-1207.\n\nContrary to all other approaches, the ANEW script computes three different measures, for SENTIMENT, AROUSAL, and DOMINANCE:\nSENTIMENT or VALENCE measures how pleasant/unpleasant a word makes us feel;\nAROUSAL measures how calm/excited a word makes us feel;\nDOMINANCE or CONTROL measures how dominated/in control a word makes us feel.\n\nTHE SCRIPT EXPECTS TO FIND THE FILE EnglishShortenedANEW.csv IN A "
         "lib"
         "/sentimentLib SUBFOLDER OF THE NLP Suite FOLDER.\n\nIn OUTPUT, the script creates a csv file containing the calculated mean/median sentiment values for each sentence, where each rating can have a total of maximum 9 points.\n\nValues for sentiment, arousal, and dominance are classified on a scale 0-9, grouped in 5 categories: <3, >=3 and < 5, 5 (neutral), >5 and <8, >=8 and <=9.\n\nThe hedonometer algorithm uses the hedonometer.org rated dictionary to compute sentiment mean/median values for each sentence.\n\nThe script has been shown to work best with social media texts (e.g., Twitter), New York Times editorials, movie reviews, and product reviews.\n\nTHE SCRIPT EXPECTS TO FIND THE FILE hedonometer.json IN A "
         "lib"
@@ -1122,7 +1124,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
     # this will display the correct hover-over info after the python call, in case options were changed

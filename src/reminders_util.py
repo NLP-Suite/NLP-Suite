@@ -7,8 +7,6 @@ import csv
 import os
 import tkinter.messagebox as mb
 
-import pandas as pd
-
 import GUI_IO_util
 
 # reminders content for specific GUIs are set in the csv file reminders
@@ -20,26 +18,17 @@ import GUI_IO_util
 
 # below is a lit of most reminders called from various scripts with their title_options and message
 
-title_options_language_tool = ["Language & NLP tool"]
-message_language_tool = "The selected NLP tool is not available for the selected language."
 
 title_options_English_language_WordNet = ["English language & WordNet"]
-message_English_language_WordNet = "WordNet is only available for texts in the English language."
+message_English_language_WordNet = "WordNet is available for English texts and, through the Open Multilingual WordNet, for about 30 other languages (Italian, French, Spanish, Portuguese, Japanese, Chinese and others; not German or Russian). The corpus language set in the Parser & language setup has no wordnet."
 
 title_options_English_language_Gensim = ["English language & Gensim topic modeling"]
 message_English_language_Gensim = "Gensim topic modeling is only available for texts in the English language."
 
-title_options_English_language_MALLET = ["English language & MALLET topic modeling"]
-message_English_language_MALLET = "MALLET topic modeling is only available for texts in the English language."
 
 # The core text analyses of the NLP Suite are based on the FREEWARE Stanford CoreNLP. You can download Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n   3. GEPHI. The visualization of network graphs requires the installation of the FREEWARE software Gephi. You can download and install Gephi at https://gephi.org/users/download/\n\n   4. GOOGLE EARTH PRO. The visualization of geographic maps requires the installation of the FREEWARE software Google Earth Pro. You can download and install Google Earth Pro at https://www.google.com/earth/versions/#download-pro.\n\n   5. MALLET. MALLET topic modelling requires the installation of the FREEWARE MALLET. You can download and install MALLET at http://mallet.cs.umass.edu/download.php.
 # message_NLP_Suite_welcome = 'Welcome to the NLP Suite a package of Python 3 and Java tools designed for text processing and visualization. The Suite requires several FREWARE software components in order to run. You will need to download and install them or some functionality will be lost for some of the scripts (e.g., you cannot do any textual analysis of any kind without Stanford CoreNLP or produce any geographic maps without Google Earth Pro).'
 
-title_options_missing_external_software_NLP_main_GUI = ["Missing external software NLP_menu_main GUI"]
-message_missing_external_software_NLP_main_GUI = 'At least some external software has not been installed. \n\nSome of the algorithms that require the software will not run.\n\nPlease, click on the button "Setup external software" in the NLP_menu_main GUI to download/install all software.'
-
-title_options_missing_external_software_any_main_GUI = ["Missing external software any GUI"]
-message_missing_external_software_any_main_GUI = 'At least some external software has not been installed. \n\nSome of the algorithms that require the software will not run.\n\nPlease, using the dropdown menu "Setup" at the bottom of this GUI, select "Setup external software" to download/install external software.'
 
 title_options_narrative_analysis_ALL = ["Narrative analysis: every option opens its own GUI"]
 message_narrative_analysis_ALL = 'Every checkbox in this Narrative analysis GUI is an "Open GUI" option: ticking one and clicking RUN opens a separate, dedicated GUI (NER, gender, sentiment arcs, coreference, GIS, SVO, shape of stories, ...) where you carry out that specific task with its own options.\n\nThis GUI does not run the analyses itself; it is a launcher that takes you to the right tool.'
@@ -51,10 +40,8 @@ title_options_NLP_Suite_reminders = ["NLP Suite reminders"]
 message_NLP_Suite_reminders = "Several NLP Suite scripts will fire up reminders for the user. You can turn them off once you are familiar with a script. You can always turn any reminder back ON (or OFF for that matter) if you select the reminders dropdown menu at the bottom of each GUI and then select a specific reminder (if reminders are available for that GUI)."
 
 title_options_SVO_system_requirements = ["SVO system requirements"]
-message_SVO_system_requirements = "The extraction and visualization of SVOs requires several software components.\n\n1. The extraction of SVOs requires the Stanford CoreNLP set of NLP tools. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP requires to have the Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/\n\n3. The visualization of the SVO output as GIS maps and network graphs further requires the installation of the FREEWARE software Gephi and Google Earth Pro.\n\n3a. You can download and install the FREEWARE GEPHI at https://gephi.org/users/download/\n\n3b. You can download and install the FREEWARE GOOGLE EARTH PRO at https://www.google.com/earth/versions/#download-pro"
+message_SVO_system_requirements = "The extraction and visualization of SVOs requires several software components.\n\n1. The extraction of SVOs requires the Stanford CoreNLP set of NLP tools. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP requires Java 17 or later. The downloaded NLP Suite includes it; if you run the NLP Suite from its source code, install Java 17 or later from https://adoptium.net/temurin/releases/?version=17\n\n3. The visualization of the SVO output as GIS maps and network graphs further requires the installation of the FREEWARE software Gephi and Google Earth Pro.\n\n3a. You can download and install the FREEWARE GEPHI at https://gephi.org/users/download/\n\n3b. You can download and install the FREEWARE GOOGLE EARTH PRO at https://www.google.com/earth/versions/#download-pro"
 
-title_options_SVO_input = ["SVO input"]
-message_SVO_input = "The SVO pipeline allows you to start from a TXT file in input and extract from it via OpenIE the SVOs and visualize them.\n\nBut you can also select a CSV file in input, the output file previosuly created by OpenIE characerized by the suffix '-svo.csv', and use that file to visualize the results without having to rerun OpenIE."
 
 title_options_SVO_corpus = ["SVO with corpus data"]
 message_SVO_corpus = "You have selected to work with a set of txt files in a directory (your corpus).\n\nBeware that SVO extraction with Stanford CoreNLP is computationally demanding. Furthermore, depending upon the options you choose (manual coreference editing, GIS maps), it may require manual input on each input file processed.\n\nDepending upon corpus size, manual coreference is also not possible, due to memory requirements."
@@ -74,21 +61,10 @@ message_SVO_Inferred_Subject_Passive = 'The SVO algorithms convert passive sente
 title_options_CoreNLP_pronouns = ["CoreNLP pronouns detected"]
 message_CoreNLP_pronouns = "The CoreNLP algorithms have detected the presence of pronouns (e.g., he, she). You should run the coreference annotator to resolve the coreferences."
 
-title_options_CoreNLP_gender = ["CoreNLP gender annotator"]
-message_CoreNLP_gender = (
-    "The gender annotator is only available for the Stanford CoreNLP package and the English language."
-)
-
-title_options_CoreNLP_quote = ["CoreNLP quote/speaker annotator"]
-message_CoreNLP_quote = (
-    "The quote/speaker annotator is only available for the Stanford CoreNLP package and the English language."
-)
 
 title_options_Stanza_languages = ["Stanza languages"]
 message_Stanza_languages = 'Pressing + with the default language option "English" displayed in the dropdown menu, will add "English" to the list of languages processed by Stanza. If you do not wish to include "English," please, click the Reset button first then add the languages to be processed one at a time.'
 
-title_options_GIS_Nominatim = ["GIS Nominatim geocoder"]
-message_GIS_Nominatim = "If the Nominatim geocoder service exits with the error 'too many requests', you can break up the csv location file and process each subfile for geocoding as normal csv files."
 
 # MWL Multi word locations and multi names locations
 title_options_GIS_MWL = ["GIS Multi-name Locations"]
@@ -97,17 +73,6 @@ message_GIS_MWL = (
     "You can edit that file to your specific needs and improve geocoding."
 )
 
-title_options_Google_Earth_Pro_download = ["Google Earth Pro"]
-message_Google_Earth_Pro_download = "The GIS pipeline requires a copy of the FREEWARE Google Earth Pro installed on your machine in order to visualize the kml files produced for Google Earth Pro.\n\nYou can download and install the FREEWARE GOOGLE EARTH PRO for desktop at https://www.google.com/earth/versions/"
-
-title_options_VADER = ["VADER"]
-message_VADER = "VADER heavily relies on a number of NLTK libraries. If VADER fails to run, make sure that in command line you run\n\npython -m nltk.downloader all"
-
-title_options_WordNet_system_requirements = ["WordNet system requirements"]
-message_WordNet_system_requirements = "The scripts in this GUI require the FREEWARE WordNet on your machine. You can download WordNet at https://wordnet.princeton.edu/download/current-version."
-
-title_options_WordNet_inputFilename_button = ["WordNet input file button"]
-message_WordNet_inputFilename_button = "The Select INPUT file button is disabled (grayed out) when you open WordNet. Different options require either no file or different file types.\n\nPlease, tick a checkbox to activate the button."
 
 title_options_WordNet_verb_aggregation = ["WordNet VERB aggregation"]
 message_WordNet_verb_aggregation = "CAVEAT!\n\nFor VERBS, the aggregated 'stative' category includes the auxiliary 'be' probably making up the vast majority of stative verbs. Similarly, the category 'possession' include the auxiliary 'have' (and 'get'). You may wish to exclude these auxiliary verbs from frequencies.\n\nThe WordNet_UP function will automatically compute VERB frequencies with/without auxiliaries and display both Excel charts."
@@ -115,20 +80,6 @@ message_WordNet_verb_aggregation = "CAVEAT!\n\nFor VERBS, the aggregated 'stativ
 title_options_spaCy_parameters = ["spaCy annotators"]
 message_spaCy_parameters = "Contrary to Stanford CoreNLP and Stanza, spaCy does not process specific annotators (e.g., POS, NER). Regardless of selected annotator, spaCy will also process the corpus with its full parser."
 
-title_options_topic_modeling = ["What is in your corpus - Topic modeling"]
-message_topic_modeling = "The topic modeling option requires in input a set of txt documents, rather than a single txt file. The topic modeling option is disabled for single documents."
-
-title_options_topic_modeling_gensim = ["What is in your corpus - Topic modeling Gensim"]
-message_topic_modeling_gensim = "The Gensim topic modeling routine run from here is a reduced version of the script, meant to provide a quick overview of the topics in your corpus.\n\nFor a more in-depth analysis of topics, use the topic modeling scripts for Gensim and MALLET."
-
-title_options_GIS_redundancy = ["What is in your corpus - GIS redundant options"]
-message_GIS_redundancy = 'You are running simultaneously two options that are redundant: "References to geographical locations (CoreNLP NER)" under "What else is in your document(s)?" and "GIS (Geographic Information System) pipeline".\n\nThe GIS option has the advantage that it extracts locations via CoreNLP NER annotator and maps them via Google Earth Pro and Google Maps. But... you need to install these freeware software options.'
-
-title_options_gensim_release = ["Gensim 4.0"]
-message_gensim_release = "Gensim release 4.0 removed the wrappers of other library algorithms. The algorithms running MALLET through Gensim cannot be run. Please, run MALLET using the MALLET topic modelling script to run MALLET. If your work depends on any of the Gensim modules based on wrappers (e.g., the computation of the coherence value for each topic or of the optimal number of topics), uninstall Gensim 4.0 and install Gensim 3.8.3, the last release when wrappers was supported.\n\nFor more information, please, visit the Gensim GitHub page https://github.com/RaRe-Technologies/gensim/wiki/Migrating-from-Gensim-3.x-to-4#15-removed-third-party-wrappers."
-
-title_options_Mallet_installation = ["MALLET download and installation"]
-message_Mallet_installation = "The MALLET topic modelling tool requires a copy of the FREEWARE MALLET installed on your machine. You can download the FREEWARE MALLET at http://mallet.cs.umass.edu/download.php.\n\nMALLET in turn requires a copy of the JAVA development kit installed on your machine.\n\nRead carrefully the MALLET and Java installation TIPS."
 
 title_options_topic_modelling_number_of_topics = ["Topic modelling: Number of topics"]
 message_topic_modelling_number_of_topics = "You are running the topic modelling algorithm with the default value of 20 topics.\n\nYOU ARE STRONGLY ADVISED to run the algorithm repeatedly with different number of topics (e.g., 50, 40 30, 20, 10). You should then select the number of topics that gives you the best set of topics with no or minimum word overlap across topics. When running Gensim, the topic circles displayed in the Intertopic Distance Map (via multidimensional scaling) should be scattered throughout the four quadrants and should not be overlapping."
@@ -139,17 +90,6 @@ message_Word2Vec = "The Word2Vec HTML visual may be very messy.\n\nDepending upo
 title_options_Word2Vec_eucledian_distance = ["Word2Vec Eucledian distance"]
 message_Word2Vec_eucledian_distance = "The Word2Vec algorithms compute the Eucledian distance of every word with every other word for the 10 most frequent words. You can use this csv file to locate the most significant words in the Cartesian space."
 
-title_options_CoreNLP_Sentiment_Analysis_system_requirements = [
-    "Stanford CoreNLP Sentiment Analysis system requirements"
-]
-message_CoreNLP_Sentiment_Analysis_system_requirements = "The Stanford CoreNLP Sentiment Analysis tool requires two components.\n\n1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP, in turn, requires to have the FREEWARE Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/"
-
-title_options_CoreNLP_system_requirements = ["Stanford CoreNLP system requirements"]
-message_CoreNLP_system_requirements = "Some of the NLP tools in this GUI require two components.\n\n1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP, in turn, requires to have the FREEWARE Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/"
-
-# not used
-title_options_CoreNLP_Java = ["Stanford CoreNLP Java 64-Bits"]
-message_CoreNLP_Java = 'The Java call to Stanford CoreNLP script uses the property -d64 for the 64 bits JAVA. Java is normally set to 32 bits Virtual Machine as default on a Windows machine. If you see an error the property -d64 is not recognized, you will need to change the Java default to 64 bits VM.\n\nTo test your VM settings, open  command prompt/terminal and type Java - version. You should see "64-Bit Server VM" in the last line of output.'
 
 title_options_CoreNLP_coref = ["Stanford CoreNLP coref merged files"]
 message_CoreNLP_coref = "The Stanford CoreNLP coref annotator with a corpus of files in a directory in input will create a merged corefed file (with filenames embedded in <@# #@>) in output.\n\nManual coreference resolution will not be available; depending upon the number of files merged, bringing the files into memory for manual editing may exceed memory capacity. You can always\n   1. manually edit the merged file anyway using the 'coreference_main' GUI;\n   2. split the merged file and then edit the individual coreferenced files, again, using the 'coreference_main' GUI."
@@ -157,8 +97,6 @@ message_CoreNLP_coref = "The Stanford CoreNLP coref annotator with a corpus of f
 title_options_only_CoreNLP_coref = ["Stanford CoreNLP coreference"]
 message_only_CoreNLP_coref = "The coreference algorithms in this GUI are available for three NLP packages: Stanford CoreNLP (it requires the external software Stanford CoreNLP), Stanza, and BERT (fastcoref, English only).\n\nSelect the package in this GUI."
 
-title_options_only_CoreNLP_CoNLL_analyzer = ["CoNLL table analyzer"]
-message_only_CoreNLP_CoNLL_analyzer = "The CoNLL table analyzer algorithms in this GUI are based exclusively on Stanford CoreNLP parser.\n\nWatch this space for an extension to spaCy and Stanza of the NER algorithms behind this GUI."
 
 title_options_only_CoreNLP_CoNLL_repetition_finder = ["K sentences repetition finder in CoNLL table"]
 message_only_CoreNLP_CoNLL_repetition_finder = "In the CoNLL table analyzer GUI there is another K-sentences repetition finder algorithm. It provides data based based on the CoNLL table POS tags on counts and proportions of nouns, verbs, adjectives, and proper nouns in the first and last K sentences of a document."
@@ -175,8 +113,6 @@ message_DepRel_frequencies = "punct (punctuation) and det (determiner/article) a
 title_options_CoreNLP_version = ["CoreNLP version"]
 message_CoreNLP_version = "The CoreNLP version you are using is behind the latest Stanford CoreNLP version available on GitHub (https://stanfordnlp.github.io/CoreNLP/download.html).\n\nYour current version of Stanford CoreNLP will run anyway, but you should update to the latest release."
 
-title_options_CoreNLP_shutting_down = ["CoreNLP Server is shutting down"]
-message_CoreNLP_shutting_down = "The Stanford CoreNLP, after firing up, will display on command line/prompt the message: CoreNLP Server is shutting down.\n\nIt is NOT a problem. The process will continue..."
 
 title_options_CoreNLP_NER_tags = ["CoreNLP NER tags"]
 message_CoreNLP_NER_tags = "The CoNLL table produced by the CoreNLP parser has a record for each token in the document(s) processed.\n\nIf you are planning to produce frequency distributions of NER tags directly from the CoNLL table, you need to remember that tags such as 'Date' or 'City' may be grossly overestimated. For instance, in the expression 'the day before Christmas' each word 'the,' 'day,' 'before,' 'Christmas' will be tagged as NER date. The same is true for NER CITY tags such as 'New York City.'\n\nA better way to obtain frequency distributions of NER values is to run the NER annotators from the 'NER_main.py.'"
@@ -202,8 +138,6 @@ message_memory = "Your computer may not have enough memory to run some of the mo
 title_options_CoreNLP_percent = ["% sign in file"]
 message_CoreNLP_percent = 'The file contains % sign. This will break Stanford CoreNLP annotators. The % sign was temporarily replaced with "percent" for processing. But... you should run the script "Convert non-ASCII apostrophes & quotes and % to percent" to change the sign permanently.'
 
-title_options_CoNLL_table = ["CoNLL table"]
-message_CoNLL_table = "The CoNLL table produced by the Stanford CoreNLP parser is the input to a number of NLP Suite algorithms.\n\nPLEASE, DO NOT TINKER WITH THE CONLL TABLE OR MANY NLP SUITE ALGORITHMS WILL FAIL."
 
 title_options_CoNLL_analyzer = ["CoNLL table analyzer"]
 message_CoNLL_analyzer = "The Stanford CoreNLP GUI will now open the 'CoNLL table analyzer' GUI. When the GUI opens, you will need to select theGUI-specific I/O configuration.\n\nIn the 'CoNLL table analyzer' GUI you can:\n\n  1. search the words contained in the CoNLL table (the one just created or a different one) by their syntactical properties and the type of relations to other words;\n  2. compute frequency distributions of various types of linguistic objects: clauses, nouns, verbs, function words ('junk/stop' words)."
@@ -223,14 +157,10 @@ message_Output_directory_of_split_files = "This is a reminder that all file spli
 title_options_line_length = ["Line length"]
 message_line_length = "Line length only makes sense for poetry or song lyrics (or perhaps for newspaper articles to gauge the importance of the article by the column width).\n\nFor your typical document line length depends on the vaguaries of typesetting and sentence length may provide a better measure of style."
 
-title_options_non_utf8 = ["file not utf-8 compliant"]
-message_non_utf8 = "The file contains non-utf-8 compliant characters. The file cannot be processed. Please, run he utf-8 file check to get a csv sting of all non-utf-8 compliantt characters."
 
 title_csv_files = ["csv files"]
 message_weird_characters = "If csv ouput files open displaying weird characters in a Windows OS (e.g., a€), most likely the cause is due to non utf-8 compliant input text. Apostrophes and quotes are the typical culprits, but also other punctuation characters.\n\nPlease, run the tool to check documents for utf-8 compliance and, if necessary, run the tool for automatic apostrophe and quote conversion from non utf-8 to utf-8.\n\nTo learm more on utf-8 compliance, read the TIPS on utf-8 compliance."
 
-title_options_Plagiarist = ["Plagiarist"]
-message_Plagiarist = "The 'plagiarist' script can process files with embedded dates.\n\nIf the filenames in the input directory embed dates, please tick the checkbox 'Filename embeds date' above."
 
 title_options_IO_configuration = ["Input/Output configurations"]
 message_IO_configuration = "Most GUIs in the NLP Suite provide two types of Input/Output (I/O) configurations that specify your selection for your input file or directory (these are MUTUALLY EXCLUSIVE. YOU CAN ONLY HAVE ONE OR THE OTHER BUT NOT BOTH) and output directory:\n\n  Default I/O configuration\n GUI-specific I/O configuration\n\nThe Default I/O configuration applies to ALL GUIs in the NLP Suite. This is an ideal option if you work exclusively, or mostly, with the same input file(s) regardless of GUI (i.e., NLP algorithms); you would not need to select these options for every GUI.\n\nIf you occasionally need to run a script using a different set of I/O options, setup theGUI-specific I/O configuration. This will not affect your I/O selections for all GUIs and will only apply to a specific GUI if you chose the menu optionGUI-specific I/O configuration."
@@ -262,15 +192,11 @@ message_SSdata = "It has been more than two years since the US Social Security g
 reminder_options_GUIfrontend = ["GUI front end"]
 message_GUIfrontend = "The current GUI is a convenient front end that displays all the options available for the GUI.\n\nNo Input/Output options are displayed in this GUI since any selected option, when RUN, will open a specialized GUI with its own Input/Output requirements."
 
-# this problem seems to have been fixed by tkinter
-title_options_Mac_tkinter_bug = ["tkinter MacOS bug"]
-message_Mac_tkinter_bug = "MacOS bug in tkinter (https://www.python.org/download/mac/tcltk/).\n\nPython's integrated development environment, IDLE, and the tkinter GUI toolkit it uses, depend on the Tk GUI toolkit which is not part of Python itself. For best results, it is important that the proper release of Tcl/Tk is installed on your machine. For recent Python installers for macOS downloadable from this website, here is a summary of current recommendations followed by more detailed information."
-
 title_options_DBpedia_YAGO = ["DBpedia/YAGO options"]
 message_DBpedia_YAGO = "You have several options available. You can\n   1. select an ontology class, using the dropdown menu;\n   2. enter a sub-class in the 'Sub-class' widget taking the value from the TIPS files on ontology classes;\n   3. you can enter both class and sub-class if needed.\n\nAfter selecting/entering a class, several widgets will become available. You can select a color to be associated to the selected class; blue will be the default color if none is selected; you can select the same color for different classes.\n\nAfter selecting class (and perhaps sub-class and color), press\n   1. 'Reset ' to start all over;\n   2. 'Show' to display the choices made thuus far;\n   3. + to approve the choices made and possibly add new choices.\n\nThen press RUN.\n\nCompared to DBpedia, YAGO can be much slower (10 seconds vs. 1 minute for a short document)."
 
 title_options_SA_CoreNLP_system_requirements = ["Stanford CoreNLP Sentiment Analysis system requirements"]
-message_SA_CoreNLP_system_requirements = "The Stanford CoreNLP Sentiment Analysis tool requires two components.\n\n1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP, in turn, requires to have the FREEWARE Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/"
+message_SA_CoreNLP_system_requirements = "The Stanford CoreNLP Sentiment Analysis tool requires two components.\n\n1. A copy of the FREEWARE Stanford CoreNLP suite installed on your machine. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP, in turn, requires Java 17 or later. The downloaded NLP Suite includes it; if you run the NLP Suite from its source code, install Java 17 or later from https://adoptium.net/temurin/releases/?version=17"
 
 title_options_SA_VADER = ["VADER Sentiment Analysis system requirements"]
 message_SA_VADER = "VADER relies on the NLTK resource vader_lexicon, which the NLP Suite downloads automatically the first time you run VADER (you must be connected to the internet).\n\nIf VADER fails to run, check your internet connection and run it again."
@@ -312,8 +238,6 @@ message_input_csv_file = "You have a csv file in the 'Select INPUT CSV file' wid
 title_options_python_wordclouds_horizontal = ["Python wordclouds"]
 message_python_wordclouds_horizontal = "You have selected to visualize words only horizontally in the wordclouds image. Some of the lower-frequency words may need to be dropped from the wordclouds image since there may not be enough room for their display.\n\nCombining horizontal and vertical displays maximizes the number of words visualized in the wordclouds image."
 
-title_options_wordclouds = ["Web-based wordclouds services"]
-message_wordclouds = "After the selected web-based wordclouds service opens up on your browser, you will need to either copy/paste the text you want to visualize or upload a text file, depending upon the word clouds service. If you wish to visualize the words in all the files in a directory, you would need to merge the files first via the file_merger_main, then use your merged file."
 
 title_options_Gensim_Word2Vec_timing = ["Gensim Word2Vec timing"]
 message_Gensim_Word2Vec_timing = "Beware that Gensim Word2Vec on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, with the tokenizing, lemmatzing, and Eucledian distance options, takes approximately 2 hours on a standard laptop. Eucledian distance is the item taking the longest."
@@ -339,8 +263,6 @@ message_CoreNLP_quote_timing = "Beware that the CoreNLP quote annotator on the 2
 title_options_CoreNLP_normalized_date_timing = ["CoreNLP normalized date timing"]
 message_CoreNLP_normalized_date_timing = "Beware that the CoreNLP normalized date algortithm on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, takes approximately 50 minutes on a standard laptop."
 
-title_options_CoreNLP_sentiment_timing = ["CoreNLP sentiment timing"]
-message_CoreNLP_sentiment_timing = "Beware that the CoreNLP sentiment algortithm on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, takes approximately 7 hours and 30 minutes on a standard laptop."
 
 title_options_CoreNLP_nn_parser_timing = ["CoreNLP neural network parser timing"]
 message_CoreNLP_nn_parser_timing = "Beware that the CoreNLP neural network parser algortithm on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, takes approximately 1 hour and 40 minutes on a standard laptop."
@@ -371,12 +293,50 @@ message_data_manager_merge4 = (
 )
 # after selecting a new file
 message_data_manager_merge5 = "Please, select next the field from the newly selected file to be used as KEY for merging the new file with the previous one(s)."
-# after selecting a field with at least two files selected
-message_data_manager_merge6 = "Please, click next the + sign next to File at the top of the GUI to select another csv file to merge or click OK to accept the merge options and then click RUN."
 # after clicking OK with at least two files selected
 message_data_manager_merge7 = (
     "Please, click next the + sign next to File at the top of the GUI to select another csv file to merge or click RUN."
 )
+
+
+_REMINDER_COLUMNS = ["Routine", "Title", "Message", "Status"]
+
+
+def _read_reminders(remindersFile):
+    """reminders.csv as a list of rows (dicts by column name), read with the csv module.
+
+    pandas was imported only to read this small file, at every GUI opening.
+    As pandas did (on_bad_lines="skip"), a row with more fields than the header is skipped and a short
+    row is padded; padded and empty fields are "". Raises FileNotFoundError, or ValueError when the
+    file has no header.
+    """
+    with open(remindersFile, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f, restkey=None, restval="")
+        if not reader.fieldnames:
+            raise ValueError("No columns to parse from file")
+        rows = []
+        for row in reader:
+            if None in row:  # more fields than the header
+                continue
+            rows.append({k: ("" if v is None else v) for k, v in row.items()})
+    return rows
+
+
+def _write_reminders(remindersFile, rows):
+    fieldnames = list(rows[0].keys()) if rows else _REMINDER_COLUMNS
+    with open(remindersFile, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator=os.linesep)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _find_reminder(rows, routine, title):
+    """The index of the reminder titled title for routine, else for all routines (*), else None."""
+    for wanted in (routine, "*"):
+        for i, row in enumerate(rows):
+            if row.get("Routine") == wanted and row.get("Title") == title:
+                return i
+    return None
 
 
 def create_remindersFile() -> None:
@@ -431,13 +391,25 @@ def getReminders_list(scriptName, silent=False):
     title_options = []
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
-        if "Reset to ON all reminders" not in df.iloc[0, 1] or "Reset to OFF all reminders" not in df.iloc[1, 1]:
-            df.iloc[0] = ["*", "Reset to ON all reminders", "Turn ON all available reminders for all GUIs", "ON"]
-            df.iloc[1] = ["*", "Reset to OFF all reminders", "Turn OFF all available reminders for all GUIs", "OFF"]
+        rows = _read_reminders(remindersFile)
+        if (
+            len(rows) < 2
+            or "Reset to ON all reminders" not in rows[0].get("Title", "")
+            or "Reset to OFF all reminders" not in rows[1].get("Title", "")
+        ):
+            reset_rows = [
+                ["*", "Reset to ON all reminders", "Turn ON all available reminders for all GUIs", "ON"],
+                ["*", "Reset to OFF all reminders", "Turn OFF all available reminders for all GUIs", "OFF"],
+            ]
+            columns = list(rows[0].keys()) if rows else _REMINDER_COLUMNS
+            for i, values in enumerate(reset_rows):
+                row = dict(zip(columns, values + [""] * (len(columns) - len(values)), strict=False))
+                if i < len(rows):
+                    rows[i] = row
+                else:
+                    rows.append(row)
             # save the reminders file since it will be read in the function resetReminder
-            remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
-            df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+            _write_reminders(remindersFile, rows)
     except FileNotFoundError:
         if silent == False:
             mb.showwarning(
@@ -460,12 +432,14 @@ def getReminders_list(scriptName, silent=False):
             )
         return None
     # check among the * routine to make sure that the title is not there
-    title_options = df[df["Routine"] == "*"]["Title"].tolist()
+    title_options = [row["Title"] for row in rows if row.get("Routine") == "*"]
     # now check among the specific routines
-    temp = df[df["Routine"] == routine]["Title"].tolist()
+    temp = [row["Title"] for row in rows if row.get("Routine") == routine]
     if len(temp) > 0:
         for t in temp:
             title_options.append(t)
+    # a title can be listed under the GUI and under *: show it once
+    title_options = list(dict.fromkeys(title_options))
     if len(title_options) == 0:
         title_options = ["Open reminders"]
     return title_options
@@ -481,10 +455,10 @@ def displayReminder(df, row_num, title, message, currentStatus, question, seeMsg
 
     try:
         title_options_SVO_system_requirements = ["SVO system requirements"]
-        message_SVO_system_requirements = "The extraction and visualization of SVOs requires several software components.\n\n1. The extraction of SVOs requires the Stanford CoreNLP set of NLP tools. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP requires to have the Java installed. You can download and install the FREEWARE JAVA at https://www.java.com/en/download/\n\n3. The visualization of the SVO output as GIS maps and network graphs further requires the installation of the FREEWARE software Gephi and Google Earth Pro.\n\n3a. You can download and install the FREEWARE GEPHI at https://gephi.org/users/download/\n\n3b. You can download and install the FREEWARE GOOGLE EARTH PRO at https://www.google.com/earth/versions/#download-pro"
+        message_SVO_system_requirements = "The extraction and visualization of SVOs requires several software components.\n\n1. The extraction of SVOs requires the Stanford CoreNLP set of NLP tools. You can download the FREEWARE Stanford CoreNLP at https://stanfordnlp.github.io/CoreNLP/download.html.\n\n2. CoreNLP requires Java 17 or later. The downloaded NLP Suite includes it; if you run the NLP Suite from its source code, install Java 17 or later from https://adoptium.net/temurin/releases/?version=17\n\n3. The visualization of the SVO output as GIS maps and network graphs further requires the installation of the FREEWARE software Gephi and Google Earth Pro.\n\n3a. You can download and install the FREEWARE GEPHI at https://gephi.org/users/download/\n\n3b. You can download and install the FREEWARE GOOGLE EARTH PRO at https://www.google.com/earth/versions/#download-pro"
         message = title.replace("title_options_", "message_")
-        message = df.at[row_num, "Message"].replace("\\n", os.linesep)
-    except:
+        message = df[row_num]["Message"].replace("\\n", os.linesep)
+    except (IndexError, KeyError, AttributeError):
         pass
     if message == "":  # there is no message to be displayed
         return
@@ -517,8 +491,6 @@ def displayReminder(df, row_num, title, message, currentStatus, question, seeMsg
 # set silent to True if you just want to check the status of the reminder ON or OFF without asking the question
 def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_event=False, silent=False):
     # unattended/silent mode (NLP_SILENT): mute reminder popups so a sweep doesn't pause
-    import os
-
     if not silent and os.environ.get("NLP_SILENT", "").strip().lower() not in ("", "0", "false", "no", "off"):
         return ""
     # some functions that call checkReminder (getDateFromFileName) do not pass a config file but a txt filename
@@ -535,7 +507,7 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
             return None
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+        df = _read_reminders(remindersFile)
     except FileNotFoundError:
         create_remindersFile()
         return checkReminder(scriptName, title_options, message, triggered_by_GUI_event)
@@ -557,20 +529,13 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
     for title in title_options:
         routines = routine.split(";")  # if more routines use the same reminder; NOT used
         for routine in routines:
-            df1 = df.loc[(df["Routine"] == routine) & (df["Title"] == title)]
-            if len(df1) == 0:
-                # if the title does not exist for a given routine try to see if a universal routine (*) is available
-                df1 = df.loc[(df["Routine"] == "*") & (df["Title"] == title)]
-            if len(df1) != 0:
-                row_num = df1.index[0]
-                # message_csv = df1.at[row_num, "Message"]
-                # if message != '' and message != message_csv:
-                #     message = df1.at[row_num, "Message"]
-                # event = df1.at[row_num, "Event"]
-                status = df1.at[row_num, "Status"]
+            # if the title does not exist for a given routine, the universal routine (*) is tried
+            row_num = _find_reminder(df, routine, title)
+            if row_num is not None:
+                status = df[row_num]["Status"]
                 # save any status changes or messages in reminders.csv file different from the Python reminder message in this scrit
                 #   always update the reminder message in reminders.csv file if we changed the message programmatically
-                message_csv = df1.at[row_num, "Message"].replace("\\n", os.linesep)
+                message_csv = df[row_num]["Message"].replace("\\n", os.linesep)
                 if message != "" and message != message_csv:
                     # must save the new message
                     # saveReminder(df, row_num, message, event, status)
@@ -608,9 +573,9 @@ def checkReminder(scriptName, title_options=[], message="", triggered_by_GUI_eve
 def resetAllReminders(title):
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
     try:
-        df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+        df = _read_reminders(remindersFile)
         # get the row number of the routine that we are looking at
-    except:
+    except Exception:
         mb.showwarning(
             title="Reminders file error",
             message='The reminders.csv file saved in the reminders subdirectory is ill formed. Most likely, it contains extra , in one of the three fields (Routine, Title, Message).\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.\n\nIf any of the fields contain , the field content must be enclosed in "".',
@@ -627,8 +592,9 @@ def resetAllReminders(title):
     )
     if not answer:
         return
-    df["Status"] = status
-    df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+    for row in df:
+        row["Status"] = status
+    _write_reminders(remindersFile, df)
     tk.messagebox.showwarning(
         "Warning", "ALL reminders for ALL GUIs have been turned " + status + " in the " + remindersFile
     )
@@ -647,36 +613,23 @@ def resetReminder(scriptName, title):
             return
         remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
         try:
-            df = pd.read_csv(remindersFile, encoding="utf-8", on_bad_lines="skip")
+            df = _read_reminders(remindersFile)
             # get the row number of the routine that we are looking at
-        except:
+        except Exception:
             mb.showwarning(
                 title="Reminders file error",
                 message='The reminders.csv file saved in the reminders subdirectory is ill formed. Most likely, it contains extra , in one of the three fields (Routine, Title, Message).\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.\n\nIf any of the fields contain , the field content must be enclosed in "".',
             )
             return
-        try:
-            df1 = df.loc[(df["Routine"] == routine) & (df["Title"] == title)]
-            if len(df1) != 0:
-                row_num = df1.index[0]
-            else:
-                # check among the * routine to make sure that the title is not there
-                df1 = df.loc[(df["Routine"] == "*") & (df["Title"] == title)]
-                if len(df1) != 0:
-                    row_num = df1.index[0]
-                else:
-                    return
-        except:
-            mb.showwarning(
-                title="Reminders file error",
-                message="The reminders.csv file saved in the reminders subdirectory does not contain the reminder '"
-                + title
-                + "'.\n\nPlease, let the NLP Suite development team know the problem so it can be fixed.",
-            )
+        # the row the popups read: the one for all routines (*), else the routine's own. The dropdown used to
+        # toggle the routine's row while the popups read the * row, so switching a reminder off did nothing
+        row_num = _find_reminder(df, "*", title)
+        if row_num is None:
+            row_num = _find_reminder(df, routine, title)
+        if row_num is None:
             return
-        message = df.at[row_num, "Message"]
-        # event = df.at[row_num, "Event"]
-        status = df.at[row_num, "Status"]
+        message = df[row_num]["Message"]
+        status = df[row_num]["Status"]
         if status == "No" or status == "OFF":  # 'No' the old way of saving reminders
             question = "\n\nNow this reminder is turned OFF. Do you want to turn it ON?"
         else:
@@ -691,10 +644,14 @@ def resetReminder(scriptName, title):
 def saveReminder(df, row_num, message, status):
 
     remindersFile = os.path.join(GUI_IO_util.remindersPath, "reminders.csv")
-    df.at[row_num, "Message"] = message  # change it to yes or no
-    # df.at[row_num, "Event"] = event # change it to yes or no
-    df.at[row_num, "Status"] = status  # change it to yes or no
-    df.to_csv(remindersFile, encoding="utf-8", index=False, header=True)
+    df[row_num]["Message"] = message
+    # every copy of the reminder (under its GUI and under *) gets the status, so that the popups and the
+    # reminders dropdown agree whichever row each of them reads
+    title = df[row_num].get("Title")
+    for row in df:
+        if row.get("Title") == title:
+            row["Status"] = status  # ON/OFF
+    _write_reminders(remindersFile, df)
 
 
 # def insertReminder(routine,title, message, event, status):

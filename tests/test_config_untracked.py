@@ -2,8 +2,8 @@
 
 config/ holds each user's own settings and counters. build-installers.yml copies config/ into the release
 when the checkout has one, so a tracked file there ships to every new install: a committed
-config/launch_count.json ({"count": 12}) would have made every new install skip the welcome screen, which
-shows on the first three launches. First-run defaults belong in lib/config_defaults/.
+config/launch_count.json ({"count": 12}) once nearly made every new install skip the welcome screen of its
+first three launches (removed in 1.6.50). First-run defaults belong in lib/config_defaults/.
 """
 
 import os

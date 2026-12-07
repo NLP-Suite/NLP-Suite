@@ -2,9 +2,9 @@
 import os
 
 import numpy as np
-import pandas as pd
 
 import charts_util
+import csv_words_util
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
@@ -80,6 +80,12 @@ import IO_user_interface_util
 #                                                 field_names[10]: svo[1]
 #                                                 })
 #             added.add((svo[0], svo[3], svo[4], svo[6], svo[5], svo[7], svo[8], svo[1]))
+
+
+def filter_term_set(terms):
+    """The lower-case terms of a WordNet filter list (its Term column), without missing or blank ones. Under
+    pandas 3 a blank Term stayed a float NaN after astype(str), and sorting the set failed (TypeError)."""
+    return {t.strip().lower() for t in terms if isinstance(t, str) and t.strip()}
 
 
 def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesToOpen, openFiles):
@@ -183,7 +189,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_s:
 #         s_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_s_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         s_filtered_set = set(temp_pd)
@@ -192,7 +198,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_v:
 #         v_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_v_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         v_filtered_set = set(temp_pd)
@@ -201,7 +207,7 @@ def visualize_SVOs(fileName, outputDir, chartPackage, dataTransformation, filesT
 #     if not filter_o:
 #         o_filtered_set = set()
 #     else:
-#         # convert all WordNet categories to lower case to make comparison easier
+#         # all WordNet categories in lower case, to make comparison easier
 #         temp_pd = pd.read_csv(filter_o_fileName)['Term']
 #         temp_pd = temp_pd.astype(str).str.lower()
 #         o_filtered_set = set(temp_pd)
@@ -506,7 +512,7 @@ def lemmatize_filter_svo(
         True,
     )
 
-    df = pd.read_csv(svo_file_name, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(svo_file_name, encoding="utf-8", on_bad_lines="skip")
     df = df.replace(np.nan, "", regex=True)  # replace NaNs with empty strings
     num_rows = df.shape[0]
     if lemmatize_s or lemmatize_v or lemmatize_o:
@@ -527,29 +533,26 @@ def lemmatize_filter_svo(
     if not filter_s:
         s_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_s_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        s_filtered_set = set(temp_pd)
-        sorted(s_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        s_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_s_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # s_filtered_set = set(pd.read_csv(filter_s_fileName)['Term'])
     if not filter_v:
         v_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_v_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        v_filtered_set = set(temp_pd)
-        sorted(v_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        v_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_v_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # v_filtered_set = set(pd.read_csv(filter_v_fileName)['Term'])
     if not filter_o:
         o_filtered_set = set()
     else:
-        # convert all WordNet categories to lower case to make comparison easier
-        temp_pd = pd.read_csv(filter_o_fileName)["Term"]
-        temp_pd = temp_pd.astype(str).str.lower()
-        o_filtered_set = set(temp_pd)
-        sorted(o_filtered_set)
+        # all WordNet categories in lower case, to make comparison easier
+        o_filtered_set = filter_term_set(
+            csv_words_util.read_csv(filter_o_fileName, keep_default_na=False, na_values=[""])["Term"]
+        )
         # o_filtered_set = set(pd.read_csv(filter_o_fileName)['Term'])
     # should add any PERSON or ORGANIZATION or LOCATION to the list, if these PERSON or ORGANIZATION or LOCATION values are not in the WordNet social-actor-list
     # multi name S & O (e.g., Mao Zedong) in WordNet are listed with underscores (Mao_Zedong); we must do the same for multi-word names
@@ -961,244 +964,11 @@ def lemmatize_filter_svo(
     return filesToOpen
 
 
-def lemmatize_filter_svo_old(
-    window,
-    svo_file_name,
-    filter_s,
-    filter_v,
-    filter_o,
-    filter_s_fileName,
-    filter_v_fileName,
-    filter_o_fileName,
-    lemmatize_s,
-    lemmatize_v,
-    lemmatize_o,
-    outputSVODir,
-    chartPackage="Excel",
-    dataTransformation="No transformation",
-):
-    """
-    Filters a svo csv file based on the dictionaries given, and replaces the original output csv file
-    :param svo_file_name: the name of the svo csv file
-    :param filter_s_fileName: the subject dict file path
-    :param filter_v_fileName: the verb dict file path
-    :param filter_o_fileName: the object dict file path
-    """
-
-    filesToOpen = []
-    s_filtered_set = {}
-    v_filtered_set = {}
-    o_filtered_set = {}
-
-    from Stanza_functions_util import (
-        lemmatize_stanza_word,
-        stanzaPipeLine,
-    )
-
-    startTime = IO_user_interface_util.timed_alert(
-        window,
-        2000,
-        "Analysis start",
-        "Started running the lemma/filter algorithm for Subject-Verb-Object (SVO) at",
-        True,
-        "",
-        True,
-    )
-
-    df = pd.read_csv(svo_file_name, encoding="utf-8", on_bad_lines="skip")
-    num_rows = df.shape[0]
-
-    unfiltered_svo = df.to_dict("index")
-    # values updated below when lemmatizing or filtering
-    lemmatized_svo = {}
-    filtered_svo = {}
-    # lemmatized_filtered_svo = {}
-
-    if lemmatize_s or lemmatize_v or lemmatize_o:
-        head, tail = os.path.split(outputSVODir)
-        # create an SVO-lemma subdirectory of the main output directory
-        outputSVOLemmaDir = IO_files_util.make_output_subdirectory("", "", head, label="SVO_lemma", silent=True)
-        if outputSVOLemmaDir == "":
-            return
-
-        # create the lemma dict
-        lemmatized_svo = dict(unfiltered_svo)
-        if filter_s or filter_v or filter_o:
-            # create the filtered dict
-            # lemmatized_filtered_svo = dict(unfiltered_svo)
-            filtered_svo = dict(unfiltered_svo)
-            # place the filtered SVO files in a subdir under the main output directory,
-            #   rather than inside the SVO subdir
-            head, tail = os.path.split(outputSVODir)
-            # create an SVO-filtered subdirectory of the main output directory
-            outputSVOFilterDir = IO_files_util.make_output_subdirectory("", "", head, label="SVO_filter", silent=True)
-            if outputSVOFilterDir == "":
-                return
-
-            # Generating filter dicts from filter files
-            if filter_s:
-                s_filtered_set = open(filter_s_fileName, encoding="utf-8-sig", errors="ignore").read().split("\n")
-                s_filtered_set = set(s_filtered_set)
-            if filter_v:
-                v_filtered_set = open(filter_v_fileName, encoding="utf-8-sig", errors="ignore").read().split("\n")
-                v_filtered_set = set(v_filtered_set)
-            if filter_o:
-                o_filtered_set = open(filter_o_fileName, encoding="utf-8-sig", errors="ignore").read().split("\n")
-                o_filtered_set = set(o_filtered_set)
-
-    # update LEMMATIZED dict and FILTERED dict
-    for i in range(num_rows):  # num_rows in the unfiltered SVO
-        deleted = False
-        if not pd.isna(unfiltered_svo[i]["Subject (S)"]):
-            if lemmatize_s:
-                lemmatized_svo[i]["Subject (S)"] = lemmatize_stanza_word(
-                    stanzaPipeLine(unfiltered_svo[i]["Subject (S)"])
-                )
-                # lemmatized_svo.add(i,lemmatize_stanza_word(stanzaPipeLine(unfiltered_svo[i]['Subject (S)'])))
-                if (filter_s and filter_s_fileName != "") and (unfiltered_svo[i]["Subject (S)"] not in s_filtered_set):
-                    del filtered_svo[i]
-                    # del lemmatized_filtered_svo[i]
-                    deleted = True
-                # if lemmatize_s and lemmatized_filtered_svo != {}:
-                # if lemmatize_s and lemmatized_filtered_svo != {}:
-                #     lemmatized_filtered_svo[i]['Subject (S)'] = lemmatize_stanza_word(
-                #         stanzaPipeLine(filtered_svo[i]['Subject (S)']))
-                elif lemmatize_s and filtered_svo != {}:
-                    filtered_svo[i]["Subject (S)"] = lemmatize_stanza_word(
-                        stanzaPipeLine(filtered_svo[i]["Subject (S)"])
-                    )
-
-        if not pd.isna(unfiltered_svo[i]["Verb (V)"]):
-            if lemmatize_v:
-                lemmatized_svo[i]["Verb (V)"] = lemmatize_stanza_word(stanzaPipeLine(unfiltered_svo[i]["Verb (V)"]))
-                if (filter_v and filter_v_fileName != "") and (unfiltered_svo[i]["Verb (V)"] not in v_filtered_set):
-                    if not deleted:
-                        del filtered_svo[i]
-                        # del lemmatized_filtered_svo[i]
-                        deleted = True
-                # if not deleted and lemmatize_v and lemmatized_filtered_svo!={}:
-                #     lemmatized_filtered_svo[i]['Verb (V)'] = lemmatize_stanza_word(stanzaPipeLine(filtered_svo[i]['Verb (V)']))
-                elif not deleted and lemmatize_v and filtered_svo != {}:
-                    filtered_svo[i]["Verb (V)"] = lemmatize_stanza_word(stanzaPipeLine(filtered_svo[i]["Verb (V)"]))
-
-        if not pd.isna(unfiltered_svo[i]["Object (O)"]):
-            if lemmatize_o:
-                lemmatized_svo[i]["Object (O)"] = lemmatize_stanza_word(stanzaPipeLine(unfiltered_svo[i]["Object (O)"]))
-                if (filter_o and filter_o_fileName != "") and (unfiltered_svo[i]["Object (O)"] not in o_filtered_set):
-                    if not deleted:
-                        del filtered_svo[i]
-                        # del lemmatized_filtered_svo[i]
-                # if not deleted and lemmatize_o and lemmatized_filtered_svo!={}:
-                #     lemmatized_filtered_svo[i]['Object (O)'] = lemmatize_stanza_word(stanzaPipeLine(filtered_svo[i]['Object (O)']))
-                elif not deleted and lemmatize_o and filtered_svo != {}:
-                    filtered_svo[i]["Object (O)"] = lemmatize_stanza_word(stanzaPipeLine(filtered_svo[i]["Object (O)"]))
-    # print(filter_s,filter_v,filtered_svo)
-
-    # filtering for WordNet social actors/actions requires lemmatizing
-    nRecords_lemma = 0
-    nRecords_filter = 0
-    if lemmatize_s or lemmatize_v or lemmatize_o:
-        head, tail = os.path.split(svo_file_name)
-        tail = tail.replace("NLP_SVO_", "NLP_SVO_lemma_")
-        svo_lemma_file_name = os.path.join(outputSVODir, tail)
-        filesToOpen.append(svo_lemma_file_name)
-        # save lemmatized file
-        pd.DataFrame.from_dict(lemmatized_svo, orient="index").to_csv(
-            svo_lemma_file_name, encoding="utf-8", index=False
-        )
-        nRecords_lemma, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(svo_lemma_file_name)
-
-        # filtering for WordNet social actors/actions requires lemmatizing
-        if filter_s or filter_v or filter_o:
-            if filter_s and filter_v and filter_o:
-                label = "SVO_"
-            elif filter_s and filter_v:
-                label = "SV_"
-            elif filter_s and filter_o:
-                label = "SO_"
-            elif filter_s:
-                label = "S_"
-            elif filter_v and filter_o:
-                label = "VO_"
-            elif filter_v:
-                label = "V_"
-            elif filter_o:
-                label = "O_"
-
-            # # create a subdirectory of the output SVO directory for filtered SVOs
-            # # filtered SVOs are stored in the WordNet directory
-            # outputWNDir = IO_files_util.make_output_subdirectory('', '', outputDir,
-            #                                                      label='WordNet',
-            #                                                      silent=True)
-            outputDir, tail = os.path.split(svo_lemma_file_name)
-            tail = tail.replace("NLP_SVO_lemma_", "NLP_SVO_filter_" + label)
-            # svo_filtered_file_name = os.path.join(outputWNDir, tail)
-            svo_filter_file_name = os.path.join(outputSVODir, tail)
-            # save filtered file
-            filesToOpen.append(svo_filter_file_name)
-            # pd.DataFrame.from_dict(lemmatized_filtered_svo, orient='index').to_csv(svo_filter_file_name, encoding='utf-8',
-            #                                                               index=False)
-            # save filtered file
-            pd.DataFrame.from_dict(filtered_svo, orient="index").to_csv(
-                svo_filter_file_name, encoding="utf-8", index=False
-            )
-
-            # if filter_s or filter_v or filter_o:
-            # pd.DataFrame.from_dict(filtered_svo, orient='index').to_csv(svo_filter_file_name, encoding='utf-8', index=False)
-
-            nRecords_filter, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(svo_filter_file_name)
-            filtered_records = num_rows - nRecords_filter
-            IO_user_interface_util.timed_alert(
-                window,
-                6000,
-                "Filtered records",
-                "The filter algorithms have filtered out "
-                + str(filtered_records)
-                + " records.\n\nNumber of original SVO records: "
-                + str(num_rows)
-                + "\nNumber of filtered SVO records: "
-                + str(nRecords_filter),
-            )
-        # else:
-        #     svo_filter_file_name=''
-        #     nRecords = 0
-
-    else:
-        svo_lemma_file_name = ""
-        svo_filtered_file_name = ""
-        # nRecords = 0
-
-    IO_user_interface_util.timed_alert(
-        window,
-        2000,
-        "Analysis end",
-        "Finished running the lemma/filter algorithm for Subject-Verb-Object (SVO) at",
-        True,
-        "",
-        True,
-        startTime,
-        True,
-    )
-
-    if nRecords_lemma > 1 or nRecords_filter > 1:
-        openFiles = False  # way too many files to open; but this can be changed at any time
-        if lemmatize_s or lemmatize_v or lemmatize_o:
-            filesToOpen = visualize_SVOs(
-                svo_lemma_file_name, outputSVOLemmaDir, chartPackage, dataTransformation, filesToOpen, openFiles
-            )
-        if filter_s or filter_v or filter_o:
-            filesToOpen = visualize_SVOs(
-                svo_filter_file_name, outputSVOFilterDir, chartPackage, dataTransformation, filesToOpen, openFiles
-            )
-
-    return filesToOpen
-
-
 def normalize_date_svo(inputFilename, outputDir, chartPackage="Excel", dataTransformation="No transformation"):
     filesToOpen = []
 
     # read the file to make sure there are dates to visualize
-    data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     # col='Date expression'
     if data["Date expression"].empty or data["Date expression"].isna().all():
         print("There are no NER normalized dates for the extracted SVOs")

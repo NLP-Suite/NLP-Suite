@@ -2,10 +2,9 @@
 """Startup benchmark: how long the NLP Suite takes to start, compared across builds or environments.
 
 WHY THIS EXISTS
-docs/future-work.md §6 measured where GUI opening time goes (9 Nov 2026, Windows, Python 3.10) by hand.
+A hand measurement of 9 Nov 2026 found where GUI opening time goes (9 Nov 2026, Windows, Python 3.10) by hand.
 This script repeats those measurements on any number of Pythons, so a change of Python, a dependency
-bump or a lazy-import PR can be compared against the build before it with the same commands (§6.10
-step 5).
+bump or a lazy-import PR can be compared against the build before it with the same commands.
 
 It times, in a fresh process each time:
   python     the interpreter alone (`python -c pass`)
@@ -58,7 +57,6 @@ LIBS = [
     "torch",
     "transformers",
     "sentence_transformers",
-    "fastcoref",
     "bertopic",
     "pyLDAvis",
     "wordcloud",

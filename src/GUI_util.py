@@ -71,6 +71,7 @@ if sys.platform == "darwin":
 
 
 import os
+import threading
 import tkinter.messagebox as mb
 
 # ----- Unattended / silent batch mode (set env var NLP_SILENT=1 before a tool sweep) -----------
@@ -116,14 +117,15 @@ if silent_mode:
     _fd.asksaveasfilename = lambda *a, **k: ""
     _fd.askopenfile = lambda *a, **k: None
     _fd.asksaveasfile = lambda *a, **k: None
-import time
 
 import config_util
 import GUI_IO_util
 import IO_files_util
 import IO_internet_util
 import reminders_util
+import run_disabled_reason_util
 import run_script_util
+import window_title_util
 import TIPS_util
 import usage_util
 
@@ -161,6 +163,7 @@ except KeyError:
 def set_window(size, label, config, config_option):
     global GUI_size, GUI_label, config_filename, config_input_output_numeric_options
 
+    label = window_title_util.window_title(label)
     GUI_size, GUI_label, config_filename, config_input_output_numeric_options = size, label, config, config_option
     # window.geometry(GUI_size)
     # window.title(GUI_label)
@@ -175,7 +178,7 @@ def set_window(size, label, config, config_option):
         dir_path = input_main_dir_path.get()
         if dir_path and os.path.isdir(dir_path):
             folder_name = os.path.basename(os.path.normpath(dir_path))
-            window.title(GUI_label + "  —  " + folder_name)
+            window.title(window_title_util.with_corpus(GUI_label, folder_name))
         else:
             window.title(GUI_label)
 
@@ -293,6 +296,19 @@ def _track_run_click(event):
 
 
 run_button.bind("<ButtonRelease-1>", _track_run_click, add="+")
+
+
+def _explain_disabled_run(event):
+    # A disabled Tk button ignores clicks: say why RUN is disabled instead of doing nothing (future-work 6.2 #8)
+    inside = 0 <= event.x < event.widget.winfo_width() and 0 <= event.y < event.widget.winfo_height()
+    if inside and str(run_button.cget("state")) == "disabled":
+        mb.showinfo(
+            title="Why RUN is disabled",
+            message=run_disabled_reason_util.reason(last_missing_IO, last_input_problem),
+        )
+
+
+run_button.bind("<ButtonRelease-1>", _explain_disabled_run, add="+")
 
 # license agreement GUI
 agreement_checkbox_var = tk.IntVar()
@@ -414,37 +430,11 @@ def get_local_release_version():
 
 # also called from exit_window in NLP_setup_update_util
 def get_GitHub_release_version(silent=True):
-    # requests is imported here, not at the top: importing it costs about 1.3 s, paid by every window at open
-    # (docs/future-work.md 6.3)
-    import requests
-
-    # A non-essential check that runs every time a window opens or closes: offline it must stay quiet.
-    # It used to ask "Internet is not available... bypass the check?" each time, so an offline student
-    # clicked through up to four popups per window. The 0.0.0 shown top-left already says "couldn't check".
-    if not IO_internet_util.internet_on():
-        print("NLP Suite version check: no internet connection; the latest release on GitHub was not checked.")
-        return "0.0.0"
-    release_url = "https://raw.githubusercontent.com/NLP-Suite/NLP-Suite/current-stable/lib/release_version.txt"
-    # This is a non-essential "is there a newer release?" check that runs on every launch. A single
-    # transient blip (DNS hiccup, momentary SSL, slow IPv6->IPv4 fallback) must NOT nag the user with
-    # a modal -- retry a few times with a short timeout, then fail QUIETLY to the console. The 0.0.0
-    # shown top-left already signals "couldn't check"; the user can always run the current release.
-    last_err = None
-    for attempt in range(3):
-        try:
-            resp = requests.get(release_url, timeout=6)
-            if resp.status_code == 200 and resp.text.strip():
-                GitHub_newest_release = resp.text
-                GitHub_release_version_var.set(GitHub_newest_release)
-                return GitHub_newest_release
-            last_err = "HTTP " + str(resp.status_code)
-        except Exception as e:
-            last_err = type(e).__name__ + ": " + str(e)
-    print(
-        "NLP Suite version check: could not reach GitHub to check the latest release after 3 tries "
-        "(continuing with the current release). Detail: " + str(last_err)
-    )
-    return "0.0.0"
+    """The newest release on GitHub, or '0.0.0'. Asks GitHub at most once per session (IO_internet_util)."""
+    GitHub_newest_release = IO_internet_util.fetch_GitHub_release_version()
+    if GitHub_newest_release != "0.0.0":
+        GitHub_release_version_var.set(GitHub_newest_release)
+    return GitHub_newest_release
 
 
 def parse_release_version(version_string):
@@ -526,12 +516,9 @@ def display_release():
     else:
         y_multiplier_integer = -0.9
 
-    ## get the release version available on GitHub
-    # get_GitHub_release_version() has a double \n\n which then overwrites the first line of the GUIs: ?HELP and Setup
-    GitHub_newest_release = get_GitHub_release_version().replace("\n", "")
-
-    release_display = "Release " + str(release_version_var.get().replace("\n", "")) + "/" + str(GitHub_newest_release)
-    release_lb = tk.Label(window, text=release_display, foreground="red")  # height=1,
+    local_shown = str(release_version_var.get().replace("\n", ""))
+    # the release on GitHub is checked on a thread (below): until it answers, "..." stands in for it
+    release_lb = tk.Label(window, text="Release " + local_shown + "/...", foreground="red")  # height=1,
     if GUI_IO_util.grid_layout_enabled:
         # Keep the release label OUT of the grid flow -- like the .place'd logo -- so it floats under the
         # logo at the top-left. display_release() runs at the END (GUI_bottom, after finalize_grid_layout),
@@ -552,15 +539,38 @@ def display_release():
             False,
             90,
             GUI_IO_util.help_button_x_coordinate,
-            "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannnot be retrieved and is displayed as 0.0.0.",
+            "The two sets of numbers, separated by /, refer to the NLP Suite release on your machine (left) and the release available on GitHub (right)\nWithout internet the newest release available on GitHub cannot be retrieved and is displayed as 0.0.0.",
         )
-    # check and display a possible warning message
-    if GitHub_newest_release != "0.0.0":
-        check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
-    else:
-        # no popup: the 0.0.0 top-left already says it, and its hover text explains it
-        print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
-    return local_release_version, GitHub_newest_release
+    # Ask GitHub on a thread, so the window can be used at once (on a blocked network the check took up to
+    # about 30 s). The thread touches no Tk; the main thread picks up its answer.
+    answer = {}
+
+    def ask_GitHub():
+        answer["release"] = IO_internet_util.fetch_GitHub_release_version()
+
+    asking = threading.Thread(target=ask_GitHub, daemon=True)
+    asking.start()
+
+    def show_answer():
+        if asking.is_alive():
+            window.after(200, show_answer)
+            return
+        GitHub_newest_release = answer.get("release", "0.0.0")
+        try:
+            release_lb.config(text="Release " + local_shown + "/" + GitHub_newest_release)
+        except tk.TclError:  # the window was closed before GitHub answered
+            return
+        # check and display a possible warning message
+        if GitHub_newest_release != "0.0.0":
+            GitHub_release_version_var.set(GitHub_newest_release)
+            check_GitHub_release(local_release_version, GitHub_newest_release=GitHub_newest_release)
+        else:
+            # no popup: the 0.0.0 top-left already says it, and its hover text explains it
+            print("The newest NLP Suite release on GitHub could not be checked (no internet); it is shown as 0.0.0.")
+
+    window.after(50, show_answer)
+    # the release on GitHub, if this session already knows it (it is shown when the thread answers)
+    return local_release_version, os.environ.get(IO_internet_util.GITHUB_RELEASE_ENV, "0.0.0")
 
 
 def selectFile_set_options(
@@ -605,7 +615,7 @@ def selectDirectory_set_options(window, input_main_dir_path, output_dir_path, ti
             # if there is no filename it would give an error
             try:
                 inputFilename.set("")  # inputFilename
-            except:
+            except Exception:
                 pass
             input_main_dir_path.set(directoryName)
         else:
@@ -634,11 +644,18 @@ def display_IO_setup(window, IO_setup_display_brief, config_filename, config_inp
         return missing_IO
 
     if IO_setup_display_brief:
-        if (
-            "license" in config_filename
-            or "package_language" in config_filename
-            or "external_software" in config_filename
-        ):
+        choice = config_util.config_file_choice(config_filename)
+        if choice == "setup":
+            # Cancel, as the dialog says: open the I/O setup on the current config to choose a new input/output,
+            # then go on below with it. (Not through the open_setup_IO_GUI branch: its changed_setup_IO_config
+            # comes back here with the menu still on "csv config file" and would reopen this dialog.)
+            config_filename = config_filename_selected_config.get()
+            if os.path.split(config_filename)[0] == "":
+                config_filename = GUI_IO_util.configPath + os.sep + config_filename
+            if open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
+                return missing_IO, config_filename_selected_config.get()
+            config_filename = config_filename_selected_config.get()
+        if choice == "restricted":
             return missing_IO
         date_hover_over_label, IO_setup_display_string, config_input_output_alphabetic_options, missing_IO = (
             set_IO_brief_values(config_filename, y_multiplier_integer)
@@ -707,6 +724,8 @@ def check_fileName(scriptName, file_type, config_input_output_numeric_options):
 # supplies with a GUI button (rather than in the config csv) can clear its own "missing" line and let the
 # RUN button come back to life -- see revalidate_run_button_secondary_dir.
 last_missing_IO = ""
+# activateRunButton's message about the input file or directory, when it disabled RUN for it ("" otherwise)
+last_input_problem = ""
 
 
 # Called when the user selects a secondary INPUT directory with the GUI button.
@@ -730,8 +749,9 @@ def revalidate_run_button_secondary_dir():
 # config_filename can be either the Default value or the GUI_specific value depending on setup_IO_menu_var.get()
 def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missing_IO, silent=False):
     # global run_button_state, answer
-    global last_missing_IO
+    global last_missing_IO, last_input_problem
     last_missing_IO = missing_IO
+    last_input_problem = ""
     run_button_state = "normal"
     err_msg = ""
 
@@ -743,7 +763,9 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
     run_button_state, _open_ignored = config_util.check_missing_IO(
         window, config_filename, scriptName, IO_setup_display_brief, missing_IO, silent=True
     )
-    if missing_IO != "" and not silent:
+    # Tool windows do not warn about missing I/O when they open: a click on the disabled RUN says why it is
+    # disabled (_explain_disabled_run). The menu keeps its warnings.
+    if missing_IO != "" and not silent and scriptName == "NLP_menu_main.py":
 
         def _deferred_missing_IO(cf=config_filename, mio=missing_IO):
             _state, open_setup_IO_GUI = config_util.check_missing_IO(
@@ -786,8 +808,10 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
                 RUN_msg = "\n\nThe RUN button is disabled until the expected I/O options are entered."
             # Deferred (window.after) for the same reason as the missing-I/O warning above: no modal
             # during build, or macOS can't finish laying out the window behind it.
-            window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
+            if scriptName == "NLP_menu_main.py":
+                window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
             run_button_state = "disabled"
+            last_input_problem = err_msg or "the INPUT is not the kind this tool expects (a file or a directory)"
 
     # in menu__main the RUN button should be normal to allow users to see specific GUIs but warning should be given
     if scriptName == "NLP_menu_main.py":
@@ -835,7 +859,7 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
     if config_input_output_alphabetic_options[0][1] != "":  # check that there is a file path
         try:
             config_input_output_alphabetic_options[0][5]
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The config file\n"
@@ -874,7 +898,7 @@ def set_IO_brief_values(config_filename, y_multiplier_integer):
     if config_input_output_alphabetic_options[1][1] != "":  # check that there is a dir path
         try:
             config_input_output_alphabetic_options[1][5]
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The config file "
@@ -1077,7 +1101,6 @@ def openConfigFile(config_filename):
         IO_files_util.openFile(window, GUI_IO_util.configPath + os.sep + config_filename)
     else:
         IO_files_util.openFile(window, config_filename)
-    time.sleep(10)  # wait 10 seconds to give enough time to save any changes to the csv config file
 
 
 # this is the Setup INPUT/OUTPUT configuration
@@ -1126,7 +1149,7 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         90,
         GUI_IO_util.labels_x_coordinate,
         "Use the dropdown menu to select the INPUT/OUTPUT configuration you want to use to run the algorithms behind this GUI.\nThe default configuration is the one that applies to ALL GUIs in the NLP Suite. Select the option 'Select any I/O csv config file' to select any of the available config files stored in the config subdirectory.\n"
-        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup NPUT/OUTPUT configuration.'",
+        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup INPUT/OUTPUT configuration.'",
     )
 
     # @@@
@@ -1595,14 +1618,21 @@ def IO_config_setup_full(window, y_multiplier_integer):
         )
 
 
-def write_NLP_setup_IO_config():
-    file_name = GUI_IO_util.configPath + os.sep + "NLP_setup_IO_config.csv"
-    import csv
+def config_after_setup(config_dir, current, window_s=30):
+    """The config file to select after NLP_setup_IO_main closes: the newest csv in config_dir if it was written in
+    the last window_s seconds (the setup just saved it), otherwise current, also when config_dir holds no csv file
+    (#1838: max() of the empty list raised ValueError)."""
+    import datetime
+    import glob
 
-    writeCSV = IO_files_util.openCSVFile(file_name, "w")
-    writer = csv.writer(writeCSV)
-    writer.writerow([config_filename, config_input_output_numeric_options])
-    writeCSV.close()
+    files = glob.glob(os.path.join(config_dir, "*.csv"))
+    if not files:
+        return current
+    latest = max(files, key=os.path.getmtime)
+    written = datetime.datetime.fromtimestamp(os.path.getmtime(latest))
+    if datetime.datetime.now() - datetime.timedelta(seconds=window_s) > written:
+        return current
+    return latest
 
 
 def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
@@ -1626,34 +1656,16 @@ def open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename)
             config_filename,
         )
 
-        # https://stackoverflow.com/questions/39327032/how-to-get-the-latest-file-in-a-folder
-        import glob
-
-        list_of_files = glob.glob(
-            GUI_IO_util.configPath + os.sep + "*.csv"
-        )  # * means all if need specific format then *.csv
-        latest_file = max(list_of_files, key=os.path.getmtime)
-        # config_filename_selected_config.set(latest_file)
-        # config_filename = config_filename_selected_config.get()
-
-        # need to compare the datetime and it should be less than a minute
-        import datetime
-
-        now = datetime.datetime.now()
-        latest_file_time = datetime.datetime.fromtimestamp(os.path.getmtime(latest_file))
-        # get the new config csv file if it was just created in NLP_setup_IO_main
-        if now - datetime.timedelta(seconds=30) > latest_file_time:
-            # do not change the current config_filename
-            config_filename_selected_config.set(config_filename)
-        else:
-            config_filename_selected_config.set(latest_file)
-            config_filename = config_filename_selected_config.get()
+        # the setup may have saved a new config file: select it (#1838: also when the folder has none)
+        config_filename_selected_config.set(config_after_setup(GUI_IO_util.configPath, config_filename))
+        config_filename = config_filename_selected_config.get()
 
     return error_found
 
 
 # called when clicking on the IO configuration button
 def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, open_setup_IO_GUI):
+    global last_missing_IO  # set when a restricted config file disables RUN
     global config_input_output_numeric_options, config_input_output_alphabetic_options
     # @@@
     config_filename = ""
@@ -1685,11 +1697,18 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             None,
             GUI_IO_util.configPath,
         )
-        if (
-            "license" in config_filename
-            or "package_language" in config_filename
-            or "external_software" in config_filename
-        ):
+        choice = config_util.config_file_choice(config_filename)
+        if choice == "setup":
+            # Cancel, as the dialog says: open the I/O setup on the current config to choose a new input/output,
+            # then go on below with it. (Not through the open_setup_IO_GUI branch: its changed_setup_IO_config
+            # comes back here with the menu still on "csv config file" and would reopen this dialog.)
+            config_filename = config_filename_selected_config.get()
+            if os.path.split(config_filename)[0] == "":
+                config_filename = GUI_IO_util.configPath + os.sep + config_filename
+            if open_NLP_setup_IO_main(config_input_output_numeric_options, config_filename):
+                return missing_IO, config_filename_selected_config.get()
+            config_filename = config_filename_selected_config.get()
+        if choice == "restricted":
             mb.showwarning(
                 title="Warning",
                 message="The selected I/O configuration file\n\n"
@@ -1697,11 +1716,10 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
                 + '\n\nis not an expected I/O file.\n\nIt is one of three restricted files:\n   license_config.csv\n   NLP_default_package_language_config.csv\n   NLP_setup_external_software_config.csv.\n\nThe RUN button will be disabled.\n\nPlease, selected an expected I/O config file and try again.\n\nAlternatively, click on the "Select INPUT/OUTPUT configuration" button to setup a new I/O csv config file.',
             )
             missing_IO = "Wrong I/O csv config file\n"
+            last_missing_IO = missing_IO
             run_button_state = "disabled"
             run_button.configure(state=run_button_state)
             return missing_IO, config_filename
-    # if config_filename == '':
-    #     open_setup_IO_GUI = True
     config_filename_selected_config.set(config_filename)
     # @@@
     # 2 arguments are passed to python NLP_setup_IO_main.py:
@@ -1732,7 +1750,7 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             missing_IO = display_IO_setup(
                 window, IO_setup_display_brief, config_filename, config_input_output_alphabetic_options
             )
-        except:
+        except Exception:
             pass
         if missing_IO != "":
             open_setup_IO_GUI = True
@@ -1770,11 +1788,8 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
 
 
 def display_about_release_team_cite_buttons(scriptName):
-    if "NLP_welcome_main" in scriptName or "NLP_menu_main" in scriptName:
-        if "NLP_welcome_main" in scriptName:
-            y_multiplier_integer = 1.7
-        else:
-            y_multiplier_integer = 0
+    if "NLP_menu_main" in scriptName:
+        y_multiplier_integer = 0
         about_button = tk.Button(
             window, text="About", width=15, height=1, foreground="red", command=lambda: GUI_IO_util.about()
         )
@@ -2151,25 +2166,12 @@ def watch_video(videos_lookup, scriptName):
     if videos_dropdown_field.get() != "Watch videos":
         if not IO_internet_util.check_internet_availability_warning(scriptName):
             return
-        import requests
+        # open the browser directly: fetching the whole page first, only to test that it exists, had no
+        # timeout and hung the window on a stalled connection; the browser
+        # reports a missing page or a dead connection itself
+        import webbrowser
 
-        url = videos_lookup[videos_dropdown_field.get()]
-        request = requests.get(url, allow_redirects=False)
-        # status_code 200 means that the YouTube video website was found
-        # if request.status_code != 200: # or request.status_code == 301 or request.status_code == 302:
-        if not request.ok:
-            mb.showinfo(
-                title="video error",
-                message="There was an error in opening the video '"
-                + videos_dropdown_field.get()
-                + "' on YouTube for the GUI '"
-                + scriptName
-                + "'.\n\nThis is an error in the NLP Suite, so, please, report the issue on GitHub with GUI and video names so that the NLP Suite developers can fix the error.",
-            )
-        else:
-            import webbrowser
-
-            webbrowser.open(url)
+        webbrowser.open(videos_lookup[videos_dropdown_field.get()])
 
 
 # called via setup_IO_menu_var.trace
@@ -2360,7 +2362,7 @@ def GUI_bottom(
             "Normalize by document size",
             "Ln",
             "Log",
-            "Square rooot",
+            "Square root",
             "Z score",
         ]
         data_transformation_options_widget.set("No transformation")
@@ -2485,7 +2487,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.watch_videos_x_coordinate,
-        "Use the dropdown menu to select the video to watch.\nWhen videos are available the 'Watch videos' widget is red, otherwise black.",
+        "Use the dropdown menu to select the video to watch.",
     )
     # the video names are set in each GUI with these commands
     #   videos_lookup = {'Setup NLP package & language options': 'https://www.youtube.com/watch?v=-F8C22F_T_E_###'}
@@ -2518,7 +2520,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.open_TIPS_x_coordinate,
-        "Use the dropdown menu to select the TIPS file to display.\nJust like for the reminders, only the TIPS files available for the current GUI are displayed.\nWhen TIPS are available the 'Open TIPS files' widget is red, otherwise black.",
+        "Use the dropdown menu to select the TIPS file to display.\nJust like for the reminders, only the TIPS files available for the current GUI are displayed.",
     )
     # tips_menu_lb.place(x=GUI_IO_util.open_TIPS_x_coordinate,y=GUI_IO_util.basic_y_coordinate+GUI_IO_util.y_step*y_multiplier_integer)
 
@@ -2568,7 +2570,7 @@ def GUI_bottom(
         False,
         90,
         GUI_IO_util.open_TIPS_x_coordinate,
-        "Use the dropdown menu to select the reminder to display and turn ON/OFF.\nJust like for the TIPS, only the reminders available for the current GUI are displayed.\nWhen reminders are available the 'Open reminders' widget is red, otherwise black.",
+        "Use the dropdown menu to select the reminder to display and turn ON/OFF.\nJust like for the TIPS, only the reminders available for the current GUI are displayed.",
     )
 
     def trace_reminders_dropdown(*args):

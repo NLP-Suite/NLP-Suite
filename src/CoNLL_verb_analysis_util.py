@@ -164,7 +164,7 @@ def verb_voice_data_preparation(data):
         verb_deprel = ["aux:pass", "aux"]
         data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
         return data_2
-    except:
+    except Exception:
         print("ERROR: INPUT MUST BE THE CoNLL TABLE CONTAINING THE SENTENCE ID. Program will exit.")
         mb.showinfo(
             "ERROR",
@@ -250,33 +250,54 @@ def verb_modality_data_preparation(data):
     median_value_row = []
     low_value_row = []
     verb_postags = ["MD"]  # verb modals
-    high_value_keywords = ["must", "ought to", "need", "have to", "be to"]
-    median_value_keywords = ["will", "would", "shall", "should"]
+    # Forms are matched lowercased, with a curly apostrophe read as a straight one (#1830): sentence-initial
+    # "Must" and the contractions 'll and 'd were missed. "ought" is one token (its "to" is the next one).
+    # The semi-modals "have to" and "be to" are not tagged MD: have_be_to() matches them (high value).
+    high_value_keywords = ["must", "ought", "need"]
+    median_value_keywords = ["will", "would", "shall", "should", "'ll", "'d"]
     low_value_keywords = ["may", "might", "can", "could"]
-    obligation_keywords = ["must", "need", "form", "should", "ought", "shall"]
-    will_would_keywords = ["will", "would", "ll", "'d"]
+    obligation_keywords = ["must", "need", "should", "ought", "shall"]
+    will_would_keywords = ["will", "would", "'ll", "'d"]
     can_may_keywords = ["can", "could", "may", "might"]
 
+    def form_of(tok):
+        return str(tok[1]).lower().replace("\u2019", "'")
+
+    def have_be_to(index):
+        # have/be + to + a verb, in the same sentence: "have to go", "is to leave"
+        if index + 2 >= len(data):
+            return False
+        tok, to, verb = data[index], data[index + 1], data[index + 2]
+        same_sentence = tok[sentenceID_position] == to[sentenceID_position] == verb[sentenceID_position]
+        return (
+            same_sentence
+            and str(tok[2]).lower() in ("have", "be")
+            and form_of(to) == "to"
+            and str(verb[3]).startswith("VB")
+        )
+
     # i includes all the CoNLL table data, much useless for modality but easier to export; so be it, for now
-    for i in data:
+    for index, i in enumerate(data):
+        form = form_of(i)
+        is_modal = i[3] in verb_postags
         # modal verbs MD
-        if i[3] in verb_postags:
+        if is_modal:
             modals_row.append(i + ["Modals"])
 
         # Halliday's modality value
-        if i[1] in high_value_keywords and i[3] in verb_postags:
+        if (form in high_value_keywords and is_modal) or have_be_to(index):
             high_value_row.append(i + ["High-value modals"])
-        if i[1] in median_value_keywords and i[3] in verb_postags:
+        if form in median_value_keywords and is_modal:
             median_value_row.append(i + ["Median-value modals"])
-        if i[1] in low_value_keywords and i[3] in verb_postags:
+        if form in low_value_keywords and is_modal:
             low_value_row.append(i + ["Low-value modals"])
 
         # modality type
-        if i[1] in obligation_keywords and i[3] in verb_postags:
+        if form in obligation_keywords and is_modal:
             obl_row.append(i + ["Obligation"])
-        elif i[1] in will_would_keywords and i[3] in verb_postags:
+        elif form in will_would_keywords and is_modal:
             will_row.append(i + ["Will/Would"])
-        elif i[1] in can_may_keywords and i[3] in verb_postags:
+        elif form in can_may_keywords and is_modal:
             can_row.append(i + ["Can/May"])
 
     verb_modals_list = modals_row

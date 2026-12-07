@@ -689,3 +689,44 @@ def shifted_calls():
 
 def test_no_extension_in_a_folder_argument():
     assert shifted_calls() == []
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Output files that could not be opened are reported, once, with the reason (they were printed to the console)
+
+from unittest.mock import patch  # noqa: E402
+
+
+def test_open_each_reports_what_it_could_not_open(tmp_path):
+    ok = tmp_path / "ok.csv"
+    ok.write_text("a\n", encoding="utf-8")
+    bad = tmp_path / "bad.html"
+    bad.write_text("<p>", encoding="utf-8")
+    long_dir = tmp_path / ("d" * 120) / ("e" * 120)
+    long_dir.mkdir(parents=True)
+    (long_dir / "f.csv").write_text("a\n", encoding="utf-8")
+    long_name = str(long_dir / "f.csv")
+    opened = []
+
+    def fake_open(window, f):
+        if f.endswith("bad.html"):
+            raise RuntimeError("no handler")
+        opened.append(f)
+
+    with patch.object(IO_files_util, "openFile", side_effect=fake_open):
+        failed = IO_files_util._open_each(None, [str(ok), str(bad), str(tmp_path / "gone.csv"), long_name, ""])
+    assert opened == [str(ok)]
+    reasons = dict(failed)
+    assert set(reasons) == {str(bad), str(tmp_path / "gone.csv"), long_name}
+    assert "no handler" in reasons[str(bad)]
+    assert "not found" in reasons[str(tmp_path / "gone.csv")]
+    assert "256" in reasons[long_name]
+
+
+def test_report_unopened_is_one_warning_listing_every_file():
+    with patch.object(IO_files_util.mb, "showwarning") as warn:
+        IO_files_util._report_unopened([("/o/a.csv", "not found"), ("/o/b.html", "no handler")])
+        IO_files_util._report_unopened([])
+    assert warn.call_count == 1
+    msg = warn.call_args.kwargs["message"]
+    assert "a.csv" in msg and "b.html" in msg and "no handler" in msg

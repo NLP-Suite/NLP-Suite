@@ -149,35 +149,25 @@ def test_longer_sentence_same_shape_keeps_frazier_mean_close(scorer):
 
 # ---- formerly tests/test_spacytextblob_factory.py -----------------------------------------------------------
 
+import sys  # noqa: E402
 from unittest.mock import MagicMock, patch  # noqa: E402
 
 import statistics_txt_util  # noqa: E402
 
 
-def test_the_pipeline_imports_spacytextblob_before_add_pipe_and_loads_once():
-    events = []
-    nlp = MagicMock()
-    nlp.add_pipe.side_effect = lambda name: events.append(("add_pipe", name))
-    factory_module = MagicMock()
+def test_subjectivity_is_textblobs_score_of_the_sentence():
+    # spacytextblob scored TextBlob(doc.text); the sentence goes to TextBlob directly, without spaCy (#1506)
+    seen = []
 
-    real_import = __import__
+    class FakeBlob:
+        def __init__(self, text):
+            seen.append(text)
+            self.sentiment = MagicMock(subjectivity=0.75)
 
-    def tracking_import(name, *args, **kwargs):
-        if name == "spacytextblob.spacytextblob":
-            events.append(("import", name))
-            return factory_module
-        return real_import(name, *args, **kwargs)
-
-    with (
-        patch.object(statistics_txt_util, "_spacy_textblob_nlp", None),
-        patch.object(statistics_txt_util.spacy, "load", return_value=nlp) as load,
-        patch("builtins.__import__", side_effect=tracking_import),
-    ):
-        first = statistics_txt_util.spacy_textblob_pipeline()
-        second = statistics_txt_util.spacy_textblob_pipeline()
-    assert first is nlp and second is nlp
-    assert load.call_count == 1
-    assert events == [("import", "spacytextblob.spacytextblob"), ("add_pipe", "spacytextblob")]
+    with patch.dict(sys.modules, {"textblob": MagicMock(TextBlob=FakeBlob)}):
+        assert statistics_txt_util.textblob_subjectivity("I love this awful town.") == 0.75
+    assert seen == ["I love this awful town."]
+    assert not hasattr(statistics_txt_util, "spacy_textblob_pipeline")
 
 
 def test_spacy_util_imports_the_factory_before_add_pipe():

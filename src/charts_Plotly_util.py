@@ -25,6 +25,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+import csv_words_util
 import IO_csv_util
 
 ## NOTE:
@@ -63,10 +64,12 @@ def create_Plotly_chart(
     try:
         # low_memory=False: single-pass dtype inference avoids the "Columns (N) have mixed types"
         # DtypeWarning on large CSVs (e.g. a big CoNLL table auto-routed here from Excel).
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
     except pd.errors.ParserError:
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter", low_memory=False)
-    except:
+        data = csv_words_util.read_csv(
+            inputFilename, encoding="utf-8", on_bad_lines="skip", sep="delimiter", low_memory=False
+        )
+    except Exception:
         print("Error: failed to read the csv file : " + inputFilename)
         return
     # print on X-axis the filename w/o path
@@ -87,7 +90,7 @@ def create_Plotly_chart(
 
         try:
             data["Document"] = data["Document"].apply(do)
-        except:
+        except Exception:
             pass
         if not csv_field_Y_axis_list:
             x_cols = headers[cols_to_plot[j][0]]
@@ -118,26 +121,25 @@ def create_Plotly_chart(
                                 </html>
                                 """
 
-            def process_multiple(x_cols, y_cols, lst, df2, ops, types, data):
+            def process_multiple(x_cols, lst, make_fig, types):
+                # one chart per name in lst, all on one html page; make_fig(chart_name) builds each chart
+                # (it was an eval of a code string, and the pie charts' counts were evaluated only for the first
+                # name, so every pie showed the first category's counts)
                 chart_htmls = []
                 for chart_name in lst:
-                    print(df2)
-                    try:
-                        df2 = eval(df2)
-                    except:
-                        pass
-                    fig = eval(ops)
-                    chart_html = fig.to_html(full_html=False, include_Plotlyjs="cdn")
+                    fig = make_fig(chart_name)
+                    chart_html = fig.to_html(full_html=False, include_plotlyjs="cdn")
                     chart_htmls.append(f'<div class="chart">{chart_html}</div>')
                 final_html = html_template.format(charts="".join(chart_htmls))
                 with open(outputDir + os.sep + types + "chart of the " + x_cols + ".html", "w") as file:
                     file.write(final_html)
 
+            def pie_of(chart_name):
+                counts = data[data[x_cols] == chart_name][y_cols[0]].value_counts()
+                return px.pie(counts, values=counts.values, names=counts.index, title=chart_name)
+
             if i.lower() == "bar":
-                print(data)
-                process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.bar(data, x=x_cols, color=chart_name)", "bar", data
-                )
+                process_multiple(x_cols, y_cols, lambda chart_name: px.bar(data, x=x_cols, color=chart_name), "bar")
                 file_list.append(outputDir + os.sep + "bar" + "chart of the " + x_cols + ".html")
                 # fig = px.bar(data, x=x_cols, y=y_cols,title = 'Frequency Distribution of '+x_cols)
                 # file_list.append(
@@ -151,14 +153,11 @@ def create_Plotly_chart(
                         save_chart(fig, outputDir, "Pie chart of " + y_cols[0] + "no x grouping", static_flag, x_cols)
                     )
                 else:
-                    df2 = "data[data[x_cols] == chart_name][y_cols[0]].value_counts()"
-                    ops = "px.pie(df2, values=df2.values, names=df2.index, title=chart_name)"
-                    lst = eval("list(data[x_cols].value_counts().keys())")
-                    process_multiple(x_cols, y_cols, lst, df2, ops, "Pie", data)
+                    process_multiple(x_cols, list(data[x_cols].value_counts().keys()), pie_of, "Pie")
                     file_list.append(outputDir + os.sep + "pie" + "chart of the " + x_cols + ".html")
             elif i.lower() == "scatter":
                 process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.scatter(data, x=x_cols, color=chart_name)", "scatter", data
+                    x_cols, y_cols, lambda chart_name: px.scatter(data, x=x_cols, color=chart_name), "scatter"
                 )
                 file_list.append(outputDir + os.sep + "scatter" + "chart of the " + x_cols + ".html")
                 # fig = px.scatter(data, x=x_cols, y=y_cols, title='Frequency Distribution of ' + x_cols)
@@ -166,13 +165,11 @@ def create_Plotly_chart(
                 #    save_chart(fig, outputDir, 'Frequency Distribution of ' + x_cols, static_flag, x_cols))
             elif i.lower() == "radar":
                 process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.line_polar(data, r=x_cols, theta=chart_name)", "Radar", data
+                    x_cols, y_cols, lambda chart_name: px.line_polar(data, r=x_cols, theta=chart_name), "Radar"
                 )
                 file_list.append(outputDir + os.sep + "radar" + "chart of the " + x_cols + ".html")
             elif i.lower() == "line":
-                process_multiple(
-                    x_cols, y_cols, y_cols, "None", "px.line(data, x=x_cols, color=chart_name)", "line", data
-                )
+                process_multiple(x_cols, y_cols, lambda chart_name: px.line(data, x=x_cols, color=chart_name), "line")
                 file_list.append(outputDir + os.sep + "line" + "chart of the " + x_cols + ".html")
                 # fig = px.line(data, x=x_cols, y=y_cols, title='Frequency Distribution of ' + x_cols)
                 # file_list.append(
@@ -223,11 +220,6 @@ def create_Plotly_chart(
     return file_list
 
 
-# need to discuss further
-def get_chart_title(xVar="", yVar="", base_title="", chart_type=""):
-    return base_title + " of " + xVar + " and " + yVar
-
-
 # get frequencies of categorical variables
 def get_frequencies(data, variable):
     # this line give a column of the counts for the categorical vairable
@@ -271,7 +263,7 @@ def save_chart(fig, outputDir, chart_title, static_flag, x_label="", y_label="")
 # Users are expected to provide the x label and their hights.
 # If not call the get_frequencies function to get the frequencies of the categorical variables in x_label column
 def plot_bar_chart_px(x_label, fileName, chart_title, height=""):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if height == "":
         height = x_label + "_count"
         data = get_frequencies(data, x_label)
@@ -290,7 +282,7 @@ def plot_bar_chart_px(x_label, fileName, chart_title, height=""):
 # the output file would be a html file with hover over effect names by the chart title
 # duplicates allowed, would add up the counts
 def plot_pie_chart_px(x_label, fileName, chart_title, height=""):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if height == "":
         height = x_label + "_count"
         data = get_frequencies(data, x_label)
@@ -305,7 +297,7 @@ def plot_pie_chart_px(x_label, fileName, chart_title, height=""):
 # y_label indicates the column name of y axis from the data    COULD BE A DISCRETE VARIABLE
 # the output file would be a html file with hover over effect names by the chart title
 def plot_scatter_chart_px(x_label, y_label, fileName, chart_title):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     fig = px.scatter(data, x=x_label, y=y_label)
     fig.update_layout(title=chart_title, title_x=0.5)
     return fig
@@ -318,7 +310,7 @@ def plot_scatter_chart_px(x_label, y_label, fileName, chart_title):
 # the output file would be a html file with hover over effect names by the chart title
 # null value will cause an unclosed shape. This function default removes all rows contaning null values
 def plot_radar_chart_px(theta_label, r_label, fileName, chart_title):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     if r_label is None:
         r_label = theta_label + "_count"
         data = get_frequencies(data, theta_label)
@@ -336,7 +328,9 @@ def plot_multi_bar_chart_px(data, chart_title, cols_to_plot):
     fig = go.Figure()
     headers = data.columns.values.tolist()
     for col in cols_to_plot:
-        fig.add_trace(go.Bar(x=data[headers[col[0]]], y=data[headers[col[1]]], name=headers[col[0]]))
+        # each series is named after its y column (a document, a search word...); naming it after the shared x
+        #   column labelled every series alike, e.g. NER, NER, NER (#1335)
+        fig.add_trace(go.Bar(x=data[headers[col[0]]], y=data[headers[col[1]]], name=headers[col[1]]))
     fig.update_layout(title=chart_title, title_x=0.5)
     if len(cols_to_plot) < 5:
         fig.update_traces(width=0.2)
@@ -345,7 +339,7 @@ def plot_multi_bar_chart_px(data, chart_title, cols_to_plot):
 
 # plot multi line chart
 def plot_multi_line_chart_w_slider_px(fileName, chart_title, col_to_be_ploted, series_label_list=None):
-    data = pd.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(fileName, encoding="utf-8", on_bad_lines="skip")
     data.fillna(0, inplace=True)
     figs = make_subplots()
     col_name = list(data.head())
@@ -380,7 +374,7 @@ def plot_multi_line_chart_w_slider_px(fileName, chart_title, col_to_be_ploted, s
 
 def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column=""):
 
-    df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+    df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
 
     x_col = X_axis_var if X_axis_var else df.columns[0]
     y_col = y_column
@@ -410,31 +404,15 @@ def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column
         color_col = color_column
         keep_cols.append(color_col)
 
-    df = df[keep_cols].dropna()
-    df[x_col] = df[x_col].astype(str)
-    df[y_col] = df[y_col].astype(str)
-    df = df[(df[x_col] != "None") & (df[y_col] != "None")]
+    import chart_bubble_util
 
-    if df.empty:
+    # numeric fields are plotted as numbers (#1560): cast to text, 200 documents' word counts became 200 equally
+    # spaced categories of equal bubbles, and Plotly Express put the first y category at the top
+    counts, numeric = chart_bubble_util.bubble_data(df, x_col, y_col, color_col)
+    if counts.empty:
         print("   No data to plot after filtering.")
         return None
-
-    group_cols = [x_col, y_col]
-    if color_col:
-        df[color_col] = df[color_col].astype(str)
-        group_cols.append(color_col)
-
-    counts = df.groupby(group_cols).size().reset_index(name="Frequency")
-
-    # x_col / y_col were cast to str, so plotly treats them as categories and would order them by
-    # first-appearance (2, 10, 3, ...). Sort each axis NUMERICALLY when its values are numbers,
-    # else alphabetically, so numeric axes (word length, rounded sentiment, counts) read correctly.
-    def _order(series):
-        vals = list(dict.fromkeys(series.tolist()))
-        try:
-            return sorted(vals, key=lambda v: float(v))
-        except (ValueError, TypeError):
-            return sorted(vals)
+    category_orders = {col: chart_bubble_util.category_order(counts[col]) for col in (x_col, y_col) if not numeric[col]}
 
     scatter_kwargs = dict(
         x=x_col,
@@ -442,8 +420,8 @@ def bubble_chart(inputFilename, outputDir, y_column, X_axis_var="", color_column
         size="Frequency",
         hover_data={"Frequency": True, x_col: True, y_col: True},
         title="Bubble Chart: " + x_col + " vs. " + y_col,
-        size_max=60,
-        category_orders={x_col: _order(counts[x_col]), y_col: _order(counts[y_col])},
+        size_max=chart_bubble_util.size_max(int(counts["Frequency"].max())),
+        category_orders=category_orders,
     )
     if uniform_color:
         # one user-chosen color for every bubble (no color grouping, so no legend)

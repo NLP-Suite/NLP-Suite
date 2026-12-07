@@ -19,7 +19,9 @@ Parameters:
     ratings of pleasure (pleasant/unpleasant), arousal (calm/excited), and dominance (controlled/in control)
     each rating receives a total of 9 possible points (9 max)
 
-    Bradley, M.M. & Lang, P.J. (2017). Affective Norms for English Words (ANEW): Instruction manual and affective ratings. Technical Report C-3. Gainesville, FL:UF Center for the Study of Emotion and Attention.
+    The ratings (lib/sentimentLib/EnglishShortenedANEW.csv) are not Bradley & Lang's ANEW (about 1,000 words) but
+    the norms that extended it to 13,915 lemmas on the same 1-9 scales:
+    Warriner, A.B., Kuperman, V. & Brysbaert, M. (2013). Norms of valence, arousal, and dominance for 13,915 English lemmas. Behavior Research Methods 45(4): 1191-1207.
 
     cd "C:\\Program files (x86)\\PC-ACE\\NLP\\SentimentAnalysis" & Python SentimentAnalysisAnew.py --file "C:\\Users\\rfranzo\\Documents\\My Publications\\My Papers\\IN PROGRESS\\PC-ACE - QNA - CAQDAS - NLP\\SAGE Encyclopedia\\Data\\The Three Little Pigs.txt" --out C:\\Users\\rfranzo\\Desktop\\NLP_output\\
 
@@ -48,9 +50,9 @@ import time
 import tkinter.messagebox as mb
 
 import numpy as np  # np
-import pandas as pd
 
 import charts_util
+import csv_words_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -67,7 +69,7 @@ if not os.path.isfile(anew):
         + " could not be found. The ANEW sentiment analysis routine expects a csv dictionary file 'EnglishShortenedANEW.csv' in a directory 'lib' expected to be a subdirectory of the directory where the sentiment_analysis_ANEW.py script is stored.\n\nPlease, check your lib directory and try again."
     )
     sys.exit()
-data = pd.read_csv(anew, encoding="utf-8", on_bad_lines="skip")
+data = csv_words_util.read_csv(anew, encoding="utf-8", on_bad_lines="skip")
 data_dict = {col: list(data[col]) for col in data.columns}
 
 
@@ -102,8 +104,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
     from Stanza_functions_util import (
         lemmatize_stanza_word_cached,
         sentence_split_stanza_text,
+        tokenize_stanza_sentences,
         stanzaPipeLine,
-        tokenize_stanza_text,
     )
 
     # otherwise, split into sentences
@@ -113,7 +115,8 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
 
     # analyze each sentence for sentiment
     i = 1
-    for s in sentences:
+    # every sentence tokenized in one Stanza call, not one call per sentence
+    for s, words in zip(sentences, tokenize_stanza_sentences(s.lower() for s in sentences)):
         # print("S" + str(i) +": " + s)
         found_words = []
         total_words = 0
@@ -123,7 +126,6 @@ def analyzefile(inputFilename, outputDir, outputFilename, csvfile, mode, Documen
 
         # search for each valid word's sentiment in ANEW
         # words = word_tokenize(s.lower())
-        words = tokenize_stanza_text(stanzaPipeLine(s.lower()))
         filtered_words = [word for word in words if word.isalpha()]  # strip out words with punctuation
         for index, w in enumerate(filtered_words):
             # don't process stops

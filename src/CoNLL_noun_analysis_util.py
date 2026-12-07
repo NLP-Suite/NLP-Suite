@@ -53,7 +53,7 @@ def data_preparation(data, tag_list, name_list, tag_pos):
         if tok[tag_pos] in tag_list:
             try:
                 dat.append(tok + [name_list[tag_list.index(tok[tag_pos])]])
-            except:
+            except Exception:
                 print("???")
     dat = sorted(dat, key=lambda x: int(x[recordID_position]))
     return dat

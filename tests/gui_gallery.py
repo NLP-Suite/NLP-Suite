@@ -29,7 +29,9 @@ import time
 import webbrowser
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_SRC = os.path.join(os.path.dirname(_HERE), "src")
+# NLP_GALLERY_SRC: screenshot another copy's src/ (release checks point it at each zip's own src/, so the
+# candidate's gallery shows the candidate's GUIs, not this checkout's under another Python).
+_SRC = os.path.abspath(os.environ.get("NLP_GALLERY_SRC") or os.path.join(os.path.dirname(_HERE), "src"))
 _SHOTS = os.path.join(_HERE, "gui_screenshots")
 _NOT_GUI = ("NLP_setup_",)
 
@@ -115,7 +117,8 @@ for i in range(len(S)):
 opted = 0 if GUI_IO_util.grid_layout_enabled else 1
 title = ''
 try:
-    title = w.title()
+    # the tool's own name, without the corpus the live title adds (GUI_util.set_window)
+    title = getattr(GUI_util, 'GUI_label', '') or w.title()
 except Exception:
     pass
 print("META overflow=%d overlaps=%d opted=%d title=%s"
@@ -127,6 +130,15 @@ try:
     w.lift()
     w.attributes('-topmost', True)
     w.update_idletasks()
+    # On CI, move the pointer to the screen's bottom-right corner, off the window: the window sits at +0+0,
+    # and whatever widget lay under the runner's resting pointer showed its hover tip in the screenshot
+    # (21 of 52 Windows shots differed between two builds of the same GUIs on 1 Dec, all from tips).
+    # Not on a person's machine, where it would take their mouse.
+    if os.environ.get('GITHUB_ACTIONS'):
+        try:
+            w.event_generate('<Motion>', warp=True, x=w.winfo_screenwidth() - 2, y=w.winfo_screenheight() - 2)
+        except Exception as e:
+            print("pointer warp failed:", e, file=sys.stderr)
     w.update()
     time.sleep(0.6)
     w.update_idletasks()
@@ -214,7 +226,7 @@ def main():
     release = ""
     try:
         with open(
-            os.path.join(os.path.dirname(_HERE), "lib", "release_version.txt"), encoding="utf-8", errors="ignore"
+            os.path.join(os.path.dirname(_SRC), "lib", "release_version.txt"), encoding="utf-8", errors="ignore"
         ) as _rf:
             release = _rf.read().strip()
     except Exception:

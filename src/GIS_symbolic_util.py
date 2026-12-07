@@ -12,6 +12,7 @@
 
 import os
 
+import csv_words_util
 import GIS_symbolic_typology_util as typology
 
 # Space types that are inherently symbolic/interior even if a string happens to
@@ -86,43 +87,6 @@ def _default_geocoder():
         return result
 
     return _fn
-
-
-def split_by_geocoding(mentions, geocode_fn=None):
-    """Classify each place mention as geocodable (real) or symbolic.
-
-    *mentions*: iterable of place strings, or (surface, lemma) pairs.
-    *geocode_fn*: callable place -> (lat, lng) or None. If None, uses the default
-    Nominatim geocoder when geopy is present, else nothing geocodes.
-
-    Returns a list of dicts with: mention, lemma, geocoded (bool), lat, lng,
-    space_category (always from the typology), symbolic (bool).
-    """
-    if geocode_fn is None:
-        geocode_fn = _default_geocoder()
-    out = []
-    for m in mentions:
-        if isinstance(m, (tuple, list)):
-            surface = m[0]
-            lemma = m[1] if len(m) > 1 and m[1] else m[0]
-        else:
-            surface = lemma = m
-        category = typology.classify(lemma)
-        coord = geocode_fn(surface) if geocode_fn else None
-        geocoded = coord is not None
-        symbolic = (not geocoded) or (category in _INHERENTLY_SYMBOLIC)
-        out.append(
-            {
-                "mention": surface,
-                "lemma": lemma,
-                "geocoded": geocoded,
-                "lat": coord[0] if coord else None,
-                "lng": coord[1] if coord else None,
-                "space_category": category,
-                "symbolic": symbolic,
-            }
-        )
-    return out
 
 
 # ---- Phase 3: gender x space ----------------------------------------------
@@ -229,17 +193,6 @@ def plot_attribute_space_heatmap(
     plt.savefig(output_path, dpi=150, bbox_inches="tight")
     plt.close()
     return output_path
-
-
-def bipartite_edges(table):
-    """Edge list [(gender, space_category, weight), ...] for a gender<->space network."""
-    edges = []
-    for g in table.index:
-        for c in table.columns:
-            w = int(table.loc[g, c])
-            if w > 0:
-                edges.append((g, c, w))
-    return edges
 
 
 def narrative_transitions(sequence, classify=True, collapse_repeats=True, keep_unclassified=False):
@@ -360,10 +313,10 @@ def symbolic_movement_timeline(
     import pandas as pd
 
     try:
-        df = pd.read_csv(events_csv, encoding="utf-8-sig")
+        df = csv_words_util.read_csv(events_csv, encoding="utf-8-sig")
     except Exception:
         try:
-            df = pd.read_csv(events_csv, encoding="ISO-8859-1")
+            df = csv_words_util.read_csv(events_csv, encoding="ISO-8859-1")
         except Exception:
             return ""
     if actor_col not in df.columns:
@@ -695,7 +648,7 @@ svg.addEventListener('click', function(e){
   if (!p) return;
   document.getElementById('read').className = '';
   document.getElementById('read').innerHTML =
-    '<b>' + t.actor + '</b> — <b>' + p.space + '</b> ("' + p.word + '")' +
+    '<b>' + t.actor + '</b> in <b>' + p.space + '</b> ("' + p.word + '")' +
     (p.doc ? ' · ' + p.doc : '') + '<br>' + (p.sentence || '<span class="muted">(no sentence)</span>');
 });
 
@@ -766,7 +719,7 @@ def extract_actor_space_events(conll_file, outputDir):
     import pandas as pd
 
     try:
-        df = pd.read_csv(conll_file, encoding="utf-8", dtype=str, keep_default_na=False)
+        df = csv_words_util.read_csv(conll_file, encoding="utf-8", dtype=str, keep_default_na=False)
     except Exception:
         return "", 0
     needed = {"ID", "Form", "Lemma", "POS", "Head", "DepRel", "Sentence ID", "Document ID"}

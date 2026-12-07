@@ -81,12 +81,6 @@ def run():
     error_flag = False
     ngrams_word_var = True
 
-    if ngrams_viewer_var:
-        mb.showwarning(
-            title="Warning",
-            message="There N-grams VIEWER is temporarily disconnected, while we develop the same fast approach done for the Co-occurrences function.\n\nPlease, check back soon.",
-        )
-        return
     # if csv_file_var!='':
     #     result = mb.askokcancel("Warning",
     #                    "This is a reminder that you are now running the N-grams search with the csv input file\n\n"+csv_file_var+'\n\nPress Cancel then Esc to clear the csv file widget if you do not wish to run the N-grams search.')
@@ -323,7 +317,7 @@ def run():
                     try:
                         date_text = ""
                         date_text = filename.split(items_separator_var)[date_position_var - 1]
-                    except:  # if a file in the folder has no date it will break the code
+                    except Exception:  # if a file in the folder has no date it will break the code
                         pass
                     try:
                         datetime.datetime.strptime(date_text, new_date_format)
@@ -428,31 +422,55 @@ def run():
         #     else:
         #         filesToOpen.extend(outputFiles)
         # else:
-        outputFiles = NGrams_CoOccurrences_util.NGrams_coOccurrences_VIEWER(
-            inputDir,
-            outputDir,
-            config_filename,
-            chartPackage,
-            dataTransformation,
-            ngrams_viewer_var,
-            CoOcc_Viewer_var,
-            search_words,
-            minus_K_words_var,
-            plus_K_words_var,
-            language_list,
-            useLemma,
-            date_options,
-            temporal_aggregation_var,
-            number_of_years,
-            date_format_var,
-            items_separator_var,
-            date_position_var,
-            viewer_options_list,
-            ngrams_size,
-            Ngrams_search_var,
-            csv_file_var,
-            within_sentence_co_occurrence_search_var,
-        )
+        if ngrams_viewer_var:
+            # the N-grams VIEWER on its own (#1489): its counting inside NGrams_coOccurrences_VIEWER was switched off
+            import NGrams_viewer_util
+
+            filesToOpen.extend(
+                NGrams_viewer_util.ngrams_viewer(
+                    inputDir=inputDir,
+                    outputDir=outputDir,
+                    search_words=search_words,
+                    aggregation=temporal_aggregation_var,
+                    number_of_years=number_of_years,
+                    date_format=date_format_var,
+                    items_separator=items_separator_var,
+                    date_position=date_position_var,
+                    case_sensitive=case_sensitive,
+                    exact=exact_word_match,
+                    lemmatize=useLemma,
+                    chartPackage=chartPackage,
+                    dataTransformation=dataTransformation,
+                )
+            )
+
+        outputFiles = None
+        if CoOcc_Viewer_var:
+            outputFiles = NGrams_CoOccurrences_util.NGrams_coOccurrences_VIEWER(
+                inputDir,
+                outputDir,
+                config_filename,
+                chartPackage,
+                dataTransformation,
+                False,
+                CoOcc_Viewer_var,
+                search_words,
+                minus_K_words_var,
+                plus_K_words_var,
+                language_list,
+                useLemma,
+                date_options,
+                temporal_aggregation_var,
+                number_of_years,
+                date_format_var,
+                items_separator_var,
+                date_position_var,
+                viewer_options_list,
+                ngrams_size,
+                Ngrams_search_var,
+                csv_file_var,
+                within_sentence_co_occurrence_search_var,
+            )
 
         if outputFiles != None:
             if isinstance(outputFiles, str):
@@ -1142,7 +1160,6 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.labels_x_coordinate,
     "The N-grams VIEWER option requires in input file(s) with a date embedded in the filename",
 )
-
 CoOcc_Viewer_var.set(0)
 CoOcc_viewer_checkbox = tk.Checkbutton(
     window,
@@ -1236,7 +1253,7 @@ def get_year_group(*args):
         try:
             number_of_years = int(result[0])
             # if not isinstance(result[0], int):
-        except:
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="You must enter an integer value. The value " + str(result[0]) + " is not an integer.",
@@ -1507,7 +1524,7 @@ y_multiplier_integer = help_buttons(window, GUI_IO_util.help_button_x_coordinate
 # change the value of the readMe_message
 readMe_message = """
 The NGrams_CoOccurrences script allows searches for Ngrams or word co-occurrences, i.e., key words (e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram) and “child care” (another bigram) that occur in a set of documents.
-\n\nThe NGrams VIEWER requires date metadata, i.e., a date embedded in the filename (e.g., The New York Time_2-18-1872). It computes the number of words that appear in documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see https://books.google.com/ngrams/info).
+\n\nThe NGrams VIEWER is not available for now (the Co-Occurrences VIEWER is). It requires date metadata, i.e., a date embedded in the filename (e.g., The New York Time_2-18-1872). It computes the number of words that appear in documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see https://books.google.com/ngrams/info).
 '\n\nYOU CAN SETUP DATES EMBEDDED IN FILENAMES BY CLICKING THE "Setup INPUT/OUTPUT configuration" WIDGET AT THE TOP OF THIS GUI AND THEN TICKING THE CHECKBOXS "Filename embeds multiple items" AND "Filename embeds date" WHEN THE NLP_setup_IO_main GUI OPENS.'
 \n\nThe routine relies on Stanza for lemmatizing words.
 \n\n   For NGRAMS, the routine will display the FREQUENCY OF NGRAMS (WORDS), NOT the FREQUENCY OF SENTENCES or DOCUMENTS where searched word(s) appear.
@@ -1556,7 +1573,7 @@ activate_NLP_options()
 if error:
     mb.showwarning(
         title="Warning",
-        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup next the default NLP package and language options.",
+        message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nThe Parser & language setup window opens next (it may be behind this one). Choose the options and CLOSE it: this window waits until then.",
     )
     run_script_util.run_script("NLP_setup_package_language_main.py")
     # this will display the correct hover-over info after the python call, in case options were changed

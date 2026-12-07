@@ -429,24 +429,6 @@ def auxiliary_stats(
         return filesToOpen
 
 
-# for verb auxiliaries analysis
-def verb_data_preparation_auxiliary(data):
-    try:
-        verb_postags = ["VB", "VBN", "VBD", "VBG", "VBP", "VBZ"]
-        verb_deprel = ["auxpass", "aux"]
-        data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
-        return data_2
-    except:
-        print(
-            "ERROR: INPUT MUST BE A CoNLL TABLE CONTAINING THE SENTENCE ID, as produced by the NLP Suite parsers (Stanza, spaCy or Stanford CoreNLP) in the 'Parsers & annotators' GUI. The NLP Suite will exit."
-        )
-        mb.showinfo(
-            "ERROR",
-            "INPUT MUST BE A CoNLL TABLE CONTAINING THE SENTENCE ID, as produced by the NLP Suite parsers (Stanza, spaCy or Stanford CoreNLP) in the 'Parsers & annotators' GUI. The NLP Suite will exit.",
-        )
-        sys.exit(0)
-
-
 # Written by Tony Apr 2022
 # prepare data in a given way
 # in the tag_pos position of the data, find if it is in a given list of tags
@@ -569,10 +551,16 @@ def stats_auxiliaries_output(data, data_divided_sents):
     auxiliaries_deprel_stats = [
         ["AUXILIARY ANALYSIS", "FREQUENCY"],
         ["Auxiliary (AUX)", deprel_counter["aux"]],
-        ["Passive auxiliary (AUXPASS)", deprel_counter["auxpass"]],
+        # the parsers write the UD label aux:pass; auxpass is the old Stanford label, in older tables (#1823)
+        ["Passive auxiliary (AUXPASS)", deprel_counter["aux:pass"] + deprel_counter["auxpass"]],
     ]
 
-    auxiliaries_data = data_preperation(data, ["aux", "auxpass"], ["Auxiliary (AUX)", "Passive auxiliary (AUXPASS)"], 6)
+    auxiliaries_data = data_preperation(
+        data,
+        ["aux", "aux:pass", "auxpass"],
+        ["Auxiliary (AUX)", "Passive auxiliary (AUXPASS)", "Passive auxiliary (AUXPASS)"],
+        6,
+    )
 
     return list_auxiliaries_deprel, auxiliaries_deprel_stats, auxiliaries_data
 

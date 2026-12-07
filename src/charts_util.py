@@ -18,6 +18,7 @@ if (
 ):
     sys.exit(0)
 
+import csv
 import re
 import warnings
 
@@ -33,14 +34,19 @@ import tkinter.messagebox as mb
 
 import pandas as pd
 
+import chart_shape_util
 import charts_Excel_util
 import charts_Plotly_util
+import csv_hyperlink_util
+import csv_words_util
 import IO_csv_util
 import IO_internet_util
+import missing_sentence_ids_util
 import IO_user_interface_util
 
 # Esri tiles: OpenStreetMap refuses a map page opened from disk (map_tiles_util)
 import map_tiles_util
+import pandas_compat_util
 import statistics_csv_util
 
 # Prepare the data (data_to_be_plotted) to be used in charts_Excel_util.create_excel_chart with the format:
@@ -65,10 +71,10 @@ def prepare_data_to_be_plotted_inExcel(
     try:
         # low_memory=False: read each column in one pass so pandas infers a single dtype per column
         # (avoids the "Columns (N) have mixed types" DtypeWarning on large CSVs like a big CoNLL table).
-        data = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
-    except:
+        data = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip", low_memory=False)
+    except Exception:
         try:
-            data = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+            data = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
             IO_user_interface_util.timed_alert(
                 GUI_util.window,
                 2000,
@@ -96,9 +102,9 @@ def prepare_data_to_be_plotted_inExcel(
     if len(headers) > 0:
         withHeader_var = True
     if ("byDoc" in inputFilename and "hyperlinks" in inputFilename) and ("group" not in inputFilename):
-        # sort by document ID and relevant column in headers[columns_to_be_plotted[0][0]]
-        #   use [0][1] if saving with Index=False
-        data = data.sort_values([headers[0], headers[columns_to_be_plotted[0][0]]])
+        # sort a long table by Document ID and the charted column; a chart table (Document first) keeps its
+        #   reading order (#1566: sorting it by name made the documents alphabetical)
+        data = chart_shape_util.sort_by_document_id(data, headers[columns_to_be_plotted[0][0]])
         # save sorted data to inputFilename for later use
         data.to_csv(inputFilename, index=False)
 
@@ -356,7 +362,7 @@ def _bin_numeric_columns_for_chart(inputFilename, outputDir, value_col_indices, 
     try:
         import numpy as np
 
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception:
         return None
     binned_any = False
@@ -535,7 +541,7 @@ def visualize_chart(
     # A file with headers but no data rows (e.g. an empty word-class subcategory such as modal verbs
     # on a Stanza table) cannot be plotted; skip it gracefully rather than erroring in the plotting code.
     try:
-        if pd.read_csv(inputFilename, nrows=1).shape[0] == 0:
+        if csv_words_util.read_csv(inputFilename, nrows=1).shape[0] == 0:
             print("The file\n\n" + inputFilename + "\n\nhas no data rows; skipping chart.")
             return filesToOpen
     except Exception:
@@ -728,6 +734,13 @@ def visualize_chart(
             chartPackage,
             dataTransformation,
         )
+        # the by-document frequency table was computed without hyperlinks; with its charts and statistics done,
+        #   its documents are made clickable again (#1566)
+        if byDoc and count_var == 1 and str(temp_inputFilename).lower().endswith(".csv"):
+            try:
+                csv_hyperlink_util.hyperlink_documents(temp_inputFilename)
+            except (OSError, csv.Error, UnicodeDecodeError) as e:
+                print("Could not add hyperlinks to " + str(temp_inputFilename) + ": " + str(e))  # noqa: T201
 
         if outputFiles != None:
             if isinstance(outputFiles, str):
@@ -886,9 +899,8 @@ def run_all(
     if not (isinstance(data_to_be_plotted[0], list)):
         for df in data_to_be_plotted:
             header = list(df.columns)
-            # when running topic modeling the topic number which is an integer gets converted to a decimal and plotted as a decimal
-            #   the following command is doing that
-            data = df.values.tolist()
+            # each value keeps its column's type: df.values.tolist() made MALLET's Topic # 0, 1, 2 into 0.0, 1.0 (#1417)
+            data = pandas_compat_util.rows(df)
             data.insert(0, header)
             transform_list.append(data)
             data_to_be_plotted = transform_list
@@ -967,15 +979,6 @@ def build_timed_alert_message(chart_type, withHeader_var, count_var):
     else:
         count_msg = "WITHOUT COUNTS"
     return withHeader_msg, count_msg
-
-
-# split the pairs of gui x y values into two separate lists of x axis values and y axis value
-def get_xaxis_yaxis_values(columns_to_be_plotted):
-    x = [a[0] for a in columns_to_be_plotted]  # select all the x axis number and put them in a list
-    y = [a[1] for a in columns_to_be_plotted]  # select all the y axis number and put them in a list
-    x1 = [int(b) for b in x]  # convert them into int type
-    y1 = [int(b) for b in y]  # convert them into int type
-    return x1, y1
 
 
 def get_dataRange(columns_to_be_plotted, data):
@@ -1111,175 +1114,31 @@ def get_data_to_be_plotted_NO_counts(inputFilename, withHeader_var, headers, col
 
 
 # TODO Samir very slow
-def process_sentenceID_record(
-    Row_list,
-    Row_list_new,
-    index,
-    start_sentence,
-    end_sentence,
-    header,
-    sentenceID_pos,
-    docCol_pos,
-    docName_pos,
-    frequency_pos,
-    save_current,
-):
-    # Append one filler row per missing sentence (start_sentence .. end_sentence-1). Each filler carries
-    # the document's ID/name (constant across the gap), the missing Sentence ID, and 0 in every frequency
-    # column (blank elsewhere). A prototype row is built ONCE and copied per sentence -- the old code
-    # rescanned all columns for every missing sentence (O(gap x columns)) and fired two timed_alert
-    # console prints on every call (thousands of times on a corpus).
-    # Fixes a latent bug: the old inner loop wrote temp[frequency_pos[i]] (i = sentence number) instead
-    # of iterating the frequency positions -> IndexError / wrong column once i exceeded len(frequency_pos).
-    template = [""] * len(header)
-    if isinstance(docCol_pos, int):
-        template[docCol_pos] = Row_list[index][docCol_pos]
-    if isinstance(docName_pos, int):
-        template[docName_pos] = Row_list[index][docName_pos]
-    for p in frequency_pos:
-        if isinstance(p, int):
-            template[p] = 0
-    for i in range(start_sentence, end_sentence, 1):
-        row = template.copy()
-        row[sentenceID_pos] = i
-        Row_list_new.append(row)
-
-    if save_current:
-        Row_list_new.append(Row_list[index])
-
-    return Row_list_new
 
 
-# written by Yi Wang
-# rewritten by Roberto July 2022
+# written by Yi Wang; rewritten by Roberto July 2022; filling moved to missing_sentence_ids_util (#765)
 
 
 # input can be a csv filename or a dataFrame
 # output is a csv file
-# TODO Samir very slow
-def add_missing_IDs(input, outputFilename):
-
-    # Count each document's sentences with a TOKENIZE-ONLY pipeline (built once here). The old code ran
-    # the shared tokenize+lemma pipeline and lemmatized every word of every document just to count its
-    # sentences -- lemmatization does not affect sentence segmentation, so this gives the SAME count while
-    # dropping the per-word neural lemmatizer inference (the dominant cost that made this 'VERY SLOW').
-    sentence_counter = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize", use_gpu=False, verbose=False)
-    # TODO temporary to measure process time
+def add_missing_IDs(input, outputFilename, sentence_counts=None):
+    """Write the table with a row for every sentence of every document (missing_sentence_ids_util.fill).
+    sentence_counts: {Document ID: number of sentences}, from the CoNLL table the values came from
+    (missing_sentence_ids_util.counts_from_conll). Without it each document's text is split into sentences with
+    Stanza's tokenizer, about 0.3 s a document."""
     startTime = IO_user_interface_util.timed_alert(
         GUI_util.window, 2000, "Analysis start", "Started running Excel Add missing IDs at", True, "", True, "", True
     )
     if isinstance(input, pd.DataFrame):
         df = input
     else:
-        df = pd.read_csv(input, encoding="utf-8", on_bad_lines="skip")
-    # define variables
-    start_sentence = 1  # first sentence in loop
-    end_sentence = 1  # last sentence in loop
-    number_sentences = []
-    Row_list_new = []
-    sentenceID_pos, docCol_pos, docName_pos, frequency_pos, header = IO_csv_util.header_check(input)
+        df = csv_words_util.read_csv(input, encoding="utf-8", on_bad_lines="skip")
+    header = list(df.columns)
     Row_list = IO_csv_util.df_to_list(df)
-    len_Row_list = len(Row_list)
-    for index, row in enumerate(Row_list):
-        newDoc = False
-        if index == 0:  # first record
-            newDoc = True
-        elif row[docCol_pos] - Row_list[index - 1][docCol_pos] > 0:
-            newDoc = True
-
-        if newDoc:
-            start_sentence = 1
-            end_sentence = row[sentenceID_pos]
-            inputFilename = row[docName_pos]
-            inputFilename = IO_csv_util.undressFilenameForCSVHyperlink(inputFilename)
-            text = open(inputFilename, encoding="utf-8", errors="ignore").read()
-            number_sentences.append([inputFilename, len(sentence_counter(text).sentences)])
-
-            # check whether the last sentence for the previous doc was less than number of sentences
-            if index == 0:  # first record in df
-                Row_list_new = process_sentenceID_record(
-                    Row_list,
-                    Row_list_new,
-                    index,
-                    start_sentence,
-                    end_sentence,
-                    header,
-                    sentenceID_pos,
-                    docCol_pos,
-                    docName_pos,
-                    frequency_pos,
-                    save_current=True,
-                )
-            else:  # index>0 all other records
-                # select the number of sentences for the right document
-                for i in range(len(number_sentences)):
-                    # TODO hyperlinks should be removed in file before passing it to add_missing_IDs
-                    if (
-                        IO_csv_util.undressFilenameForCSVHyperlink(Row_list[index - 1][docName_pos])
-                        == number_sentences[i][0]
-                    ):
-                        n_sentences = number_sentences[i][1]
-                if Row_list[index - 1][sentenceID_pos] < n_sentences:
-                    start_sentence = Row_list[index - 1][sentenceID_pos] + 1
-                    end_sentence = n_sentences + 1
-                    # pass index-1 as argument since we are adding sentence IDs to the previous document
-                    Row_list_new = process_sentenceID_record(
-                        Row_list,
-                        Row_list_new,
-                        index - 1,
-                        start_sentence,
-                        end_sentence,
-                        header,
-                        sentenceID_pos,
-                        docCol_pos,
-                        docName_pos,
-                        frequency_pos,
-                        save_current=False,
-                    )
-                    # do NOT save current; already saved when first processing the record
-                # now process the current record
-                start_sentence = 1
-                end_sentence = row[sentenceID_pos]
-                Row_list_new = process_sentenceID_record(
-                    Row_list,
-                    Row_list_new,
-                    index,
-                    start_sentence,
-                    end_sentence,
-                    header,
-                    sentenceID_pos,
-                    docCol_pos,
-                    docName_pos,
-                    frequency_pos,
-                    save_current=True,
-                )
-        else:  # same document
-            # check that current sentence is not just one sentence greater than previous one
-            #   in which case start and end are the same
-            if row[sentenceID_pos] == Row_list[index - 1][sentenceID_pos] + 1:
-                start_sentence = row[sentenceID_pos]
-                end_sentence = row[sentenceID_pos]
-            else:
-                start_sentence = Row_list[index - 1][sentenceID_pos]
-                end_sentence = row[sentenceID_pos]
-            Row_list_new = process_sentenceID_record(
-                Row_list,
-                Row_list_new,
-                index,
-                start_sentence,
-                end_sentence,
-                header,
-                sentenceID_pos,
-                docCol_pos,
-                docName_pos,
-                frequency_pos,
-                save_current=True,
-            )
-
-    df = pd.DataFrame(Row_list_new, columns=header)
-    df.sort_values(by=["Document ID", "Sentence ID"], ascending=True, inplace=True)
-    df.to_csv(outputFilename, encoding="utf-8", index=False)
-    # TODO temporary to measure process time
+    if sentence_counts is None:
+        sentence_counts = _count_sentences_with_Stanza(Row_list, header)
+    Row_list_new = missing_sentence_ids_util.fill(Row_list, header, sentence_counts)
+    pd.DataFrame(Row_list_new, columns=header).to_csv(outputFilename, encoding="utf-8", index=False)
     IO_user_interface_util.timed_alert(
         GUI_util.window,
         2000,
@@ -1294,6 +1153,26 @@ def add_missing_IDs(input, outputFilename):
     return outputFilename
 
 
+def _count_sentences_with_Stanza(Row_list, header):
+    """{Document ID: number of sentences}, each document's text split with a tokenize-only Stanza pipeline."""
+    if "Document ID" not in header or "Document" not in header:
+        return {}
+    doc_pos, name_pos = header.index("Document ID"), header.index("Document")
+    sentence_counter = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize", use_gpu=False, verbose=False)
+    counts = {}
+    for row in Row_list:
+        try:
+            doc = int(float(row[doc_pos]))
+        except (TypeError, ValueError):
+            continue
+        if doc in counts:
+            continue
+        filename = IO_csv_util.undressFilenameForCSVHyperlink(row[name_pos])
+        with open(filename, encoding="utf-8", errors="ignore") as f:
+            counts[doc] = len(sentence_counter(f.read()).sentences)
+    return counts
+
+
 # Tony Chen Gu written at April 2022 mortified at May 2022
 # edited by Roberto June 2022 for sorting df
 # function no longer used since it does not insert sentences in the right document
@@ -1301,7 +1180,7 @@ def add_missing_IDs(input, outputFilename):
 
 
 def complete_sentence_index(file_path):
-    data = pd.read_csv(file_path, encoding="utf-8", on_bad_lines="skip")
+    data = csv_words_util.read_csv(file_path, encoding="utf-8", on_bad_lines="skip")
     if "Sentence ID" not in data:
         head, tail = os.path.split(file_path)
         IO_user_interface_util.timed_alert(
@@ -1429,7 +1308,7 @@ def comparative_bar_charts(csv_files, outputDir, var, top_n=20):
     """
     frames = []
     for path in csv_files:
-        df = pd.read_csv(path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(path, encoding="utf-8", on_bad_lines="skip")
         if var not in df.columns:
             mb.showwarning(
                 title="Comparative bar charts",
@@ -1466,7 +1345,7 @@ def boxplot(data, outputFilename, var, points, bycategory=None, category=None, c
         color = None
 
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var][0])) and "float" not in str(type(data[var][0])):
         mb.showwarning(
@@ -1501,7 +1380,7 @@ def boxplot(data, outputFilename, var, points, bycategory=None, category=None, c
 
 def histogram(data, outputFilename, var, nbins=0, category=None, color=None, marginal=None):
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var].dropna().iloc[0])) and "float" not in str(type(data[var].dropna().iloc[0])):
         mb.showwarning(
@@ -1529,7 +1408,7 @@ def violin_plot(data, outputFilename, var, points="all", category=None, color=No
         points = False
 
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
 
     if "int" not in str(type(data[var].dropna().iloc[0])) and "float" not in str(type(data[var].dropna().iloc[0])):
         mb.showwarning(
@@ -1563,7 +1442,7 @@ def correlation_heatmap(inputFilename, outputDir, columns=None):
     str or ''   Path to output HTML file.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1622,7 +1501,7 @@ def heatmap_calendar(inputFilename, outputDir, date_col, value_col=None, date_fo
     str or ''   Path to output HTML file.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1732,7 +1611,7 @@ def waffle_chart(inputFilename, outputDir, category_col, top_n=10, grid_size=10)
     import numpy as np
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -1819,8 +1698,8 @@ def Sankey(data, outputFilename, var1, lengthvar1, var2, lengthvar2, three_way_S
 
     if type(data) == str:
         try:
-            data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
-        except:
+            data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        except Exception:
             mb.showwarning(
                 title="Warning",
                 message="The input file "
@@ -2014,7 +1893,7 @@ def Sunburst(
     half_text=None,
 ):
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
         # @@@ nan values will break the code
         data = data.fillna("Blank/missing value")
     # The presence of a Nan value will classify the object as float
@@ -2127,7 +2006,7 @@ def Sunburst(
 # The graph shows the frequencies of each group by default depending on the interest vector and the initial variable of choice. If specified, it shows the average of average_variable per group
 def Treemap(data, outputFilename, interest, csv_file_field, extra_dimension_average, average_variable=None):
     if type(data) == str:  # convert data to dataframe
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
     # The presence of a Nan value will classify the object as float
     if type(data[csv_file_field][0]) != str:
         mb.showwarning(
@@ -2186,92 +2065,34 @@ def TimeMapper(data, outputFilename, var, date_format_var, cumulative, monthly=N
         )
         return
     if type(data) == str:
-        data = pd.read_csv(data, encoding="utf-8", on_bad_lines="skip")
-    date = []
-    year = []
-    month = []
-    day = []
+        data = csv_words_util.read_csv(data, encoding="utf-8", on_bad_lines="skip")
+    # year, month and day of each row's date in the chosen format (#1173); rows without one are left out
+    import date_parts_util
 
-    if date_format_var == "yyyy":  # creates year variable based on yyyy format
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", data[date_field][i])[0])
-            data["year"] = year
-    elif date_format_var == "mm-yyyy":  # creates year and month variable in yyyy-mm format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][0:2])
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "yyyy-mm":  # creates year and month variable in yyyy-mm format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][-2:])
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "dd-mm-yyyy":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][3:5])
-        for i in range(0, len(data[date_field])):
-            day.append(month[i] + "-" + date[i][0:2])
-        data["day"] = day
-        data["year"] = year
-        data["month"] = month
-    elif date_format_var == "mm-dd-yyyy":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            try:
-                date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-            except:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                year.append(re.search(r"\d{4}", date[i])[0])
-            except:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                month.append(year[i] + "-" + date[i][0:2])
-            except:
-                continue
-        for i in range(0, len(data[date_field])):
-            try:
-                day.append(month[i] + "-" + date[i][3:5])
-            except:
-                continue
-        data["year"] = year
-        data["month"] = month
-        data["day"] = day
-    elif date_format_var == "yyyy-mm-dd":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][5:7])
-        data["year"] = year
-        data["month"] = month
-        data["day"] = date
-    elif date_format_var == "yyyy-dd-mm":  # creates year,month and day variable in yyyy-mm-dd format
-        for i in range(0, len(data[date_field])):
-            date.append(re.search(r"\d.*\d", data[date_field][i])[0])
-        for i in range(0, len(data[date_field])):
-            year.append(re.search(r"\d{4}", date[i])[0])
-        for i in range(0, len(data[date_field])):
-            month.append(year[i] + "-" + date[i][-2:])
-        for i in range(0, len(data[date_field])):
-            day.append(month[i] + "-" + date[i][5:7])
-        data["year"] = year
-        data["month"] = month
-        data["day"] = day
+    if date_format_var not in date_parts_util.FORMATS:
+        mb.showwarning(title="Warning", message="Select a date format: " + ", ".join(date_parts_util.FORMATS) + ".")
+        return
+    found = [date_parts_util.parts(value, date_format_var) for value in data[date_field]]
+    kept = [f is not None for f in found]
+    if not any(kept):
+        mb.showwarning(
+            title="Warning",
+            message="No value of the " + date_field + " column is a date in the format " + date_format_var + ".\n\n"
+            "Check the date format and the column, and try again.",
+        )
+        return
+    if not all(kept):
+        mb.showwarning(
+            title="Warning",
+            message=str(kept.count(False)) + " of the " + str(len(kept)) + " rows have no date in the format "
+            + date_format_var + " in the " + date_field + " column and are left out of the time mapper.",
+        )
+        data = data[kept].reset_index(drop=True)
+        found = [f for f in found if f is not None]
+    data["year"] = [f[0] for f in found]
+    # a format without months or days: monthly and daily graphs fall back to the finest unit it has
+    data["month"] = [f[1] for f in found] if "mm" in date_format_var else data["year"]
+    data["day"] = [f[2] for f in found] if "dd" in date_format_var else data["month"]
 
     # Compute a fixed Y-axis category order from the full dataset so that
     # bar positions stay stable as the animation slider moves.
@@ -2411,7 +2232,7 @@ def visualize_colormap_data(
     plt.figure(figsize=figsize)
     try:
         sns.heatmap(transposed_data, annot=False, fmt=".2f", cmap=color, cbar_kws={"label": normalize})
-    except:
+    except Exception:
         print("There appears to be ann error with cmap; we revert to default ")
         sns.heatmap(transposed_data, annot=False, fmt=".2f", cmap="YlOrBr", cbar_kws={"label": normalize})
     ax = plt.gca()
@@ -2497,7 +2318,7 @@ def renamedf(df):
 def read_filename_color(inputFilename):
     try:
         # print("Thank you. Data reading success.\n")
-        dataFrame = pd.read_csv(inputFilename)
+        dataFrame = csv_words_util.read_csv(inputFilename)
         # Displaying some basic statistics
         # print(f"Number of Columns: {dataFrame.shape[1]}")
         # print(f"Number of Rows: {dataFrame.shape[0]}\n")
@@ -2636,8 +2457,20 @@ def cmaps(start_color, end_color):
     cmap_custom = LinearSegmentedColormap.from_list("custom", colors, N=256)
     try:
         return cmap_custom
-    except:
+    except Exception:
         return "YlOrBr"
+
+
+def parse_rgb(value):
+    """An RGB colour typed or picked in Data visualization, as a tuple of three ints.
+
+    The field holds "135, 207, 236"; a colour picked from the palette comes back from Tk as "135 207 236" or a
+    tuple. It was eval()'d, which rejected the picked form, so the default colours were used instead.
+    """
+    numbers = re.findall(r"\d+", str(value))
+    if len(numbers) != 3 or any(int(n) > 255 for n in numbers):
+        raise ValueError("not an RGB colour: %r" % (value,))
+    return tuple(int(n) for n in numbers)
 
 
 def colormap(inputFilename, outputDir, csv_file_categorical_field_list, params):
@@ -2681,8 +2514,8 @@ def colormap(inputFilename, outputDir, csv_file_categorical_field_list, params):
         #     step2 = step2.rename(columns = {header:tail})
         renamedf(step2)  # We rename to file relative location, not absolute location
     try:
-        cmap = cmaps(eval(params[1]), eval(params[2]))
-    except:
+        cmap = cmaps(parse_rgb(params[1]), parse_rgb(params[2]))
+    except ValueError:
         cmap = cmaps((135, 207, 236), (0, 0, 255))
     import IO_files_util
 
@@ -2774,7 +2607,7 @@ def Sunburst_Treemap(
 
     print(fixed_param_var, rate_param_var, base_param_var, filter_options_var, case_sensitive)
     # print("======")
-    data = pd.read_csv(inputFilename)
+    data = csv_words_util.read_csv(inputFilename)
 
     if not case_sensitive:
         data = data.astype(str).apply(lambda s: s.str.lower())
@@ -2866,7 +2699,7 @@ def parse_archive_date(value):
         return pd.Timestamp(year=year, month=1, day=1)
 
 
-def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=None, top_n_per_role=15):
+def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=None, top_n_per_role=15, gexf=True):
     """Build an interactive vis.js network graph from three relational CSV columns.
 
     Parameters
@@ -2876,6 +2709,7 @@ def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=Non
     col1, col2, col3 : str   Column names for node1, edge, node2 (e.g. S, V, O).
     date_col : str or None   Optional date column for time-slider animation.
     top_n_per_role : int     Max values per role column to keep the graph readable.
+    gexf : bool   Also write a Gephi .gexf (False when the tool already wrote its own, #566).
 
     Returns
     -------
@@ -2885,7 +2719,7 @@ def network_graph_visjs(inputFilename, outputDir, col1, col2, col3, date_col=Non
     import math as _math
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -3356,6 +3190,9 @@ network.on("click", function(params) {{
     output_files.append(network_file)
     print(f"  Network saved: {network_file}")
 
+    if not gexf:  # the tool wrote its own Gephi file (#566)
+        return output_files
+
     # Gephi .gexf export
     try:
         import Gephi_util as _gephi
@@ -3434,9 +3271,9 @@ def hierarchical_tree(inputFilename, outputDir, parent_col, child_col, label_col
     import re as _re
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -3842,9 +3679,9 @@ def animated_migration_map(
     import re as _re
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except UnicodeDecodeError:
-        df = pd.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="ISO-8859-1", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return []
@@ -4255,7 +4092,7 @@ def proportional_circle_map(inputFilename, outputDir, location_col, Google_API="
         return ""
 
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -4390,7 +4227,7 @@ def stacked_bar_from_csv(inputFilename, outputDir, group_col, segment_col, top_n
     str or ''   Path to output PNG file, or empty string on failure.
     """
     try:
-        df = pd.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV: {e}")
         return ""
@@ -4434,6 +4271,14 @@ def stacked_bar_from_csv(inputFilename, outputDir, group_col, segment_col, top_n
 
 
 def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
+    """Every chart that suits the csv's columns; the ones that could not be made are listed in one window."""
+    failed = []
+    result = _auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen, failed)
+    IO_user_interface_util.report_not_produced("Charts not made", failed)
+    return result
+
+
+def _auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen, failed):
     """Auto-generate charts from cross-complex or SVO query CSV results.
 
     Produces: bar charts, Sankey, sunburst, treemap, network graph,
@@ -4451,9 +4296,10 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
         _px = None
 
     try:
-        df = pd.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
+        df = csv_words_util.read_csv(csv_path, encoding="utf-8", on_bad_lines="skip")
     except Exception as e:
         print(f"  WARNING: Could not read CSV for charting: {e}")
+        failed.append(("Charts (the csv could not be read)", e))
         return
 
     if df.empty:
@@ -4648,6 +4494,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                 filesToOpen.append(bar_file)
             except Exception as e:
                 print(f"  WARNING: Bar chart for {col}: {e}")
+                failed.append(("Bar chart for " + str(col), e))
 
     # ── 2. Sankey diagram: flow between merged S-V-O columns ─────────────
     if len(svo_cols) >= 2:
@@ -4683,6 +4530,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                 import traceback
 
                 print(f"  WARNING: Sankey chart failed: {e}")
+                failed.append(("Sankey chart", e))
                 traceback.print_exc()
 
     # ── 3. Sunburst & Treemap: hierarchical view of merged S-V-O ─────────
@@ -4717,6 +4565,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                     import traceback
 
                     print(f"  WARNING: Sunburst chart: {e}")
+                    failed.append(("Sunburst chart", e))
                     traceback.print_exc()
 
                 # Treemap — show all levels expanded
@@ -4737,6 +4586,7 @@ def auto_chart_cross_complex(csv_path, outputDir, chartPackage, filesToOpen):
                     import traceback
 
                     print(f"  WARNING: Treemap chart: {e}")
+                    failed.append(("Treemap chart", e))
                     traceback.print_exc()
         else:
             print(f"  Sunburst/Treemap skipped: no rows after filtering on {svo_cols}")
@@ -5260,11 +5110,13 @@ network.on("click", function(params) {{
                         print("  Gephi_util not available - skipping .gexf export")
                     except Exception as ge:
                         print(f"  WARNING: Gephi .gexf export: {ge}")
+                        failed.append(("Gephi network file (.gexf)", ge))
 
         except Exception as e:
             import traceback
 
             print(f"  WARNING: Network graph: {e}")
+            failed.append(("Network graph", e))
             traceback.print_exc()
 
     # ── 5. Heatmap: cross-tabulation of first two role columns ────────────
@@ -5289,6 +5141,7 @@ network.on("click", function(params) {{
                     filesToOpen.append(heatmap_file)
         except Exception as e:
             print(f"  WARNING: Heatmap: {e}")
+            failed.append(("Heatmap", e))
 
     # ── 6. Word cloud: role colored (S=red, V=blue, O=green) ──────────────
     # Reproduces the logic from wordclouds_util.SVOWordCloud inline so we
@@ -5406,6 +5259,7 @@ network.on("click", function(params) {{
             import traceback
 
             print(f"  WARNING: {_svo_label} Word Cloud failed: {e}")
+            failed.append((str(_svo_label) + " word cloud", e))
             traceback.print_exc()
 
     # Fall back to plain word clouds if SVO word cloud was not produced
@@ -5450,6 +5304,7 @@ network.on("click", function(params) {{
                     filesToOpen.append(wc_file)
                 except Exception as e:
                     print(f"  WARNING: Word cloud for {col}: {e}")
+                    failed.append(("Word cloud for " + str(col), e))
         except ImportError:
             pass
 
@@ -5532,6 +5387,7 @@ network.on("click", function(params) {{
             print(f"  Note: Folium/geopy not available for map generation: {e}")
         except Exception as e:
             print(f"  WARNING: Proportional circle map: {e}")
+            failed.append(("Proportional circle map", e))
 
 
 def MALLET_heatmap(
@@ -5553,15 +5409,15 @@ def MALLET_heatmap(
     import seaborn as sns
 
     try:
-        topics = pd.read_csv(topics_file, encoding="utf-8", on_bad_lines="skip")
-    except:
-        topics = pd.read_csv(topics_file, encoding="ISO-8859-1", on_bad_lines="skip")
+        topics = csv_words_util.read_csv(topics_file, encoding="utf-8", on_bad_lines="skip")
+    except Exception:
+        topics = csv_words_util.read_csv(topics_file, encoding="ISO-8859-1", on_bad_lines="skip")
     topics.columns = ["Topic", "Weight", "Keys"]
 
     try:
-        composition = pd.read_csv(composition_file, encoding="utf-8", on_bad_lines="skip")
-    except:
-        composition = pd.read_csv(composition_file, encoding="ISO-8859-1", on_bad_lines="skip")
+        composition = csv_words_util.read_csv(composition_file, encoding="utf-8", on_bad_lines="skip")
+    except Exception:
+        composition = csv_words_util.read_csv(composition_file, encoding="ISO-8859-1", on_bad_lines="skip")
     num_topics = len(composition.columns) - 2
     composition.columns = ["Document ID", "Document"] + [f"Topic {i}" for i in range(1, num_topics + 1)]
 

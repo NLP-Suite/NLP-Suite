@@ -1,4 +1,4 @@
-"""Self-updater check, without clicking (docs/future-work.md §14), for a release that is not published yet.
+"""Self-updater check, without clicking (docs/future-work.md, Release checks), for a release that is not published yet.
 
     python self_update_check.py <old release zip> <candidate zip> <work dir>
 
@@ -9,7 +9,8 @@
    the update question; every message printed; a warning or error fails the check). The download, the
    unpacking, the user-file scan and the swap script (PowerShell on Windows) are the release's real code.
 4. Waits for the swap script, then checks: the install is the candidate (every candidate file there, same
-   size), the user's three additions came over, the backup is marked complete.
+   size, except the user's config/ and reminders.csv), the user's three additions came over, the user's
+   reminders.csv is kept as it was, the backup is marked complete.
 5. Runs the NEW release's remove_previous_version() on its own python-env, as the menu does at start, and
    checks the backup is gone.
 Exit 0 when every check passes. The swap script's log is printed at the end.
@@ -31,6 +32,9 @@ USER_LIB_FILE = os.path.join("lib", "my_own_wordlist.txt")
 USER_FOLDER_FILE = os.path.join("My corpus", "doc1.txt")
 CONFIG_FILE = os.path.join("config", "NLP_default_IO_config.csv")
 CONFIG_LINE = "self-update check line"
+# the updater keeps the user's reminders (which ones they turned off); a tool that checks a reminder writes its
+# current text over the old one, so the candidate's reminders.csv may differ from the kept copy
+REMINDERS_FILE = os.path.join("reminders", "reminders.csv")
 
 # Runs inside the old release's python-env. argv: app, url, size, version
 INNER = r"""
@@ -133,6 +137,8 @@ def main(old_zip, cand_zip, work):
     os.makedirs(os.path.join(install, "config"), exist_ok=True)
     with open(os.path.join(install, CONFIG_FILE), "a", encoding="utf-8") as f:
         f.write(CONFIG_LINE + "\n")
+    with open(os.path.join(install, REMINDERS_FILE), "rb") as f:
+        user_reminders = f.read()
 
     served = os.path.join(work, "served")
     os.makedirs(served, exist_ok=True)
@@ -169,14 +175,17 @@ def main(old_zip, cand_zip, work):
 
     want = files_with_sizes(clean)
     have = files_with_sizes(install) if os.path.isdir(install) else {}
-    missing = [r for r in want if r not in have and not r.startswith("config" + os.sep)]
-    resized = [r for r in want if r in have and have[r] != want[r] and not r.startswith("config" + os.sep)]
+    kept = lambda r: r.startswith("config" + os.sep) or r == REMINDERS_FILE  # noqa: E731
+    missing = [r for r in want if r not in have and not kept(r)]
+    resized = [r for r in want if r in have and have[r] != want[r] and not kept(r)]
     check(not missing, f"every candidate file is in the install ({len(missing)} missing: {missing[:5]})")
     check(not resized, f"and has the candidate's size ({len(resized)} differ: {resized[:5]})")
     with open(os.path.join(install, "lib", "release_version.txt"), encoding="utf-8") as f:
         check(f.read().strip() == version, "lib/release_version.txt is the candidate's")
     check(os.path.isfile(os.path.join(install, USER_LIB_FILE)), f"the user's {USER_LIB_FILE} came over")
     check(os.path.isfile(os.path.join(install, USER_FOLDER_FILE)), f"the user's {USER_FOLDER_FILE} came over")
+    rem = os.path.join(install, REMINDERS_FILE)
+    check(os.path.isfile(rem) and open(rem, "rb").read() == user_reminders, f"the user's {REMINDERS_FILE} is kept")
     cfg = os.path.join(install, CONFIG_FILE)
     check(os.path.isfile(cfg) and CONFIG_LINE in open(cfg, encoding="utf-8").read(), "the user's config line came over")
     check(os.path.isfile(os.path.join(backup, "NLP_Suite_previous_version.txt")), "the backup is marked complete")

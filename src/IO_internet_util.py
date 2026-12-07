@@ -4,6 +4,7 @@
 # 								['os', 'tkinter','urllib']) == False:
 # 	sys.exit(0)
 
+import os
 from tkinter import *
 import tkinter.messagebox as mb
 from urllib.request import urlopen  # to check internet connection
@@ -37,6 +38,71 @@ def internet_on():
         except Exception:
             continue
     return False
+
+
+GITHUB_RELEASE_ENV = "NLP_SUITE_GITHUB_RELEASE"
+_RELEASE_URL = "https://raw.githubusercontent.com/NLP-Suite/NLP-Suite/current-stable/lib/release_version.txt"
+
+
+def fetch_GitHub_release_version():
+    """The newest release on GitHub ('1.6.50'), or '0.0.0' when it cannot be checked. No Tk: safe on a thread.
+
+    Asked once per session: every window used to ask GitHub before it could be used, up to about 30 s on a
+    blocked network. The answer is kept in the environment, which the windows the
+    menu starts inherit. A failure is not kept, so the next window tries again.
+    """
+    cached = os.environ.get(GITHUB_RELEASE_ENV, "").strip()
+    if cached:
+        return cached
+    # A non-essential check: offline it must stay quiet; the 0.0.0 shown top-left already says "couldn't check".
+    if not internet_on():
+        print("NLP Suite version check: no internet connection; the latest release on GitHub was not checked.")  # noqa: T201 (quiet by design)
+        return "0.0.0"
+    # requests is imported here, not at the top: importing it costs about 1.3 s
+    import requests
+
+    # a single transient blip (DNS hiccup, momentary SSL, slow IPv6->IPv4 fallback) must not nag the user:
+    # retry a few times with a short timeout, then fail quietly to the console
+    last_err = None
+    for _attempt in range(3):
+        try:
+            resp = requests.get(_RELEASE_URL, timeout=6)
+            if resp.status_code == 200 and resp.text.strip():
+                version = resp.text.strip()
+                os.environ[GITHUB_RELEASE_ENV] = version
+                return version
+            last_err = "HTTP " + str(resp.status_code)
+        except Exception as e:
+            last_err = type(e).__name__ + ": " + str(e)
+    print(  # noqa: T201 (quiet by design: no popup for a non-essential check)
+        "NLP Suite version check: could not reach GitHub to check the latest release after 3 tries "
+        "(continuing with the current release). Detail: " + str(last_err)
+    )
+    return "0.0.0"
+
+
+def wait_for_server(port, process=None, timeout=60):
+    """Wait until a local server (the CoreNLP server: port 9000) accepts connections. True if it does.
+
+    Replaces a fixed time.sleep(5): the server is often ready sooner, and on a
+    slow machine sometimes not after 5 s. Stops early, returning False, when process (the server's Popen)
+    has exited, and after timeout seconds.
+    """
+    import socket
+    import time
+
+    end = time.monotonic() + timeout
+    while True:
+        try:
+            with socket.create_connection(("localhost", port), timeout=0.5):
+                return True
+        except OSError:
+            pass
+        if process is not None and process.poll() is not None:
+            return False
+        if time.monotonic() >= end:
+            return False
+        time.sleep(0.2)
 
 
 # if internet connection is available, return True #otherwise, pop up warning
@@ -123,9 +189,31 @@ def stanza_resources_dir():
     Since Stanza 1.10 this is a per-version cache folder (STANZA_RESOURCES_DIR if set), e.g.
     ~/Library/Caches/stanza/1.14.0/resources on Mac. The old ~/stanza_resources is no longer used; checking
     it made the model look missing on every machine, so it was re-downloaded at every import (issue #1703)."""
+    fast = _stanza_resources_dir_without_stanza()
+    if fast:
+        return fast
     from stanza.resources.common import DEFAULT_MODEL_DIR
 
     return DEFAULT_MODEL_DIR
+
+
+def _stanza_resources_dir_without_stanza():
+    """Stanza's DEFAULT_MODEL_DIR, computed as Stanza computes it but without importing Stanza (3.4 s on a Mac,
+    paid by the Parser & language setup window only to list the languages). None if it cannot be worked out."""
+    import importlib.util
+    import re
+
+    if os.getenv("STANZA_RESOURCES_DIR"):
+        return os.getenv("STANZA_RESOURCES_DIR")
+    try:
+        spec = importlib.util.find_spec("stanza")
+        with open(os.path.join(os.path.dirname(spec.origin), "_version.py"), encoding="utf-8") as f:
+            version = re.search(r"__resources_version__\s*=\s*['\"]([^'\"]+)['\"]", f.read()).group(1)
+        from platformdirs import user_cache_dir
+
+        return os.path.join(user_cache_dir("stanza", "StanfordNLP", version), "resources")
+    except Exception:  # no stanza, or its layout changed: ask Stanza itself
+        return None
 
 
 def _fetch_stanza_resources_json(model_dir):

@@ -1,4 +1,4 @@
-# SRL bridge - runs in the NLP Suite's main (3.11) env. Semantic Role Labeling cannot run in the
+# SRL bridge - runs in the NLP Suite's main (3.13) env. Semantic Role Labeling cannot run in the
 # Suite's environment (Riccorl/transformer-srl pins a legacy 2020-2022 stack: torch 1.7, allennlp
 # 1.2, spaCy 2.x, Python 3.8). So SRL runs in a SEPARATE isolated Python 3.8 env, invoked here as a
 # subprocess - the same pattern by which CoreNLP runs as a separate Java process.
@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tkinter.messagebox as mb
 
+import csv_words_util
 import GUI_util
 import IO_files_util
 import IO_user_interface_util
@@ -101,6 +102,12 @@ def is_available():
     return bool(srl_python()) and os.path.isfile(SRL_WORKER) and bool(srl_model())
 
 
+def _downloaded_build():
+    import IO_libraries_util
+
+    return IO_libraries_util.downloaded_build()
+
+
 def availability_message():
     """Human-readable reason SRL can't run, for surfacing to the user (no silent failure)."""
     missing = []
@@ -110,8 +117,9 @@ def availability_message():
         missing.append("the SRL model (lib/SRL/%s)" % _MODEL_FILENAME)
     if not os.path.isfile(SRL_WORKER):
         missing.append("the SRL worker script (src/SRL_worker.py)")
-    if getattr(sys, "frozen", False):
-        # the downloaded (zip) NLP Suite has no conda and no setup_SRL.py
+    if _downloaded_build():
+        # the downloaded (zip) NLP Suite has no conda and no setup_SRL.py. Its tools run on the bundled
+        # python-env, where sys.frozen is False, so test the install, not sys.frozen
         return (
             "Semantic Role Labeling is not included in the downloaded NLP Suite: it needs its own "
             "Python 3.8 environment, which cannot be bundled.\n\nSRL is available when the NLP Suite "
@@ -218,10 +226,9 @@ def _add_wordnet_column(srl_csv):
     IN CONTEXT with the Lesk algorithm against the row's Sentence (same approach as the WSD feature).
     Placed next to the SemLink 'VerbNet class'/'FrameNet frame' columns so the table carries all three
     sense inventories (WordNet, VerbNet, FrameNet) for the predicate. Errors are surfaced, not swallowed."""
-    import pandas as pd
 
     try:
-        df = pd.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
+        df = csv_words_util.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
     except Exception as e:
         mb.showwarning(
             title="SRL WordNet column", message="Could not read the SRL table to add the WordNet column:\n\n%s" % e
@@ -284,7 +291,7 @@ def _build_srl_visualizations(window, srl_csv, srl_dir, inputFilename, inputDir,
     try:
         # 'VerbNet class' must stay a string: ids like '44' or '9.10' would be mangled to 44.0 / 9.1
         # if pandas infers the column as float.
-        df = pd.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
+        df = csv_words_util.read_csv(srl_csv, encoding="utf-8", on_bad_lines="skip", dtype={"VerbNet class": str})
     except Exception as e:
         mb.showwarning(title="SRL visualization", message="Could not read the SRL output for visualization:\n\n%s" % e)
         return outputs

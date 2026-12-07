@@ -61,9 +61,12 @@ def test_hc_runs_on_real_scikit_learn():
     except ImportError:
         pytest.skip("pandas/numpy not installed")
     try:
-        # another test file may have left scikit-learn/scipy stubs behind: hide them while this runs
+        # another test file may have left stubs behind: hide them while this runs. Besides scikit-learn and
+        # scipy, that means the array libraries scipy's array-API check looks up in sys.modules (a stubbed
+        # torch made it raise "issubclass() arg 2 must be a class" in a full local run)
         with patch.dict(sys.modules):
-            for m in [k for k, v in sys.modules.items() if k.split(".")[0] in ("sklearn", "scipy")]:
+            hide = ("sklearn", "scipy", "torch", "jax", "cupy", "dask", "sparse", "ndonnx", "numpy")
+            for m in [k for k, v in sys.modules.items() if k.split(".")[0] in hide]:
                 if isinstance(sys.modules[m], MagicMock):
                     del sys.modules[m]
             try:
@@ -195,3 +198,71 @@ def test_best_k_helpers_match_the_loop_versions():
         assert np.isclose(mod.compute_dispersion_coeff(consensus), ref_dispersion(consensus))
     finally:
         _real_pandas.swap_out(saved)
+
+
+def test_svd_modes_get_the_same_sign_on_every_machine():
+    """A mode flipped by a different CPU's LAPACK comes back with the same sign (shape-of-stories positive/negative)."""
+    try:
+        _, saved = _real_pandas.swap_in()
+    except ImportError:
+        pytest.skip("numpy not installed")
+    try:
+        import numpy as np
+
+        stubs = {
+            m: MagicMock()
+            for m in (
+                "matplotlib",
+                "matplotlib.pyplot",
+                "scipy",
+                "scipy.cluster",
+                "scipy.cluster.hierarchy",
+                "scipy.linalg",
+                "sklearn",
+                "sklearn.cluster",
+                "sklearn.decomposition",
+                "tqdm",
+            )
+        }
+        stubs.update(_LOCAL_STUBS)
+        with patch.dict(sys.modules, stubs):
+            mod = _load("_sos_clustering_sign")
+        a = np.random.default_rng(1).random((6, 4)) - 0.5  # 6 stories, 4 points each
+        U, s, VT = np.linalg.svd(a)
+        flipped_U, flipped_VT = U.copy(), VT.copy()
+        flipped_U[:, 1] *= -1
+        flipped_VT[1] *= -1  # the same decomposition, with mode 1's sign flipped
+        U1, VT1 = mod.sign_fixed(U, VT)
+        U2, VT2 = mod.sign_fixed(flipped_U, flipped_VT)
+        assert np.allclose(U1, U2) and np.allclose(VT1, VT2)
+        assert all(row[np.argmax(np.abs(row))] > 0 for row in VT1)
+        assert np.allclose(U1[:, :4] @ np.diag(s) @ VT1, a)  # still the same matrix
+    finally:
+        _real_pandas.swap_out(saved)
+
+
+def test_best_k_candidates_stop_at_the_arc_length():
+    """Best k fitted NMF for k = 2..149 on arcs of 10 points: a 10-row matrix has no more than 10 independent
+    shapes, so 139 of the 148 k values, 50 fits each, only added time (203 of 229 s on 100 documents, tool sweep
+    4 Dec 2026). k now stops at the arc length and at the smallest sample of documents."""
+    stubs = dict(_LOCAL_STUBS)
+    for m in (
+        "matplotlib",
+        "matplotlib.pyplot",
+        "scipy",
+        "scipy.cluster",
+        "scipy.cluster.hierarchy",
+        "scipy.linalg",
+        "sklearn",
+        "sklearn.cluster",
+        "sklearn.decomposition",
+        "tqdm",
+    ):
+        if m not in sys.modules:
+            stubs[m] = MagicMock()
+    with patch.dict(sys.modules, stubs):
+        mod = _load("_sos_clustering_k")
+    assert list(mod.best_k_candidates(10, [80, 79, 83])) == list(range(2, 11))
+    assert list(mod.best_k_candidates(10, [4, 5])) == [2, 3, 4]
+    assert list(mod.best_k_candidates(500, [400])) == list(range(2, 150))  # the old ceiling stays
+    assert list(mod.best_k_candidates(10, [1])) == []

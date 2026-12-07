@@ -28,7 +28,8 @@ USAGE
 it). `compare` lists a recipe as SLOWER when it took 1.5x as long and 10 s more (for review: timings depend
 on the machine's load). `run` can also take a source checkout (a folder with src/ and lib/ and no python-env): it then uses this
 Python. --only and --skip take recipe names or fnmatch patterns (e.g. 'sentiment_*'). `compare` exits 1 when
-the candidate lost something the baseline had (docs/future-work.md §14 lists the known noise).
+the candidate lost something the baseline had (docs/future-work.md, Release checks, lists the known noise).
+SWEEP_PROFILE=1 writes a cProfile of each run to <sweep dir>/profiles/<recipe>.prof.
 NLP_SILENT=1 and DO_NOT_TRACK=1 are set for you. Outputs: <sweep dir>/<recipe>/, logs/, report.jsonl, report.md.
 """
 
@@ -113,6 +114,13 @@ def prepare_inputs(bundle, sweep, corpus=None):
     docs = os.path.join(inputs, "docs")
     shutil.rmtree(docs, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, "fixtures", "sweep_docs"), docs)
+    # a synthetic PC-ACE database (xlsx tables) for the PC-ACE analyzer; none ships with the Suite
+    pcace = os.path.join(inputs, "pcace")
+    shutil.rmtree(pcace, ignore_errors=True)
+    sys.path.insert(0, os.path.join(HERE, "fixtures"))
+    import pcace_mock
+
+    pcace_mock.write(pcace)
     if corpus:
         for name in sorted(os.listdir(corpus)):
             if name.endswith(".txt"):
@@ -392,7 +400,18 @@ def run_one(name, bundle, sweep, external_config=None):
                     setattr(gui, var, value)
             if r.tab >= 0:
                 gui.notebook.select(r.tab)
-            getattr(gui, r.call)(*r.args)
+            if os.environ.get("SWEEP_PROFILE"):
+                # SWEEP_PROFILE=1: a cProfile of the run, in <sweep>/profiles/, outside the recipe's own outputs
+                import cProfile
+
+                os.makedirs(os.path.join(sweep, "profiles"), exist_ok=True)
+                profile = cProfile.Profile()
+                try:
+                    profile.runcall(getattr(gui, r.call), *r.args)
+                finally:
+                    profile.dump_stats(os.path.join(sweep, "profiles", name + ".prof"))
+            else:
+                getattr(gui, r.call)(*r.args)
         except SystemExit as e:  # the Suite calls sys.exit() on missing packages
             record.update(status="FAILED", error=f"SystemExit({e.code!r})", traceback=traceback.format_exc())
         except BaseException as e:  # noqa: BLE001 (the point is to record it)
@@ -481,7 +500,7 @@ def set_package(config_dir, package):
 def resolve_input(spec, sweep, bundle):
     """(input folder, input file) for a recipe's input or csv spec."""
     inputs = os.path.join(sweep, "_inputs")
-    if spec in ("articles", "stories", "docs"):
+    if spec in ("articles", "stories", "docs", "pcace"):
         return os.path.join(inputs, spec), ""
     if spec.startswith("docs:"):  # one fixture file, e.g. docs:article.pdf
         return "", os.path.join(inputs, "docs", spec[5:])
@@ -502,7 +521,8 @@ def set_io(GUI_util, out_dir, input_dir, input_file):
     GUI_util.input_main_dir_path.set("" if input_file else input_dir)
     GUI_util.output_dir_path.set(out_dir)
     GUI_util.open_csv_output_checkbox.set(0)
-    GUI_util.charts_package_options_widget.set("Excel")
+    # NLP_SWEEP_CHARTS=Plotly runs the sweep with Plotly charts (html) instead of Excel ones
+    GUI_util.charts_package_options_widget.set(os.environ.get("NLP_SWEEP_CHARTS", "Excel"))
     GUI_util.data_transformation_options_widget.set("No transformation")
     GUI_util.config_filename_selected_config.set("NLP_default_IO_config.csv")
 

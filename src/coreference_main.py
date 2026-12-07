@@ -29,8 +29,6 @@ import GUI_util
 import IO_files_util
 import reminders_util
 import run_script_util
-import Stanford_CoreNLP_coreference_util
-import Stanza_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
@@ -39,6 +37,9 @@ files_to_open = []
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_coreference_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -305,7 +306,7 @@ input_main_dir_path = GUI_util.input_main_dir_path
 
 
 def clear(e):
-    CoRef_var.set("Stanford CoreNLP")
+    CoRef_var.set(config_util.default_coref_package(config_util.read_NLP_package_language_config()[4]))
     manual_Coref_var.set(0)
     manual_Coref_checkbox.configure(state="disabled")
     corefed_txt_file_var.set("")
@@ -345,7 +346,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, CoRef_lb, True
 )
 
-CoRef_var.set("Stanford CoreNLP")
+CoRef_var.set(config_util.default_coref_package(config_util.read_NLP_package_language_config()[4]))
 CoRef_var_menu = tk.OptionMenu(window, CoRef_var, "Stanford CoreNLP", "Stanza", "BERT")
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -359,20 +360,27 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.labels_x_coordinate,
-    "Select the NLP package for coreference resolution.\n\nStanford CoreNLP: requires Java and CoreNLP installed; supports English and Chinese.\nStanza: pure Python, no Java needed; currently supports English only.\nBERT (fastcoref): English only; the first run downloads its model (about 500 MB).",
+    "Select the NLP package for coreference resolution.\n\nStanford CoreNLP: requires Java and CoreNLP installed; supports English and Chinese.\nStanza: pure Python, no Java needed; a large model, accurate but slow (minutes per document on a laptop).\nBERT (fastcoref, the default for English): English only, and much faster than Stanza; the first run downloads its model (about 500 MB).",
 )
+
+
+def _fastcoref_downloaded():
+    import fastcoref_vendored
+
+    model = "models--" + fastcoref_vendored.MODEL_ID.replace("/", "--")
+    return os.path.isdir(os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub", model))
 
 
 def activate_options(*args):
     selected = CoRef_var.get()
-    if selected == "BERT":
+    # only while its model still has to be downloaded: BERT is the English default, so this also runs on Reset
+    if selected == "BERT" and not _fastcoref_downloaded():
         mb.showwarning(
             title="BERT coreference (fastcoref)",
             message="BERT coreference uses the 'fastcoref' neural model (English only).\n\n"
             "fastcoref is part of the NLP Suite; the first run "
             "downloads its model (~500 MB) and needs an internet connection.\n\n"
-            "Unlike CoreNLP/Stanza (pronominal only), it also clusters nominal mentions, "
-            "but the NLP Suite replaces only pronouns with their referent.",
+            "The NLP Suite replaces only pronouns with their referent.",
         )
 
 
@@ -533,7 +541,7 @@ TIPS_lookup = {
     "Stanford CoreNLP supported languages": "TIPS_NLP_Stanford CoreNLP supported languages.pdf",
     "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
     "Stanza coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
 }

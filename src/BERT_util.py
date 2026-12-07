@@ -223,8 +223,11 @@ def word_embeddings_BERT(
     remove_stopwords_var,
     configFileName,
 ):
-    _bert_first_download_alert("sentence-transformers/all-distilroberta-v1")
-    model = SentenceTransformer("sentence-transformers/all-distilroberta-v1")
+    import embedding_model_util
+
+    # the model chosen in the Parser & language setup, or all-distilroberta-v1, the one word embeddings always used
+    model_id = embedding_model_util.model_for("word embeddings")
+    _bert_first_download_alert(model_id)
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
@@ -322,12 +325,21 @@ def word_embeddings_BERT(
         f"\nStarted running BERT Word2Vec model on {len(_unique_words)} distinct words "
         f"({len(words_to_embed)} tokens) at {time.asctime(time.localtime(time.time()))}"
     )
-    word_vectors = model.encode(_unique_words)
+    # In context (#1671): each word's vector is the mean of its vectors in the corpus's own sentences, so it
+    # describes how this corpus uses the word (it used to be the word encoded alone: general English).
+    import bert_context_embeddings_util
 
-    # Creates key-value pairs of words and their corresponding vectors to be added to csv file output
-    # showing words and their corresponding multidimensional vectors
-    for w, e in zip(_unique_words, word_vectors):
-        word_embeddings[w] = e
+    word_embeddings, _ = bert_context_embeddings_util.contextual_word_vectors(
+        [words for _doc, sentence_words in doc_sentences for _s, words in sentence_words], set(_unique_words), model_id
+    )
+    # a word that only occurs past the model's length limit: encoded alone, as before
+    _alone = [w for w in _unique_words if w not in word_embeddings]
+    if _alone:
+        model = SentenceTransformer(model_id)
+        for w, e in zip(_alone, model.encode(_alone), strict=True):
+            word_embeddings[w] = e
+    word_embeddings = {w: word_embeddings[w] for w in _unique_words}  # first-occurrence order, as before
+    word_vectors = [word_embeddings[w] for w in _unique_words]  # the distances step takes them in this order
 
     # progress note (NOT the finish -- the real "Finished running BERT word embeddings at HH:MM
     # taking ..." timed_alert fires at the end of this function). Reworded off the old raw-asctime
@@ -337,7 +349,8 @@ def word_embeddings_BERT(
 
     # Plotting the word embeddings
     ## visualization
-    if "Do not plot" not in vis_menu_var:
+    # fewer than two words: no t-SNE map (word2vec_tsne_plot_util.tsne_perplexity, #1534)
+    if "Do not plot" not in vis_menu_var and len(word_embeddings) >= 2:
         # t-SNE is ~O(n^2): run it on the TOP-N most frequent words only, NOT every word. On a large
         # corpus (Harry Potter: 25k+ distinct words) t-SNE over all of them is effectively unbounded --
         # and a 25k-point map is an unreadable hairball anyway. top_words_var is the intended cap (the
@@ -347,7 +360,7 @@ def word_embeddings_BERT(
         _topn = int(top_words_var) if top_words_var else 0
         _plot_words = [w for w, _ in _word_freq.most_common(_topn)] if _topn > 0 else list(word_embeddings.keys())
         _plot_vectors = _np.array([word_embeddings[w] for w in _plot_words])
-        _perplexity = float(max(1, min(30, len(_plot_words) - 1)))
+        _perplexity = word2vec_tsne_plot_util.tsne_perplexity(max(2, len(_plot_words)))
         print(
             f"\nStarted preparing charts via t-SNE for the top {len(_plot_words)} of "
             f"{len(word_embeddings)} distinct words at {time.asctime(time.localtime(time.time()))}"
@@ -574,6 +587,19 @@ def word_embeddings_BERT(
 # (514)" (#1722). Shape of Stories' default method and the sentiment GUI's BERT option both stopped there.
 SENTIMENT_PIPELINE_KWARGS = {"truncation": True, "max_length": 512}
 
+_sentiment_pipelines = {}
+
+
+def sentiment_pipeline(model_path):
+    """The sentiment pipeline for a model, built once per session. It was built for every file, so a 100-file
+    corpus loaded the model 100 times and asked huggingface.co about it each time (until the Hub rate-limited
+    the run with HTTP 429)."""
+    if model_path not in _sentiment_pipelines:
+        _sentiment_pipelines[model_path] = pipeline(
+            "sentiment-analysis", model=model_path, tokenizer=model_path, **SENTIMENT_PIPELINE_KWARGS
+        )
+    return _sentiment_pipelines[model_path]
+
 
 # Performs sentiment analysis using roBERTa model
 def sentiment_analysis_BERT(inputFilename, outputDir, outputFilename, mode, Document_ID, Document, model_path):
@@ -582,7 +608,7 @@ def sentiment_analysis_BERT(inputFilename, outputDir, outputFilename, mode, Docu
     # sentiment_task = pipeline("sentiment-analysis",
     #  model=model_path, tokenizer=model_path, max_length=512, truncation=True)
 
-    sentiment_task = pipeline("sentiment-analysis", model=model_path, tokenizer=model_path, **SENTIMENT_PIPELINE_KWARGS)
+    sentiment_task = sentiment_pipeline(model_path)
 
     with open(inputFilename, encoding="utf-8", errors="ignore") as myfile:
         fulltext = myfile.read()

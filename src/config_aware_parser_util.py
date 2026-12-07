@@ -53,9 +53,11 @@ class ConfigParser:
         self._cache_doc = None
         if "spacy" in p:
             self.kind = "spacy"
-            import spacy
+            import spacy_model_util
 
-            self._pipe = spacy.load(basic_NLP_util._lang_code(language) + "_core_web_sm")
+            self._pipe = spacy_model_util.load(
+                basic_NLP_util._lang_code(language), spacy_model_util.is_transformer(package)
+            )
         elif "stanford" in p or "corenlp" in p:
             self.kind = "corenlp"
             from stanfordcorenlp import StanfordCoreNLP  # python wrapper for Stanford CoreNLP
@@ -115,11 +117,11 @@ def configured_package_language():
     """(package, language) as selected in the NLP Suite setup; safe defaults if the config is unreadable."""
     try:
         cfg = config_util.read_NLP_package_language_config()
-        package = cfg[1] if (cfg and len(cfg) > 1 and cfg[1]) else "Stanford CoreNLP"
+        package = cfg[1] if (cfg and len(cfg) > 1 and cfg[1]) else "Stanza"
         language = cfg[4] if (cfg and len(cfg) > 4 and cfg[4]) else "English"
         return package, language
     except Exception:
-        return "Stanford CoreNLP", "English"
+        return "Stanza", "English"
 
 
 def requires_CoreNLP():

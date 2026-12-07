@@ -33,16 +33,17 @@ import sentiment_analysis_util
 import shape_of_stories_clustering_util as cl
 import shape_of_stories_vectorizer_util as vec
 import shape_of_stories_visualization_util as viz
-import spaCy_util
-import Stanford_CoreNLP_util
-import Stanza_util
-import statistics_txt_util
 
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import Stanford_CoreNLP_util
+    import statistics_txt_util
+    import spaCy_util
+    import Stanza_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -617,10 +618,9 @@ sentiment_analysis_menu = tk.OptionMenu(
     "Large Language Models (LLM):",
     "   BERT (English model)",
     "   BERT (Multilingual model)",
-    "Neural network approaches:",
+    "Legacy (older models, kept for comparison):",
     "   Stanford CoreNLP",
     "   Stanza",
-    "Dictionary approach:",
     "   spaCy",
     # the dictionary methods (ANEW, hedonometer, SentiWordNet, VADER) are in the Sentiment analysis GUI only:
     # Shape of Stories never computed them, and went on to read the txt folder as a csv (#1722)
@@ -1075,7 +1075,7 @@ readMe_message = (
     "   2. a set of TXT files or CSV files in a directory depending upon the options selected: compute sentiment scores (txt files); compute data-reduction shape-of-stories visuals (csv files).\n\n"
     "In OUTPUT the algorithms will produce sentiment analysis scores (if the option is selected) and a number of visual plots (e.g., sentiment arcs). "
     "\n\nPlease, use the 'Select INPUT/OUTPUT configuration' button to select the appropriate options. "
-    "Output files will be saved in a sub-directory called 'Shape of Stories' itself a subdirectory of the current default output directory; inside this 'Shape of Stories' subdirecory all files will be saved inside a further subdirectory with the name of the final part of the input directory.\n\n"
+    "Output files will be saved in a sub-directory called 'Shape of Stories' itself a subdirectory of the current default output directory; inside this 'Shape of Stories' subdirectory all files will be saved inside a further subdirectory with the name of the final part of the input directory.\n\n"
     "Two different types of approaches to SENTIMENT ANALYSIS are used: 1. neural network and 2. dictionary-based approaches.\n\nNeural network approaches, albeit slower, are far more reliable. The NLP Suite provides three neural network algorithms - BERT, Stanford CoreNLP, Stanza - and several dictionary-based ones - ANEW, hedonometer, NRC, SentiWordNet, spaCy (TextBlob), VADER. Shape of Stories offers the three neural network algorithms and spaCy; the other dictionary-based ones are in the Sentiment analysis GUI.\n\n"
     "Three different approaches to DATA REDUCTION are used: Hierarchical clustering (HC), Singular Value Decomposition (SVD), Non-Negative Matrix Factorization (NMF).\n\n"
     "During execution, the algorithm will ask the user to confirm three different PARAMETERS used by the data reduction algorithms: Window size, Sentiment Vector Size, Cluster (modes) size.\n\n"

@@ -31,7 +31,6 @@ from tkcolorpicker import askcolor
 import CoNLL_util
 import GIS_file_check_util
 import GIS_Google_pin_util
-import GIS_pipeline_util
 import GUI_IO_util
 import IO_csv_util
 import IO_files_util
@@ -48,6 +47,8 @@ import reminders_util
 
 def run():
     # widget values read here at RUN time (was: run_script_command lambda + run() params)
+    import GIS_pipeline_util
+
     inputFilename = GUI_util.inputFilename.get()
     inputDir = GUI_util.input_main_dir_path.get()
     outputDir = GUI_util.output_dir_path.get()
@@ -126,9 +127,25 @@ def run():
         )
         return
 
+    unused = GIS_Google_pin_util.unused_styling(
+        group=group_var,
+        icon=icon_var.get(),
+        specific_icon=specific_icon_var.get(),
+        name=name_var.get(),
+        color=color_var.get(),
+    )
+    if unused and not mb.askokcancel(
+        title="Styling options not used yet",
+        message="These options are not used yet:\n\n   "
+        + "\n   ".join(unused)
+        + "\n\nEvery place will be a red pushpin, described by its location, date, document and sentence "
+        "(and by the DESCRIPTION field you select for an already geocoded csv).\n\nRun anyway?",
+    ):
+        return
+
     datePresent = False
-    geocoder = "Nominatim"  # Nominatim performs too poorly and until we figure it out, we must geocode with Google
-    geocoder = "Google"
+    # Google only with a Google geocoder API key: without one, Google refuses every request
+    geocoder = GIS_pipeline_util.default_geocoder()
     encodingValue = "utf-8"
 
     reminders_util.checkReminder(
@@ -1360,7 +1377,7 @@ videos_lookup = {"No videos available": ""}
 videos_options = "No videos available"
 
 TIPS_lookup = {
-    "utf-8 encoding": "TIPS_NLP_Text encoding.pdf",
+    "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
     "Geocoding": "TIPS_NLP_GIS_Geocoding.pdf",
     "Geocoding: How to Improve Nominatim": "TIPS_NLP_GIS_Geocoding Nominatim.pdf",
     "Google Earth Pro": "TIPS_NLP_GIS_Google Earth Pro.pdf",

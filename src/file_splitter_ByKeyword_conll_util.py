@@ -21,8 +21,7 @@ if (
 import csv
 import os
 
-import pandas as pd
-
+import csv_words_util
 from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text
 
 
@@ -40,7 +39,7 @@ def run(inputCoNLL, outputPath, keyword, first_occurrence):
         head + os.sep + directory_name + "_subfiles&csv"
     )  # a directory will be built in the path of input conll table no matter what input outputPath is
     os.mkdir(outputPath)
-    df = pd.read_csv(
+    df = csv_words_util.read_csv(
         inputCoNLL, encoding="ISO-8859-1", on_bad_lines="skip"
     )  # problem of utf-8 enconding when read csv file:
     # https://stackoverflow.com/questions/18171739/unicodedecodeerror-when-reading-csv-file-in-pandas-with-python
