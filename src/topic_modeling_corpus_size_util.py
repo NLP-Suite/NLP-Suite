@@ -16,7 +16,7 @@
 # document - not a file count.
 #
 # So: an ERROR only where the method has nothing to work with, and ADVICE otherwise. See
-# TIPS_NLP_Topic modeling and corpus size.pdf.
+# TIPS_NLP_Topic modeling.pdf.
 _FEW_DOCUMENTS = 50
 
 

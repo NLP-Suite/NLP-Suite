@@ -911,10 +911,9 @@ videos_options = "Setup NLP package & language options 1", "Setup NLP package & 
 
 TIPS_lookup = {
     "Text encoding (utf-8)": "TIPS_NLP_Text encoding (utf-8).pdf",
-    "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
-    "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)": "TIPS_NLP_Stanford CoreNLP.pdf",
 }
-TIPS_options = "Text encoding (utf-8)", "Stanford CoreNLP memory issues", "Stanford CoreNLP performance & accuracy"
+TIPS_options = "Text encoding (utf-8)", "Stanford CoreNLP (parser, languages, speed and accuracy, memory)"
 
 
 # change the value of the readMe_message

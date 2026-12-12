@@ -2,36 +2,49 @@
 title: "Word clouds"
 ---
 
-# Visualizing Word Clouds
+A word cloud draws the words of a text in sizes proportional to how often they occur: the more frequent the word, the bigger. It is the quickest picture of what a text talks about, and the least exact. It has no order and no context, it cannot tell *good* from *not good*, and the eye reads size loosely, so two words of similar frequency can look very different (Viégas and Wattenberg 2008; Harris 2011). Use a cloud to start a question about a corpus, then answer it with counts: n-grams, word searches, the CoNLL table.
 
-## What is a word cloud?
+# The four services
 
-A word cloud (also known as tag cloud, or weighted list) is a visual representation of text data, typically used to depict keyword metadata (tags) on websites, or to visualize free-form text. **In word cloud representations the most frequent words in a document are graphically represented with larger sizes.** This helps in quickly visualizing the important words in a document.
+The **Word clouds** window offers four ways to draw a cloud, in its **Word cloud service** menu.
 
-The NLP Suite’s Wordclouds GUI draws word clouds itself (the Python WordCloud option) and also opens three free web-based word cloud programs: [TagCrowd](https://tagcrowd.com/), WordArt ([wordart.com](https://wordart.com/), formerly Tagul) and [Wordclouds](https://www.wordclouds.com/).
+- **Python WordCloud** (the default) draws the cloud on your computer with Andreas Mueller's WordCloud package, with no internet needed. It reads a txt file, a folder of txt files, or a csv file, and it has every option below.
+- **TagCrowd**, **WordArt** and **Wordclouds** are free websites. The window opens them in your browser; you paste the text or upload a file there and set the options on the site. They need an internet connection, and they read one text at a time: for a whole corpus, merge its files first with the **File merger** (see [File merger](<TIPS_NLP_File merger.pdf>)).
 
-Let’s take the following article from the _Atlanta Constitution_ of February 9, 1888, page 2:
+Here is an article from the *Atlanta Constitution* of February 9, 1888, about the lynching of a prisoner taken from the jail in Hinesville, Georgia, as TagCrowd draws it:
 
-> SHOT TO DEATH.
->
-> An Incendiary Put Out of the Way. ARMED MEN VISIT HINESVILLE JAIL,
->
-> Overpower the Jailer, Seize a Negro Prisoner and Riddle Him With Bullets—Great Excitement Prevails.
->
-> Savannah, February 8.—[Special.] —A few weeks ago a house and a warehouse were destroyed by fire in Hinesville, and all the circumstances pointed to its being the work of an incendiary. The people have been greatly wrought up in consequence. Intelligence received here tonight states that a negro was arrested there yesterday on the charge of burning the houses aforesaid. He is said to have confessed the deed, and implicated several in the crime. After a preliminary investigation, he was committed to jail in Hinesville. Last night a band of armed men overpowered the deputy sheriff, who had the prisoner in charge, and carrying him off the woods shot him to death. Great excitement prevails in that section.
+![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/01-0001-10.png)
 
-The words of this article would be displayed in [TagCrowd](http://tagcrowd.com/) like this.
+TagCrowd can lemmatize, so that *worked*, *works* and *working* count as one word, exclude a list of words you paste in, and show each word's count beside it:
 
-![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/0001-10.png)
+![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/02-0001-05.png)
 
-In all these word cloud programs, you can change fonts, colors, play with the images.
+# The options of Python WordCloud
 
-**The Python WordCloud option (Select png image file), WordArt (formerly Tagul, [wordart.com](https://wordart.com/)) and [Wordclouds](https://www.wordclouds.com/) also allow users to draw a word cloud in a specific shape.**
+**Which words.** **Max no. of words** (100 by default) caps the cloud; raise it if words you expect are missing. Four boxes, all ticked by default, clean the words first: **Stopwords** leaves out words such as *the*, *of* and *and* (see [Stopwords](<TIPS_NLP_Stopwords.pdf>)); **Lemmas** counts the forms of a word together; **Punctuation** leaves out punctuation; **Lowercase** stops a word from counting twice because it opens a sentence. Stanza does the lemmatizing, which on a large corpus takes a while. These four apply to txt files only, not to a csv file.
 
-The same newspaper article in WordArt (then called Tagul) looks like this, in the shape of a heart.
+**Words together.** **Collocations** keeps common pairs together (*South Carolina*, *White House*), at the cost of some words appearing twice, once alone and once in a pair. **Different colors by POS tags** colors words by part of speech: nouns red, verbs blue, adjectives green, adverbs grey.
 
-![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/0003-02.png)
+**Layout.** Give the cloud a **Title** (otherwise it is named after the input) and a **Font**. **Horizontal** sets every word horizontally, which is easier to read but fits fewer words.
 
-Perhaps, more appropriately, we could use the shape of the STOP sign:
+**A shape.** **Select png image** draws the cloud inside a picture, which must have a white background; **Prepare image (remove.bg)** opens a website that whitens a picture's background for you. **Image contour only** uses the picture's outline rather than the whole picture. WordArt and Wordclouds draw shapes too; here is the same article in WordArt, as a heart and as a stop sign:
 
-![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/0004-00.png)
+![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/01-0003-02.png)
+
+![](media/TIPS_NLP_Wordclouds_Visualizing_word_clouds/01-0004-00.png)
+
+# Clouds from a csv file
+
+Any csv file a tool writes can become a cloud: choose it as the input. A **CoNLL table** (see [Stanford CoreNLP CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)) is drawn at once, with words colored by part of speech. For another csv, choose the column to draw. Tick **Different colors for different columns (csv file as INPUT)** to give each column its own color: in a file of subjects, verbs and objects, for instance, choose each column under **csv field**, click **Pick color…**, and the cloud shows subjects in one color and objects in another. **Reset** clears the columns and colors.
+
+# What the window writes
+
+Python WordCloud writes the cloud as a png image in your output folder, one cloud for the whole input. For a folder of txt files, untick **Do not produce intermediate word cloud files when processing all txt files in a directory** to get a cloud for each file as well; on a large corpus that is many files.
+
+**Open another tool** opens **Statistics for csv files**, **Data visualization** or **Parsers & annotators** (to make the CoNLL table a cloud can color). For other ways to chart words and their frequencies, see [Charts](<TIPS_NLP_Charts.pdf>).
+
+# References
+
+- Harris, Jacob. 2011. “[Word Clouds Considered Harmful](https://www.niemanlab.org/2011/10/word-clouds-considered-harmful/).” *Nieman Lab*, October 13.
+- Mueller, Andreas. “[WordCloud for Python](https://amueller.github.io/word_cloud/).”
+- Viégas, Fernanda B. and Martin Wattenberg. 2008. “Tag Clouds and the Case for Vernacular Visualization.” *Interactions* 15 (4): 49–52.

@@ -64,7 +64,7 @@
   "map_row": [
    "Tick the checkbox to map the geocoded locations, with the software chosen in the menu: by default a Python folium pin map & heatmap.",
    "Google Maps requires an API key, asked for when you choose it. When applying for an API key you need to enter billing information, although it is very unlikely you will be charged since you are not producing maps on a massive scale (https://developers.google.com/maps/documentation/embed/get-api-key).",
-   "QGIS: the NLP Suite does not drive QGIS; choose any of the options to geocode your locations and write the kml file, then import that file into QGIS. The TIPS menu carries 24 QGIS documents covering the whole process."
+   "QGIS: the NLP Suite does not drive QGIS; choose any of the options to geocode your locations and write the kml file, then import that file into QGIS. The TIPS menu carries three QGIS documents covering the whole process: getting your data in, making maps, and problems."
   ],
   "API_row": "Select the Google API key you wish to see, then click on the ↗ to open its config file and view or change the key. The row shows while Google geocodes or maps."
  },
@@ -198,7 +198,7 @@
    "Please, select the memory size Stanford CoreNLP will use. Default memory is 4. Lower this value if CoreNLP runs out of resources.\n   For CoreNLP co-reference resolution you may wish to increase the memory size when processing larger files (compatibly with the memory size of your machine).",
    "Longer documents affect performace. Stanford CoreNLP has a limit of 100,000 characters processed (the NLP Suite limits this to 90,000 as default). If you run into performance issues you may wish to further reduce the document size.",
    "Sentence length also affect performance. The Stanford CoreNLP recommendation is to limit sentence length to 70 or 100 words.\n   You may wish to compute the sentence length of your document(s) so that perhaps you can edit the longer sentences.",
-   "On these issues, please, read carefully the TIPS_NLP_Stanford CoreNLP memory issues.pdf.{msg_Esc}{msg_save_uponClose}"
+   "On these issues, please, read carefully the TIPS file Stanford CoreNLP (the memory section).{msg_Esc}{msg_save_uponClose}"
   ],
   "embedding_model_lb": [
    "Please, using the dropdown menu, select the sentence-embedding model used by four tools: BERTopic topic modeling, semantic similarity, BERT word embeddings and the text classifier (its Meaning features).",
@@ -469,9 +469,9 @@
   "complexity_readability_analysis_checkbox": [
    "Please, tick the 'Complexity/readability analysis' checkbox if you wish to analyze the complexity or readability of sentences and documents.",
    "Use the dropdown menu to select the type of analysis to run.",
-   "   1. Sentence complexity to provide different measures of sentence complexity: Yngve Depth, Frazier Depth, and Frazier Sum. These measures are closely associated to the sentence clause structure. The Frazier and Yngve scores are very similar, with one key difference: while the Frazier score measures the depth of a syntactic tree, the Yngve score measures the breadth of the tree.",
+   "   1. Sentence complexity to provide different measures of sentence complexity: Yngve Depth, Frazier Depth, and Frazier Sum. These measures are closely associated to the sentence clause structure. Both read the sentence's phrase-structure tree word by word. Yngve depth counts, at each word, the phrases still to come: what a reader must hold in mind. Frazier depth gives a word a point for each phrase it starts, so a sentence that opens many phrases at once scores high. Compare sentences of different lengths by the scores (means), not the sums.",
    "The sentence complexity algorithm is based on Stanza.",
-   "   2. Text readability to compute various measures of text readability.\n 12 readability score requires highschool education;\n 16 readability score requires college education;\n 18 readability score requires master education;\n 24 readability score requires doctoral education;\n >24 readability score requires postdoc education.",
+   "   2. Text readability to compute various measures of text readability. Most of the formulas give a US school grade: 8 means an eighth grader should manage the text, 13 and above college level. Flesch Reading Ease runs the other way: higher is easier (60 to 70 is plain English, below 30 academic prose). Dale-Chall has a scale of its own (9 to 9.9 is college).",
    "The text readability algorithm is based on textstat.",
    "Why readability scores can be negative or extreme",
    "The readability formulas (Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, Coleman-Liau, ARI) were calibrated in the 1940s-1970s for typical English prose. Edge cases can produce unexpected values:",
@@ -581,12 +581,12 @@
   ],
   "sentence_complexity": [
    "Please, tick the checkbox if you wish to run the sentence complexity algorithm to provide different measures of sentence complexity: Yngve Depth, Frazier Depth, and Frazier Sum. These measures are closely associated to the sentence clause structure.",
-   "The Frazier and Yngve scores are very similar, with one key difference: while the Frazier score measures the depth of a syntactic tree, the Yngve score measures the breadth of the tree.",
+   "Both read the sentence's phrase-structure tree word by word. Yngve depth counts, at each word, the phrases still to come: what a reader must hold in mind. Frazier depth gives a word a point for each phrase it starts, so a sentence that opens many phrases at once scores high. Compare sentences of different lengths by the scores (means), not the sums.",
    "In INPUT, the script expects a single txt file or a directory with a set of txt files.{msg_Esc}"
   ],
   "text_readability": [
-   "Please, tick the checkbox if you wish to run the Python 3 sentence_text_readability function to compute various measures of text readability, also closely associated to the sentence clause structure.",
-   "  12 readability score requires highschool education;\n  16 readability score requires college education;\n  18 readability score requires master education;\n  24 readability score requires doctoral education;\n  >24 readability score requires postdoc education.",
+   "Please, tick the checkbox if you wish to compute eight measures of text readability (textstat) and their consensus grade. They estimate how hard a text is to read from the length of its sentences and words.",
+   "Most of the formulas give a US school grade: 8 means an eighth grader should manage the text, 13 and above college level. Flesch Reading Ease runs the other way: higher is easier (60 to 70 is plain English, below 30 academic prose). Dale-Chall has a scale of its own (9 to 9.9 is college).",
    "In INPUT, the script expects a single txt file or a directory with a set of txt files.",
    "In OUTPUT, the script produces a txt file with readability scores for an entire text and a csv file with readability scores for each sentence in a text.{msg_Esc}"
   ],

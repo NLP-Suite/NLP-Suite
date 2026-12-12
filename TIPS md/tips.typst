@@ -4,7 +4,7 @@
 #let muted = luma(110)
 #let hairline = 0.5pt + luma(215)
 
-#let conf(title: none, doc) = {
+#let conf(title: none, updated: none, doc) = {
   set document(title: title)
   set page(
     paper: "us-letter",
@@ -34,9 +34,10 @@
   // headings: weight and size, no colour; level 1 gets room above it
   set heading(numbering: none)
   show heading: set text(weight: "bold", hyphenate: false)
-  show heading.where(level: 1): it => block(above: 1.45em, below: 0.65em, text(size: 14.5pt, it.body))
-  show heading.where(level: 2): it => block(above: 1.2em, below: 0.55em, text(size: 12pt, it.body))
-  show heading.where(level: 3): it => block(above: 1em, below: 0.5em, text(size: 11pt, it.body))
+  show heading.where(level: 1): it => block(above: 1.45em, below: 0.65em, text(size: 15pt, it.body))
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.55em, text(size: 13pt, it.body))
+  // level 3 is the size of the text, so it is told from bold words by its colour
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.5em, text(size: 11.5pt, fill: accent, it.body))
   show heading.where(level: 4): it => block(above: 1em, below: 0.5em, text(size: 11pt, weight: "regular", style: "italic", it.body))
 
   set list(marker: text(fill: accent, size: 0.9em, [•]), indent: 0.2em, body-indent: 0.6em, spacing: 0.55em)
@@ -78,6 +79,7 @@
       spacing: 9pt,
       text(size: 8.5pt, weight: "bold", fill: accent, tracking: 0.1em, upper[NLP Suite · TIPS]),
       text(size: 21pt, weight: "bold", fill: luma(15), hyphenate: false, title),
+      ..if updated != none { (text(size: 8.5pt, fill: muted)[Updated #updated],) },
       line(length: 100%, stroke: hairline),
     ))
   }
@@ -94,6 +96,9 @@ $endfor$
 #show: doc => conf(
 $if(title)$
   title: [$title$],
+$endif$
+$if(updated)$
+  updated: [$updated$],
 $endif$
   doc,
 )

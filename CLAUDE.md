@@ -58,11 +58,11 @@ Ruff (lint + format, line length 120, target py313) and Pyright (standard mode, 
 
 ## Environment
 
-- Use an environment on the release's Python: python-build-standalone 3.13.18 (`20261124`, Tcl/Tk 9 on the Mac), the file `build-installers.yml` downloads, with `requirements.txt` and `requirements-<os>.txt` installed into it. Not Anaconda's 3.13: it segfaults in `test_word2vec_charts_util`, and its Tk is 8.6. On Cora's Mac it is `~/envs/NLP313` (`~/envs/NLP313/bin/python3`). Library versions are pinned in `requirements*.txt` (see the comments there for why).
+- Use an environment on the release's Python: python-build-standalone 3.13.18 (`20261124`, Tcl/Tk 9 on the Mac), the file `build-installers.yml` downloads, with `requirements.txt` and `requirements-<os>.txt` installed into it. Anaconda's 3.13 also passes the tests, but its Tk is 8.6, so on the Mac it does not show what the zip (Tk 9) shows. On Cora's Mac it is `~/envs/NLP313` (`~/envs/NLP313/bin/python3`). Library versions are pinned in `requirements*.txt` (see the comments there for why).
 - Run: `python src/NLP_menu_main.py`, or one tool: `python src/X_main.py`.
 
 ## Branches and releases
 
-- **`roberto`** is the integration branch: all PRs, yours and collaborators', target it. **`current-stable`** is what users get. The app's update check (`GUI_util.get_GitHub_release_version`) and `NLP_setup_update_util` read it. Only Roberto promotes `roberto` → `current-stable`.
+- **`roberto`** is the integration branch: all PRs, yours and collaborators', target it. **`current-stable`** is what users get. The app's update check (`GUI_util.get_GitHub_release_version`) and `NLP_setup_update_util` read it. Cora runs the releases (handed over by Roberto): promoting `roberto` → `current-stable` and tagging are hers.
 - Don't edit files already changed by an open PR.
 - **Release:** promote to `current-stable`, set `lib/release_version.txt` to the version (tag minus the `v`; CI fails the build if they differ), put the version's section at the top of `CHANGELOG.md`, then tag `v*` on `current-stable`. The tag builds nothing: `build-installers.yml` publishes the zips of the passing release-checks run for the tagged commit and refuses when there is none, so run the checks on the release branch first. Before tagging, unzip the built artifacts and confirm the Windows entry point, the Mac `Launch NLP Suite (Mac).command`, and that the app imports. When a release changes analysis code, also run the changed tools on the candidate's own `python-env`, not only the dev env: the build resolves unpinned packages fresh, so the zip's versions drift from a dev env built earlier (on 17 Nov the dev env had transformers 4.51.3, the zip the pinned 4.41.2).

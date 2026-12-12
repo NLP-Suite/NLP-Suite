@@ -594,20 +594,16 @@ videos_options = "No videos available"
 
 TIPS_lookup = {
     "Coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
-    "Stanford CoreNLP supported languages": "TIPS_NLP_Stanford CoreNLP supported languages.pdf",
-    "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)": "TIPS_NLP_Stanford CoreNLP.pdf",
     "Stanza coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
     "utf-8 encoding": "TIPS_NLP_Text encoding (utf-8).pdf",
-    "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
 }
 
 TIPS_options = (
     "Coreference resolution",
-    "Stanford CoreNLP supported languages",
-    "Stanford CoreNLP performance & accuracy",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)",
     "utf-8 encoding",
-    "Stanford CoreNLP memory issues",
     "csv files - Problems & solutions",
 )
 

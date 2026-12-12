@@ -318,7 +318,7 @@ videos_options = "No videos available"
 TIPS_lookup = {
     "Narrative analysis": "TIPS_NLP_Things to do with words Narrative analysis.pdf",
     "WordNet": "TIPS_NLP_WordNet.pdf",
-    "Stanford CoreNLP date extractor (NER normalized date)": "TIPS_NLP_Stanford CoreNLP date extractor.pdf",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)": "TIPS_NLP_Stanford CoreNLP annotators.pdf",
     "SVO (Subject-Verb-Object extractor)": "TIPS_NLP_SVO extraction and visualization.pdf",
     "Shape of stories": "TIPS_NLP_Shape of stories.pdf",
     "Annotator": "TIPS_NLP_Annotator.pdf",
@@ -327,7 +327,6 @@ TIPS_lookup = {
     "DBpedia ontology classes": "TIPS_NLP_Annotator DBpedia ontology classes.pdf",
     "YAGO (schema.org) ontology classes": "TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf",
     "Annotator (dictionary)": "TIPS_NLP_Annotator dictionary.pdf",
-    "Gender annotator": "TIPS_NLP_Stanford CoreNLP gender annotator.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Characters moving in time and space": "TIPS_NLP_Characters moving in time and space.pdf",
     "Character emotion arcs": "TIPS_NLP_Character emotion arcs.pdf",
@@ -335,14 +334,13 @@ TIPS_lookup = {
 }
 TIPS_options = (
     "Narrative analysis",
-    "Stanford CoreNLP date extractor (NER normalized date)",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)",
     "WordNet",
     "Annotator",
     "DBpedia",
     "DBpedia ontology classes",
     "YAGO",
     "YAGO (schema.org) ontology classes",
-    "Gender annotator",
     "Annotator (dictionary)",
     "SVO (Subject-Verb-Object extractor)",
     "Shape of stories",

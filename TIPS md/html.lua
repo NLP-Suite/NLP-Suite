@@ -104,9 +104,10 @@ function Table(tbl)
   end
   local rows = 0
   for _, body in ipairs(tbl.bodies) do rows = rows + #body.body end
-  -- a short table is kept on one page (it moves to the next if it does not fit); a long one may break
+  -- a short table is kept on one page (it moves to the next if it does not fit); a long one may break. Short is in
+  -- rows and in text: 20 rows of a sentence each fill most of a page, and kept together left a page nearly empty
   local open, close = "#[", "]"
-  if rows <= 20 then open, close = "#block(breakable: false)[", "]" end
+  if rows <= 20 and #pandoc.utils.stringify(tbl) <= 1500 then open, close = "#block(breakable: false)[", "]" end
   -- a table with many columns is set smaller, so its first column is not squeezed to a word a line
   if #tbl.colspecs >= 7 then open = open .. "#set text(size: 8.5pt)" end
   return {pandoc.RawBlock("typst", open), tbl, pandoc.RawBlock("typst", close)}

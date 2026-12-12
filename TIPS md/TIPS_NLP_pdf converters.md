@@ -221,4 +221,4 @@ A pdf breaks its lines wherever the page ran out of room. In a txt file those br
 
 [How the NLP Suite handles files](<TIPS_NLP_File handling in NLP Suite.pdf>)
 
-[Running from source: the NLP environment](<TIPS_NLP_Anaconda NLP environment pip.pdf>)
+[Running from source: the NLP environment](<TIPS_NLP_Running from source.pdf>)

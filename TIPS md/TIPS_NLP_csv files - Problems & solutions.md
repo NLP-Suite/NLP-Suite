@@ -69,20 +69,6 @@ The default spreadsheet used in Mac is Numbers. But… Mac blocks hyperlinks. If
 
 Many NLP Suite csv output files contain hyperlinks to the documents processed and their location on your computer. In Excel, by clicking on them, you will be able to read the file immediately for accuracy of results, saving you much grief. You would be prevented from doing this in Mac Numbers.
 
-## Weird characters in my csv file opened in Excel: Why do I get this?
+## Strange characters in Excel: why?
 
-When I open a csv file created by an NLP Suite Python script (e.g., n-grams) I get some weird characters, such as â€œ on my Windows laptop (not on a Mac). Such characters are not in the text file processed by the script in input.
-
-![](media/TIPS_NLP_csv_files_Problems_solutions/0004-01.png)
-
-Oddly, when the same csv file is used to create an Excel chart, the weird character disappears
-
-![](media/TIPS_NLP_csv_files_Problems_solutions/0004-03.png)
-
-And the weird character is not in the input text file either.
-
-![](media/TIPS_NLP_csv_files_Problems_solutions/0005-00.png)
-
-The weird character â€œ seems to be a csv display of the character “.
-
-While quotation marks and apostrophes seem innocuous, they can cause problems when the csv is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly (“ and ”, which lean like a 6 and a 9), some are straight (", the same mark at both ends). It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions. A **solution** is to replace all curly quote marks to straight ones before saving a csv file. ([why Excel shows odd characters](http://web.archive.org/web/20201022090759/https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-), archived)
+On Windows, a csv file double-clicked into Excel can show *â€œ* where the text has a curly quote (“), and similar pairs for other accented or special characters. The file is fine; Excel has read it in the wrong encoding. See [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>) for why and what to do.

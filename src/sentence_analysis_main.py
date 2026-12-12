@@ -342,8 +342,6 @@ TIPS_lookup = {
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
-    "Sentence length": "TIPS_NLP_Sentence length.pdf",
-    "Sentence complexity measures (CLAS)": "TIPS_NLP_Sentence complexity measures (CLAS).pdf",
 }
 TIPS_options = (
     "Clause analysis",
@@ -359,8 +357,6 @@ TIPS_options = (
     "Excel smoothing data series",
     "csv files - Problems & solutions",
     "Statistical measures",
-    "Sentence length",
-    "Sentence complexity measures (CLAS)",
 )
 
 

@@ -739,11 +739,9 @@ videos_lookup = {"Parsers & annotators": "https://youtu.be/ItEVxCXm2rc"}
 videos_options = "Parsers & annotators"
 
 TIPS_lookup = {
-    "Stanford CoreNLP download": "TIPS_NLP_Stanford CoreNLP download install run.pdf",
-    "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
-    "Stanford CoreNLP parser": "TIPS_NLP_Stanford CoreNLP parser.pdf",
-    "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
-    "Stanford CoreNLP OpenIE": "TIPS_NLP_Stanford CoreNLP OpenIE.pdf",
+    "Stanford CoreNLP download": "TIPS_NLP_Setup external software.pdf",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)": "TIPS_NLP_Stanford CoreNLP.pdf",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)": "TIPS_NLP_Stanford CoreNLP annotators.pdf",
     "Stanford CoreNLP coreference resolution": "TIPS_NLP_Coreference resolution.pdf",
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
@@ -752,21 +750,17 @@ TIPS_lookup = {
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",
-    "Stanford CoreNLP supported languages": "TIPS_NLP_Stanford CoreNLP supported languages.pdf",
     "CoNLL Table": "TIPS_NLP_Stanford CoreNLP CoNLL table.pdf",
     "CoreNLP NER (Named Entity Recognition)": "TIPS_NLP_NER tags across packages.pdf",
-    "NER tags across packages": "TIPS_NLP_NER tags across packages.pdf",
     "POSTAG (Part of Speech Tags)": "TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf",
     "DEPREL (Stanford Dependency Relations)": "TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf",
-    "Stanford CoreNLP gender annotator": "TIPS_NLP_Stanford CoreNLP gender annotator.pdf",
-    "Stanford CoreNLP date extractor (NER normalized date)": "TIPS_NLP_Stanford CoreNLP date extractor.pdf",
     "Sentiment analysis": "TIPS_NLP_Sentiment analysis.pdf",
     "Noun Analysis": "TIPS_NLP_Noun analysis.pdf",
     "Verb Analysis": "TIPS_NLP_Verb analysis.pdf",
     "Function Words Analysis": "TIPS_NLP_Function Words Analysis.pdf",
     "Clause Analysis": "TIPS_NLP_Clause analysis.pdf",
     "Universal dependencies": "TIPS_NLP_Universal dependencies.pdf",
-    "Java download install run": "TIPS_NLP_Java download install run.pdf",
+    "Running from source (Python, Java)": "TIPS_NLP_Running from source.pdf",
 }
 # 'Stanford CoreNLP quote annotator' NOT available
 TIPS_options = (
@@ -777,23 +771,17 @@ TIPS_options = (
     "Statistical measures",
     "English Language Benchmarks",
     "Things to do with words: Overall view",
-    "Stanford CoreNLP supported languages",
-    "Stanford CoreNLP performance & accuracy",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)",
     "Stanford CoreNLP download",
-    "Stanford CoreNLP parser",
-    "Stanford CoreNLP memory issues",
-    "Stanford CoreNLP date extractor (NER normalized date)",
     "Stanford CoreNLP coreference resolution",
-    "Stanford CoreNLP OpenIE",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)",
     "CoNLL Table",
     "POSTAG (Part of Speech Tags)",
     "DEPREL (Stanford Dependency Relations)",
     "CoreNLP NER (Named Entity Recognition)",
-    "NER tags across packages",
-    "Stanford CoreNLP gender annotator",
     "Sentiment analysis",
     "Things to do with words: Overall view",
-)  # , 'Java download install run','Universal dependencies'
+)  # , 'Running from source (Python, Java)','Universal dependencies'
 
 
 # change the value of the readMe_message

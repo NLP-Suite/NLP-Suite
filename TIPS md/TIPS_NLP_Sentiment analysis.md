@@ -2,97 +2,54 @@
 title: "Sentiment analysis"
 ---
 
-# Sentiment Analysis: What Is It?
+Sentiment analysis scores how positive or negative a text is, sentence by sentence. Some algorithms go further and score emotions (anger, fear, joy) or how calm or excited a word makes us feel. The **Sentiment analysis** window runs one algorithm, or all of them with **All algorithms**, and charts the scores along each document.
 
-Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level—whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive, negative, or neutral. Advanced, “beyond polarity” sentiment classification looks, for instance, at emotional states such as “angry,” “sad,” and “happy” (Wikipedia).
+# Choosing an algorithm
 
-## The Sentiment Analysis GUI
+The algorithms come in three families, as in the window’s **Algorithm** menu.
 
-The NLP Suite Sentiment Analysis GUI groups its algorithms in three families: large language models (BERT, with an English and a multilingual model), dictionary approaches (ANEW, hedonometer, NRC emotion wheel, VADER), and legacy models kept for comparison (Stanford CoreNLP, Stanza, spaCy (TextBlob), SentiWordNet). “All algorithms” runs them all. Character Emotion Arcs (NER + NRC), a character-level approach, is a tick beside the menu and runs with whichever algorithm is chosen. For BERT, see the TIPS “BERT Sentiment Analysis”.
+**Large language models.** BERT reads each sentence as a whole, so it handles negation (*not bad*), sarcasm and context far better than a word list. It is the best choice for most work. Use the English model for English and the multilingual one otherwise. See [BERT sentiment analysis](<TIPS_NLP_BERT Sentiment Analysis.pdf>).
 
-# A Neural-Network Approach to Sentiment Analysis: Stanford CoreNLP (Legacy)
+**Dictionary approaches.** These look each word up in a list of rated words and combine the ratings. They are fast, transparent (you can see why a sentence scored as it did) and easy to explain in a paper, but they miss what the words do together. On benchmarks they score below BERT (Ribeiro et al. 2016; Reagan et al. 2017).
 
-Stanford CoreNLP sentiment analysis annotator uses a neural network approach to sentiment analysis where each **sentence** in an input text document is assigned an integer number from 0 to 4 to indicate the sentiment of the sentence. Each sentiment number corresponds to one of the following labels:
+**Legacy models.** Stanford CoreNLP, Stanza, spaCy (TextBlob) and SentiWordNet are kept so you can compare with earlier work.
 
-- 0: very negative
+| Algorithm | What it scores | Scale, per sentence | Notes |
+|---|---|---|---|
+| BERT | sentiment | a label (negative, neutral, positive) and the model’s confidence in it, 0 to 1 | best overall; RoBERTa models from Cardiff NLP, English or multilingual (Barbieri et al. 2022) |
+| ANEW | sentiment (valence), arousal, dominance | 1 to 9, the mean and/or median of the words | ratings of 13,915 English lemmas (Warriner et al. 2013) |
+| Hedonometer | happiness | 0 to 10, the mean and/or median of the words; below 4 negative, above 6 positive | built for social media and news (Dodds et al. 2011) |
+| NRC (emotion wheel) | eight emotions: anger, anticipation, disgust, fear, joy, sadness, surprise, trust | the share of each emotion, and the dominant one | also draws Plutchik’s wheel of emotions for the corpus |
+| VADER | sentiment | −1 to 1 (“compound”); below −0.05 negative, above 0.05 positive | built for social media; handles emphasis (*GREAT!!!*) and some negation (Hutto and Gilbert 2014) |
+| Stanford CoreNLP | sentiment | 0 (very negative) to 4 (very positive) | a neural model of the sentence’s grammatical structure (Socher et al. 2013) |
+| Stanza | sentiment | 0 negative, 1 neutral, 2 positive | |
+| spaCy (TextBlob) | polarity | −1 to 1 | |
+| SentiWordNet | sentiment | 1 negative, 2 neutral, 3 positive | from each word’s most common WordNet sense |
 
-- 1: negative
+For ANEW and the hedonometer, **Sentence value** chooses whether a sentence gets the mean of its words’ ratings, the median, or both. The other algorithms score the sentence as a whole.
 
-- 2: neutral
+The ANEW, hedonometer and VADER word lists ship with the NLP Suite, in `lib/sentimentLib`, so you can read the rating of any word.
 
-- 3: positive
+# What the window writes
 
-- 4: very positive
+Each algorithm writes a csv file with one row per sentence: its score, a label (negative, neutral, positive) where the algorithm gives one, the sentence itself, and its document. The window then charts the scores along each document (a line chart, one point a sentence, showing the sentence when you hover over it) and the share of each label (a pie chart), with the chart package chosen in the window (Excel or Plotly).
 
-From the [Stanford Sentiment Analysis website](http://web.archive.org/web/20261011052450/https://nlp.stanford.edu/sentiment/) (archived copy) we read:
+Sentence-by-sentence scores jump around. To see the trend, smooth the line (see [Smoothing a data series in Excel](<TIPS_NLP_Excel smoothing data series.pdf>)).
 
-> Most sentiment prediction systems work just by looking at words in isolation, giving positive points for positive words and negative points for negative words and then summing up these points. That way, the order of words is ignored and important information is lost. In contrast, our new deep learning model actually builds up a representation of whole sentences based on the sentence structure. It computes the sentiment based on how words compose the meaning of longer phrases. This way, the model is not as easily fooled as previous models. ... [the model] is based on a new type of Recursive Neural Network that builds on top of grammatical structures.
+# Going further
 
-On sentiment analysis in CoreNLP, see Socher et al. (2013).
-
-# Dictionary-Based Approaches to Sentiment Analysis
-
-The NLP Suite implements four dictionary-based approaches to Sentiment Analysis under “Dictionary approaches”: ANEW, hedonometer, NRC (emotion wheel), and VADER. SentiWordNet, also dictionary-based, is listed under Legacy.
-
-**Dictionary-based sentiment analysis algorithms (such as ANEW, hedonometer, SentiWordNet, and VADER) perform more poorly, in general, than neural network approaches such as BERT or Stanford CoreNLP.**
-
-For a comparative evaluation of different algorithms, see Ribeiro et al. (2016) and Reagan et al. (2016).
-
-For a comparative evaluation of different sentiment lexicons, see Jagdale et al. (2018).
-
-## Sentiment Analysis with ANEW (Affective Norms for English Words)
-
-The NLP Suite Python script – sentiment_analysis_ANEW_util.py – is based on dictionary approach ANEW (Affective Norms for English Words) ratings for SENTIMENT (VALENCE), AROUSAL, and DOMINANCE (CONTROL). The ratings the NLP Suite uses are those of Warriner, Kuperman and Brysbaert (2013), which extended Bradley and Lang's ANEW (1999, about 1,000 words) to 13,915 English lemmas on the same 1–9 scales.
-
-The ANEW word ratings (EnglishShortenedANEW.csv) ship with the NLP Suite, in lib/sentimentLib.
-
-Unlike the Stanford CoreNLP algorithm, which computes only sentiment values, ANEW computes sentiment, arousal, and dominance values.
-
-SENTIMENT or VALENCE measures how _pleasant/unpleasant_ a word makes us feel; AROUSAL measures how _calm/excited_ a word makes us feel;
-
-DOMINANCE or CONTROL measures how _dominated/in control_ a word makes us feel.
-
-Each word rating can have a total of maximum 9 points.
-
-In OUTPUT, the csv file gives each sentence's mean and median sentiment, arousal and dominance (choose either or both in the GUI's Sentence value menu). The values, on the 1–9 scale, are grouped in 5 categories: below 3, 3 to below 5, 5 (neutral), above 5 to below 8, and 8 to 9.
-
-## Sentiment Analysis with hedonometer
-
-The NLP Suite Python script – sentiment_analysis_hedonometer_util.py – uses the [hedonometer.org](https://hedonometer.org/index.html) sentiment analysis function. The script has been shown to work best with social media texts (e.g., Twitter), New York Times editorials, movie reviews, and product reviews.
-
-The hedonometer word scores (hedonometer.json) ship with the NLP Suite, in lib/sentimentLib.
-
-In OUTPUT, the csv file gives each sentence's mean and median sentiment on a 0–10 scale, grouped in 3 categories: negative (0 to below 4), neutral (4 to 6), and positive (above 6 to 10).
-
-## Sentiment Analysis with SentiWordNet (Legacy)
-
-The NLP Suite script – sentiment_analysis_SentiWordNet_util.py – uses the NLTK’s SentiWordNet sentiment analysis function. The routine relies on the WordNet dictionary.
-
-For each sentence, the SentiWordNet algorithm adds up the positive minus the negative scores of each word’s most common WordNet sense and outputs a Sentiment score of 1, 2 or 3 with its Sentiment label: negative, neutral or positive.
-
-## Sentiment Analysis with VADER (Valence Aware Dictionary and sEntiment Reasoner)
-
-The NLP Suite Python script – sentiment_analysis_VADER_util.py – uses the NLTK VADER sentiment analysis function (VADER, Valence Aware Dictionary and sEntiment Reasoner). VADER has been found to be quite successful when dealing with tweets.
-
-The VADER rated dictionary (vader_lexicon.txt) ships with the NLP Suite, in lib/sentimentLib.
-
-VADER computes no mean or median: in OUTPUT, the csv file gives each sentence's 'compound' value, from -1 (most negative) to 1 (most positive), grouped in 3 categories: negative (below -0.05), neutral (-0.05 to 0.05), and positive (above 0.05).
-
-VADER relies on several NLTK resources. If it fails to run, run `python -m nltk.downloader all` in a terminal.
-
-# Charts
-
-The results of any of the sentiment analysis algorithms are displayed in pie charts and line charts by sentence index, drawn with the chart package selected in the GUI (Excel or Python Plotly), with hover-over effects (displaying the sentence at each point of the graph).
+- **Character emotion arcs.** Tick it to follow the emotions around each person, organization or place the text names (Stanza finds them, NRC scores the sentences they appear in). English only. See [Character emotion arcs](<TIPS_NLP_Character emotion arcs.pdf>).
+- **Do sentiments fluctuate across documents?** Tick it to open **Shape of stories** with the new scores: it groups documents whose sentiment rises and falls alike. See [Shape of stories](<TIPS_NLP_Shape of stories.pdf>).
 
 # References
 
-- Warriner, Amy Beth, Victor Kuperman, and Marc Brysbaert. 2013. “Norms of Valence, Arousal, and Dominance for 13,915 English Lemmas.” _Behavior Research Methods_ 45 (4): 1191–1207.
-- Bradley, Margaret M. and Peter J. Lang. 1999. _Affective Norms for English Words (ANEW): Instruction Manual and Affective Ratings_ . NIMH Center for the Study of Emotion and Attention. Technical Report C-1, The Center for Research in Psychophysiology, University of Florida.
-
-- Jagdale, R. S., V. S. Shirsat, and S. N. Deshmukh. 2018. Review on sentiment lexicons. In 2018 3rd International Conference on Communication and Electronics Systems (ICCES).
-
-- Reagan, Andrew J., Christopher M. Danforth, Brian Tivnan, Jake Ryland Williams, Peter Sheridan Dodds. 2016. “Benchmarking sentiment analysis methods for large-scale texts: A case for using continuum-scored words and word shift graphs.” Download from [arxiv.org/abs/1512.00531](https://arxiv.org/abs/1512.00531).
-
-- Ribeiro, Filipe N., Matheus Araújo, Pollyanna Gonçalves, Marcos André Gonçalves, and Fabrício Benevenuto. 2016. “Sentibench-A Benchmark Comparison of State-of-the-Practice Sentiment Analysis Methods.” _EPJ Data Science_, Vol. 5, No. 1, pp. 1-29.
-
-- Socher, Richard, Alex Perelygin, Jean Y. Wu, Jason Chuang, Christopher D. Manning, Andrew Y. Ng, and Christopher Potts. 2013. “Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.” _Conference on Empirical Methods in Natural Language Processing (EMNLP 2013)_.
+- Barbieri, Francesco, Luis Espinosa Anke and Jose Camacho-Collados. 2022. “XLM-T: Multilingual Language Models in Twitter for Sentiment Analysis and Beyond.” *Proceedings of LREC 2022*, 258–266.
+- Bradley, Margaret M. and Peter J. Lang. 1999. *Affective Norms for English Words (ANEW): Instruction Manual and Affective Ratings*. Technical Report C-1, Center for Research in Psychophysiology, University of Florida.
+- Dodds, Peter Sheridan, Kameron Decker Harris, Isabel M. Kloumann, Catherine A. Bliss and Christopher M. Danforth. 2011. “Temporal Patterns of Happiness and Information in a Global Social Network: Hedonometrics and Twitter.” *PLoS ONE* 6 (12): e26752.
+- Hutto, C. J. and Eric Gilbert. 2014. “VADER: A Parsimonious Rule-Based Model for Sentiment Analysis of Social Media Text.” *Proceedings of the International AAAI Conference on Web and Social Media* 8 (1): 216–225.
+- Jagdale, R. S., V. S. Shirsat and S. N. Deshmukh. 2018. “Review on Sentiment Lexicons.” *3rd International Conference on Communication and Electronics Systems (ICCES)*.
+- Mohammad, Saif M. and Peter D. Turney. 2013. “Crowdsourcing a Word–Emotion Association Lexicon.” *Computational Intelligence* 29 (3): 436–465.
+- Reagan, Andrew J., Christopher M. Danforth, Brian Tivnan, Jake Ryland Williams and Peter Sheridan Dodds. 2017. “Sentiment Analysis Methods for Understanding Large-Scale Texts: A Case for Using Continuum-Scored Words and Word Shift Graphs.” *EPJ Data Science* 6: 28.
+- Ribeiro, Filipe N., Matheus Araújo, Pollyanna Gonçalves, Marcos André Gonçalves and Fabrício Benevenuto. 2016. “SentiBench: A Benchmark Comparison of State-of-the-Practice Sentiment Analysis Methods.” *EPJ Data Science* 5: 23.
+- Socher, Richard, Alex Perelygin, Jean Y. Wu, Jason Chuang, Christopher D. Manning, Andrew Y. Ng and Christopher Potts. 2013. “Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.” *Proceedings of EMNLP 2013*.
+- Warriner, Amy Beth, Victor Kuperman and Marc Brysbaert. 2013. “Norms of Valence, Arousal, and Dominance for 13,915 English Lemmas.” *Behavior Research Methods* 45 (4): 1191–1207.

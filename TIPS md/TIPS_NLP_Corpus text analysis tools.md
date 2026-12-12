@@ -1,81 +1,44 @@
 ---
-title: "Corpus text analysis tools (TF-IDF and more)"
+title: "TF-IDF, lexical diversity and word frequency"
 ---
 
-## Corpus Text Analysis Tools
+Three measures of a corpus's vocabulary, in **Statistics: sentences, words, lines** (tick **Compute corpus statistics** and pick them from its menu; see [Corpus statistics](<TIPS_NLP_Statistical tools.pdf>)) and in the Corpus profiler. TF-IDF asks which words set a document apart, lexical diversity how varied its words are, and Zipf's law how a corpus's word frequencies are spread.
 
-The NLP Suite provides several corpus-level text analysis tools accessible from the Corpus Statistics GUI dropdown menu.
+# TF-IDF: the most distinctive words
 
-## TF-IDF (Term Frequency–Inverse Document Frequency)
+A plain word count of any English text is topped by *the*, *of* and *and*. TF-IDF (term frequency, inverse document frequency) ranks instead the words that are frequent in one document and rare in the others: in a corpus of book reviews, the characters' names and the subject of each book, not *novel* or *author*, which every review uses.
 
-TF-IDF identifies the most **distinctive** words in each document: words that are frequent in one document but rare across the rest of the corpus. This makes it fundamentally different from simple word frequency counts, which are dominated by common words.
+- **Term frequency** is how often the word occurs in the document, damped as 1 + log(count) so that a word used 100 times does not count 100 times more than one used once.
+- **Inverse document frequency** is ln((1 + N) / (1 + df)) + 1, where N is the number of documents and df the number that contain the word: low for a word every document uses, high for a word few use.
+- A word's score in a document is the product of the two. Each document's scores are then scaled so that documents of different lengths compare.
 
-### How it works
+It writes a table of the scores (the 50 most frequent words, stopwords left out, by document), the 20 most distinctive words of each document, a bar chart of the 20 most distinctive words across the corpus, and the cosine similarity of every pair of documents (1 when two documents use the same words in the same proportions, 0 when they share none), with a heatmap for up to 50 documents.
 
-- **TF (Term Frequency):** How often a word appears in a document (with sublinear scaling: 1 + log(tf) to dampen the effect of very frequent words).
+TF-IDF needs several documents: with one, every word is in every document and none stands out.
 
-- **IDF (Inverse Document Frequency):** ln((1 + N) / (1 + df)) + 1, where N = total documents, df = how many documents contain the word (scikit-learn’s smoothed IDF). Common words get low IDF; rare words get high IDF. Each document’s vector is then scaled to length 1.
+# Lexical diversity
 
-- **TF-IDF = TF × IDF.** A word scores high when it is frequent in one document but rare in others.
+How many different words a text uses for its length. A children's story that repeats *the wolf huffed and puffed* is low; an essay that rarely uses a word twice is high. Five measures:
 
-### Output
+- **TTR** (type-token ratio): different words divided by all words. It falls as a text grows, because the common words keep coming back, so compare TTRs only between texts of about the same length.
+- **Root TTR** (Guiraud): different words divided by the square root of all words.
+- **Log TTR** (Herdan): the log of different words divided by the log of all words.
+- **MTLD** (McCarthy and Jarvis 2010): reads the text word by word and counts how many stretches it takes for the running TTR to fall to 0.72; the text's length divided by that number. A text that keeps bringing in new words needs fewer, longer stretches, and scores higher.
+- **vocd-D** (Malvern et al. 2004): draws random samples of 35 to 50 words, 100 each, and fits a curve to how their TTR falls with sample size; the curve's parameter D is the score.
 
-- TF-IDF score matrix (csv): the 50 most frequent words (English stopwords excluded) × all documents, with their TF-IDF scores.
+MTLD and vocd-D hardly depend on the length of the text, so they are the two to compare across documents of different lengths. McCarthy and Jarvis (2010) recommend reporting both. There is no fixed scale for “diverse”: compare the documents of a corpus with each other, or with a corpus of the same kind.
 
-- Top 20 words per document (csv): the most distinctive words for each document.
+# Word frequency and Zipf's law
 
-- Bar chart (png): the 20 most distinctive words across the corpus (mean TF-IDF score); drawn when there is more than one document.
+Rank the words of a corpus by frequency, and the second is about half as frequent as the first, the tenth a tenth as frequent: frequency falls in proportion to rank (Zipf 1949). On a chart with both axes in logarithms, the words fall on a line of slope −1.
 
-- Cosine similarity matrix (csv, plus a heatmap png for up to 50 documents): how similar each pair of documents is based on their TF-IDF vectors (1.0 = identical vocabulary profile, 0.0 = completely different).
+The option writes every word with its rank and frequency, and a chart in three parts: the 50 most frequent words; the log-log plot of rank and frequency, with the line of slope −1 to compare against; and how many of the most frequent words it takes to cover 50% and 90% of the corpus. A summary table gives the number of words, the number of different words, and the hapax legomena, the words that occur only once.
 
-**Requirements.** Multiple documents (a directory of .txt files). TF-IDF is meaningless for a single document, since IDF requires comparing across documents.
+In a single novel, the hapax legomena are often around half of the different words. Many of them are names, misspellings and OCR errors: look at the list before reading anything into the number.
 
-## Lexical diversity
+# References
 
-Lexical diversity measures how varied the vocabulary is in a text. A text that uses many different words has high lexical diversity; a text that repeats the same words has low diversity.
-
-Five measures are computed:
-
-1. **TTR (Type-Token Ratio)** = unique words / total words. Simple but sensitive to text length: longer texts always have lower TTR, because words inevitably repeat.
-
-2. **Root TTR (Guiraud’s Index)** = unique words / sqrt(total words). Partially corrects for text length by using the square root.
-
-3. **Log TTR (Herdan’s C)** = log(unique words) / log(total words). Another length correction, using logarithms.
-
-4. **MTLD (Measure of Textual Lexical Diversity).** Reads through the text sequentially, tracking TTR. Each time TTR drops below 0.72 (a “factor”), it resets. MTLD = total words / number of factors, computed in both directions and averaged. Less sensitive to text length than TTR.
-
-5. **vocd-D.** Takes random samples of different sizes (35–50 words, 100 trials each), computes TTR for each sample, then fits a mathematical curve to the TTR-versus-sample-size relationship. The D parameter of the fitted curve is the diversity score: higher D means more diverse vocabulary. The most robust to text length of all five measures.
-
-### Interpretation
-
-- TTR values above 0.5 suggest diverse vocabulary; below 0.3 suggests repetitive text.
-
-- MTLD values typically range from 50 to 200+ for natural text.
-
-- vocd-D values typically range from 30 to 120+.
-
-- Compare across documents in the same corpus for meaningful contrasts.
-
-## Word frequency distribution (Zipf’s Law)
-
-This tool computes the complete rank-frequency distribution of all words in the corpus and tests whether it follows Zipf’s Law, the empirical observation that the frequency of a word is inversely proportional to its rank.
-
-**Zipf’s Law.** If the most frequent word appears 1000 times, the 2nd most frequent should appear about 500 times, the 10th about 100 times, and so on. On a log-log plot this produces a straight line with slope −1.
-
-### Output
-
-- Word frequency table (csv): every unique word with its rank, frequency, log(rank) and log(frequency).
-
-- Three-panel chart (png):
-
-   - Top 50 words bar chart: the most frequent words.
-
-   - Log-log rank-frequency scatter: with Zipf’s ideal slope = −1 line for comparison. Natural language texts closely follow this line; deviations indicate unusual vocabulary distributions.
-
-   - Cumulative coverage curve: how many unique words cover 50% and 90% of all tokens. Typical English text: about 100 words cover 50% of tokens; about 5000 words cover 90%.
-
-- Summary statistics (csv): total tokens, total types, hapax legomena count (words appearing exactly once), and the 50% / 90% coverage thresholds.
-
-### Hapax legomena
-
-**Hapax legomena** (words appearing exactly once) typically make up 40–60% of all unique word types in a text. A very high hapax percentage suggests diverse or specialized vocabulary; a very low percentage suggests repetitive prose.
+- Malvern, David, Brian Richards, Ngoni Chipere and Pilar Durán. 2004. *Lexical Diversity and Language Development: Quantification and Assessment*. Basingstoke: Palgrave Macmillan.
+- McCarthy, Philip M. and Scott Jarvis. 2010. “MTLD, vocd-D, and HD-D: A Validation Study of Sophisticated Approaches to Lexical Diversity Assessment.” *Behavior Research Methods* 42 (2): 381–392.
+- Salton, Gerard and Christopher Buckley. 1988. “Term-Weighting Approaches in Automatic Text Retrieval.” *Information Processing & Management* 24 (5): 513–523.
+- Zipf, George Kingsley. 1949. *Human Behavior and the Principle of Least Effort*. Cambridge, MA: Addison-Wesley.

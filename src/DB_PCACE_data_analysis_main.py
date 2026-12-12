@@ -2375,7 +2375,7 @@ table_fields_menu_values = []
 
 
 def view_relations():
-    TIPS_util.open_TIPS("TIPS_NLP_PC-ACE table relations.pdf")
+    TIPS_util.open_TIPS("TIPS_NLP_PC-ACE Access DB Analyzer.pdf")
 
 
 def view_grammar():

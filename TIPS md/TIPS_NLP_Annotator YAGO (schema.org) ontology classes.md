@@ -2,7 +2,19 @@
 title: "YAGO (schema.org) ontology classes"
 ---
 
-# schema.org full hierarchy
+## Annotation via YAGO
+
+YAGO relies mostly on the schema ontology classes but… it does not use all of the schema classes. Here is the shorter list of schema classes YAGO uses. In addition, YAGO has classes of its own, such as emotion.
+
+[YAGO's schema](https://yago-knowledge.org/schema)
+
+![](media/TIPS_NLP_Annotator_YAGO_schema_org_ontology_classes/01-0001-03.png)
+
+![](media/TIPS_NLP_Annotator_YAGO_schema_org_ontology_classes/01-0001-04.png)
+
+![](media/TIPS_NLP_Annotator_YAGO_schema_org_ontology_classes/01-0002-00.png)
+
+## schema.org full hierarchy
 
 Source: [Schema.org's full class hierarchy](https://schema.org/docs/full.html) (the current schema.org release, retrieved 4 December 2026; types still under discussion, in the “pending” area, are left out).
 
@@ -10,11 +22,11 @@ Schema.org is defined as two hierarchies: one for textual property values, and o
 
 This is the main schema.org hierarchy: a collection of types (or “classes”), each of which has one or more parent types. Although a type may have more than one super-type, here we show each type in one branch of the tree only, under the first of its parents in alphabetical order. There is also a parallel hierarchy for data types. A class marked + also appears under another parent.
 
-## Thing
+### Thing
 
 Every type is a kind of Thing. Its direct subtypes head the sections below.
 
-## Action
+### Action
 
 - AchieveAction
   - LoseAction
@@ -127,7 +139,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - DeleteAction
   - ReplaceAction
 
-## CreativeWork
+### CreativeWork
 
 - ArchiveComponent
 - Article
@@ -285,7 +297,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - WPSideBar
 - WebSite
 
-## Event
+### Event
 
 - BusinessEvent
 - ChildrensEvent
@@ -311,7 +323,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
 - TheaterEvent
 - VisualArtsEvent
 
-## Intangible
+### Intangible
 
 - ActionAccessSpecification
 - AlignmentObject
@@ -559,7 +571,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - TrainTrip
 - VirtualLocation
 
-## MedicalEntity
+### MedicalEntity
 
 - AnatomicalStructure
   - Bone
@@ -628,7 +640,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
 - Substance
 - SuperficialAnatomy
 
-## Organization
+### Organization
 
 - Airline
 - Consortium
@@ -803,10 +815,10 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - SportsTeam
 - WorkersUnion
 
-## Person
+### Person
 
 
-## Place
+### Place
 
 - Accommodation
   - Apartment
@@ -890,7 +902,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - GatedResidenceCommunity
 - TouristAttraction
 
-## Product
+### Product
 
 - DietarySupplement +
 - Drug +
@@ -903,7 +915,7 @@ Every type is a kind of Thing. Its direct subtypes head the sections below.
   - Motorcycle
   - MotorizedBicycle
 
-## Data types
+### Data types
 
 - Boolean
 - Date

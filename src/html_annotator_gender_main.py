@@ -532,14 +532,14 @@ videos_options = "Gender annotator"
 TIPS_lookup = {
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
-    "Gender annotator": "TIPS_NLP_Stanford CoreNLP gender annotator.pdf",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)": "TIPS_NLP_Stanford CoreNLP annotators.pdf",
     "NER (Named Entity Recognition)": "TIPS_NLP_NER (Named Entity Recognition).pdf",
     "CoreNLP Coref": "TIPS_NLP_Coreference resolution.pdf",
 }
 TIPS_options = (
     "csv files - Problems & solutions",
     "Statistical measures",
-    "Gender annotator",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)",
     "NER (Named Entity Recognition)",
     "CoreNLP Coref",
 )

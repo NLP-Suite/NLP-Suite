@@ -150,9 +150,9 @@ Gensim topic modeling visualization of the five sample newspaper book reviews (l
 
 Try out the NLP Suite Topic modeling GUI (main menu: Topic modeling (via MALLET & Gensim)).
 
-- [Topic modeling with Gensim](<TIPS_NLP_Topic modeling Gensim.pdf>)
-- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling MALLET.pdf>)
-- [Topic modeling and corpus size](<TIPS_NLP_Topic modeling and corpus size.pdf>)
+- [Topic modeling with Gensim](<TIPS_NLP_Topic modeling.pdf>)
+- [Topic modeling with MALLET](<TIPS_NLP_Topic modeling.pdf>)
+- [Topic modeling and corpus size](<TIPS_NLP_Topic modeling.pdf>)
 
 The Corpus Profiler’s other options (Who said what, and when?; What do the words mean?; Where does it all happen?) answer a series of questions about your corpus:
 
@@ -201,9 +201,9 @@ Try out the NLP Suite tool N-grams/Co-Occurrences VIEWER (main menu).
 
 Natural language **parsers** are computer programs that work out the grammatical structure of sentences: which words in a text are nouns, verbs, adjectives? Which words are the subject or object of a verb? Stanford CoreNLP is one of the best freeware, open source parsers; the NLP Suite also offers spaCy and Stanza. Try out what they can do for you in the Parsers & annotators (CoreNLP, spaCy, Stanza) GUI.
 
-- [Installing Stanford CoreNLP](<TIPS_NLP_Stanford CoreNLP download install run.pdf>)
-- [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP parser.pdf>)
-- [Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP OpenIE.pdf>)
+- [Installing Stanford CoreNLP](<TIPS_NLP_Setup external software.pdf>)
+- [The Stanford CoreNLP parser](<TIPS_NLP_Stanford CoreNLP.pdf>)
+- [Open information extraction (CoreNLP OpenIE)](<TIPS_NLP_Stanford CoreNLP annotators.pdf>)
 
 ### Become familiar with the CoNLL table: What is it?
 
@@ -260,7 +260,7 @@ If your corpus is about scientific papers, time may not matter. But if your corp
 
 You will find the NER normalized date extractor in the Parsers & annotators GUI (main menu: CoreNLP annotator - date (normalized NER date)). Check it out!
 
-[Dates (CoreNLP SUTime)](<TIPS_NLP_Stanford CoreNLP date extractor.pdf>)
+[Dates (CoreNLP SUTime)](<TIPS_NLP_Stanford CoreNLP annotators.pdf>)
 
 ## Dealing with space
 
@@ -295,7 +295,7 @@ Clicking on any of the annotated entries, for example on WILLIAM FAULKNER, will 
 - [YAGO (schema.org) ontology classes](<TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf>)
 - [HTML annotators](<TIPS_NLP_Annotator.pdf>)
 - [Annotation extractor](<TIPS_NLP_Annotator extractor.pdf>)
-- [Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
+- [Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP annotators.pdf>)
 
 ### Using a dictionary file
 
@@ -313,7 +313,7 @@ The NLP Suite provides two different approaches to gender annotation, that is, t
 
 Line plots of frequency of personal nouns by sentence index (blue/red/yellow for male/female/neutral first names) in Murphy’s _Six Miracles_ sample story
 
-[Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP gender annotator.pdf>)
+[Gender annotator (CoreNLP)](<TIPS_NLP_Stanford CoreNLP annotators.pdf>)
 
 ### Where exactly do annotations occur? At what point in each document?
 

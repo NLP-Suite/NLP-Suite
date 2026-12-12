@@ -797,7 +797,7 @@ map_locations_checkbox.pack(side="left", padx=(0, 24))
 theme.label(map_row, "Software").pack(side="left", padx=(0, 10))
 GIS_package_var.set("Python folium pin map & heatmap")
 # QGIS, Tableau and TimeMapper are out of the menu (1.6.58): picking one only cleared it with a popup. The
-# kml written here maps in QGIS by hand, as the ⓘ and the 24 QGIS TIPS say
+# kml written here maps in QGIS by hand, as the ⓘ and the three QGIS TIPS say
 GIS_package = theme.menu_button(
     map_row,
     [
@@ -954,33 +954,12 @@ TIPS_lookup = {
     "HTML": "TIPS_NLP_GIS_Google Earth Pro HTML.pdf",
     "Google Earth Pro Icon": "TIPS_NLP_GIS_Google Earth Pro Icon.pdf",
     "Google Earth Pro Description": "TIPS_NLP_GIS_Google Earth Pro Description.pdf",
-    "Google Earth Pro From KML to Excel": "TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf",
+    "Google Earth Pro From kml to Excel": "TIPS_NLP_GIS_Google Earth Pro From KML to Excel.pdf",
     # QGIS is not driven by the Suite: it writes the kml, the user maps it in QGIS by hand.
-    # These 24 documents describe that manual work and had no entry, so nothing could open them.
-    "QGIS: Getting started KML (PC-ACE) files coordinate systems and QGIS project files": "TIPS_NLP_QGIS Getting started KML (PC-ACE) files coordinate systems and QGIS project files.pdf",
-    "QGIS: Import a KML file in QGIS": "TIPS_NLP_QGIS Import a KML file in QGIS.pdf",
-    "QGIS: Import data from Excel in QGIS": "TIPS_NLP_QGIS Import data from Excel in QGIS.pdf",
-    "QGIS: Import more attributes than NAME and DESCRIPTION": "TIPS_NLP_QGIS Import more attributes than NAME and DESCRIPTION.pdf",
-    "QGIS: Join data (mapping multiple variables)": "TIPS_NLP_QGIS Join data (mapping multiple variables).pdf",
-    "QGIS: Dot map": "TIPS_NLP_QGIS Dot map.pdf",
-    "QGIS: Feature map": "TIPS_NLP_QGIS Feature map.pdf",
-    "QGIS: Heat map": "TIPS_NLP_QGIS Heat map.pdf",
-    "QGIS: Frequency map (graduated color map choropleth)": "TIPS_NLP_QGIS Frequency map (graduated color map choropleth).pdf",
-    "QGIS: Frequency map (proportional symbol)": "TIPS_NLP_QGIS Frequency map (proportional symbol).pdf",
-    "QGIS: Shape files": "TIPS_NLP_QGIS Shape files.pdf",
-    "QGIS: Change dots style": "TIPS_NLP_QGIS Change dots style.pdf",
-    "QGIS: Change pin style": "TIPS_NLP_QGIS Change pin style.pdf",
-    "QGIS: Change pin or map colors": "TIPS_NLP_QGIS Change pin or map colors.pdf",
-    "QGIS: Change style of displayed data": "TIPS_NLP_QGIS Change style of displayed data.pdf",
-    "QGIS: Display attributes attached to a data point": "TIPS_NLP_QGIS Display attributes attached to a data point.pdf",
-    "QGIS: Display different attributes": "TIPS_NLP_QGIS Display different attributes.pdf",
-    "QGIS: View data behind layers": "TIPS_NLP_QGIS View data behind layers.pdf",
-    "QGIS: Finishing touches in producing a map": "TIPS_NLP_QGIS Finishing touches in producing a map.pdf",
-    "QGIS: Data points not visible on the map": "TIPS_NLP_QGIS Data points not visible on the map.pdf",
-    "QGIS: KML file error": "TIPS_NLP_QGIS KML file error.pdf",
-    "QGIS: Layer error": "TIPS_NLP_QGIS Layer error.pdf",
-    "QGIS: Map not visible on the screen": "TIPS_NLP_QGIS Map not visible on the screen.pdf",
-    "QGIS: Shapefile error": "TIPS_NLP_QGIS Shapefile error.pdf",
+    # These three documents (importing, making maps, problems) describe that manual work.
+    "QGIS: getting your data in": "TIPS_NLP_QGIS Importing data.pdf",
+    "QGIS: making and styling maps": "TIPS_NLP_QGIS Making maps.pdf",
+    "QGIS: problems and solutions": "TIPS_NLP_QGIS Problems.pdf",
 }
 TIPS_options = (
     "utf-8 encoding",
@@ -998,30 +977,9 @@ TIPS_options = (
     "Google Earth Pro Icon",
     "Google Earth Pro Description",
     "Google Earth Pro From kml to Excel",
-    "QGIS: Getting started kml (PC-ACE) files coordinate systems and QGIS project files",
-    "QGIS: Import a kml file in QGIS",
-    "QGIS: Import data from Excel in QGIS",
-    "QGIS: Import more attributes than NAME and DESCRIPTION",
-    "QGIS: Join data (mapping multiple variables)",
-    "QGIS: Dot map",
-    "QGIS: Feature map",
-    "QGIS: Heat map",
-    "QGIS: Frequency map (graduated color map choropleth)",
-    "QGIS: Frequency map (proportional symbol)",
-    "QGIS: Shape files",
-    "QGIS: Change dots style",
-    "QGIS: Change pin style",
-    "QGIS: Change pin or map colors",
-    "QGIS: Change style of displayed data",
-    "QGIS: Display attributes attached to a data point",
-    "QGIS: Display different attributes",
-    "QGIS: View data behind layers",
-    "QGIS: Finishing touches in producing a map",
-    "QGIS: Data points not visible on the map",
-    "QGIS: kml file error",
-    "QGIS: Layer error",
-    "QGIS: Map not visible on the screen",
-    "QGIS: Shapefile error",
+    "QGIS: getting your data in",
+    "QGIS: making and styling maps",
+    "QGIS: problems and solutions",
 )
 
 

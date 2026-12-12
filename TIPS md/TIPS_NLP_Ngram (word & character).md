@@ -2,36 +2,43 @@
 title: "N-grams (words and characters)"
 ---
 
-# Ngrams (word & character)
+An n-gram is a run of n consecutive words. In *The train arrived late because of a hailstorm*, the unigrams (1-grams) are the single words, *the*, *train*, *arrived*; the bigrams (2-grams) are *the train*, *train arrived*, *arrived late*; the trigrams (3-grams) are *the train arrived*, *train arrived late*. Counting n-grams across a corpus shows which words, and which phrases, the documents keep returning to.
 
-## Ngrams: What are they?
+The same counting can be done on letters (*th*, *he*, *tr* are character bigrams), which is how spelling checkers and language identifiers work. The NLP Suite counts word n-grams only.
 
-In the fields of computational linguistics and probability, an n-gram is a contiguous sequence of n items from a given sample of text or speech (a corpus). The items can be phonemes, syllables, letters, words or base pairs according to the application. The n-grams typically are collected from a text or speech corpus. When the items are words, n-grams may also be called shingles. [N-gram](https://en.wikipedia.org/wiki/N-gram)
+# What n-grams tell you
 
-Using Latin numerical prefixes, an n-gram of size 1 is referred to as a “unigram”; size 2 is a “bigram” (or, less commonly, a “digram”); size 3 is a “trigram”. English cardinal numbers are sometimes used, e.g., “four-gram”, “five-gram”, and so on.
+Counted over time, n-grams trace a culture's vocabulary: Michel and colleagues (2011) called this *culturomics*, using the five million books behind the Google Ngram Viewer (see [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)). Counted by author, they mark style, since writers lean on their own habitual phrases (see [Style analysis](<TIPS_NLP_Style analysis.pdf>)). In your own corpus, the most frequent bigrams and trigrams are often the quickest way to its set phrases: *law and order*, *the American people*, *broke into the jail*.
 
-### Word Ngrams: Examples
+A count needs a reading. The commonest n-grams are mostly function words (*of the*, *in the*); the interesting ones are further down the list, or show up when you exclude stopwords.
 
-Consider the sentence: “The train arrived late at destination because of a hailstorm along the way.”
+# Computing n-grams
 
-“The,” “train,” “arrived,” “late,” are word unigrams. “The train,” “train arrived,” “arrived late,” … are bigrams. “The train arrived,” “train arrived late,” … are trigrams. Although in principle one could compute Ngrams of any size, typically bigrams or, at most, trigrams yield the most significant information.
+In the **N-grams & co-occurrences** window, tick **Compute N-grams**. **N-grams** sets the longest n-gram (3 by default, up to 6); the window computes every size from 1 up to it.
 
-### Character Ngrams: Examples
+The **Options** menu changes what is counted:
 
-Consider the same sentence: “The train arrived late at destination because of a hailstorm along the way.”
+- **Case insensitive** counts *It is* and *it is* together. Without it, each spelling is listed, with their sum.
+- **Lemmatize** counts the forms of a word together (*was*, *is* and *being* as *be*), using Stanza.
+- **Exclude punctuation**, **Exclude articles**, **Exclude determiners** and **Exclude all stopwords** (each marked *word N-grams only* in the menu) leave those words out before counting (see [Stopwords](<TIPS_NLP_Stopwords.pdf>)).
+- **Normalize N-grams** adds each n-gram's share of its document, so that long and short documents can be compared.
+- **By sentence index** records the sentence each n-gram occurs in, to see whether a phrase belongs to a document's opening, middle or end.
+- **Collocation statistics (PMI, log-likelihood, chi-squared, t-score)** measures which word pairs occur together more often than their separate frequencies would predict (Manning and Schütze 1999, chapter 5). Frequency alone ranks *of the* first; these measures rank *civil rights* or *grand jury* first.
 
-“T,” “h,” “e,” “t,” “r,” … are character unigrams. “Th,” “he,” “et,” “tr,” … are character bigrams. “The,” “het,” “etr,” “tra,” … are character trigrams. The NLP Suite computes word N-grams only; character N-grams are not available.
+Words that occur only once, the *hapax legomena*, are always listed. They are often typos, names and rare words, and their share of the vocabulary is a measure of its richness (see [Yule](<TIPS_NLP_Yule - Measures of vocabulary richness.pdf>)). They are listed as words only, unless you pick **Hapax legomena (once-occurring unigrams)**, which keeps numbers and symbols too.
 
-## What do Ngrams tell you?
+# What the window writes
 
-Word Ngrams have been used in the field of culturomics to study changing temporal shifts in culture. But they have also been used as markers of authorial style (e.g., some authors using certain combinations of words and characters more than other authors; see [Style analysis](<TIPS_NLP_Style analysis.pdf>)). But they can also be used to improve online spelling checker and automatic rewriting or to predict the next word while writing an online text.
+In your output folder, the window makes a subfolder for the run, with one folder per size (`Ngrams_1`, `Ngrams_2`, …), each with the n-grams of the corpus and of each document, their frequencies and charts; a `Hapax` folder; and, with collocation statistics, a `collocations` folder with the 100 strongest word pairs that occur at least twice.
 
-### Word Ngrams by Sentence Index: What are they and what do they tell you?
+# Searching and charting n-grams
 
-The NLP Suite algorithm not only computes Ngrams but it computes them by sentence index, reporting in a csv file each Ngram by specific sentence numbers (1, 2, 3, …). Are certain Ngrams of interest used at the beginning, middle, or end of a document or used across a document? This information may give us clues about an author’s style (see [Style analysis](<TIPS_NLP_Style analysis.pdf>)).
+The rest of the window searches the n-grams you computed and charts words over time:
 
-## More TIPS
+- **Search word(s)** with **Search N-grams csv file** finds given words in a computed n-grams file, with **-K** and **+K** words of context.
+- **N-grams viewer** charts the frequency of words across documents dated in their filenames, like the Google Ngram Viewer for your own corpus, and **Co-occurrences viewer** charts how often words appear together in a sentence or a document. See [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>).
 
-- [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>)
-- [Google Ngram Viewer](<TIPS_NLP_Ngram Google Ngram Viewer.pdf>)
-- [Style analysis](<TIPS_NLP_Style analysis.pdf>)
+# References
+
+- Manning, Christopher D. and Hinrich Schütze. 1999. *Foundations of Statistical Natural Language Processing*. Cambridge, MA: MIT Press.
+- Michel, Jean-Baptiste, Yuan Kui Shen, Aviva Presser Aiden, et al. 2011. “Quantitative Analysis of Culture Using Millions of Digitized Books.” *Science* 331 (6014): 176–182.

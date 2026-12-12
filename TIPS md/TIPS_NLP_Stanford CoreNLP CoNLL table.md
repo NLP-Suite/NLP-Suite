@@ -2,60 +2,55 @@
 title: "The CoNLL table"
 ---
 
-# CoNLL Table
+A parser reads each sentence and writes down, for every word, what it is and how it attaches to the rest of the sentence. The NLP Suite stores that as a **CoNLL table**, a csv file with one row per word. It is the table most of the suite's analyses read: searches by part of speech, nouns and verbs, clauses, who did what to whom, places to map.
 
-**The CoNLL table is produced in output (in csv format) by the parser selected in the NLP Suite setup: Stanford CoreNLP (Klein and Manning 2003), Stanza or spaCy. The input is a txt file, or a folder of txt files, containing the text corpus to be analyzed. The CoNLL table provides the basis of all computational linguistics analyses.**
+The name comes from the shared tasks of the Conference on Computational Natural Language Learning (CoNLL), whose tab-separated format, now CoNLL-U (Nivre et al. 2020), is the standard for parsed text. The suite's table keeps the core of that format in a csv file you can open in Excel.
 
-The CoNLL csv file is the basis of a variety of statistical analyses and visualizations on the text corpus, namely frequency distribution of words (particularly lemmatized words but also by different types of syntactical categories, e.g., verbs or nouns, average sentence length, n-grams, co-occurrences).
+# One sentence
 
-The CoNLL file has a typical standard format (CoNLL format).
+From the sample newspaper article on the Hinesville lynching, “Last night a band of armed men overpowered the deputy sheriff,” as Stanza parses it (the document columns left out):
 
-## CoNLL-U & CoNLL-X
+| ID | Form | Lemma | POS | NER | Head | DepRel |
+|---|---|---|---|---|---|---|
+| 1 | Last | last | JJ | B-TIME | 2 | amod |
+| 2 | night | night | NN | E-TIME | 8 | obl:unmarked |
+| 3 | a | a | DT | O | 4 | det |
+| 4 | band | band | NN | O | 8 | nsubj |
+| 5 | of | of | IN | O | 7 | case |
+| 6 | armed | armed | JJ | O | 7 | amod |
+| 7 | men | man | NNS | O | 4 | nmod |
+| 8 | overpowered | overpower | VBD | O | 0 | root |
+| 9 | the | the | DT | O | 11 | det |
+| 10 | deputy | deputy | NN | O | 11 | compound |
+| 11 | sheriff | sheriff | NN | O | 8 | obj |
+| 12 | . | . | . | O | 8 | punct |
 
-There are many different CoNLL formats since CoNLL has had many different updates over the years. In general, in a CoNLL file, each line represents a single word with a series of tab-separated fields (columns). _ (underscore) characters indicate empty values. CoNLL-U is becoming the new standard, based on an extension of CoNLL-X. In CoNLL-U annotations are encoded in plain text files (utf-8) with three types of lines:
+Read it through the **Head** column. *Overpowered* has head 0: it is the root of the sentence. *Band* points to 8 as its **nsubj**, the subject of *overpowered*; *sheriff* points to 8 as its **obj**, the object. So the table says, in a form a program can search, that a band of men overpowered a sheriff. *Men* attaches to *band*, *armed* to *men*, and *last night* is the time, both by its relation to the verb and by its NER tag.
 
-- Word lines containing the annotation of a word/token in **10 fields** separated by single tab characters (see list of fields below).
+# The columns
 
-- Blank lines marking sentence boundaries.
+- **ID**: the word's position in its sentence, from 1.
+- **Form**: the word as written. **Lemma**: its dictionary form (*men* → *man*, *overpowered* → *overpower*).
+- **POS**: the part of speech, as a Penn Treebank tag: NN a noun, NNS a plural noun, VBD a verb in the past, JJ an adjective, DT a determiner (see [POSTAG](<TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf>)).
+- **NER**: the kind of named entity the word belongs to (PERSON, CITY, DATE…), or O for none. Stanza marks the words of an entity B- (beginning), I- (inside), E- (end) or S- (a single word), so *Last night* is B-TIME, E-TIME; Stanford CoreNLP writes TIME on both (see [NER tags across packages](<TIPS_NLP_NER tags across packages.pdf>)).
+- **Head**: the ID of the word this one depends on; 0 for the root, one per sentence.
+- **DepRel**: the dependency relation to the head: nsubj the subject, obj the object, amod an adjective modifying a noun, and so on (see [DEPREL](<TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf>)).
+- **Deps**: secondary dependencies (Stanford CoreNLP only).
+- **Clause Tag**: the type of clause or phrase the word heads (S, SBAR, NP, VP…), from a constituency parse: Stanford CoreNLP's PCFG parser and Stanza fill it, CoreNLP's neural parser and spaCy do not (see [Clause analysis](<TIPS_NLP_Clause analysis.pdf>)).
+- **Record ID**, **Sentence ID**, **Document ID** and **Document**: where the word is in the corpus. The Document column links to the file.
 
-- Comment lines starting with hash (#).
+Stanza adds a column of morphological features and one for multi-word expressions; spaCy adds the sentence itself. The **CoNLL table analyzer** brings every table to the same columns when it reads it.
 
-The CoNLL table written by Stanford CoreNLP has 13 columns: ID, Form, Lemma, POS, NER, Head, DepRel, Deps, Clause Tag, Record ID, Sentence ID, Document ID and Document. It leaves out the CPOSTAG, FEATS and MISC fields of CoNLL-U and adds the clause tag and the record, sentence and document identifiers. The Stanza and spaCy tables differ slightly: Stanza keeps a feats column and adds Multi-Word Expression, but has no Deps; spaCy adds Multi-Word Expression and Sentence, but has no Deps, Clause Tag or Record ID. The CoNLL table analyzer brings every table to the same 13 columns when it reads it.
+# Making and using the table
 
-For reference, word lines in CoNLL-U contain the following ten fields, listed here with NER, which CoNLL-U does not have (in **bold** the fields the NLP Suite’s table keeps):
+Make the table with **Parsers & annotators**: choose **Parser** in its **Task** menu and Run. The parser is the one set in **Setup › Setup NLP package (parsers & annotators) and corpus language** (Stanford CoreNLP, Stanza or spaCy); see [Stanford CoreNLP](<TIPS_NLP_Stanford CoreNLP.pdf>). On a corpus of any size, parsing is the slow step, so do it once and point the tools that need a table at the file it wrote, `NLP_CoreNLP_…_CoNLL.csv` or its Stanza or spaCy equivalent.
 
-1. **ID**: Word index, integer starting at 1 for each new sentence; may be a range for tokens with multiple words.
+The **CoNLL table analyzer** searches the table and counts its nouns, verbs, clauses and function words (see [NLP searches](<TIPS_NLP_NLP searches.pdf>)). Other tools read it too: word sense disambiguation, the WordNet categories, word clouds colored by part of speech.
 
-2. **FORM**: Word form or punctuation symbol (the very word found in the input document).
+A parser is a statistical model and makes mistakes, more of them in old or unusual prose, in headlines, and in long sentences. Before you count a column, read the rows behind a few of your counts.
 
-3. **LEMMA**: Lemma or stem of word form.
+# References
 
-4. CPOSTAG: Universal part-of-speech tag drawn from CoreNLP revised version of the Google universal POS tags.
-
-5. **POSTAG**: Language-specific part-of-speech tag; _ (underscore) if not available. See the specific TIPS file **_POSTAG (Part of Speech Tags)_**.
-
-6. **NER**: Named-Entity Recognition (a standard set of pre-defined categories such as the names of persons, organizations, locations, expressions of times, quantities, monetary values, percentages, etc.); not available in CoNLL-U.
-
-    For English, the Stanford CoreNLP, by default through the NERClassifierCombiner annotator, recognizes the following NER values: named (PERSON, LOCATION, ORGANIZATION, MISC), numerical (MONEY, NUMBER, ORDINAL, PERCENT), and temporal (DATE, TIME, DURATION, SET) entities (12 classes). Adding the regexner annotator and using the supplied RegexNER pattern files adds support for the fine-grained and additional entity classes EMAIL, URL, CITY, STATE_OR_PROVINCE, COUNTRY, NATIONALITY, RELIGION, (job) TITLE, IDEOLOGY, CRIMINAL_CHARGE, CAUSE_OF_DEATH (11 classes) for a total of 23 classes.
-
-7. FEATS: List of morphological features from the universal feature inventory or from a defined language-specific extension; _ (underscore) if not available.
-
-8. **HEAD**: Head of the current token, which is either a value of ID or zero (0). **When the value of HEAD is 0, the DEPREL value is set to ROOT. There is ONLY one ROOT for each sentence.**
-
-9. **DEPREL**: Universal Stanford dependency relation to the HEAD (root iff HEAD = 0) or a defined language-specific subtype of one. See the specific TIPS file **_DEPREL (Stanford Dependency Relations)_**.
-
-10. **DEPS**: List of secondary dependencies (head-deprel pairs).
-
-11. MISC: Any other annotation (e.g., comments).
-
-The Stanford CoreNLP PCFG parser (Probabilistic Context Free Grammar) – but **not** its neural network parser – and Stanza, from its constituency parse, also fill the Clause Tag field with information about the type of clause (e.g., NP Noun phrase, VP Verb phrase).
-
-The fields must additionally meet the following constraints:
-
-- Fields must not be empty.
-
-- Fields must not contain space characters.
-
-## References
-
-- Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.” In _Proceedings of the 41st Annual Meeting on Association for Computational Linguistics_, pp. 423–430. Association for Computational Linguistics.
+- Klein, Dan and Christopher D. Manning. 2003. “Accurate Unlexicalized Parsing.” In *Proceedings of the 41st Annual Meeting of the Association for Computational Linguistics*, 423–430.
+- Nivre, Joakim, Marie-Catherine de Marneffe, Filip Ginter, et al. 2020. “Universal Dependencies v2: An Evergrowing Multilingual Treebank Collection.” In *Proceedings of LREC 2020*, 4034–4043.
+- Qi, Peng, Yuhao Zhang, Yuhui Zhang, Jason Bolton and Christopher D. Manning. 2020. “Stanza: A Python Natural Language Processing Toolkit for Many Human Languages.” In *Proceedings of ACL 2020: System Demonstrations*, 101–108.

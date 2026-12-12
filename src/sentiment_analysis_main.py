@@ -905,7 +905,7 @@ TIPS_lookup = {
     # in the same way the GIS GUIs document QGIS and Google Earth Pro
     "SEANCE (Sentiment Analysis and Cognition Engine)": "TIPS_NLP_SEANCE.pdf",
 }
-# 'Java download install run':'TIPS_NLP_Java download install run.pdf'
+# 'Running from source (Python, Java)':'TIPS_NLP_Running from source.pdf'
 TIPS_options = (
     "The world of emotions and sentiments",
     "Sentiment Analysis",

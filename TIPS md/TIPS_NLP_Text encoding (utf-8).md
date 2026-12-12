@@ -12,25 +12,18 @@ From [Wikipedia](https://en.wikipedia.org/wiki/Character_encoding) we read:
 
 Early character codes associated with the optical or electrical telegraph could only represent a subset of the characters used in written languages, sometimes restricted to upper case letters, numerals and some punctuation only. The low cost of digital representation of data in modern computer systems allows more elaborate character codes (such as Unicode) which represent most of the characters used in many written languages. Character encoding using internationally accepted standards permits worldwide interchange of text in electronic form.
 
-## Weird characters in my csv file opened in Windows: Why do I get this?
+## Strange characters in Excel: why?
 
-When I open a csv file created by an NLP Suite Python script (e.g., n-grams) I get some weird characters, such as â€œ on my Windows laptop (not on a Mac). Such characters are not in the text file processed by the script in input.
+On Windows, a csv file written by the NLP Suite and double-clicked into Excel can show *â€œ* where the text has a curly quote (“), *â€™* for a curly apostrophe (’), *Ã©* for *é*. The characters are not in your texts, and they vanish when the same file feeds an Excel chart.
 
 ![](media/TIPS_NLP_Text_encoding_utf_8/0002-00.png)
 
-Oddly, when the same csv file is used to create an Excel chart, the weird character disappears.
+The NLP Suite writes its csv files in utf-8, where a curly quote takes three bytes. Excel on Windows, opening a csv file by double-click, reads it in the older Windows encoding instead, one byte to a character, so the three bytes show as three characters. Nothing is lost; there are two ways to see the file right:
 
-![](media/TIPS_NLP_Text_encoding_utf_8/0002-02.png)
+- **Import instead of opening it.** In Excel, Data › From Text/CSV, choose the file and set **File origin** to *65001: Unicode (UTF-8)*.
+- **Straighten the quotes before you analyze the texts.** In the **Pre-processing pipeline** window, tick **Convert non-ASCII apostrophes & quotes, and % to percent**: curly quotes and apostrophes become straight ones, which every encoding writes the same way.
 
-And the weird character is not in the input text file either.
-
-![](media/TIPS_NLP_Text_encoding_utf_8/0002-04.png)
-
-The weird character â€œ seems to be a csv display of the character “.
-
-While quotation marks and apostrophes seem innocuous, they can cause problems when the csv is opened, as opposed to imported into Excel, partly because quotation marks or other symbols such as apostrophes come in different forms. Some are curly “, some are straight ". It can depend on what application generated the characters to begin with. It can be hard to explain exactly why Excel has an issue with some characters but read on for some solutions.
-
-A **solution** is to replace all curly quote marks with straight ones before processing the text. In the NLP Suite, open File checker (A pre-processing pipeline of data quality control) and tick “Convert non-ASCII apostrophes & quotes and % to percent”. (See [why Excel shows odd characters](http://web.archive.org/web/20201022090759/https://help.shotfarm.com/hc/en-us/articles/115004652968-Why-are-there-odd-characters-when-I-open-a-CSV-in-Excel-), archived.)
+Excel on a Mac and Numbers read utf-8 correctly.
 
 ## ISO & IEC: What are they?
 
@@ -76,7 +69,7 @@ There are at least two good reasons for making sure that a text is utf-8 complia
 
 ### First good reason: The NLP Suite and Stanford CoreNLP
 
-All NLP Suite scripts read, process, and save data in utf-8 encoding standard. In particular, the Stanford CoreNLP algorithms which form the basis of many of the NLP Suite algorithms will break with non utf-8 text data.
+The NLP Suite's tools read and write utf-8, and the parsers, Stanford CoreNLP above all, stop on text that is not. To check a corpus, open the **File checker, converter & cleaner** and choose **Check utf-8 encoding compliance**: it lists the files that are not utf-8, which you can then open and save again as utf-8 (in Notepad or TextEdit, Save As, encoding UTF-8).
 
 ### Second good reason: The encoding standard of the world’s websites
 

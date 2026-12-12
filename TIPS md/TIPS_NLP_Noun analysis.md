@@ -2,34 +2,30 @@
 title: "Noun analysis"
 ---
 
-# Noun Analysis
+Nouns name the people, things and ideas a text is about, and how a text uses them says who acts and who is acted upon. The CoNLL table records three things about every noun: its part of speech (POS), its role in the sentence (DepRel) and, for names, its kind of entity (NER). Noun analysis counts all three.
 
-## Nouns as subject or object, active or passive, direct or indirect objects, singular or plural, proper or improper
+# What the table records
 
-Nouns can give us important clues about the use of language. In the CoNLL table nouns are classified in POSTAG (Part of Speech Tags), with values: NN (singular or mass noun, e.g., door, police), NNS (plural noun, e.g., doors), NNP (proper, singular noun, e.g., John), NNPS (proper plural noun, e.g., Vikings). For the nouns in POSTAG, we can find further information about them in the DEPREL field (Dependency Relation), under such labels as: nsubj (the subject of an active form, “Clinton defeated Dole”), nsubj:pass (the syntactical subject of a passive clause, “Dole was defeated by Clinton”), obj (direct object), and iobj (indirect object). Taken together, POSTAG and DEPREL values can tell you a great deal about your text. **We may be particularly interested in those nouns that are social actors (i.e., human or human organizations). In modern scientific writing, however, “things” often play the role of “actors”; variables, for instance, have an effect on other variables, cause things to happen.**
+**Kind of noun** (POS, Penn Treebank tags): NN a singular or mass noun (*door*, *police*), NNS a plural (*doors*), NNP a singular proper noun (*John*), NNPS a plural proper noun (*Vikings*). A text dense in proper nouns is about particular people and places, news more than fiction; check them against the NER column, where most should be PERSON, ORGANIZATION or a place.
 
-**There is evidence of a differential use of nouns versus verbs (see Chung and Pennebaker, 2007). Females use more verbs (especially auxiliary verbs), while men use more nouns, especially concrete nouns. You may then want to run the routine for concreteness rating.**
+**Role in the sentence** (DepRel, Universal Dependencies):
 
-## Active and Passive nouns
+- **nsubj**, the subject of an active verb: *Clinton* in “Clinton defeated Dole.”
+- **nsubj:pass**, the subject of a passive verb: *Dole* in “Dole was defeated by Clinton.”
+- **obj**, the direct object: *apple* in “John gave Lucy an apple”; **iobj**, the indirect object: *Lucy*.
+- **obl**, a noun attached to the verb through a preposition: *jail* in “they took him from the jail.”
 
-Together with passive verb voice, nominalization (i.e., the turning of a verb into a noun, e.g., the lynching, the attack, the rape), can be taken as a sign of **denial of agency**. When we say “the lynching occurred at 3 am in Valdosta”, we know neither who did it – the agent – nor whom it was done to – the patient – where agent and patient are “semantic roles”, although we may have a good idea of both, at least probabilistically speaking. Nominalization, of course, can be used effectively to make a sentence shorter, since this way you avoid subject, verb, and object, but... what it also does is to deny agency.
+The roles are where agency shows. Do some social actors (*the mob*, *the negro*, *the sheriff*) end up as subjects, doing things, and others as objects or passive subjects, having things done to them? Together with the passive voice (see [Verb analysis](<TIPS_NLP_Verb analysis.pdf>)) and nominalization (see [Nominalization](<TIPS_NLP_Nominalization.pdf>)), these counts measure who a text makes responsible (Franzosi, De Fazio and Vicari 2012).
 
-In the CoNLL table active/passive nouns are found in these DEPREL (Dependency Relation) values: nsubj (e.g., “Clinton defeated Dole”) and nsubj:pass (e.g., “Dole was defeated by Clinton”).
+The share of nouns is also a mark of style and of its authors: writing with more nouns, especially concrete ones, has been associated with men, and writing with more verbs with women (Chung and Pennebaker 2007; see [Style analysis](<TIPS_NLP_Style analysis.pdf>)). How concrete the nouns are can be measured too: see [Concreteness of language](<TIPS_NLP_Language concreteness analysis.pdf>).
 
-## Direct and indirect objects
+# Running it
 
-In the CoNLL table direct/indirect nouns are found in these DEPREL (Dependency Relation) values: obj (i.e., the direct accusative object of the verb) and iobj (i.e., the dative – to – object of the verb); e.g., in “John gave Lucy an apple”, apple is the direct object and Lucy is the indirect object (in “John gave an apple to Lucy”, Lucy is tagged obl, not iobj).
+In the **CoNLL table analyzer**, choose the table, tick **Basic CoNLL analyses** and choose **Noun analysis** (or **All analyses**). It writes, with a chart for each, the frequency of the nouns as written and as lemmas, of their POS tags, of their NER tags and of their DepRel tags.
 
-**Do certain nouns (e.g., social actors) more typically end up as objects (DEPREL = obj), i.e., as targets of actions expressed in the verb, rather than subjects (DEPREL = nsubj)?**
+To find one noun in one role, for instance every sentence where *mob* is a subject, use the search of the same window instead (see [Searching your texts](<TIPS_NLP_NLP searches.pdf>)). To group the nouns into categories (person, artifact, location), see [Lexical databases](<TIPS_NLP_Lexical databases (WordNet, VerbNet, FrameNet).pdf>).
 
-## Proper and improper nouns
+# References
 
-In the CoNLL table proper and improper nouns are found in these POSTAG (Part of Speech Tags) values: NN (singular or mass noun, e.g., door, police), NNS (plural noun, e.g., doors), NNP (proper, singular noun, e.g., John), NNPS (proper plural noun, e.g., Vikings).
-
-**What does a text with as high a proportion of proper nouns as improper nouns tell you about the text?**
-
-**You would expect that proper nouns would also be classified in NER as either person, organization, or locality.**
-
-## References
-
-Chung, Cindy and James Pennebaker. 2007. “The Psychological Functions of Function Words.” In: pp. 343-359, Klaus Fiedler (Ed.), _Social Communication_, New York: Psychology Press.
+- Chung, Cindy and James W. Pennebaker. 2007. “The Psychological Functions of Function Words.” In *Social Communication*, edited by Klaus Fiedler, 343–359. New York: Psychology Press.
+- Franzosi, Roberto, Gianluca De Fazio and Stefania Vicari. 2012. “Ways of Measuring Agency: An Application of Quantitative Narrative Analysis to Lynchings in Georgia (1875–1930).” *Sociological Methodology* 42: 1–42.

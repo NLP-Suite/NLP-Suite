@@ -2,17 +2,13 @@
 title: "Characters moving in time and space"
 ---
 
-_Who was where, and when: tracking each character’s movement through the places a narrative names, as an animated map._
-
-## The question
-
 A narrative moves its people about. Asking where a character is at a given point in the story, and who else is there, turns a text into something closer to a historical record: a set of people, places and moments that can be mapped, compared, and checked against what is known from elsewhere.
 
-This is the geocodable half of the question. Places that can be put on a map of the world are handled here. Places that cannot (a kitchen, a forest, “the other side of the tracks”) belong to symbolic space, and have their own tool and their own TIPS.
+This is the geocodable half of the question. Places that can be put on a map of the world are handled here. Places that cannot (a kitchen, a forest, “the other side of the tracks”) belong to symbolic space, and have their own tool (see [Symbolic space](<TIPS_NLP_GIS Narrative non-geocodable symbolic space.pdf>)).
 
-## What the tool does
+# What it does
 
-1. Stanza’s named-entity recogniser reads every sentence and picks out the PERSON entities and the place entities: GPE, LOC, CITY, COUNTRY, STATE_OR_PROVINCE, FAC.
+1. Stanza’s named-entity recognizer reads every sentence and picks out the PERSON entities and the place entities: GPE, LOC, CITY, COUNTRY, STATE_OR_PROVINCE, FAC.
 
 2. Wherever a sentence names at least one person AND at least one place, the tool records the pair: this character, this place, this sentence, this document. A sentence with two people and two places yields four pairs.
 
@@ -20,17 +16,15 @@ This is the geocodable half of the question. Places that can be put on a map of 
 
 4. Each character’s places are put in narrative order and drawn as a path on a Leaflet map, with a timeline slider that plays the movement through.
 
-**The unit of “being somewhere” is therefore CO-OCCURRENCE IN A SENTENCE. The tool does not parse who went where; it records that a person and a place were named together. See “What it does not tell you” below; this is the caveat that matters most.**
+**The unit of “being somewhere” is a person and a place named in the same sentence.** The tool does not parse who went where; it records that a person and a place were named together. See “What it does not tell you” below: this is the caveat that matters most.
 
-## Where to find it
+# Running it
 
-- **GIS GUI:** the checkbox “**map** characters moving in time and geocodable space”. This is the tool’s home.
+- In **Geographic maps from texts** (GIS), tick **Map characters moving in time and geocodable space**.
+- The **Corpus profiler** runs it in **Zooming in on characters** and puts the map in its report.
+- **Narrative analysis**: **Characters moving in time and space**, under **Scenes & settings**, opens the GIS window.
 
-- **Corpus Profiler:** runs it as one of its automated analyses and puts the map in the report.
-
-- **Narrative analysis:** its checkbox “**map** characters moving in time and space” opens the GIS GUI, where the map is made.
-
-## What you get
+# What it writes
 
 |**Output**|**What it holds**|
 |---|---|
@@ -38,23 +32,23 @@ This is the geocodable half of the question. Places that can be put on a map of 
 |…entity_location_summary….csv|The same information collapsed: how often each character is named with each place.|
 |…_migration_map.html|The animated map. Self-contained: a timeline slider, a character filter, and (from a corpus of several documents) a document filter.|
 
-### Reading the map
+## Reading the map
 
 - **The timeline is** the sentence, not a date. The slider runs through narrative order, so “time” here means position in the text.
 
 - **A character’s path joins** the sentences in which that character and that place were named together, in order. A line between two points is an inference you are making, not one the tool made.
 
-- **The map shows** only characters and places the recogniser found, and only places Nominatim could place on the globe.
+- **The map shows** only characters and places the recognizer found, and only places Nominatim could place on the globe.
 
-## The two things that are capped, and why
+# Time, and the cap on the map
 
 Geocoding is the slow step, and Nominatim allows roughly one lookup a second. A corpus with several hundred distinct place names therefore takes several minutes before any map appears.
 
-The Corpus Profiler, which runs unattended, caps the map at the 40 **most frequent** places for that reason. On the Harry Potter corpus that is 40 of 328 distinct places, so the map shows the busiest places, not all of them. The full tracking csv is written either way, so nothing is lost from the data; it is the **map** that is abridged.
+The Corpus profiler geocodes with Google instead when a Google API key is set up. It runs unattended, so it caps the map at the 40 **most frequent** places for that reason. On the Harry Potter corpus that is 40 of 328 distinct places, so the map shows the busiest places, not all of them. The full tracking csv is written either way, so nothing is lost from the data; it is the **map** that is abridged.
 
-Run from the GIS GUI there is no cap: every distinct place is looked up, which is what you want when the map matters more than the wait.
+Run from the GIS window there is no cap: every distinct place is looked up, which is what you want when the map matters more than the wait.
 
-## What it does not tell you
+# What it does not tell you
 
 **A character named in the same sentence as a place was not necessarily THERE.**
 
@@ -62,7 +56,7 @@ Run from the GIS GUI there is no cap: every distinct place is looked up, which i
 
 Beyond that:
 
-- Only NAMED places are found. “the village”, “the castle”, “home” are invisible to the recogniser, and they are often where most of the action is.
+- Only NAMED places are found. “the village”, “the castle”, “home” are invisible to the recognizer, and they are often where most of the action is.
 
 - Only NAMED characters are found, and each name form is a separate entity here: this tool does not merge “Harry” and “Harry Potter” the way the character emotion arcs do.
 
@@ -70,7 +64,7 @@ Beyond that:
 
 - The animation orders by sentence, and sentence IDs restart in each document. A corpus of many documents is ordered within each document, and the document filter is how you read one narrative at a time.
 
-## Getting more out of it
+# Getting more out of it
 
 - Use the document filter to follow one text at a time; the whole-corpus view is a summary of places, not a journey.
 
@@ -78,12 +72,12 @@ Beyond that:
 
 - For places that cannot be geocoded (rooms, fields, symbolic spaces), use the symbolic-space tool instead. Between them they cover a narrative’s geography.
 
-## References
+# References
 
-Moretti, F. (1998). Atlas of the European Novel, 1800–1900. [mapping narrative as a method]
+- Moretti, Franco. 1998. *Atlas of the European Novel, 1800–1900*. London: Verso.
 
-Piatti, B. et al. (2009). “Mapping Literature: Towards a Geography of Fiction.” In Cartwright, Gartner & Lehn (eds.), Cartography and Art.
+- Piatti, Barbara, Hans Rudolf Bär, Anne-Kathrin Reuschel, Lorenz Hurni and William Cartwright. 2009. “Mapping Literature: Towards a Geography of Fiction.” In *Cartography and Art*, edited by William Cartwright, Georg Gartner and Antje Lehn, 177–192. Berlin: Springer.
 
-Qi, P., Zhang, Y., Zhang, Y., Bolton, J., & Manning, C. D. (2020). “Stanza: A Python Natural Language Processing Toolkit for Many Human Languages.” ACL.
+- Qi, Peng, Yuhao Zhang, Yuhui Zhang, Jason Bolton and Christopher D. Manning. 2020. “Stanza: A Python Natural Language Processing Toolkit for Many Human Languages.” In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations*, 101–108.
 
-_See also the NLP Suite TIPS on Extracting locations (NER), Geocoding, Geocoding: How to Improve Nominatim, and Symbolic (non-geocodable) space._
+See also [NER](<TIPS_NLP_NER (Named Entity Recognition).pdf>), [Geocoding](<TIPS_NLP_GIS_Geocoding.pdf>) and [Geocoding with Nominatim](<TIPS_NLP_GIS_Geocoding Nominatim.pdf>).

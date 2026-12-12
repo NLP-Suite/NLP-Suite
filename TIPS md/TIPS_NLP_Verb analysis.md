@@ -2,27 +2,21 @@
 title: "Verb analysis"
 ---
 
-# Verb Analysis
+Verbs carry the action of a sentence, and four things about them can be read from the CoNLL table: their **tense** (when), their **voice** (whether the subject acts or is acted upon), their **modality** (whether something must, will or may happen) and their **mood**. Each says something about a text: whether it tells a story in the past or argues in the present, whether it names who acted, how certain it is. The share of verbs itself is a mark of style: writing with more verbs, especially auxiliaries, has been associated with women, writing with more nouns with men, and older writers use more future and fewer past tenses (Chung and Pennebaker 2007; see [Style analysis](<TIPS_NLP_Style analysis.pdf>)).
 
-There is evidence that men’s and women’s writing show different frequencies of nouns and verbs. Men use more nouns; women more verbs (verbs being more relational than nouns).
+# Running it
 
-Do your documents show a differential use of verbs? Does the use of verbs vary along a text, if you plot verbs by sentence index?
+In the **CoNLL table analyzer**, choose the table, tick **Basic CoNLL analyses** and choose **Verb analysis** (or **All analyses**). It writes, with a chart for each, the frequency of the verbs as written and as lemmas, of their POS tags, of their tense, of their voice, of the modal verbs, and of modality by class and by value.
 
-## Verb Tense, Voice, Modality, and Mood
+# Tense
 
-Verbs are perhaps the most important words in sentences. Four different aspects of verbs are particularly important: Tense, Mood, Voice, and Modality. Computational linguistics parsers, such as Stanford CoreNLP, spaCy or Stanza, make it easy to tease out automatically these aspects of language, as they are contained in the POSTAG (Part of Speech Tags) and DEPREL (Dependency Relation) fields of the CoNLL table.
+Tense refers to a measure of **time:** past, present, and future, although not all actions fit precisely into those three categories.  Some actions start in the past and go on into the present.
 
-There is evidence of a differential use of nouns versus verbs and of verb tenses. Females use more verbs (especially auxiliary verbs), while men use more nouns, especially concrete nouns. Paradoxically, the analysis of auxiliary verbs shows that _older people_ use more future tense and less past tense the older they get (see Chung and Pennebaker 2007).
-
-## Tense
-
-Tense refers to a measure of **time:** past, present, and future, although not all actions fit precisely into those three categories.  Sometimes actions start in the past and continue into the present, and they may go on into the future (gerundive).
-
-In the CoNLL table verb tenses are found in these POSTAG (Part of Speech Tags): VB, VBD, VBG, VBN, VBP, VBZ.
+In the CoNLL table, tense is in the POS tags: VB the base form (*go*), VBD the past (*went*), VBG the gerund or present participle (*going*), VBN the past participle (*gone*), VBP and VBZ the present (*go*, *goes*). English marks the future with a modal (*will go*), counted under modality.
 
 How does a text use verb tense? Is there a consistent use of time, i.e., does a text start in one time and stays in it or does it jump back and forth between tenses?
 
-## Voice
+# Voice
 
 A verb voice tells us whether the subject of a sentence is the actor (agent or sender) or is acted upon (patient or receiver). While agency (who does something) is _always_ present in a sentence constructed with an active verb, with passive verbs agency can be denied. For example, in the sentence “the police attacked the demonstrators” the syntactical subject and semantic role coincide (police); in the passive form of the sentence, “the demonstrators were attacked by the police”, subject (the demonstrators) and the semantic role of agent (the police) are different. In a passive voice, agency can be altogether omitted and still have a syntactically correct sentence (“the demonstrators were attacked”).
 
@@ -32,13 +26,13 @@ Passive voice example:  The apple was eaten by John.
 
 In the CoNLL table verb voice is found in a combination of DEPREL  (Dependency Relation) and POSTAG (Part of Speech Tags) values. A verb with POSTAG value “VBN” (past participle) is counted as passive when it follows a word with DEPREL value “aux:pass” (passive auxiliary, e.g., “was” in “was eaten”). All other verbs (POSTAG values starting with VB) are counted as active.
 
-### Passive voice and agency
+## Passive voice and agency
 
 Together with nominalization (i.e., the turning of a verb into a noun, e.g., the lynching, the attack, the rape), passive voices can be taken as a sign of **denial of agency**. In an active sentence, syntactic subject and semantic role of agent overlap and the agent is marked (“the police charged the demonstrators”, the police is both subject and agent); in a passive voice (“the demonstrators were charged by the police”), the subject is now the demonstrators and the agent is unmarked. Furthermore, the agent can be omitted altogether in a passive sentence and still produce a grammatically correct sentence (“the demonstrators were charged”). You may also run noun analysis on the use of passive nouns. Which nouns, particularly social actors, are used in the passive form?
 
 See Franzosi et al. (2012).
 
-## Modality
+# Modality
 
 Modality refers to verbs expressing ability, possibility, permission and obligation. Examples of modal verbs in English are: can/could, may/might, must/need, will/would and shall/should/ought. Modality is about a speaker's or a writer's attitude towards the world. A speaker or writer can express certainty, possibility, willingness, obligation, necessity and ability by using modal words and expressions.
 
@@ -50,11 +44,11 @@ In the CoNLL table verb modality is found in the POSTAG (Part of Speech Tags) fi
 
 Each modal is counted in one class only. Can/May groups possibility, ability and permission, which only context can tell apart.
 
-## Modality Values
+## Modality values
 
 Halliday (1985, pp. 358, 362) classified modals into three degrees of _value_: high, median and low. High-value modal verbs are “must”, “ought to”, and “have to;” median-value modal verbs are “will”, “shall”, and “should;” low-value modal verbs are “can”, “could”, “may”, and “might”. The verb analysis counts as high-value the modals (POSTAG MD) must, ought and need, plus have to and be to followed by a verb (“have to go”, “is to leave”); as median-value will, would, shall, should, ’ll and ’d; and as low-value can, could, may and might. Upper and lower case count the same (Must, must). The three sets of modality values are associated with different levels of probability of an action (certain, probable, possible), of usuality (always, usually, sometimes), obligation (required, supposed, allowed), and inclination (determined, keen, willing).
 
-## Mood
+# Mood
 
 Verbs have several moods:
 
@@ -68,15 +62,15 @@ _Conditional_: used for statements that are dependent on each other; one stateme
 
 Verb mood is not currently computed by the verb analysis; with Stanza, the feats column of the CoNLL table records each verb’s mood (e.g., Mood=Ind).
 
-## Parsing errors
+# Parsing errors
 
 It should be noted that CoreNLP sometimes parses sentences wrongly which may lead to wrong counts. For instance, the sentence found in the sample database newspaper article, Atlanta Constitution_2-10-1888_2, “The negro was carried in to woods, and it is supposed he was hung or burned.” Is parsed in the following way:
 
 ![](media/TIPS_NLP_Verb_analysis/0003-11.png)
 
-The word “hung” is parsed with POSTAG value “JJ”, i.e., adjective. Although, indeed “hung” can be an adjective (e.g., “a hung jury”), in this case it is a verb (past participle) like the word “burned”, correctly parsed. This is part of that 3% or so parsing errors of CoreNLP.
+The word “hung” is parsed with POSTAG value “JJ”, i.e., adjective. Although, indeed “hung” can be an adjective (e.g., “a hung jury”), in this case it is a verb (past participle) like the word “burned”, correctly parsed. Parsers tag about 97% of words correctly on modern news, less on nineteenth-century prose: read the sentences behind your counts.
 
-## References
+# References
 
 - Argamon, Shlomo, Moshe Koppel, Jonathan Fine, and Anat Rachel Shimoni. 2003a. “Gender, Genre, and Writing Style in Formal Written Texts,” _Text_, Vol. 23, No. 3, pp. 321–346.
 

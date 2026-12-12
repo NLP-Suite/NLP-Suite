@@ -931,13 +931,10 @@ def check_IO_requirements(inputFilename, inputDir):
 videos_lookup = {"No videos available": ""}
 videos_options = "No videos available"
 
-#'Data reduction algorithms: Parameters formulae','Hierarchical clustering','Singular Value Decomposition','Non-negative Matrix Factorization (NMF)
+#'Data reduction algorithms (HC, NMF, SVD)','Hierarchical clustering','Singular Value Decomposition','Non-negative Matrix Factorization (NMF)
 TIPS_lookup = {
     "Shape of stories": "TIPS_NLP_Shape of stories.pdf",
-    "Data reduction algorithms: Parameters formulae": "TIPS_NLP_Data reduction algorithms Parameters formulae.pdf",
-    "Data reduction algorithms: Hierarchical clustering (HC)": "TIPS_NLP_Data reduction algorithms_Hierarchical clustering (HC).pdf",
-    "Data reduction algorithms: Singular value decomposition (SVD)": "TIPS_NLP_Data reduction algorithms_Singular value decomposition (SVD).pdf",
-    "Data reduction algorithms: Non-negative Matrix Factorization (NMF)": "TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).pdf",
+    "Data reduction algorithms (HC, NMF, SVD)": "TIPS_NLP_Data reduction algorithms.pdf",
     "Shape of stories: Best topic estimation": "TIPS_NLP_Shape of stories_Best topic estimation.pdf",
     "Sentiment analysis": "TIPS_NLP_Sentiment analysis.pdf",
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
@@ -947,10 +944,7 @@ TIPS_lookup = {
 TIPS_options = (
     "Shape of stories",
     "Sentiment analysis",
-    "Data reduction algorithms: Parameters formulae",
-    "Data reduction algorithms: Hierarchical clustering (HC)",
-    "Data reduction algorithms: Singular value decomposition (SVD)",
-    "Data reduction algorithms: Non-negative Matrix Factorization (NMF)",
+    "Data reduction algorithms (HC, NMF, SVD)",
     "Shape of stories: Best topic estimation",
     "Excel smoothing data series",
     "csv files - Problems & solutions",

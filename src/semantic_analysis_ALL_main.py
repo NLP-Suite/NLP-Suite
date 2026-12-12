@@ -117,7 +117,6 @@ TIPS_lookup = {
     "WordNet": "TIPS_NLP_WordNet.pdf",
     "Lexical databases (WordNet, VerbNet, FrameNet)": "TIPS_NLP_Lexical databases (WordNet, VerbNet, FrameNet).pdf",
     "Topic modeling": "TIPS_NLP_Topic modeling.pdf",
-    "Topic modeling and corpus size": "TIPS_NLP_Topic modeling and corpus size.pdf",
     "DBpedia": "TIPS_NLP_Annotator DBpedia.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",
 }

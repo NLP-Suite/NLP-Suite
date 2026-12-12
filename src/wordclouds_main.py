@@ -587,7 +587,6 @@ videos_options = "Wordcloud 1", "Wordcloud 2"
 TIPS_lookup = {
     "Lemmas & stopwords": "TIPS_NLP_NLP Basic language.pdf",
     "Word clouds": "TIPS_NLP_Wordclouds Visualizing word clouds.pdf",
-    "Tagcrowd": "TIPS_NLP_Wordclouds Tagcrowd.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
     "Stopwords": "TIPS_NLP_Stopwords.pdf",
@@ -595,7 +594,6 @@ TIPS_lookup = {
 TIPS_options = (
     "Lemmas & stopwords",
     "Word clouds",
-    "Tagcrowd",
     "csv files - Problems & solutions",
     "Statistical measures",
     "Stopwords",

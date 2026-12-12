@@ -428,12 +428,11 @@ TIPS_lookup = {
     "Annotator YAGO": "TIPS_NLP_YAGO.pdf",
     "Annotator Wikipedia": "TIPS_NLP_Wikipedia.pdf",
     "YAGO (schema.org) ontology classes": "TIPS_NLP_Annotator YAGO (schema.org) ontology classes.pdf",
-    "YAGO (REDUCED schema.org) ontology classes": "TIPS_NLP_Annotator YAGO (schema reduced).pdf",
     "The world of emotions and sentiments": "TIPS_NLP_The world of emotions and sentiments.pdf",
     "W3C, OWL, RDF, SPARQL": "TIPS_NLP_W3C OWL RDF SPARQL.pdf",
     "Annotator dictionary": "TIPS_NLP_Annotator dictionary.pdf",
     "Annotator extractor": "TIPS_NLP_Annotator extractor.pdf",
-    "Gender annotator": "TIPS_NLP_Stanford CoreNLP gender annotator.pdf",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)": "TIPS_NLP_Stanford CoreNLP annotators.pdf",
 }
 TIPS_options = (
     "csv files - Problems & solutions",
@@ -444,12 +443,11 @@ TIPS_options = (
     "Annotator YAGO",
     "Annotator Wikipedia",
     "YAGO (schema.org) ontology classes",
-    "YAGO (REDUCED schema.org) ontology classes",
     "The world of emotions and sentiments",
     "W3C, OWL, RDF, SPARQL",
     "Annotator dictionary",
     "Annotator extractor",
-    "Gender annotator",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)",
 )
 
 

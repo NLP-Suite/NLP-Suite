@@ -26,15 +26,15 @@ $$A = W H$$
 
 where k is the number of topics.
 
-To find the optimal k, the Best Topic Estimation script iteratively tests different values for k and computes the coefficient of dispersion and average number of empty clusters for each value of k.
+To find the optimal k, **Best topic estimation** iteratively tests different values for k and computes the coefficient of dispersion and average number of empty clusters for each value of k.
 
-The **dispersion coefficient** measures how stable the clusters are. The script reruns NMF on 50 random samples of 80% of the documents, records how often each pair of documents ends up in the same cluster (the consensus matrix C), and computes $\frac{1}{n^2} \sum_{i,j} 4 (c_{ij} - 0.5)^2$, where n is the number of documents. It ranges from 0 to 1: 1 means every pair of documents is always, or never, clustered together; look for the k where the curve levels off.
+The **dispersion coefficient** measures how stable the clusters are. It reruns NMF on 50 random samples of 80% of the documents, records how often each pair of documents ends up in the same cluster (the consensus matrix C), and computes $\frac{1}{n^2} \sum_{i,j} 4 (c_{ij} - 0.5)^2$, where n is the number of documents. It ranges from 0 to 1: 1 means every pair of documents is always, or never, clustered together; look for the k where the curve levels off.
 
 The **Average Number of Empty Topics** is computed using the number of topics left blank due to a k too large for our dataset.
 
 ## Outputs
 
-Using the two coefficients described above, the script creates two scatterplots (dispersion coefficient vs topic number.png and avg. number of empty clusters over total.png) and one csv file (best_topic_estimation_stats.csv).
+Using the two coefficients described above, it writes two scatterplots (dispersion coefficient vs topic number.png and avg. number of empty clusters over total.png) and one csv file (best_topic_estimation_stats.csv).
 
 ### Average Number of Blank Topics Plot
 
@@ -50,7 +50,7 @@ Below is the graph showing the dispersion coefficient for each value of k (the n
 
 #### csv File
 
-Below is a short part of the table displaying the results from the Best Topic Estimation script.
+Below is a short part of the table displaying the results from **Best topic estimation**.
 
 | topic number | dispersion coefficient | avg. number of empty clusters over total |
 |---|---|---|

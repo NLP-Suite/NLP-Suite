@@ -732,24 +732,18 @@ videos_lookup = {"NER extractor": "https://www.youtube.com/watch?v=QyvzjYp5D6s"}
 videos_options = "NER extractor"
 
 TIPS_lookup = {
-    "Stanford CoreNLP supported languages": "TIPS_NLP_Stanford CoreNLP supported languages.pdf",
-    "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
-    "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)": "TIPS_NLP_Stanford CoreNLP.pdf",
     "CoreNLP NER (Named Entity Recognition)": "TIPS_NLP_NER tags across packages.pdf",
-    "NER tags across packages": "TIPS_NLP_NER tags across packages.pdf",
     "NER with GLiNER": "TIPS_NLP_NER GLiNER.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
 }
 TIPS_options = (
     "CoreNLP NER (Named Entity Recognition)",
-    "NER tags across packages",
     "NER with GLiNER",
     "csv files - Problems & solutions",
     "Statistical measures",
-    "Stanford CoreNLP supported languages",
-    "Stanford CoreNLP performance & accuracy",
-    "Stanford CoreNLP memory issues",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)",
 )
 
 

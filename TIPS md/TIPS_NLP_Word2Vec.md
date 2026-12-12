@@ -2,94 +2,57 @@
 title: "Word2Vec"
 ---
 
-# What is Word2Vec?
+A word embedding gives each word a list of numbers, a vector, so that words used in similar ways get similar vectors. The idea is old: “you shall know a word by the company it keeps” (Firth 1957, 11). Word2Vec (Mikolov et al. 2013) made it practical, by training a small neural network to predict each word from its neighbors, or its neighbors from the word. Words that keep the same company end up close together: in a corpus of newspapers, *mob*, *crowd* and *posse* may sit together, apart from *jail*, *sheriff* and *prisoner*.
 
-Word2Vec is one of the word embedding techniques in the Natural Language Processing. It was developed at Google by Tomas Mikolov and his team [Mikolov et al., 2013]. Word2Vec is a shallow, two-layer neural network applied to text by vectorizing its words. The input of Word2Vec is a text corpus [**must be in the English language**] and the output is a set of vectors, typically of several hundred dimensions.
+Distance between vectors becomes a measure of similarity in use, and that is what makes embeddings useful to a social scientist: which words does *your* corpus treat as alike? Embeddings learned from a corpus also carry its associations, prejudices included, which is a finding when the corpus is the object of study (Garg et al. 2018; Kozlowski, Taddy and Evans 2019).
 
-Word2Vec turns text into a numerical form, the vectors of similar words clustered together in vector space. The vectors used to represent words are called **neural word embeddings**. So, a neural word embedding represents a word with numbers. By vectorizing words, Word2Vec makes natural language computer-readable; on vectors we can perform powerful mathematical operations in order to detect similarities among words mathematically, **without human intervention**. Word vectors will place similar words close to each other in space. Thus, the words cat, dog, and chicken would most likely cluster in one corner, while car, road, and toll cluster in another.
+# Two methods
 
-Similar things and ideas are shown to be “close.” Their relative meanings have been translated to measurable distances. Qualities become quantities, and algorithms can do their work. But similarity is just the basis of many associations that Word2Vec can learn. For example, it can gauge relations between words of one language, and map them to another.
+The **Word embeddings (Word2Vec, BERT)** window offers two, in its **Method** menu.
 
-Given enough data, usage, and contexts, Word2Vec can make highly accurate guesses about a word’s meaning based on past occurrences. Those guesses can be used to establish a word’s association with other words (e.g., “man” is to “boy” and “woman” is to “girl”), or cluster documents and classify them by topic. Those clusters can form the basis of search, sentiment analysis, and recommendations in such diverse fields as scientific research, legal discovery, e-commerce, and customer relationship management.
+- **Gensim Word2Vec** trains a new model on your corpus alone. Its vectors describe only how your corpus uses each word, which is the point; but it needs a lot of text. Below a few hundred thousand words its neighbors change from run to run; on a small corpus, lower **Minimum count** and **Vector size**, run it twice, and trust only the neighbors both runs share.
+- **BERT** starts from a model of general English, trained on billions of words, and reads every sentence of your corpus with it: each word gets the average of its vectors in your sentences (see [BERT word embeddings](<TIPS_NLP_BERT word embeddings.pdf>)). It works on small corpora, and its neighbors mix your corpus's usage with the language's. The model is the **Embedding model** set in **Setup › Setup NLP package (parsers & annotators) and corpus language**; the default is English only, and BERT is greyed for another corpus language until you choose a multilingual model there.
 
-# How many documents/words do I need?
+Running both and comparing is itself a result: where Gensim's neighbors of a word differ from BERT's, your corpus uses the word differently from English at large.
 
-The NLP Suite Gensim Word2Vec works with either a single file or a set of documents. **The results are better though when your corpus size is large.** There is no rule of thumb for the vocabulary size, but, in general, more words lead to better results.
+# Settings for Gensim
 
-However, it is possible to squeeze useful results out of smaller datasets with smaller vector dimensionality and more training epochs. Take a look at this.
+- **Training model architecture**: **Skip-Gram** (the default) predicts the neighbors from the word, and does better with small corpora and rare words; **CBOW** (continuous bag of words) predicts the word from its neighbors, and is faster and better for frequent words (Mikolov et al. 2013).
 
-[Stack Overflow](https://stackoverflow.com/questions/66267818/minimum-number-of-words-in-the-vocabulary-for-word2vec-models)
+  ![](media/TIPS_NLP_Word2Vec/0002-07.png)
 
-# Two model architectures
+- **Vector size** (100 by default): the number of dimensions. The models trained on billions of words use 300; for a corpus of a few million words, 100 or fewer.
+- **Window size** (5): how many words before and after a word count as its company. Small windows (2 to 5) find words that can stand in for each other (*mob*, *crowd*); large ones (10 or more) find words of the same subject (*mob*, *lynching*, *rope*).
+- **Minimum count** (5): words rarer than this are left out. On a small corpus lower it, or few words are left.
 
-![](media/TIPS_NLP_Word2Vec/0002-07.png)
+For both methods, **Remove stopwords & punctuation** and **Lemmatize** are ticked by default (see [Stopwords](<TIPS_NLP_Stopwords.pdf>)).
 
-There are two architectures of training Word2Vec:  CBOW (Continuous Bag-of-Words) and Skip-gram. Both are to learn the underlying word representation of each word by using neural networks. In the CBOW model, the continuous distributed representations of context (or surrounding words) are combined to predict the target word. While in the Skip-gram model, instead of predicting the target word based on the context, the word is used to predict the context (a certain range before and after). Generally, the CBOW is much faster and slightly better accuracy for the frequent words. However, the Skip-gram produces more accurate results on large datasets, and it also works well with a small amount of the training data, represents well even rare words or phrases.
+# Distances
 
-# Parameters
+Every run writes the **cosine similarity** between pairs of words: 1 for words used in the same way, near 0 for words unrelated. **Top words for distances** (200 by default) sets how many of the corpus's most frequent words are paired; more takes longer. With **Compute word distances** ticked (the default), the Euclidean distances are written too.
 
-There are dozens of parameters that can be used to train Word2Vec; the NLP Suite allows the user to set up the following four parameters: the training model architecture (Skip-Gram, the default, or CBOW; see above), vector size, window size, and minimum count.
+**Keywords** focuses the search: enter comma-separated words, case-sensitive, and the window lists the similarity of each to every other word, closest first. A keyword must be in your corpus (as a word or a lemma), or it is skipped. To look up other keywords later without training again, tick **Search the distances of an earlier run** and choose its `…_Cos_Similarity.csv` or `…_Euclidean_dist.csv` file with **Select distance file**.
 
-## Vector size
+Read the neighbors, not the numbers alone: a similarity of 0.6 means little by itself, but the ten words nearest *negro* in a Georgia newspaper corpus, against the ten nearest *white*, say a great deal.
 
-The dimensionality of the resulting word vectors; if you have a large corpus (> few billion tokens) you can go up to 300 dimensions. Generally, word vectors with more dimensions give better result. Word2Vec guidance is vague of this. The standard Word2Vec model pre-trained with Google News has 300 dimensions, and therefore, usually use 200 or fewer under the rationale that our corpus and vocabulary are much smaller than Google News (default: 100).
+# Plots
 
-## Window size
-
-Maximum distance between the current and predicted word within a sentence; in other words, how many words come before and after your given word. This distance varies depending on what you are interested in (between 2-10 in general). Larger windows tend to capture more topic/domain information – what other words are used in related discussions. However, smaller windows tend to capture more about the word itself – what other words are functionally similar. Therefore, if you are more interested in semantic meaning, smaller window sizes work better (default: 5).
-
-## Minimum count
-
-Ignores all words with total frequency lower than this; if all the frequencies of each word are lower than this, an error is raised; cannot train the model. Therefore, when dealing with single text file with low frequency of words, you should set this very low (default: 5).
-
-# Results: csv and html files
-
-Word2Vec in the NLP Suite will create a **csv file** of word vectors and an **html file** of the plot, plus csv files of word distances when Compute word distances (the default) is ticked. The csv file (…Word2Vec_vector_ALL_words.csv) contains 7 columns: a word found in the corpus (column 1), the lemmatized word (column 2, only with Lemmatize ticked), the resulting vector for the word (column 3), the sentence ID of the word (column 4), the sentence where the word appears (column 5), the document ID of the word (column 6), and the document where the word appears (column 7). The resulting vector of each word is multi-dimensional, so the NLP Suite will reduce them in order to represent them in a dimensional space. You can use your own dimension reduction method, and then represent them in 2D or 3D graph.
-
-# HTML visual
-
-The resulting vectors for each word will be displayed in a two-dimensional (2D, the default) or three-dimensional (3D) space in an html file. When you hover over with the mouse on specific points, you can display the words closer together. Look carefully to see whether the spatial distribution of words suggests connections you had not thought about.
-
-# Visualization method: t-SNE
-
-With “Plot word vectors” selected (the default), the NLP Suite reduces the word vectors with t-SNE and plots them in 2D or 3D; “Do not plot word vectors” skips the plot.
-
-## What is t-SNE?
-
-T-SNE is a machine learning algorithm for visualization based on nonlinear dimensionality reduction technique. The basic idea of t-SNE is to reduce dimensional space keeping relative pairwise distance between points, so points which were initially far from each other are also located far away, and close points are also converted to close ones. However, the t-SNE has a non-convex objective function, which is minimized using a gradient descent optimization with random initiation, so different runs produce slightly different results.
-
-# Plot word vectors
-
-“Plot word vectors” literally plots all the words in your corpus in order to see the whole picture. It is very helpful to get some sense of what keywords to enter for the word distances (see below). **Which words come together in the semantic space?**
-
-The plot for the five sample newspaper articles (Gensim):
-
-![](media/TIPS_NLP_Word2Vec/vectors_all.png)
-
-# Keywords and word distances
-
-With Compute word distances ticked, the NLP Suite lists the closest words, by cosine similarity and Euclidean distance, for the Keywords you enter. The format of your keywords should be comma-separated keywords: keyword1, keyword2, keyword3, …, and so on. **The keywords must be in your corpus**, because the Word2Vec model is trained based on your corpus.
-
-# Zooming in into the chart area
-
-Unfortunately, these visual outputs look pretty messy. **Hard to tell which words come together**. Fortunately, there is an easy solution to that problem. With your mouse, just select an area of the chart you are interested in. It will zoom into the words in the selected area. Things start to look better (and the smaller the area you draw with your mouse, the easier it will be to read the words in the new selected chart area).
+**Visualization** is **Do not plot word vectors** by default. **Plot word vectors**, in **2D** or **3D**, squeezes the vectors into two or three dimensions with t-SNE and draws them in an html page you can zoom by dragging a box over an area (double-click to go back). On a large corpus a plot can take hours, particularly with BERT.
 
 ![](media/TIPS_NLP_Word2Vec/vectors_zoom1.png)
 
-And you can repeat the same operation on the new chart to zoom in further. You can do that to your heart’s fill.
+A plot is a map of neighborhoods, not of distances: t-SNE keeps close words close, but the distance between clusters, and the axes, mean nothing, and another corpus or setting can move everything (van der Maaten and Hinton 2008; Wattenberg, Viégas and Johnson 2016). Use it to find words to look up, then check them with the cosine similarities.
 
-![](media/TIPS_NLP_Word2Vec/vectors_zoom2.png)
+# What the window writes
 
-# How do I get back to the original chart?
-
-Click your browser’s Reload button to reload the page and display the original chart (or double-click the chart area).
-
-# X-Y axes: What do they mean?
-
-The distribution of words in the Cartesian plane, negative-positive axes does not mean anything in T-SNE. T-SNE only cares about the pairwise distance, so the X-Y axes of the plot don't have any specific meaning.
+In your output folder: a csv file of every word's vector, with its sentence and document; the cosine similarities (and, with Compute word distances, the Euclidean distances) between the top words; the similarities of the keywords; and, with Plot word vectors, the html plots, one with the words as points and one with the words written out.
 
 # References
 
-- Mikolov, Tomas, Kai Chen, Greg Corrado, Jeffrey Dean. 2013. _Efficient Estimation of Word Representations in Vector Space_. CoRR. abs/1301.3781
-
-- Gensim API Reference: Word2Vec embeddings, [Gensim's Word2Vec reference](https://radimrehurek.com/gensim/models/word2vec.html)
+- Firth, John R. 1957. “A Synopsis of Linguistic Theory, 1930–1955.” In *Studies in Linguistic Analysis*, 1–32. Oxford: Blackwell.
+- Garg, Nikhil, Londa Schiebinger, Dan Jurafsky and James Zou. 2018. “Word Embeddings Quantify 100 Years of Gender and Ethnic Stereotypes.” *Proceedings of the National Academy of Sciences* 115 (16): E3635–E3644.
+- Kozlowski, Austin C., Matt Taddy and James A. Evans. 2019. “The Geometry of Culture: Analyzing the Meanings of Class through Word Embeddings.” *American Sociological Review* 84 (5): 905–949.
+- Maaten, Laurens van der and Geoffrey Hinton. 2008. “Visualizing Data Using t-SNE.” *Journal of Machine Learning Research* 9: 2579–2605.
+- Mikolov, Tomas, Kai Chen, Greg Corrado and Jeffrey Dean. 2013. “Efficient Estimation of Word Representations in Vector Space.” arXiv:1301.3781.
+- Řehůřek, Radim. “[Word2Vec Embeddings](https://radimrehurek.com/gensim/models/word2vec.html).” Gensim documentation.
+- Wattenberg, Martin, Fernanda Viégas and Ian Johnson. 2016. “[How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/).” *Distill*.

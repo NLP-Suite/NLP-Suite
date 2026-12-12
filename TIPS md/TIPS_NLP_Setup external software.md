@@ -1,41 +1,32 @@
 ---
-title: "Setting up external software"
+title: "Installing external software"
 ---
 
-# Setup External Software Options
+The downloaded NLP Suite brings almost everything it needs: Python and its libraries (Stanza, spaCy, NLTK, the BERT libraries), a Java runtime and MALLET. The rest downloads itself the first time a tool needs it, so be online for that first run: the language models of Stanza, spaCy and BERT, and WordNet, VerbNet and FrameNet. Four programs are not included, and each is optional:
 
-Some tools in the NLP Suite rely on external software packages: [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/), a parser and annotator (optional, since Stanza and spaCy come with the NLP Suite, but needed for a few options such as the CoreNLP gender annotator, quote extraction and normalized dates); [Gephi](https://gephi.org), for network graphs; Google Earth Pro, for maps; [WordNet](https://wordnet.princeton.edu/), a lexical database for the English language; and Java (JDK), which CoreNLP and Gephi need. The downloaded NLP Suite brings its own Java, so Java is listed only when you run the NLP Suite from source code. [MALLET](https://mimno.github.io/Mallet/), for topic modeling, is not set up here: it comes with the NLP Suite (since 1.6.57).
+| Program | Needed for | Without it |
+|---|---|---|
+| **Stanford CoreNLP** | choosing CoreNLP as parser; the gender, quote/speaker, normalized date and OpenIE annotators | Stanza and spaCy parse, tag and annotate everything else |
+| **Google Earth Pro** | KML maps in Google Earth | maps open as Python folium pin maps and heat maps |
+| **Google Maps API key** | Google Maps, and geocoding with Google | Nominatim geocodes, folium maps (see [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)) |
+| **Gephi** | exploring the network files (`.gexf`) that SVO and Data visualization write | the same networks as interactive HTML pages (vis.js) |
 
-When using these tools, the NLP Suite needs to know where to find them on your computer. In the NLP Suite menu, the Setup panel’s ‘External software’ row has a ‘Set up’ button that opens the setup GUI where you save these locations.
+You need not install any of them in advance. When you choose an option that needs one, the NLP Suite either falls back to what it has or says what to install and where to get it.
 
-![](media/TIPS_NLP_Setup_external_software/0001-06.png)
+# Telling the NLP Suite where they are
 
-Select the software from the **Software DOWNLOAD from web** dropdown to open its download page, or from the **Software INSTALL on your machine** dropdown to point the NLP Suite to the folder where you installed it. The locations are saved in NLP_setup_external_software_config.csv when you close the GUI.
+In the NLP Suite menu, click **Set up** beside **External software**. The window lists, under **Missing external software**, what the NLP Suite cannot find. For each program:
 
-Thus, suppose you have downloaded WordNet. You now need to select the directory where you installed it.
+1. In **Choose software**, pick it; **Download from the web** opens its download page (its **Website url** is shown beside it).
+2. Download and install or unzip it.
+3. With **Install on this computer**, point the NLP Suite to its folder. On a Mac, Gephi and Google Earth Pro are installed in Applications.
 
-![](media/TIPS_NLP_Setup_external_software/0002-00.png)
+Click **Save** to keep the locations, in `NLP_setup_external_software_config.csv`, and close the window; **Close** asks first if there are changes you have not saved. If you later move a program's folder, the NLP Suite says so and asks for the new place.
 
-If, after installation, you move the WordNet directory, the NLP Suite will give you the following warning, asking you to reselect the WordNet directory (or any of the external software for that matter).
+Running from source rather than from the download, the window also offers **Java (JDK)**, which Stanford CoreNLP needs (see [Running from source](<TIPS_NLP_Running from source.pdf>)).
 
-![](media/TIPS_NLP_Setup_external_software/0002-02.png)
+# Stanford CoreNLP
 
-(The config file is now called NLP_setup_external_software_config.csv.)
+Download the current release from [the CoreNLP download page](https://stanfordnlp.github.io/CoreNLP/download.html): a large zip, several minutes to download. Unzip it anywhere, then choose the `stanford-corenlp-…` folder with **Install on this computer**. Give CoreNLP memory in **Setup › Parser & language**.
 
-# Potential problems unzipping zip files in Windows
-
-Suppose that you have downloaded the Stanford CoreNLP package in Windows system. Unless you are careful, when unzipping the archive,
-
-![](media/TIPS_NLP_Setup_external_software/0002-05.png)
-
-you may end up with a folder inside a folder: stanford-corenlp-4.2.2/stanford-corenlp-4.2.2.
-
-![](media/TIPS_NLP_Setup_external_software/0002-07.png)
-
-![](media/TIPS_NLP_Setup_external_software/0002-08.png)
-
-The software installation algorithm, however, checks that the appropriate files are under the top directory.
-
-![](media/TIPS_NLP_Setup_external_software/0003-00.png)
-
-Make sure you do not end up with the same folder name twice, one inside the other.
+On Windows, unzipping can leave a folder inside a folder of the same name (`stanford-corenlp-4.5.6\stanford-corenlp-4.5.6`). Choose the inner one, the folder that holds the `.jar` files.

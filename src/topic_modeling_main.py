@@ -316,9 +316,6 @@ if current_process().name == "MainProcess":
 
     TIPS_lookup = {
         "Topic modeling": "TIPS_NLP_Topic modeling.pdf",
-        "Topic modeling in Gensim": "TIPS_NLP_Topic modeling Gensim.pdf",
-        "Topic modeling in MALLET": "TIPS_NLP_Topic modeling MALLET.pdf",
-        "Topic modeling and corpus size": "TIPS_NLP_Topic modeling and corpus size.pdf",
         "Lemmas & stopwords": "TIPS_NLP_NLP Basic language.pdf",
         "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
         "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
@@ -326,9 +323,6 @@ if current_process().name == "MainProcess":
     }
     TIPS_options = (
         "Topic modeling",
-        "Topic modeling in Gensim",
-        "Topic modeling in MALLET",
-        "Topic modeling and corpus size",
         "Lemmas & stopwords",
         "csv files - Problems & solutions",
         "Statistical measures",

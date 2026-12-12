@@ -2,9 +2,19 @@
 title: "NER tags across packages"
 ---
 
-# NER (Named Entity Recognition) Tags across Packages
+Named entity recognition (NER) finds the names in a text and says what kind of thing each names: *Sam Hose* a PERSON, *Hinesville* a city, *the Atlanta Constitution* an organization, *February 8* a DATE. It is how the NLP Suite finds the people of a corpus for its networks and the places for its maps.
 
-The NLP Suite offers five NER packages: BERT, GLiNER, spaCy, Stanford CoreNLP and Stanza.
+# Running it
+
+In the **NER** window, choose the **NER package**: **BERT (English language model)**, **GLiNER (zero-shot, English)**, **spaCy**, **Stanford CoreNLP** or **Stanza**, or **All packages** to run all five, each with all its tags, and compare them. In **NER tags**, tick the tags you want; with none ticked, all of the package's tags are extracted. Every package keeps multi-word names together (*United States of America* is one entity). With GLiNER you can also name your own entity types (see [Named entities with GLiNER](<TIPS_NLP_NER GLiNER.pdf>)).
+
+Each package writes a csv file of the entities it found, with their sentence and document, and charts of their frequencies. **NER entity timeline** charts when people, places and organizations appear across each narrative, with Stanza.
+
+No package is right every time. Packages disagree most on places (is *Georgia* a state or a person?) and on names in old or unusual prose; on your own corpus, run two packages on the same documents and read where they differ.
+
+The packages use two tag schemes, below: the 18 types of OntoNotes (BERT, GLiNER, spaCy, Stanza) and Stanford CoreNLP's own, finer for places (CITY, STATE_OR_PROVINCE, COUNTRY where OntoNotes has GPE).
+
+# The packages
 
 ## BERT
 
@@ -16,9 +26,7 @@ _(An earlier BERT model used a smaller, coarser tag set: geo, org, per, gpe, tim
 
 ## GLiNER
 
-GLiNER (Zaratiana et al. 2024; model urchade/gliner_medium-v2.1, English) is a zero-shot model: it is not trained on a fixed list of entity types but told in plain words what to look for. The NLP Suite asks it for the same 18 OntoNotes types as BERT, spaCy and Stanza, each described in words (PERSON as “person name”, GPE as “name of a country, city or state”, FAC as “name of a building, airport, highway or bridge”, and so on), and writes the OntoNotes tag in the output, so its results can be compared with those of the other packages tag by tag. Left out: an entity GLiNER scores below 0.5, and, for the tags of proper names, an entity with no capitalised word (“his father”) or that is only a pronoun (“She”).
-
-Expect it to do well on people, organizations, dates and events and less well on the finer spatial distinctions (GPE, LOC, FAC). The first run downloads the model (about 0.75 GB), also when GLiNER runs as part of “*” (all packages).
+GLiNER is told in plain words what to look for rather than trained on a fixed list. The NLP Suite asks it for the 18 OntoNotes types below, so its results compare tag by tag with BERT's, spaCy's and Stanza's; you can also name your own types. See [Named entities with GLiNER](<TIPS_NLP_NER GLiNER.pdf>).
 
 ## spaCy
 
@@ -83,7 +91,3 @@ NE, NUM, PNAME, RACE (Burmese): named entity, number, person name, and ethnic/na
 |Burmese (my)|LOC, NE, NUM, ORG, PNAME, RACE, TIME|
 |Italian (it)|LOC, ORG, PER|
 |Vietnamese (vi)|LOCATION, MISCELLANEOUS, ORGANIZATION, PERSON|
-
-# References
-
-- Zaratiana, Urchade, Nadi Tomeh, Pierre Holat, and Thierry Charnois. 2024. “GLiNER: Generalist Model for Named Entity Recognition Using Bidirectional Transformer.” In _Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics_, pp. 5364–5376.

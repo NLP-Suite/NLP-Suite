@@ -74,87 +74,21 @@ Reagan et al. (2016) took up Kurt Vonnegut’s challenge of drawing story shapes
 
 6. Oedipus (fall then rise then fall)
 
-## Our shape of stories tool
+# Running it
 
-The NLP Suite “Shape of Stories” extraction and visualization tool is composed of Python and Java scripts combined to produce a user-friendly analytical tool. The algorithm follows Reagan et al.’s approach, with a big difference. **It is meant** for humanists and social scientists with no computational skills.
+The **Shape of stories** window follows Reagan et al. (2016): it scores the sentiment of every sentence of every story, then groups the stories whose sentiment rises and falls alike. It needs a folder of stories, ideally a large one (Reagan et al. used 1,327 stories), each in its own txt file.
 
-The “Shape of Stories” tool incorporates 3 different approaches to the Shape of Stories:
-
-1. Hierarchical Clustering (HC)
-
-2. Singular Value Decomposition (SVD)
-
-3. Non-Negative Matrix Factorization (NMF)
-
-Please refer to specific sections for further information on each technique.  Each technique relies on previously computed sentiment score to perform the “Shape of Stories.”
-
-_Graphical User Interface (GUI)_
-
-The NLP Suite GUI for the “Shape of Stories” tool is designed in the following way:
-
-![](media/TIPS_NLP_Shape_of_stories/sos_gui.png)
-
-First, like other NLP Suite pipelines, it contains ‘? HELP’ buttons that will give you access to helpful tips on the use and results of a specific script. Second, you will find scroll down menus on the lower part of the pipelines that will allow you to access any TIPS files, reminders, or videos helpful for the effective use of the tool of unexperienced users.
-
-### Sentiment Analysis
-
-The first tick box available to the user is Sentiment Analysis. Sentiment analysis (also known as opinion mining or emotion AI) refers to the use of natural language processing, text analysis, computational linguistics, and biometrics to systematically identify, extract, quantify, and study affective states and subjective information. A basic task in sentiment analysis is classifying the polarity of a given text at the document, sentence, or feature/aspect level— whether the expressed opinion in a document, a sentence or an entity feature/aspect is positive, negative, or neutral. Advanced, “beyond polarity” sentiment classification looks, for instance, at emotional states such as “angry”, “sad”, and “happy”. (Wikipedia)
-
-You can compute sentiment scores with BERT (English model, the default, or Multilingual model) or, under “Legacy (older models, kept for comparison)”, with Stanford CoreNLP, Stanza or spaCy. The dictionary-based methods (ANEW, hedonometer, SentiWordNet, VADER) are available in the Sentiment analysis GUI, not here.
-
-Once you have your sentiment score computed, if you wish to re-use the “Shape of Stories” tool, you can directly input the csv file of sentiment scores it created in your “Setup INPUT/OUTPUT configuration” to avoid repetitive computations by the NLP Suite.
-
-To learn more about sentiment analysis, read [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>).
-
-### Compute & Visualize Corpus Statistics
-
-The second script available entitled “Compute & Visualize Corpus Statistics” gives you basic statistics about your corpus such as sentence and word count per text throughout your corpus. The script outputs 2 distinct Excel files with word and sentence count gathered below in the Excel graph.
-
-The chart, here for the five sample newspaper articles:
+1. **Compute the sentiment scores first (from a folder of txt files)**, with the **Algorithm** BERT (English model), the default, or BERT (Multilingual model), or the older Stanford CoreNLP, Stanza or spaCy (see [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>)). The scores are written to csv files; on a later run, untick it and choose those csv files as INPUT, and the window reuses them.
+2. **Compute & visualize corpus statistics** charts the words and sentences of each story. A story much shorter or longer than the rest will bend the shapes: check before you cluster. Here, the five sample newspaper articles:
 
 ![](media/TIPS_NLP_Shape_of_stories/corpus_stats_chart.png)
 
-_Hierarchical Clustering (HC)_
+3. **Data reduction**: tick one or more of **Hierarchical clustering (HC)**, **Singular value decomposition (SVD)** and **Non-negative matrix factorization (NMF)** (all three by default). Each groups the stories by the shape of their sentiment arcs: HC by how close the arcs are, SVD and NMF by the few basic shapes that the arcs combine. See [Data reduction algorithms](<TIPS_NLP_Data reduction algorithms.pdf>) for how each works and its parameters.
+4. **Best topic estimation** suggests how many shapes (*k*) to ask for (see [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>)).
 
-Hierarchical Clustering (HC) is the first “Shape of Stories” Algorithm provided by the NLP Suite.
+# What it writes
 
-To learn more about Hierarchical Clustering, read [Data reduction: hierarchical clustering (HC)](<TIPS_NLP_Data reduction algorithms_Hierarchical clustering (HC).pdf>).
-
-_Singular Value Decomposition (SVD)_
-
-Singular Value Decomposition (SVD) is the second “Shape of Stories” Algorithm provided by the NLP Suite.
-
-To learn more about Singular Value Decomposition, read [Data reduction: singular value decomposition (SVD)](<TIPS_NLP_Data reduction algorithms_Singular Value Decomposition (SVD).pdf>).
-
-_Non-Negative Matrix Factorization (NMF)_
-
-Non-Negative Matrix Factorization (NMF) is the third “Shape of Stories” Algorithm provided by the NLP Suite.
-
-To learn more about Non-Negative Matrix Factorization, read [Data reduction: non-negative matrix factorization (NMF)](<TIPS_NLP_Data reduction algorithms_Non-negative Matrix Factorization (NMF).pdf>).
-
-### Parameters GUIs
-
-The NLP Suite allows you to tune parameters of the algorithms in order to get personalized results answering best to your needs and type of Analysis.
-
-To learn more about Parameter Tuning, read [Data reduction: parameters and formulae](<TIPS_NLP_Data reduction algorithms Parameters formulae.pdf>).
-
-### Best Topic Estimation
-
-The Best Topic Estimation script is used to find the optimal number of clusters (k) to run the Shape of Stories tool.
-
-To learn more about the Best Topic Estimation function, read [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>).
-
-## Output
-
-The pipeline provides a number of tabular (csv files) and visual tools to help the user to identify common story shapes. Please look at specific script sections for specific details.
-
-_Principal Component Analysis (PCA)_
-
-Principal Component Analysis is produced by all scripts. The principal components of a collection of points in a real coordinate space are a sequence of p unit vectors, where the i-th vector is the direction of a line that best fits the data while being orthogonal to the first i-1 vectors. Here, a best-fitting line is defined as one that minimizes the average squared distance from the points to the line. It is commonly used for dimensionality reduction by projecting each data point onto only the first few principal components to obtain lower-dimensional data while preserving as much of the data’s variation as possible (Wikipedia).
-
-In the NLP Suite, PCA is used to reduce dimensions of n-dimensional vector and produce a 2-dimensional graph allowing us to highlight relationships between points belonging to the same cluster (Similar to Word2Vec in the approach) using the Sentiment Score.
-
-_Output graph:_
+For each method, a csv file of the stories in each cluster and a chart of each cluster's arc, the mean sentiment along the story; SVD's shapes come in pairs, positive and negative (a rise and its mirror fall). A principal component analysis (PCA) plots every story as a point in two dimensions: stories close together have similar arcs.
 
 ![](media/TIPS_NLP_Shape_of_stories/pca.png)
 

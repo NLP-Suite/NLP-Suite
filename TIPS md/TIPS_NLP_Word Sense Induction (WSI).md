@@ -2,45 +2,33 @@
 title: "Word sense induction (WSI)"
 ---
 
-# Word Sense Induction using BERT
+Most words have more than one sense. *Wooden* describes a chair made of wood and an actor who cannot act; *bank* is the side of a river and a place that lends money. Word sense induction (WSI) finds the senses in which **your corpus** uses a word, without a dictionary: it groups the word's occurrences by the sentences around them, and each group is a sense. In a corpus of newspapers, *book* may split into a group about reading (*a new book by*) and a group about arrests (*booked at the county jail*).
 
-## Same Word, Different Senses
+WSI is the inductive cousin of [word sense disambiguation](<TIPS_NLP_Word Sense Disambiguation (WSD).pdf>), which assigns each occurrence to a sense already listed in WordNet. Use WSI when you want the senses your documents actually use, including ones no dictionary has; use WSD to map words onto established categories.
 
-A word can mean different things depending on the situation in which it is used. For example the word ‘wooden’ might be used to talk about the fact that some things are made of wood (‘The chair is wooden’). However in another situation ‘wooden’ might be used to criticise someone’s acting (‘That actor’s performance was very wooden’). So, what ‘wooden’ means depends on the situation in which it’s used.
+# How it works
 
-## What is Word Sense Induction?
+The NLP Suite follows Lucy and Bamman (2021):
 
-Word sense induction (WSI) is the problem of automatically identifying the different senses expressed by a word used in a collection of documents. For example, if a document contains 10 occurrences of the word ‘wooden’, an effective WSI procedure would be able to automatically determine which of these 10 occurrences express the _made of wood_ sense of ‘wooden’, and which of the 10 occurrences express the _wooden acting_ sense of ‘wooden’.
+1. Every sentence containing a keyword is read by BERT (bert-base-uncased, English), which gives that occurrence of the keyword a vector shaped by its sentence (see [BERT word embeddings](<TIPS_NLP_BERT word embeddings.pdf>)). A word BERT splits into pieces gets the average of its pieces.
+2. The occurrences are grouped by k-means, trying each number of groups in the range you set, and keeping the number that separates them best (the highest silhouette score; the smaller number on a tie).
+3. Each group, a sense, is named by its most distinctive key terms: the n-grams frequent in its sentences and rare in the others' (TF-IDF).
 
-## How does Word Sense Induction in NLP Suite Work?
+The model is always bert-base-uncased, whatever **Embedding model** you chose in the setup: the sentence models offered there are not trained to tell apart the senses of one word. WSI is therefore English only.
 
-The WSI procedure used in NLP Suite is based on the procedure developed by Li Lucy and David Bamman (2021), which makes use of BERT embeddings and k-means clustering. It has three steps. Suppose we want to perform WSI to extract the different senses of ‘wooden’ expressed by one document. First, we input the document into BERT to retrieve embeddings for every occurrence (token) of ‘wooden’ contained in the document. Then, we cluster a sample of the retrieved embeddings using k-means and extract the centroids of each cluster. Each centroid is taken to represent a sense. Finally, we match each token of ‘wooden’ to the centroid closest to its embedding by cosine similarity. Each token matched to a particular centroid is taken to express the sense represented by the centroid.
+# Running it
 
-The model is bert-base-uncased (English). The Embedding model chosen in Setup ▸ NLP package and language does not apply to WSI: it is shared by BERTopic, semantic similarity, BERT word embeddings and the text classifier, and the sentence models it offers are not trained to tell apart the senses of one word. Each occurrence's embedding is the model's last four layers, averaged over the word's pieces when the model splits it (BERT splits McLendon into mc, len, don).
+In the **Semantic analysis** window, tick **Word sense induction (WSI), with BERT (English only)** and set:
 
-## How do I use Word Sense Induction in NLP Suite?
+- **K-means from** and **to** (4 to 6 by default; from can go 2 to 9, to 3 to 15): the range of numbers of senses to try. A word rarely has more than a few senses in one corpus; a wide range finds splits that are not senses.
+- **Key terms**, **1-grams (unigrams)** by default up to 4-grams, and **Top key terms** (10), how many to list for each sense. Bigrams often name a sense better than single words.
+- **Keywords (WSI)**: the words whose senses you want, comma-separated (case does not matter). Or list them, one per row, in a csv file chosen with **Select dictionary file**, which is used in place of the typed words. WSI does not run without keywords.
 
-1. Open the Semantic analysis GUI (in the main menu, search for “WSI” or open Semantic analysis (ALL)).
+A keyword needs enough occurrences to split: with fewer than a few dozen, the groups are noise.
 
-2. Select the documents you wish to run WSI on and what directory you want the output of the procedure to be stored within using ‘Setup INPUT/OUTPUT configuration’.
+# What it writes
 
-![The Semantic analysis GUI, with the WSI options in its fourth and fifth rows](media/TIPS_NLP_Word_Sense_Induction_WSI/semantic_analysis_gui.png)
-
-3. Tick the ‘Word Sense Induction (WSI) (via BERT (English language model))’ option.
-
-4. Specify the words you want to extract senses for in the Keywords (WSI) option (required: WSI will not run without them). You can either enter a comma separated list of words, or upload a file containing the list of words you want to use.
-
-5. Set the lower bound and upper bound of k-means you wish to use. The procedure will run k-means on all values of _k_ (where _k_ represents the number of senses to be generated) between these bounds and then select the _k_ with the highest silhouette score (the smaller _k_ on ties). The minimum slider runs from 2 to 9, the maximum from 3 to 15.
-
-6. To provide a summary of the content of the clusters generated, the most distinctive n-grams (measured using TF-IDF) of each cluster can be retrieved. You have the option of selecting what kind of n-gram (unigram, bigram, trigram etc.) you want to retrieve. You can also decide how many n-grams should be listed for each sense using the slider.
-
-7. Once you have completed the above, press RUN.
-
-8. The output will be stored in one directory named ‘WSI_’ followed by the name of the input file or directory, inside the output directory you selected in step 2.
-
-9. To examine the results of performing WSI on your document, open the ‘WSI_’ directory and then the directory entitled ‘results’.
-
-10. N-grams summarising the content of each sense cluster will be found in the ‘keywords_ngram_range=1_N.csv’ file, where N is the N-grams value you selected (e.g., keywords_ngram_range=1_2.csv for bigrams). Other results for each individual word for which senses were extracted are stored in separate directories (in the example below, from the five sample newspaper articles with the keyword ‘book’, the directory book):
+A `WSI_` folder named after your input, in your output folder:
 
 ```
 WSI_articles/
@@ -52,10 +40,12 @@ WSI_articles/
             Frequency Distribution of Senses of 'book'.png
 ```
 
-11. In each directory containing the results for an individual word, you will find a text file named after the word (e.g., wooden_clusters.txt) containing the occurrences of the word grouped by the sense they express, and a bar chart of the proportion of occurrences that express each sense.
+`keywords_ngram_range=1_N.csv` lists the key terms of each sense; each keyword's folder holds its occurrences grouped by sense, in `<word>_clusters.txt`, and a chart of how often each sense occurs.
 
 ![](media/TIPS_NLP_Word_Sense_Induction_WSI/senses_book.png)
 
-## References
+The groups are only as good as your reading of them. Open the clusters file and read a dozen sentences of each sense before you name it: two groups may be one sense split by topic, and one group may hold two senses.
 
-Lucy, Li, and David Bamman. 2021. “Characterizing English Variation across Social Media Communities with BERT.” _Transactions of the Association for Computational Linguistics_ 9: 538–556. doi: 10.1162/tacl_a_00383
+# References
+
+- Lucy, Li and David Bamman. 2021. “Characterizing English Variation across Social Media Communities with BERT.” *Transactions of the Association for Computational Linguistics* 9: 538–556.

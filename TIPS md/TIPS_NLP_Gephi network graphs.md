@@ -2,7 +2,18 @@
 title: "Network graphs with Gephi"
 ---
 
-# Displaying Network Graphs in Gephi
+A network shows who is connected to whom: actors as nodes, the actions between them as edges. Gephi, a free program, lays out, colors, filters and animates such networks. This page is about Gephi itself; the NLP Suite writes the files it opens.
+
+# Making a network in the NLP Suite
+
+Two windows write Gephi files (`.gexf`):
+
+- **SVO**, with **Visualize SVO relations (networks, charts and a wordcloud)** ticked: subjects and objects as nodes, linked by verbs, with the sentence order as a timeline (see [Subject-verb-object (SVO) extraction](<TIPS_NLP_SVO extraction and visualization.pdf>)).
+- **Data visualization**, from any csv file: choose **Relational** as the **Kind of chart** and **Gephi** as the **Chart**, then three columns, in the order node, edge, node (Subject, Verb, Object, or Person, Verb, Organization). A **Date field for a dynamic graph** makes the network change over time.
+
+Open the file in Gephi (File › Open). Install Gephi first (see [Setup external software](<TIPS_NLP_Setup external software.pdf>)).
+
+# Gephi
 
 ## What is Gephi?
 

@@ -10,11 +10,11 @@ Geocoding is the process of converting addresses (like “1600 Amphitheatre Park
 
 ## Geocoding in the NLP Suite
 
-The NLP Suite provides two free approaches to geocoding locations, via Nominatim and via Google. These options are available from GIS_main.
+The NLP Suite geocodes with Nominatim (free) or Google (needs an API key), chosen in the **Geocoder** menu of the **GIS** window.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0001-06.png)
 
-Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main), also have geocoding capabilities. GIS_Google_Earth_main and SVO_main use Google when a Google geocoder API key is set up, and Nominatim otherwise. To choose the geocoder yourself, use the GIS_main script.
+Other tools that map places, such as SVO, use Google when a Google API key is set up and Nominatim otherwise; to choose the geocoder yourself, use the **GIS** window.
 
 **Whichever option is chosen for geocoding (Nominatim, Google) the NLP Suite will carry out the geocoding automatically. But… other options are available. See below.**
 
@@ -22,7 +22,7 @@ Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main), also have geoco
 
 Nominatim is an open-source, freeware geocoding tool. Nominatim uses OpenStreetMap data to find locations on Earth by name and address (geocoding) (see below for additional information on OpenStreetMap). Nominatim can also do the reverse, find an address for any location on the planet.
 
-Nominatim is the default geocoding option when running the GIS_main script.
+Nominatim is the default geocoder of the **GIS** window.
 
 ![](media/TIPS_NLP_GIS_Geocoding/0002-05.png)
 

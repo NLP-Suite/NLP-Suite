@@ -1087,13 +1087,11 @@ videos_lookup = {"Setup the NLP Suite": "https://www.youtube.com/watch?v=W56SU9o
 videos_options = "Setup the NLP Suite"
 
 TIPS_lookup = {
-    "NLP Suite: Package description": "TIPS_NLP_NLP Suite Package description.pdf",
-    "From source code: pip install & Anaconda environments": "TIPS_NLP_Anaconda NLP environment pip.pdf",
+    "About the NLP Suite package": "TIPS_NLP_NLP Suite Package description.pdf",
+    "Running from source (Python, Java)": "TIPS_NLP_Running from source.pdf",
     "Things to do with words: NLP approach": "TIPS_NLP_Things to do with words NLP approach.pdf",
     "Setup Input/Output configuration for your corpus": "TIPS_NLP_Setup INPUT-OUTPUT options.pdf",
     "Setup external software (e.g., Gephi)": "TIPS_NLP_Setup external software.pdf",
-    "NLP Suite: General tools": "TIPS_NLP_NLP Suite General tools.pdf",
-    "NLP Suite: Tools of linguistic analysis": "TIPS_NLP_NLP Suite Tools of linguistic analysis.pdf",
     "NLP basic language": "TIPS_NLP_NLP Basic language.pdf",
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",
@@ -1107,15 +1105,13 @@ TIPS_lookup = {
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "csv files - Problems & solutions": "TIPS_NLP_csv files - Problems & solutions.pdf",
     "Statistical measures": "TIPS_NLP_Statistical measures.pdf",
-    "From source code: Python download, install, run": "TIPS_NLP_Python download install run.pdf",
-    "From source code: Anaconda & pip useful commands": "TIPS_NLP_Anaconda & pip useful commands.pdf",
     "NLP software options": "TIPS_NLP_NLP software options.pdf",
     "Acknowledgments: external programs": "TIPS_NLP_Acknowledgments External Programs.pdf",
     "Web scraping (background reading)": "TIPS_NLP_Web scraping.pdf",
 }
 # the downloaded NLP Suite needs neither Python nor Anaconda: those TIPS are for running from source code, last
 TIPS_options = (
-    "NLP Suite: Package description",
+    "About the NLP Suite package",
     "Text encoding (utf-8)",
     "Excel - Enabling Macros",
     "csv files - Problems & solutions",
@@ -1124,8 +1120,6 @@ TIPS_options = (
     "Setup external software (e.g., Gephi)",
     "Things to do with words: NLP approach",
     "English Language Benchmarks",
-    "NLP Suite: General tools",
-    "NLP Suite: Tools of linguistic analysis",
     "NLP basic language",
     "Things to do with words: Overall view",
     "Things to do with words: Content analysis",
@@ -1137,17 +1131,11 @@ TIPS_options = (
     "NLP software options",
     "Acknowledgments: external programs",
     "Web scraping (background reading)",
-    "From source code: pip install & Anaconda environments",
-    "From source code: Python download, install, run",
-    "From source code: Anaconda & pip useful commands",
+    "Running from source (Python, Java)",
 )
 
 
 # reminders content for specific GUIs are set in the csv file reminders
-
-# 'KWIC',
-# 'KWIC':'TIPS_NLP_KWIC (Key Words In Context).pdf'
-
 
 # change the value of the readMe_message
 readMe_message = GUI_IO_util.help_text("read_me", "NLP_menu")

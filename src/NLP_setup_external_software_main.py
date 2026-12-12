@@ -444,14 +444,14 @@ videos_lookup = {"Setup external software": "https://www.youtube.com/watch?v=K8j
 videos_options = "Setup external software"
 
 TIPS_lookup = {
-    "Stanford CoreNLP download install run": "TIPS_NLP_Stanford CoreNLP download install run.pdf",
-    "Java download install": "TIPS_NLP_Java download install run.pdf",
+    "Stanford CoreNLP download install run": "TIPS_NLP_Setup external software.pdf",
+    "Running from source (Python, Java)": "TIPS_NLP_Running from source.pdf",
     "Google API Key": "TIPS_NLP_GIS_Google API Key.pdf",
     "Gephi": "TIPS_NLP_Gephi network graphs.pdf",
 }
 TIPS_options = (
     "Stanford CoreNLP download install run",
-    "Java download install",
+    "Running from source (Python, Java)",
     "Google API Key",
     "Gephi",
 )

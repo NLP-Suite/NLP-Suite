@@ -2,78 +2,28 @@
 title: "How the NLP Suite handles files"
 ---
 
-# File Handling in the NLP Suite
+Before any analysis, a corpus has to become plain text, one document to a file, in utf-8, ideally with a date in each file name. The NLP Suite has tools for each step; this page says which. Every tool is in the menu (type *file* in **Search all tools**), and **File handler** gathers them all in one window.
 
-## File handling in the Suite by file name and file content
+# Getting to txt
 
-The NLP Suite provides several tools for handling files. These deal with both filenames and file content.
+The **File checker, converter & cleaner** turns pdf files (scanned ones too, with OCR), Word (docx) and rtf files into txt (see [Converting pdf files](<TIPS_NLP_pdf converters.pdf>)).
 
-## File name
+# Checking and cleaning the text
 
-The NLP Suite allows a user to handle files by their filenames and with specialized GUIs and TIPS files. Users can:
+| To | Tool | Page |
+|---|---|---|
+| check utf-8, empty files, very long sentences, broken end-of-line hyphens, a text's language | File checker, converter & cleaner | [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>), [Text encoding](<TIPS_NLP_Text encoding (utf-8).pdf>) |
+| run the checks and fixes in one pass, curly quotes to straight ones among them | Pre-processing pipeline | [File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>) |
+| find and correct misspellings, OCR errors among them | Spell checker | [Spelling checker](<TIPS_NLP_Spelling checker.pdf>) |
+| end newspaper headlines with a period, so parsers do not run them into the first sentence | File checker, converter & cleaner | [Newspaper titles](<TIPS_NLP_Newspaper title.pdf>) |
 
-**_List, Rename, Copy, Move, Delete, Count, Split files by filename properties_**. Use filename properties (e.g., extension type, embedded dates, number of embedded items) to filter files so as to **List, Rename, Copy, Move, Delete, Count, Split files**.
+# Arranging the files
 
-[File manager](<TIPS_NLP_File manager.pdf>)
+| To | Tool | Page |
+|---|---|---|
+| list, rename, copy, move, delete or count files by their names; check that names follow a pattern | File manager | [File manager](<TIPS_NLP_File manager.pdf>), [File name checker](<TIPS_NLP_Filename checker.pdf>) |
+| merge files into one, or split one into many (by table of contents, length or a marker) | File merger; File splitter | [File merger](<TIPS_NLP_File merger.pdf>), [File splitter](<TIPS_NLP_File splitter.pdf>) |
+| sort files into folders by the date in their names, or into topic folders you started by the people and places they share | File classifier | [By date](<TIPS_NLP_File classifier (By date).pdf>), [By named entities](<TIPS_NLP_File classifier (By NER).pdf>) |
+| find files with the same name and different extensions (a pdf and its txt) | File matcher | [File name matcher](<TIPS_NLP_Filename matcher.pdf>) |
 
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0002-00.png)
-
-**_Filename well-formedness_.** Check the **well-formedness of filenames** with embedded metadata, in the File manager GUI (By number of embedded items, Filename embeds date)
-
-[File name checker](<TIPS_NLP_Filename checker.pdf>)
-
-**_Dumb classifier by date embedded in filename_**. Use the date embedded in a filename to **classify documents by date range**
-
-[File classifier: by date](<TIPS_NLP_File classifier (By date).pdf>)
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0002-06.png)
-
-**_Filename matcher_**. Search directories to **find files with same filename and different extensions**
-
-[File name matcher](<TIPS_NLP_Filename matcher.pdf>)
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0003-02.png)
-
-## File content
-
-A number of tools deal with file content rather than file name. Each tool has its own GUI, opened from the NLP Suite main menu.
-
-These tools allow users to:
-
-## Convert & check file content
-
-[File checker, converter and cleaner](<TIPS_NLP_File checker & converter & cleaner.pdf>)
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0003-08.png)
-
-The **converter tools** convert docx, pdf (also scanned pdf, via OCR) and rtf files to txt so that the files can be analysed via NLP tools, and pdf files to docx when you want to keep their images (see [Converting pdf files (with OCR)](<TIPS_NLP_pdf converters.pdf>)). Txt type files are the only ones that these tools handle.
-
-_pdf to txt converter_. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files ([pdfminer.six](https://pypi.org/project/pdfminer.six/)). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
-
-_docx to txt converter_. The NLP Suite relies on the Python package [Python-docx](https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files ([a python-docx tutorial](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
-
-The **checker tools** (the Check Files dropdown) check txt files for **utf-8 encoding**, **end-of-line typesetting hyphenation**, **empty files**, **sentence length**, the **language** of a text, the **predicted encoding** (via chardet), **unusual words** (via NLTK), and **spelling** (via SpellChecker).
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0004-02.png)
-
-_utf-8 encoding checker_. All text files are encoded in specific ways that computers across different platforms and languages can understand. utf-8 is the most widely used type of encoding and compatible with most human languages. All NLP Suite scripts read, process, and save data in utf-8 encoding standard. In particular, the Stanford CoreNLP algorithms which form the basis of many of the **NLP Suite algorithms will break with non utf-8 text data**.
-
-The tool checks a file for utf-8 compliance. It is the Check utf-8 encoding compliance option of the File checker & converter & cleaner GUI.
-
-[Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)
-
-_Spelling checker_. The NLP Suite provides several tools for checking the spelling of your corpus. They are in the Spelling checker GUI (main menu: Spelling checkers) and in the Check Files dropdown of the File checker & converter & cleaner GUI.
-
-[Spelling checker](<TIPS_NLP_Spelling checker.pdf>)
-
-**_File merger_**. The merge script allows users to merge several txt files into a single txt file with the option of including or excluding the input filename in the output.
-
-[File merger](<TIPS_NLP_File merger.pdf>)
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0004-10.png)
-
-**_File splitter_**. The file splitter functions provide several ways of splitting txt files into subfiles, using a **previously merged file**, using a **Table of Contents (TOC)**, by **maximum number of words**, by **single words or collocations**, or by **special strings**.
-
-[File splitter](<TIPS_NLP_File splitter.pdf>)
-
-![](media/TIPS_NLP_File_handling_in_NLP_Suite/0005-02.png)
+Then set the folder as your INPUT, and say there how the dates in its file names are written (see [Setting up INPUT and OUTPUT](<TIPS_NLP_Setup INPUT-OUTPUT options.pdf>), [Dates embedded in file names](<TIPS_NLP_Date embedded in filename.pdf>)). On collecting texts from the web, see [Web scraping](<TIPS_NLP_Web scraping.pdf>).

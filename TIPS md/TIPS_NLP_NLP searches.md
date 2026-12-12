@@ -2,78 +2,35 @@
 title: "Searching your texts"
 ---
 
-# NLP Searches
+The NLP Suite searches a corpus in four ways, each in its own window:
 
-## NLP searches
+| You want | Window | Reads |
+|---|---|---|
+| the sentences that contain a word or phrase | **Search by word** | txt files |
+| a word in a given grammatical role, and the words around it | **CoNLL table analyzer** | a CoNLL table |
+| how often words occur over time | **N-grams & co-occurrences**, N-grams viewer | txt files dated in their names |
+| how many documents use words together, over time | **N-grams & co-occurrences**, Co-occurrences viewer | txt files |
 
-There are four types of searches in the NLP Suite: simple word/string search (either single words or collocations, i.e., combinations of two or more words commonly used together, e.g., ‘coming out’, ‘post office’), POSTAG and DEPREL search with Part Of Speech Tag and/or Dependency Relations, N-Grams search, and Word Co-Occurrences search (for the words around a search term, use the -K/+K options of the word search).
+# Search by word
 
-## Single words & collocations searches
+Under **Search by**, choose **Word(s)** and type the words or phrases (*sheriff*, *coming out*), separated by commas, or **A dictionary's values (csv file)**, one word or phrase per line, chosen with **Select dictionary file**.
 
-There are three different types of word/string searches in the NLP form, with different types of input and output, and different units of analysis (sentence or entire document).
+The **Search options** menu sets how words match. By default the search is case-sensitive and exact, and looks within each sentence: *sheriff* finds neither *Sheriff* nor *sheriffs*. **Case insensitive** finds both cases; **Partial match** finds *king* in *kingdom*; **Lemmatize** finds every form (*come out*, *came out*, *coming out*), using Stanza; **Search within document** finds the words of a phrase anywhere in the same document rather than the same sentence.
 
-**1. Search in multiple txt files in a folder**
+For context, **-K words** and **+K words** extract the words before and after each find, and a word cloud of them. **Extract -K +K sentences** writes the sentences around each find as txt files. **Words must co-occur** keeps only sentences (or documents) with all the words. **Create a subcorpus of the files found** copies the files that contain the words to a `subcorpus_search` folder, a quick way to build a corpus about one subject.
 
-**Input:** Any folder containing at least one txt file (files in other formats are ignored) and one or more search terms (wildcards are not supported)
+The csv file written lists each find with its sentence, its document, and where in the document it falls.
 
-**Output:** A table with the fields “Search Word in Document”, “Frequency of occurrence”, “Document ID”, “Document”; a search within sentences writes “Search Word in Sentence”, “Number of sentences”, “Sentence ID of first occurrence”, “Relative position in document”, “Frequency of occurrence”, “Sentence ID”, “Sentence”, “Document ID”, “Document”.
+# Searching the CoNLL table
 
+A word search cannot tell *the mob attacked* from *the mob was attacked*; the parser can. In the **CoNLL table analyzer**, choose the table with its button, tick **Search a token/word**, and type one word (or `*` for any) searched in the **FORM** (the word as written) or the **LEMMA** (its dictionary form, so *brother* finds *brothers*). Then narrow it by part of speech and dependency relation: *mob* as **NN** with **nsubj** finds the mob as the subject of an active verb, with **nsubj:pass** the subject of a passive one. A second pair of menus filters the words in the same sentence: say, the verbs (**VB\***) of which *mob* is the subject.
 
+It writes each find with the words it co-occurs with, their tags and the sentence, charts, and a Gephi network of the searched word and its partners. See [The CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>), [POSTAG](<TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf>) and [DEPREL](<TIPS_NLP_DEPREL (Dependency Relations) Stanford CoreNLP.pdf>) for the tags.
 
-In this search type there is also an option that allows to visualize the context of each occurrence of the searched terms. By context we mean a prefixed number of words before and after each occurrence of the search term. Set the number of words before (-K) and after (+K) the search word in the search GUI; the output table then gets two more columns, “Minus K words” and “Plus K words”. The -K/+K options apply only to searches within sentences.
+# Words over time
 
-**2. Search in a single txt file**
+The **N-grams viewer** charts how often words occur in each year, quarter or month, for a corpus whose filenames carry a date (see [Date embedded in filename](<TIPS_NLP_Date embedded in filename.pdf>)), per 10,000 words so that busy periods do not dominate. The **Co-occurrences viewer** charts how many documents contain the words together. Both are in **N-grams & co-occurrences**: see [N-gram and co-occurrence viewer](<TIPS_NLP_Ngram and Word Co-Occurrence VIEWER.pdf>).
 
-**Input:** Any txt file and one or more search terms (wildcards are not supported)
+Both count words, not events. A lynching reported in fifty articles is fifty occurrences of *lynching*, and one long article that repeats the word counts more than ten short ones that each mention a different lynching. Read the documents behind a peak before you call it a trend.
 
-**Output:** A table with the fields “Search Word in Document”, “Frequency of occurrence”, “Document ID”, “Document”; a search within sentences writes “Search Word in Sentence”, “Number of sentences”, “Sentence ID of first occurrence”, “Relative position in document”, “Frequency of occurrence”, “Sentence ID”, “Sentence”, “Document ID”, “Document”.
-
-**3. Search in a single txt file containing multiple documents separated by their paths enclosed in \< >**
-
-**Input:** Any txt file with several documents separated by their paths and other information enclosed in \< > and one or more search terms (wildcards are not supported)
-
-**Output:** A table with the fields “Search Word in Document”, “Frequency of occurrence”, “Document ID”, “Document”; a search within sentences writes “Search Word in Sentence”, “Number of sentences”, “Sentence ID of first occurrence”, “Relative position in document”, “Frequency of occurrence”, “Sentence ID”, “Sentence”, “Document ID”, “Document”.
-
-The file path field will contain the file path embedded inside the \< > that precede each of the merged documents.
-
-See point 1 for a reference about the content of the other fields of the table.
-
-**Note:** By default the search is case sensitive and matches whole words only, so a search for “sheriff” finds neither “sheriffs” nor “Sheriff”. The Search options menu lets you choose Case insensitive, Partial match (which also finds words that contain the search term), Lemmatize, and Search within document instead of within sentence.
-
-## POSTAG & DEPREL searches
-
-**Input:** A CoNLL table, the result of running the parser selected in the NLP Suite setup (Stanford CoreNLP, Stanza or spaCy) on a txt document of choice and one or more search terms (wildcards are supported) and/or DEPREL tags. **Output:** A table with the fields “Searched Token_Word”, “ID of Searched Token_Word”, “POS Tag of Searched Token_Word”, “DepRel of Searched Token_Word”, “Co-occurring Token_Word” (with its ID, POS tag and DepRel), “Head ID”, “Sentence ID”, “Sentence”, “Document ID”, “Document”.
-
-This search is performed on a CoNLL table and returns a list of the sentences where the specified word(s) (co-)occur.
-
-The user can specify a filter on each of the search terms based on the POSTAG and DEPREL which s/he wants to be associated with the search term. For example, if the user wants to search for the term “sheriff” and only display the sentences where it occurred with the DEPREL tag “nsubj” this could be done by entering “sheriff” as the only search term and by specifying the desired DEPREL tag. More than a single search term (with its DEPREL tag) can be specified for each search.
-
-## N-grams searches
-
-The N-Grams search is a Python routine that allows searches for Ngrams, i.e., key words, e.g., “nursery school” (a 2-gram or bigram), “kindergarten” (a 1-gram or unigram), and “child care” (another bigram), that occur in different documents within a selected time period (e.g., month, year). It works similarly to Google Ngram Viewer except this routine works on documents supplied by the user rather than on the millions of Google books (see [Google's Ngram Viewer notes](https://books.google.com/ngrams/info)).
-
-When you select the lemmatize option, the routine lemmatizes words with Stanza.
-
-**The routine displays the frequency of ngrams (words), not the frequency of documents where the searched word(s) appear, as with Word Co-Occurrences.**
-
-**Normalization**: the N-grams VIEWER counts each search word or phrase per year, quarter, month or group of years (from the date embedded in the filenames) and charts it per 10,000 words, so that periods with more text are not favoured. It writes one csv with the counts (Period, Search word(s), Frequency, Words in period, Frequency per 10,000 words) and one table per search term for the chart.
-
-THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT”) THAT IS MENTIONED REPEATEDLY IN A SINGLE DOCUMENT WILL LEAD TO A HIGH FREQUENCY, ALTHOUGH THE ACTUAL NUMBER OF DISTINCT “ASSAULT” EVENTS MAY BE LOW.
-
-The routine uses a SET OF TEXT FILES in input and produces an Excel line chart in output.
-
-**Ngrams make little sense with a single file: the chart would show a single point.**
-
-## Word Co-occurrences searches
-
-The routine allows searches for word co-occurrence, i.e., key words that occur together in the same document.
-
-**The routine displays the frequency of documents where the searched word(s) appear together, not the frequency of the searched word(s) as with NGrams.**
-
-Hovering over each data point in the Excel line chart will display the following information: the Group size (i.e., the number of all available documents at that specific data point, regardless of whether any of the documents contain any of the searched words) and the total number of documents in the corpus.
-
-THE INHERENT BIAS OF SUCH A SEARCH IS THAT A SPECIFIC EVENT (E.G., AN “ASSAULT”) THAT APPEARED IN MANY DOCUMENTS WILL LEAD TO A HIGH FREQUENCY, ALTHOUGH THE ACTUAL NUMBER OF DISTINCT “ASSAULT” EVENTS MAY BE LOW.
-
-The routine uses a SET OF TEXT FILES in input and produces an Excel line chart in output.
-
-**Word co-occurrences make little sense with a single file: the chart would show a single point.**
+Each of these makes little sense on a single file.

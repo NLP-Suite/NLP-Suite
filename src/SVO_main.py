@@ -1549,12 +1549,8 @@ TIPS_lookup = {
     "English Language Benchmarks": "TIPS_NLP_English Language Benchmarks.pdf",
     "Things to do with words: Overall view": "TIPS_NLP_Things to do with words Overall view.pdf",
     "SVO extraction and visualization": "TIPS_NLP_SVO extraction and visualization.pdf",
-    "Stanford CoreNLP supported languages": "TIPS_NLP_Stanford CoreNLP supported languages.pdf",
-    "Stanford CoreNLP performance & accuracy": "TIPS_NLP_Stanford CoreNLP performance and accuracy.pdf",
-    "Stanford CoreNLP memory issues": "TIPS_NLP_Stanford CoreNLP memory issues.pdf",
-    "Stanford CoreNLP date extractor": "TIPS_NLP_Stanford CoreNLP date extractor.pdf",
-    "Stanford CoreNLP OpenIE": "TIPS_NLP_Stanford CoreNLP OpenIE.pdf",
-    "Stanford CoreNLP parser": "TIPS_NLP_Stanford CoreNLP parser.pdf",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)": "TIPS_NLP_Stanford CoreNLP.pdf",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)": "TIPS_NLP_Stanford CoreNLP annotators.pdf",
     "Improving SVO output: Multi-Word Expressions (MWE) & Linking Verbs and Light Verbs": "TIPS_NLP_Multi-Word Expressions (MWE) & Linking & Light Verbs.pdf",
     "Stanford CoreNLP enhanced dependencies parser (SVO)": "TIPS_NLP_Stanford CoreNLP enhanced dependencies parser (SVO).pdf",
     "CoNLL table": "TIPS_NLP_Stanford CoreNLP CoNLL table.pdf",
@@ -1569,7 +1565,7 @@ TIPS_lookup = {
     "Excel - Enabling Macros": "TIPS_NLP_Excel Enabling macros.pdf",
     "Excel smoothing data series": "TIPS_NLP_Excel smoothing data series.pdf",
 }
-# 'Java download install run': 'TIPS_NLP_Java download install run.pdf'}
+# 'Running from source (Python, Java)': 'TIPS_NLP_Running from source.pdf'}
 
 TIPS_options = (
     "Coreference resolution",
@@ -1581,12 +1577,8 @@ TIPS_options = (
     "English Language Benchmarks",
     "Things to do with words: Overall view",
     "SVO extraction and visualization",
-    "Stanford CoreNLP supported languages",
-    "Stanford CoreNLP performance & accuracy",
-    "Stanford CoreNLP memory issues",
-    "Stanford CoreNLP date extractor",
-    "Stanford CoreNLP OpenIE",
-    "Stanford CoreNLP parser",
+    "Stanford CoreNLP (parser, languages, speed and accuracy, memory)",
+    "Stanford CoreNLP annotators (dates, gender, OpenIE)",
     "Stanford CoreNLP enhanced dependencies parser (SVO)",
     "Improving SVO output: Multi-Word Expressions (MWE) & Linking Verbs and Light Verbs",
     "CoNLL table",
@@ -1596,7 +1588,7 @@ TIPS_options = (
     "Geocoding",
     "Geocoding: How to Improve Nominatim",
     "Gephi network graphs",
-)  # , 'Java download install run'
+)  # , 'Running from source (Python, Java)'
 
 
 # change the value of the readMe_message

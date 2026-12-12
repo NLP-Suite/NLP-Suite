@@ -75,9 +75,33 @@ def headings(name):
         return sum(1 for line in f if line.startswith("#"))
 
 
+def last_changed(path):
+    """The date a file last changed, as an ISO date (2026-12-10): today when it has edits not yet committed (or is
+    not in git), else the date of the last commit that changed it. It goes on the pdf and the documentation site
+    page, so it says when the text was last edited, not when the pdf was last rebuilt."""
+    import datetime
+
+    def git(*args):
+        result = subprocess.run(["git", *args], cwd=os.path.dirname(path), capture_output=True, text=True)
+        return result.stdout.strip() if result.returncode == 0 else ""
+
+    if git("status", "--porcelain", "--", path) or not git("ls-files", "--", path):
+        return datetime.date.today().isoformat()
+    return git("log", "-1", "--format=%cs", "--", path) or datetime.date.today().isoformat()
+
+
+def as_words(iso_date):
+    """2026-12-10 as December 10, 2026."""
+    import datetime
+
+    d = datetime.date.fromisoformat(iso_date)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def build(name):
     toc = ["--toc"] if headings(name) >= 5 else []
-    cmd = ["pandoc", name + ".md", "--defaults", "pandoc.yaml", *toc]
+    updated = as_words(last_changed(os.path.join(HERE, name + ".md")))
+    cmd = ["pandoc", name + ".md", "--defaults", "pandoc.yaml", *toc, "-V", "updated=" + updated]
     cmd += ["-o", os.path.join(PDF_DIR, name + ".pdf")]
     subprocess.run(cmd, cwd=HERE, check=True)
 

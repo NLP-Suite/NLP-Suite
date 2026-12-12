@@ -661,13 +661,11 @@ TIPS_lookup = {
     "Find the character's home (By date)": "TIPS_NLP_File classifier (By date).pdf",
     "Find the character's home (By NER)": "TIPS_NLP_File classifier (By NER).pdf",
     "NER (Named Entity Recognition)": "TIPS_NLP_NER (Named Entity Recognition).pdf",
-    "Find the missing character": "TIPS_NLP_Find the missing character.pdf",
-    "Find the intruder": "TIPS_NLP_Find the intruder.pdf",
-    "Find the plagiarist": "TIPS_NLP_Find the plagiarist.pdf",
+    "Find the intruder, the missing character, the plagiarist": "TIPS_NLP_Find the intruder, the missing character, the plagiarist.pdf",
     "CoNLL Table": "TIPS_NLP_Stanford CoreNLP CoNLL table.pdf",
     "POSTAG (Part of Speech Tags)": "TIPS_NLP_POSTAG (Part of Speech Tags) Stanford CoreNLP.pdf",
 }
-# 'Java download install run': 'TIPS_NLP_Java download install run.pdf'}
+# 'Running from source (Python, Java)': 'TIPS_NLP_Running from source.pdf'}
 TIPS_options = (
     "Corpus checker (PC-ACE data) - the whole pipeline",
     "Filename well-formedness",
@@ -676,13 +674,11 @@ TIPS_options = (
     "Find the character's home (By date)",
     "Find the character's home (By NER)",
     "NER (Named Entity Recognition)",
-    "Find the missing character",
+    "Find the intruder, the missing character, the plagiarist",
     "Check the character's name tag",
-    "Find the intruder",
-    "Find the plagiarist",
     "CoNLL Table",
     "POSTAG (Part of Speech Tags)",
-)  # , 'Java download install run'
+)  # , 'Running from source (Python, Java)'
 
 
 # change the value of the readMe_message

@@ -2,35 +2,25 @@
 title: "Maps (GIS): an introduction"
 ---
 
-# GIS (Geographic Information System): Mapping Locations
+A geographic information system (GIS) puts data on a map: where things are (*Chicago, Illinois*) joined to what is said about them there. For a corpus, it shows where its stories happen and which places it talks about most.
 
-## GIS: What is it?
+# Running it
 
-A geographic information system (GIS) is a system that puts data on a geographic map. GIS connects data to a map, integrating location data (where things are, e.g., “Chicago, Illinois, USA”) with all types of descriptive information (what things are like there, “I walked along Lake Michigan in Chicago on a beautiful spring day.”).
+Going from text to a map takes three steps, and the **GIS** window does all three in one run, each a row of the window:
 
-## GIS in the NLP Suite: Three Steps
+1. **Extract locations with** BERT, Stanza (recommended), spaCy or Stanford CoreNLP: the package's NER finds the places the text names (see [NER tags across packages](<TIPS_NLP_NER tags across packages.pdf>)).
+2. **Geocode locations** finds the latitude and longitude of each place, with the **Geocoder** Nominatim (free, from OpenStreetMap) or Google (more accurate, but needs an API key: see [Google API key](<TIPS_NLP_GIS_Google API Key.pdf>)). A **Country bias** prefers places in one country (with United States, *Florence* is in Alabama, not Italy); an **Area** of two corner coordinates prefers, or with **Restrict** requires, places inside it.
+3. **Map locations** draws them, with the **Software** chosen: **Python folium pin map & heatmap** (the default, nothing to install), **Proportional circle map** (a circle per place, sized by how often it is named), **Google Earth Pro**, **Google Maps**, or both Google programs. Google Maps needs an API key.
 
-Going from text to maps _automatically_ involves three steps.
+![](media/TIPS_NLP_GIS_Geographic_Information_System/gis-window-1.6.58.png)
 
-1. First, you need to **extract the locations** mentioned in the text (via the NER of the NLP package selected in the setup: Stanford CoreNLP, Stanza or spaCy).
+Each step writes a csv file, and each can start from one: choose a csv file of locations (a column of names) or of coordinates (latitude and longitude) with **Select csv file of locations**, and the window skips the steps already done. So you can correct the locations or the coordinates by hand and run again.
 
-2. Second, you need to **geocode the locations**, i.e., find the latitude and longitude so that these locations can be mapped (via Nominatim or Google).
+**Map characters moving in time and geocodable space** follows the people of a narrative instead: it maps where each person is, sentence after sentence, with lines from place to place.
 
-3. **Mapping** is indeed the last step in the process, a tool that, given latitude and longitude, will place a location on a map, along with any desired information (e.g., the sentence where the specific location is mentioned, a photograph of a building). By default the NLP Suite draws a pin map and a heat map with Python folium, which needs nothing installed; the Software menu also offers Google Earth Pro (pin maps) and Google Maps (heat maps, which need a Google API key).
+# Finding locations
 
-The script GIS_main provides a complete pipeline to go from text to maps.
-
-![](media/TIPS_NLP_GIS_Geographic_Information_System/gis_gui.png)
-
-Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main) also have geocoding capabilities. They geocode with Google when a Google geocoder API key is set up, and with Nominatim otherwise. To choose the geocoder yourself, use the GIS_main script.
-
-Whichever option is chosen for geocoding (Nominatim or Google), the NLP Suite will carry out the geocoding automatically.
-
-## Finding locations (via NER)
-
-Given a text, you will need to find all the locations mentioned in the text. The NLP Suite relies on the NER (Named Entity Recognition) annotator of the package selected in the setup (Stanford CoreNLP, Stanza or spaCy). This annotator will extract automatically from texts, continents, countries, cities, provinces/states, and more generic locations.
-
-The GIS pipeline produces in output, besides the maps, csv files with the extracted NER locations, so that they can be checked for accuracy.
+The package chosen in **Extract locations with** finds the continents, countries, states, cities and other places the texts name. Stanford CoreNLP tags them CITY, STATE_OR_PROVINCE, COUNTRY or LOCATION; the other packages' GPE and LOC are written as LOCATION. The csv file of locations is there to be checked: NER misses places and takes some names for places (*Georgia* the woman).
 
 The first lines of the NER file for the five sample newspaper articles (Stanza):
 
@@ -45,7 +35,7 @@ The first lines of the NER file for the five sample newspaper articles (Stanza):
 | New York | LOCATION | 64 | 2 | Sweetbitter |
 | Boston | LOCATION | 3 | 3 | The Fixer |
 
-## Geocoding locations
+# Geocoding locations
 
 Geocoding is the process of converting addresses (e.g., “Chicago, Illinois” or “1600 Amphitheatre Parkway, Mountain View, CA”) into geographic coordinates (like latitude 37.423021 and longitude -122.083739 for 1600 Amphitheatre Parkway, Mountain View, CA), which you can use to place markers on a map or position the map.
 
@@ -74,9 +64,9 @@ On geocoding, please read the following TIPS files.
 
 [Geocoding with Nominatim](<TIPS_NLP_GIS_Geocoding Nominatim.pdf>)
 
-## Mapping locations
+# Mapping locations
 
-The NLP Suite displays maps with Python folium (the default), Google Earth Pro or Google Maps, as pin maps (where each location is mapped with a specific pin) or heat maps, where most frequent locations are shown with different colors (from green, less frequent, to red, the “hottest”, most frequent locations). Heat maps are particularly useful to visualize instantly the “hottest” spots of a text.
+The maps are pin maps (where each location is mapped with a specific pin) or heat maps, where most frequent locations are shown with different colors (from green, less frequent, to red, the “hottest”, most frequent locations). Heat maps are particularly useful to visualize instantly the “hottest” spots of a text.
 
 _Python folium (Pin Map)_, the sample articles' locations
 
@@ -104,7 +94,7 @@ On Google Earth Pro, see the following TIPS files.
 
 [Google Earth Pro: pop-up descriptions](<TIPS_NLP_GIS_Google Earth Pro Description.pdf>)
 
-## References
+# References
 
 There are several TIPS files in the NLP Suite that deal with GIS issues.
 

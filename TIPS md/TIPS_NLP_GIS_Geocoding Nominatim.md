@@ -2,29 +2,13 @@
 title: "Geocoding with Nominatim"
 ---
 
-# Geocoding with Nominatim
+Place names are ambiguous: there are dozens of Romes in the United States. This page shows how to get the place you mean when Nominatim, the free geocoder and the default in the **GIS** window, does the geocoding. On geocoding itself, and on choosing Nominatim or Google, see [Geocoding](<TIPS_NLP_GIS_Geocoding.pdf>).
 
-_How to Improve Geocoding Results_
-
-## Geocoding: What is it?
-
-Geocoding is the process of converting addresses (like “1600 Amphitheatre Parkway, Mountain View, CA”) into geographic coordinates (like latitude 37.423021 and longitude −122.083739), which you can use to place markers on a map, or position the map.
-
-## Geocoding in the NLP Suite
-
-The NLP Suite provides two approaches to geocoding locations, via Nominatim (free, no setup) and via Google (which needs a Google geocoding API key). Both are available from the Geocoder menu of the GIS GUI (Geographic maps: From texts to maps via Google Earth Pro and Google Maps).
-
-![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0001-07.png)
-
-Other NLP Suite scripts (e.g., GIS_Google_Earth_main, SVO_main), also have geocoding capabilities. GIS_Google_Earth_main and SVO_main geocode with Google when a Google geocoding API key is set up, and with Nominatim otherwise. If you wish to choose the geocoder yourself, please, use the GIS_main script.
-
-**Whichever option is chosen for geocoding (Nominatim, Google) the NLP Suite will carry out the geocoding automatically. But… other options are available. See below.**
-
-## Nominatim
+# Nominatim
 
 Nominatim is an open-source, freeware geocoding tool. Nominatim uses **OpenStreetMap** (OSM) data to find locations on Earth by name and address (geocoding).
 
-## How Nominatim Works
+# How Nominatim works
 
 See [Nominatim's search API](https://nominatim.org/release-docs/latest/api/Search/) for the arguments used by the Nominatim script.
 
@@ -52,9 +36,9 @@ Now, Athens is mapped in Georgia and Rome in New York State.
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0003-00.png)
 
-## Country bias widget
+# Country bias
 
-You obtain the same result with the same sentence without the country specification, the United States, but with the United States of America selected as the Country bias:
+You obtain the same result with the same sentence without the country specification, the United States, but with the United States of America chosen as the **Country bias**:
 
 _When I visited Athens, I thought it was a beautiful city. But Rome was really in my heart._
 
@@ -64,13 +48,13 @@ _When I visited Athens, I thought it was a beautiful city. But Rome was really i
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0003-06.png)
 
-## Area widget
+# Area
 
 What if the Rome you want to geocode and map is the one in Georgia? Let’s go back to the sentence:
 
 _When I visited Athens, I thought it was a beautiful city. But Rome was really in my heart._
 
-In the Area widget of the GIS_main GUI, enter the coordinates for a rectangle encompassing Georgia, in the United States. Two sets of lat/long coordinates must be entered, the first for the top left-most point of an ideal rectangle and the second for the lower right-most point in the form (34.98527, -85.59790), (30.770444, -81.521974).
+In **Area**, in the **GIS** window, enter the coordinates for a rectangle encompassing Georgia, in the United States. Two sets of lat/long coordinates must be entered, the first for the top left-most point of an ideal rectangle and the second for the lower right-most point in the form (34.98527, -85.59790), (30.770444, -81.521974).
 
 Now, both Athens and Rome will be mapped in the state of Georgia, U.S. regardless of Country bias selected and/or ticking the Restrict checkbox.
 
@@ -80,23 +64,19 @@ Now, both Athens and Rome will be mapped in the state of Georgia, U.S. regardles
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0004-03.png)
 
-## Restrict checkbox
+# Restrict
 
-The Country bias and Area widgets tell Nominatim to use the selected Country bias and Area rectangle as _preferred_ locations.
+**Country bias** and **Area** tell Nominatim to use the selected Country bias and Area rectangle as _preferred_ locations.
 
-If, however, you tick the Restrict checkbox
+If, however, you tick **Restrict**, only OSM records falling in the selected rectangle will be returned.
 
-![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0004-07.png)
-
-only OSM records falling in the selected rectangle will be returned.
-
-## Editing the LOCATIONS csv file
+# Editing the csv file of locations
 
 Let’s run the following sentence through the NLP Suite GIS pipeline.
 
 _During my trip to Europe, last year, I visited several countries, from England, to France, Belgium, Italy, and Greece. It was quite a tour de force, from London to Paris, Brussels, Rome and Florence, and Athens._
 
-The algorithms will return a csv file containing a set of locations extracted from the input text by the NER (Named Entity Recognition) annotator of the package selected in the GUI (LOCATIONS, caps, in the filename).
+The algorithms will return a csv file containing a set of locations extracted from the input text by the NER of the package chosen in **Extract locations with** (LOCATIONS, caps, in the filename).
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0005-00.png)
 
@@ -108,7 +88,7 @@ And it will map the geocoded values.
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0005-04.png)
 
-Besides manipulating the Country bias and Area widgets, you can also edit the LOCATIONS file directly to alter the geocoded values. If you do not have too many locations to edit, this approach will give you the exact results you want. In the edited file below, Paris, Rome and Athens were renamed “Paris, United States”, “Rome, New York, United States” and “Athens, Georgia”, and the geocoder now places them in the United States.
+Besides **Country bias** and **Area**, you can also edit the LOCATIONS file directly to alter the geocoded values. If you do not have too many locations to edit, this approach will give you the exact results you want. In the edited file below, Paris, Rome and Athens were renamed “Paris, United States”, “Rome, New York, United States” and “Athens, Georgia”, and the geocoder now places them in the United States.
 
 ![](media/TIPS_NLP_GIS_Geocoding_Nominatim/0006-00.png)
 

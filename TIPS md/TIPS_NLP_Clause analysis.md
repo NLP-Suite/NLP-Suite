@@ -2,19 +2,17 @@
 title: "Clause analysis"
 ---
 
-# Clausal analysis: Definition
+A sentence is built of clauses, and clauses of phrases. In “When the bell rang, all the children ran out of the classroom,” *all the children ran out of the classroom* is the main clause and *when the bell rang* a subordinate clause of time; *the children* is a noun phrase, *out of the classroom* a prepositional phrase. Clause analysis counts these units. Long, embedded, inverted sentences read differently from short, simple ones, and the mix of clause types is part of a writer's style (see [Style analysis](<TIPS_NLP_Style analysis.pdf>)): successful novels use more subordinate and inverted clauses than unsuccessful ones (Ashok, Feng and Choi 2013).
 
-Clausal analysis involves the division of sentences into their constituent clauses: for example, the analysis of the sentence “When the bell rang, all the children ran out of the classroom.” “all the children ran out of the classroom” is the main clause, and “When the bell rang” is a subordinate adverbial clause of time. This type of analysis was once standard practice in schools, based on the study of Latin. But from the 1960’s the practice was slowly abandoned in the English-speaking world and students have generally had little organized instruction in sentence forms. Natural Language Processing (NLP) parsers provide automatic ways of clausal analysis.
+# Which parsers give clause tags
 
-# Parsers for clausal analysis
+Clause tags come from a **constituency** parse, which brackets a sentence into nested phrases, not from the **dependency** parse every parser gives (word-to-word links: subject, object). Stanza (with its constituency parser) and Stanford CoreNLP's PCFG parser give them, in the **Clause Tag** column of the CoNLL table; CoreNLP's neural parser and spaCy do not. Choose the parser in **Setup › Setup NLP package (parsers & annotators) and corpus language** before you parse. The tags are those of the Penn Treebank (Bies et al. 1995).
 
-Clausal analysis is based on the CoNLL table produced by the selected NLP parser. Stanza (the default NLP package) provides both dependency and constituency parsing. spaCy provides dependency parsing. Stanford CoreNLP provides PCFG and neural network parsers.
+# Running it
 
-Note: The Stanford CoreNLP neural network parser does **not** produce clausal tags (only the PCFG parser). Stanza constituency parsing does produce clausal tags.
+In the **CoNLL table analyzer**, choose the table, tick **Basic CoNLL analyses** and choose **Clause analysis** in its menu (or **All analyses**). It writes, in your output folder, the list of clause tags by sentence and their frequency in the corpus, with a bar chart of the frequency of each type.
 
-The clausal tags used by the parsers are based on the [Penn Treebank Project](https://catalog.ldc.upenn.edu/LDC99T42).
-
-# Sentence Level Tags
+# Clause tags
 
 | Tag | Meaning |
 |---|---|
@@ -24,7 +22,7 @@ The clausal tags used by the parsers are based on the [Penn Treebank Project](ht
 | SINV | Inverted declarative sentence, i.e. one in which the subject follows the tensed verb or modal. <br>“‘You will beat them,’ he said, and – marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, **beaten there they were**.” Winston Churchill, The Birth of Britain |
 | SQ | Inverted yes/no question, or main clause of a wh-question, following the wh-phrase in SBARQ. <br>Where was John, and what was he doing? |
 
-# Phrase Level Tags
+# Phrase tags
 
 | Tag | Meaning |
 |---|---|
@@ -51,62 +49,27 @@ The clausal tags used by the parsers are based on the [Penn Treebank Project](ht
 | X | Unknown, uncertain, or unbracketable. X is often used for bracketing typos and in bracketing the...the-constructions. |
 | 0 | Zero variant of “that” in subordinate clause. |
 
-## Prepositional Phrases (PP)
+## Prepositional phrases
 
-[The Britannica Dictionary](https://www.britannica.com/dictionary/eb/qa/All-About-Prepositional-Phrases) provides the following definition and examples of prepositional phrases.
+A prepositional phrase (PP) is a preposition and its object: *with the long hair*, *on the table*, *in the morning*. It says where, when, why or which: “the girl *with the long hair*”, “I run *in the morning*.” Literary novels have more prepositional phrases than popular ones, since description is largely built of them (Jautze et al. 2013).
 
-**A prepositional phrase is a group of words that begins with a preposition and ends with a noun, pronoun, or noun phrase (this noun, pronoun, or noun phrase is the object of the preposition).**
-
-Prepositional phrases modify or describe nouns, pronouns, adjectives, adverbs, and verbs. They say something about the relationship between their object and the word they describe/modify. Prepositional phrases can tell us when [time] or where [location] something is or something happened. They can tell us the direction something is or is moving/going. They can tell us something about the word or words they describe.
-
-In the phrase “the girl with the long hair” the prepositional phrase is “with the long hair.” It tells us something about “the girl.”
-
-In the phrase “the book on the table” the prepositional phrase is “on the table.” It tells us the location of  “the book.”
-
-In the sentence “I run in the morning” the prepositional phrase is “in the morning” and it modifies the verb “run” [it tells us when I run].
-
-In the sentence “the keys are under the table” the prepositional phrase “under the table” tells us where the keys are.
-
-In the sentence “the play starts at five o’clock” the prepositional phrase “at five o’clock” tells us when the play starts.
-
-In the phrase “the keys to the house” the prepositional phrase “to the house” tells us about the keys [it tells us which keys they are/what the keys are for].
-
-In the sentence “she looked around the living room for the cat” the prepositional phrase “around the living room” tells us where she looked and the prepositional phrase “for the cat” tells us why she looked.
-
-# What clausal analysis says about style
+# What clauses say about style
 
 Sentences can be constructed in very different ways, with a mixture of the different types of clauses, of different types of combinations of phrase types. As John O’Hayre writes in his _Gobbledygook Has Gotta Go_ (1966):
 
 > Well-handled inversion (SINV tag) makes for true and interesting variety. Winston Churchill, a master of the long sentence, was also a master of the inverted sentence; see how effectively he uses inversion in this sentence from The Birth of Britain: “‘You will beat them,’ he said, and – marking the town of Preston with his thumbnail on the map – ‘you will beat them there!’ And on November 13, beaten there they were.”
 
-Clausal measures (e.g., SINV for inversion) and plots in the NLP Suite provide ways of tapping an author’s style.
+Counts of clause types, inversion (SINV) among them, are one way to measure that.
 
-See also [Style analysis](<TIPS_NLP_Style analysis.pdf>).
+# Other measures of sentences
 
-# Other useful tools
-
-## Sentence complexity
-
-You can compute measures of sentence complexity with the “Sentence complexity” option of the Sentence analysis GUI.
-
-## Visualizing the parse tree
-
-Do try visualizing the parse tree with the “Visualize sentence structure (via dependency tree)” option of the Sentence analysis GUI.
+The **Sentence analysis** window has more: **Compute sentence length**, **Sentence complexity** (the depth of each sentence's parse; see [Sentence complexity](<TIPS_NLP_Sentence complexity.pdf>)), **Sentence/text readability (textstat)** (see [Text readability](<TIPS_NLP_Text readability.pdf>)), and **Visualize sentence structure (dependency tree)**, which draws each sentence's parse:
 
 ![](media/TIPS_NLP_Clause_analysis/image2.png)
 
-## Text readability
-
-The “Sentence/text readability (via textstat)” option of the Sentence analysis GUI provides several measures of readability, in terms of how many years of formal education it takes to understand a text, starting from grade 1 (of the American education system).
-
-## Unusual words
-
-Unusual words (and not just because a word is misspelled) do not contribute to sentence complexity at the syntactical level but they do contribute to text readability at the semantic level. Run “Vocabulary (via NLTK unusual words)” in the Style analysis GUI to get a list of unusual words in your documents.
-
-## n-grams and hapax legomena
-
-n-grams and words that only occur once in a text (called hapax legomena, singular legomenon, often abbreviated to hapax) often provide clues to an author’s use of language.
-
 # References
 
-O’Hayre, John. 1966. _Gobbledygook Has Gotta Go_. Washington, D.C.: U.S. Government Printing Office No. 0-206-141.
+- Ashok, Vikas Ganjigunte, Song Feng and Yejin Choi. 2013. “Success with Style: Using Writing Style to Predict the Success of Novels.” In *Proceedings of EMNLP 2013*, 1753–1764.
+- Bies, Ann, Mark Ferguson, Karen Katz and Robert MacIntyre. 1995. *Bracketing Guidelines for Treebank II Style: Penn Treebank Project*. University of Pennsylvania.
+- Jautze, Kim, Corina Koolen, Andreas van Cranenburgh and Hayco de Jong. 2013. “From High Heels to Weed Attics: A Syntactic Investigation of Chick Lit and Literature.” In *Proceedings of the Second Workshop on Computational Linguistics for Literature*, 72–81.
+- O’Hayre, John. 1966. *Gobbledygook Has Gotta Go*. Washington, DC: U.S. Government Printing Office.

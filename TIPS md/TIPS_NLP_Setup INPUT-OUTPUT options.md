@@ -2,72 +2,28 @@
 title: "Setting up INPUT and OUTPUT"
 ---
 
-# Setting up I/O configuration options
+Every tool reads an INPUT and writes to an OUTPUT folder. The INPUT is usually your corpus: one txt file, or a folder of them. Some tools read something else: a csv file (charts, maps from a list of places), a CoNLL table (the CoNLL table analyzer), pdf files (the pdf converter). The OUTPUT folder receives what the tools write: csv files, charts, maps, html and txt files.
 
-The computational linguistic tools in the NLP Suite by and large require txt files in **input** for analysis, whether a single file or a set of files in a directory (the _corpus_). Occasionally, a specific tool may expect a pdf file in input (e.g., the pdf converter tools) or csv files (e.g., the Excel charts tool or the GIS – Geographic Information System – tools). But unless otherwise specified, the typical file type in input is txt. In **output**, the typical file type produced by the NLP Suite tools is csv, but could also be txt (e.g., pdf file converter or co-reference resolution tools), HTML (e.g., the various annotators), KML (e.g., the GIS tools that produce files to be displayed in Google Earth Pro or Google Maps).
+# One setup for every tool
 
-## The default I/O configuration
+You will run most tools on the same corpus, so you set it up once. In the NLP Suite menu, click **Set up** beside **Input & output**, and in the window that opens:
 
-Typically, a researcher will analyze the same corpus through various NLP tools. It is convenient to have a **default set of Input/Output, I/O, options**. These I/O configuration options will be used by every GUI (Graphical User Interface) NLP tool. You can setup the default I/O configuration in the opening GUI, the NLP_menu_main.
+- **Select INPUT txt file**, for one document, or **Select INPUT files directory**, for a folder of them. They exclude each other: choosing one clears the other.
+- **Select OUTPUT files directory**, for where the results go.
+- If your file names hold a date (*The New York Times_12-01-1992.txt*), tick **Filename embeds date** and give its **Date format** and **Date item position**, so that tools can chart results over time (see [Dates embedded in file names](<TIPS_NLP_Date embedded in filename.pdf>)). **Filename embeds multiple items** describes names with several parts (newspaper, date, page) and their **Separator**.
 
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0002-00.png)
+![](media/TIPS_NLP_Setup_INPUT-OUTPUT_options/setup-window-1.6.58.png)
 
-To set up the default I/O configuration, click the **Set up** button on the **Input & output** row of the Setup panel.
+Click **Save** to keep the choices, in `config/NLP_default_IO_config.csv`, and close the window; it is red while there is something to save. **Close** asks first if there are changes you have not saved. Every tool then opens on them, shown at the top of its window. Until there is an INPUT and an OUTPUT, a tool's **RUN** stays greyed.
 
-After clicking the **Set up** button, the following GUI will open where you can enter either the filename (in txt format) or the directory containing a set of txt files that will be used in input as the default corpus. The title line of the GUI tells you that the selected options will be saved in the _NLP_default_IO_config.csv_ file in the config subdirectory.
+# A different INPUT for one tool
 
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0002-03.png)
+At the top of every tool, a menu shows **Default I/O configuration**. To give that tool its own INPUT, for instance a csv file for the maps, or a sample file to test on, choose **Select any I/O csv config file** in the menu: pick a configuration saved earlier, or cancel to make a new one with **Setup INPUT/OUTPUT configuration**. When you close the setup window, the NLP Suite asks whether to save your choices as the default or in the tool's own configuration, which the tool opens on next time; the other tools keep the default. Choose **Default I/O configuration** again to go back.
 
-If any I/O values are missing (as in the GUI displayed here), a warning message will pop up.
+![](media/TIPS_NLP_Setup_INPUT-OUTPUT_options/io-row-1.6.58.png)
 
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0003-00.png)
+The tool's own window offers the INPUT it accepts: **Select INPUT csv file**, **Select INPUT CoNLL table**, **Select INPUT file (txt, csv)** and so on.
 
-### Select INPUT txt file
+# A quick test
 
-Click on the _Select INPUT txt file_ button if you wish to process a single txt file.
-
-### Select INPUT files directory
-
-Click on the _Select INPUT files directory_ button if you wish to process all the txt files contained in a directory.
-
-### The INPUT/OUTPUT options are mutually exclusive
-
-The two I/O options _Select INPUT txt file_ and _Select INPUT files directory_ are mutually exclusive, i.e., you can only enter one or the other. If you have selected a txt file (as displayed on the I/O widgets) and would rather select a txt file directory, simply click the _Select INPUT files directory_ button and select a directory. The option associated with the _Select INPUT txt file_ button will be cleared and the next directory option will be displayed.
-
-### Select OUTPUT files directory
-
-Click on the _Select OUTPUT files directory_ button to select the directory where all the files produced by the NLP Suite tools (csv, txt, html, KML, jpg) will be saved.
-
-Values saved in the _NLP_default_IO_config.csv_ file will be used for all GUIs in the NLP Suite, unless otherwise specified for a specific GUI.
-
-Until a default I/O configuration has been saved, the RUN button of every tool is disabled, and you will not be able to run any algorithm.
-
-## The alternative, GUI-specific I/O configuration
-
-As a data analyst, it is very likely that you will analyze a single corpus with a variety of NLP tools. In this case, the default I/O configuration will be ideal. You will not need to enter a new configuration for the different tools you use. However, for a specific tool accessed via a specific GUI (e.g., GIS_main) you may need different I/O options. For instance, the tool may require a csv or an html file in input, or you may wish to run a test on a sample txt file rather than the default options. Whatever the reasons…
-
-### How do you set up a GUI-specific I/O configuration?
-
-When you run any NLP Suite tool, e.g., Stanford CoreNLP, the GUI will display at the top the standard, default configuration (the dropdown menu is set to Default I/O configuration).
-
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0004-03.png)
-
-The selected I/O values will be displayed in the setup window.
-
-But, by clicking on the dropdown menu, you can also choose the option _Select any I/O csv config file_.
-
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0004-06.png)
-
-Select a GUI-specific config csv file in the dialog that opens, or press Cancel to set up new I/O options for this GUI.
-
-The setup window at the top of the GUI will now display a different set of available options. How do you enter these options, or change them, if none are available?
-
-Click on the _Setup INPUT/OUTPUT configuration_ button. This will open the I/O setup GUI. The top title line, however, will tell you that whatever options you choose will be saved in Stanford-CoreNLP_config.csv; this file name will change depending on the NLP tool you are using.
-
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0005-00.png)
-
-# Saving I/O configuration options
-
-When hitting the CLOSE button in the Input/Output configuration setting GUI, if the selected options are different from the currently available options, you will be asked if you want to save the new I/O options in either the default or GUI-specific config file.
-
-![](media/TIPS_NLP_Setup_INPUT_OUTPUT_options/0005-03.png)
+**Paste text…**, beside the INPUT at the top of a tool, takes a few sentences typed or pasted, saves them as `_test_text.txt` in the OUTPUT folder, and makes that the INPUT: a quick way to see what a tool does before running it on a corpus.
