@@ -4,7 +4,9 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
-## Unreleased (1.6.59): ready for the course
+## v1.6.59
+
+### Ready for the course
 - **Characters from coreference in one Run.** In Coreference, tick "Then find the characters": the coreferenced text is parsed with the package of Setup > Parser and language, and the character network and quote attribution run on it, so "Harry left. He met Ron." counts Harry meeting Ron. It took three tools: Coreference, Parsers & annotators on the coreferenced files, then the CoNLL table analyzer.
 - **Quote attribution and character networks on Stanza's tables.** Stanza writes a contraction or possessive ("Don't", "Bennet's") as a row of its own before its words, and both tools read that row as one more word: quotations came out as "Don't Do n't go", "Words quoted" was too high (by 1 to 3% on three chapters of *Pride and Prejudice*), and characters fell out of the "within K words" window. The counts now match the other parsers'.
 - **Speakers and characters keep their names.** A speaker named through someone else reads as written, "Mr. Bennet's wife" and "the barber's wife", not "Bennet wife" and "barber wife". "Lydia’m", which coreference makes of "I'm", counts as Lydia instead of naming her.
@@ -18,7 +20,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - **Sentence analysis and Style analysis: the help for complexity and readability is right.** Yngve was said to measure the breadth of a sentence's tree (it counts the phrases still to come at each word), and one scale to 24, “doctoral education”, was given for all the readability scores, which use different ones.
 - **The “RUN is disabled” line no longer covers the footer's buttons.** As a window opened, the line beside Run took its full width over Setup and TIPS for half a second (SVO, a window 900 wide); it now fits between them from the start, and again when the window grows.
 
-## Unreleased (1.6.58): the look of every window
+### The look of every window
 - **A new look for every window.** A light grey window with white cards: one for INPUT/OUTPUT, one for the tool's options, and under them one row with Read Me, TIPS and Setup on the left and Run and Close on the right. Red is on Run alone. Each window is as wide as its own options and opens once, laid out, instead of shifting as it builds.
 - **Gensim topic modeling runs again, and MALLET's topic map is back.** The zip now gets scikit-learn 1.10, which dropped an argument pyLDAvis passes when it lays out its map of topics: Gensim topic modeling stopped with an error, and MALLET (and the Corpus profiler's topics) lost the interactive pyLDAvis page. The Suite now lays out that map itself, the same way, on any scikit-learn.
 - **Windows fit a laptop at 150 % scaling.** No window is taller than the screen leaves room for: on a 1080p laptop at 150 % the main menu's Read Me .. Close row sat behind the taskbar.
@@ -135,7 +137,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - File checker/converter/cleaner: its Check, Convert and Clean menus say "Choose…" until you pick one; Corpus profiler's group menus say "All", not "*".
 - File classifier: an empty row with a repeated help text is gone.
 
-## v1.6.57
+### Tools and models
 - **A better default embedding model: bge-small-en-v1.5** for BERTopic, semantic similarity and the text classifier's Meaning features, in place of all-MiniLM-L6-v2 (2021). Measured on CPU it is better on all three things those tools do: sentence similarity (STS-B 85.9 against 82.0), topic clustering (20 Newsgroups V-measure 62.3 against 58.6) and classification (73.0 against 72.1), at about twice the time; the first run downloads it (about 130 MB). Their results change: to get those of earlier releases, choose all-MiniLM-L6-v2 as the Embedding model in Setup ▸ NLP package and language. Word embeddings keep all-distilroberta-v1. Qwen3-Embedding-0.6B, also measured, was no better than the BGE models already in that menu and 6 to 15 times slower, so it is not added.
 - **Coreference: Maverick, the most accurate on fiction.** A fourth package beside Stanford CoreNLP, Stanza and BERT (fastcoref): Maverick (ACL 2024) with its weights trained on LitBank's novels. On LitBank's ten held-out novels it scores 75.0 CoNLL F1, against 71.4 for Stanza and 60.6 for BERT. English only, and as slow as Stanza (about 30 seconds per 2,000 words on a laptop); a long text is read in chunks of about 2,000 words, so a chain does not run from one chunk into the next. The first run downloads its model (about 2 GB). Maverick is free for non-commercial use only (CC BY-NC-SA 4.0); it comes with the NLP Suite, without the PyPI package, which no longer runs on current torch and transformers.
 - **SVO's coreference uses the Coreference GUI's package.** "Coreference Resolution" in SVO always ran Stanford CoreNLP; it now runs the package the Coreference GUI preselects for the corpus language: BERT (fastcoref) for English, which needs no Java and took 31 s against CoreNLP's 68 s on the five sample articles, Stanford CoreNLP for Chinese, Stanza otherwise. Its coreferenced files go to a coref_BERT_… folder instead of coref_Stanford CoreNLP_….
