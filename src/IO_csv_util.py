@@ -403,12 +403,14 @@ def remove_hyperlinks(inputFilename):
     except Exception:
         no_hyperlink_filename = inputFilename
         return True, no_hyperlink_filename
-    new_document = []
+    paths = {}  # each document is looked up on disk once, not once per row
     for i in document:
-        try:
-            new_document.append(IO_files_util.getFilename(i)[2])  # 0 for tail; 2 for full path
-        except Exception:
-            continue
+        if i not in paths:
+            try:
+                paths[i] = IO_files_util.getFilename(i)[2]  # 0 for tail; 2 for full path
+            except Exception:
+                paths[i] = i  # not a file name: left as it is
+    new_document = [paths[i] for i in document]
     data["Document"] = new_document
     no_hyperlink_filename = (
         os.path.join(os.path.split(inputFilename)[0], os.path.split(inputFilename)[1])[:-4] + "_no_hyperlinks.csv"

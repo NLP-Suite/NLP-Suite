@@ -12,6 +12,8 @@ entity_spans() replaces the reconstructions in Stanza_util and spaCy_util, which
 entities, a title with quotation marks). No third-party imports; tested in tests/test_ner_spans_util.py.
 """
 
+import re
+
 
 def _split(tag):
     """("B", "GPE") from "B-GPE"; ("O", "") for O, blank or missing."""
@@ -47,6 +49,13 @@ def tags_from_types(types):
         out.append(("I-" if typ == previous else "B-") + typ)
         previous = typ
     return out
+
+
+def combined_row(token_id):
+    """(first, last) word IDs when a CoNLL row is Stanza's multi-word token ("(13, 14)" for "Bennet's", followed by
+    its words "Bennet" and "'s"), else None. Such a row holds the entity tag but is not a word of its own."""
+    ids = re.fullmatch(r"\(?\s*(\d+)\s*[,-]\s*(\d+)\s*\)?", str(token_id).strip())
+    return (int(ids.group(1)), int(ids.group(2))) if ids else None
 
 
 def _untagged(tag):

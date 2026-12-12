@@ -112,12 +112,13 @@ def k_sent(inputFilename, outputDir, chartPackage, dataTransformation, Begin_K_s
 
         # counts / proportions for the first and last K sentences
         def _counts_row(section, K, rows):
+            # rows is empty for the last sentences of a document of K or fewer (pandas sums an empty column to '')
             pos = rows["POS"].astype(str)
             wc = int((~rows["DepRel"].astype(str).eq("punct")).sum())
-            nn = int(pos.apply(CoNLL_util.is_noun_POS).sum())
-            nnp = int(pos.apply(CoNLL_util.is_proper_noun_POS).sum())
-            vb = int(pos.apply(CoNLL_util.is_verb_POS).sum())
-            jj = int(pos.apply(CoNLL_util.is_adjective_POS).sum())
+            nn = sum(map(CoNLL_util.is_noun_POS, pos))
+            nnp = sum(map(CoNLL_util.is_proper_noun_POS, pos))
+            vb = sum(map(CoNLL_util.is_verb_POS, pos))
+            jj = sum(map(CoNLL_util.is_adjective_POS, pos))
             den = wc if wc else 1
             return [section, K, wc, nn, nn / den, vb, vb / den, jj, jj / den, nnp, nnp / den, doc_id, DOC]
 

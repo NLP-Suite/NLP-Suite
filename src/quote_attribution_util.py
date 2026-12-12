@@ -23,6 +23,7 @@ import csv
 import os
 
 import character_names_util
+import ner_spans_util
 
 OPEN = {"“", "``", "„", "«"}
 CLOSE = {"”", "''", "»"}
@@ -64,7 +65,8 @@ class Token:
 
 
 def documents(header, rows):
-    """{Document ID: (Document, [Token])} in reading order."""
+    """{Document ID: (Document, [Token])} in reading order. Stanza's extra row for "Bennet's" (its words follow it, with
+    no NER) is left out, and its entity goes on its words."""
     col = {name: i for i, name in enumerate(header)}
     needed = ["Form", "Lemma", "NER", "ID", "Head", "DepRel", "Sentence ID", "Document ID"]
     missing = [c for c in needed if c not in col]
@@ -72,9 +74,15 @@ def documents(header, rows):
         raise ValueError("the CoNLL table has no " + ", ".join(missing) + " column")
     mwe = col.get("Multi-Word Expression")
     out = {}
+    combined, last, entity = None, 0, ""  # the combined row being read, its last word, its entity's name
     for r in rows:
         doc = _int(r[col["Document ID"]])
         if doc is None:
+            continue
+        words = ner_spans_util.combined_row(r[col["ID"]])
+        if words is not None:
+            combined, last = r, words[1]
+            entity = r[mwe].strip() if mwe is not None and _is_person(r[col["NER"]]) else ""
             continue
         name_doc = r[col["Document"]] if "Document" in col else ""
         tok = Token(
@@ -88,6 +96,12 @@ def documents(header, rows):
             _int(r[col["Sentence ID"]]),
         )
         tok.name = (r[mwe].strip() if mwe is not None and _is_person(tok.ner) else "") or ""
+        if combined is not None:
+            if not str(tok.ner).strip():
+                tok.ner = combined[col["NER"]]
+                tok.name, entity = entity, ""  # on its first word only, as in the table
+            if tok.id is None or tok.id >= last:
+                combined = None
         out.setdefault(doc, (name_doc, []))[1].append(tok)
     for _, toks in out.values():
         _spread_names(toks)
@@ -176,7 +190,7 @@ def attribute(toks, spans, canonical, families=frozenset()):
                 elif subject.lemma in PRONOUNS or str(subject.form).lower() in PRONOUNS:
                     speaker, method = _last_subject_before(toks, a, by_sentence, canonical, families), "pronoun"
                 else:
-                    speaker, method = _noun_phrase(subject, by_sentence[sid]), "speech verb"
+                    speaker, method = _noun_phrase(subject, by_sentence[sid], canonical, families), "speech verb"
                 break
             if verb_form:
                 break
@@ -207,14 +221,27 @@ def _last_subject_before(toks, index, by_sentence, canonical, families=frozenset
         if t.name:
             return character_names_util._normalize_character_name(t.name, canonical, families)
         if t.lemma not in PRONOUNS and str(t.form).lower() not in PRONOUNS and t.lemma not in ("who", "that", "which"):
-            return _noun_phrase(t, by_sentence[t.sid])
+            return _noun_phrase(t, by_sentence[t.sid], canonical, families)
     return ""
 
 
-def _noun_phrase(subject, sentence):
-    """ "the barber" for the subject "barber": its determiner and adjectives in sentence order."""
-    words = [t for t in sentence if t.head == subject.id and t.deprel in ("det", "amod", "compound", "nmod:poss")]
-    return " ".join(str(t.form) for t in sorted(words + [subject], key=lambda t: t.id))
+def _noun_phrase(subject, sentence, canonical, families=frozenset()):
+    """ "the barber" for the subject "barber": its determiner and adjectives in sentence order, and whose it is
+    ("Mr. Bennet's wife", which is what "his wife" becomes in a coreferenced text)."""
+    words = {subject.id: str(subject.form)}
+    for t in sentence:
+        if t.head != subject.id or t is subject:
+            continue
+        if t.deprel in ("det", "amod", "compound"):
+            words[t.id] = str(t.form)
+        elif t.deprel in ("nmod:poss", "poss"):  # poss: spaCy's label
+            if t.name:
+                owner = character_names_util._normalize_character_name(t.name, canonical, families)
+            else:
+                owner = _noun_phrase(t, sentence, canonical, families)
+            mark = next((str(c.form) for c in sentence if c.head == t.id and c.deprel == "case"), "")
+            words[t.id] = owner + mark  # a pronoun ("his") has no mark
+    return " ".join(words[i] for i in sorted(words))
 
 
 def run(conll_csv, output_dir, base="NLP_quote_attribution"):

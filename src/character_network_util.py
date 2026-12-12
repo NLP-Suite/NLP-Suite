@@ -52,6 +52,7 @@ def mentions(header, rows):
     ner, sid, did = col["NER"], col["Sentence ID"], col["Document ID"]
     doc_name = col.get("Document")
     mwe = col.get("Multi-Word Expression")
+    token_id = col.get("ID")
 
     by_doc = defaultdict(list)
     for row in rows:
@@ -71,13 +72,17 @@ def mentions(header, rows):
             if not any("-" in str(t) for t in person_tags if t != "O"):
                 person_tags = ner_spans_util.tags_from_types(person_tags)  # CoreNLP: a type per token
             names = ner_spans_util.entity_spans(forms, person_tags)
+        word = 0  # the words before this row: Stanza's extra row for "Bennet's" is not one
         for position, (row, name) in enumerate(zip(doc_rows, names, strict=True)):
+            here = word
+            if token_id is None or ner_spans_util.combined_row(row[token_id]) is None:
+                word += 1
             name = str(name).strip()
             if name and name.lower() != "nan" and _is_person(row[ner]):
                 if position > 0 and not _is_person(doc_rows[position - 1][ner]):
                     name = character_names_util.with_title(doc_rows[position - 1][form], name)
                 document = row[doc_name] if doc_name is not None else ""
-                found.append((doc, document, _int(row[sid]), position, name))
+                found.append((doc, document, _int(row[sid]), here, name))
     return found
 
 

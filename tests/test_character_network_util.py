@@ -154,3 +154,29 @@ def test_one_title_still_folds_into_the_full_name():
     )
     named, _ = cn.characters(cn.mentions(HEADER, rows))
     assert [m[4] for m in named] == ["Harry Potter", "Harry Potter"]
+
+
+def test_a_contraction_is_not_part_of_the_name():
+    # coreference turns "I'm" into "Lydia’m", and the longest variant named the character: Lydia was "Lydia’m"
+    rows = [
+        [str(i), form, "S-PERSON", form, "1", "1", "a.txt"] for i, form in enumerate(["Lydia", "Lydia’m", "Lydia"], 1)
+    ]
+    rows += [
+        [str(i), form, "S-PERSON", form, "2", "1", "a.txt"]
+        for i, form in enumerate(["Jane've", "Jane’ll", "Kitty'd"], 1)
+    ]
+    named, _ = cn.characters(cn.mentions(HEADER, rows))
+    assert [m[4] for m in named] == ["Lydia", "Lydia", "Lydia", "Jane", "Jane", "Kitty"]
+
+
+def test_stanza_combined_rows_do_not_widen_the_word_window():
+    # "Harry 's owl saw that Ron": Ron is the fifth word after Harry; Stanza's extra row "Harry's" is not a word
+    words = ["Harry", "'s", "owl", "saw", "that", "Ron"]
+    rows = [[str(i), w, "S-PERSON" if w == "Ron" else "" if i < 3 else "O", "Ron" if w == "Ron" else "", "1", "1", "a.txt"]
+            for i, w in enumerate(words, 1)]  # fmt: skip
+    rows.insert(0, ["(1, 2)", "Harry's", "S-PERSON", "Harry's", "1", "1", "a.txt"])
+    found = cn.mentions(HEADER, rows)
+    assert [(m[3], m[4]) for m in found] == [(0, "Harry's"), (5, "Ron")]
+    rows.insert(5, ["(4, 5)", "saw that", "O", "", "1", "1", "a.txt"])
+    named, _ = cn.characters(cn.mentions(HEADER, rows))
+    assert len(cn.cooccurrences(named, cn.WORDS, 5)) == 1

@@ -173,3 +173,46 @@ def test_a_speaker_keeps_the_title_before_the_name():
     qa._spread_names(toks)
     out = qa.attribute(toks, qa.quotations(toks), {}, qa.character_names_util.family_names(t.name for t in toks))
     assert [o[1] for o in out] == ["Mrs. Bennet", "Mr. Bennet"]
+
+
+def _speaker_of(words):
+    """The speaker of '"Come" <words> said': words are (form, lemma, ner, mwe, head, deprel) from ID 4 on."""
+    rows = _sentence(1, [('"', '"', "O", "", 2, "punct"), ("Come", "come", "O", "", 0, "ccomp"),
+                         ('"', '"', "O", "", 2, "punct")] + words)  # fmt: skip
+    _, toks = qa.documents(HEADER, rows)[1]
+    return qa.attribute(toks, qa.quotations(toks), {})[0][1]
+
+
+def test_a_speaker_named_through_someone_else_reads_as_written():
+    # "his wife" in a coreferenced text is "Mr. Bennet's wife": it came out as "Bennet wife" (Pride and Prejudice)
+    wife = [("Mr.", "Mr.", "O", "", 5, "compound"), ("Bennet", "Bennet", "S-PERSON", "Bennet", 7, "nmod:poss"),
+            ("'s", "'s", "O", "", 5, "case"), ("wife", "wife", "O", "", 8, "nsubj"),
+            ("said", "say", "O", "", 0, "root")]  # fmt: skip
+    assert _speaker_of(wife) == "Mr. Bennet's wife"
+    # the entity takes the 's in, and spaCy's label is poss
+    wife[1] = ("Bennet", "Bennet", "B-PERSON", "Bennet's", 7, "poss")
+    wife[2] = ("'s", "'s", "E-PERSON", "", 5, "case")
+    assert _speaker_of(wife) == "Mr. Bennet's wife"
+    barber = [("the", "the", "O", "", 5, "det"), ("barber", "barber", "O", "", 7, "nmod:poss"),
+              ("'s", "'s", "O", "", 5, "case"), ("wife", "wife", "O", "", 8, "nsubj"),
+              ("said", "say", "O", "", 0, "root")]  # fmt: skip
+    assert _speaker_of(barber) == "the barber's wife"
+    his = [("his", "his", "O", "", 5, "nmod:poss"), ("wife", "wife", "O", "", 6, "nsubj"),
+           ("said", "say", "O", "", 0, "root")]  # fmt: skip
+    assert _speaker_of(his) == "his wife"
+
+
+def test_stanza_combined_rows_are_not_words():
+    # Stanza writes "Don't" as a row of its own, then its words "Do" and "n't" with no NER: the quote read
+    # "Don't Do n't go", counted twice, and "Bennet's" lost its title with its entity
+    rows = _sentence(1, [
+        ('"', '"', "O", "", 3, "punct"), ("Do", "do", "", "", 3, "aux"), ("n't", "not", "", "", 3, "advmod"),
+        ("go", "go", "O", "", 8, "ccomp"), ('"', '"', "O", "", 3, "punct"), ("Mr.", "Mr.", "O", "", 7, "nmod:desc"),
+        ("Bennet", "Bennet", "", "", 9, "nmod:poss"), ("'s", "'s", "", "", 7, "case"),
+        ("wife", "wife", "O", "", 10, "nsubj"), ("said", "say", "O", "", 0, "root"),
+    ])  # fmt: skip
+    rows.insert(6, ["(7, 8)", "Bennet's", "", "", "S-PERSON", "Bennet's", "", "", "1", "1", "a.txt"])
+    rows.insert(1, ["(2, 3)", "Don't", "", "", "O", "", "", "", "1", "1", "a.txt"])
+    _, toks = qa.documents(HEADER, rows)[1]
+    quote, speaker, method, verb, _ = qa.attribute(toks, qa.quotations(toks), {})[0]
+    assert (quote, speaker, method, verb) == ("Do n't go", "Mr. Bennet's wife", "speech verb", "said")

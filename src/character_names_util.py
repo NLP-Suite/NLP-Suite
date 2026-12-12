@@ -13,8 +13,9 @@ import re
 def _strip_possessive(name):
     """ "Harry's" and "Harrys" are Harry. NER hands back the possessive form of a
     name often enough that leaving it alone produced a separate character with
-    1,890 sentences of its own in the Harry Potter corpus."""
-    name = name.strip()
+    1,890 sentences of its own in the Harry Potter corpus.
+    "Lydia’m" is Lydia too: coreference resolves the "I" of "I'm" and leaves the rest."""
+    name = re.sub(r"(?<=\w)['’](?:m|re|ve|ll|d)$", "", name.strip())
     for suffix in ("’s", "'s", "’", "'"):
         if name.endswith(suffix) and len(name) > len(suffix) + 1:
             return name[: -len(suffix)].strip()
