@@ -33,11 +33,11 @@ def get_docs(inputDir, split_docs_var):
     paths = [f_name for f_name in os.listdir(inputDir) if ".txt" in f_name]
     for f_name in paths:
         if split_docs_var == 0:
-            with open(f"{inputDir}/{f_name}", encoding="utf-8") as f:
+            with open(f"{inputDir}/{f_name}", encoding="utf-8", errors="ignore") as f:
                 docs.append(f.read())
         else:
             chunks = []
-            with open(f"{inputDir}/{f_name}") as f:
+            with open(f"{inputDir}/{f_name}", encoding="utf-8", errors="ignore") as f:
                 paras = [para for para in f.read().split("\n") if para != ""]
             for para in paras:
                 chunks += [sentence for sentence in para.split(". ")]
@@ -56,7 +56,7 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
         o_path = f"{outputDir}/output"
         if not os.path.exists(o_path):
             os.makedirs(o_path)
-        with open(f"{o_path}/chunks.json", "w") as f:
+        with open(f"{o_path}/chunks.json", "w", encoding="utf-8") as f:
             json.dump(docs, f)
         docs = [doc["text"] for doc in docs]
     if too_few_documents(len(docs)):

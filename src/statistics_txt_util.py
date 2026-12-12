@@ -2059,7 +2059,7 @@ def compute_sentence_text_readability(
         # IO_util.timed_alert(GUI_util.window,2000,'Analysis start','Started running NLTK unusual words at',True,'You can follow NLTK unusual words in command line.')
 
         # open txt output file
-        outputTxtFile = open(outputFilenameTxt, "w")
+        outputTxtFile = open(outputFilenameTxt, "w", encoding="utf-8")
         documentID = 0
         for file in files:
             # read txt file

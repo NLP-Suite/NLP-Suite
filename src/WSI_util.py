@@ -297,7 +297,7 @@ def get_cluster_sentences(Word2Vec_Dir, doc_paths=()):
             os.makedirs(w_path)
         occs = [tok for tok in tokens if tok[1] == w]
         senses = sorted(list(set([occ[-1] for occ in occs])))
-        results = open(f"{w_path}/{w}_clusters.txt", "w")
+        results = open(f"{w_path}/{w}_clusters.txt", "w", encoding="utf-8")
         s_paths.append(f"{w_path}/{w}_clusters.txt")
         d[w] = {s: [] for s in senses}
         for s in senses:

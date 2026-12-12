@@ -452,13 +452,13 @@ def process_names_folder(input_folder, output_file):
     for file in file_list:
         if file.upper().endswith(".TXT"):
             year = file[3:7]  # Extract the year from the file name, e.g., yob1918.txt -> 1918
-            with open(os.path.join(input_folder, file)) as f:
+            with open(os.path.join(input_folder, file), encoding="utf-8") as f:
                 content = f.readlines()
             for line in content:
                 name, gender, frequency = line.strip().split(",")
                 output_data.append(f"{name},{gender},{frequency},{year}")
     output_data = "\n".join(output_data)
-    with open(output_file, "w") as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         f.write("Name,Gender,Frequency,Year of birth\n" + output_data)
 
 
@@ -467,11 +467,11 @@ def process_namesbystate_folder(input_folder, output_file):
     output_data = []
     for file in file_list:
         if file.upper().endswith(".TXT"):
-            with open(os.path.join(input_folder, file)) as f:
+            with open(os.path.join(input_folder, file), encoding="utf-8") as f:
                 content = f.readlines()
             output_data.extend(content)
     output_data = "".join(output_data)
-    with open(output_file, "w") as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         f.write("State,Gender,Year of birth,Name,Frequency\n" + output_data)
 
 

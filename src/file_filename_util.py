@@ -140,7 +140,7 @@ def writeOutput(
 
     if not os.path.isdir(os.path.join(inputPath, inputFilenamename)):
         printLine = {}
-        with open(outputPath + os.sep + outputFilename, "a", errors="ignore", newline="") as csvfile:
+        with open(outputPath + os.sep + outputFilename, "a", errors="ignore", newline="", encoding="utf-8") as csvfile:
             # write file headers
             writer = csv.DictWriter(csvfile, fieldnames)
             head, tail = os.path.split(inputFilenamename)
@@ -436,7 +436,7 @@ def get_count(path, outputPath, outputFilename):
     fieldnames = ["Main_Dir", "Subdir", "pdf", "doc", "docx", "txt", "Matching"]
     # fieldnames = ['a','b','c','d','e','f','g']
     # outputFilename = 'Ext_count.csv'
-    with open(outputPath + os.sep + outputFilename, "w", newline="") as csvfile:
+    with open(outputPath + os.sep + outputFilename, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         i = 0

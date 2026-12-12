@@ -285,7 +285,7 @@ def main(CoreNLPDir, inputDir, outputDir, openOutputFiles, chartPackage, dataTra
     )
     filesToOpen.append(outputFilename)
 
-    f_e = open(outputFilename, "w")
+    f_e = open(outputFilename, "w", encoding="utf-8")
     sys.stdout = f_e
     if len(intruder_list) <= 320:
         print(

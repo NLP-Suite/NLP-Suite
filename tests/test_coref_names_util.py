@@ -39,3 +39,22 @@ def test_replacements_keep_the_rest_of_the_text():
     he, his = text.index("He"), text.index("his")
     out = cnu.apply_replacements(text, [(his, his + 3, "Mr. Bennet's"), (he, he + 2, "Mr. Bennet")])
     assert out == "Mr. Bennet read.\n\nMr. Bennet sat in Mr. Bennet's library."
+
+
+def test_her_is_possessive_before_a_noun_only():
+    after = {
+        " mother said": "Lizzy's",
+        " dear friend": "Lizzy's",
+        " family": "Lizzy's",
+        " home.": "Lizzy's",
+        " to the ball": "Lizzy",
+        " the letter": "Lizzy",
+        ".": "Lizzy",
+        ", and left": "Lizzy",
+        " when he came": "Lizzy",
+        " dearly": "Lizzy",
+        "": "Lizzy",
+    }
+    assert {text: cnu.replacement("her", "Lizzy", text) for text in after} == after
+    assert cnu.replacement("him", "Darcy", " mother") == "Darcy"
+    assert cnu.replacement("Her", "Miss Lucas", " brothers") == "Miss Lucas'"

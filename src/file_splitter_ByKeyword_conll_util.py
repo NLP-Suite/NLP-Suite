@@ -51,7 +51,7 @@ def run(inputCoNLL, outputPath, keyword, first_occurrence):
     name = output_name.partition(".")[0]
     # record the index of sentence being processed
     subfilePath = outputPath + os.sep + name + "_" + str(subfileindex) + ".txt"
-    subfile = open(subfilePath, "w")
+    subfile = open(subfilePath, "w", encoding="utf-8")
     first_occurrence_id = 0
     frequency = 0
     i = 0  # index of token in the conll
@@ -118,7 +118,7 @@ def run(inputCoNLL, outputPath, keyword, first_occurrence):
                             if first_occurrence == False or sameFile == False:
                                 subfileindex += 1
                                 subfilePath = outputPath + os.sep + name + "_" + str(subfileindex) + ".txt"
-                                subfile = open(subfilePath, "w")
+                                subfile = open(subfilePath, "w", encoding="utf-8")
                                 subfile.write(sentence_str + " ")
                             k = sentence_range
                             writer.writerow(

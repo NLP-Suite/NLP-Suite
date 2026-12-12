@@ -224,7 +224,7 @@ def run():
         # i=len(os.listdir(inputDir))
         i = file_filename_util.get_count(inputDir, outputDir, outputFilename)
     else:
-        with open(outputDir + os.sep + outputFilename, "w", errors="ignore", newline="") as csvfile:
+        with open(outputDir + os.sep + outputFilename, "w", errors="ignore", newline="", encoding="utf-8") as csvfile:
             writer = csv.DictWriter(csvfile, fieldnames)
             writer.writeheader()
 

@@ -876,7 +876,7 @@ def tsv_converter(window, inputFilename, outputDir, header):
 
     # write comma-separated file (comma is the default delimiter)
     inputFilename, extension = splitext(inputFilename)
-    with open(inputFilename + ".csv", "w", newline="") as fou:
+    with open(inputFilename + ".csv", "w", newline="", encoding="utf-8") as fou:
         cw = csv.writer(fou, dialect="excel")
         cw.writerow(header)
         for item in filecontents:

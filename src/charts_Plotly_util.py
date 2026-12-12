@@ -131,7 +131,9 @@ def create_Plotly_chart(
                     chart_html = fig.to_html(full_html=False, include_plotlyjs="cdn")
                     chart_htmls.append(f'<div class="chart">{chart_html}</div>')
                 final_html = html_template.format(charts="".join(chart_htmls))
-                with open(outputDir + os.sep + types + "chart of the " + x_cols + ".html", "w") as file:
+                with open(
+                    outputDir + os.sep + types + "chart of the " + x_cols + ".html", "w", encoding="utf-8"
+                ) as file:
                     file.write(final_html)
 
             def pie_of(chart_name):

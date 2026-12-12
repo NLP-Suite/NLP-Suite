@@ -586,14 +586,9 @@ def extractSVO(doc, docID, inputFilename, inputDir, tail, filename_embeds_date_v
     ]
     svo_df = pd.DataFrame(svo_rows, columns=base_cols) if svo_rows else pd.DataFrame(columns=base_cols)
 
-    # add trailing semicolons to NER columns for GIS visualization (vectorized)
+    # add trailing semicolons to NER columns for GIS visualization; a column with no entity stays empty
     for col in ("Location", "Person", "Organization", "Time"):
-        mask = svo_df[col].notna() & svo_df[col].astype(str).str.len().gt(0)
-        svo_df.loc[mask, col] = (
-            svo_df.loc[mask, col]
-            .astype(str)
-            .where(svo_df.loc[mask, col].astype(str).str.endswith(";"), svo_df.loc[mask, col].astype(str) + ";")
-        )
+        svo_df[col] = [v + ";" if isinstance(v, str) and v and not v.endswith(";") else v for v in svo_df[col]]
 
     # add date from filename
     if filename_embeds_date_var:

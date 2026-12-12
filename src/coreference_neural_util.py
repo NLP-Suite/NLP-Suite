@@ -252,7 +252,7 @@ def _resolve(  # noqa: PLR0917 (the GUI's run() arguments, as fastcoref_coref)
                 if _is_pronoun(mention_text):
                     sent_idx, sent_text = _locate_sentence(s, sent_spans, text)
                     coref_rows.append([mention_text.strip(), canonical, sent_idx, sent_text, docID, doc_path])
-                    replacements.append((s, e, coref_names_util.replacement(mention_text, canonical)))
+                    replacements.append((s, e, coref_names_util.replacement(mention_text, canonical, text[e : e + 40])))
 
         corefed_text = _apply_char_replacements(text, replacements)
         per_file_corefed.append((tail, corefed_text))

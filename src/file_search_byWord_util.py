@@ -752,7 +752,7 @@ def search_sentences_documents(
 
         # keywords found
         header = [search_word_header, "Frequency of occurrence", "Document ID", "Document"]
-        with open(outputFilename_csv_word, "w", newline="") as f_csv:
+        with open(outputFilename_csv_word, "w", newline="", encoding="utf-8") as f_csv:
             writer = csv.writer(f_csv)
             writer.writerow(header)  # write out all the csv file records found
             # for i in range(len(all_found_csv_sentences_records_allDocs)):
@@ -789,7 +789,7 @@ def search_sentences_documents(
             )
 
         # write csv output files -----------------------------------------------------------------
-        with open(outputFilename_csv_word, "w", newline="") as f_csv:
+        with open(outputFilename_csv_word, "w", newline="", encoding="utf-8") as f_csv:
             writer = csv.writer(f_csv)
 
             if minus_K_var > 0 or plus_K_var > 0:

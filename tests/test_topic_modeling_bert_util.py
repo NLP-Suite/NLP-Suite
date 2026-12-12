@@ -7,6 +7,7 @@ HDBSCAN with "k must be less than or equal to the number of training points". Bo
 on synthetic embeddings. BERTopic, sentence-transformers and scikit-learn are stubbed: CI installs only pytest.
 """
 
+import builtins
 import importlib
 import sys
 from unittest.mock import MagicMock, patch
@@ -94,3 +95,18 @@ def test_fewer_documents_than_a_topic_needs_stops_before_the_fit(tmp_path):
     BERTopic.assert_not_called()
     SentenceTransformer.assert_not_called()
     warning.assert_called_once()
+
+
+def test_bertopic_reads_the_corpus_as_utf8_on_windows(tmp_path, monkeypatch):
+    text = "“Café society” — she said"
+    (tmp_path / "2015_a.txt").write_text(text + ". Bye", encoding="utf-8")
+    real_open = builtins.open
+
+    def windows_open(file, mode="r", buffering=-1, encoding=None, *args, **kwargs):
+        if "b" not in mode and encoding is None:
+            encoding = "cp1252"
+        return real_open(file, mode, buffering, encoding, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", windows_open)
+    docs = bert_util.get_docs(str(tmp_path), 1)
+    assert [d["text"] for d in docs] == [text, "Bye"]

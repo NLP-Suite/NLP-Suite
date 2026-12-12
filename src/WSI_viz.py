@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 def sense_bar_chart(Word2Vec_Dir, figsize=(20, 10), fontsize=32):
 
-    with open(f"{Word2Vec_Dir}/output/senses") as f:
+    with open(f"{Word2Vec_Dir}/output/senses", encoding="utf-8") as f:
         tokens = sorted(set(f.read().split("\n")[:-1]))  # set order changes with each run's hash seed
     tokens = [tok.split("\t") for tok in tokens]
     vocab = sorted(set([tok[1] for tok in tokens]))

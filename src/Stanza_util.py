@@ -1753,7 +1753,9 @@ def Stanza_coref(
                         start, end = words[0].start_char, words[-1].end_char
                         if start is None or end is None:  # a word inside a multi-word token: use the token's span
                             start, end = words[0].parent.start_char, words[-1].parent.end_char
-                        replacements.append((start, end, coref_names_util.replacement(mention_text, canonical)))
+                        replacements.append(
+                            (start, end, coref_names_util.replacement(mention_text, canonical, text[end : end + 40]))
+                        )
 
         corefed_text = coref_names_util.apply_replacements(text, replacements)
 
