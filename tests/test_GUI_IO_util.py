@@ -229,3 +229,57 @@ def test_show_when_hides_a_widget_packed_in_a_row_and_shows_it_in_its_place():
     if "NO TK" in result.stdout:
         pytest.skip("no Tk")
     assert result.returncode == 0 and "OK" in result.stdout, result.stderr[-2000:]
+
+
+_STATUS_ROOM_CHECK = """
+import importlib.util, os, sys, tkinter as tk
+from unittest import mock
+sys.modules["IO_libraries_util"] = mock.MagicMock()
+sys.path.insert(0, os.path.dirname(sys.argv[1]))
+spec = importlib.util.spec_from_file_location("GUI_IO_util_real", sys.argv[1])
+gui_io = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gui_io)
+try:
+    root = tk.Tk()
+except tk.TclError:
+    print("NO TK")
+    sys.exit(0)
+root.withdraw()  # as GUI_util builds a window: hidden until it is laid out
+root.geometry("900x100")
+footer = tk.Frame(root)
+footer.pack(fill="x")
+left = tk.Frame(footer, width=400, height=30)
+left.pack(side="left")
+corner = tk.Frame(root, width=200, height=30)  # Run and Close: the window's child, packed in the footer
+corner.pack(in_=footer, side="right")
+status = tk.Label(root, text="RUN is disabled: set the INPUT folder (Setup INPUT/OUTPUT configuration).")
+status.place(in_=corner, relx=0.0, rely=0.5, anchor="e", x=-gui_io.BUTTON_GAP)
+gui_io.fit_left_of(status, footer, corner)  # as GUI_util does it: before the window is shown
+root.deiconify()
+for _ in range(20):
+    root.update()
+gap = 2 * gui_io.BUTTON_GAP
+# the footer is 900 wide: its buttons end at 400, Run and Close start at 700
+assert (left.winfo_width(), corner.winfo_x()) == (400, 700), (left.winfo_width(), corner.winfo_x())
+assert int(status.cget("wraplength")) == 700 - 400 - gap, status.cget("wraplength")
+print("OK")
+"""
+
+
+def test_the_run_status_line_keeps_clear_of_the_footer_buttons_before_the_window_is_shown():
+    # The line's room was measured only among footer widgets already on screen: measured as the window first
+    # appeared, there were none, so it took the full 360 px and ran over Setup until its next refresh half a second
+    # later (SVO on Windows, 10 Dec)
+    import subprocess
+    import sys
+
+    pytest.importorskip("tkinter")
+    result = subprocess.run(
+        [sys.executable, "-c", _STATUS_ROOM_CHECK, os.path.join(_SRC, "GUI_IO_util.py")],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if "NO TK" in result.stdout:
+        pytest.skip("no Tk")
+    assert result.returncode == 0 and "OK" in result.stdout, result.stderr[-2000:]

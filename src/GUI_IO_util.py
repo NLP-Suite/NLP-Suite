@@ -90,6 +90,34 @@ HELP_MARK = "\u24d8"  # ⓘ, in place of the "? HELP" button that started every 
 BUTTON_GAP = 10  # px between a button and the widget right of it
 
 
+def room_left_of(footer, beside, cap=360, floor=120):
+    """The width a line placed just left of `beside` (Run and Close, packed in `footer`) may take before it reaches
+    the footer's other buttons: at most `cap`, at least `floor`. GUI_util's "RUN is disabled" line."""
+    room = cap
+    left = [w for w in footer.pack_slaves() if w is not beside and w.winfo_ismapped()]
+    if left:
+        right_edge = max(w.winfo_rootx() + w.winfo_width() for w in left)
+        room = min(room, beside.winfo_rootx() - right_edge - 2 * BUTTON_GAP)
+    return max(room, floor)
+
+
+def fit_left_of(label, footer, beside):
+    """Keep `label` (wrapped) clear of the footer's other buttons: now, and again whenever `beside` is laid out or
+    moves. Measured once, as the window first appeared, nothing was laid out yet, so the line took its full width
+    over Setup until its next refresh half a second later (SVO, 10 Dec); a window that grows moves it too."""
+
+    def refit(_event=None):
+        try:
+            if label.winfo_exists():
+                label.configure(wraplength=room_left_of(footer, beside))
+        except tk.TclError:  # the window is closing
+            pass
+
+    refit()
+    beside.bind("<Configure>", refit, add="+")
+    beside.bind("<Map>", refit, add="+")
+
+
 _heading_font = None
 
 

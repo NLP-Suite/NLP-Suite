@@ -16,8 +16,8 @@ on:
         description: The release-checks run whose Windows zip to check (empty for the newest)
         required: false
       screens:
-        description: Screen sizes, as a 1080p screen at 125 % and 150 % gives them
-        default: "1536x864 1280x720"
+        description: Screen sizes (1366x768 stands in for 1536x864, a 1080p screen at 125 %, which the runner refuses)
+        default: "1920x1080 1366x768 1280x720"
         required: false
 
 permissions:
@@ -66,10 +66,17 @@ jobs:
         run: |
           set -o pipefail
           rc=0
-          for screen in ${{ inputs.screens || '1536x864 1280x720' }}; do
+          # 1366x768 in place of 1536x864 (a 1080p screen at 125 %): the runner refuses 1536x864 and fell back to
+          # 1024x768 (10 Dec); 1366x768, a common laptop screen, is smaller both ways, so a window that fits it fits 125 %
+          for screen in ${{ inputs.screens || '1920x1080 1366x768 1280x720' }}; do
             w=${screen%x*}; h=${screen#*x}
-            pwsh -Command "Set-DisplayResolution -Width $w -Height $h -Force"
-            pwsh -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds" | tee "results/screen-$screen.txt"
+            pwsh -Command "Set-DisplayResolution -Width $w -Height $h -Force" || true
+            got=$(pwsh -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; \$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; '{0}x{1}' -f \$b.Width,\$b.Height" | tr -d '\r')
+            echo "asked for $screen, got $got" | tee "results/screen-$screen.txt"
+            if [ "$got" != "$screen" ]; then
+              echo "### $screen: the runner did not take it (got $got), skipped" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
             cand/NLP_Suite/python-env/python.exe tests/gui_layout_gate.py 2>&1 | tee "results/layout-$screen.txt" || rc=1
             cp tests/gui_layout_gate.log "results/layout-$screen.log" || true
             NLP_GALLERY_SRC="$PWD/cand/NLP_Suite/src" NLP_GALLERY_NO_BROWSER=1 cand/NLP_Suite/python-env/python.exe tests/gui_gallery.py 2>&1 | tee "results/gallery-$screen.txt"

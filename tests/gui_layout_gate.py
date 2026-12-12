@@ -55,7 +55,20 @@ except SystemExit:
 except BaseException as e:
     print("BUILD_FAIL", type(e).__name__, str(e)[:120]); raise SystemExit(0)
 w = GUI_util.window
+# Measure the window at the size the window manager gives it, not the size it was asked for. update_idletasks()
+# alone left Windows measuring before the window took its final width: every frame still had the hand-tuned
+# width (Frame@20..1280) in a window 900 px wide, and all 51 GUIs failed there while the screenshots showed
+# nothing wrong (10 Dec). update() lets the resize through; stop once the geometry holds still.
+import time
 w.update_idletasks()
+_last = None
+for _ in range(40):
+    w.update()
+    _now = w.geometry().split("+")[0]
+    if _now == _last:
+        break
+    _last = _now
+    time.sleep(0.05)
 try:
     win_w = int(w.geometry().split("+")[0].split("x")[0])
 except Exception:

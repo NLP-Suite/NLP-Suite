@@ -354,6 +354,8 @@ def show_run_status(beside=None):
     )
     if beside is not None:  # just left of the RUN and CLOSE corner, on their row
         status.place(in_=beside, relx=0.0, rely=0.5, anchor="e", x=-GUI_IO_util.BUTTON_GAP)
+        if footer is not None and footer.winfo_exists():  # measured again once laid out, and when the window grows
+            GUI_IO_util.fit_left_of(status, footer, beside)
     else:
         status.place(relx=1.0, rely=1.0, anchor="se", x=-24, y=-6)
     status.bind("<Button-1>", lambda e: _explain_disabled_run_message())
@@ -392,13 +394,9 @@ _STATUS_MIN_ROOM = 300  # width kept free in the footer for the "RUN is disabled
 def _status_room(beside):
     """The width the "RUN is disabled" line may take left of Run: up to the footer's buttons on the left, at most 360.
     At a fixed 360 it ran over Open TIPS files in a narrow window (File classifier, 10 Dec)."""
-    room = 360
     if footer is not None and footer.winfo_exists():
-        left = [w for w in footer.pack_slaves() if w is not beside and w.winfo_ismapped()]
-        if left:
-            right_edge = max(w.winfo_rootx() + w.winfo_width() for w in left)
-            room = min(room, beside.winfo_rootx() - right_edge - 2 * GUI_IO_util.BUTTON_GAP)
-    return max(room, 120)
+        return GUI_IO_util.room_left_of(footer, beside)
+    return 360
 
 
 def _set_run_state(state):
