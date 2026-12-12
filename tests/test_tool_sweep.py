@@ -191,6 +191,16 @@ def test_a_recipe_the_baseline_never_ran_is_listed_for_review_not_as_a_regressio
     assert tc.format_comparison(tc.compare_sweeps(cand, base))[1] == 1
 
 
+def test_a_recipe_that_fails_in_both_is_listed(tmp_path):
+    base = _sweep(tmp_path, "base", [{"recipe": "a", "status": "FAILED"}, {"recipe": "b", "status": "EMPTY"}], {})
+    failed = {"recipe": "a", "status": "FAILED", "error": "UnicodeDecodeError"}
+    cand = _sweep(tmp_path, "cand", [failed, {"recipe": "b", "status": "EMPTY"}], {})
+    text, regressions = tc.format_comparison(tc.compare_sweeps(base, cand))
+    assert regressions == 0
+    assert "REVIEW      a" in text and "FAILED in both: UnicodeDecodeError" in text
+    assert "REVIEW      b" not in text
+
+
 def test_files_named_after_the_time_they_were_written_are_compared_by_count(tmp_path):
     rec = [{"recipe": "knowledge_graph_Wikipedia", "status": "ok"}]
     name = (

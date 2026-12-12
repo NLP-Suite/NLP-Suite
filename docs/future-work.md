@@ -179,9 +179,11 @@ Not profiled. Read from the code: 96 `iterrows()` / row-append patterns in 29 fi
 
 **At course size** (Mac, 12 Dec, `SWEEP_PROFILE=1` with `--input`: 300 articles, 117,000 words; *Pride and Prejudice* in 60 chapters, 121,000 words; N-grams, Style analysis, VADER, both parsers, the CoNLL analyzer, the character network). One hot spot of the NLP Suite's own: `IO_csv_util.remove_hyperlinks` looked each row's document up on disk (4 to 8 s a run under the profiler); fixed, same output, that step 2.8 to 1.4 s on the 300-article CoNLL table. The character network and quote attribution take 5 s. What is left is not the Suite's own code:
 
-- **Stanza**: 13 min to parse the 300 articles; the novel ran past 30 min (stopped at chapter 40 of 60). spaCy parses them in 1 and 2 min. Style analysis's complexity and readability (Stanza's constituency parser) take 7 and 9 min, its lemmas 4 and 6. Worth saying on the course site: spaCy for a novel.
+- **Stanza**: 13 min to parse the 300 articles, 7.5 since the documents go in batches (`text_batches_util`); the novel, before that, ran past 30 min (stopped at chapter 40 of 60). spaCy parses them in 1 and 2 min. Style analysis's complexity and readability (Stanza's constituency parser) take 7 and 9 min, its lemmas 4 and 6. Worth saying on the course site: spaCy for a novel.
 - **Excel charts**: about half of an N-grams run (20 of 40 s), in openpyxl and pandas writing every row of the table into the chart's workbook.
 - VADER's 78 and 98 s are mostly Stanza's sentence splitting.
+
+**Every class tool on the 300 articles** (Mac, 12 Dec, after the batches; minutes): under 1.5: spaCy parse and NER, SVO with spaCy (0.8), fastcoref (0.8), Gensim, BERTopic (0.5 to 0.8), MALLET (0.3), Gensim Word2Vec, ANEW, hedonometer, SentiWordNet, WSI, shape of stories (spaCy); 2.5 to 6: BERT and Stanza sentiment, BERT and Stanza NER, BERT Word2Vec, shape of stories (BERT), Maverick (5.4), the profiler's counts, syntax and semantics; 6 to 10: GLiNER (6.3), Stanza parse (7.5), SVO with Stanza (7.8), SVO with CoreNLP (9.7); 15: Stanza coreference, CoreNLP parse. Not timed: GIS (Nominatim), semantic similarity, the text classifier. Tried and left: Stanza's sentiment in batches changes some labels; Stanza coreference on the Mac's GPU (MPS) was slower (stopped unfinished, past the CPU's time).
 
 ## Python 3.14 and gensim
 

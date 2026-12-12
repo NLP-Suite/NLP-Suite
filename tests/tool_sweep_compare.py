@@ -21,6 +21,7 @@ import math
 import os
 
 RAN = ("ok", "WARNED")
+BROKEN = ("FAILED", "CRASHED", "TIMEOUT")
 # a recipe is listed as SLOWER (for review, not a failure) when the candidate took both this many times as
 # long and this many seconds more; timings depend on the machine's load and on first-run model downloads
 SLOWER_RATIO = 1.5
@@ -261,6 +262,9 @@ def compare_sweeps(base_dir, cand_dir):
             problems.append(
                 "status {} -> {}{}".format(a["status"], b["status"], (": " + b["error"]) if b.get("error") else "")
             )
+        if a["status"] in BROKEN and b["status"] in BROKEN:
+            # nothing lost, but the tool does not work: word search failed on Windows in 1.6.56 and after, unseen
+            file_results.append(("(recipe)", "broken", "{} in both: {}".format(b["status"], b.get("error") or "")))
         out_a, out_b = os.path.join(base_dir, recipe), os.path.join(cand_dir, recipe)
         files_a, files_b = files_of(out_a), files_of(out_b)
         unstable_a = [f for f in files_a if rule_for(recipe, f)[0] == "names"]

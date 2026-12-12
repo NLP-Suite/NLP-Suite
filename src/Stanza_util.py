@@ -48,6 +48,7 @@ import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
 import Stanford_CoreNLP_clause_util
+import text_batches_util
 
 warnings.simplefilter(action="ignore", category=FutureWarning)
 warnings.simplefilter(action="ignore", category=RuntimeWarning)
@@ -159,6 +160,11 @@ def add_output_file(filesToOpen, filename):
     appending it per document made the charts loop below chart the same csv once per document."""
     if filename not in filesToOpen:
         filesToOpen.append(filename)
+
+
+def _document_text(path, encoding):
+    with open(path, encoding=encoding, errors="ignore") as f:
+        return f.read().replace("\n", " ").replace("%", "percent")
 
 
 def Stanza_annotate(
@@ -367,6 +373,12 @@ def Stanza_annotate(
     # create output df
     df = pd.DataFrame()
 
+    # the parser and SVO, the slowest, take the documents in batches (text_batches_util)
+    in_batches = len(language) == 1 and language[0] != "multilingual" and annotator in ("SVO", "depparse")
+    parsed_docs = iter(())
+    if in_batches:
+        parsed_docs = text_batches_util.parse_documents(nlp, (_document_text(d, language_encoding) for d in inputDocs))
+
     for doc in inputDocs:
         docID = docID + 1
         head, tail = os.path.split(doc)
@@ -393,15 +405,12 @@ def Stanza_annotate(
                 text = text.split("\n\n")
                 text = [t for t in text if not re.match(r"^\s*$", t)]
         else:  # if regular annotation, open file with as string
-            text = open(doc, encoding=language_encoding, errors="ignore").read().replace("\n", " ")
-
-        if "%" in text:
-            text = text.replace("%", "percent")
+            text = "" if in_batches else _document_text(doc, language_encoding)
 
         # process given text with customed Stanza pipeline
         Stanza_output = []
         try:
-            Stanza_output = nlp(text)
+            Stanza_output = next(parsed_docs) if in_batches else nlp(text)
         except Exception:
             if "multilingual" in language:
                 try:
@@ -1700,11 +1709,9 @@ def Stanza_coref(
     if not IO_internet_util.ensure_stanza_model("Stanza_util.py", lang="en", window=GUI_util.window):
         return [], True
 
-    # Build pipeline with coref
+    # Build pipeline with coref, which needs the words only: no tags, lemmas or parse are read below
     try:
-        nlp = IO_internet_util.stanza_pipeline(
-            lang="en", processors="tokenize,mwt,pos,lemma,depparse,coref", verbose=False
-        )
+        nlp = IO_internet_util.stanza_pipeline(lang="en", processors="tokenize,mwt,coref", verbose=False)
     except Exception as e:
         mb.showerror(
             title="Stanza coref pipeline error",

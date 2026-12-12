@@ -14,6 +14,7 @@ import IO_csv_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
+import text_batches_util
 
 MODEL_ID = "urchade/gliner_medium-v2.1"  # English, Apache-2.0
 THRESHOLD = 0.5  # GLiNER's own default: entities scored below it are left out
@@ -171,9 +172,12 @@ def NER_tags_GLiNER(  # noqa: PLR0917 (the signature of BERT_util.NER_tags_BERT,
         with open(doc, encoding="utf-8", errors="ignore") as f:
             fullText = f.read().replace("\n", " ")
         document = IO_csv_util.dressFilenameForCSVHyperlink(doc)
-        for sentenceID, s in enumerate(sentence_split_stanza_text(stanzaPipeLine(fullText)), start=1):
-            predictions = model.predict_entities(s, prompts, threshold=THRESHOLD)
-            result.extend(rows(predictions, s, sentenceID, documentID, document, labels=labels))
+        sentences = sentence_split_stanza_text(stanzaPipeLine(fullText))
+        predictions = text_batches_util.predict_by_length(
+            lambda batch: model.inference(batch, prompts, threshold=THRESHOLD, batch_size=len(batch)), sentences
+        )
+        for sentenceID, (s, found) in enumerate(zip(sentences, predictions, strict=True), start=1):
+            result.extend(rows(found, s, sentenceID, documentID, document, labels=labels))
 
     filesToOpen = []
     outputFilename = IO_files_util.generate_output_file_name(inputFilename, inputDir, outputDir, ".csv", "NER_GLiNER")
