@@ -1,0 +1,71 @@
+# The documentation site (docs-site/, Docusaurus) on GitHub Pages: its pages are written by docs-site/sync.py from
+# the TIPS (TIPS md/) and the wiki (docs/wiki/), so it is published again whenever either changes on roberto.
+# The app's TIPS menus open its pages (TIPS_site_util), and the pdfs when it cannot be reached.
+# Needs Settings > Pages > Source: GitHub Actions, once per repository.
+name: Documentation site
+
+on:
+  push:
+    branches: [roberto]
+    paths:
+      - "docs-site/**"
+      - "TIPS md/**"
+      - "docs/wiki/**"
+      - "lib/tips_pages.json"
+      - ".github/workflows/docs-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one publish at a time; a newer push does not cancel one already publishing
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # each page shows the date its source last changed (build_tips.last_changed reads git)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Write the pages from the TIPS and the wiki
+        run: python docs-site/sync.py
+      - name: The app's page map is current
+        run: |
+          git diff --exit-code lib/tips_pages.json || {
+            echo "::error::lib/tips_pages.json is out of date: run python docs-site/sync.py and commit it"; exit 1; }
+      - name: Build
+        working-directory: docs-site
+        env:
+          DOCS_SITE_URL: ${{ steps.pages.outputs.origin }}
+          DOCS_SITE_BASE_URL: ${{ steps.pages.outputs.base_path }}/
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs-site/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

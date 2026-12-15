@@ -4,8 +4,10 @@ import os
 from subprocess import call
 import sys
 import tkinter.messagebox as mb
+import webbrowser
 
 import GUI_IO_util
+import TIPS_site_util
 
 
 def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
@@ -29,20 +31,7 @@ def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
         mb.showinfo(title="TIPS Warning", message="There are no TIPS available for this script.")
         return False
     if menu_lb["state"] != "disabled":
-        if os.path.isfile(os.path.join(GUI_IO_util.TIPSPath, lookup[selected_TIPS])) == False:
-            TIPSFile_Exists = False
-            mb.showinfo(
-                title="TIPS Warning",
-                message="The TIPS file\n\n" + lookup[selected_TIPS] + "\n\ncould not be found in your TIPS directory.",
-            )
-            return False
-        else:
-            TIPSFile_Exists = True
-            if sys.platform in ["win32", "cygwin", "win64"]:
-                os.startfile(GUI_IO_util.TIPSPath + os.sep + lookup[selected_TIPS])  # type: ignore[attr-defined]  # Windows only
-            else:
-                call(["open", GUI_IO_util.TIPSPath + os.sep + lookup[selected_TIPS]])
-        return TIPSFile_Exists
+        return open_TIPS(lookup[selected_TIPS])
 
 
 def checkTIPSDir(menu_lb):
@@ -66,6 +55,8 @@ menu = None
 
 
 def TIPS_Tracer(*args):
+    if field is None:  # set by trace_open_tips before the menu can call this
+        return
     if len(field.get()) == "No TIPS available":
         mb.showinfo(title="TIPS Warning", message="There are no TIPS available for this script.")
         return
@@ -94,17 +85,21 @@ def trace_open_tips(field_local, menu_local, lookup_local):
 
 
 def open_TIPS(selected_TIPS):
-    if os.path.isfile(os.path.join(GUI_IO_util.TIPSPath, selected_TIPS)) == False:
-        TIPSFile_Exists = False
+    """Open a TIPS file (TIPS_NLP_Stopwords.pdf): its page on the documentation site when the site answers, else
+    the pdf in TIPS/ (offline, or a page not published yet)."""
+    url = TIPS_site_util.where_to_open(selected_TIPS, GUI_IO_util.libPath)
+    if url:
+        webbrowser.open(url)
+        return True
+    pdf = os.path.join(GUI_IO_util.TIPSPath, selected_TIPS)
+    if not os.path.isfile(pdf):
         mb.showinfo(
             title="TIPS Warning",
-            message="The TIPS file\n\n" + lookup[selected_TIPS] + "\n\ncould not be found in your TIPS directory.",
+            message="The TIPS file\n\n" + selected_TIPS + "\n\ncould not be found in your TIPS directory.",
         )
         return False
+    if sys.platform in ["win32", "cygwin", "win64"]:
+        os.startfile(pdf)  # type: ignore[attr-defined]  # Windows only
     else:
-        TIPSFile_Exists = True
-        if sys.platform in ["win32", "cygwin", "win64"]:
-            os.startfile(GUI_IO_util.TIPSPath + os.sep + selected_TIPS)  # type: ignore[attr-defined]  # Windows only
-        else:
-            call(["open", GUI_IO_util.TIPSPath + os.sep + selected_TIPS])
-    return TIPSFile_Exists
+        call(["open", pdf])
+    return True

@@ -1,0 +1,132 @@
+/* The NLP Suite's own look (GUI_theme_util, 1.6.58): a grey ground, white cards with a light line and round
+   corners, near-black for links and the chosen page, the logo's red only for warnings and the figures' one
+   marked thing; the system font, as the app's windows use. Light only. */
+:root {
+  --suite-bg: #f3f3f5;
+  --suite-card: #ffffff;
+  --suite-line: #e0e0e4;
+  --suite-button-line: #c9c9ce;
+  --suite-field: #f1f1f3;
+  --suite-hover: #e6e6ea;
+  --suite-red: #b10a0a;
+  --ifm-color-primary: #2b2d33;
+  --ifm-color-primary-dark: #212328;
+  --ifm-color-primary-darker: #1c1d21;
+  --ifm-color-primary-darkest: #111214;
+  --ifm-color-primary-light: #3a3d45;
+  --ifm-color-primary-lighter: #45484f;
+  --ifm-color-primary-lightest: #5f5f66;
+  --ifm-font-color-base: #1f1f1f;
+  --ifm-color-content-secondary: #5f5f66;
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-weight: 700;
+  --ifm-background-color: var(--suite-bg);
+  --ifm-background-surface-color: var(--suite-card);
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-global-radius: 10px;
+  --ifm-code-font-size: 90%;
+  --ifm-code-background: var(--suite-field);
+  --ifm-link-decoration: underline;
+  --ifm-menu-color-background-active: var(--suite-card);
+  --ifm-menu-color-background-hover: var(--suite-hover);
+  --ifm-menu-color-active: #1f1f1f;
+  --ifm-toc-border-color: var(--suite-line);
+  --ifm-hr-background-color: var(--suite-line);
+  --ifm-table-border-color: var(--suite-line);
+  --ifm-table-head-background: var(--suite-field);
+  --ifm-alert-border-left-width: 4px;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.06);
+}
+
+a { text-decoration-color: var(--suite-button-line); text-underline-offset: 3px; }
+a:hover { color: #000; text-decoration-color: currentColor; }
+.navbar { border-bottom: 1px solid var(--suite-line); }
+.navbar a, .menu a, .pagination-nav a, .table-of-contents a { text-decoration: none; }
+.navbar__logo { height: 2.5rem; }
+.navbar__title { font-weight: 700; }
+.footer--light { background: var(--suite-card); border-top: 1px solid var(--suite-line); }
+
+/* the page on a white card, as each tool's options are in the app */
+.theme-doc-markdown {
+  background: var(--suite-card);
+  border: 1px solid var(--suite-line);
+  border-radius: 14px;
+  padding: 1.6rem 2rem 2rem;
+}
+.menu__link--active:not(.menu__link--sublist) { border: 1px solid var(--suite-line); font-weight: 650; }
+.menu__caret, .menu__link--sublist-caret::after { opacity: 0.6; }
+.pagination-nav__link { background: var(--suite-card); border-color: var(--suite-line); border-radius: 12px; }
+.pagination-nav__link:hover { border-color: var(--suite-button-line); }
+.theme-code-block { border: 1px solid var(--suite-line); box-shadow: none; }
+.alert { border: 1px solid var(--suite-line); border-left-width: 4px; box-shadow: none; }
+.alert--success, .alert--info, .alert--secondary { --ifm-alert-background-color: var(--suite-field); --ifm-alert-border-color: #2b2d33; --ifm-alert-foreground-color: #1f1f1f; }
+.alert--warning, .alert--danger { --ifm-alert-background-color: #fbf1f1; --ifm-alert-border-color: var(--suite-red); --ifm-alert-foreground-color: #1f1f1f; }
+.markdown details { background: var(--suite-field); border: 1px solid var(--suite-line); border-radius: 12px; }
+@media (max-width: 996px) { .theme-doc-markdown { padding: 1.1rem 1.1rem 1.4rem; } }
+
+/* figures: the picture leads each chapter; the caption states what it shows */
+/* the sidebar on the window's grey, the chosen chapter a white card on it */
+.theme-doc-sidebar-container, .theme-doc-sidebar-menu, nav.menu { background: var(--suite-bg); }
+.theme-doc-sidebar-container { border-right-color: var(--suite-line) !important; }
+.menu__link--active:not(.menu__link--sublist) { background: var(--suite-card); }
+.markdown img { max-width: 100%; height: auto; border: 1px solid var(--suite-line); border-radius: 8px; }
+
+/* search, as the menu's search field: a light field with a line, near-black when it has the focus */
+.navbar__search-input { background: var(--suite-field); border: 1px solid var(--suite-line); border-radius: 8px; }
+.navbar__search-input:focus { border-color: #2b2d33; }
+/* a section's index: its pages as white cards */
+.card { border: 1px solid var(--suite-line); box-shadow: none; }
+.card:hover { border-color: var(--suite-button-line); }
+
+/* the tab you are in: the navbar marks it, as the sidebar marks the page */
+.navbar__link--active { color: var(--ifm-font-color-base); font-weight: 650; box-shadow: inset 0 -2px 0 #b10a0a; }
+
+/* Restyle, 10 Dec: the page on plain white in one reading column, the sidebar its own pale panel behind a
+   hairline, so nav and page never blur; quiet chevrons; the current page a soft grey pill; the current tab a
+   red underline at the foot of the navbar. Overrides the card look above. */
+:root {
+  --suite-panel: #f7f7f9;
+  --suite-pill: #e7e7ec;
+  --ifm-background-color: #ffffff;
+  --ifm-navbar-height: 3.75rem;
+  --ifm-font-size-base: 16.5px;
+  --ifm-line-height-base: 1.65;
+  --ifm-menu-color-background-active: var(--suite-pill);
+  --ifm-menu-color-background-hover: #ececf0;
+  --ifm-menu-link-padding-vertical: 0.4rem;
+  --ifm-menu-link-padding-horizontal: 0.65rem;
+  --doc-sidebar-width: 272px !important;
+}
+.theme-doc-markdown { background: none; border: 0; border-radius: 0; padding: 0; }
+main .container { max-width: 840px; }
+.markdown h1 { font-size: 2.2rem; letter-spacing: -0.02em; line-height: 1.12; }
+.markdown h2 { font-size: 1.45rem; letter-spacing: -0.012em; margin-top: 2.4rem; }
+.theme-doc-sidebar-container, .theme-doc-sidebar-menu, nav.menu { background: var(--suite-panel); }
+.theme-doc-sidebar-container { border-right: 1px solid var(--suite-line) !important; }
+.menu { font-size: 0.88rem; padding: 1rem 0.75rem 2.5rem; }
+.menu__link { color: #5f5f66; border-radius: 7px; line-height: 1.4; }
+.menu__link:hover { color: #1f1f1f; }
+.menu__link--active:not(.menu__link--sublist) { background: var(--suite-pill); border: 0; color: #1f1f1f; font-weight: 600; }
+/* a section's name: darker and bolder than its pages, so the two levels read apart */
+.menu__list-item-collapsible .menu__link--sublist, .menu__link--sublist-caret { color: #1f1f1f; font-weight: 600; }
+.menu__list-item-collapsible:hover { background: #ececf0; }
+.menu__list .menu__list { border-left: 1px solid var(--suite-line); margin-left: 0.8rem; padding-left: 0.4rem; }
+/* quiet chevrons: a thin angle, right when shut, down when open */
+.menu__caret::before, .menu__link--sublist-caret::after {
+  background: none; width: 6px; height: 6px; min-width: 6px; opacity: 1;
+  border-right: 1.5px solid #8a8a92; border-bottom: 1.5px solid #8a8a92;
+  transform: rotate(45deg); transition: transform 0.15s; margin: 0 0.35rem 0 auto;
+}
+.menu__list-item--collapsed .menu__caret::before, .menu__list-item--collapsed .menu__link--sublist-caret::after { transform: rotate(-45deg); }
+.navbar { box-shadow: none; }
+.navbar__link { color: #5f5f66; font-size: 0.92rem; }
+.navbar__link--active { color: #1f1f1f; font-weight: 600; box-shadow: none; }
+.navbar a.navbar__link--active { text-decoration: underline 2px var(--suite-red); text-underline-offset: 1.32rem; }
+.breadcrumbs__link { font-size: 0.82rem; color: #8a8a92; }
+.pagination-nav__link { border-radius: 10px; }
+.pagination-nav__link:hover { background: var(--suite-panel); }
+.alert { border-left-width: 3px; background: var(--suite-panel); }
+.markdown details { background: var(--suite-panel); }
+.card { border-radius: 10px; }
+.card:hover { background: var(--suite-panel); }
