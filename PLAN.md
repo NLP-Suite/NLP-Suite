@@ -2,7 +2,7 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 15 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). Releases and the decisions below are Cora's (handed over by Roberto).
+**Last updated:** 15 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
@@ -24,7 +24,7 @@ Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation
 
 ## Later, or not at all
 
-- **TIPS edits from forks**: the stale-PDF test only on `roberto`, PDFs rebuilt after a merge (Cora, 10 Dec; `docs-site/` is on `roberto` since 1.6.59) [TIPS files]. The `docs-site` branch is behind `roberto` now: check that nothing on it is missing from `roberto`, then delete it.
+- **TIPS edits from forks**: the stale-PDF test only on `roberto`, PDFs rebuilt after a merge (Cora, 10 Dec; `docs-site/` is on `roberto` since 1.6.59) [TIPS files]. The `docs-site` branch is gone (15 Dec): all of it was on `roberto` but four wiki pages, which are on `docs/wiki-pages`.
 - **SRL** (#129) [SRL, SVO, OpenIE].
 - **A non-CoreNLP path** for OpenIE, dates and the gender annotator: little gain, since the zip bundles Java and clauses, quote attribution and SVO's enhanced dependencies already run on Stanza [Outdated NLP tools and models, Proposed order].
 - **The updater's other limit:** no resume of a broken download [The updater].
