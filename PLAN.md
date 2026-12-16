@@ -2,7 +2,7 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 15 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 16 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). 1.6.60 is ready on `release/1.6.60` (coralynnkc fork), waiting for Cora. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
@@ -16,28 +16,22 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Rule for this release:** it lands during the course, so no default model, parser or algorithm changes. An output changes only where the old one was wrong, and the CHANGELOG says so.
 
-**Wrong results**
+Done on the branch, in its CHANGELOG section: verb voice (#1561), the statistics' Sum header, the model tools offline, one download window, running-time estimates, the statistics' csv read once, the text classifier's charts (#1834), plainer messages in the course tools, help links to the documentation site, input and output in sentence case.
 
+Left out, with the measurements in future-work:
 
-**Works in a classroom**
-
-
-**Speed**
-
-6. **Excel charts' workbooks**, about half of an N-grams run [Performance]: **measured and left out of 1.6.60** (16 Dec). openpyxl's own cell writing is the cost; its write-only mode saved 3%, not the 25% asked for. Only fewer rows (a change to the workbooks) or a writer of our own would gain much.
-
-**What users see**
-
-
-**A model, only if it measures better**
-
-11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: **left out of 1.6.60** (16 Dec). The 8 Dec score of 57.9 could not be reproduced (its gold selection was not recorded), so no candidate could be measured against it; the evaluation has to be written down first.
+6. **Excel charts' workbooks**, about half of an N-grams run [Performance]: measured 16 Dec. openpyxl's own cell writing is the cost; its write-only mode saved 3%, not the 25% asked for. Only fewer rows (a change to the workbooks) or a writer of our own would gain much.
+11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: the 8 Dec score of 57.9 could not be reproduced (its gold selection was not recorded), so no candidate could be measured against it; the evaluation has to be written down first.
 
 **Before the tag, by a person:** what the Windows check finds (Before classes, 1).
 
 **After 1.6.60 is published:** turn the GitHub wiki off, after asking Cora (Settings > Features > Wikis on NLP-Suite/NLP-Suite); `docs/wiki/` stays, as the source of the site's pages.
 
 Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files; #1835 and #1836.
+
+## 1.6.61
+
+1. **The TIPS offline as a copy of the documentation site**, in place of the pdfs [Documentation site].
 
 ## Later, or not at all
 

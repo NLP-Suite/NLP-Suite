@@ -136,8 +136,7 @@ WIKI_SECTIONS = {
     "about/running-from-source": ["NLP-Suite-Architecture"],
 }
 
-# wiki pages merged into a TIPS page: kept on the wiki until it points to the site, left off the site, and links to
-# them go to the TIPS page (its section and slug)
+# wiki pages merged into a TIPS page: left off the site, and links to them go to the TIPS page (its section and slug)
 WIKI_MERGED = {
     "Install-External-Software": ("getting-started", "setup-external-software"),
     "What-the-NLP-Suite-Does": ("getting-started", "what-the-nlp-suite-does"),
