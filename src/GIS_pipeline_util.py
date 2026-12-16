@@ -58,7 +58,7 @@ def getGoogleAPIkey(window, Google_config, display_key=False):
                 message = message + "\n\nWithout a Google Maps API key you can only map locations in Google Earth Pro."
             message = (
                 message
-                + "\n\nPlease, read the TIPS file TIPS_NLP_GIS_Google API Key.pdf on how to obtain free Google API keys.\n\nWould you like to open the TIPS file now?"
+                + "\n\nThe TIPS 'Google API key' says how to obtain free Google API keys.\n\nWould you like to open it now?"
             )
             answer = tk.messagebox.askyesno("Warning", message)
             if answer:
@@ -678,7 +678,7 @@ def GIS_pipeline(
             "No Google Maps API key was found.\n\n"
             "The NLP Suite will use Python Folium instead to produce pin maps and heatmaps.\n\n"
             "You can set up a Google Maps API key at any time from the GIS GUI.\n"
-            "Read the TIPS file TIPS_NLP_GIS_Google API Key.pdf for instructions.",
+            "Read the TIPS 'Google API key' for instructions.",
         )
         mapping_package = "Python folium pin map & heatmap"
 

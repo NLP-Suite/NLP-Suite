@@ -25,7 +25,7 @@ GIS,Google Maps API,"If the heatmap produced by Google Maps is displayed correct
 
 Please, check the API key, your billing information, and the API enabled and try again.
 
-PLEASE, read the TIPS_NLP_GIS_Google API Key.pdf for help.",OFF
+For help, read the TIPS 'Google API key'.",OFF
 SVO,SVO with corpus data,"You have selected to work with a set of txt files in a directory (your corpus).
 
 Beware that SVO extraction with Stanford CoreNLP is computationally demanding. Furthermore, depending upon the options you choose (manual coreference editing, GIS maps), it may require manual input on each input file processed.
@@ -99,7 +99,7 @@ GIS_Google_Maps,Google Maps API,"If the heatmap produced by Google Maps is displ
 
 Please, check the API key, your billing information, and the API enabled and try again.
 
-PLEASE, read the TIPS_NLP_GIS_Google API Key.pdf for help.",OFF
+For help, read the TIPS 'Google API key'.",OFF
 NER,spaCy annotators,"Contrary to Stanford CoreNLP and Stanza, spaCy does not process specific annotators (e.g., POS, NER). Regardless of selected annotator, spaCy will also process the corpus with its full parser.",OFF
 spaCy,spaCy annotators,"Contrary to Stanford CoreNLP and Stanza, spaCy does not process specific annotators (e.g., POS, NER). Regardless of selected annotator, spaCy will also process the corpus with its full parser.",OFF
 Stanford_CoreNLP,CoreNLP sentence length,"The length of the current sentence exceeds 100 words. The average sentence length in modern English is 20 words.
@@ -108,7 +108,7 @@ More to the point, Stanford CoreNLP's performance deteriorates with sentences wi
 
 You should run the algorithm that extracts all sentences from a corpus and computes sentence length. This will allow you to either edit the sentence manually or perhaps run the algorithm that will add full stops (.) to sentences without end-of-sentence markers (too many sentences of this kind, one after the other, can create unduly long sentences).
 
-On Stanford CoreNLP and memory and performance issues and what to do about them, please, read carefully the TIPS_NLP_Stanford CoreNLP.pdf.
+On Stanford CoreNLP and memory and performance issues and what to do about them, read the TIPS 'Stanford CoreNLP'.
 
 If you are processing files in a directory, other files may similarly need to be split and the message display may become annoying.",ON
 NLP_menu,NLP Suite architecture & filenames,"The Python scripts in the NLP Suite have filenames that clearly identify the Suite architecture.
@@ -299,7 +299,7 @@ Depending upon corpus size, manual coreference is also not possible, due to memo
 
 Please, check the API key, your billing information, and the API enabled and try again.
 
-PLEASE, read the TIPS_NLP_GIS_Google API Key.pdf for help.",OFF
+For help, read the TIPS 'Google API key'.",OFF
 *,WordNet VERB aggregation,"CAVEAT!
 
 For VERBS, the aggregated 'stative' category includes the auxiliary 'be' probably making up the vast majority of stative verbs. Similarly, the category 'possession' include the auxiliary 'have' (and 'get'). You may wish to exclude these auxiliary verbs from frequencies.
@@ -333,7 +333,7 @@ More to the point, Stanford CoreNLP's performance deteriorates with sentences wi
 
 You should run the algorithm that extracts all sentences from a corpus and computes sentence length. This will allow you to either edit the sentence manually or perhaps run the algorithm that will add full stops (.) to sentences without end-of-sentence markers (too many sentences of this kind, one after the other, can create unduly long sentences).
 
-On Stanford CoreNLP and memory and performance issues and what to do about them, please, read carefully the TIPS_NLP_Stanford CoreNLP.pdf.
+On Stanford CoreNLP and memory and performance issues and what to do about them, read the TIPS 'Stanford CoreNLP'.
 
 If you are processing files in a directory, other files may similarly need to be split and the message display may become annoying.",ON
 *,Clause tags with CoreNLP neural network parser,The CoreNLP neural network parser does not produce clause tags in output. The column 'Clause Tag' in the output csv CoNLL table would contain all blank values.,ON

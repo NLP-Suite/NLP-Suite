@@ -65,7 +65,7 @@ const config = {
           {href: 'https://github.com/NLP-Suite/NLP-Suite', label: 'GitHub', position: 'right'},
         ],
       },
-      footer: {style: 'light', copyright: 'NLP Suite. Each page is also a TIPS pdf, opened from the TIPS menu of the tool it is about.'},
+      footer: {style: 'light', copyright: 'NLP Suite. Each TIPS page opens from the TIPS menu of the tool it is about, online or offline.'},
       prism: {theme: prismThemes.github, additionalLanguages: ['python', 'bash']},
     }),
 };

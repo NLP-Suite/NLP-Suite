@@ -585,13 +585,10 @@ class TestControlCharactersDoNotKillTheDocument:
         assert clean == "abcd"
         assert dropped == 3
 
-    @pytest.mark.skipif(
-        not os.path.isfile(os.path.join(REPO, "TIPS", "TIPS_NLP_Universal dependencies.pdf")),
-        reason="the TIPS pdf carrying NUL bytes is not available",
-    )
     def test_the_pdf_full_of_nuls_now_converts(self, tmp_path):
-        """The regression itself: this file raised ValueError and produced nothing."""
-        src = os.path.join(REPO, "TIPS", "TIPS_NLP_Universal dependencies.pdf")
+        """The regression itself: this file raised ValueError and produced nothing. It is the TIPS pdf on Universal
+        dependencies as built before 1.6.61, kept here since the TIPS are no longer pdfs."""
+        src = os.path.join(REPO, "tests", "fixtures", "tips_universal_dependencies_nul_bytes.pdf")
         out = str(tmp_path / "universal.docx")
         fc.build_docx_from_pdf(src, out)
 

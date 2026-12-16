@@ -83,8 +83,8 @@ def test_the_page_map_is_current_and_names_every_pdf():
     with open(sync.PAGE_MAP, encoding="utf-8") as f:
         kept = json.load(f)
     assert kept == sync.page_map(sync.place_tips()), "run python docs-site/sync.py and commit lib/tips_pages.json"
-    pdfs = {f for f in os.listdir(os.path.join(ROOT, "TIPS")) if f.endswith(".pdf")}
-    assert set(kept) <= pdfs
+    sources = {f[:-3] + ".pdf" for f in os.listdir(sync.TIPS) if f.endswith(".md")}
+    assert set(kept) == sources  # every TIPS, named after its old pdf
 
 
 def test_the_offline_copy_has_a_file_per_tips_beside_its_index(tmp_path):

@@ -1,5 +1,7 @@
-"""The TIPS pdfs are built from Markdown (TIPS md/*.md, by TIPS md/build_tips.py): every pdf has its source, was
-rebuilt after the source last changed, and every picture a source links to exists."""
+"""The TIPS are written in Markdown (TIPS md/*.md) and opened as pages of the documentation site, online or from the
+copy in the zip (docs-site/sync.py writes both). Since 1.6.61 nothing is built from them into git: a pull request that
+changes only a .md file needs no other file. Every picture a source links to exists, and every TIPS the suite names
+is one the TIPS menus can open."""
 
 import ast
 import glob
@@ -15,13 +17,15 @@ build_tips = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_tips)
 
 
-def test_every_tips_pdf_has_a_markdown_source():
-    pdfs = {f[:-4] for f in os.listdir(os.path.join(ROOT, "TIPS")) if f.endswith(".pdf")}
-    assert sorted(pdfs - set(build_tips.sources())) == []
+def test_no_built_file_is_kept_beside_the_sources():
+    """The pdfs and built.json, which a pull request had to rebuild (with pandoc and Typst) whenever it changed a TIPS,
+    are gone: a student editing a TIPS in GitHub's browser editor could not rebuild them."""
+    assert not os.path.exists(os.path.join(MD_DIR, "built.json"))
+    import subprocess
 
-
-def test_every_tips_pdf_was_rebuilt_after_its_source_changed():
-    assert build_tips.stale() == [], 'run: python "TIPS md/build_tips.py"'
+    listed = subprocess.run(["git", "ls-files", "TIPS"], cwd=ROOT, capture_output=True, text=True, check=False)
+    tracked = listed.stdout.split()
+    assert [f for f in tracked if f.endswith(".pdf")] == []
 
 
 def test_every_linked_picture_exists():
@@ -40,14 +44,19 @@ def _src_files():
 
 def test_every_tips_the_suite_names_exists():
     """In the windows' menus, the help text, the reminders and the TIPS themselves: a merged or dropped TIPS leaves
-    no name behind that opens nothing."""
+    no name behind that opens nothing. A TIPS is still named after its old pdf (TIPS_NLP_Stopwords.pdf); the menus
+    open it through lib/tips_pages.json, which docs-site/sync.py writes from the sources."""
+    import json
+
+    with open(os.path.join(ROOT, "lib", "tips_pages.json"), encoding="utf-8") as f:
+        openable = set(json.load(f))
     files = _src_files() + [os.path.join(ROOT, "lib", f) for f in ("help_text.json", "reminders.csv")]
     files += [os.path.join(MD_DIR, name + ".md") for name in build_tips.sources()]
     missing = []
     for path in files:
         with open(path, encoding="utf-8", errors="replace") as f:
             for name in re.findall(r"TIPS_NLP_[^\"\n>]*?\.pdf", f.read()):
-                if not os.path.isfile(os.path.join(ROOT, "TIPS", name)):
+                if name not in openable:
                     missing.append((os.path.relpath(path, ROOT), name))
     assert missing == []
 

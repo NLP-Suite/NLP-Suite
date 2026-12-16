@@ -1067,7 +1067,7 @@ def pdf_OCR_converter(
             title="OCR software missing",
             message='The "Document converter (pdf --> txt) (via pytesseract OCR)" option reads the text out of scanned pdf files, i.e., pdf files that contain no text but only a picture of each page.\n\nUnlike every other converter, OCR needs software installed on your machine that the NLP Suite installers cannot bundle.\n\nThe following is missing:\n\n   '
             + "\n\n   ".join(missing)
-            + '\n\nInstall what is listed above, close the NLP Suite and try again.\n\nFor the complete instructions, please open the TIPS file "TIPS_NLP_pdf converters.pdf" via the "Open TIPS files" dropdown menu.\n\nIf your pdf files are not scanned (i.e., you can select the text in a pdf reader), you do not need OCR at all: use the "Document converter (pdf --> txt) (pdfminer)" option, which is also far faster.',
+            + "\n\nInstall what is listed above, close the NLP Suite and try again.\n\nFor the complete instructions, open the TIPS 'Converting pdf files (with OCR)' from the window's TIPS menu.\n\nIf your pdf files are not scanned (i.e., you can select the text in a pdf reader), you do not need OCR at all: use the \"Document converter (pdf --> txt) (pdfminer)\" option, which is also far faster.",
         )
         return
 

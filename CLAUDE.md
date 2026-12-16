@@ -10,7 +10,7 @@ A Tkinter-GUI toolkit for text analysis in the social sciences and humanities. A
 |---|---|
 | `src/` | All code |
 | `lib/` | Data: word lists (`lib/wordLists`), dictionaries, reference CSVs, `release_version.txt`, the app icons (`lib/images/NLP_Suite.icns`, `.ico`). Resolve via `GUI_IO_util.libPath` |
-| `TIPS/`, `TIPS md/` | PDF help files shown by each GUI's TIPS menu, built from their Markdown sources in `TIPS md/`: edit the `.md`, then run `python "TIPS md/build_tips.py"` (pandoc + Typst); `tests/test_tips_md.py` fails on a pdf not rebuilt |
+| `TIPS md/` | The TIPS, the help each GUI's TIPS menu opens, in Markdown: the menu opens each as a page of the documentation site, online or from the offline copy in the zip's `TIPS/` (built, not in git). Edit the `.md` and nothing else; `TIPS/` and pdfs (`python "TIPS md/build_tips.py" <name>`, pandoc + Typst, for printing) are not kept. A TIPS is still named after its old pdf (`TIPS_NLP_Stopwords.pdf`) in the GUIs' `TIPS_lookup` |
 | `tests/` | pytest suite plus standalone GUI checks |
 | `docs-site/` | The documentation site (Docusaurus): `python docs-site/sync.py` writes its pages from `TIPS md/` and `docs/wiki/`, and `lib/tips_pages.json`, the map the TIPS menus open pages by (commit it); `docs-site.yml` publishes it to GitHub Pages. `sync.py --offline-build TIPS` builds the copy the zip carries in `TIPS/` (hash router, opened from disk when the site cannot be reached; `build-installers.yml`), checked in Edge and Chrome by `docs-offline.yml` |
 | `docs/` | Design notes and `future-work.md`. `docs/wiki/` is the source of the documentation site's Getting started and About pages (one file per page, under the old wiki page names; link between them by page name); the GitHub wiki is no longer updated |

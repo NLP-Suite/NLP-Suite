@@ -1,6 +1,6 @@
 # The documentation site (docs-site/, Docusaurus) on GitHub Pages: its pages are written by docs-site/sync.py from
 # the TIPS (TIPS md/) and the wiki (docs/wiki/), so it is published again whenever either changes on roberto.
-# The app's TIPS menus open its pages (TIPS_site_util), and the pdfs when it cannot be reached.
+# The app's TIPS menus open its pages (TIPS_site_util), and the offline copy in the zip when it cannot be reached.
 # Needs Settings > Pages > Source: GitHub Actions, once per repository.
 name: Documentation site
 
