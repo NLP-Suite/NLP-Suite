@@ -33,7 +33,6 @@ It has two parts. **Open work** is the to-do pool: delete an item, or the fixed 
 
 From reading the code on 16 Dec. Delete each with its fix.
 
-- **Verb voice** (#1561): `CoNLL_verb_analysis_util.verb_voice_compute_frequencies` sets `rootPassive` at an `aux:pass` and clears it only at an auxiliary or a verb that is not VBN. Reproduced: "was eaten" / "born" / "gone", one per sentence, gives Passive 3, Active 0; only the first is passive. `rootAuxiliary` carries over the same way, and the stale helper is written into the Form ("was born"). It also ignores `auxpass`, the label in older tables. Attach each auxiliary to its verb by the table's head column, within its sentence.
 - **Offline:** `check_internet_availability_warning` runs before GLiNER, BERT NER and sentiment, topic modeling, Word2Vec, spaCy, Stanza and CoreNLP sentiment and shape of stories, whether or not the model is on disk; answering No ends the run. Ask only when something has to be downloaded. What really needs the network keeps the check (Nominatim, DBpedia, YAGO, websites).
 - **Download messages:** only Stanza's goes through `IO_internet_util.run_with_progress`. GLiNER shows a 6-second alert for 0.75 GB; the other `from_pretrained` and `SentenceTransformer` calls vary.
 - **Statistics:** `compute_csv_column_statistics_NoGroupBy` reads the whole csv again for each column.
@@ -240,7 +239,6 @@ Built from Markdown since 1.6.56 (`TIPS md/`, `build_tips.py`). **Edits from stu
 | 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
-| 1561 | CoNLL analyzer passive verbs: wrong DEPRELs in output | Bug | Retest: the DEPREL filter fix (re-applied from #1679 in `cad59788`) may have fixed it |
 
 ### Roberto's notes (2021–2024)
 

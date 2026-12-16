@@ -24,7 +24,9 @@ Active voice example:  John ate the apple.
 
 Passive voice example:  The apple was eaten by John.
 
-In the CoNLL table verb voice is found in a combination of DEPREL  (Dependency Relation) and POSTAG (Part of Speech Tags) values. A verb with POSTAG value “VBN” (past participle) is counted as passive when it follows a word with DEPREL value “aux:pass” (passive auxiliary, e.g., “was” in “was eaten”). All other verbs (POSTAG values starting with VB) are counted as active.
+In the CoNLL table verb voice is found in the DEPREL (Dependency Relation) and HEAD columns. A verb is counted as passive when one of its own auxiliaries, the words whose HEAD is that verb, has the DEPREL “aux:pass” (passive auxiliary, e.g., “was” in “was eaten” and “been” in “has been eaten”; spaCy writes “auxpass”). A past participle (POSTAG “VBN”) with no auxiliary of its own that is joined by “and” or “or” to a passive one is passive too: in “was caught and eaten” both verbs are. All other verbs (POSTAG values starting with VB) are counted as active, including a past participle with no auxiliary (“the man called Ishmael”): nothing in the table marks it as passive. The auxiliaries themselves are not counted.
+
+Until version 1.6.60 a single passive auxiliary made every later past participle passive, into the following sentences, and spaCy's tables counted no passive verbs at all.
 
 ## Passive voice and agency
 

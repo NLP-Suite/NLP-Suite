@@ -63,14 +63,16 @@ def test_modals_get_no_tense_row():
 
 
 def test_voice_leaves_the_table_rows_alone():
-    rows = table(
-        ("It", "PRP"),
-        ("was", "VBD", "aux:pass"),
-        ("eaten", "VBN"),
-        ("and", "CC"),
-        ("they", "PRP"),
-        ("have", "VBP", "aux"),
-        ("gone", "VBN"),
+    rows = parsed(
+        [
+            ("It", "PRP", 3, "nsubj:pass"),
+            ("was", "VBD", 3, "aux:pass"),
+            ("eaten", "VBN", 0, "root"),
+            ("and", "CC", 7, "cc"),
+            ("they", "PRP", 7, "nsubj"),
+            ("have", "VBP", 7, "aux"),
+            ("gone", "VBN", 3, "conj"),
+        ]
     )
     passive, active_aux, _, voice_stats = verb_util.verb_voice_compute_frequencies(rows)
     assert [r[1] for r in passive] == ["was eaten"]
@@ -125,3 +127,114 @@ def test_have_to_needs_a_verb_after_to():
 def test_form_is_not_a_modal():
     types, _ = modality(table(("form", "MD")))
     assert types["Obligation"] == 0
+
+
+# Verb voice by the head column (#1561) ------------------------------------------------------------------------
+
+
+def parsed(*sentences):
+    """Rows from (form, pos, head, deprel) tuples, one tuple list per sentence, IDs and Record IDs counted."""
+    rows, record = [], 0
+    for sentence_id, tokens in enumerate(sentences, start=1):
+        for token_id, (form, pos, head, deprel) in enumerate(tokens, start=1):
+            record += 1
+            r = row(record, form, pos, deprel)
+            r[0], r[5], r[10] = str(token_id), str(head), str(sentence_id)
+            rows.append(r)
+    return rows
+
+
+def voice(rows):
+    passive, active_aux, active, voice_stats = verb_util.verb_voice_compute_frequencies(
+        verb_util.verb_voice_data_preparation(rows)
+    )
+    labels = {r[1]: r[-1] for r in passive + active_aux + active}
+    return labels, dict(voice_stats[1:])
+
+
+def test_one_passive_does_not_make_later_participles_passive():
+    # "It was eaten." "He was born." -> one passive auxiliary per sentence; "They had gone." is active
+    rows = parsed(
+        [("It", "PRP", 3, "nsubj:pass"), ("was", "VBD", 3, "aux:pass"), ("eaten", "VBN", 0, "root")],
+        [("Born", "VBN", 0, "root"), ("in", "IN", 3, "case"), ("Paris", "NNP", 1, "obl")],
+        [("They", "PRP", 3, "nsubj"), ("had", "VBD", 3, "aux"), ("gone", "VBN", 0, "root")],
+    )
+    labels, counts = voice(rows)
+    assert counts == {"Passive": 1, "Active": 2}
+    assert labels == {"was eaten": "Passive", "Born": "Active", "had gone": "Active"}
+
+
+def test_has_been_eaten_is_passive_and_has_eaten_is_active():
+    rows = parsed(
+        [
+            ("It", "PRP", 4, "nsubj:pass"),
+            ("has", "VBZ", 4, "aux"),
+            ("been", "VBN", 4, "aux:pass"),
+            ("eaten", "VBN", 0, "root"),
+        ],
+        [("He", "PRP", 3, "nsubj"), ("has", "VBZ", 3, "aux"), ("eaten", "VBN", 0, "root")],
+    )
+    passive, active_aux, _, voice_stats = verb_util.verb_voice_compute_frequencies(
+        verb_util.verb_voice_data_preparation(rows)
+    )
+    assert [r[1] for r in passive] == ["been eaten"]
+    assert [r[1] for r in active_aux] == ["has eaten"]
+    assert dict(voice_stats[1:]) == {"Passive": 1, "Active": 1}
+
+
+def test_the_older_auxpass_label_is_read():
+    rows = parsed([("It", "PRP", 3, "nsubjpass"), ("was", "VBD", 3, "auxpass"), ("eaten", "VBN", 0, "root")])
+    assert voice(rows)[0] == {"was eaten": "Passive"}
+
+
+def test_the_auxiliary_of_another_verb_does_not_count():
+    # "Having been warned, he left town, angered." 'angered' has no auxiliary of its own
+    rows = parsed(
+        [
+            ("Having", "VBG", 3, "aux"),
+            ("been", "VBN", 3, "aux:pass"),
+            ("warned", "VBN", 5, "advcl"),
+            ("he", "PRP", 5, "nsubj"),
+            ("left", "VBD", 0, "root"),
+            ("town", "NN", 5, "obj"),
+            ("angered", "VBN", 5, "advcl"),
+        ]
+    )
+    labels, counts = voice(rows)
+    assert labels == {"been warned": "Passive", "left": "Active", "angered": "Active"}
+    assert counts == {"Passive": 1, "Active": 2}
+
+
+def test_a_participle_conjoined_to_a_passive_is_passive():
+    # "He was caught and eaten." 'eaten' shares the auxiliary of 'caught'
+    rows = parsed(
+        [
+            ("He", "PRP", 3, "nsubj:pass"),
+            ("was", "VBD", 3, "aux:pass"),
+            ("caught", "VBN", 0, "root"),
+            ("and", "CC", 5, "cc"),
+            ("eaten", "VBN", 3, "conj"),
+        ]
+    )
+    labels, counts = voice(rows)
+    assert labels == {"was caught": "Passive", "was eaten": "Passive"}
+    assert counts == {"Passive": 2, "Active": 0}
+
+
+def test_a_participle_with_no_auxiliary_is_active():
+    # "the man called Ishmael": a bare participle has no auxiliary to mark it passive
+    rows = parsed(
+        [("the", "DT", 2, "det"), ("man", "NN", 0, "root"), ("called", "VBN", 2, "acl"), ("Ishmael", "NNP", 3, "xcomp")]
+    )
+    assert voice(rows)[0] == {"called": "Active"}
+
+
+def test_same_ids_in_another_document_do_not_attach():
+    first = parsed([("It", "PRP", 3, "nsubj:pass"), ("was", "VBD", 3, "aux:pass"), ("eaten", "VBN", 0, "root")])
+    second = parsed([("It", "PRP", 3, "nsubj"), ("is", "VBZ", 3, "cop"), ("gone", "VBN", 0, "root")])
+    for r in second:
+        r[11] = "2"
+        r[9] = str(int(r[9]) + 3)
+    labels, counts = voice(first + second)
+    assert counts == {"Passive": 1, "Active": 2}
+    assert labels["gone"] == "Active"

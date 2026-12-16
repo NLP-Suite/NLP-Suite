@@ -90,45 +90,77 @@ def compute_stats(data):
 
 
 # for voice analysis
+# the labels of an auxiliary: aux:pass is the UD label the parsers write, auxpass the old Stanford one (#1823)
+ACTIVE_AUX_DEPRELS = ("aux",)
+PASSIVE_AUX_DEPRELS = ("aux:pass", "auxpass")
+
+
+def _token_key(value):
+    """A token's ID or Head as an int when it is one ('3', '3.0', 3), else as written (Stanza's '1-2' rows)."""
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return str(value)
+
+
 def verb_voice_compute_frequencies(list_all_tok):
-    # print ("\n------- VERB VOICE ANALYSIS -------")
-    # print ("\n############### VERB VOICE ANALYSIS ##############")
-    rootAuxiliary = False
-    rootPassive = False
-    InsertData = False
-    aux_helper = ""
+    """Active or passive, verb by verb (#1561).
+
+    An auxiliary belongs to the verb its Head column points to, in the same sentence of the same document.
+    A verb is passive when one of its own auxiliaries is a passive auxiliary (aux:pass, or auxpass as spaCy
+    and older tables write it): "was eaten", "has been eaten". The parser's label decides, not the verb's
+    POS tag: spaCy's tables have no feats column, so their participles are tagged VB, not VBN.
+    A past participle (VBN) with only active auxiliaries is active with its auxiliary ("has eaten"). A
+    participle with no auxiliary of its own, conjoined (conj) to a participle, takes that participle's voice:
+    in "was caught and eaten" both are passive. A participle with no auxiliary at all ("the man called
+    Ishmael", "Born in Paris") is active: no word in the table marks it passive.
+    Every other verb is active. The auxiliaries themselves are not counted. The Form of a participle with an
+    auxiliary is written with its nearest auxiliary before it ("was eaten", "been eaten", "has eaten").
+    Until 1.6.60 one passive auxiliary made every later participle passive, across sentences, until the next
+    verb that was not one.
+    """
+    voice_auxiliaries = ACTIVE_AUX_DEPRELS + PASSIVE_AUX_DEPRELS
+
+    def sentence_of(tok):
+        return (str(tok[documentID_position]), str(tok[sentenceID_position]))
+
+    # the auxiliaries of each verb, by (document, sentence, verb's ID), in the table's order
+    auxiliaries = {}
+    rows_by_id = {}
+    for tok in list_all_tok:
+        rows_by_id[sentence_of(tok) + (_token_key(tok[0]),)] = tok
+        if tok[6] in voice_auxiliaries:
+            auxiliaries.setdefault(sentence_of(tok) + (_token_key(tok[5]),), []).append(tok)
+
+    def voice_of(tok, seen=()):
+        """('Passive' | 'Active' | None, the auxiliary written before it): None when it has no auxiliary."""
+        key = sentence_of(tok) + (_token_key(tok[0]),)
+        own = [aux for aux in auxiliaries.get(key, []) if _token_key(aux[0]) != _token_key(tok[0])]
+        if own:
+            verb_id = _token_key(tok[0])
+            before = [aux for aux in own if isinstance(verb_id, int) and _token_key(aux[0]) in range(verb_id)]
+            nearest = (before or own)[-1]
+            if any(aux[6] in PASSIVE_AUX_DEPRELS for aux in own):
+                return "Passive", nearest
+            return "Active", nearest
+        if tok[6] == "conj" and key not in seen:
+            head = rows_by_id.get(sentence_of(tok) + (_token_key(tok[5]),))
+            if head is not None and tok[3] == "VBN" and head[3] == "VBN":
+                return voice_of(head, seen + (key,))
+        return None, None
+
     _aux_VBN = []
     _auxp_VBN = []
     _active_ = []
-    num_passive = 0
-    num_active = 0
-
-    for ind, tok in enumerate(list_all_tok):
-        if tok[6] == "aux":
-            rootAuxiliary = True
-            rootPassive = False
-            aux_helper = tok
-        elif tok[6] == "aux:pass":
-            rootAuxiliary = False
-            rootPassive = True
-            aux_helper = tok
-        elif tok[3] == "VBN":
-            if rootPassive:
-                num_passive += 1
-                _auxp_VBN.append([aux_helper, tok])
-                voiceType = "Passive"
-            elif rootAuxiliary:
-                voiceType = "Active"
-                num_active += 1
-                _aux_VBN.append([aux_helper, tok])
-            else:
-                num_active += 1
-                _active_.append(tok)
+    for tok in list_all_tok:
+        if tok[6] in voice_auxiliaries:
+            continue
+        voiceType, aux_helper = voice_of(tok)
+        if voiceType == "Passive":
+            _auxp_VBN.append([aux_helper, tok])
+        elif voiceType == "Active" and tok[3] == "VBN":
+            _aux_VBN.append([aux_helper, tok])
         else:
-            voiceType = "Active"
-            rootAuxiliary = False
-            rootPassive = False
-            num_active += 1
             _active_.append(tok)
 
     auxp_VBN_organize = []
@@ -161,7 +193,7 @@ def verb_voice_compute_frequencies(list_all_tok):
 def verb_voice_data_preparation(data):
     try:
         verb_postags = ["VB", "VBN", "VBD", "VBG", "VBP", "VBZ"]  # all verb types excluding modals
-        verb_deprel = ["aux:pass", "aux"]
+        verb_deprel = list(ACTIVE_AUX_DEPRELS + PASSIVE_AUX_DEPRELS)
         data_2 = [tok for tok in data if (tok[3] in verb_postags or tok[6] in verb_deprel)]
         return data_2
     except Exception:

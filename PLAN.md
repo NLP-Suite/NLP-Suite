@@ -18,7 +18,6 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Wrong results**
 
-1. **Verb voice** (#1561) [Found for 1.6.60]: one passive makes every later past participle passive, across sentences.
 2. **Statistics "Count" column** holds the sum [Tech debt]: the header becomes "Sum".
 
 **Works in a classroom**
