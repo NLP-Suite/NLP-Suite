@@ -208,6 +208,10 @@ Python stays on 3.13 (supported to October 2029).
 
 ## Outdated flows and copy
 
+### Dialog prose
+
+1.6.60 rewrote the dialogs that the course tools' windows show (NER, sentiment analysis, topic modeling, word embeddings, coreference, the text classifier, the corpus profiler, N-grams & co-occurrences, SVO, parsers & annotators, shape of stories) and the "not set up" message of the ten windows that have it, per `docs/copy-style.md`: titles that say what is wrong ("Nothing selected", not "Warning"), no "Please,", what each button of a question does. Left: the other windows, and the messages the `*_util.py` files and the messages built in variables (shape of stories' input checks) show.
+
 ### Google Earth Pro
 
 Keep until June 2027, then remove (Cora, 3 Dec), on its own branch, swept: the Google Earth GUI and the KML outputs go, and folium maps are used everywhere. The styling options it never applied (group icons, icon type, NAME, Color) go with it; RUN lists them since 1.6.56 (#1603).

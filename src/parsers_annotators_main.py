@@ -66,8 +66,8 @@ def run():
 
     if "--------------" in annotators_menu_var:
         mb.showwarning(
-            title="Only a label",
-            message="Your annotator selection is invalid. It is only a label to make readability of menu options easier.\n\nPlease, select a different option and try again.",
+            title="Only a heading",
+            message="This entry is only a heading that groups the options under it.\n\nSelect an option and try again.",
         )
         return
 
@@ -94,8 +94,8 @@ def run():
     language_list = [language]
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 
@@ -113,15 +113,15 @@ def run():
 
     if parser_var == 0 and CoNLL_table_analyzer_var == 1:
         mb.showinfo(
-            "Warning",
-            "You have selected to open the CoNLL table analyser GUI. This option expects to run the parser first.\n\nPlease, tick the parser checkbox and try again.",
+            "Parser needed",
+            "Opening the CoNLL table analyzer needs the parser to run first.\n\nTick the parser checkbox and try again.",
         )
         return
 
     if annotators_var and annotators_menu_var == "":
         mb.showinfo(
-            "Warning",
-            "You have selected to run a CoreNLP annotator but no annotator has been selected.\n\nPlease, select an annotator and try try again.",
+            "No annotator selected",
+            "A CoreNLP annotator is to run, but none is selected.\n\nSelect an annotator and try again.",
         )
         return
 
@@ -169,12 +169,10 @@ def run():
                 annotator = Stanford_CoreNLP_util.CoreNLP_parser_annotator(parser_menu_var)
                 if annotator == "":
                     mb.showwarning(
-                        "Warning",
-                        'The selected parser "'
+                        "Parser",
+                        'The parser "'
                         + parser_menu_var
-                        + '" is not available in Stanford CoreNLP, your default NLP package.\n\n'
-                        + "Please, select Probabilistic Context Free Grammar (PCFG) or Neural Network in the parser "
-                        + "dropdown menu and try again.",
+                        + '" is not available in Stanford CoreNLP, your NLP package.\n\nSelect Probabilistic Context Free Grammar (PCFG) or Neural Network in the parser menu and try again.',
                     )
                     return
             elif annotators_var and annotators_menu_var != "":
@@ -228,9 +226,8 @@ def run():
 
                     if error_indicator != 0:
                         mb.showinfo(
-                            "Coreference Resolution Error",
-                            "Since Stanford CoreNLP Co-Reference Resolution throws error, "
-                            + "and you either didn't choose manual Co-Reference Resolution or manual Co-Referenece Resolution fails as well, the process ends now.",
+                            "Coreference error",
+                            "Stanford CoreNLP coreference failed, and manual coreference was not chosen or failed too, so the run stops.",
                         )
                     if outputFiles:
                         if isinstance(outputFiles, str):
@@ -239,10 +236,10 @@ def run():
                             filesToOpen.extend(outputFiles)
                 else:
                     mb.showwarning(
-                        "Warning",
-                        'The selected annotator "'
+                        "Not available in CoreNLP",
+                        'The annotator "'
                         + annotators_menu_var
-                        + '" is not available in Stanford CoreNLP.\n\nPlease, select a different annotator and try again.',
+                        + '" is not available in Stanford CoreNLP.\n\nSelect another annotator and try again.',
                     )
                     return
 
@@ -300,8 +297,8 @@ def run():
         if annotators_var:
             if annotators_menu_var == "":
                 mb.showwarning(
-                    "Warning",
-                    "The option of running a spaCy annotator has been selected but no annotaor has been selected.\n\nPlease, select an annotator option and try again.",
+                    "No annotator selected",
+                    "A spaCy annotator is to run, but none is selected.\n\nSelect an annotator and try again.",
                 )
                 return
             if "Sentence splitter (with sentence length)" in annotators_menu_var:
@@ -318,10 +315,8 @@ def run():
                 annotator = "SVO"
             else:
                 mb.showwarning(
-                    "Warning",
-                    "The selected option "
-                    + annotators_menu_var
-                    + " is not available in spaCy (yet).\n\nPlease, select another annotator and try again.",
+                    "Not available in spaCy",
+                    annotators_menu_var + " is not available in spaCy yet.\n\nSelect another annotator and try again.",
                 )
                 return
 
@@ -373,8 +368,8 @@ def run():
         if annotators_var:
             if annotators_menu_var == "":
                 mb.showwarning(
-                    "Warning",
-                    "The option of running a Stanza annotator has been selected but no annotaor has been selected.\n\nPlease, select an annotator option and try again.",
+                    "No annotator selected",
+                    "A Stanza annotator is to run, but none is selected.\n\nSelect an annotator and try again.",
                 )
                 return
             if "Sentence splitter (with sentence length)" in annotators_menu_var:
@@ -391,10 +386,8 @@ def run():
                 annotator = "SVO"
             else:
                 mb.showwarning(
-                    "Warning",
-                    "The selected option "
-                    + annotators_menu_var
-                    + " is not available in Stanza (yet).\n\nPlease, select another annotator and try again.",
+                    "Not available in Stanza",
+                    annotators_menu_var + " is not available in Stanza yet.\n\nSelect another annotator and try again.",
                 )
                 return
 

@@ -80,14 +80,14 @@ def run():
     language_list = [language]
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 
     if SA_algorithm_var == "":
         mb.showwarning(
-            "Warning", "No option has been selected.\n\nPlease, select a Sentiment analysis option and try again."
+            "Nothing selected", "No option is selected.\n\nSelect a sentiment analysis option and try again."
         )
         return
 
@@ -112,8 +112,8 @@ def run():
     selected = sentiment_analysis_util.selected_algorithms(SA_algorithm_var)
     if not selected:
         mb.showwarning(
-            "Warning",
-            SA_algorithm_var.lstrip() + " is not available yet. Sorry!\n\nPlease, select another option and try again.",
+            "Sentiment analysis",
+            SA_algorithm_var.lstrip() + " is not available yet.\n\nSelect another option and try again.",
         )
         return
 

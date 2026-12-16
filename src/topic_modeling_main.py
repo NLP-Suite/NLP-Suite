@@ -94,8 +94,8 @@ def run():
 
     if not BERT_var and not MALLET_var and not Gensim_var:
         mb.showwarning(
-            title="Warning",
-            message="There are no options selected.\n\nPlease, select one of the available options (BERTopic, MALLET or Gensim) and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nSelect BERTopic, MALLET or Gensim and try again.",
         )
         return
 

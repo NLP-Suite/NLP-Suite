@@ -161,8 +161,8 @@ def run(package=None):
 
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 
@@ -195,8 +195,8 @@ def run(package=None):
 
     if coref_var == False and package_display_area_value == "":
         mb.showwarning(
-            title="No option selected",
-            message="No option has been selected.\n\nPlease, select an option and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nSelect an option and try again.",
         )
         return
 
@@ -204,13 +204,13 @@ def run(package=None):
         if "SVO_" not in inputFilename:
             mb.showerror(
                 title="Input file error",
-                message="The selected input is a csv file, but... not an _svo.csv file.\n\nPlease, select an _svo.csv file (or txt file(s)) and try again.",
+                message="The selected input is a csv file but not an _svo.csv file.\n\nSelect an _svo.csv file (or txt files) and try again.",
             )
             return
         if coref_var == True or manual_coref_var == True:
             mb.showerror(
-                title="Input file/option error",
-                message="The data analysis option(s) you have selected require in input a txt file, rather than a csv file.\n\nPlease, check your input file and/or algorithm selections and try again.",
+                title="Input file",
+                message="The analysis options selected need a txt file as input, not a csv file.\n\nCheck the input file and the options, and try again.",
             )
             return
 
@@ -316,9 +316,8 @@ def run(package=None):
         or (filter_objects and not lemmatize_objects)
     ):
         mb.showwarning(
-            title="Warning",
-            message="Filtering for either S or V or O requires lemmatizing the respective object, S or V or O. "
-            "\n\nFiltering is based on WordNet and all WWordNet entries are lemmatized.",
+            title="SVO filter",
+            message="Filtering by S, V or O needs that element lemmatized: the filter uses WordNet, and every WordNet entry is a lemma.",
         )
         return
 
@@ -339,7 +338,7 @@ def run(package=None):
         if language_var == "Arabic" or language_var == "Hungarian":
             mb.showwarning(
                 title="Language",
-                message="The Stanford CoreNLP dependency parsing is is not available for Arabic and Hungarian.",
+                message="Stanford CoreNLP dependency parsing is not available for Arabic and Hungarian.",
             )
             return
 
@@ -436,7 +435,7 @@ def run(package=None):
     if "OpenIE" in package_var and inputFilename[-4:] != ".csv":
         if language_var != "English":
             mb.showwarning(
-                title="Language", message="The Stanford CoreNLP OpenIE annotator is only available for English."
+                title="Language", message="The Stanford CoreNLP OpenIE annotator works on English texts only."
             )
             return
 
@@ -558,8 +557,8 @@ def run(package=None):
                 else:
                     # No files returned — SVO extraction failed
                     mb.showwarning(
-                        title="SVO Extraction Error",
-                        message="SVO extraction failed to produce output files.\n\nPlease check your input data and try again.",
+                        title="SVO extraction error",
+                        message="SVO extraction wrote no output files.\n\nCheck the input and try again.",
                     )
                     return
 
@@ -1034,7 +1033,7 @@ def run(package=None):
             if "SVO" not in os.path.basename(file_a):
                 mb.showwarning(
                     title="Wrong file",
-                    message='The selected file does not appear to be an SVO csv file. SVO output filenames contain "SVO" (e.g., SVO_spaCy, SVO_Stanza, SVO_CoreNLP).\n\nPlease, select an SVO csv file and try again.',
+                    message='The selected file does not look like an SVO csv file: their names contain "SVO" (e.g., SVO_spaCy, SVO_Stanza, SVO_CoreNLP).\n\nSelect an SVO csv file and try again.',
                 )
             else:
                 file_b = tk.filedialog.askopenfilename(
@@ -1046,7 +1045,7 @@ def run(package=None):
                     if "SVO" not in os.path.basename(file_b):
                         mb.showwarning(
                             title="Wrong file",
-                            message='The selected file does not appear to be an SVO csv file. SVO output filenames contain "SVO" (e.g., SVO_spaCy, SVO_Stanza, SVO_CoreNLP).\n\nPlease, select an SVO csv file and try again.',
+                            message='The selected file does not look like an SVO csv file: their names contain "SVO" (e.g., SVO_spaCy, SVO_Stanza, SVO_CoreNLP).\n\nSelect an SVO csv file and try again.',
                         )
                     else:
                         compareFiles = SVO_compare_util.compare(file_a, file_b, GUI_util.output_dir_path.get())

@@ -83,8 +83,8 @@ def run():
     language_list = [language]
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 

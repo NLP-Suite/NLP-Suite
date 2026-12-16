@@ -91,8 +91,8 @@ def run():
 
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 
@@ -101,8 +101,8 @@ def run():
 
     if (not Coref or Coref == "") and split_coreferenced_files_var == False and continue_manual_Coref_var == False:
         mb.showerror(
-            title="Missing required information",
-            message="No options have been selected.\n\nPlease, tick one of the available options and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nTick an option and try again.",
         )
         return False
 
@@ -112,9 +112,7 @@ def run():
         if "Stanza" in Coref:
             # ── Stanza coreference path ──
             if language_var != "English":
-                mb.showwarning(
-                    title="Language", message="Stanza coreference resolution is currently available only for English."
-                )
+                mb.showwarning(title="Language", message="Stanza coreference works on English texts only.")
                 return
 
             files_to_open, error_indicator = Stanza_util.Stanza_coref(
@@ -167,7 +165,7 @@ def run():
             if language_var != "English" and language_var != "Chinese":
                 mb.showwarning(
                     title="Language",
-                    message="The Stanford CoreNLP coreference resolution annotator is only available for English and Chinese.",
+                    message="Stanford CoreNLP coreference works on English and Chinese texts only.",
                 )
                 return
 
@@ -232,8 +230,8 @@ def run():
         nFiles = 0
         subDir, nFiles = file_splitter_merged_txt_util.run(corefed_txt_file_var.get(), "<@#", "#@>", outputDir)
         mb.showwarning(
-            title="Exported files",
-            message=str(nFiles) + " split files were created in the subdirectory of the output directory\n\n" + subDir,
+            title="Split files",
+            message=str(nFiles) + " split files were written to a subfolder of the output folder:\n\n" + subDir,
         )
         return
 
@@ -255,8 +253,7 @@ def run():
                 message=str(len(txt_files))
                 + " coreferenced txt files were saved to\n\n"
                 + str(outputCorefedDir)
-                + "\n\nTo avoid opening hundreds of files, they were not opened automatically.\n\n"
-                "Open the output folder to view them; the coref_table and any charts are opened below.",
+                + "\n\nThey were not opened, so as not to open hundreds of files: open the output folder to read them. The coref table and any charts open next.",
             )
             files_for_opening = other_files
         else:

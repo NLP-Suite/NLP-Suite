@@ -64,10 +64,10 @@ def run():
 
     if csv_file_var != "":
         result = mb.askokcancel(
-            "Warning",
-            "This is a reminder that you are now running the N-grams searches with the csv input file\n\n"
+            "N-grams input",
+            "The N-grams will be computed from the csv file\n\n"
             + csv_file_var
-            + "\n\nPress Cancel then Esc to clear the csv file widget if you want to run the N-grams functions using the input file(s) displayed in the I/O configuration and try again.",
+            + "\n\nOK goes on. To use the INPUT of the I/O configuration instead, press Cancel, then Esc to clear the csv file, and Run again.",
             default="ok",
         )  # silent/unattended mode proceeds
         if result == False:
@@ -111,14 +111,14 @@ def run():
         and CoOcc_Viewer_var == False
     ):
         mb.showwarning(
-            title="Warning",
-            message="There are no options selected.\n\nPlease, select one of the available options and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nSelect an option and try again.",
         )
         return
     if inputDir == "" and (ngrams_viewer_var == True or CoOcc_Viewer_var == True):
         mb.showwarning(
-            title="Warning",
-            message="You have selected to run the Viewer option but... this option requires a directory of txt files in input. Your configuration specifies a single txt file in input.\n\nPlease, select a directory in input or deselect the Viewer option and try again.",
+            title="Viewer input",
+            message="The viewers need a folder of txt files as INPUT, and your INPUT is a single txt file.\n\nSelect a folder as INPUT, or untick the viewer, and try again.",
         )
         return
 
@@ -129,7 +129,7 @@ def run():
         # statistics_txt_util.compute_character_word_ngrams computes word N-grams only (its wordgram flag is unused)
         if ngrams_menu_var != "Word":
             mb.showwarning(
-                title="Warning",
+                title="N-grams type",
                 message="Only word N-grams are available; "
                 + ngrams_menu_var.lower()
                 + ' N-grams ("'
@@ -196,7 +196,7 @@ def run():
             or "DEPREL" in str(ngrams_options_list)
             or "NER" in str(ngrams_options_list)
         ):
-            mb.showwarning("Warning", "The selected option is not available yet.\n\nSorry!")
+            mb.showwarning("Not available", "This option is not available yet.")
             return
 
         if ngrams_word_var or bySentenceIndex_word_var:
@@ -338,16 +338,15 @@ def run():
             )
             df.to_csv(error_output, encoding="utf-8", index=False)
             mb.showwarning(
-                title="Warning",
-                message="There are "
-                + str(error_file_number)
-                + " files out of "
+                title="Dates in file names",
+                message=str(error_file_number)
+                + " of the "
                 + str(total_file_number)
-                + " processed in the selected input directory with errors in either the date format or the date position. \n\nThe selected date format is "
+                + " files in the INPUT folder have a date that does not match the date format ("
                 + str(date_format_var)
-                + " and the selected date position is "
+                + ") or the date position ("
                 + str(date_position_var)
-                + ".\n\nClick OK to open a csv file with a list of files with erroneous dates. Check carefully, both date format and date position. Any erroneous file will need to be fixed or removed from the input directory before processing. You may also simply need to select a different date format and/or date position.",
+                + ").\n\nClick OK to open a csv file that lists them. Fix or remove those files, or choose another date format or position, and try again.",
             )
             filesToOpen.append(error_output)
             if openOutputFiles == True:
@@ -356,47 +355,47 @@ def run():
 
         if (ngrams_viewer_var == True or CoOcc_Viewer_var == True) and (chartPackage == "No charts"):
             mb.showwarning(
-                title="Warning",
-                message="The checkbox to compute Excel charts is unticked. Since the viewer produces Excel charts as output, the script will abort.\n\nPlease, tick the checkbox to produce Excel charts and try again.",
+                title="Viewer charts",
+                message="The viewers make Excel charts, and the chart package is set to 'No charts', so the run stops.\n\nChoose Excel in the chart menu at the bottom of the window and try again.",
             )
             return
 
         txtCounter = len(glob.glob1(inputDir, "*.txt"))
         if txtCounter == 0:
             mb.showwarning(
-                title="Warning",
-                message="There are no files with txt extension in the selected directory.\n\nPlease, select a different directory and try again.",
+                title="No txt files",
+                message="The selected folder has no txt files.\n\nSelect another folder and try again.",
             )
             return
 
         if txtCounter == 1:
             mb.showwarning(
-                title="Warning",
-                message="There is only one file with txt extension in the selected directory. The script requires at least two files.\n\nPlease, select a different directory and try again.",
+                title="Only one txt file",
+                message="The selected folder has only one txt file, and this needs at least two.\n\nSelect another folder and try again.",
             )
             return
 
         if search_words != "" and ngrams_viewer_var == False and CoOcc_Viewer_var == False:
             mb.showwarning(
-                title="Warning",
-                message="You have entered the string '"
+                title="No viewer selected",
+                message="You typed '"
                 + search_words
-                + "' in the Search widget but you have not selected which Viewer you wish to use, N-gram or Co-Occurrence.\n\nPlease, select an option and try again.",
+                + "' in 'Search word(s)' but selected no viewer.\n\nTick 'N-grams viewer' or 'Co-occurrences viewer' and try again.",
             )
             return
 
         if search_words == "" and (ngrams_viewer_var == True or CoOcc_Viewer_var == True):
             mb.showwarning(
-                title="Warning",
-                message="You have selected to run a viewer but you have not entered any search strings in the Search widget.\n\nPlease, enter search values and try again.",
+                title="Nothing to search",
+                message="A viewer is selected, but 'Search word(s)' is empty.\n\nType the words to search for and try again.",
             )
             return
 
         if ngrams_viewer_var == 1 and len(search_words) > 0:
             if date_options == 0:
                 mb.showwarning(
-                    title="Warning",
-                    message="No Date options selected. The N-Grams routine requires date metadata (i.e., date information embedded in the document filenames, e.g., The New York Times_12-18-1899).\n\nPlease, tick the Date options checkbox, enter the appropariate date options and try again.",
+                    title="No date options",
+                    message="No date option is set. N-grams by date need a date in each file name (e.g., The New York Times_12-18-1899).\n\nTick 'Date options', fill them in and try again.",
                 )
                 return
 
@@ -851,8 +850,8 @@ def get_csv_file(window, title, fileType, annotate):
         nRecords, nColumns = IO_csv_util.GetNumberOf_Records_Columns_inCSVFile(filePath, "utf-8")
         if nRecords == 0:
             mb.showwarning(
-                title="Warning",
-                message="The selected input csv file is empty.\n\nPlease, select a different file and try again.",
+                title="Empty csv file",
+                message="The selected csv file is empty.\n\nSelect another file and try again.",
             )
             filePath = ""
         else:
@@ -996,8 +995,8 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
 def date_processing():
     if CoOcc_Viewer_var.get() and date_options.get():
         mb.showwarning(
-            title="Warning",
-            message="The current implementation of the Co-Occurrences Viewer does not process date information",
+            title="Co-occurrences viewer",
+            message="The co-occurrences viewer does not use dates yet.",
         )
         date_options.set(0)
 
@@ -1059,8 +1058,8 @@ def get_year_group(*args):
             # if not isinstance(result[0], int):
         except Exception:
             mb.showwarning(
-                title="Warning",
-                message="You must enter an integer value. The value " + str(result[0]) + " is not an integer.",
+                title="Not a whole number",
+                message="Enter a whole number: " + str(result[0]) + " is not one.",
             )
             get_year_group()
         return number_of_years
@@ -1130,10 +1129,10 @@ def activate_all_options():
         input_label = "INPUT DIR"
     if ngrams_viewer_var.get() and ("(Date: " not in GUI_util.IO_setup_var.get()):
         mb.showwarning(
-            title="Warning",
-            message="The N-grams viewer option requires file(s) with a date embedded in the filename.\n\nYour current "
+            title="N-grams viewer",
+            message="The N-grams viewer needs files with a date in their names.\n\nYour "
             + input_label
-            + ' selection does not show the Date option (the date option is set in the I/O setup GUI; click the "Setup INPUT/OUTPUT configuration" button to open the GUI).\n\nPlease, select a different Input configuration or run the Co-Occurrences viewer option instead that does not require a date embedded in filenames.',
+            + ' configuration has no date option (set it in the I/O setup: click "Setup INPUT/OUTPUT configuration").\n\nSelect another INPUT configuration, or use the co-occurrences viewer, which needs no dates.',
         )
         ngrams_viewer_var.set(0)
 

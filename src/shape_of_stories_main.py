@@ -73,8 +73,8 @@ def run():
         and best_topic_estimation == False
     ):
         mb.showwarning(
-            title="Option selection error",
-            message="No options have been selected.\n\nPlease, select an option and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nSelect an option and try again.",
         )
         return
 

@@ -65,7 +65,7 @@ def run():
 
     message = word2vec_distances_util.run_requirements_message(BERT_var, Gensim_var, WSI_var, compute_distances_var)
     if message:
-        mb.showwarning(title="Warning", message=message)
+        mb.showwarning(title="Word embeddings", message=message)
         return
 
     filesToOpen = []
@@ -548,7 +548,7 @@ reminders_util.checkReminder(
 
 if error:
     mb.showwarning(
-        title="Warning",
-        message="The Word2Vec algorithms expect in input either a txt file/directory of txt files or a csv file of previosuly computed Euclidean distances.",
+        title="Word embeddings",
+        message="Word embeddings take as input a txt file, a folder of txt files, or a csv file of Euclidean distances computed before.",
     )
 GUI_util.window.mainloop()

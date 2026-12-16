@@ -119,15 +119,15 @@ def run():
 
     if package_display_area_value == "":
         mb.showwarning(
-            title="No setup for NLP package and language",
-            message="The default NLP package and language has not been setup.\n\nPlease, use the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' and try again.",
+            title="Parser and language not set up",
+            message="The NLP package and the corpus language are not set up.\n\nIn the Setup menu at the bottom of this window, choose 'Setup NLP package (parsers & annotators) and corpus language', then try again.",
         )
         return
 
     if tags.strip() == "" and not NER_entity_timeline and not own_types:
         mb.showwarning(
-            title="No options selected",
-            message="No options have been selected.\n\nPlease, select an option and try again.",
+            title="Nothing selected",
+            message="No option is selected.\n\nSelect an option and try again.",
         )
         return
 
@@ -141,9 +141,9 @@ def run():
             message=" and ".join(skipped_packages)
             + " work on English texts only, and your corpus language is "
             + language
-            + ": running all packages, the NLP Suite runs the others ("
+            + ". Only "
             + ", ".join(run_packages)
-            + ").",
+            + " will run.",
         )
 
     # BERT -------------------------------------------------------------------------
@@ -151,11 +151,10 @@ def run():
     if not skip_NER_extraction and "BERT" in run_packages:
         if language != "English":
             mb.showwarning(
-                title="Warning",
-                message="NER in BERT is only available for the English language. Your currently selected language is "
+                title="NER with BERT",
+                message="NER with BERT works on English texts only, and your corpus language is "
                 + language
-                + "."
-                "\n\nYou can change the selected language using the Setup dropdown menu at the bottom of this GUI, select 'Setup NLP package (parsers & annotators) and corpus language' to open the GUI where you can change the language option.",
+                + ".\n\nTo change the language, choose 'Setup NLP package (parsers & annotators) and corpus language' in the Setup menu at the bottom of this window.",
             )
             return
         import BERT_util
@@ -187,10 +186,10 @@ def run():
     if not skip_NER_extraction and "GLiNER" in run_packages:
         if language != "English":
             mb.showwarning(
-                title="Warning",
-                message="NER with GLiNER is only available for the English language. Your currently selected language is "
+                title="NER with GLiNER",
+                message="NER with GLiNER works on English texts only, and your corpus language is "
                 + language
-                + ".\n\nYou can change the language with the Setup dropdown menu at the bottom of this GUI.",
+                + ".\n\nTo change the language, use the Setup menu at the bottom of this window.",
             )
             return
         import GLiNER_util
@@ -325,10 +324,10 @@ def run():
     if NER_entity_timeline:
         if not timeline_only and "Stanza" not in NER_package and NER_package != "*":
             mb.showwarning(
-                title="NER Entity Timeline",
-                message="The NER Entity Timeline always uses Stanza as its NER engine, regardless of the NER package selected above ("
+                title="NER entity timeline",
+                message="The NER entity timeline always uses Stanza, whatever the NER package selected above ("
                 + NER_package
-                + ").\n\nThe NER extraction selected above will still run with "
+                + ").\n\nThe NER selected above still runs with "
                 + NER_package
                 + ".",
             )
@@ -352,13 +351,8 @@ def run():
         if nLocations > 0:
             if mb.askyesno(
                 "Map extracted locations?",
-                str(nLocations) + " location entities were extracted.\n\n"
-                "Would you like to geocode and map them now (Google Earth Pro + folium pin/heat maps)?\n\n"
-                "Note: geocoding contacts an online service for each location, so this can take some time "
-                "(especially with Nominatim, which is rate-limited to about 1 request per second).\n\n"
-                "For many more mapping options - choice of geocoder (Nominatim/Google), folium pin & heat maps, "
-                "proportional-circle maps, QGIS, Tableau, TimeMapper, date-based animation, custom icons and "
-                "labels - use the dedicated GIS GUI (GIS_main), which can take this NER output as its input.",
+                str(nLocations)
+                + " locations were found.\n\nGeocode them and map them now (Google Earth Pro, and folium pin and heat maps)? Yes maps them; No skips the map.\n\nGeocoding asks an online service about each location, so it can take a while (Nominatim answers about one a second).\n\nThe GIS tool (GIS_main) has more ways to map, and takes this NER output as its input: Nominatim or Google, pin and heat maps, proportional circles, QGIS, Tableau, TimeMapper, animation by date, your own icons and labels.",
             ):
                 import GIS_pipeline_util
 
@@ -384,7 +378,7 @@ def run():
                 if prepared_csv == "":
                     mb.showinfo(
                         "No mappable locations",
-                        "No mappable location entities were found in the NER output, so no map was produced.",
+                        "No location in the NER output could be mapped, so no map was made.",
                     )
                     gis_out = None
                 else:

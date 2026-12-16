@@ -45,8 +45,8 @@ def run():
 
     if not (inputDir or inputFilename):
         mb.showwarning(
-            "Input missing",
-            "Please select an input corpus: a directory of txt files (recommended) or a single txt file.",
+            "No input",
+            "Select an input corpus: a folder of txt files (better) or one txt file.",
         )
         return
 
@@ -97,10 +97,10 @@ def run():
         selected += expand(cat, menu_var.get() if menu_var is not None else "*")
 
     if not any_on:
-        mb.showwarning("Nothing selected", "Please tick at least one analysis group.")
+        mb.showwarning("Nothing selected", "Tick at least one analysis group.")
         return
     if not selected:
-        mb.showwarning("Nothing to run", "The selected dropdown option matched no analysis.")
+        mb.showwarning("Nothing to run", "The option selected in the menu matches no analysis.")
         return
 
     # NOTE: CoreNLP availability is handled inside the runners (corpus_profiler_util), NOT here. The
@@ -128,10 +128,7 @@ def run():
     if heavy:
         if not mb.askyesno(
             "This may take a while",
-            "The Gender / Dialogue / Dates analysis runs Stanford CoreNLP (Java) over your entire "
-            "corpus and can take a long time, potentially hours on a large corpus.\n\n"
-            "Counts (including entities/NER), Vocabulary, Syntax and Semantics are fast by "
-            "comparison.\n\nContinue with the full run?",
+            "The Gender / Dialogue / Dates analysis runs Stanford CoreNLP (Java) over your entire corpus: on a large corpus that can take hours.\n\nCounts (with entities/NER), Vocabulary, Syntax and Semantics are fast by comparison.\n\nRun it all? Yes runs everything; No stops the run.",
             default="yes",
         ):  # silent/unattended mode proceeds
             return
@@ -224,10 +221,9 @@ def run():
                     title="Nothing to rebuild from",
                     message="No profile manifest was found in\n\n"
                     + str(outputDir)
-                    + "\n\nThe rebuild uses the record a previous run leaves behind "
-                    "(" + corpus_profiler_util.MANIFEST_NAME + "). Run the Profiler "
-                    "normally once, and every run after that can be rebuilt from "
-                    "its outputs without re-running a single analysis.",
+                    + "\n\nA rebuild reads the record a previous run leaves behind ("
+                    + corpus_profiler_util.MANIFEST_NAME
+                    + "). Run the profiler once as usual; every later run can then be rebuilt from its outputs without running any analysis again.",
                 )
                 return
             print(
