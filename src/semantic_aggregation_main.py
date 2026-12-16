@@ -715,8 +715,9 @@ GUI_util.GUI_bottom(
 )
 
 # GUI_bottom's activateRunButton would disable RUN until an I/O file is selected, but this hub
-# validates the per-option input at RUN time (Zoom IN/DOWN needs none), so keep RUN enabled.
-GUI_util.run_button.configure(state="normal")
+# validates the per-option input at RUN time (Zoom IN/DOWN needs none), so keep RUN enabled (grey at once while
+# run_reason holds it: configured directly, it showed red for half a second at opening)
+GUI_util.enable_run()
 
 reminders_util.checkReminder(
     config_filename,

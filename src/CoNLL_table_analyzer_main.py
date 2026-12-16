@@ -1233,7 +1233,7 @@ if len(sys.argv) > 1 and os.path.isfile(sys.argv[1]) and sys.argv[1].endswith(".
     conll_from_argv = True
 
 if conll_from_argv:
-    GUI_util.run_button.configure(state="normal")
+    GUI_util.enable_run()  # grey at once while run_reason holds it (nothing ticked)
 elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inputFilename.get())[-4:] != ".csv"):
     GUI_util.run_button.configure(state="disabled")
     # said in the red line beside RUN (GUI_util.show_run_status), not in a popup when the window opens (UI overhaul #9)
@@ -1243,7 +1243,7 @@ elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inpu
     error = True
     activate_all_options()
 else:
-    GUI_util.run_button.configure(state="normal")
+    GUI_util.enable_run()
     if inputFilename.get() != "":
         if CoNLL_util.check_CoNLL(inputFilename.get()):
             csv_file_var.set(inputFilename.get())

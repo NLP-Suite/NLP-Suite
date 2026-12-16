@@ -426,6 +426,13 @@ def _set_run_state(state):
     run_button.configure(state=state)
 
 
+def enable_run():
+    """Turn Run on from a window's own code, as the I/O checks do: grey at once while run_requirement holds it. Set
+    with run_button.configure, Run showed red for half a second at opening beside "Tick an option" (semantic
+    aggregation, 16 Dec)."""
+    _set_run_state("normal")
+
+
 def _explain_disabled_run_message():
     mb.showinfo(
         title="Why Run is disabled",
