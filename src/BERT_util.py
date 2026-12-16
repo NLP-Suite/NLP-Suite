@@ -53,6 +53,7 @@ import IO_csv_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
+import running_time_util
 import statistics_txt_util
 import word2vec_distances_util
 import word2vec_tsne_plot_util
@@ -138,7 +139,13 @@ def NER_tags_BERT(
     filesToOpen = []
 
     startTime = IO_user_interface_util.timed_alert(
-        window, 2000, "Analysis start", "Started running BERT for NER annotators at", True, "", True
+        window,
+        2000,
+        "Analysis start",
+        "Started running BERT for NER annotators at",
+        True,
+        running_time_util.start_line("BERT NER", inputFilename, inputDir),
+        True,
     )
 
     # create output subdirectory
@@ -298,7 +305,12 @@ def word_embeddings_BERT(
 
     bad_chars = [";", ":", "", "*", '"', "'", "“", "”", "—", "’s", "n’t"]
     startTime = IO_user_interface_util.timed_alert(
-        GUI_util.window, 2000, "Analysis start", "Started running BERT word embeddings at", True
+        GUI_util.window,
+        2000,
+        "Analysis start",
+        "Started running BERT word embeddings at",
+        True,
+        running_time_util.start_line("BERT word embeddings", inputFilename, inputDir),
     )
 
     if inputFilename.endswith("csv"):

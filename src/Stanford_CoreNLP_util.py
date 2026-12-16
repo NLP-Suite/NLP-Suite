@@ -60,6 +60,7 @@ import IO_user_interface_util
 import ner_spans_util
 import parsers_annotators_visualization_util
 import reminders_util
+import running_time_util
 import Stanford_CoreNLP_clause_util
 import Stanford_CoreNLP_SVO_enhanced_dependencies_util  # Enhanced++ dependencies
 
@@ -595,6 +596,7 @@ def CoreNLP_annotate(
         + (" extraction" if "SVO" in str(annotator_params).upper() else " annotator")
         + " at",
         True,
+        running_time_util.start_line(running_time_util.CoreNLP_tool(annotator_params), inputFilename, inputDir),
     )
 
     head, scriptName = os.path.split(os.path.basename(__file__))

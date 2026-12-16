@@ -14,6 +14,7 @@ import IO_csv_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
+import running_time_util
 import text_batches_util
 
 MODEL_ID = "urchade/gliner_medium-v2.1"  # English, Apache-2.0
@@ -166,7 +167,13 @@ def NER_tags_GLiNER(  # noqa: PLR0917 (the signature of BERT_util.NER_tags_BERT,
     prompts = list(labels)
 
     startTime = IO_user_interface_util.timed_alert(
-        window, 2000, "Analysis start", "Started running GLiNER for NER annotators at", True, "", True
+        window,
+        2000,
+        "Analysis start",
+        "Started running GLiNER for NER annotators at",
+        True,
+        running_time_util.start_line("GLiNER", inputFilename, inputDir),
+        True,
     )
     outputDir = IO_files_util.make_output_subdirectory(
         inputFilename, inputDir, outputDir, label="NER_GLiNER", silent=True

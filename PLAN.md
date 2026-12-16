@@ -21,7 +21,6 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Works in a classroom**
 
-5. **How long it will take** (#883, #547) [Performance]: an estimate from the corpus's word count when a long analysis starts, in the start message, not a new popup.
 
 **Speed**
 

@@ -23,6 +23,7 @@ import GUI_util
 import IO_files_util
 import IO_internet_util
 import IO_user_interface_util
+import running_time_util
 
 # same pronoun inventory used by the Stanza coref path (Stanza_util._PRONOUNS)
 _PRONOUNS = {
@@ -195,7 +196,7 @@ def _resolve(  # noqa: PLR0917 (the GUI's run() arguments, as fastcoref_coref)
         "Analysis start",
         "Started running " + display_name + " coreference resolution at",
         True,
-        "",
+        running_time_util.start_line(display_name + " coreference", inputFilename, inputDir),
         True,
         "",
         False,

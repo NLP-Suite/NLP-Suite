@@ -192,7 +192,7 @@ Not profiled. Read from the code: 96 `iterrows()` / row-append patterns in 29 fi
 - **Excel charts**: about half of an N-grams run (20 of 40 s), in openpyxl and pandas writing every row of the table into the chart's workbook.
 - VADER's 78 and 98 s are mostly Stanza's sentence splitting.
 
-**Every class tool on the 300 articles** (Mac, 12 Dec, after the batches; minutes): under 1.5: spaCy parse and NER, SVO with spaCy (0.8), fastcoref (0.8), Gensim, BERTopic (0.5 to 0.8), MALLET (0.3), Gensim Word2Vec, ANEW, hedonometer, SentiWordNet, WSI, shape of stories (spaCy); 2.5 to 6: BERT and Stanza sentiment, BERT and Stanza NER, BERT Word2Vec, shape of stories (BERT), Maverick (5.4), the profiler's counts, syntax and semantics; 6 to 10: GLiNER (6.3), Stanza parse (7.5), SVO with Stanza (7.8), SVO with CoreNLP (9.7); 15: Stanza coreference, CoreNLP parse. Not timed: GIS (Nominatim), semantic similarity, the text classifier. Tried and left: Stanza's sentiment in batches changes some labels; Stanza coreference on the Mac's GPU (MPS) was slower (stopped unfinished, past the CPU's time).
+**Every class tool on the 300 articles** (Mac, 12 Dec, after the batches; minutes): under 1.5: spaCy parse and NER, SVO with spaCy (0.8), fastcoref (0.8), Gensim, BERTopic (0.5 to 0.8), MALLET (0.3), Gensim Word2Vec, ANEW, hedonometer, SentiWordNet, WSI, shape of stories (spaCy); 2.5 to 6: BERT and Stanza sentiment, BERT and Stanza NER, BERT Word2Vec, shape of stories (BERT), Maverick (5.4), the profiler's counts, syntax and semantics; 6 to 10: GLiNER (6.3), Stanza parse (7.5), SVO with Stanza (7.8), SVO with CoreNLP (9.7); 15: Stanza coreference, CoreNLP parse. Not timed: GIS (Nominatim), semantic similarity, the text classifier. These minutes are the start message's estimates since 1.6.60 (`running_time_util.MINUTES`); the tools timed together at "2.5 to 6" get that range, those under 1.5 none. Timing them one by one, and on Windows, would narrow the ranges. Tried and left: Stanza's sentiment in batches changes some labels; Stanza coreference on the Mac's GPU (MPS) was slower (stopped unfinished, past the CPU's time).
 
 ## Python 3.14 and gensim
 
@@ -247,7 +247,6 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 - SRL (#129, already planned).
 - Imperatives (#1494); nominalization (#288, #312).
 - A documentation site in place of the wiki (see Documentation site).
-- Expected running time in reminders (#883, #547).
 
 **Roberto's call: wishlist or close.**
 - Charts: #44, #302, #445, #695, #734, #735, #1203, #1308, #1331, #1339.

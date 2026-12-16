@@ -47,6 +47,7 @@ import IO_user_interface_util
 import ner_spans_util
 import NLP_package_languages_util
 import parsers_annotators_visualization_util
+import running_time_util
 import Stanford_CoreNLP_clause_util
 import text_batches_util
 
@@ -329,7 +330,7 @@ def Stanza_annotate(
             + (" extraction" if "SVO" in str(annotator_params).upper() else " annotator")
             + " at",
             True,
-            "",
+            running_time_util.start_line(running_time_util.stanza_tool(annotator_params), inputFilename, inputDir),
             True,
             "",
             False,
@@ -1700,7 +1701,7 @@ def Stanza_coref(
         "Analysis start",
         "Started running Stanza coreference resolution at",
         True,
-        "",
+        running_time_util.start_line("Stanza coreference", inputFilename, inputDir),
         True,
         "",
         False,
