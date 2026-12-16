@@ -152,6 +152,17 @@ def compare(base, cand):
         if name not in base_missing:
             notes.append(f"REVIEW frozen menu: can reach {name} but it is not in the archive: {' -> '.join(chain)}")
 
+    bt, ct = base.get("tips", {}), cand.get("tips", {})
+    if bt and ct:
+        # a TIPS the candidate no longer names (merged, renamed) is not lost
+        lost = sorted(set(bt.get("offline", [])) & set(ct.get("names", [])) - set(ct.get("offline", [])))
+        for name in lost:
+            fails.append(f"TIPS {name}: opened offline in the base, not in the candidate")
+        notes.append(
+            f"TIPS opened offline: {len(bt.get('offline', []))} -> {len(ct.get('offline', []))}"
+            f" (candidate: {ct.get('pages', 0)} as pages of the offline site, {ct.get('pdfs', 0)} as pdfs)"
+        )
+
     for part in ("total_mb", "python_env_mb", "internal_mb"):
         if part in base.get("sizes", {}) and part in cand.get("sizes", {}):
             notes.append(f"size {part}: {base['sizes'][part]} -> {cand['sizes'][part]}")
@@ -392,6 +403,22 @@ def frozen_archive_modules(bundle, pyinstaller_python):
     return names
 
 
+def offline_tips(bundle):
+    """What the TIPS menus can open with no network (TIPS_site_util.offline_file): for each TIPS the bundle's own
+    lib/tips_pages.json names, its page in the offline copy of the site (TIPS/TIPS_NLP_X.html, from 1.6.61) or its
+    pdf (TIPS/TIPS_NLP_X.pdf, before)."""
+    tips = os.path.join(bundle, "TIPS")
+    try:
+        with open(os.path.join(bundle, "lib", "tips_pages.json"), encoding="utf-8") as f:
+            names = sorted(json.load(f))
+    except (OSError, ValueError):
+        names = sorted(f for f in os.listdir(tips) if f.endswith(".pdf")) if os.path.isdir(tips) else []
+    pages = [n for n in names if os.path.isfile(os.path.join(tips, n[: -len(".pdf")] + ".html"))]
+    pdfs = [n for n in names if n not in pages and os.path.isfile(os.path.join(tips, n))]
+    return {"names": names, "offline": sorted(pages + pdfs), "pages": len(pages), "pdfs": len(pdfs),
+            "index": os.path.isfile(os.path.join(tips, "index.html"))}  # fmt: skip
+
+
 def folder_mb(path):
     total = 0
     for root, _dirs, files in os.walk(path):
@@ -449,6 +476,9 @@ def snapshot(bundle, pyinstaller_python=None, jobs=4, log=out):
         reach = reachable_third_party(graph, "NLP_menu_main", stdlib)
         menu["missing_from_archive"] = {n: c for n, c in sorted(reach.items()) if n not in present}
     result["menu"] = menu
+
+    result["tips"] = offline_tips(bundle)
+    log(f"tips: {len(result['tips']['offline'])} of {len(result['tips']['names'])} open offline")
 
     result["sizes"] = {
         "total_mb": folder_mb(bundle),

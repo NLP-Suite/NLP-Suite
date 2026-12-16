@@ -85,3 +85,27 @@ def test_the_page_map_is_current_and_names_every_pdf():
     assert kept == sync.page_map(sync.place_tips()), "run python docs-site/sync.py and commit lib/tips_pages.json"
     pdfs = {f for f in os.listdir(os.path.join(ROOT, "TIPS")) if f.endswith(".pdf")}
     assert set(kept) <= pdfs
+
+
+def test_the_offline_copy_has_a_file_per_tips_beside_its_index(tmp_path):
+    """The TIPS menus open TIPS/TIPS_NLP_X.html offline; it sends the browser to index.html#/<page>, in the same
+    folder (Safari refuses a page opened from disk that goes up to a parent folder)."""
+    sync = _sync()
+    n = sync.write_open_pages(str(tmp_path), {"TIPS_NLP_Stop words é.pdf": "tools/words-and-style/stopwords"})
+    assert n == 1
+    text = (tmp_path / "TIPS_NLP_Stop words é.html").read_text(encoding="utf-8")
+    assert 'location.replace("index.html#/tools/words-and-style/stopwords")' in text
+    assert "../" not in text
+
+
+def test_the_offline_build_has_no_search_and_uses_the_hash_router():
+    """docusaurus.config.js with DOCS_SITE_OFFLINE=1: the settings the offline copy was tested with (1.6.61, file://
+    in Chrome, Safari and Edge): hash router, base '/', no local search (its plugin fails this build), and the
+    module that scrolls to a section."""
+    with open(os.path.join(ROOT, "docs-site", "docusaurus.config.js"), encoding="utf-8") as f:
+        config = f.read()
+    assert "process.env.DOCS_SITE_OFFLINE === '1'" in config
+    assert "offline ? {future: {experimental_router: 'hash'}}" in config
+    assert "baseUrl: offline ? '/'" in config
+    assert "themes: offline\n    ? []" in config
+    assert "clientModules: offline ? ['./src/offline/scroll-to-section.js']" in config

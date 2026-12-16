@@ -78,3 +78,7 @@ test_data/
 
 # Each user's reminder choices (the texts are in lib/reminders.csv since 1.6.58)
 /reminders/
+
+# the offline TIPS (python docs-site/sync.py --offline-build TIPS): built, not kept; the zip builds its own
+/TIPS/*
+!/TIPS/*.pdf

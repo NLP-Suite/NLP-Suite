@@ -13,6 +13,7 @@ Run this AFTER: python -m PyInstaller NLP_Suite.spec --noconfirm
 import glob
 import os
 import shutil
+import subprocess
 import sys
 
 DIST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist", "NLP_Suite")
@@ -62,6 +63,14 @@ def main():
             print(f"  Copied {len(py_files)} .py files to {dst}")
         else:
             copy_tree(src, dst)
+
+    # the offline TIPS, as build-installers.yml builds them: the documentation site, opened from disk
+    sys.stdout.write("=== Building the offline TIPS ===\n")
+    if os.path.isdir(os.path.join(PROJECT_ROOT, "docs-site", "node_modules")):
+        sync = os.path.join(PROJECT_ROOT, "docs-site", "sync.py")
+        subprocess.run([sys.executable, sync, "--offline-build", os.path.join(DIST_DIR, "TIPS")], check=True)
+    else:
+        sys.stdout.write("  skipped: run npm ci in docs-site/ first; without it the TIPS menus open only the site\n")
 
     # 2. Copy DLLs that PyInstaller misses (Windows only)
     if sys.platform == "win32":

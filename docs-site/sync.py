@@ -3,16 +3,20 @@
 (`TIPS md/*.md`, also built into the pdfs each GUI's TIPS menu opens) and the wiki (`docs/wiki/*.md`).
 
     python docs-site/sync.py          # then, in docs-site: npm install, npm run build
+    python docs-site/sync.py --offline-build TIPS   # the offline copy the TIPS menus open (after npm ci in docs-site)
 
 Each TIPS file goes in one section, picked by the first rule in SECTIONS its title matches; a title no rule matches
 fails the run, so a new TIPS file gets a section on purpose. The wiki's pages go in Getting started and About.
 """
 
+import argparse
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "TIPS md"))
@@ -274,7 +278,44 @@ def write_page_map(placed):
         f.write("\n")
 
 
-def main():
+def open_page(page):
+    """The file the TIPS menus open offline for a page (tools/narrative/svo): it sends the browser to the page in the
+    offline copy, index.html#/tools/narrative/svo. A file, not a URL with a '#', since the systems' "open this file"
+    drop what follows a '#'. It sits beside index.html: Safari lets a page opened from disk load only files in its
+    own folder and below, so a redirect from a subfolder up to ../index.html is refused."""
+    return (
+        '<!doctype html><meta charset="utf-8"><title>NLP Suite TIPS</title>'
+        f'<script>location.replace("index.html#/{page}")</script>'
+        f'<a href="index.html#/{page}">Open the TIPS</a>\n'
+    )
+
+
+def write_open_pages(build_dir, pages):
+    """One file per TIPS pdf name (TIPS_NLP_Stopwords.html) in the offline copy; returns how many."""
+    for pdf, page in pages.items():
+        with open(os.path.join(build_dir, pdf[: -len(".pdf")] + ".html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(open_page(page))
+    return len(pages)
+
+
+def offline_build(dest):
+    """Build the offline copy of the site (DOCS_SITE_OFFLINE=1: hash router, no search, no edit links) and copy it
+    into dest with the files the TIPS menus open. Needs node_modules (npm ci in docs-site/). Built in a temporary
+    folder and copied over, so files already in dest stay."""
+    if not os.path.isdir(os.path.join(HERE, "node_modules")):
+        sys.exit("docs-site/node_modules is missing: run npm ci in docs-site/ first")
+    main(offline=True)
+    npm = shutil.which("npm") or sys.exit("npm not found: install Node.js (see .github/workflows/build-installers.yml)")
+    with tempfile.TemporaryDirectory() as tmp:
+        built = os.path.join(tmp, "site")
+        env = dict(os.environ, DOCS_SITE_OFFLINE="1")
+        subprocess.run([npm, "run", "build", "--", "--out-dir", built], cwd=HERE, env=env, check=True)
+        n = write_open_pages(built, page_map(place_tips()))
+        shutil.copytree(built, dest, dirs_exist_ok=True)
+    sys.stdout.write(f"offline copy in {dest}: {n} TIPS\n")
+
+
+def main(offline=False):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     order = [f for f, _, _ in CATEGORIES]
@@ -373,4 +414,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    args = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    args.add_argument("--offline-build", metavar="DEST", help="build the offline copy into DEST (the zip's TIPS/)")
+    a = args.parse_args()
+    if a.offline_build:
+        offline_build(os.path.abspath(a.offline_build))
+    else:
+        main()

@@ -1,6 +1,8 @@
-"""Where a TIPS menu entry opens: its page on the documentation site when the site answers, else the pdf in TIPS/
-(offline, a blocked network, or a page not published yet). The pdf -> page map is lib/tips_pages.json, written by
-docs-site/sync.py from the same TIPS md/ sources the pdfs are built from, so the two say the same."""
+"""Where a TIPS menu entry opens: its page on the documentation site when the site answers, else the same page in the
+offline copy of the site in TIPS/ (offline, a blocked network, or a page not published yet), else a pdf there. The
+TIPS are named after their old pdf files (TIPS_NLP_Stopwords.pdf); lib/tips_pages.json maps each to its page, and the
+offline copy has a file per name (TIPS_NLP_Stopwords.html) that opens its page. Both are written by docs-site/sync.py
+from the TIPS md/ sources."""
 
 import json
 import os
@@ -43,3 +45,15 @@ def where_to_open(pdf_name, lib_path, site_url=SITE_URL, answers=page_answers):
     """The page's URL when the site has it and answers, else None (open the pdf)."""
     url = page_url(pdf_name, lib_path, site_url)
     return url if url and answers(url) else None
+
+
+def offline_file(pdf_name, tips_path):
+    """The file to open when the site cannot be reached: the TIPS's page in the offline copy (TIPS/TIPS_NLP_X.html,
+    built into the zip by docs-site/sync.py --offline-build), else a pdf of that name in TIPS/ (a release before
+    1.6.61, or one the user put there), else None (running from source with no offline copy built)."""
+    name = os.path.basename(pdf_name)
+    for candidate in (os.path.splitext(name)[0] + ".html", name):
+        path = os.path.join(tips_path, candidate)
+        if os.path.isfile(path):
+            return path
+    return None

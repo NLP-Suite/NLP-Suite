@@ -140,6 +140,8 @@ jobs:
       # The release job below already checks out the tag, so the two now agree.
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # each offline TIPS page shows the date its source last changed (build_tips.last_changed reads git)
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
@@ -439,6 +441,26 @@ jobs:
               shutil.copy2(f, src_dst)
               count += 1
           print(f'Copied {count} .py files to {src_dst}')
+
+      # The TIPS menus open the documentation site's page when the site answers, and this offline copy of the site
+      # when not (TIPS_site_util): built from TIPS md/ and docs/wiki/ like the site, with the hash router so that it
+      # opens from disk (file://), and one TIPS_NLP_<name>.html per TIPS beside its index.html. Node and the packages
+      # are pinned (this version, docs-site/package-lock.json), so the zips do not change with a new release of either.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.12.0'
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Build the offline TIPS (the documentation site, opened from disk)
+        shell: bash
+        run: |
+          (cd docs-site && npm ci)
+          python docs-site/sync.py --offline-build dist/NLP_Suite/TIPS
+          test -f dist/NLP_Suite/TIPS/index.html
+          n=$(ls dist/NLP_Suite/TIPS/TIPS_NLP_*.html | wc -l)
+          echo "$n offline TIPS pages"
+          [ "$n" -gt 100 ]
 
       - name: Copy getting-started guide
         shell: python

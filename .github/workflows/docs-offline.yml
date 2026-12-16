@@ -1,0 +1,64 @@
+# The offline TIPS: the copy of the documentation site the zip carries (python docs-site/sync.py --offline-build),
+# opened from disk as the TIPS menus open it, in the browsers users have: Edge and Chrome on Windows, Chrome on the
+# Mac (Safari and Firefox were checked by hand; GitHub's Mac runners have Safari but it cannot be driven headless).
+# Built into a folder whose name has a space and non-ASCII letters, as a user's may. docs-site/offline_check.js says
+# what it checks. Runs on a push that changes what the copy is built from, on any branch (a fork's too).
+name: Offline TIPS
+
+on:
+  push:
+    paths:
+      - "docs-site/**"
+      - "TIPS md/**"
+      - "docs/wiki/**"
+      - "lib/tips_pages.json"
+      - "src/TIPS_util.py"
+      - "src/TIPS_site_util.py"
+      - ".github/workflows/docs-offline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  open-from-disk:
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            browser: Edge
+            exe: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+          - os: windows-latest
+            browser: Chrome
+            exe: C:\Program Files\Google\Chrome\Application\chrome.exe
+          - os: macos-15
+            browser: Chrome
+            exe: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.browser }} on ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.12.0'
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - name: Build the offline copy into a folder named as a user's may be
+        shell: bash
+        run: |
+          (cd docs-site && npm ci)
+          python docs-site/sync.py --offline-build "$RUNNER_TEMP/NLP Suité 文/TIPS"
+      - name: Open every TIPS from disk in ${{ matrix.browser }}
+        shell: bash
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pp" puppeteer-core@23
+          NODE_PATH="$RUNNER_TEMP/pp/node_modules" node docs-site/offline_check.js "${{ matrix.exe }}" \
+            "$RUNNER_TEMP/NLP Suité 文/TIPS" lib/tips_pages.json | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}

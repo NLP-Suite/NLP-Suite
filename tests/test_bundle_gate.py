@@ -121,3 +121,31 @@ class TestMenuTracebacks:
 
 def test_the_gui_env_answers_the_first_run_usage_question(tmp_path):
     assert gate._env(str(tmp_path))["DO_NOT_TRACK"] == "1"
+
+
+class TestOfflineTips:
+    """What the TIPS menus open with no network: 1.6.60's zip has pdfs, 1.6.61's the offline copy of the site."""
+
+    def _bundle(self, root, names, html=(), pdf=()):
+        import json
+
+        (root / "lib").mkdir(parents=True)
+        (root / "TIPS").mkdir()
+        (root / "lib" / "tips_pages.json").write_text(json.dumps({n: "p/" + n for n in names}), encoding="utf-8")
+        for n in html:
+            (root / "TIPS" / (n[:-4] + ".html")).write_text("x", encoding="utf-8")
+        for n in pdf:
+            (root / "TIPS" / n).write_bytes(b"%PDF")
+        return str(root)
+
+    def test_pages_and_pdfs_both_count(self, tmp_path):
+        snap = gate.offline_tips(self._bundle(tmp_path, ["TIPS_NLP_A.pdf", "TIPS_NLP_B.pdf", "TIPS_NLP_C.pdf"],
+                                              html=["TIPS_NLP_A.pdf"], pdf=["TIPS_NLP_B.pdf"]))  # fmt: skip
+        assert snap["offline"] == ["TIPS_NLP_A.pdf", "TIPS_NLP_B.pdf"] and snap["pages"] == 1 and snap["pdfs"] == 1
+
+    def test_a_tips_lost_offline_fails_and_one_no_longer_named_does_not(self, tmp_path):
+        base = {"names": ["A", "B", "C"], "offline": ["A", "B", "C"]}
+        cand = {"names": ["A", "B"], "offline": ["A"], "pages": 1, "pdfs": 0}
+        fails, notes = gate.compare(dict(_snap(), tips=base), dict(_snap(), tips=cand))
+        assert fails == ["TIPS B: opened offline in the base, not in the candidate"]
+        assert any(n.startswith("TIPS opened offline: 3 -> 1") for n in notes)

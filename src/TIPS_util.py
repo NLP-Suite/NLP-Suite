@@ -34,20 +34,6 @@ def get_TIPS(selected_TIPS, lookup, menu_lb, dropdown_field):
         return open_TIPS(lookup[selected_TIPS])
 
 
-def checkTIPSDir(menu_lb):
-    TIPS_dir_exists = True
-    # win_tipsSubdir = os.path.join(NLPPath,'TIPS') #TIPSPath+os.sep+'TIPS'+os.sep
-    # unix_tipsSubdir = os.path.join(NLPPath,'Tips') #'Tips'+os.sep
-    if not os.path.isdir(GUI_IO_util.TIPSPath):
-        mb.showinfo(
-            title="TIPS Warning",
-            message="The script could not find a TIPS subdirectory. TIPS should be stored in a subdirectory called TIPS where your python script is stored.",
-        )
-        menu_lb.configure(state="disabled")
-        TIPS_dir_exists = False
-    return TIPS_dir_exists
-
-
 # Trace and open TIPS files based on user selection
 field = None
 lookup = None
@@ -60,8 +46,9 @@ def TIPS_Tracer(*args):
     if len(field.get()) == "No TIPS available":
         mb.showinfo(title="TIPS Warning", message="There are no TIPS available for this script.")
         return
-    foundTips = checkTIPSDir(menu)
-    if foundTips and field.get() != "Open TIPS files":
+    # no check that TIPS/ is there: the pages open from the documentation site, and open_TIPS says what to do when
+    # neither the site nor an offline copy can be reached
+    if field.get() != "Open TIPS files":
         get_TIPS(field.get(), lookup, menu, field)
 
 
@@ -85,21 +72,35 @@ def trace_open_tips(field_local, menu_local, lookup_local):
 
 
 def open_TIPS(selected_TIPS):
-    """Open a TIPS file (TIPS_NLP_Stopwords.pdf): its page on the documentation site when the site answers, else
-    the pdf in TIPS/ (offline, or a page not published yet)."""
+    """Open a TIPS (TIPS_NLP_Stopwords.pdf names it): its page on the documentation site when the site answers, else
+    its page in the offline copy in TIPS/, else a pdf of that name there. With neither (running from source with no
+    offline copy built), say so and offer the page's address."""
     url = TIPS_site_util.where_to_open(selected_TIPS, GUI_IO_util.libPath)
     if url:
         webbrowser.open(url)
         return True
-    pdf = os.path.join(GUI_IO_util.TIPSPath, selected_TIPS)
-    if not os.path.isfile(pdf):
-        mb.showinfo(
-            title="TIPS Warning",
-            message="The TIPS file\n\n" + selected_TIPS + "\n\ncould not be found in your TIPS directory.",
-        )
-        return False
-    if sys.platform in ["win32", "cygwin", "win64"]:
-        os.startfile(pdf)  # type: ignore[attr-defined]  # Windows only
-    else:
-        call(["open", pdf])
-    return True
+    local = TIPS_site_util.offline_file(selected_TIPS, GUI_IO_util.TIPSPath)
+    if local:
+        if sys.platform in ["win32", "cygwin", "win64"]:
+            os.startfile(local)  # type: ignore[attr-defined]  # Windows only
+        else:
+            call(["open", local])
+        return True
+    title = os.path.splitext(os.path.basename(selected_TIPS))[0].replace("TIPS_NLP_", "")
+    page = TIPS_site_util.page_url(selected_TIPS, GUI_IO_util.libPath)
+    message = (
+        "The TIPS '"
+        + title
+        + "' could not be opened: the documentation site did not answer (are you online?), and this NLP Suite folder"
+        " has no offline copy of the TIPS (the TIPS folder). Running from source, build it with"
+        " python docs-site/sync.py --offline-build TIPS (after npm ci in docs-site)."
+    )
+    if page and mb.askyesno(
+        title="TIPS not available offline",
+        message=message + "\n\nYes opens the page in your browser anyway: " + page + "\nNo does nothing.",
+    ):
+        webbrowser.open(page)
+        return True
+    if not page:
+        mb.showwarning(title="TIPS not available offline", message=message)
+    return False
