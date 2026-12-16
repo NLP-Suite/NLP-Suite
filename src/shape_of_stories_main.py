@@ -338,7 +338,7 @@ def run():
             + (
                 "the sentiment analysis (step 1) produced none: check the command line/terminal for the reason."
                 if sentimentAnalysis
-                else "the input is not a csv file.\n\nPlease, tick 'Sentiment Analysis' to compute the scores "
+                else "the input is not a csv file.\n\nTick 'Sentiment Analysis' to compute the scores "
                 "from your txt files, or select a csv file of sentiment scores as input."
             ),
         )

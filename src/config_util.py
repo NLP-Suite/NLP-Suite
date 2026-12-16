@@ -131,8 +131,8 @@ def read_NLP_package_language_config():
     if not os.path.exists(config_filename):
         if _should_warn_missing_package_config():
             mb.showwarning(
-                title="Warning",
-                message="The config file 'NLP_default_package_language_config.csv' could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options: click on 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup dropdown menu at the bottom of any GUI.",
+                title="Config file not found",
+                message="The config file 'NLP_default_package_language_config.csv' could not be found in the 'config' folder of the NLP Suite folder.\n\nSet up the default NLP package and language: click 'Set up' next to 'Parser & language' in the NLP Suite menu, or use the Setup menu at the bottom of any window.",
             )
         error = True
     else:

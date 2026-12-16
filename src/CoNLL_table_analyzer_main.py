@@ -106,7 +106,7 @@ def run():
     ):
         mb.showwarning(
             title="No option selected",
-            message="No option has been selected.\n\nPlease, select an option by ticking a checkbox and try again.",
+            message="No option is selected.\n\nTick an option and try again.",
         )
         return
 
@@ -127,7 +127,7 @@ def run():
     if search_token_var.get() and "e.g.: father" in searchField_kw:
         mb.showwarning(
             title="Search error",
-            message="The 'Searched token' field must be different from 'e.g.: father'. Please, enter a CoNLL table token/word and try again.",
+            message="Type a token (a word) of the CoNLL table in the search field in place of 'e.g.: father', and try again.",
         )
         return
 
@@ -566,7 +566,7 @@ def run():
         if " " in searchField_kw:
             mb.showwarning(
                 title="Search error",
-                message="The CoNLL table search can only contain one token/word since the table has one record for each token/word.\n\nPlease, enter a different word and try again.\n\nIf you need to search your corpus for collocations, i.e., multi-word expressions, you need to use the 'N-grams/Co-occurrence searches' or the 'Words/collocations searches' in the all searches GUI.",
+                message="The CoNLL table search takes one token (one word), since the table has one row for each token.\n\nType one word and try again.\n\nTo search your corpus for collocations (expressions of several words), use N-grams & co-occurrences, or the word and collocation searches of the search tools.",
             )
             return
         if searchedCoNLLField.lower() not in ["lemma", "form"]:
@@ -597,16 +597,16 @@ def run():
                 and (not inputFilename.strip()[-4:] == ".csv")
             ):
                 mb.showwarning(
-                    title="Input File Path Error",
-                    message="Please, check input file path and try again. The file must be a CoNLL table (extension .conll or .csv).",
+                    title="Not a CoNLL table",
+                    message="The input file must be a CoNLL table (extension .conll or .csv). Check the input file and try again.",
                 )
                 return
-            msg = "Please, check the 'Searched token' field and try again.\n\nThe value entered must be different from the default value (e.g.: father)."
-            mb.showwarning(title="Searched Token Input Error", message=msg)
+            msg = "Type the token (a word) to search in the search field, in place of 'e.g.: father', and try again."
+            mb.showwarning(title="No token to search", message=msg)
             return  # breaks loop
         if len(searchField_kw) == 0:
-            msg = "Please, check the 'Searched token' field and try again.\n\nThe value entered must be different from blank."
-            mb.showwarning(title="Searched Token Input Error", message=msg)
+            msg = "The search field is empty. Type the token (a word) to search, and try again."
+            mb.showwarning(title="No token to search", message=msg)
             return  # breaks loop
 
         startTime = IO_user_interface_util.timed_alert(
@@ -620,8 +620,8 @@ def run():
                 data = sorted(data, key=lambda x: int(x[recordID_position]))
             except Exception:
                 mb.showwarning(
-                    title="CoNLLL table ill formed",
-                    message="The CoNLL table is ill formed. You may have tinkered with it. Please, rerun the parser (Stanford CoreNLP, Stanza, or spaCy) since many scripts rely on the CoNLL table.",
+                    title="CoNLL table ill formed",
+                    message="The CoNLL table is ill formed: it may have been edited. Run the parser again (Stanza, spaCy or Stanford CoreNLP) to make a new one; many tools read the CoNLL table.",
                 )
                 return
 
@@ -719,8 +719,8 @@ def run():
     if k_sentences_var.get():
         if Begin_K_sent_var == 0 or End_K_sent_var == 0:
             mb.showwarning(
-                title="Warning",
-                message="The Repetion finder algorithm needs beginning and end K sentences.\n\nPlease, enter valid K number(s) of sentences and try again.",
+                title="Begin K and End K needed",
+                message="The repetition finder needs the number of sentences at the beginning and at the end of each document to compare.\n\nEnter them in 'Begin K' and 'End K' and try again.",
             )
             return
         startTime = IO_user_interface_util.timed_alert(

@@ -73,11 +73,11 @@ class Vectorizer:
                 df = csv_words_util.read_csv(narrativeFile, encoding="utf-8", on_bad_lines="skip")  # ANGEL
                 if len(readerList) == 0 or "Sentiment score" not in df.columns:
                     messagebox.showwarning(
-                        title="Sentiment Analysis Score Error",
+                        title="No sentiment score",
                         message="The file "
                         + narrativeFile
-                        + " doesn't have any sentiment score.\n\n"
-                        + "The file will be dropped from the analyses.",
+                        + " has no sentiment score.\n\n"
+                        + "It is left out of the analyses.",
                     )
                     filesToDelete.append(narrativeFile)
                     continue
@@ -92,14 +92,15 @@ class Vectorizer:
                         if len(sub_df) == 1:
                             if self.doNotRepeat1 == False:
                                 messagebox.showwarning(
-                                    title="Sentiment Analysis Score Error",
-                                    message="Document:"
+                                    title="Too few sentiment scores",
+                                    message="The document "
                                     + doc_ls[index]
                                     + " only contains one sentiment score.\n\n"
-                                    + "This document will be dropped from the analyses.",
+                                    + "It is left out of the analyses.",
                                 )
                                 doNotRepeat1 = messagebox.askyesno(
-                                    "Python", "Please, show this message again for any similar subsequent warning"
+                                    "Show again?",
+                                    "Show this message for the other documents with one score? No leaves them out without asking.",
                                 )
                                 self.doNotRepeat1 = not (doNotRepeat1)
                             splitted.pop(index)
@@ -108,15 +109,16 @@ class Vectorizer:
                             if self.doNotRepeat2 == False:
                                 # TODO should export csv file with culprit files
                                 self.result = messagebox.askyesno(
-                                    "Sentiment Analysis Score Error",
+                                    "Too few sentiment scores",
                                     "Document "
                                     + doc_ls[index]
-                                    + " contains less than 10 sentiment scores.\n\n"
-                                    + "The document is too short compared to others in the corpus. It might influence the analysis of shape of stories.\n\n"
-                                    + "Would you like to drop this document from the analyses?",
+                                    + " has fewer than 10 sentiment scores.\n\n"
+                                    + "It is short next to the others in the corpus and may skew the shapes of stories.\n\n"
+                                    + "Leave it out of the analyses? Yes leaves it out; No keeps it.",
                                 )
                                 doNotRepeat2 = messagebox.askyesno(
-                                    "Python", "Please, show this message again for any similar subsequent warning"
+                                    "Ask again?",
+                                    "Ask again for the other short documents? No gives them the answer you just gave.",
                                 )
                                 self.doNotRepeat2 = not (doNotRepeat2)
                             if self.result:
@@ -137,14 +139,15 @@ class Vectorizer:
                         if not self.doNotRepeat:
                             # TODO should export csv file with culprit files
                             messagebox.showwarning(
-                                title="Sentiment Analysis Score Error",
+                                title="Too few sentiment scores",
                                 message="The file "
                                 + narrativeFile
                                 + " only contains one sentiment score.\n\n"
-                                + "The file will be dropped from the analyses.",
+                                + "It is left out of the analyses.",
                             )
                             self.doNotRepeat = messagebox.askyesno(
-                                "Python", "Please, do not show this message again for any similar subsequent warning?"
+                                "Stop asking?",
+                                "Stop showing this for the other files with one score? Yes leaves them out without asking.",
                             )
                         filesToDelete.append(narrativeFile)
                         continue
@@ -152,15 +155,16 @@ class Vectorizer:
                         if not self.doNotRepeat:
                             # TODO should export csv file with culprit files
                             self.result = messagebox.askyesno(
-                                "Sentiment Analysis Score Error",
+                                "Too few sentiment scores",
                                 "The file "
                                 + narrativeFile
-                                + " contains less than 10 sentiment scores.\n\n"
-                                + "The file is too short compared to others in the corpus. It might influence the analysis of shape of stories.\n\n"
-                                + "Would you like to drop this file from the analyses?",
+                                + " has fewer than 10 sentiment scores.\n\n"
+                                + "It is short next to the others in the corpus and may skew the shapes of stories.\n\n"
+                                + "Leave it out of the analyses? Yes leaves it out; No keeps it.",
                             )
                             self.doNotRepeat = messagebox.askyesno(
-                                "Python", "Please, do not show this message again for any similar subsequent warning?"
+                                "Stop asking?",
+                                "Stop asking about the other short files? Yes gives them the answer you just gave.",
                             )
                         if self.result:
                             filesToDelete.append(narrativeFile)
@@ -251,8 +255,8 @@ class Vectorizer:
         pca = PCA(n_components=n_features)
         if len(sentiment_vectors) < n_features:
             messagebox.showwarning(
-                title="Corpus size error",
-                message="The corpus you have selected is too small for data reduction algorithms. These algorithms require a large number of files.\n\nPlease, select a different corpus directory and try again.",
+                title="Corpus too small",
+                message="The selected corpus is too small for the data reduction algorithms, which need many files.\n\nSelect another corpus directory and try again.",
             )
             return None
         pca.fit(sentiment_vectors)

@@ -62,8 +62,8 @@ def run():
 
     if script_to_run == "":
         mb.showwarning(
-            "No option selection",
-            "No option has been selected.\n\nPlease, select one of the tools in the list (browse a category or type in the search box), then click on Run again.",
+            "Nothing selected",
+            "No tool is selected.\n\nSelect one of the tools in the list (browse a category or type in the search box), then click Run again.",
         )
         return
     IO_files_util.runScript_fromMenu_option(
@@ -160,18 +160,18 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a filename; check filename
         if IO_values_local == 1 and inputFilename == "":
             mb.showwarning(
-                title="Warning",
+                title="No valid input",
                 message="The script "
                 + script
-                + " requires a valid input filename. The filename is currently blank.\n\nPlease, select a valid input filename and try again.",
+                + " requires a valid input filename. The filename is currently blank.\n\nSelect a valid input filename and try again.",
             )
             return False
         if IO_values_local == 3 and inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Warning",
+                title="No valid input",
                 message="The script "
                 + script
-                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid input filename or directory and try again.",
+                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nSelect a valid input filename or directory and try again.",
             )
         # RF return False
         # check file extension
@@ -179,13 +179,13 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
             fExtension = inputFilename.split(".")[-1]
             if fExtension not in fileExtension:
                 mb.showwarning(
-                    title="Warning",
+                    title="No valid input",
                     message="The script "
                     + script
                     + " requires a valid input file with extension "
                     + str(fileExtension)
                     + "."
-                    + "\n\nPlease, select a valid input file and try again.",
+                    + "\n\nSelect a valid input file and try again.",
                 )
                 return False
 
@@ -193,10 +193,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # there MUST be a directory; check directory
         if input_dir_path == "":
             mb.showwarning(
-                title="Warning",
+                title="No valid input",
                 message="The script "
                 + script
-                + " requires a valid input directory. The directory is currently blank.\n\nPlease, select a valid input directory and try again.",
+                + " requires a valid input directory. The directory is currently blank.\n\nSelect a valid input directory and try again.",
             )
             return False
 
@@ -204,10 +204,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
         # already checked above
         if inputFilename == "" and input_dir_path == "":
             mb.showwarning(
-                title="Warning",
+                title="No valid input",
                 message="The script "
                 + script
-                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid input filename or directory and try again.",
+                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nSelect a valid input filename or directory and try again.",
             )
             return False
 
@@ -1273,9 +1273,9 @@ setup_external_programs_checkbox()
 
 if not setup_IO_OK_checkbox_var.get() or not setup_parsers_annotators_OK_checkbox_var.get():
     mb.showwarning(
-        "Warning",
+        "Setup needed",
         "'Input & output' or 'Parser & language' in the Setup panel says 'Needs setup'."
-        "\n\nPlease, click on its 'Set up' button and complete the setup, or the tools will not run."
+        "\n\nClick its 'Set up' button and complete the setup, or the tools will not run."
         "\n\n'External software' is optional: set it up only for the tools that need it.",
     )
 

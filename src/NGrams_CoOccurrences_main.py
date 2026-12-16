@@ -134,7 +134,7 @@ def run():
                 + ngrams_menu_var.lower()
                 + ' N-grams ("'
                 + ngrams_menu_var
-                + '") are not.\n\nPlease, select "Word" as the N-grams type and try again.',
+                + '") are not.\n\nSelect "Word" as the N-grams type and try again.',
             )
             return
         ngrams_word_var = False

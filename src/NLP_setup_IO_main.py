@@ -52,8 +52,8 @@ if __name__ == "__main__":
     # print('in setup config_filename',config_filename)
     if len(config_input_output_numeric_options) == 0:
         mb.showwarning(
-            title="Warning",
-            message="You are running the IO_setup_main as a standalone. Although all _main scripts can be run independently as standalone GUIs, this particularly script cannot. It can only be opened via another GUI script. Sorry!\n\nThe GUI will close after clicking OK.",
+            title="Open it from another tool",
+            message="The input/output setup cannot run on its own: open it from another tool's window.\n\nThis window will close when you click OK.",
         )
         sys.exit(0)
     # convert config_option string to list
@@ -347,8 +347,8 @@ def activate_fields(*args):
     if filename_embeds_date_var.get():
         if not filename_embeds_multiple_items_var.get():
             mb.showwarning(
-                title="Warning",
-                message='You have selected the option of a date embedded in filename(s) but you have not ticked the checkbox "Filename embeds multiple itmes" and the "Separator" character(s).\n\nUnless your filenames are in the format 1981.txt, 1982.txt,... or 12-21-1995.txt, 12-22-1995.txt, ... with the date field as the only item in the filenames, you should tick the checkbox "Filename embeds multiple itmes" and the select the "Separator" character(s), otherwse the default "_" character separator will be used.',
+                title="Separator not set",
+                message='You chose a date embedded in filenames but did not tick "Filename embeds multiple items" and choose the "Separator" character(s).\n\nUnless the date is the only item in your filenames (1981.txt, 1982.txt, ... or 12-21-1995.txt, 12-22-1995.txt, ...), tick "Filename embeds multiple items" and choose the "Separator" character(s); otherwise the default separator "_" is used.',
             )
         date_format_menu.configure(state="normal")
         date_position_menu.configure(state="normal")
@@ -923,16 +923,16 @@ def save_config(config_input_output_alphabetic_options):
     head, tail = os.path.split(config_filename)
 
     answer = tk.messagebox.askyesnocancel(
-        "Warning",
-        "Where would you like to save your changes?\n\n\n"
-        + "Yes to save changes to the currently selected config file\n\n   "
+        "Save changes",
+        "Where do you want to save your changes?\n\n\n"
+        + "Yes saves them to the selected config file\n\n   "
         + tail
         + "\n\n"
-        + "No to save changes to a new config file with the name\n\n"
+        + "No saves them to a new config file named\n\n"
         + "   "
         + new_config_filename
         + "\n\n\n"
-        + "Cancel to make no changes",
+        + "Cancel makes no changes",
     )
     if answer == None:  # Cancel
         return
@@ -964,24 +964,21 @@ def close_GUI(IO_configuration_upon_entry):
         missing_output = True
     if "default_IO_config" in config_filename:
         msg = (
-            '\n\nYou are setting up the default IO options for the NLP Suite. All GUIs rely on these options as saved in the config file "NLP_default_IO_config.cs."'
-            "\n\nYOU WILL NOT BE ABLE TO RUN ANY ALGORITHMS IN THE NLP SUITE WITHOUT SETTING UP THE INPUT/OUTPUT OPTIONS."
+            'You are setting up the default input and output of the NLP Suite. Every tool uses them, as saved in the config file "NLP_default_IO_config.csv".'
+            "\n\nNo tool can run until they are set up.\n\n"
         )
     if missing_input and missing_output:
         msg = (
             msg
-            + "\n\nYou MUST select either an input txt file or an input files directory.\n\nYou MUST also select an output files directory where all output files from the NLP Suite algorithms will be saved."
+            + "Select an input txt file or an input files directory, and an output files directory, where the NLP Suite saves all output files."
         )
     if missing_input and not missing_output:
-        msg = msg + "You MUST select either an input txt file or an input files directory."
+        msg = msg + "Select an input txt file or an input files directory."
     if not missing_input and missing_output:
-        msg = (
-            msg
-            + "You MUST select an output files directory where all output files from the NLP Suite algorithms will be saved."
-        )
+        msg = msg + "Select an output files directory, where the NLP Suite saves all output files."
     if msg != "" and missing_IO != "":
-        msg = msg + "\n\nAre you sure you want to EXIT the NLP_setup IO_main script anyway?"
-        answer = tk.messagebox.askyesno("Warning", msg)
+        msg = msg + "\n\nClose the input/output setup anyway? Yes closes it; No goes back to it."
+        answer = tk.messagebox.askyesno("Input or output missing", msg)
 
         if not answer:
             return
@@ -1024,12 +1021,12 @@ GUI_util.GUI_bottom(
 )
 
 if err_msg != "":
-    mb.showwarning(title="Warning", message=err_msg)
+    mb.showwarning(title="Input/output setup", message=err_msg)
     mb.showwarning(
-        title="Warning",
+        title="Config file not found",
         message="The config file "
         + config_filename
-        + " could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default Input/Output (I/O) options then click on the close button to save your options.",
+        + " could not be found in the 'config' folder of the NLP Suite folder.\n\nSet up the default input and output, then click Close to save them.",
     )
 
 
@@ -1053,8 +1050,8 @@ if os.path.isfile(os.path.join(GUI_IO_util.configPath, config_filename)):
         config_input_output_alphabetic_options[1][5]  # test last field of input dir, date position
     except Exception:
         mb.showwarning(
-            title="Warning",
-            message='The config file is an old file without the new "Sort order" field.\n\nPlease, select the appropriate values for the "Filename embeds multiple items" and "Filename embeds date" and save any changes when clicking on close.',
+            title="Old config file",
+            message='The config file is an old file without the "Sort order" field.\n\nChoose the values for "Filename embeds multiple items" and "Filename embeds date", then click Close to save them.',
         )
         Error = True
 

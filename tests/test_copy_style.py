@@ -159,3 +159,52 @@ def test_input_and_output_are_in_sentence_case():
             if re.search(r"\b(INPUT|OUTPUT)\b", line) and not _IO_CAPS_KEPT.search(line):
                 found.append(f"lib/reminders.csv:{row}")
     assert not found, "write input and output in sentence case: " + ", ".join(found)
+
+
+# the windows whose dialogs were rewritten (1.6.60: the course tools; 1.6.61: the setup windows, the menu, the CoNLL
+# table analyzer, word clouds and shape of stories' input checks); the other windows are still to do (future-work,
+# Dialog prose)
+PROSE_DONE = [
+    "NER_main.py",
+    "sentiment_analysis_main.py",
+    "topic_modeling_main.py",
+    "word2vec_main.py",
+    "coreference_main.py",
+    "corpus_profiler_main.py",
+    "NGrams_CoOccurrences_main.py",
+    "SVO_main.py",
+    "parsers_annotators_main.py",
+    "shape_of_stories_main.py",
+    "NLP_menu_main.py",
+    "NLP_setup_IO_main.py",
+    "NLP_setup_package_language_main.py",
+    "CoNLL_table_analyzer_main.py",
+    "wordclouds_main.py",
+    "shape_of_stories_vectorizer_util.py",
+]
+DIALOGS = {"showwarning", "showinfo", "showerror", "askyesno", "askokcancel", "askyesnocancel", "askretrycancel"}
+
+
+def _dialog_texts(path):
+    import ast
+
+    with open(path, encoding="utf-8-sig") as f:
+        tree = ast.parse(f.read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in DIALOGS:
+            keywords = {k.arg: k.value for k in node.keywords}
+            title = keywords.get("title", node.args[0] if node.args else None)
+            strings = [n.value for n in ast.walk(node) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+            yield node.lineno, title.value if isinstance(title, ast.Constant) else None, " ".join(strings)
+
+
+@pytest.mark.parametrize("name", PROSE_DONE)
+def test_rewritten_dialogs_say_what_is_wrong_without_please(name):
+    """docs/copy-style.md: a dialog's title says what is wrong ("Nothing selected", not "Warning"), and no "Please,"."""
+    bad = []
+    for line, title, text in _dialog_texts(os.path.join(SRC, name)):
+        if title in ("Warning", "Error", "Python"):
+            bad.append((line, "title " + title))
+        if "Please," in text:
+            bad.append((line, "Please,"))
+    assert not bad, bad

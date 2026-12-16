@@ -131,10 +131,10 @@ def display_available_options():
     )
     if package not in ["spaCy", "spaCy (transformer)", "Stanford CoreNLP", "Stanza"]:
         mb.showwarning(
-            title="Warning",
+            title="Package not available",
             message='"'
             + package
-            + '" is not a package available in the NLP Suite. The config file NLP_default_package_language_config.csv may be corrupted.\n\nThe package option has been temporarily set to Stanza.\n\nYou can change this NLP package option by using the NLP package dropdown menu, scroll through the list, and select the preferred package.',
+            + "\" is not a package available in the NLP Suite. The config file NLP_default_package_language_config.csv may be damaged.\n\nThe package is set to Stanza for now. To change it, choose another package in the menu 'NLP package (parser & annotators)'.",
         )
         package = "Stanza"
     package_var.set(package)
@@ -149,14 +149,14 @@ def display_available_options():
         else:
             msg = "are not parser options"
         mb.showwarning(
-            title="Warning",
+            title="Parsers reset",
             message='"'
             + str(parsers_in_config)
             + '"'
             + msg
             + " available for the NLP package "
             + package
-            + ". The config file NLP_default_package_language_config.csv may be corrupted.\n\nThe parsers option has been reset.",
+            + ". The config file NLP_default_package_language_config.csv may be damaged.\n\nThe parsers option has been reset.",
         )
         parsers = available_parsers
 
@@ -168,12 +168,12 @@ def display_available_options():
     if language_var.get() != language:
         if language not in get_available_languages():
             mb.showwarning(
-                title="Warning",
+                title="Language not available",
                 message='"'
                 + language
                 + '" is not a language available for '
                 + package_var.get()
-                + ". The config file NLP_default_package_language_config.csv may be corrupted.\n\nThe language option has been temporarily set to English.\n\nYou can change this language option by using the Language dropdown menu, scroll through the list, and select the preferred language.",
+                + ". The config file NLP_default_package_language_config.csv may be damaged.\n\nThe language is set to English for now. To change it, choose another language in the menu 'Language'.",
             )
             language = "English"
         language_var.set(language)
@@ -188,10 +188,9 @@ def display_available_options():
         code_of = {NLP_package_languages_util.stanza_display_name(name): code for code, name in lang_dict.items()}
         if language not in code_of:
             mb.showwarning(
-                title="Warning",
+                title="Stanza languages not available",
                 message="The list of Stanza languages could not be read (its file, resources.json, is downloaded "
-                "from the internet the first time).\n\nPlease, make sure you are connected to the internet and "
-                "try again.",
+                "from the internet the first time).\n\nConnect to the internet and try again.",
             )
             return
         if not IO_internet_util.ensure_stanza_model(
@@ -747,12 +746,12 @@ def check_language(*args):
     # language_list=get_available_languages()
     if language_var.get() in language_list:
         mb.showwarning(
-            title="Warning",
+            title="Language already selected",
             message='The selected language "'
             + language_var.get()
             + '" is already in your selection list: '
             + str(language_list)
-            + ".\n\nPlease, select another language.",
+            + ".\n\nSelect another language.",
         )
         window.focus_force()
         reset_language_button.configure(state="normal")
@@ -823,7 +822,7 @@ def changed_NLP_package(*args):
         mb.showwarning(
             title="Stanford CoreNLP not installed",
             message="Stanford CoreNLP is not installed on this machine. Like Google Earth or Gephi, it is "
-            "installed once, from Setup ▸ Setup external software . The downloaded NLP Suite already "
+            "installed once, from Setup ▸ Setup external software. The downloaded NLP Suite already "
             "includes Java; if you run it from source, install Java 17 as well.\n\nOnce CoreNLP is "
             "installed, select Stanford CoreNLP here again.\n\nThe package "
             "has been reset to Stanza, which needs no Java and runs the parser, POS, lemmas, NER "
@@ -861,13 +860,13 @@ def reset_language_list():
 
 def show_language_list():
     if len(language_list) == 0:
-        mb.showwarning(title="Warning", message="There are no currently selected language options.")
+        mb.showwarning(title="No language selected", message="No language is selected.")
     else:
         mb.showwarning(
-            title="Warning",
-            message="The currently selected language options are:\n\n  "
+            title="Languages selected",
+            message="The selected languages are:\n\n  "
             + "\n  ".join(language_list)
-            + "\n\nPlease, press the reset button (or ESCape) to start fresh.",
+            + "\n\nTo start again, click Reset (or press Esc).",
         )
 
 
@@ -877,12 +876,14 @@ def show_language_list():
 def save_and_mark_saved():
     global package_display_area_value_upon_entry
     if language_var.get() == "":
-        mb.showwarning(title="Warning", message="You must select the language your corpus is written in before saving.")
+        mb.showwarning(
+            title="No language selected", message="Select the language your corpus is written in before saving."
+        )
         return
     if package_basics_var.get() != "Stanza":
         mb.showwarning(
-            title="Warning",
-            message="Stanza is the only option currently available as the package for the basic functions of tokenizing, lemmatizing, sentence splitting, and POS tagging.\n\nPlease, use the dropdown menu to select Stanza for basic functions.",
+            title="Stanza only",
+            message="Stanza is the only package available for the basic functions of tokenizing, lemmatizing, sentence splitting, and POS tagging.\n\nSelect Stanza in the menu 'NLP package for basic functions'.",
         )
         return
     save_NLP_config(parsers)
@@ -937,13 +938,13 @@ display_available_options()
 
 if error:
     mb.showwarning(
-        title="Warning",
+        title="Config file not found",
         message="The config file "
         + config_filename
-        + " could not be found in the sub-directory 'config' of your main NLP Suite folder.\n\nPlease, setup the default NLP package and language options then click on the close button to save your options.",
+        + " could not be found in the 'config' folder of the NLP Suite folder.\n\nSet up the default NLP package and language, then click Close to save them.",
     )
     answer = tk.messagebox.askyesno(
-        "Warning", "Do you want to watch the video on how to setup NLP package and language options?"
+        "Watch the video?", "Do you want to watch the video on how to set up the NLP package and language?"
     )
     if answer:
         GUI_util.videos_dropdown_field.set("Setup NLP package & language options 1")

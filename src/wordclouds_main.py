@@ -83,27 +83,27 @@ def run():
     language_list = [language]
 
     if len(visualization_tools) == 0 and differentColumns_differentColors == False:
-        mb.showwarning("Warning", "No options have been selected.\n\nPlease, select an option to run and try again.")
+        mb.showwarning("Nothing selected", "No option is selected.\n\nSelect an option and try again.")
         return
 
     if (differentColumns_differentColors == True) and ((len(inputFilename) == 0) or (inputFilename[-3:] != "csv")):
         mb.showerror(
-            title="Warning",
-            message="You have selected the option of using different colors for different columns of a single csv file. But... you have not selected in input a csv file.\n\nPlease, select an appropriate csv file in input and try again.",
+            title="No csv file",
+            message="You ticked 'Different colors for different columns (csv file as input)', but the input is not a csv file.\n\nSelect a csv file as input and try again.",
         )
         return
 
     if (differentColumns_differentColors == True) and len(csvField_color_list) == 0:
         mb.showerror(
-            title="Warning",
-            message="You have selected the option of using different colors for different columns of a single csv file. But... you have not selected in input the csv file field.\n\nPlease, select an appropriate csv file field and try again.",
+            title="No csv field",
+            message="You ticked 'Different colors for different columns (csv file as input)', but no csv field is selected.\n\nSelect a csv field and try again.",
         )
         return
 
     if differentColumns_differentColors == True and "|" not in str(csvField_color_list):
         mb.showerror(
-            title="Warning",
-            message="You have selected the option of using different colors for different columns of a csv file. But... you have not selected the colors to be used.\n\nPlease, select a color by ticking the Color checkbox, select your preferred color and try again.",
+            title="No color",
+            message="You ticked 'Different colors for different columns (csv file as input)', but no color is chosen.\n\nSelect a csv field, click 'Pick color…' and try again.",
         )
         return
 
@@ -113,8 +113,8 @@ def run():
         if not CoNLL_util.check_CoNLL(inputFilename, True):
             if not differentColumns_differentColors:
                 mb.showwarning(
-                    "Warning",
-                    "You have selected to use wordclouds with a csv file that is not a CoNLL table.\n\nYou must select the fields you want to use for wordclouds visualization by ticking the checkbox 'Use different colors...' and then selecting the csv field(s).\n\nPlease, select those options and try again.",
+                    "No csv field",
+                    "The input csv file is not a CoNLL table, so the word cloud needs its fields: tick 'Different colors for different columns (csv file as input)', select the csv field(s), and try again.",
                 )
                 return
 
