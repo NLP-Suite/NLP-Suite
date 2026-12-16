@@ -33,7 +33,7 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **A model, only if it measures better**
 
-11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: in only if it clears the bar set there.
+11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: **left out of 1.6.60** (16 Dec). The 8 Dec score of 57.9 could not be reproduced (its gold selection was not recorded), so no candidate could be measured against it; the evaluation has to be written down first.
 
 **Before the tag, by a person:** what the Windows check finds (Before classes, 1).
 
