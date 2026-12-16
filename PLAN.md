@@ -24,7 +24,7 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Speed**
 
-6. **Excel charts' workbooks**, about half of an N-grams run [Performance], with the same workbook contents.
+6. **Excel charts' workbooks**, about half of an N-grams run [Performance]: **measured and left out of 1.6.60** (16 Dec). openpyxl's own cell writing is the cost; its write-only mode saved 3%, not the 25% asked for. Only fewer rows (a change to the workbooks) or a writer of our own would gain much.
 7. **Statistics read the csv once**, not once per column [Found for 1.6.60].
 
 **What users see**
