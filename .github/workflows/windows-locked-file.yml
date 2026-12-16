@@ -1,6 +1,8 @@
 # A csv open in Excel on Windows (#572): tests/test_file_lock_util.py locks part of a real file, as Excel does, and
 # checks that the NLP Suite recognizes it as held by another program. The rest of that test file runs on Ubuntu with
-# the whole suite (tests.yml); this part needs Windows. Runs on a push that changes the code or the test, any branch.
+# the whole suite (tests.yml); this part needs Windows. Also the updater's PowerShell swap script on temp folders
+# (tests/test_NLP_setup_self_update_util.py, its Windows tests: the old TIPS pdfs of 1.6.59 and 1.6.60 among them).
+# Runs on a push that changes the code or the tests, any branch.
 name: Windows locked file
 
 on:
@@ -10,6 +12,8 @@ on:
       - "src/IO_csv_util.py"
       - "src/GUI_util.py"
       - "tests/test_file_lock_util.py"
+      - "src/NLP_setup_self_update_util.py"
+      - "tests/test_NLP_setup_self_update_util.py"
       - ".github/workflows/windows-locked-file.yml"
   workflow_dispatch:
 
@@ -27,3 +31,4 @@ jobs:
           python-version: "3.13"
       - run: pip install pytest
       - run: pytest tests/test_file_lock_util.py -v -rs
+      - run: pytest tests/test_NLP_setup_self_update_util.py -v -rs -k windows

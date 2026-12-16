@@ -770,3 +770,51 @@ def test_the_release_check_answers_as_github_does():
     exec(stub, scope)
     found = su.locate_download(lambda *a, **k: scope["Latest"](), None, "1.6.58", "NLP-Suite-mac-arm64.zip")
     assert found[:3] == ("ok", "https://example.org/x.zip", 5)
+
+
+def _install_with_tips_pdfs(tmp_path, exe):
+    """1.6.59 or 1.6.60 installed, whose TIPS/ held the pdfs, plus a pdf the user put there; the new release's TIPS/
+    is the offline copy of the documentation site (1.6.61)."""
+    app = _fake_app(tmp_path / "NLP Suite", "1.6.60", exe)
+    (app / "TIPS").mkdir()
+    (app / "TIPS" / "TIPS_NLP_NER.pdf").write_bytes(b"%PDF shipped")
+    (app / "TIPS" / "TIPS_NLP_Stopwords.pdf").write_bytes(b"%PDF shipped")
+    su.write_manifest(str(app))
+    (app / "TIPS" / "my class notes.pdf").write_bytes(b"%PDF mine")
+    paths = su.update_paths(str(app))
+    os.mkdir(paths["stage"])
+    new = _fake_app(pathlib.Path(paths["stage"]) / su.APP_FOLDER_IN_ZIP, "1.6.61", exe)
+    (new / "TIPS").mkdir()
+    (new / "TIPS" / "index.html").write_text("<html>site</html>")
+    (new / "TIPS" / "TIPS_NLP_NER.html").write_text("<html>stub</html>")
+    carry, changed, complete = su.user_files(str(app), str(new))
+    su.write_carry_list(paths["stage"], carry)
+    return app, paths, carry, changed, complete
+
+
+def _check_tips_after_update(app, paths):
+    tips = sorted(os.listdir(app / "TIPS"))
+    # the old pdfs go with the previous version; the user's pdf is moved over beside the site
+    assert tips == ["TIPS_NLP_NER.html", "index.html", "my class notes.pdf"], tips
+    assert (app / "TIPS" / "my class notes.pdf").read_bytes() == b"%PDF mine"
+    backup = pathlib.Path(paths["backup"])
+    assert (backup / "TIPS" / "TIPS_NLP_NER.pdf").is_file()
+    assert (backup / su.BACKUP_MARKER).is_file()  # nothing of the user's is left in it: deleted at the next start
+
+
+@posix_only
+def test_posix_swap_from_a_release_with_tips_pdfs(tmp_path):
+    app, paths, carry, changed, complete = _install_with_tips_pdfs(tmp_path, "NLP_Suite")
+    assert carry == ["TIPS/my class notes.pdf"] and changed == [] and complete
+    code, log = _run_posix_swap(tmp_path, paths)
+    assert code == 0, log
+    _check_tips_after_update(app, paths)
+
+
+@windows_only
+def test_windows_swap_from_a_release_with_tips_pdfs(tmp_path):
+    app, paths, carry, changed, complete = _install_with_tips_pdfs(tmp_path, "NLP_Suite.exe")
+    assert carry == ["TIPS/my class notes.pdf"] and changed == [] and complete
+    code, log = _run_windows_swap(tmp_path, paths)
+    assert code == 0, log
+    _check_tips_after_update(app, paths)
