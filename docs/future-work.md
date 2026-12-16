@@ -33,7 +33,15 @@ It has two parts. **Open work** is the to-do pool: delete an item, or the fixed 
 
 From reading the code on 16 Dec. Delete each with its fix.
 
-- **A newer GLiNER:** candidates seen in a web search, licences and scores not checked: `gliner-community`'s v2.5 checkpoints, `gliner_large-v2.1`, GLiNER2 / GLiNER2.5 (Fastino, its own package). The bar, on LitBank's names as in NER and coreference below: at least 3 points of overall F1 above 57.9, at most 3 times the running time, runs on an 8 GB Mac, a licence that allows use, and no new dependency. If none clears it, record the numbers there and add nothing. **Tried for 1.6.60 (16 Dec) and stopped before any candidate ran:** the 57.9 could not be reproduced, so no comparison against it is valid. The 8 Dec run kept no script, and its gold set (4,738 names, 63 of them organizations) is not any selection tried from LitBank's entity layer: names whose words are all capitalized gave 4,372 (19 organizations), a capitalized first word 5,172 (25), that without pronouns and determiners 4,499 (24), any capitalized word 6,411 (72); the coreference layer's PROP mentions are 3,540 (28), 3,458 of them at the same spans. First write the evaluation down (`tests/` or `pilot/`: the gold selection, the sentence splitting, the type mapping), score `gliner_medium-v2.1` with it, and only then the candidates.
+- **A newer GLiNER** (1.6.61, 16 Dec): the evaluation is now written down, `tests/ner_eval_litbank.py` (gold: LitBank's coreference layer's PROP_ names of people and places, 3,540 in 100 texts; LitBank's own sentence lines; exact span and type; the models run as the Suite runs them). It replaces the 8 Dec figures (57.9 for GLiNER, 45.5 for BERT), whose gold selection was not recorded. Overall F1 (people / GPE / LOC / FAC / ORG), seconds of inference for the 100 texts, Mac:
+
+  | | People | GPE | LOC | FAC | ORG | All | s |
+  |---|---|---|---|---|---|---|---|
+  | `gliner_medium-v2.1` (the Suite's) | 79.9 | 71.6 | 10.6 | 35.1 | 7.9 | **71.5** | 362 |
+  | BERT (`ner-roberta-base-ontonotesv5`) | 55.1 | 75.0 | 32.6 | 46.9 | 19.8 | 55.7 | 126 |
+  | `gliner-community/gliner_medium-v2.5` (Apache-2.0) | 83.1 | 74.9 | 14.6 | 39.5 | 6.5 | 74.4 | 405 |
+
+  With overlap instead of exact spans: 75.5, 80.1 and 79.6 (BERT's people: 87.0, against 55.1 exact: its spans are off, not its finds). The bar (at least 3 points above the Suite's model, at most 3 times its time, an 8 GB Mac, a usable licence, no new dependency): `gliner_medium-v2.5` gains 2.9, just under it, so nothing is added. Not scored, the 60-minute timebox ran out while downloading (about 1 MB/s): `urchade/gliner_large-v2.1` and `gliner-community/gliner_large-v2.5` (both Apache-2.0 on their model cards, about 1.8 GB each, the same `gliner` package). GLiNER2 needs its own package (a new dependency), so it was not tried. The v2.5 checkpoint was scored while a Chrome check ran for its first minute, so its 405 s may be a little high.
 
 ## UI overhaul
 
@@ -113,6 +121,8 @@ Scanned 28 Nov 2026 from `requirements.txt`, the model IDs in `src/` and the GUI
   | BERT, 1.6.57 | 42.1 | 72.7 | 30.5 | 43.3 | 33.5 | 45.5 |
   | GLiNER, 1.6.56 | 63.1 | 2.0 | 8.3 | 0.6 | 9.2 | 49.1 |
   | GLiNER, 1.6.57 | 62.5 | 67.8 | 8.6 | 32.3 | 8.0 | 57.9 |
+
+  The gold selection behind these 8 Dec figures was not recorded; since 16 Dec, `tests/ner_eval_litbank.py` gives 71.5 and 55.7 (Found for 1.6.60, A newer GLiNER).
 
   GLiNER is the better finder of people, BERT of places and organizations. Still open: GLiNER's organizations (8, from 63 gold names: too few to tune on) and LOC; BERT's people still score 70 with any overlap against 42 exact, mostly titles and boundaries ("the Lord High Chancellor" as "Chancellor"). LitBank's text has a space before punctuation, so BERT's trimming of a stop stuck to a name is tested, not measured.
 - **Coreference:** four packages: CoreNLP (about 2016, pronouns only), Stanza, fastcoref ("BERT", the quick look) and, since 1.6.57, [Maverick](https://aclanthology.org/2024.acl-long.722) (ACL 2024) with its LitBank weights, vendored as `maverick_vendored.py` (its PyPI package pins protobuf 3.20 and pulls hydra and lightning; on current torch it no longer loads its checkpoint, and on transformers 5 its encoder came up in half precision and crashed). Licence CC BY-NC-SA 4.0, accepted by Cora on 7 Dec (the Suite is non-commercial). **Measured on LitBank**, its ten held-out novels, CoNLL F1 without and with singletons, people's chains only, and seconds per text (about 2,000 words) on Cora's Mac (8 Dec): fastcoref 60.6 / 52.2 / 61.3, 0.5 s; LingMess 65.4 / 55.5 / 65.5, 8.9 s; Maverick OntoNotes 66.2 / 56.6 / 67.7, 30 s; Maverick PreCo 63.6 / 51.8 / 77.7, 32 s; Stanza 71.4 / 75.4 / 78.9, 26 s; **Maverick LitBank 75.0 / 78.1 / 82.9, 34 s**. Ten texts is small: trust the gap between fastcoref and the top two, not 2 or 3 points. Stanza's model is trained on CorefUD, which holds LitBank, so its score may be a little high. The vendored copy scores the same 75.0 (9 Dec). It reads a text in chunks of whole sentences of at most 2,000 words (`MAVERICK_CHUNK_WORDS`): DeBERTa-v3-large's attention and the sentence mask grow with the square of the length, and on an 8 GB Mac 4,000 words ran out of memory; on the same ten novels 1,500-word chunks score 72.5 and 1,000-word chunks 69.1, below Stanza.
@@ -277,7 +287,8 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 - Spelling: #87, #724, #1504.
 - Data and knowledge bases: #186, #481, #496, #497, #498, #770, #825, #1491.
 - Other analyses: #310, #860, #862, #1106, #1502, #1515.
-- The suite itself: #572, #887, #979, #1330.
+- The suite itself: #887, #979, #1330.
+- Done in 1.6.61, to close when it is published: #572 (a file open in Excel), #1561 (the passive search), #580 (first-run popups; the doubtful ones are listed under Course needs).
 - Mostly done or overtaken: #768 (BERT: NER, coreference, embeddings and sentiment exist); #882 (NER output: IBM gone, GLiNER writes the shared layout); #884 and #989 (audio and videos); #581 (Harry Potter notebook).
 
 ## Tech debt

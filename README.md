@@ -30,7 +30,7 @@ The NLP Suite offers 50+ GUIs covering:
 
 - **No programming needed**: everything is accessed through graphical user interfaces with help (ⓘ) beside each row and hover-over tooltips
 - **Self-contained**: the standalone build bundles Python, a Java runtime, Stanza, spaCy, NLTK, transformers (BERT), and 50+ other packages; language models download the first time you use them
-- **150+ TIPS files**: extensive documentation accessible from every GUI
+- **125 TIPS**: documentation pages opened from every window's TIPS menu, online or, without internet, from the copy in the NLP Suite folder
 - **Sample data included**: start testing immediately on first launch
 
 ## Resources
