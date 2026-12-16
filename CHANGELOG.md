@@ -26,6 +26,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - **Clearer messages in more windows.** The menu, the two setup windows (input/output, parser & language), the CoNLL table analyzer, word clouds and shape of stories' checks of the sentiment scores now give titles that say what is wrong ("No language selected", "Config file not found", not "Warning"), no "Please,", and say what each answer of a question does. Same messages otherwise.
 
 ### Faster
+- **Closer time estimates for four tools.** Stanza NER, BERT NER, Stanza sentiment and BERT word embeddings were timed together, so their start message gave one range for all four ("2.5 to 6 minutes" for 117,000 words on a Mac); each now has its own time (3.5, 2.5, 3.7 and 3.7 minutes), and the range shown grows from it as before.
 - **Excel charts are written a little faster.** Each value on a chart's x-axis was checked against the disk, in case it was a document's path; now only values that could be a path are. An N-grams run on 200,000 words: 27.3 s instead of 28.4 (on a Mac), with the same workbooks.
 
 ## v1.6.60

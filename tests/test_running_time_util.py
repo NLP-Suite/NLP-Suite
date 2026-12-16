@@ -46,3 +46,10 @@ def test_corpus_words_counts_the_txt_files_of_the_folder(tmp_path):
     assert rt.corpus_words("", str(tmp_path)) == 6
     assert rt.corpus_words(str(tmp_path / "b.txt")) == 2
     assert rt.start_line("GLiNER", "", str(tmp_path)) == ""  # short
+
+
+def test_every_estimate_is_one_tools_own_time():
+    """1.6.61 timed one by one the four tools that shared "2.5 to 6 minutes" (timed together on 12 Dec)."""
+    import running_time_util
+
+    assert all(low == high for low, high in running_time_util.MINUTES.values())

@@ -1,9 +1,10 @@
 """How long a long analysis may take, from the corpus's word count (#883, #547; 1.6.60).
 
-The minutes are those measured on 300 articles, 117,000 words, on a Mac (12 Dec 2026; docs/future-work.md,
-Performance). Only tools timed there have an estimate. Most were timed one by one; the six timed together at
-"2.5 to 6 minutes" (BERT and Stanza NER, Stanza sentiment, BERT word embeddings) get that range; BERT sentiment, timed with them, has no start message to show it in. The tools timed at
-under 1.5 minutes have none: on a course-sized corpus they are short runs.
+The minutes are those measured on 117,000 words on a Mac (docs/future-work.md, Performance): most on 300 news
+articles (12 Dec 2026); BERT and Stanza NER, Stanza sentiment and BERT word embeddings, timed together there at "2.5
+to 6 minutes", one by one on 300 pieces of LitBank's novels of 390 words each (16 Dec, 1.6.61), a corpus on which
+GLiNER and Stanza's parse came within 15% of their 12 Dec minutes. BERT sentiment has no start message to show its
+time in. The tools timed at under 1.5 minutes have none: on a course-sized corpus they are short runs.
 
 The time is taken as growing with the number of words. The range runs from the measured time to SLOWER times it,
 for a slower computer than the one they were measured on, and is not shown when its upper end is under SHORT
@@ -24,12 +25,12 @@ MINUTES = {
     "Stanza parser": (7.5, 7.5),
     "Stanza SVO": (7.8, 7.8),
     "Stanza coreference": (15, 15),
-    "Stanza NER": (2.5, 6),
-    "Stanza sentiment": (2.5, 6),
+    "Stanza NER": (3.5, 3.5),
+    "Stanza sentiment": (3.7, 3.7),
     "Stanford CoreNLP parser (pcfg)": (15, 15),
     "Stanford CoreNLP SVO": (9.7, 9.7),
-    "BERT NER": (2.5, 6),
-    "BERT word embeddings": (2.5, 6),
+    "BERT NER": (2.5, 2.5),
+    "BERT word embeddings": (3.7, 3.7),
     "Maverick coreference": (5.4, 5.4),
 }
 
