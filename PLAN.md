@@ -2,7 +2,7 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 16 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). 1.6.60 is ready on `release/1.6.60` (coralynnkc fork), waiting for Cora. Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 16 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). 1.6.60 is ready on `release/1.6.60` (coralynnkc fork), waiting for Cora; 1.6.61 is ready on `release/1.6.61`, waiting for 1.6.60. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
@@ -31,21 +31,13 @@ Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation
 
 ## 1.6.61
 
-On `release/1.6.61`, cut from 1.6.60's commit (b8406ac8), one commit per item. **Same rule as 1.6.60:** it lands during the course, so no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line. Not tagged before 1.6.60 is published: its release checks need 1.6.60 as the baseline.
+On `release/1.6.61` (coralynnkc fork), cut from 1.6.60's commit (b8406ac8), one commit per item; `lib/release_version.txt` says 1.6.61. **Not tagged before 1.6.60 is published:** its release checks need 1.6.60 as the baseline. Then: the release checks on NLP-Suite/NLP-Suite with `baseline` 1.6.60, and Cora's go.
 
-1. **The TIPS offline as a copy of the documentation site**, in place of the pdfs [Documentation site]. Only if it opens from disk in Safari, Chrome and Firefox on the Mac and Edge on Windows (CI); if not, the pdfs stay and the result is recorded.
-2. **TIPS edits from students**: an "Edit this page" link on each TIPS page to its Markdown on GitHub, and a pull request that changes only a `.md` passes the tests without a rebuilt pdf [TIPS files].
-3. **The CoNLL table search for passive verbs** (#1561): run the issue's own search (any verb, `aux:pass`) on tables from the three parsers, and fix what is still wrong. 1.6.60 fixed verb voice, another tool.
-4. **A file open in Excel** (#572, and the crash in #1561): reading or writing a csv or xlsx that Windows has locked says which file to close, instead of "Permission denied".
-5. **Fewer interruptions for a first-time user** (#580): list every reminder and popup a new install shows on the course tools' path; take out the ones that repeat what the window already says, and the last popups at opening [UI overhaul, finding 9].
-6. **Running times for the tools not timed** (#883, #547): semantic similarity, the text classifier, and one by one the tools now sharing a "2.5 to 6 minutes" range [Performance].
-7. **Excel charts: the file-name check on every cell** (2.4 of 41 s of an N-grams run), with identical workbooks [Performance].
-8. **The NER evaluation written down**: a script that scores `gliner_medium-v2.1` on LitBank, then the newer GLiNER candidates against it, as an option, never the default [Found for 1.6.60].
-9. **Dialog prose** in the windows 1.6.60 did not reach [Dialog prose].
-10. **PDF to Word on the Mac**: already fixed on 7 Dec (55f07d22, in 1.6.59: a JPEG with an Adobe APP14 marker is re-saved as PNG); the test passes in `~/envs/NLP313` (16 Dec). No package version to find.
-11. If time allows: #1836 and #1835, the two small charts.
+Done on the branch, in its CHANGELOG section: the TIPS offline as a copy of the documentation site (the pdfs removed, in a commit of their own), "Edit this page" links, the CoNLL table search for passive verbs (#1561), a file open in Excel (#572), fewer first-time popups (#580), the Excel charts' file-name check, dialog prose, the NER evaluation script and its scores, running times one by one, INPUT DIR back in capitals, Run no longer red at opening, and 1.6.60's CHANGELOG references to #580 and #1561 corrected. PDF to Word on the Mac was already fixed in 1.6.59.
 
-Also: 1.6.60's CHANGELOG cites #580 for the download window and #1561 for verb voice, and neither issue asks for that; correct both references.
+Left out: #1836 and #1835, the two small charts (item 11, if time allowed; not started).
+
+**Decisions for Cora before the tag:** whether the TIPS go as html in place of the pdfs (printing a TIPS is then from the browser, and the offline copy has no search); the popups that stay (the Analysis start/end boxes that close themselves, the "Output files" warning, Shape of stories' three sliders) [First-time popups].
 
 ## Later, or not at all
 
