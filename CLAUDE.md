@@ -13,7 +13,7 @@ A Tkinter-GUI toolkit for text analysis in the social sciences and humanities. A
 | `TIPS/`, `TIPS md/` | PDF help files shown by each GUI's TIPS menu, built from their Markdown sources in `TIPS md/`: edit the `.md`, then run `python "TIPS md/build_tips.py"` (pandoc + Typst); `tests/test_tips_md.py` fails on a pdf not rebuilt |
 | `tests/` | pytest suite plus standalone GUI checks |
 | `docs-site/` | The documentation site (Docusaurus): `python docs-site/sync.py` writes its pages from `TIPS md/` and `docs/wiki/`, and `lib/tips_pages.json`, the map the TIPS menus open pages by (commit it); `docs-site.yml` publishes it to GitHub Pages |
-| `docs/` | Design notes and `future-work.md`. `docs/wiki/` is the source of the GitHub wiki (one file per page, exact wiki names): edit there; `publish-wiki.yml` copies it to the wiki on every push to `roberto` |
+| `docs/` | Design notes and `future-work.md`. `docs/wiki/` is the source of the documentation site's Getting started and About pages (one file per page, under the old wiki page names; link between them by page name); the GitHub wiki is no longer updated |
 | `NLP_Suite.spec` | PyInstaller build (`dist/`, `build/` are output) |
 | `CHANGELOG.md` | Release notes; the top section becomes the GitHub release text |
 

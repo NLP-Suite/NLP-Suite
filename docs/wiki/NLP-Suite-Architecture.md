@@ -24,7 +24,7 @@ Filename prefixes cluster together scripts used for the same purpose. Thus, `htm
 
 ## Running a single GUI from source
 
-If you run the NLP Suite from source code (see the [Developer Setup](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite#developer-setup-run-from-source)), every script suffixed by `main` can be run independently of `NLP_menu_main.py`. For instance, `python src/wordclouds_main.py` opens the word clouds GUI without the menu. In the standalone build, open every GUI from the NLP Suite menu.
+If you run the NLP Suite from source code (see the [Developer Setup](Installation-of-the-NLP-Suite#developer-setup-run-from-source)), every script suffixed by `main` can be run independently of `NLP_menu_main.py`. For instance, `python src/wordclouds_main.py` opens the word clouds GUI without the menu. In the standalone build, open every GUI from the NLP Suite menu.
 
 ## The look of the NLP Suite
 

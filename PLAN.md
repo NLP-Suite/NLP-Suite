@@ -7,7 +7,7 @@ What comes next, in order, one line each. The evidence and the how for every ite
 ## Before classes (11 January), not a release
 
 1. **Windows by hand, on the 1.6.59 zip** (Cora or a volunteer): the checklist below. Nobody has used the app on a real Windows machine since 1.6.42; CI covers layout and display scaling, not SmartScreen or what a first model download looks like to someone waiting.
-2. **The documentation site live** [Documentation site]: tell Roberto (draft in Cora's notes), then Settings > Pages > Source: GitHub Actions on NLP-Suite/NLP-Suite, run `docs-site.yml`, and point the wiki at the site. The TIPS menus of 1.6.59 open the site's pages by themselves once it answers; until then they open the pdfs. A copy is up on the fork (coralynnkc.github.io/NLP-Suite, branch `docs-preview`, not for `roberto`).
+2. **The documentation site** [Documentation site], live since 16 Dec (https://nlp-suite.github.io/NLP-Suite/): tell Roberto (draft in Cora's notes). The app's and README's links to the wiki point at the site from 1.6.60, and `publish-wiki.yml` is gone, so the GitHub wiki no longer changes.
 3. **Sample corpora** for the course [Course needs] (Cora).
 
 ## 1.6.60, in order
@@ -36,6 +36,8 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Before the tag, by a person:** what the Windows check finds (Before classes, 1).
 
+**After 1.6.60 is published:** turn the GitHub wiki off, after asking Cora (Settings > Features > Wikis on NLP-Suite/NLP-Suite); `docs/wiki/` stays, as the source of the site's pages.
+
 Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files; #1835 and #1836.
 
 ## Later, or not at all
@@ -47,7 +49,7 @@ Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation
 
 ## Deadlines
 
-- **Before classes:** the Windows check and the documentation site (Before classes, 1 and 2).
+- **Before classes:** the Windows check (Before classes, 1).
 - **Before June 2027:** Google Earth Pro out, folium maps everywhere [Google Earth Pro].
 - **Before Python 3.13's end (October 2029):** replace Gensim LDA with scikit-learn's; build gensim from source for Word2Vec, or drop it [Python 3.14 and gensim]. Python stays on 3.13 until then.
 

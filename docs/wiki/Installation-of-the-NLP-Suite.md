@@ -106,7 +106,7 @@ The standalone distribution bundles everything the NLP Suite needs:
 | Google Maps API key | Only for Google Maps visualizations | [Get an API key](https://developers.google.com/maps/documentation/javascript/get-api-key), or use **Folium** (included) |
 | Gephi | Only for network graph visualization | [Download](https://gephi.org/users/download/) |
 
-> **Tip:** For most users, the bundled tools (Stanza, Folium, vis.js) cover all functionality without any additional downloads. See [Install External Software](https://github.com/NLP-Suite/NLP-Suite/wiki/Install-External-Software).
+> **Tip:** For most users, the bundled tools (Stanza, Folium, vis.js) cover all functionality without any additional downloads. See [Install External Software](Install-External-Software).
 
 ---
 
@@ -170,7 +170,7 @@ python src/NLP_menu_main.py
 | First run: no config files found | Normal: the app creates them automatically. If it doesn't, check that your Documents folder is writable |
 | Stanza model download fails | Check your internet connection. Stanza downloads language models on first use (about 1 GB for English) |
 
-More in [Troubleshooting](https://github.com/NLP-Suite/NLP-Suite/wiki/Troubleshooting).
+More in [Troubleshooting](Troubleshooting).
 
 ---
 
@@ -178,9 +178,9 @@ More in [Troubleshooting](https://github.com/NLP-Suite/NLP-Suite/wiki/Troublesho
 
 - Click the **?** buttons next to each option in any GUI for explanations
 - Use the **TIPS** and **README** buttons at the bottom of each GUI
-- Visit the [Troubleshooting](https://github.com/NLP-Suite/NLP-Suite/wiki/Troubleshooting) wiki page
+- Visit the [Troubleshooting](Troubleshooting) wiki page
 - [Report an issue](https://github.com/NLP-Suite/NLP-Suite/issues)
 
 ---
 
-Visit the [**NLP Suite Architecture**](https://github.com/NLP-Suite/NLP-Suite/wiki/NLP-Suite-Architecture) page for information on the NLP Suite design.
+Visit the [**NLP Suite Architecture**](NLP-Suite-Architecture) page for information on the NLP Suite design.

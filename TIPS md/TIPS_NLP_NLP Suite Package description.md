@@ -36,4 +36,4 @@ Not sure where to start? [Questions and the tools that answer them](<TIPS_NLP_Qu
 
 # Getting it
 
-Download the zip for Windows or Mac, unzip it and start it: it brings Python, Java and every library the tools use (see [Installing the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)). A few programs are optional (see [Installing external software](<TIPS_NLP_Setup external software.pdf>)); to run from the source code, see [Running from source](<TIPS_NLP_Running from source.pdf>).
+Download the zip for Windows or Mac, unzip it and start it: it brings Python, Java and every library the tools use (see [Installing the NLP Suite](https://nlp-suite.github.io/NLP-Suite/start/installation-of-the-nlp-suite/)). A few programs are optional (see [Installing external software](<TIPS_NLP_Setup external software.pdf>)); to run from the source code, see [Running from source](<TIPS_NLP_Running from source.pdf>).

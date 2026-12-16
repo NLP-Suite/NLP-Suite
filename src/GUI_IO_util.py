@@ -1841,12 +1841,11 @@ def get_GUI_width(size_type=1):
 
 
 def about():
-    url = "https://github.com/NLP-Suite/NLP-Suite/wiki/About"
+    url = "https://nlp-suite.github.io/NLP-Suite/reference/about/"
     IO_libraries_util.open_url(NLP_Suite_website_name, url)
     # check internet connection
     # if not IO_internet_util.check_internet_availability_warning("Check on GitHub what the NLP Suite is all about"):
     #     return
-    # webbrowser.open_new_tab("https://github.com/NLP-Suite/NLP-Suite/wiki/About")
 
 
 def release_history():
@@ -1857,23 +1856,21 @@ def release_history():
 
 # The function displays the contributors to the development of the NLP Suite
 def list_team():
-    url = "https://github.com/NLP-Suite/NLP-Suite/wiki/The-NLP-Suite-Team"
+    url = "https://nlp-suite.github.io/NLP-Suite/reference/about/the-nlp-suite-team/"
     IO_libraries_util.open_url(NLP_Suite_website_name, url)
     # check internet connection
     # if not IO_internet_util.check_internet_availability_warning("Check on GitHub the NLP Suite team"):
     #     return
-    # webbrowser.open_new_tab("https://github.com/NLP-Suite/NLP-Suite/wiki/The-NLP-Suite-Team")
 
 
 def cite_NLP():
-    # The How-to-Cite page is its own wiki page now, not an anchor under About.
-    url = "https://github.com/NLP-Suite/NLP-Suite/wiki/How-to-Cite-the-NLP-Suite"
+    # How to cite is its own page of the documentation site, not an anchor under About.
+    url = "https://nlp-suite.github.io/NLP-Suite/reference/about/how-to-cite-the-nlp-suite/"
     IO_libraries_util.open_url(NLP_Suite_website_name, url)
     #
     # # check internet connection
     # if not IO_internet_util.check_internet_availability_warning("Check on GitHub the NLP Suite newest release version"):
     #     return
-    # webbrowser.open_new_tab("https://github.com/NLP-Suite/NLP-Suite/wiki/About#How-to-Cite-the-NLP-Suite")
 
 
 def GUI_settings(

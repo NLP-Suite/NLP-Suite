@@ -6,7 +6,7 @@ The NLP Suite provides humanists and social scientists a wide range of computati
 
 ## Get Started
 
-**[Download and install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
+**[Download and install the NLP Suite](https://nlp-suite.github.io/NLP-Suite/start/installation-of-the-nlp-suite/)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
 
 Available for:
 - **Windows** 10/11 (64-bit)
@@ -35,10 +35,10 @@ The NLP Suite offers 50+ GUIs covering:
 
 ## Resources
 
-- [Install the NLP Suite](https://github.com/NLP-Suite/NLP-Suite/wiki/Installation-of-the-NLP-Suite)
-- [Supported Systems & Languages](https://github.com/NLP-Suite/NLP-Suite/wiki/Supported-Systems-Languages)
-- [NLP Suite Architecture](https://github.com/NLP-Suite/NLP-Suite/wiki/NLP-Suite-Architecture)
-- [Troubleshooting](https://github.com/NLP-Suite/NLP-Suite/wiki/Troubleshooting)
+- [Install the NLP Suite](https://nlp-suite.github.io/NLP-Suite/start/installation-of-the-nlp-suite/)
+- [Supported Systems & Languages](https://nlp-suite.github.io/NLP-Suite/start/supported-systems-languages/)
+- [NLP Suite Architecture](https://nlp-suite.github.io/NLP-Suite/reference/about/running-from-source/nlp-suite-architecture/)
+- [Troubleshooting](https://nlp-suite.github.io/NLP-Suite/start/troubleshooting/)
 - [Release History](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/CHANGELOG.md)
 - [Report an issue](https://github.com/NLP-Suite/NLP-Suite/issues)
 
@@ -46,4 +46,4 @@ The NLP Suite offers 50+ GUIs covering:
 
 Created by Roberto Franzosi at Emory University. Licensed under the GNU General Public License.
 
-See the [About](https://github.com/NLP-Suite/NLP-Suite/wiki/About) page for citation information and the [NLP Suite Team](https://github.com/NLP-Suite/NLP-Suite/wiki/The-NLP-Suite-Team) page for contributors.
+See the [About](https://nlp-suite.github.io/NLP-Suite/reference/about/) page for citation information and the [NLP Suite Team](https://nlp-suite.github.io/NLP-Suite/reference/about/the-nlp-suite-team/) page for contributors.
