@@ -7,6 +7,7 @@ It has two parts. **Open work** is the to-do pool: delete an item, or the fixed 
 ## Contents
 
 **Open work**
+- [Found for 1.6.60](#found-for-1660)
 - [UI overhaul](#ui-overhaul)
 - [Outdated NLP tools and models](#outdated-nlp-tools-and-models)
 - [Documentation site](#documentation-site)
@@ -27,6 +28,16 @@ It has two parts. **Open work** is the to-do pool: delete an item, or the fixed 
 ---
 
 # Open work
+
+## Found for 1.6.60
+
+From reading the code on 16 Dec. Delete each with its fix.
+
+- **Verb voice** (#1561): `CoNLL_verb_analysis_util.verb_voice_compute_frequencies` sets `rootPassive` at an `aux:pass` and clears it only at an auxiliary or a verb that is not VBN. Reproduced: "was eaten" / "born" / "gone", one per sentence, gives Passive 3, Active 0; only the first is passive. `rootAuxiliary` carries over the same way, and the stale helper is written into the Form ("was born"). It also ignores `auxpass`, the label in older tables. Attach each auxiliary to its verb by the table's head column, within its sentence.
+- **Offline:** `check_internet_availability_warning` runs before GLiNER, BERT NER and sentiment, topic modeling, Word2Vec, spaCy, Stanza and CoreNLP sentiment and shape of stories, whether or not the model is on disk; answering No ends the run. Ask only when something has to be downloaded. What really needs the network keeps the check (Nominatim, DBpedia, YAGO, websites).
+- **Download messages:** only Stanza's goes through `IO_internet_util.run_with_progress`. GLiNER shows a 6-second alert for 0.75 GB; the other `from_pretrained` and `SentenceTransformer` calls vary.
+- **Statistics:** `compute_csv_column_statistics_NoGroupBy` reads the whole csv again for each column.
+- **A newer GLiNER:** candidates seen in a web search, licences and scores not checked: `gliner-community`'s v2.5 checkpoints, `gliner_large-v2.1`, GLiNER2 / GLiNER2.5 (Fastino, its own package). The bar, on LitBank's names as in NER and coreference below: at least 3 points of overall F1 above 57.9, at most 3 times the running time, runs on an 8 GB Mac, a licence that allows use, and no new dependency. If none clears it, record the numbers there and add nothing.
 
 ## UI overhaul
 

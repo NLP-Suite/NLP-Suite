@@ -12,15 +12,39 @@ What comes next, in order, one line each. The evidence and the how for every ite
 
 ## 1.6.60, in order
 
-Each item on its own branch off `roberto`, then one release branch. Release checks run on **NLP-Suite/NLP-Suite**, not a fork: `build-installers.yml` publishes only the zips of a passing run in its own repository (the 1.6.59 tag waited 40 minutes on a second run for that).
+All on one branch, `release/1.6.60`, one commit per item. Release checks that count run on **NLP-Suite/NLP-Suite**, on the exact commit that gets tagged: `build-installers.yml` publishes only the zips of a passing run in its own repository. A run on the fork first is a rehearsal.
 
-1. **What the Windows check finds** (Before classes, 1), first.
-2. **INPUT and OUTPUT in sentence case** (Cora, 10 Dec) [INPUT and OUTPUT in capitals].
-3. **The dialog messages' prose**: shorter and plainer; their style is done [UI overhaul].
-4. **The first run** (#580): a model download that says what it is doing and how long it takes, and running-time estimates in the reminders (#883, #547) [UI overhaul, Performance]. Re-time a fresh unzip's first BERTopic run on Windows with it.
-5. **Text classifier charts** (#1834): precision, recall and F1 per label, and a confusion-matrix heat map. #1835 and #1836 are low priority.
+**Rule for this release:** it lands during the course, so no default model, parser or algorithm changes. An output changes only where the old one was wrong, and the CHANGELOG says so.
 
-Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8) and Google Earth Pro, which goes before June 2027 (Deadlines).
+**Wrong results**
+
+1. **Verb voice** (#1561) [Found for 1.6.60]: one passive makes every later past participle passive, across sentences.
+2. **Statistics "Count" column** holds the sum [Tech debt]: the header becomes "Sum".
+
+**Works in a classroom**
+
+3. **Offline with the models already downloaded** [Found for 1.6.60]: no internet question when nothing has to be fetched.
+4. **The first run** (#580): one download window for every model, saying what it is, its size and how far it is.
+5. **How long it will take** (#883, #547) [Performance]: an estimate from the corpus's word count when a long analysis starts, in the start message, not a new popup.
+
+**Speed**
+
+6. **Excel charts' workbooks**, about half of an N-grams run [Performance], with the same workbook contents.
+7. **Statistics read the csv once**, not once per column [Found for 1.6.60].
+
+**What users see**
+
+8. **Text classifier charts** (#1834): precision, recall and F1 per label, and a confusion-matrix heat map.
+9. **The dialog messages' prose**: shorter and plainer [UI overhaul].
+10. **INPUT and OUTPUT in sentence case** [INPUT and OUTPUT in capitals]. Last, because it touches about 70 files.
+
+**A model, only if it measures better**
+
+11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: in only if it clears the bar set there.
+
+**Before the tag, by a person:** what the Windows check finds (Before classes, 1).
+
+Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files; #1835 and #1836.
 
 ## Later, or not at all
 
