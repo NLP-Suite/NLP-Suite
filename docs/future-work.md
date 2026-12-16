@@ -64,7 +64,7 @@ Most of these are about content and chrome, not the widget toolkit; CTk alone fi
 | 1 | The same five-line "Welcome to this Python 3 script…" block tops every GUI (about 110 px): it explains the HELP buttons, TIPS and RUN, and calls the tool a script | `GUI_util.GUI_top`, all 55 |
 | 7 | The grid spreads columns across the full 1350 px, so a value can sit far from its label (GIS "Country bias", N-grams "Options", Sample corpus "Date type"); columns do not line up across rows | grid layout |
 | 8 | Disabled controls are faint on the Mac: Tk draws disabled checkboxes and labels in the system grey there and ignores `disabledForeground`, which now darkens them on Windows and Linux (7 Dec). CTk sets its own colours | all |
-| 9 | Two windows still open with a popup: Setup external software (2, one asks to watch a video) and PC-ACE data analysis (when it switches the I/O to its own config). The eleven tools that warned of a missing language config now copy it from `lib/config_defaults` | those GUIs |
+| 9 | One window still opens with a popup: PC-ACE data analysis (when it switches the I/O to its own config). Setup external software has none since 1.6.61 (#580, see Course needs); the eleven tools that warned of a missing language config copy it from `lib/config_defaults` | `DB_PCACE_data_analysis_main` |
 | 14 | The menu mixes the CTk tool browser with the Tk header and footer (its RUN is gone, 7 Dec) | `NLP_menu_main` |
 | 19 | The I/O paths are long plain strings (`/Users/…/Documents/…/corpus`). Proposal: one read-only path widget for both I/O layouts, the folder name in bold and the rest dimmed, middle ellipsis, the full path on hover, click to open the folder | `GUI_util.IO_config_setup_full`, `_brief` |
 | 20 | **The ⓘ, the one-line version label, "Paste text…", the chart row only where a GUI charts, and RUN and CLOSE in the bottom-right corner** are on `ui/chrome-fixes` (7 Dec; checked in a Tk 9 Mac gallery at 1470 px). Left to check by hand before it ships: Windows at 1920×1080 and at 150% (the ⓘ is now sized to a button's height, which should keep windows at their old height; Narrative analysis was 640 → 711 px with the 18 pt ⓘ), and the CI Mac runner's 1024 px gallery | `GUI_IO_util.help_mark`, `GUI_util.GUI_bottom` |
@@ -171,6 +171,28 @@ What QTM 446W (spring 2027, from 11 Jan) asks of the suite, from the course site
 - **MALLET in the zip** ("the suite brings its own … MALLET", the course site's setup page): true from 1.6.57, whose build adds it; not in 1.6.56.
 - **Sample corpora** for weeks 1 and 2: the proposal asked for one each of news, fiction, speeches and social media, pre-profiled; `lib/sampleData` has the five book reviews and a few short stories, and the course site now promises only those. Adding corpora needs them chosen (and their licences checked): Cora's call.
 - **Characters from coreference** (week 10): one Run from 1.6.59: Coreference's "Then find the characters" parses the coreferenced text and runs the character network and quote attribution (`coref_characters_util`); before, three steps (measured on a hand-coded chapter on 4 Dec). The course site's week 10 can name the tick. Run for real on 12 Dec, on three chapters of *Pride and Prejudice*: BERT, Stanza and CoreNLP coreference, and Stanza, spaCy and CoreNLP as the parser. Co-occurrences went from 47 in the original text to 424 (BERT, then Stanza). Known limit, from putting names in place of pronouns: two names left side by side can read as one person ("Miss Bennet he acknowledged" gives "Miss Bennet Darcy").
+
+### First-time popups (#580, 1.6.61)
+
+Recorded on 16 Dec on the Mac, source tree, first-run state (no `reminders/`, `config/` seeded from `lib/config_defaults` as in the zip, no licence accepted): each course window opened under a recorder, and one tool-sweep recipe per tool run on `lib/sampleData` with reminders on (not `NLP_SILENT`). spaCy where the tool takes a parser. CoreNLP paths not recorded (no Java on the Mac).
+
+| Where | Popup | Decision |
+|---|---|---|
+| Any window, first launch | The licence window | Kept (licence) |
+| Setup external software, opening | Warning listing the missing software (the "Missing external software" row lists it), then "Do you want to watch the video…?" (the Videos menu has it) | Removed in 1.6.61; what was in the warning (all optional, download vs install) is the row's ⓘ |
+| Setup external software, opening, source checkout with no Java | "Java error", offers the download page | Kept (download); the zip carries its JRE |
+| Other course windows (menu, setup, NER, sentiment, topics, SVO, N-grams, parsers, CoNLL, coreference, word embeddings, shape of stories), opening | none | |
+| Every tool's Run | "Analysis start" / "Analysis end" boxes that close themselves after a countdown (2 per step: SVO 6, shape of stories 6) | Kept, doubtful (Cora) |
+| NER | "Map extracted locations?" | Kept (online service, long run) |
+| Sentiment (and any tool whose outputs go in subfolders) | "Output files": the count, and that the folder opens | Kept, doubtful (Cora): it says what the opened folder shows |
+| Topic modeling | Note on corpus size (topics shift with few documents) | Kept (wrong results) |
+| SVO | "Gephi installation" asked once for each network graph (3 times a run) | Asked once a window since 1.6.61 |
+| CoNLL table analyzer, ticking All analyses | Reminder that CoreNLP's neural-network parser gives no clause tags, whatever parser made the table | Removed in 1.6.61 (CoreNLP's parse still shows it; the reminder's on/off choice keeps working there) |
+| Shape of stories | "fewer than the recommended 50 files" | Kept (wrong results) |
+| Shape of stories, clustering | Three sliders in turn (window size, vector size, number of clusters), each preset to its recommended value | Kept, doubtful (Cora): could be rows of the window, or the recommended values without asking |
+| N-grams, parsers, coreference, word embeddings | only the start/end boxes | |
+
+Reminders on by default (`lib/reminders.csv`, 19 rows) that a course tool can show: "Topic modelling: Number of topics", "No SVO records extracted" (only when none), "GIS geocoder" (only when mapping). Not removed.
 
 ## Performance
 

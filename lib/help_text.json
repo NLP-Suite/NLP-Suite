@@ -154,7 +154,7 @@
  },
  "NLP_setup_external_software": {
   "missing_software_lb": [
-   "The text widget, always disabled, displays the freeware external software that has not been installed yet in the NLP Suite. All missing software will need to be downloaded/installed or some functionality will be lost for some of the scripts (e.g., you cannot do any textual analysis based on Stanford CoreNLP without Stanford CoreNLP or produce any geographic maps without Google Earth Pro).",
+   "The external software that is not set up yet, or no longer where it was set up (moved or renamed). All of it is optional: the default parser (Stanza) and the default maps (Python folium) need none of it; only the tools that use a program listed here will not run, and they say so when they run. To set one up, choose it in 'Software download' (opens its website, to get a copy; you must be connected to the internet), then in 'Software install' (select the folder where you put it). You can download everything first and install it later.",
    "Click on the button to the far right to open the config file for inspection.{msg_Esc}"
   ],
   "software_download_lb": [

@@ -193,3 +193,20 @@ def test_download_links_come_from_the_release_not_the_saved_config(iolib):
     new = iolib.current_download_links(rows)
     assert new[1] == ["Gephi", "/g", iolib.Gephi_download]  # the user's path kept, the link current
     assert new[0] == rows[0] and new[2] == rows[2] and new[3] == []
+
+
+def test_a_missing_program_is_asked_about_once_a_window(iolib, monkeypatch):
+    """#580: SVO asked whether to set up Gephi three times in one run, once for each network graph. Answered No, the
+    question is not asked again while the window is open; the tool goes on without the program, as after each No."""
+    asked = []
+    monkeypatch.setattr(iolib.tk.messagebox, "askyesno", lambda *a, **k: asked.append(a) or False)
+    monkeypatch.setattr(iolib, "_declined", set())
+    results = [
+        iolib.display_download_installation_messages("download", "Gephi", "", "", "SVO_main.py", "Gephi", False)
+        for _ in range(3)
+    ]
+    assert len(asked) == 1
+    assert {r[0] for r in results} == {""} and {r[3] for r in results} == {""}  # no folder, nothing downloaded
+    # another program is still asked about
+    iolib.display_download_installation_messages("download", "Google Earth Pro", "", "", "SVO_main.py", "", False)
+    assert len(asked) == 2

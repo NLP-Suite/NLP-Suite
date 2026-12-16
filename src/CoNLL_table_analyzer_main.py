@@ -21,7 +21,6 @@ import GUI_theme_util as theme
 import IO_csv_util
 import IO_files_util
 import IO_user_interface_util
-import reminders_util
 import run_script_util
 import Stanford_CoreNLP_tags_util
 
@@ -1117,10 +1116,9 @@ advanced_analyses_var.trace_add("write", show_K_sentences)
 
 
 def basic_ticked():
-    if all_analyses_var.get():
-        reminders_util.checkReminder(
-            scriptName, reminders_util.title_options_CoreNLP_nn_parser, reminders_util.message_CoreNLP_nn_parser, True
-        )
+    # no reminder here (#580): ticking the analyses showed one about CoreNLP's neural-network parser whatever parser
+    #   made the table; run() skips the clause analysis of a table with no clause tags (and warns when it alone is
+    #   chosen), and CoreNLP's own parse still shows the reminder
     activate_all_options()
 
 

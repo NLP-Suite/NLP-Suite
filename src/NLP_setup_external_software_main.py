@@ -483,33 +483,12 @@ if missing_external_software == "":
     missing_software_var.set("All external software has been installed")
     error = False
 else:
-    # must be displayed at the end after the whole GUI has been laid
     error = True
     temp_missing_external_software = missing_external_software.replace("\n\n", ", ")[:-2]
     missing_software_var.set(temp_missing_external_software)
-    if not os.path.isfile(os.path.join(GUI_IO_util.configPath, config_filename)):
-        mb.showwarning(
-            title="External software installation",
-            message="The following external software is not set up. All of it is optional: the default parser (Stanza) and the default maps (Python folium) need none of it. Only the algorithms that use the software listed below will not run.\n\n"
-            + str(missing_external_software)
-            + "\nDownload means to open the sotware website to get a copy of the software on your machine (you must be connected to the internet);"
-            "\nInstall means to select the folder where you downloaded the software so that the NLP Suite knows where to find it."
-            '\n\nPlease, using the dropdown menu "Software download", or "Software install" if you have already downloaded the listed software, and download or install the listed software.'
-            "\n\nYou can download and/or install all external software separately, downloading all listed software first, "
-            "and later install all downloaded software (advised if internet connection time is a premium)."
-            "\n\nYou can also download and/or install a specific external software required to run a specific algorithm (not all external software is required at all times).",
-        )
-    else:
-        mb.showwarning(
-            title="External software installation error",
-            message="The following external software have not been found or have been found with errors (e.g., you may have moved or renamed the Stanford CoreNLP directory) in the config file NLP_setup_external_software_config.csv:\n\n"
-            + str(missing_external_software)
-            + '\n\nSome of the algorithms that require the software listed above will not run.\n\nPlease, using the dropdown menu "Software download" and "Software install", select the software to download and/or install.',
-        )
-    answer = tk.messagebox.askyesno("Warning", "Do you want to watch the video on how to setup external software?")
-    if answer:
-        GUI_util.videos_dropdown_field.set("Setup external software")
-        # GUI_util.watch_video(videos_lookup, scriptName)
+    # no popup at opening (#580): two warnings listed the software this row shows, and a question offered the video
+    #   the Videos menu offers; that it is all optional, and what download and install mean, is the row's help
+    #   (lib/help_text.json); a tool that needs a missing program still says so when it runs
 
 missing_external_software_upon_entry = missing_software_var.get()
 

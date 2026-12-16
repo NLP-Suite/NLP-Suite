@@ -813,6 +813,10 @@ def save_software_config(existing_software_config, missing_software_string, sile
 # return software_dir, software_url, missing_software, errorFound
 
 
+# the programs the user chose not to set up when a tool asked: not asked again while the window is open (#580)
+_declined = set()
+
+
 def get_external_software_dir(
     calling_script, software_name_checked, silent, only_check_missing, install_download="", errorFound=False
 ):
@@ -1064,8 +1068,13 @@ def display_download_installation_messages(
             "where you can download and install this and any other required external software."
             "\n\nDO YOU WANT TO OPEN THE GUI?"
         )
+        if not silent and software_name in _declined:
+            # asked once a window (#580): SVO asked three times in a run, once for each Gephi graph
+            return software_dir, title, opening_message, "", installation_message
         if not silent:
             answer = tk.messagebox.askyesno(software_name + " installation", opening_message)
+            if not answer:
+                _declined.add(software_name)
             if answer:
                 download_message = ""
                 run_script_util.run_script("NLP_setup_external_software_main.py")
