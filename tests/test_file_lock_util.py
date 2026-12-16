@@ -59,6 +59,7 @@ def test_the_dialog_names_the_file_and_what_to_do():
 
 def _real_IO_csv_util():
     spec = importlib.util.spec_from_file_location("IO_csv_util_real", os.path.join(ROOT, "src", "IO_csv_util.py"))
+    assert spec is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)  # type: ignore[union-attr]
     return module
@@ -87,14 +88,14 @@ def test_windows_a_really_locked_csv_is_recognized(tmp_path):
     f = tmp_path / "NLP_CoNLL.csv"
     f.write_text("ID,Form\n1,a\n", encoding="utf-8")
     with open(f, "r+b") as holder:
-        msvcrt.locking(holder.fileno(), msvcrt.LK_NBLCK, 10)
+        msvcrt.locking(holder.fileno(), msvcrt.LK_NBLCK, 10)  # type: ignore[attr-defined]  # Windows only
         try:
             with pytest.raises(PermissionError) as raised:
                 io_csv.get_csv_data(str(f), True)
             assert fl.held_by_another_program(raised.value) == str(f)
         finally:
             holder.seek(0)
-            msvcrt.locking(holder.fileno(), msvcrt.LK_UNLCK, 10)
+            msvcrt.locking(holder.fileno(), msvcrt.LK_UNLCK, 10)  # type: ignore[attr-defined]
 
 
 def test_other_errors_say_what_the_system_said_not_that_the_file_is_open(tmp_path):

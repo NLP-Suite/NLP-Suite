@@ -139,8 +139,8 @@ def bert_predictor():
     _, BERT_util, _ = _suite_modules()
     from transformers import AutoModelForTokenClassification, AutoTokenizer, pipeline
 
-    nlp = pipeline(
-        "ner",
+    nlp = pipeline(  # type: ignore[call-overload]  # pyright picks the wrong overload for "ner"
+        "ner",  # type: ignore[arg-type]
         model=AutoModelForTokenClassification.from_pretrained(BERT_util.NER_MODEL_ID),
         tokenizer=AutoTokenizer.from_pretrained(BERT_util.NER_MODEL_ID),
         aggregation_strategy=BERT_util.NER_AGGREGATION,
@@ -192,7 +192,7 @@ def table(result):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("litbank")
     parser.add_argument("--model", choices=("gliner", "bert"), required=True)
     parser.add_argument("--gliner", default=None, help="a GLiNER checkpoint (default: GLiNER_util.MODEL_ID)")

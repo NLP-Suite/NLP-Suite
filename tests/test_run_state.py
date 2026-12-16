@@ -31,7 +31,7 @@ def _run_state_functions(reason):
     }
     for node in tree.body:
         if isinstance(node, ast.FunctionDef) and node.name in ("_set_run_state", "enable_run"):
-            exec(ast.get_source_segment(source, node), namespace)
+            exec(ast.get_source_segment(source, node) or "", namespace)
     return namespace
 
 
@@ -66,7 +66,7 @@ def _module_level_run_on(path):
             and any(k.arg == "state" and ast.unparse(k.value) == "'normal'" for k in node.keywords)
         ):
             found.append(node.lineno)
-        stack.extend(ast.iter_child_nodes(node))
+        stack.extend(ast.iter_child_nodes(node))  # type: ignore[arg-type]
     return found
 
 

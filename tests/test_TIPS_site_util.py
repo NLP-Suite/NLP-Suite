@@ -79,6 +79,7 @@ def _tips_util(monkeypatch, tmp_path, answers, files=()):
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     spec = importlib.util.spec_from_file_location("TIPS_util_real", os.path.join(root, "src", "TIPS_util.py"))
+    assert spec is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)  # type: ignore[union-attr]
     tips = tmp_path / "TIPS"

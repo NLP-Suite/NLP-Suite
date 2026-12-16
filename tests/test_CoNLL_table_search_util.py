@@ -126,8 +126,9 @@ def _spacy_table():
 
 def _issue_search(header, rows):
     header, data = CoNLL_util.normalize_to_canonical(header, rows)
+    assert data is not None
     found = []
-    for sentence in CoNLL_util.CoNLL_record_division(data):
+    for sentence in CoNLL_util.CoNLL_record_division(data) or []:
         if sentence:
             found += search_util.query_sentence("*", sentence, "FORM", "VB*", search_util.ud_deprel("aux:pass"))
     return found

@@ -149,6 +149,7 @@ def test_file_tail_shows_what_getFilename_shows(tmp_path, monkeypatch):
     import types
 
     spec = importlib.util.spec_from_file_location("IO_files_util_real", os.path.join(SRC, "IO_files_util.py"))
+    assert spec is not None and spec.loader is not None
     io_files = types.SimpleNamespace()
     real = importlib.util.module_from_spec(spec)
     try:
