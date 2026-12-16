@@ -8,6 +8,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ### Right results
 - **Verb voice: one passive no longer makes the next verbs passive.** In the CoNLL table analyzer's verb analysis, a passive auxiliary ("was" in "was eaten") made every later past participle passive, into the next sentences, until a verb of another kind came: in "It was eaten. Born in Paris. They had gone." all three were passive. Each auxiliary now counts only for the verb it belongs to in the parse, and "was caught and eaten" is still two passives. On spaCy's tables no verb was ever passive (spaCy writes "auxpass", and its tables do not say which verbs are past participles); now the passive auxiliary decides. On the sample book reviews: Stanza 29 passive verbs instead of 30, spaCy 29 instead of 0. Counts computed before will change (#1561).
+- **Statistics: the column headed "Count" is headed "Sum".** It always held the sum of a column's values (VADER's statistics gave Sentence ID a "Count" of 7782: the sum of the sentence numbers), in the statistics of every numeric column and in those grouped by a field (Statistics csv, and the statistics the charts write). The values are the same; only the header changes.
 
 ## v1.6.59
 

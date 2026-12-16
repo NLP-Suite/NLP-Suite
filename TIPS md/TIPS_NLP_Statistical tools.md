@@ -39,7 +39,7 @@ Faulkner scores as easier reading than a newspaper column: his dialogue is in sh
 
 Select a csv file, then tick one or more of:
 
-- **Compute statistics on all csv-file fields (numeric fields only)**: for each numeric column, the count, mean, mode, median, standard deviation, minimum, maximum, skewness, kurtosis and the 25%, 50% and 75% quantiles. The **Count** column is the sum of the column's values.
+- **Compute statistics on all csv-file fields (numeric fields only)**: for each numeric column, the number of documents, the sum, mean, mode, median, standard deviation, minimum, maximum, skewness, kurtosis and the 25%, 50% and 75% quantiles. The **Sum** column is the sum of the column's values (headed **Count** before version 1.6.60).
 - **Compute frequencies of a csv-file field**: how many times each value of the **csv field** occurs. **Group by** counts them separately for each value of another column (the frequencies of each NER tag per document, say); **Hover-over** picks the columns whose values show when you point at a bar (Excel charts only).
 - **Hypothesis tests**, with the columns they need in the rows below the menu (**Value column**, **Group column**, **Word column**, **Freq column 1**, **Freq column 2**, **Corpus ID column**).
 

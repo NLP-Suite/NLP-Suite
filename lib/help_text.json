@@ -674,7 +674,7 @@
   "all_csv_stats": [
    "Please, tick the checkbox if you wish to compute basic statistics on all the numeric fields of a csv file.",
    "In INPUT the script expects a csv file.",
-   "In OUTPUT, the script generates a csv file of statistics for each numeric field in the input csv file: Count, Mean, Mode, Median, Standard deviation, Minimum, Maximum, Skewness, Kurtosis, 25% quantile, 50% quantile; 75% quantile."
+   "In OUTPUT, the script generates a csv file of statistics for each numeric field in the input csv file: Number of documents, Sum, Mean, Mode, Median, Standard deviation, Minimum, Maximum, Skewness, Kurtosis, 25% quantile, 50% quantile; 75% quantile."
   ],
   "csv_field_freq": [
    "Please, tick the checkbox if you wish to compute the frequency of a specific field of a csv file. Only one field can be currently selected. But multiple group-by fields and hover-over fields can be selected.",

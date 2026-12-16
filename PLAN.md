@@ -18,7 +18,6 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **Wrong results**
 
-2. **Statistics "Count" column** holds the sum [Tech debt]: the header becomes "Sum".
 
 **Works in a classroom**
 

@@ -267,7 +267,6 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 Measured 18 Nov 2026 over `src/` (223 files).
 
 - **Silent failures:** no bare `except:` is left, and since 1.6.56 the user-facing handlers of `IO_files_util`, `charts_util` (the all-charts function) and `file_filename_util` report in a window (`IO_user_interface_util.report_not_produced`). Left: `pass`/`print` handlers in the other modules; most are per-row or per-sentence and rightly go on. Next by size: `DB_PCACE_data_analysis_util`, `corpus_profiler_util`, `statistics_txt_util`.
-- **Statistics "Count" column:** `statistics_csv_util.ungrouped_stats_row` writes the column's sum under the header "Count" (as 1.6.49 did; seen in the 1.6.56 checks: VADER's Sentence ID "Count" 7782). Rename the header "Sum", or add a real count; either changes output, so a CHANGELOG line.
 - **PDF to Word on the Mac:** `test_file_converter_util_pdf.py::TestPdfToDocx::test_the_docx_holds_both_the_text_and_every_image` fails in `~/envs/NLP313` (2 of 3 images placed, 7 Dec), on `roberto` too; CI (Ubuntu) passes. Find which package version differs from CI's and whether the zip's `python-env` has it.
 - **Hygiene:** 496 unused variables (F841); about 900 `print()` calls (move to `logging` over time). Large modules (lines): `DB_PCACE_data_analysis_util` 7,731 · `charts_util` 5,620 · `corpus_profiler_util` 4,191 · `Stanford_CoreNLP_util` 3,563 · `statistics_txt_util` 3,033. When you open one for a feature, pull testable helpers out instead of adding in place.
 

@@ -185,9 +185,27 @@ def _plain(value):
     return value
 
 
+# the statistics of a numeric column, in the order of the ungrouped and grouped statistics files' columns. The
+# first is the sum of the values (pandas' "sum"), headed "Count" until 1.6.60
+STATS_HEADERS = [
+    "Sum",
+    "Mean",
+    "Mode",
+    "Median",
+    "Standard deviation",
+    "Minimum",
+    "Maximum",
+    "Skewness",
+    "Kurtosis",
+    "25% quantile",
+    "50% quantile",
+    "75% quantile",
+]
+
+
 def ungrouped_stats_row(series, nDocs):
     """The statistics of one numeric column, in the order of the *_ungroup_stats.csv headers after "Column header":
-    documents, count (the column's sum), mean, mode, median, standard deviation, minimum, maximum, skewness,
+    documents, sum, mean, mode, median, standard deviation, minimum, maximum, skewness,
     kurtosis, 25%, 50% and 75% quantiles. Values are plain numbers; several modes share one cell ("1.5; 4.0").
     Skewness and kurtosis are empty when there are too few values (3 and 4 needed). (#1837)"""
     modes = [_plain(m) for m in series.mode()]
@@ -236,19 +254,7 @@ def compute_csv_column_statistics_NoGroupBy(
     headers = [
         "Column header",
         "Number of documents",
-        "Count",
-        "Mean",
-        "Mode",
-        "Median",
-        "Standard deviation",
-        "Minimum",
-        "Maximum",
-        "Skewness",
-        "Kurtosis",
-        "25% quantile",
-        "50% quantile",
-        "75% quantile",
-    ]
+    ] + STATS_HEADERS
     stats.append(headers)
     for currentColumn in loopValue:
         # reading csv file
@@ -289,20 +295,7 @@ def compute_csv_column_statistics_NoGroupBy(
         filesToOpen.append(outputFilename)
 
     # NoGroupBy
-    headers_stats = [
-        "Count",
-        "Mean",
-        "Mode",
-        "Median",
-        "Standard deviation",
-        "Minimum",
-        "Maximum",
-        "Skewness",
-        "Kurtosis",
-        "25% quantile",
-        "50% quantile",
-        "75% quantile",
-    ]
+    headers_stats = STATS_HEADERS
 
     if chartPackage != "No charts":
         column_name_to_be_plotted = headers_stats[1]  # Mean
@@ -487,20 +480,7 @@ def compute_csv_column_statistics_groupBy(
         ]
     df_group = pd.concat(df_list, axis=0)
     # putting data into the original headers
-    headers_stats = [
-        "Count",
-        "Mean",
-        "Mode",
-        "Median",
-        "Standard deviation",
-        "Minimum",
-        "Maximum",
-        "Skewness",
-        "Kurtosis",
-        "25% quantile",
-        "50% quantile",
-        "75% quantile",
-    ]
+    headers_stats = STATS_HEADERS
     df_group.columns = headers_stats
     df_group.to_csv(outputFilename, encoding="utf-8")
     filesToOpen.append(outputFilename)
@@ -511,7 +491,7 @@ def compute_csv_column_statistics_groupBy(
         column_name_to_be_plotted = column_name_to_be_plotted + ", " + headers_stats[7]  # Skewness
         column_name_to_be_plotted = column_name_to_be_plotted + ", " + headers_stats[8]  # Kurtosis
         # Plot Mean, Mode, Skewness, Kurtosis
-        # headers_stats = ['Count', 'Mean', 'Mode', 'Median', 'Standard deviation', 'Minimum', 'Maximum',
+        # headers_stats = ['Sum', 'Mean', 'Mode', 'Median', 'Standard deviation', 'Minimum', 'Maximum',
         #                  'Skewness', 'Kurtosis', '25% quantile', '50% quantile', '75% quantile']
 
         columns_to_be_plotted_xAxis = []
@@ -557,7 +537,7 @@ def compute_csv_column_statistics_groupBy(
     return filesToOpen
 
 
-# The function will provide several statistical measure for a csv field values: 'Count', 'Mean', 'Mode', 'Median', 'Standard deviation', 'Minimum', 'Maximum',
+# The function will provide several statistical measure for a csv field values: 'Sum', 'Mean', 'Mode', 'Median', 'Standard deviation', 'Minimum', 'Maximum',
 #   csv field values MUST be NUMERIC!
 #   'Skewness', 'Kurtosis', '25% quantile', '50% quantile', '75% quantile'
 #   it will provide statistics both ungrouped and grouped by Document ID

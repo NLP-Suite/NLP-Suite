@@ -47,7 +47,7 @@ def test_a_row_has_one_plain_number_per_statistic(real_pd):
     s = real_pd.Series([1, 2, 2, 3, 7], name="Words")
     row = ungrouped_stats_row(s, 3)
     assert len(row) == 13
-    assert row[:5] == [3, 15, 3.0, 2, 2.0]  # documents, count (sum), mean, mode, median
+    assert row[:5] == [3, 15, 3.0, 2, 2.0]  # documents, sum, mean, mode, median
     assert row[6:8] == [1, 7]  # minimum, maximum
     assert all(type(v) in (int, float, str) for v in row)
     assert not any("np." in str(v) or "dtype" in str(v) for v in row)
@@ -64,3 +64,21 @@ def test_too_few_values_for_skewness_give_empty_cells_not_nan_text(real_pd):
     row = ungrouped_stats_row(real_pd.Series([5, 5]), 1)
     assert len(row) == 13
     assert row[8] == "" and row[9] == ""  # skewness, kurtosis need 3 and 4 values
+
+
+def _stats_headers():
+    for node in _tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "STATS_HEADERS":
+            return ast.literal_eval(node.value)
+    raise AssertionError("statistics_csv_util has no STATS_HEADERS")
+
+
+def test_the_sum_is_headed_sum_not_count():
+    # the column held the sum of the values under the header "Count" (VADER's Sentence ID "Count" 7782),
+    # in the ungrouped and the grouped statistics alike (their aggregation is pandas' "sum")
+    headers = _stats_headers()
+    assert headers[0] == "Sum"
+    assert "Count" not in headers
+    assert len(headers) == 12  # ungrouped_stats_row's values after the number of documents
+    src = open(_SRC, encoding="utf-8").read()
+    assert src.count('"Count",') == 0
