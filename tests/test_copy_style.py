@@ -140,6 +140,7 @@ def test_file_types_are_written_in_lower_case():
 # check of a directory dialog's title, a TIPS pdf's file name, and sentences written all in capitals
 _IO_CAPS_KEPT = re.compile(
     r"(INPUT|OUTPUT) (FILE|DIR)\b|^[\"']INPUT[\"']$|INPUT-OUTPUT options\.pdf|[A-Z]{3,} [A-Z]{3,} [A-Z]{3,}|INPUT MUST BE"
+    r"|Not in INPUT dictionary"  # a value in the WordNet output tables, which the sweep compares across versions
 )
 
 
