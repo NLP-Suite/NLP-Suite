@@ -17,7 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "TIPS md"))
 import build_tips  # noqa: E402 (last_changed: the date a page's source last changed, as on its pdf)
@@ -209,11 +209,24 @@ def headings_down(md):
     return "\n".join(out)
 
 
-def front(title, position, extra="", source=None):
+# "Edit this page" opens the page's own source on roberto in GitHub's editor (students edit the TIPS there and open a
+# pull request from their fork): TIPS md/<name>.md or docs/wiki/<name>.md, not the copy sync.py writes
+EDIT_URL = "https://github.com/NLP-Suite/NLP-Suite/edit/roberto/"
+
+
+def edit_url(source):
+    """The GitHub editor's address for a page's source file (TIPS md/TIPS_NLP_Stopwords.md -> .../TIPS%20md/...)."""
+    rel = os.path.relpath(source, ROOT).replace(os.sep, "/")
+    return EDIT_URL + quote(rel)
+
+
+def front(title, position, extra="", source=None, offline=False):
     # last_update: the date the page's source (TIPS md/ or docs/wiki/) last changed, shown at the foot of the page;
     # the generated files are not in git, so Docusaurus could not find it itself
     updated = f"last_update:\n  date: {build_tips.last_changed(source)}\n" if source else ""
-    return f"---\ntitle: {json.dumps(title)}\nsidebar_position: {position}\n{extra}{updated}---\n\n"
+    # the offline copy (in the zip) has no edit link: it needs GitHub, and the copy is not where the text is kept
+    edit = f"custom_edit_url: {json.dumps(edit_url(source))}\n" if source and not offline else ""
+    return f"---\ntitle: {json.dumps(title)}\nsidebar_position: {position}\n{extra}{updated}{edit}---\n\n"
 
 
 # The site has four tabs, each with its own sidebar (sidebars.js): a section is a folder under its tab's folder.
@@ -375,7 +388,8 @@ def main(offline=False):
         md = headings_down(first_heading(title, md))
         pos = WIKI_SECTIONS[folder].index(name) + 1
         with open(os.path.join(OUT, path(folder), s + ".md"), "w", encoding="utf-8") as f:
-            f.write(front(title, pos, "slug: /\n" if name == "Home" else "", os.path.join(WIKI, name + ".md")) + md)
+            source = os.path.join(WIKI, name + ".md")
+            f.write(front(title, pos, "slug: /\n" if name == "Home" else "", source, offline) + md)
 
     pages = []
     for name, (folder, s) in placed.items():
@@ -408,7 +422,7 @@ def main(offline=False):
         counts[folder] = counts.get(folder, 0) + 1
         with open(os.path.join(OUT, path(folder), s + ".md"), "w", encoding="utf-8") as f:
             position = TIPS_PLACES[name][1] if name in TIPS_PLACES else 100 + counts[folder]
-            f.write(front(page_title, position, source=os.path.join(TIPS, name + ".md")) + md)
+            f.write(front(page_title, position, source=os.path.join(TIPS, name + ".md"), offline=offline) + md)
     summary = ", ".join(f"{folder} {n}" for folder, n in counts.items())
     sys.stdout.write(f"{sum(counts.values())} TIPS and {len(pages_written)} wiki pages: {summary}\n")
 

@@ -109,3 +109,33 @@ def test_the_offline_build_has_no_search_and_uses_the_hash_router():
     assert "baseUrl: offline ? '/'" in config
     assert "themes: offline\n    ? []" in config
     assert "clientModules: offline ? ['./src/offline/scroll-to-section.js']" in config
+
+
+def test_edit_this_page_opens_the_source_on_roberto():
+    """Students edit a TIPS in GitHub's editor from the site's "Edit this page": the link goes to the Markdown the page
+    is written from (TIPS md/, docs/wiki/), not to the copy sync.py writes, with the space in "TIPS md" escaped."""
+    sync = _sync()
+    url = sync.edit_url(os.path.join(sync.TIPS, "TIPS_NLP_SVO extraction and visualization.md"))
+    assert url == (
+        "https://github.com/NLP-Suite/NLP-Suite/edit/roberto/TIPS%20md/TIPS_NLP_SVO%20extraction%20and%20visualization.md"
+    )
+    assert sync.edit_url(os.path.join(sync.WIKI, "Home.md")).endswith("/edit/roberto/docs/wiki/Home.md")
+
+
+def test_every_source_has_an_edit_link_on_the_site_and_none_offline():
+    sync = _sync()
+    source = os.path.join(sync.TIPS, "TIPS_NLP_Stopwords.md")
+    assert "custom_edit_url:" in sync.front("Stopwords", 1, source=source)
+    assert "custom_edit_url:" not in sync.front("Stopwords", 1, source=source, offline=True)
+    assert "custom_edit_url:" not in sync.front("Tools", 1)  # a section's index page has no source of its own
+
+
+def test_every_edit_link_names_a_file_in_the_repository():
+    from urllib.parse import unquote
+
+    sync = _sync()
+    sources = [os.path.join(sync.TIPS, f) for f in os.listdir(sync.TIPS) if f.endswith(".md")]
+    sources += [os.path.join(sync.WIKI, f) for f in os.listdir(sync.WIKI) if f.endswith(".md")]
+    for source in sources:
+        rel = unquote(sync.edit_url(source).removeprefix(sync.EDIT_URL))
+        assert os.path.isfile(os.path.join(ROOT, rel)), rel
