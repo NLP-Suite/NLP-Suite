@@ -256,8 +256,10 @@ def compute_csv_column_statistics_NoGroupBy(
         "Number of documents",
     ] + STATS_HEADERS
     stats.append(headers)
-    for currentColumn in loopValue:
-        # reading csv file
+    # the csv is read once, not once per column (it was read again for each column, 1.6.60), and only when there is a
+    # column to do, as before
+    loopValue = list(loopValue)
+    if loopValue:
         try:
             # squeeze 1 dimensional axis objects into scalars
             # This method is most useful when you don’t know if your object is a Series or DataFrame,
@@ -274,20 +276,22 @@ def compute_csv_column_statistics_NoGroupBy(
                 + "\n\nhas character encoding that breaks the code. The statistical function only works with utf-8 compliant files.\n\nPlease, check your input file encoding and try again!",
             )
             return None
-        if not pandas_compat_util.is_text_column(df.iloc[:, currentColumn]):  # alphabetic field; do NOT process
-            currentName = df.iloc[:, currentColumn].name
-            # currentStats=df.iloc[:, currentColumn].describe()
-            inputFile_headers = IO_csv_util.get_csvfile_headers(inputFilename)
-            # get maximum number of documents in Document ID iff there is a Document ID field
-            if "Document ID" in inputFile_headers:
-                docIDColumn = IO_csv_util.get_columnNumber_from_headerValue(
-                    inputFile_headers, "Document ID", inputFilename
-                )
-                nDocs = df.iloc[:, docIDColumn].max()
-            else:
-                nDocs = 1
-            currentLine = [currentName] + ungrouped_stats_row(df.iloc[:, currentColumn], nDocs)
-            stats.append(currentLine)
+        nDocs = None
+        for currentColumn in loopValue:
+            if not pandas_compat_util.is_text_column(df.iloc[:, currentColumn]):  # alphabetic field; do NOT process
+                currentName = df.iloc[:, currentColumn].name
+                if nDocs is None:  # at the first numeric column, as before
+                    inputFile_headers = IO_csv_util.get_csvfile_headers(inputFilename)
+                    # get maximum number of documents in Document ID iff there is a Document ID field
+                    if "Document ID" in inputFile_headers:
+                        docIDColumn = IO_csv_util.get_columnNumber_from_headerValue(
+                            inputFile_headers, "Document ID", inputFilename
+                        )
+                        nDocs = df.iloc[:, docIDColumn].max()
+                    else:
+                        nDocs = 1
+                currentLine = [currentName] + ungrouped_stats_row(df.iloc[:, currentColumn], nDocs)
+                stats.append(currentLine)
         # stats.to_csv(outputFilename, encoding='utf-8')
     if len(stats) > 0:
         df = pd.DataFrame(stats)
