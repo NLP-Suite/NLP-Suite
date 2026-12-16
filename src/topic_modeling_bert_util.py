@@ -70,20 +70,17 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
 
     # the model chosen in the Parser & language setup, or bge-small-en-v1.5 (all-MiniLM-L6-v2, BERTopic's own, before 1.6.57)
     embedding_model = embedding_model_util.model_for("BERTopic")
-    _cache_dir = os.path.join(
-        os.path.expanduser("~"), ".cache", "huggingface", "hub", embedding_model_util.cache_folder_name(embedding_model)
-    )
-    if not os.path.isdir(_cache_dir):
-        import IO_user_interface_util
+    import IO_internet_util
 
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            6000,
-            "BERT model download",
-            f'Downloading the BERT model "{embedding_model}" for the first time.\n\nThis is a one-time download. Please be patient.',
-            False,
-        )
-    sentence_model = SentenceTransformer(embedding_model)
+    sentence_model = IO_internet_util.load_model(
+        "BERTopic Topic Modeling",
+        lambda: SentenceTransformer(embedding_model),
+        'the embedding model "' + embedding_model + '"',
+        repo_ids=[embedding_model],
+        window=GUI_util.window,
+    )
+    if sentence_model is None:
+        return []
     embeddings = sentence_model.encode(docs, show_progress_bar=True)
     vectorizer_model = CountVectorizer(stop_words="english")
     # BERTopic's own default UMAP, plus the seed (which also makes UMAP run on one core)

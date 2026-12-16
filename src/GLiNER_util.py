@@ -125,6 +125,24 @@ def rows(predictions, sentence, sentenceID, documentID, document, *, labels=None
     return out
 
 
+# the encoder GLiNER's configuration names: its tokenizer and configuration (2 MB) are fetched with the model
+BACKBONE_ID = "microsoft/deberta-v3-base"
+
+
+def load_GLiNER():
+    """The GLiNER model, only the safetensors weights: the repo also has the same weights as pytorch_model.bin,
+    which from_pretrained(MODEL_ID) downloads too (1.5 GB in all instead of 0.75). Offline, snapshot_download
+    returns the cached folder whatever it holds, so a download stopped halfway raises FileNotFoundError here."""
+    from gliner import GLiNER
+    from huggingface_hub import snapshot_download
+
+    path = snapshot_download(MODEL_ID, allow_patterns=["*.json", "*.safetensors"])
+    files = os.listdir(path)
+    if "gliner_config.json" not in files or not any(f.endswith(".safetensors") for f in files):
+        raise FileNotFoundError("The GLiNER model in " + path + " is incomplete")
+    return GLiNER.from_pretrained(path)
+
+
 def NER_tags_GLiNER(  # noqa: PLR0917 (the signature of BERT_util.NER_tags_BERT, which NER_main calls alike)
     window, inputFilename, inputDir, outputDir, configFileName, chartPackage, dataTransformation, NERs="", own=""
 ):
@@ -133,29 +151,17 @@ def NER_tags_GLiNER(  # noqa: PLR0917 (the signature of BERT_util.NER_tags_BERT,
     )
     if not inputDocs:
         return []
-    if not IO_internet_util.check_internet_availability_warning("GLiNER_util.py (Function GLiNER NER)"):
-        return []
-
-    cache_dir = os.path.join(
-        os.path.expanduser("~"), ".cache", "huggingface", "hub", "models--" + MODEL_ID.replace("/", "--")
-    )
-    if not os.path.isdir(cache_dir):
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            6000,
-            "GLiNER model download",
-            'Downloading the GLiNER model "' + MODEL_ID + '" for the first time (about 0.75 GB).\n\n'
-            "This is a one-time download. Please be patient, it may take several minutes.",
-            False,
-        )
-    from gliner import GLiNER
-    from huggingface_hub import snapshot_download
-
     from Stanza_functions_util import sentence_split_stanza_text, stanzaPipeLine
 
-    # only the safetensors weights: the repo also has the same weights as pytorch_model.bin, which
-    # from_pretrained(MODEL_ID) downloads too (1.5 GB in all instead of 0.75)
-    model = GLiNER.from_pretrained(snapshot_download(MODEL_ID, allow_patterns=["*.json", "*.safetensors"]))
+    model = IO_internet_util.load_model(
+        "GLiNER_util.py (Function GLiNER NER)",
+        load_GLiNER,
+        'the GLiNER model "' + MODEL_ID + '"',
+        repo_ids=[MODEL_ID, BACKBONE_ID],
+        window=GUI_util.window,
+    )
+    if model is None:
+        return []
     labels = labels_for(NERs, own)  # the selected tags and the user's own types (1.6.57)
     prompts = list(labels)
 

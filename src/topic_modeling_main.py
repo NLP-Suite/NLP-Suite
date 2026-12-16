@@ -110,7 +110,15 @@ def run():
     if Gensim_var:
         label = "Gensim"
 
-    if not IO_internet_util.check_internet_availability_warning(label + " Topic Modeling"):
+    # Gensim and MALLET run on this computer; ask about the internet only when something must be downloaded:
+    # MALLET in a source checkout, Gensim's spaCy model. BERTopic's embedding model asks when it loads.
+    if MALLET_var:
+        missing = IO_libraries_util.bundled_MALLET_dir() is None
+    elif Gensim_var:
+        missing = IO_internet_util.parser_model_missing("spaCy", "en")
+    else:
+        missing = False
+    if not IO_internet_util.internet_needed(label + " Topic Modeling", missing):
         return
 
     if num_topics == 20:

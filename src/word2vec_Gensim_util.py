@@ -73,9 +73,13 @@ def run_Gensim_word2vec(
         GUI_util.window, 2000, "Analysis start", "Started running Gensim Word2Vec at", True
     )
 
+    import basic_NLP_util
     import IO_internet_util
 
-    if not IO_internet_util.check_internet_availability_warning("Word2Vec_Gensim_util.py"):
+    # Gensim trains on this computer; only the model of the parser set in Parser & language may need a download
+    if not IO_internet_util.internet_needed(
+        "Word2Vec_Gensim_util.py", IO_internet_util.parser_model_missing(*basic_NLP_util._read_config_basics())
+    ):
         return
 
     # compute only distances if inputFile is csv

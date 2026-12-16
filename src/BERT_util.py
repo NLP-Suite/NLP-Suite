@@ -125,12 +125,25 @@ def trim_entity(word):
     return word
 
 
+NER_MODEL_ID = "djagatiya/ner-roberta-base-ontonotesv5-englishv4"
+
+
 def NER_tags_BERT(
     window, inputFilename, inputDir, outputDir, configFileName, mode, chartPackage, dataTransformation, NERs=""
 ):
-    _bert_first_download_alert("djagatiya/ner-roberta-base-ontonotesv5-englishv4")
-    tokenizer = AutoTokenizer.from_pretrained("djagatiya/ner-roberta-base-ontonotesv5-englishv4")
-    model = AutoModelForTokenClassification.from_pretrained("djagatiya/ner-roberta-base-ontonotesv5-englishv4")
+    loaded = IO_internet_util.load_model(
+        "BERT_util.py (Function BERT NER)",
+        lambda: (
+            AutoTokenizer.from_pretrained(NER_MODEL_ID),
+            AutoModelForTokenClassification.from_pretrained(NER_MODEL_ID),
+        ),
+        'the BERT NER model "' + NER_MODEL_ID + '"',
+        repo_ids=[NER_MODEL_ID],
+        window=GUI_util.window,
+    )
+    if loaded is None:
+        return
+    tokenizer, model = loaded
 
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
@@ -140,9 +153,6 @@ def NER_tags_BERT(
 
     result = []
     filesToOpen = []
-
-    if not IO_internet_util.check_internet_availability_warning("BERT_util.py (Function BERT NER)"):
-        return
 
     startTime = IO_user_interface_util.timed_alert(
         window, 2000, "Analysis start", "Started running BERT for NER annotators at", True, "", True
@@ -729,7 +739,17 @@ def sentiment_main(
 
     """
 
-    if not IO_internet_util.check_internet_availability_warning("BERT_util.py (Function sentiment_analysis_BERT)"):
+    # the model, downloaded the first time behind a window; sentiment_analysis_BERT reuses it
+    if (
+        IO_internet_util.load_model(
+            "BERT_util.py (Function sentiment_analysis_BERT)",
+            lambda: sentiment_pipeline(model_path),
+            'the sentiment model "' + model_path + '"',
+            repo_ids=[model_path],
+            window=GUI_util.window,
+        )
+        is None
+    ):
         return
 
     filesToOpen = []

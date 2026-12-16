@@ -169,7 +169,12 @@ def run():
         # check internet connection
         import IO_internet_util
 
-        if not IO_internet_util.check_internet_availability_warning("spaCy Sentiment Analysis"):
+        if not IO_internet_util.internet_needed(
+            "spaCy Sentiment Analysis",
+            IO_internet_util.parser_model_missing(
+                package if "spacy" in str(package).lower() else "spaCy", language_var
+            ),
+        ):
             return
         #     flag="true" do NOT produce individual output files when processing a directory; only merged file produced
         #     flag="false" or flag="" ONLY produce individual output files when processing a directory; NO  merged file produced
@@ -206,11 +211,7 @@ def run():
     # Stanford CORENLP  _______________________________________________________
 
     if SA_algorithm_var == "*" or CoreNLP_var == 1:
-        # check internet connection
-        import IO_internet_util
-
-        if not IO_internet_util.check_internet_availability_warning("Stanford CoreNLP Sentiment Analysis"):
-            return
+        # CoreNLP runs on this computer, with the models in its own folder: no internet needed
         #     flag="true" do NOT produce individual output files when processing a directory; only merged file produced
         #     flag="false" or flag="" ONLY produce individual output files when processing a directory; NO  merged file produced
 
@@ -250,7 +251,9 @@ def run():
         # check internet connection
         import IO_internet_util
 
-        if not IO_internet_util.check_internet_availability_warning("Stanza Sentiment Analysis"):
+        if not IO_internet_util.internet_needed(
+            "Stanza Sentiment Analysis", IO_internet_util.parser_model_missing("Stanza", language_var)
+        ):
             return
 
         annotator = "sentiment"

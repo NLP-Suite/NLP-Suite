@@ -133,6 +133,157 @@ def check_internet_availability_warning(script):
         return True
 
 
+def internet_needed(script, missing):
+    """Ask about the internet only when something has to be downloaded (1.6.60). True: go on.
+
+    missing: whether anything the run needs is not on disk yet. The tools that run a model asked before every run,
+    whether or not the model was there, and answering No ended the run, so they could not run offline. What really
+    uses the network (geocoding, DBpedia, YAGO, websites) asks with check_internet_availability_warning itself."""
+    if not missing:
+        return True
+    return check_internet_availability_warning(script)
+
+
+def parser_model_missing(package, language):
+    """Whether the model of a parser (spaCy or Stanza) for a language ('English' or 'en') still has to be
+    downloaded. CoreNLP's models are in its own folder: nothing to download."""
+    import basic_NLP_util
+
+    lang = basic_NLP_util._lang_code(language[0] if isinstance(language, list) and language else language)
+    package = str(package or "").lower()
+    if "spacy" in package:
+        import spacy_model_util
+
+        return not spacy_model_util.installed(
+            spacy_model_util.model_name(lang, spacy_model_util.is_transformer(package))
+        )
+    if "stanza" in package:
+        return not stanza_model_present(lang)
+    return False
+
+
+# What a first download of each Hugging Face model weighs: the files its load fetches (the weights, once), in MB.
+# Shown in the download window; a model not listed is shown without a size.
+MODEL_SIZES_MB = {
+    "urchade/gliner_medium-v2.1": 750,
+    "djagatiya/ner-roberta-base-ontonotesv5-englishv4": 500,
+    "cardiffnlp/twitter-roberta-base-sentiment-latest": 500,
+    "cardiffnlp/twitter-xlm-roberta-base-sentiment": 1100,
+    "BAAI/bge-small-en-v1.5": 130,
+    "BAAI/bge-base-en-v1.5": 440,
+    "sentence-transformers/all-MiniLM-L6-v2": 90,
+    "sentence-transformers/all-mpnet-base-v2": 420,
+    "sentence-transformers/all-distilroberta-v1": 330,
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": 470,
+    "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": 1100,
+    "bert-base-uncased": 440,
+    "biu-nlp/f-coref": 360,
+    "sapienzanlp/maverick-mes-litbank": 2000,
+}
+
+
+def huggingface_cache_dir(repo_id):
+    """The Hugging Face cache folder of a model (models--org--name), where its download is written."""
+    try:
+        import huggingface_hub.constants as hf_constants
+
+        hub = hf_constants.HF_HUB_CACHE
+    except ImportError:
+        hub = os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub")
+    return os.path.join(hub, "models--" + str(repo_id).replace("/", "--"))
+
+
+def size_text(mb):
+    """'about 750 MB', 'about 1.1 GB'; '' when not known."""
+    if not mb:
+        return ""
+    return "about " + (str(round(mb / 1000, 1)) + " GB" if mb >= 1000 else str(int(mb)) + " MB")
+
+
+def model_download_message(resource, size_mb=None):
+    """What the user reads while a model downloads."""
+    size = size_text(size_mb)
+    return (
+        "Downloading " + resource + (" (" + size + ")" if size else "") + ".\n\n"
+        "This happens only the first time it is used. It may take several minutes, depending on your internet "
+        "connection.\n\nThis window closes by itself when the download is done."
+    )
+
+
+class hub_offline:
+    """Hugging Face in offline mode inside this `with` block: a load uses the files on disk and raises OSError
+    (LocalEntryNotFoundError, OfflineModeIsEnabled...) when one is missing, without touching the network.
+    huggingface_hub and transformers read this constant on every call (is_offline_mode()), so it works at run time,
+    as xet_off does. The previous value is restored on the way out."""
+
+    def __enter__(self):
+        try:
+            import huggingface_hub.constants as hf_constants
+        except ImportError:
+            self._constants = None
+            return self
+        self._constants = hf_constants
+        self._previous = hf_constants.HF_HUB_OFFLINE
+        hf_constants.HF_HUB_OFFLINE = True
+        return self
+
+    def __exit__(self, *exc):
+        if self._constants is not None:
+            self._constants.HF_HUB_OFFLINE = self._previous
+        return False
+
+
+def _default_window():
+    """The GUI's Tk root when there is one (for modules that do not import GUI_util), else None."""
+    import tkinter
+
+    root = getattr(tkinter, "_default_root", None)
+    try:
+        return root if root is not None and root.winfo_exists() else None
+    except Exception:  # a destroyed root
+        return None
+
+
+def load_model(script, load, resource, *, repo_ids=(), window=None, size_mb=None):
+    """load() a Hugging Face model, downloading only what is not on disk, behind a window (1.6.60). Returns what
+    load() returns, or None when it could not be loaded (the reason has been shown in a dialog).
+
+    load() is first run with the Hub offline: when every file it needs is on disk it runs, with no question about
+    the internet and no window, whether or not there is a network. A file that is missing (a first run, or a download
+    stopped halfway: a cache folder that exists proves nothing) raises OSError; only then is the user asked about
+    the internet (internet_needed), and load() runs again in the background behind run_with_progress's window, which
+    names the model, gives its size (MODEL_SIZES_MB, the sum over repo_ids) and the MB written so far to the
+    repo_ids' cache folders, and closes by itself. A failure is shown in a dialog (report_download_failure).
+    Errors other than a missing file are raised as before."""
+    try:
+        with hub_offline():
+            return load()
+    except OSError as e:
+        print("Not on disk yet, to download for '" + script + "': " + type(e).__name__)  # noqa: T201
+    if not internet_needed(script, True):
+        return None
+    if size_mb is None:
+        size_mb = sum(MODEL_SIZES_MB.get(r, 0) for r in repo_ids) or None
+    loaded = {}
+
+    def work():
+        with xet_off():
+            loaded["model"] = load()
+
+    try:
+        run_with_progress(
+            work,
+            window if window is not None else _default_window(),
+            title="Model download",
+            message=model_download_message(resource, size_mb),
+            watch_dir=[huggingface_cache_dir(r) for r in repo_ids],
+        )
+    except Exception as e:  # a download or a load that failed: say why in a dialog
+        report_download_failure(script, e, resource)
+        return None
+    return loaded.get("model")
+
+
 def report_download_failure(script, err, resource="a language model"):
     """Show, in the GUI, WHY a model download failed.
 

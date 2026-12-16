@@ -747,3 +747,147 @@ def test_stanza_download_only_as_a_fallback():
             if isinstance(node, ast.Call) and ast.unparse(node.func) == "stanza.download" and id(node) not in handled:
                 bad.append(f"{f}:{node.lineno}")
     assert not bad, bad
+
+
+# Offline with the models on disk (1.6.60) -----------------------------------------------------------------------
+
+
+class _Hub:
+    """Stands in for huggingface_hub.constants: records the offline flag each load ran under."""
+
+    HF_HUB_OFFLINE = False
+    HF_HUB_DISABLE_XET = False
+    HF_HUB_CACHE = "/hub"
+
+
+def _fake_hub(monkeypatch):
+    hub = _Hub()
+    package = _module("huggingface_hub", constants=hub)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", package)
+    monkeypatch.setitem(sys.modules, "huggingface_hub.constants", hub)
+    return hub
+
+
+def _windows(monkeypatch):
+    shown = []
+
+    def run_with_progress(work, window=None, **kw):
+        shown.append(kw)
+        work()
+
+    monkeypatch.setattr(net, "run_with_progress", run_with_progress)
+    return shown
+
+
+def test_a_model_on_disk_loads_offline_with_no_question_and_no_window(monkeypatch):
+    hub = _fake_hub(monkeypatch)
+    rec = _offline(monkeypatch, answer=False)  # no network, and No to the question: neither may matter
+    shown = _windows(monkeypatch)
+    modes = []
+
+    def load():
+        modes.append(hub.HF_HUB_OFFLINE)
+        return "model"
+
+    assert net.load_model("tool", load, "the model", repo_ids=["org/name"]) == "model"
+    assert modes == [True]  # loaded from disk, the Hub offline
+    assert hub.HF_HUB_OFFLINE is False  # and put back
+    assert shown == [] and rec.errors == []
+
+
+def test_a_missing_file_asks_about_the_internet_and_stops_on_no(monkeypatch):
+    _fake_hub(monkeypatch)
+    _offline(monkeypatch, answer=False)
+    shown = _windows(monkeypatch)
+    calls = []
+
+    def load():
+        calls.append(1)
+        raise FileNotFoundError("model.safetensors")  # a first run, or a download stopped halfway
+
+    assert net.load_model("tool", load, "the model", repo_ids=["org/name"]) is None
+    assert calls == [1] and shown == []
+
+
+def test_a_missing_model_downloads_behind_a_window_with_its_name_and_size(monkeypatch):
+    hub = _fake_hub(monkeypatch)
+    monkeypatch.setattr(net, "internet_on", lambda: True)
+    shown = _windows(monkeypatch)
+    modes = []
+
+    def load():
+        modes.append(hub.HF_HUB_OFFLINE)
+        if hub.HF_HUB_OFFLINE:
+            raise OSError("not in the cache")
+        return "model"
+
+    model = net.load_model(
+        "tool", load, 'the GLiNER model "urchade/gliner_medium-v2.1"', repo_ids=["urchade/gliner_medium-v2.1"]
+    )
+    assert model == "model"
+    assert modes == [True, False]
+    (window,) = shown
+    assert 'the GLiNER model "urchade/gliner_medium-v2.1" (about 750 MB)' in window["message"]
+    assert "closes by itself" in window["message"]
+    assert window["watch_dir"] == [os.path.join("/hub", "models--urchade--gliner_medium-v2.1")]
+
+
+def test_a_failed_download_is_shown_in_a_dialog(monkeypatch):
+    _fake_hub(monkeypatch)
+    monkeypatch.setattr(net, "internet_on", lambda: True)
+    rec = _Recorder()
+    monkeypatch.setattr(net, "mb", rec)
+    _windows(monkeypatch)
+
+    def load():
+        raise OSError("Connection reset")
+
+    assert net.load_model("tool", load, "the model", repo_ids=["org/name"]) is None
+    assert rec.errors and "Connection reset" in rec.errors[0][1]
+
+
+def test_an_error_that_is_not_a_missing_file_is_raised(monkeypatch):
+    _fake_hub(monkeypatch)
+    shown = _windows(monkeypatch)
+
+    def load():
+        raise ValueError("bad configuration")
+
+    try:
+        net.load_model("tool", load, "the model")
+        raise AssertionError("not raised")
+    except ValueError:
+        pass
+    assert shown == []
+
+
+def test_internet_needed_asks_only_when_something_is_missing(monkeypatch):
+    rec = _offline(monkeypatch, answer=False)
+    assert net.internet_needed("tool", False) is True
+    assert net.internet_needed("tool", True) is False
+    assert rec.errors == []
+
+
+def test_size_text():
+    assert net.size_text(750) == "about 750 MB"
+    assert net.size_text(1100) == "about 1.1 GB"
+    assert net.size_text(None) == ""
+
+
+def test_model_tools_no_longer_ask_about_the_internet_before_every_run():
+    # they asked whether or not the model was on disk, and No ended the run (docs/future-work.md, Found for 1.6.60);
+    # the network tools (geocoding, DBpedia, YAGO, websites) keep the question
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    for name in (
+        "GLiNER_util.py",
+        "BERT_util.py",
+        "sentiment_analysis_main.py",
+        "shape_of_stories_main.py",
+        "topic_modeling_main.py",
+        "word2vec_Gensim_util.py",
+    ):
+        with open(os.path.join(src, name), encoding="utf-8") as f:
+            assert "check_internet_availability_warning(" not in f.read(), name
+    for name in ("GIS_geocode_util.py", "knowledge_graphs_main.py"):
+        with open(os.path.join(src, name), encoding="utf-8") as f:
+            assert "check_internet_availability_warning(" in f.read(), name
