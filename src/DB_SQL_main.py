@@ -483,7 +483,7 @@ def _auto_build_sqlite(*args):
                 message="No SQLite database available.\n\nThe input directory\n\n"
                 + in_dir
                 + "\n\ncontains no xlsx or csv data files and no SQLite database, so there is "
-                "nothing to query.\n\nThis script needs an INPUT directory that is one of:\n\n"
+                "nothing to query.\n\nThis script needs an input directory that is one of:\n\n"
                 "1. a PC-ACE export folder (the usual case: its tables also get the PC-ACE "
                 "column names); or\n\n"
                 "2. any folder of xlsx/csv data files sharing overlapping ID fields, from which an "
@@ -1787,7 +1787,7 @@ import_query_button = tk.Button(
     width=15,
     text="Import SQL query",
     state="disabled",
-    command=lambda: import_query(window, "Select INPUT SQL query file", [("SQL files", "*.txt")]),
+    command=lambda: import_query(window, "Select input SQL query file", [("SQL files", "*.txt")]),
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate + 770, y_multiplier_integer, import_query_button, True
@@ -1825,8 +1825,8 @@ def get_csv_file(window, title, fileType):
 csv_file_button = tk.Button(
     window,
     width=GUI_IO_util.select_file_directory_button_width,
-    text="Select INPUT csv file",
-    command=lambda: get_csv_file(window, "Select INPUT csv file", [("csv files", "*.csv")]),
+    text="Select input csv file",
+    command=lambda: get_csv_file(window, "Select input csv file", [("csv files", "*.csv")]),
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, csv_file_button, True
@@ -1846,7 +1846,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.IO_configuration_menu,
-    "Open INPUT csv file",
+    "Open input csv file",
 )
 
 csv_file = theme.file_field(GUI_IO_util.tool_parent(window), csv_file_var)
@@ -1873,7 +1873,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.open_setup_x_coordinate,
-    "Click to clear the INPUT csv file field.",
+    "Click to clear the input csv file field.",
 )
 
 # SQL query name — no longer on a separate row.
@@ -2075,7 +2075,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Use the dropdown menu to open a related GUI. Each one opens on the SAME corpus you are "
-        "working on here (your INPUT/OUTPUT configuration is passed on to it).\n\n"
+        "working on here (your input/output configuration is passed on to it).\n\n"
         "   Open data analysis GUI: analyze PC-ACE tables.\n\n"
         "   Open data validation GUI: check and clean your data (e.g., spell checking).\n\n"
         "   Open data manipulation GUI: reshape and edit your data.\n\n"
@@ -2121,7 +2121,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "The INPUT csv file widget displays a csv filename. There are two ways to fill it:\n\n   1. Click 'Select INPUT csv file' to choose a file of your choice.\n\n   2. It is filled AUTOMATICALLY with the query result after you click RUN.\n\nClick the small button between the 'Select...' button and the text widget to open the file and view its content.\n\nClick 'Clear' to empty the field."
+        "The input csv file widget displays a csv filename. There are two ways to fill it:\n\n   1. Click 'Select input csv file' to choose a file of your choice.\n\n   2. It is filled AUTOMATICALLY with the query result after you click RUN.\n\nClick the small button between the 'Select...' button and the text widget to open the file and view its content.\n\nClick 'Clear' to empty the field."
         + GUI_IO_util.msg_openFile,
     )
     y_multiplier_integer = GUI_IO_util.place_help_button(

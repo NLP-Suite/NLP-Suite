@@ -80,7 +80,7 @@ def pronoun_stats(
     # data_divided_sents = CoNLL_util.sentence_division(data)
 
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="output file path error", message="Please check output directory path and try again")
         return filesToOpen
 
     pronouns_list, pronouns_stats, pronouns_data = stats_pronouns_output(data, data_divided_sents)
@@ -166,7 +166,7 @@ def preposition_stats(
     # data_divided_sents = CoNLL_util.sentence_division(data)
 
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="output file path error", message="Please check output directory path and try again")
         return filesToOpen
 
     prepositions_list, prepositions_stats, prepositions_data = stats_prepositions_output(data, data_divided_sents)
@@ -234,7 +234,7 @@ def article_stats(
     # data_divided_sents = CoNLL_util.sentence_division(data)
 
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="output file path error", message="Please check output directory path and try again")
         return filesToOpen
 
     # output files
@@ -303,7 +303,7 @@ def conjunction_stats(
     # data_divided_sents = CoNLL_util.sentence_division(data)
 
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="output file path error", message="Please check output directory path and try again")
         return filesToOpen
 
     conjunction_list, conjunction_stats, conjunction_data = stats_conjunctions_output(data, data_divided_sents)
@@ -387,7 +387,7 @@ def auxiliary_stats(
     # data_divided_sents = CoNLL_util.sentence_division(data)
 
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="output file path error", message="Please check output directory path and try again")
         return filesToOpen
     auxiliary_list, auxiliary_stats, auxiliary_data = stats_auxiliaries_output(data, data_divided_sents)
     auxiliary_list = auxiliary_data

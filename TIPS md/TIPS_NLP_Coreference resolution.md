@@ -37,7 +37,7 @@ Manual editing works on one file at a time, and it holds both texts in memory. F
 
 # What it writes
 
-The resolved texts, as txt files in your output folder, ready to be the INPUT of SVO, networks or any other tool.
+The resolved texts, as txt files in your output folder, ready to be the input of SVO, networks or any other tool.
 
 # References
 

@@ -54,9 +54,9 @@ Four things happen between the word in your document and the article it links to
 
 Wikipedia is annotated from the same GUI as DBpedia and YAGO (the Knowledge graphs annotator). Select Wikipedia from the Knowledge bases dropdown, use the Ontology class dropdown to choose what you want annotated (see above), pick a colour, and press RUN. The sub-class and search fields stay disabled: they belong to the ontology-based annotators.
 
-- **INPUT:** one or more .txt files.
+- **Input:** one or more .txt files.
 
-- **OUTPUT:** one annotated .html file per document, with each linked name in the colour you chose, plus a csv listing every annotated word with its article address, the sentence it came from and the document it came from, and a frequency chart of the entities found.
+- **Output:** one annotated .html file per document, with each linked name in the colour you chose, plus a csv listing every annotated word with its article address, the sentence it came from and the document it came from, and a frequency chart of the entities found.
 
 An internet connection is required: the articles are looked up as the corpus is processed. Names are sent in batches, so a corpus of ordinary size costs few requests, but a very large corpus will take time.
 

@@ -28,7 +28,6 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **What users see**
 
-10. **INPUT and OUTPUT in sentence case** [INPUT and OUTPUT in capitals]. Last, because it touches about 70 files.
 
 **A model, only if it measures better**
 

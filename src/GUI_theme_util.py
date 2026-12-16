@@ -1066,7 +1066,7 @@ class PathsBox:
                 open_button(line, command, tip).pack(side="right", padx=(8, 3), pady=1)
                 Tooltip(line, path)
             else:
-                label(line, "not set: use Setup INPUT/OUTPUT configuration", muted=True, size=12).pack(
+                label(line, "not set: use Setup input/output configuration", muted=True, size=12).pack(
                     side="left", padx=(0, 10)
                 )
             self.lines.append(line)

@@ -345,7 +345,7 @@ def get_dictionary_file():
 
     initialFolder = os.path.dirname(selectedCsvFile_var.get()) or os.path.dirname(os.path.abspath(__file__))
     filePath = filedialog.askopenfilename(
-        title="Select INPUT string replace file", initialdir=initialFolder, filetypes=[("csv files", "*.csv")]
+        title="Select input string replace file", initialdir=initialFolder, filetypes=[("csv files", "*.csv")]
     )
     if filePath:
         selectedCsvFile_var.set(filePath)

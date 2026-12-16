@@ -1349,7 +1349,7 @@ def set_dict_path(role, path):
 def choose_dict(role):
     """Another dictionary for a role's filter (it took ticking its Filter twice)."""
     path = tk.filedialog.askopenfilename(
-        title="Select INPUT csv " + role + " dictionary filter file",
+        title="Select input csv " + role + " dictionary filter file",
         initialdir=GUI_IO_util.wordLists_libPath,
         filetypes=[("csv files", "*.csv")],
     )

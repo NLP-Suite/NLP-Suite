@@ -14,7 +14,7 @@ How the words in the NLP Suite's windows are written (1.6.58). The tool list of 
 - Names keep their owners' spelling: CoNLL, CoreNLP, WordNet, VerbNet, FrameNet, Word2Vec, BERT, BERTopic,
   MALLET, Gensim, spaCy, Stanza, DBpedia, YAGO, Google Earth Pro, PC-ACE. Acronyms stay in capitals (NER, SVO,
   SRL, WSD, WSI, POS, NLP).
-- **No capitals for emphasis**, except INPUT and OUTPUT in the I/O rows, where they name the two folders.
+- **No capitals for emphasis.** Input and output too are in sentence case (1.6.60): "Select input files directory", "Setup input/output configuration". They stay in capitals only where code reads them (the I/O display string "INPUT DIR: …", a TIPS pdf's file name) and in the reminder texts, which users' `reminders.csv` repeats.
 
 ## Words
 
@@ -23,7 +23,7 @@ How the words in the NLP Suite's windows are written (1.6.58). The tool list of 
   "Open another tool" is the tool's name alone: the menu's own label says it opens a tool, so no "(Open GUI)".
 - American spelling: labeling, modeling, analyze, color.
 - Dialog titles and messages in sentence case, no words in capitals for emphasis; a message quotes an option by its label exactly as the window shows it ('Map locations', 'NOUN').
-- File types in lower case: csv, txt, docx, pdf, rtf, kml, png ("a csv file", "Select INPUT csv file"). Markup languages keep their capitals: HTML, JSON, XML ("an HTML file", "annotate in HTML"); an extension is written as it is typed (.html).
+- File types in lower case: csv, txt, docx, pdf, rtf, kml, png ("a csv file", "Select input csv file"). Markup languages keep their capitals: HTML, JSON, XML ("an HTML file", "annotate in HTML"); an extension is written as it is typed (.html).
 - "&" inside a tool's name ("N-grams & co-occurrences") and in short menu entries; "and" in sentences.
 - An ellipsis (…) ends a button only when it opens a dialog that asks for more ("Make new Social Security
   files…").

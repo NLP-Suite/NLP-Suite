@@ -29,7 +29,7 @@ Please, using the dropdown menu, select one of the options available for convert
 
 **_pdf to txt converter_**. The NLP Suite relies on the Python package pdfminer to convert pdf files into txt files ([pdfminer.six](https://pypi.org/project/pdfminer.six/)). Pdfminer can convert 2-column texts, such, for instance, as journal articles.
 
-In INPUT, when a directory is selected, all files in a directory and its subdirectories can be converted. The script will ask users whether they want to convert files in subdirectories.
+In input, when a directory is selected, all files in a directory and its subdirectories can be converted. The script will ask users whether they want to convert files in subdirectories.
 
 **_docx to txt converter_**. The NLP Suite relies on the Python package [Python-docx](https://python-docx.readthedocs.io/en/latest/) to convert docx (not doc!) files into txt files ([a python-docx tutorial](https://www.geeksforgeeks.org/python-working-with-docx-module/)).
 
@@ -65,11 +65,11 @@ The option will allow you to automatically replace any string in a file or set o
 
 # Input
 
-In INPUT the two scripts expect either a single file or a set of text files in an input directory.
+In input the two scripts expect either a single file or a set of text files in an input directory.
 
 # Output
 
-In OUTPUT, the scripts will generate the converted files.
+In output, the scripts will generate the converted files.
 
 # References
 

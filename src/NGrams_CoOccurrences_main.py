@@ -67,7 +67,7 @@ def run():
             "N-grams input",
             "The N-grams will be computed from the csv file\n\n"
             + csv_file_var
-            + "\n\nOK goes on. To use the INPUT of the I/O configuration instead, press Cancel, then Esc to clear the csv file, and Run again.",
+            + "\n\nOK goes on. To use the input of the I/O configuration instead, press Cancel, then Esc to clear the csv file, and Run again.",
             default="ok",
         )  # silent/unattended mode proceeds
         if result == False:
@@ -118,7 +118,7 @@ def run():
     if inputDir == "" and (ngrams_viewer_var == True or CoOcc_Viewer_var == True):
         mb.showwarning(
             title="Viewer input",
-            message="The viewers need a folder of txt files as INPUT, and your INPUT is a single txt file.\n\nSelect a folder as INPUT, or untick the viewer, and try again.",
+            message="The viewers need a folder of txt files as input, and your input is a single txt file.\n\nSelect a folder as input, or untick the viewer, and try again.",
         )
         return
 
@@ -342,7 +342,7 @@ def run():
                 message=str(error_file_number)
                 + " of the "
                 + str(total_file_number)
-                + " files in the INPUT folder have a date that does not match the date format ("
+                + " files in the input folder have a date that does not match the date format ("
                 + str(date_format_var)
                 + ") or the date position ("
                 + str(date_position_var)
@@ -804,7 +804,7 @@ Ngrams_search_checkbox = theme.checkbox(
     GUI_IO_util.tool_parent(window),
     "Search N-grams csv file",
     Ngrams_search_var,
-    command=lambda: get_csv_file(window, "Select INPUT csv file", [("dictionary files", "*.csv")], True),
+    command=lambda: get_csv_file(window, "Select input csv file", [("dictionary files", "*.csv")], True),
 )
 # place widget with hover-over info
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -876,7 +876,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.open_TIPS_x_coordinate,
-    "Open INPUT csv N-grams file",
+    "Open input csv N-grams file",
 )
 
 csv_file = theme.file_field(GUI_IO_util.tool_parent(window), csv_file_var)
@@ -1132,7 +1132,7 @@ def activate_all_options():
             title="N-grams viewer",
             message="The N-grams viewer needs files with a date in their names.\n\nYour "
             + input_label
-            + ' configuration has no date option (set it in the I/O setup: click "Setup INPUT/OUTPUT configuration").\n\nSelect another INPUT configuration, or use the co-occurrences viewer, which needs no dates.',
+            + ' configuration has no date option (set it in the I/O setup: click "Setup input/output configuration").\n\nSelect another input configuration, or use the co-occurrences viewer, which needs no dates.',
         )
         ngrams_viewer_var.set(0)
 

@@ -846,8 +846,8 @@ input_row = theme.row_frame(P)
 input_csv_file_button = pack(
     theme.button(
         input_row,
-        "Select INPUT csv file",
-        lambda: get_input_csv_file(window, "Select INPUT csv file", [("csv files", "*.csv")]),
+        "Select input csv file",
+        lambda: get_input_csv_file(window, "Select input csv file", [("csv files", "*.csv")]),
     ),
     10,
 )

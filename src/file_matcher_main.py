@@ -215,7 +215,7 @@ GUI_IO_util.show_when(
 )
 
 # COPY and MOVE were two ticks that excluded each other (1.6.58: a menu writing copy_var and move_var)
-THEN = {"List them only": (0, 0), "Copy them to OUTPUT": (1, 0), "Move them to OUTPUT": (0, 1)}
+THEN = {"List them only": (0, 0), "Copy them to output": (1, 0), "Move them to output": (0, 1)}
 then_var = tk.StringVar(value="List them only")
 
 

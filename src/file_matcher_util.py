@@ -260,8 +260,8 @@ def run_default(
     IO_csv_util.list_to_csv(0, duplicates_output, duplicates_filename, colnum=0)
 
     mb.showwarning(
-        title="OUTPUT folder",
-        message="For easiness of reading, regardless of your selected OUTPUT folder in I/O Configuration, all three output files for matched, unmatched, and duplicate files have been saved to the INPUT folder\n\n"
+        title="Output folder",
+        message="For easiness of reading, regardless of your selected output folder in I/O Configuration, all three output files for matched, unmatched, and duplicate files have been saved to the input folder\n\n"
         + str(in_search_path[0]),
     )
 

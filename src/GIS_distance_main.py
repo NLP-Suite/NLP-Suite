@@ -275,7 +275,7 @@ def _apply_selected_csv(f):
     GUI_util.inputFilename.set(f)  # trace -> refreshes the location-column dropdowns
     GUI_util.input_main_dir_path.set("")
     try:  # re-evaluate RUN now that a csv is selected
-        _missing = "" if GUI_util.output_dir_path.get() != "" else "OUTPUT files directory\n"
+        _missing = "" if GUI_util.output_dir_path.get() != "" else "Output files directory\n"
         GUI_util.activateRunButton(
             GUI_util.config_filename_selected_config.get() or config_filename,
             IO_setup_display_brief,
@@ -306,14 +306,14 @@ def select_csv_file():
         "Select a GEOCODED GIS csv (Latitude & Longitude columns) found for your corpus, or browse for another file:",
         title="Available geocoded GIS csv files",
         browse_filetypes=[("csv files", "*.csv"), ("All files", "*.*")],
-        browse_title="Select INPUT geocoded csv file",
+        browse_title="Select input geocoded csv file",
     )
     if chosen is None:
         return
     if chosen == "__BROWSE__":
         # empty list -> no highlighted file to anchor on; browse from the default location
         f = filedialog.askopenfilename(
-            title="Select INPUT geocoded csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
+            title="Select input geocoded csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
         )
     else:
         f = chosen
@@ -338,7 +338,7 @@ def pack(widget, gap=16):
 
 
 input_row = theme.row_frame(P)
-csv_file_button = pack(theme.button(input_row, "Select INPUT csv file", select_csv_file), 10)
+csv_file_button = pack(theme.button(input_row, "Select input csv file", select_csv_file), 10)
 csv_file = pack(theme.file_field(input_row, csv_file_var), 0)
 csv_file.config(state="disabled")
 place_row(input_row, "input_csv")

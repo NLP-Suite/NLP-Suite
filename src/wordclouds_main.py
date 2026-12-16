@@ -434,7 +434,7 @@ image_row = theme.row_frame(P)
 prepare_image_checkbox = pack(theme.checkbox(image_row, "Prepare image (remove.bg)", prepare_image_var))
 select_image_file_button = pack(
     theme.button(
-        image_row, "Select png image", lambda: get_image(window, "Select INPUT png file", [("png files", "*.png")])
+        image_row, "Select png image", lambda: get_image(window, "Select input png file", [("png files", "*.png")])
     ),
     10,
 )
@@ -444,7 +444,7 @@ place_row(image_row, "image_row")
 
 differentColumns_differentColor_var.set(0)
 differentColumns_differentColor_checkbox = theme.checkbox(
-    P, "Different colors for different columns (csv file as INPUT)", differentColumns_differentColor_var
+    P, "Different colors for different columns (csv file as input)", differentColumns_differentColor_var
 )
 place_row(differentColumns_differentColor_checkbox, "differentColumns_differentColor", GUI_IO_util.labels_x_coordinate)
 
@@ -573,7 +573,7 @@ def run_reason():
     """Why Run waits (GUI_util.run_requirement), or "" when it can start: the popups run() showed."""
     if python_service() and differentColumns_differentColor_var.get():
         if not inputFilename.get().endswith(".csv"):
-            return "Select a csv file as INPUT"
+            return "Select a csv file as input"
         if not csvField_color_list:
             return "Pick a field's color"
     return ""

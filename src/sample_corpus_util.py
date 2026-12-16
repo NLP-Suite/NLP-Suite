@@ -106,7 +106,7 @@ def sample_corpus_by_document_id(window, table, inputDir):
     if "Document" not in data.columns:
         mb.showwarning(
             title="Warning",
-            message="The selected csv INPUT file\n\n"
+            message="The selected csv input file\n\n"
             + table
             + "\n\ndoes not contain the expected field header 'Document.'\n\nPlease, select the appropriate csv file and try again.",
         )
@@ -140,7 +140,7 @@ def sample_corpus_by_date(  # noqa: PLR0917 (the GUI's widgets)
         mb.showwarning(
             title="No date options",
             message="Sampling by date reads the date embedded in the filenames. Set the date format, separator and "
-            "position in Setup INPUT/OUTPUT configuration and try again.",
+            "position in Setup input/output configuration and try again.",
         )
         return None
     try:

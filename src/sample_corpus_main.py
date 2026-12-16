@@ -236,7 +236,7 @@ sample_by_documentID_checkbox = option_row(
     lambda row: keep(
         "select_csv",
         theme.button(
-            row, "Select csv file", lambda: get_file(window, "Select INPUT csv file", [("csv files", "*.csv")])
+            row, "Select csv file", lambda: get_file(window, "Select input csv file", [("csv files", "*.csv")])
         ),
     ),
     lambda row: keep("selectedFile", theme.file_field(row, selectedFile_var)),

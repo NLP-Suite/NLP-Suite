@@ -42,7 +42,7 @@ def build():
         theme.checkbox(body, "Open output files").grid(row=1, column=1, sticky="w")
         mark = theme.info(body, "help")
         mark.grid(row=1, column=0)
-        theme.path_line(body, "INPUT DIR", os.path.join(ROOT, "lib", "sampleData")).grid(row=2, column=1, sticky="ew")
+        theme.path_line(body, "Input dir", os.path.join(ROOT, "lib", "sampleData")).grid(row=2, column=1, sticky="ew")
         logo = Image.open(os.path.join(ROOT, "lib", "images", "logo.png"))
         ctk.CTkLabel(body, image=ctk.CTkImage(logo, size=(66, 66)), text="").grid(row=3, column=1, sticky="w")
         bar, run, reason = theme.run_close_bar(root, close_command=root.destroy)

@@ -14,7 +14,7 @@ Ask of your corpus: do some documents, sources or periods nominalize more than o
 
 # How the NLP Suite finds them
 
-The **Nominalization** window tags every word with the parser set in **Parser and language** (spaCy or Stanza), or reads the words and tags of a CoNLL table chosen with **Select INPUT csv file**. Then, for every noun:
+The **Nominalization** window tags every word with the parser set in **Parser and language** (spaCy or Stanza), or reads the words and tags of a CoNLL table chosen with **Select input csv file**. Then, for every noun:
 
 1. It asks WordNet (Fellbaum 1998) for a verb the noun is derived from: *destruction* → *destroy*. A noun with such a verb is a candidate.
 2. It keeps a candidate only when the noun is longer than its verb, so that nouns derived from verbs are kept and verbs derived from nouns (*to hammer* from *hammer*) are not.

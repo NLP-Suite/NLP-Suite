@@ -592,12 +592,12 @@ NMF_var = tk.IntVar()
 best_topic_estimation_var = tk.IntVar()
 
 IO_widget = (
-    "\n\nPlease, use the 'Select INPUT/OUTPUT configuration' button to select the appropriate input/output options."
+    "\n\nPlease, use the 'Select input/output configuration' button to select the appropriate input/output options."
 )
-inputDirTXTMsg = "\n\nIn INPUT the algorithms expect a directory with a LARGE set of txt files."
-inputDirCSVMsg = "\n\nIn INPUT the algorithms expect a csv file containing sentiment scores for a LARGE set of documents or a directory containing a LARGE set of csv files of sentiment scores."
+inputDirTXTMsg = "\n\nIn input the algorithms expect a directory with a LARGE set of txt files."
+inputDirCSVMsg = "\n\nIn input the algorithms expect a csv file containing sentiment scores for a LARGE set of documents or a directory containing a LARGE set of csv files of sentiment scores."
 outputDirMsg = (
-    "\n\nIn OUTPUT all results of the analyses will be saved in a double subdirectory of the output directory - Shape of Stories/Last part of input directory name/sentiment_analysis_results_last part of input directory name."
+    "\n\nIn output all results of the analyses will be saved in a double subdirectory of the output directory - Shape of Stories/Last part of input directory name/sentiment_analysis_results_last part of input directory name."
     + IO_widget
 )
 
@@ -745,13 +745,13 @@ def check_IO_requirements(inputFilename, inputDir):
     untick_csv_options = "or untick the checkboxes 'Hierarchical Clustering' and/or 'Singular Value Decomposition' and/or 'Non-Negative Matrix Factorization' and/or 'Best topic estimation'"
 
     get_txt_dir = (
-        "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select INPUT/OUTPUT configuration' to select the appropriate directory containing txt files ("
+        "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select input/output configuration' to select the appropriate directory containing txt files ("
         + untick_txt_options
         + ") and try again."
     )
-    get_csv_dir = "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select INPUT/OUTPUT configuration' to select the appropriate directory containing a LARGE set of csv files of sentiment scores (or select an input csv file of sentiment scores for a LARGE set of documents or untick the checkboxes 'Hierarchical Clustering' and/or 'Singular Value Decomposition' and/or 'Non-Negative Matrix Factorization' and/or 'Best topic estimation') and try again."
+    get_csv_dir = "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select input/output configuration' to select the appropriate directory containing a LARGE set of csv files of sentiment scores (or select an input csv file of sentiment scores for a LARGE set of documents or untick the checkboxes 'Hierarchical Clustering' and/or 'Singular Value Decomposition' and/or 'Non-Negative Matrix Factorization' and/or 'Best topic estimation') and try again."
     get_csv_file = (
-        "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select INPUT/OUTPUT configuration' to select the appropriate csv file containing sentiment scores for a LARGE set of documents (or an appropriate directory containing a LARGE set of csv files of sentiment scores ("
+        "\n\nThe RUN button is disabled until the expected I/O information is entered.\n\nPlease, use the IO widget 'Select input/output configuration' to select the appropriate csv file containing sentiment scores for a LARGE set of documents (or an appropriate directory containing a LARGE set of csv files of sentiment scores ("
         + untick_csv_options
         + ") and try again."
     )

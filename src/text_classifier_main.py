@@ -34,7 +34,7 @@ def run():
     filesToOpen = []
     if template:
         if not inputDir:
-            mb.showwarning("Text classifier", "Select the INPUT folder of the corpus to list its documents.")
+            mb.showwarning("Text classifier", "Select the input folder of the corpus to list its documents.")
             return
         filesToOpen.append(text_classifier_util.write_template(inputDir, outputDir))
     else:

@@ -2057,7 +2057,7 @@ def changed_filename(*args):
             # said in the red line beside RUN (GUI_util.show_run_status), not in a popup: the window opened with a
             # warning whenever the default INPUT was an ordinary corpus (UI overhaul #9)
             GUI_util.last_input_problem = (
-                "PC-ACE data analysis needs a directory of PC-ACE Excel (xlsx) tables in INPUT; "
+                "PC-ACE data analysis needs a directory of PC-ACE Excel (xlsx) tables in input; "
                 + os.path.basename(inputDir.get())
                 + " has none"
             )
@@ -2451,7 +2451,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Use the dropdown menu to open a related GUI. Each one opens on the SAME corpus you are "
-        "working on here (your INPUT/OUTPUT configuration is passed on to it).\n\n"
+        "working on here (your input/output configuration is passed on to it).\n\n"
         "   Open DB SQL GUI: run SQL queries on your data. The SQLite database is built "
         "automatically from the xlsx/csv tables in your input directory (and rebuilt only when "
         "they change), so there is nothing to export first.\n\n"
@@ -2656,7 +2656,7 @@ def run_validation():
     if not inputDir or not os.path.isdir(inputDir):
         mb.showwarning(
             title="Warning",
-            message="No INPUT directory selected.\n\nPlease, select the PC-ACE database directory and try again.",
+            message="No input directory selected.\n\nPlease, select the PC-ACE database directory and try again.",
         )
         return
 
@@ -2948,7 +2948,7 @@ def run_validation():
             mb.showwarning(
                 title="Aggregate validation",
                 message="No PC-ACE database directories selected.\n\n"
-                "Use the + button to add database directories, or set an INPUT directory.",
+                "Use the + button to add database directories, or set an input directory.",
             )
         else:
             if run_cross_db:
@@ -3112,8 +3112,8 @@ def get_csv_file(validation_tab, title, fileType, annotate):
 csv_file_button = tk.Button(
     validation_tab,
     width=GUI_IO_util.select_file_directory_button_width,
-    text="Select INPUT csv file",
-    command=lambda: get_csv_file(validation_tab, "Select INPUT csv file", [("csv files", "*.csv")], True),
+    text="Select input csv file",
+    command=lambda: get_csv_file(validation_tab, "Select input csv file", [("csv files", "*.csv")], True),
 )
 valid_y = GUI_IO_util.placeWidget(validation_tab, GUI_IO_util.labels_x_coordinate, valid_y, csv_file_button, True)
 
@@ -3132,7 +3132,7 @@ valid_y = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.IO_configuration_menu,
-    "Open INPUT csv file",
+    "Open input csv file",
 )
 
 # CSV file path entry
@@ -3160,7 +3160,7 @@ valid_y = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.run_button_x_coordinate,
-    "Click to clear the INPUT csv file.",
+    "Click to clear the input csv file.",
 )
 
 
@@ -3741,7 +3741,7 @@ valid_y = GUI_IO_util.placeWidget(
     GUI_IO_util.open_setup_x_coordinate,
     "List of PC-ACE database directories to compare.\n"
     "Use + to add directories, − to remove.\n"
-    "The INPUT directory (if set) is automatically included.",
+    "The input directory (if set) is automatically included.",
 )
 agg_db_menu.bind("<<ComboboxSelected>>", _combobox_release_focus)
 

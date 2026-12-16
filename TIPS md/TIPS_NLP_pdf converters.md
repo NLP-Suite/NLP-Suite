@@ -195,11 +195,11 @@ You get one csv file per table, named after the page it came from (table_page1_1
 
 # Input and output
 
-- In INPUT you can select either a single pdf file or a whole directory. When you select a directory, the script asks whether you also want to convert the files in its subdirectories.
+- In input you can select either a single pdf file or a whole directory. When you select a directory, the script asks whether you also want to convert the files in its subdirectories.
 
 - Files whose name does not end in .pdf are ignored; .PDF in capitals is accepted.
 
-- In OUTPUT the converted files are written to the OUTPUT directory you selected, in the same subdirectory structure as the input files. The pdf --\> docx and OCR converters place their results in a subdirectory of their own (pdf_2_docx, pdf_OCR_2_txt).
+- In output the converted files are written to the output directory you selected, in the same subdirectory structure as the input files. The pdf --\> docx and OCR converters place their results in a subdirectory of their own (pdf_2_docx, pdf_OCR_2_txt).
 
 - One unreadable pdf no longer stops a whole batch: the run continues and every file that failed is listed at the end.
 

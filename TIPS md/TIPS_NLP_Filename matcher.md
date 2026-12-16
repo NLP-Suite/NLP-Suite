@@ -34,11 +34,11 @@ Using `*` for both source and target file types will identify any file with the 
 
 ## Input
 
-In INPUT the script takes a directory to start traversal.
+In input the script takes a directory to start traversal.
 
 ## Output
 
-In OUTPUT the script produces three csv files:
+In output the script produces three csv files:
 
 - `<input folder>_duplicates_pdf_star.csv` containing a list of duplicate files with source extension pdf and target extension * (star); these values change with the source and target extensions you select;
 
@@ -46,4 +46,4 @@ In OUTPUT the script produces three csv files:
 
 - `<input folder>_unmatched_pdf_star.csv` containing a list of files for which no matches were found by extension types.
 
-Whatever OUTPUT folder you selected, the three files are saved in the INPUT folder.
+Whatever output folder you selected, the three files are saved in the input folder.

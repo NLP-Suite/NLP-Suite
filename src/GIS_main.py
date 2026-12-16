@@ -683,7 +683,7 @@ csv_file_row = theme.row_frame(GUI_IO_util.tool_parent(window))
 csv_file_button = theme.button(
     csv_file_row,
     "Select csv file of locations",
-    command=lambda: get_csv_file(window, "Select INPUT csv file", [("csv files", "*.csv")], True),
+    command=lambda: get_csv_file(window, "Select input csv file", [("csv files", "*.csv")], True),
 )
 csv_file_button.pack(side="left", padx=(0, 10))
 csv_file = theme.file_field(csv_file_row, csv_file_var)

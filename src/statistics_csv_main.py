@@ -444,7 +444,7 @@ def refresh_run_button():
     # The input file is validated live by GUI_util.check_fileName; the output directory is still
     # required, so flag it as missing when unset (keeps RUN disabled instead of failing at run time).
     out_dir = GUI_util.output_dir_path.get()
-    missing = "" if out_dir != "" else "OUTPUT files directory\n"
+    missing = "" if out_dir != "" else "Output files directory\n"
     cfg = GUI_util.config_filename_selected_config.get() or config_filename
     try:
         GUI_util.activateRunButton(cfg, IO_setup_display_brief, scriptName, missing, True)
@@ -472,8 +472,8 @@ input_row = theme.row_frame(P)
 input_csv_file_button = pack(
     theme.button(
         input_row,
-        "Select INPUT csv file",
-        lambda: get_input_csv_file(window, "Select INPUT csv file", [("csv files", "*.csv")]),
+        "Select input csv file",
+        lambda: get_input_csv_file(window, "Select input csv file", [("csv files", "*.csv")]),
     ),
     10,
 )

@@ -597,7 +597,7 @@ def Wordnet_bySentenceID(
     wn_dict = wn_dict.drop_duplicates().rename(columns={word_col: "Lemma", category_label: "Category"})
     connl = connl.merge(wn_dict, how="left", on="Lemma")
     # the CoNLL table value is not found in the dictionary Word value
-    connl.fillna("Not in INPUT dictionary for " + noun_verb, inplace=True)
+    connl.fillna("Not in input dictionary for " + noun_verb, inplace=True)
     # add the WordNet category to the conll list
     connl = connl[["Form", "Lemma", "POS", "Category", "Sentence ID", "Document ID", "Document"]]
     # put headers on conll list

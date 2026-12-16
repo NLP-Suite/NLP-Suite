@@ -26,4 +26,4 @@ The **File checker, converter & cleaner** turns pdf files (scanned ones too, wit
 | sort files into folders by the date in their names, or into topic folders you started by the people and places they share | File classifier | [By date](<TIPS_NLP_File classifier (By date).pdf>), [By named entities](<TIPS_NLP_File classifier (By NER).pdf>) |
 | find files with the same name and different extensions (a pdf and its txt) | File matcher | [File name matcher](<TIPS_NLP_Filename matcher.pdf>) |
 
-Then set the folder as your INPUT, and say there how the dates in its file names are written (see [Setting up INPUT and OUTPUT](<TIPS_NLP_Setup INPUT-OUTPUT options.pdf>), [Dates embedded in file names](<TIPS_NLP_Date embedded in filename.pdf>)). On collecting texts from the web, see [Web scraping](<TIPS_NLP_Web scraping.pdf>).
+Then set the folder as your input, and say there how the dates in its file names are written (see [Setting up input and output](<TIPS_NLP_Setup INPUT-OUTPUT options.pdf>), [Dates embedded in file names](<TIPS_NLP_Date embedded in filename.pdf>)). On collecting texts from the web, see [Web scraping](<TIPS_NLP_Web scraping.pdf>).

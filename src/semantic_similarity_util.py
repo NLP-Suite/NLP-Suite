@@ -20,7 +20,7 @@ def document_similarity_clustering(
     if not files or len(files) < 2:
         mb.showwarning(
             "Semantic similarity",
-            "Document semantic similarity needs at least 2 txt documents.\n\nSelect a corpus (a directory of txt files) in the INPUT/OUTPUT configuration and try again.",
+            "Document semantic similarity needs at least 2 txt documents.\n\nSelect a corpus (a directory of txt files) in the input/output configuration and try again.",
         )
         return []
 

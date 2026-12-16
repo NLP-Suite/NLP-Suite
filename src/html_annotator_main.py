@@ -312,7 +312,7 @@ annotator_dictionary_button = pack(
     theme.button(
         dictionary_row,
         "Select csv dictionary file",
-        lambda: get_dictionary_file(window, "Select INPUT csv dictionary file", [("dictionary files", "*.csv")]),
+        lambda: get_dictionary_file(window, "Select input csv dictionary file", [("dictionary files", "*.csv")]),
     ),
     10,
 )

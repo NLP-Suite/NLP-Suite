@@ -858,7 +858,7 @@ def selectFile_set_options(
 # title is the name that will appear when selecting the directory, e.g., "Select Stanford CoreNLP directory"
 def selectDirectory_set_options(window, input_main_dir_path, output_dir_path, title, inputMainDir=False):
     initialFolder = ""
-    if "INPUT" in title:
+    if "INPUT" in title.upper():  # "Select input files directory" (sentence case since 1.6.60)
         if inputMainDir:
             if len(input_main_dir_path.get()) > 0:
                 initialFolder = input_main_dir_path.get()
@@ -870,7 +870,7 @@ def selectDirectory_set_options(window, input_main_dir_path, output_dir_path, ti
     directoryName = IO_files_util.selectDirectory(title, initialFolder)
     if directoryName == "":
         directoryName = initialFolder
-    if "INPUT" in title:
+    if "INPUT" in title.upper():  # "Select input files directory" (sentence case since 1.6.60)
         if inputMainDir == True:
             # if there is no filename it would give an error
             try:
@@ -952,29 +952,29 @@ def get_file_type(config_input_output_numeric_options):
 def check_fileName(scriptName, file_type, config_input_output_numeric_options):
     err_msg = ""
     if inputFilename.get() == "":
-        err_msg = "The script '" + scriptName + "' requires a " + file_type + " FILE in INPUT.\n\n"
+        err_msg = "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
     elif inputFilename.get().endswith("csv"):
         if config_input_output_numeric_options[0] == 1:
             if "CoNLL" not in inputFilename.get():
                 err_msg = (
-                    "The script '" + scriptName + "' requires a " + file_type + " FILE in INPUT.\n\n"
+                    "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
                     "Although the input file is a csv file, it is not a CoNLL file.\n\n"
                 )
         elif config_input_output_numeric_options[0] == 2:
             err_msg = (
-                "The script '" + scriptName + "' requires a " + file_type + " FILE in INPUT.\n\n"
+                "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
                 "But the input file is a csv file.\n\n"
             )
     elif inputFilename.get().endswith("txt"):
         if config_input_output_numeric_options[0] == 1 or config_input_output_numeric_options[0] == 3:
             err_msg = (
-                "The script '" + scriptName + "' requires a " + file_type + " FILE in INPUT.\n\n"
+                "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
                 "But the input file is a txt file.\n\n"
             )
     elif inputFilename.get().endswith("html"):
         if config_input_output_numeric_options[0] != 4 and config_input_output_numeric_options[0] != 5:
             err_msg = (
-                "The script '" + scriptName + "' requires a " + file_type + " FILE in INPUT.\n\n"
+                "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
                 "But the input file is a HTML file.\n\n"
             )
     return err_msg
@@ -1046,7 +1046,7 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
         # directory option only
         elif config_input_output_numeric_options[0] == 0 and config_input_output_numeric_options[1] != 0:
             if inputFilename.get() != "":
-                err_msg = "The script '" + scriptName + "' requires a DIRECTORY in INPUT.\n\n"
+                err_msg = "The script '" + scriptName + "' requires a DIRECTORY in input.\n\n"
 
         # both filename and directory are valid options
         elif config_input_output_numeric_options[0] != 0 and config_input_output_numeric_options[1] != 0:
@@ -1071,7 +1071,7 @@ def activateRunButton(config_filename, IO_setup_display_brief, scriptName, missi
             if scriptName == "NLP_menu_main.py":
                 window.after(400, lambda m=err_msg + RUN_msg: mb.showwarning(title="Warning", message=m))
             run_button_state = "disabled"
-            last_input_problem = err_msg or "the INPUT is not the kind this tool expects (a file or a directory)"
+            last_input_problem = err_msg or "the input is not the kind this tool expects (a file or a directory)"
 
     # in menu__main the RUN button should be normal to allow users to see specific GUIs but warning should be given
     if scriptName == "NLP_menu_main.py":
@@ -1291,8 +1291,8 @@ def open_paste_text_popup():
 
         mb.showwarning(
             "Warning",
-            "No OUTPUT directory has been set.\n\n"
-            "Please set up an OUTPUT directory first (via Setup INPUT/OUTPUT configuration) and try again.",
+            "No output directory has been set.\n\n"
+            "Please set up an output directory first (via Setup input/output configuration) and try again.",
         )
         return
 
@@ -1325,7 +1325,7 @@ def open_paste_text_popup():
 
         mb.showinfo(
             "Quick test text",
-            "Text saved to _test_text.txt and set as INPUT file.\n\nYou can now click Run to process it.",
+            "Text saved to _test_text.txt and set as input file.\n\nYou can now click Run to process it.",
         )
 
     def clear_text():
@@ -1378,7 +1378,7 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
 
     IO_setup_button = theme.button(
         window,
-        "Setup INPUT/OUTPUT configuration",
+        "Setup input/output configuration",
         command=lambda: setup_IO_configuration_options(True, scriptName, silent=True, open_setup_IO_GUI=True),
     )
     y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1392,7 +1392,7 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         False,
         90,
         GUI_IO_util.labels_x_coordinate,
-        "Press the Setup INPUT/OUTPUT configuration button to select the file and/or directory to be used in INPUT and the directory to be used in OUTPUT.\n"
+        "Press the Setup input/output configuration button to select the file and/or directory to be used in input and the directory to be used in output.\n"
         "The selected options will apply to the configuration (default or selected config) selected in the dropdown menu for configuration.\nYou will also be asked if you want to setup a new config file for a new corpus.",
     )
 
@@ -1420,8 +1420,8 @@ def IO_config_setup_brief(window, y_multiplier_integer, config_filename, scriptN
         False,
         False,
         None,
-        "Use the dropdown menu to select the INPUT/OUTPUT configuration you want to use to run the algorithms behind this GUI.\nThe default configuration is the one that applies to ALL GUIs in the NLP Suite. Select the option 'Select any I/O csv config file' to select any of the available config files stored in the config subdirectory.\n"
-        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup INPUT/OUTPUT configuration.'",
+        "Use the dropdown menu to select the input/output configuration you want to use to run the algorithms behind this GUI.\nThe default configuration is the one that applies to ALL GUIs in the NLP Suite. Select the option 'Select any I/O csv config file' to select any of the available config files stored in the config subdirectory.\n"
+        "To setup a new I/O configuration (e.g., for a new corpus), click on the button 'Setup input/output configuration.'",
     )
     theme.open_button(
         config_holder,
@@ -1511,7 +1511,7 @@ def _IO_card(config_filename, scriptName):
     buttons.grid(row=0, column=1, sticky="w")
     setup_button = theme.button(
         buttons,
-        "Setup INPUT/OUTPUT configuration",
+        "Setup input/output configuration",
         command=lambda: setup_IO_configuration_options(True, scriptName, silent=True, open_setup_IO_GUI=True),
     )
     setup_button.pack(side="left", padx=(0, 8))
@@ -1587,20 +1587,20 @@ def _io_path_lines(display_string):
     first = display_string.split("\n")[0]
     if "INPUT FILE" in first and "INPUT DIR" not in first:
         input_line = (
-            "INPUT FILE",
+            "Input file",
             inputFilename.get(),
             lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
             "Open the input file",
         )
     else:
         input_line = (
-            "INPUT DIR",
+            "Input dir",
             input_main_dir_path.get(),
             lambda: IO_files_util.open_directory_removing_date_from_directory(window, input_main_dir_path.get(), True),
             "Open the input folder",
         )
     output_line = (
-        "OUTPUT DIR",
+        "Output dir",
         output_dir_path.get(),
         lambda: IO_files_util.openExplorer(window, output_dir_path.get()),
         "Open the output folder",
@@ -1638,14 +1638,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT CoNLL table",
+                text="Select input CoNLL table",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     True,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT CoNLL table (csv file)",
+                    "Select input CoNLL table (csv file)",
                     [("CoNLL csv file", ".csv")],
                     ".csv",
                 ),
@@ -1655,14 +1655,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT txt file",
+                text="Select input txt file",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     False,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT txt file",
+                    "Select input txt file",
                     [("text file", ".txt")],
                     ".txt",
                 ),
@@ -1672,14 +1672,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT csv file",
+                text="Select input csv file",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     False,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT csv file",
+                    "Select input csv file",
                     [("csv file", ".csv")],
                     ".csv",
                 ),
@@ -1689,14 +1689,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT file (any type)",
+                text="Select input file (any type)",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     False,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT file (any file type: pdf, docx, html, txt, csv, conll); switch extension type below near File name:",
+                    "Select input file (any file type: pdf, docx, html, txt, csv, conll); switch extension type below near File name:",
                     [
                         ("txt file", "*.txt"),
                         ("csv file", "*.csv"),
@@ -1714,14 +1714,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT file (txt, html)",
+                text="Select input file (txt, html)",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     False,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT file (txt, html); switch extension type below near File name:",
+                    "Select input file (txt, html); switch extension type below near File name:",
                     [("txt file", "*.txt"), ("HTML file", "*.html")],
                     "*.*",
                 ),
@@ -1731,14 +1731,14 @@ def IO_config_setup_full(window, y_multiplier_integer):
             select_inputFilename_button = theme.button(
                 parent,
                 width=230,
-                text="Select INPUT file (txt, csv)",
+                text="Select input file (txt, csv)",
                 command=lambda: selectFile_set_options(
                     window,
                     True,
                     False,
                     inputFilename,
                     input_main_dir_path,
-                    "Select INPUT file (txt, csv); switch extension type below near File name:",
+                    "Select input file (txt, csv); switch extension type below near File name:",
                     [("txt file", "*.txt"), ("csv file", "*.csv")],
                     "*.*",
                 ),
@@ -1765,7 +1765,7 @@ def IO_config_setup_full(window, y_multiplier_integer):
             False,
             90,
             GUI_IO_util.IO_configuration_menu,
-            "Open INPUT file",
+            "Open input file",
         )
 
         inputFile_lb = theme.value_field(parent, inputFilename, width=0, display=theme.short_IO_path)
@@ -1793,9 +1793,9 @@ def IO_config_setup_full(window, y_multiplier_integer):
         select_input_main_dir_button = theme.button(
             parent,
             width=230,
-            text="Select INPUT files directory",
+            text="Select input files directory",
             command=lambda: selectDirectory_set_options(
-                window, input_main_dir_path, output_dir_path, "Select INPUT files directory", True
+                window, input_main_dir_path, output_dir_path, "Select input files directory", True
             ),
         )
         # select_input_main_dir_button.config(state="normal")
@@ -1821,7 +1821,7 @@ def IO_config_setup_full(window, y_multiplier_integer):
             False,
             90,
             GUI_IO_util.IO_configuration_menu,
-            "Open INPUT files directory",
+            "Open input files directory",
         )
 
         inputMainDir_lb = theme.value_field(parent, input_main_dir_path, width=0, display=theme.short_IO_path)
@@ -1849,9 +1849,9 @@ def IO_config_setup_full(window, y_multiplier_integer):
         select_input_secondary_dir_button = theme.button(
             parent,
             width=230,
-            text="Select INPUT secondary directory",
+            text="Select input secondary directory",
             command=lambda: selectDirectory_set_options(
-                window, input_main_dir_path, input_secondary_dir_path, "Select INPUT secondary txt directory"
+                window, input_main_dir_path, input_secondary_dir_path, "Select input secondary txt directory"
             ),
         )
         y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1874,7 +1874,7 @@ def IO_config_setup_full(window, y_multiplier_integer):
             False,
             90,
             GUI_IO_util.IO_configuration_menu,
-            "Open INPUT files SECONDARY directory",
+            "Open input files SECONDARY directory",
         )
 
         inputSecondaryDir_lb = theme.value_field(parent, input_secondary_dir_path, width=0, display=theme.short_IO_path)
@@ -1888,9 +1888,9 @@ def IO_config_setup_full(window, y_multiplier_integer):
         select_output_dir_button = theme.button(
             parent,
             width=230,
-            text="Select OUTPUT files directory",
+            text="Select output files directory",
             command=lambda: selectDirectory_set_options(
-                window, input_main_dir_path, output_dir_path, "Select OUTPUT files directory"
+                window, input_main_dir_path, output_dir_path, "Select output files directory"
             ),
         )
         y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1914,7 +1914,7 @@ def IO_config_setup_full(window, y_multiplier_integer):
             False,
             90,
             GUI_IO_util.IO_configuration_menu,
-            "Open OUTPUT files directory",
+            "Open output files directory",
         )
 
         outputDir_lb = theme.value_field(parent, output_dir_path, width=0, display=theme.short_IO_path)
@@ -2053,7 +2053,7 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
             window,
             True,
             False,
-            "Select INPUT csv I/O config file; Press CANCEL to setup new I/O configuration options",
+            "Select input csv I/O config file; Press CANCEL to setup new I/O configuration options",
             [("csv file", ".csv")],
             ".csv",
             None,
@@ -2075,7 +2075,7 @@ def setup_IO_configuration_options(IO_setup_display_brief, scriptName, silent, o
                 title="Warning",
                 message="The selected I/O configuration file\n\n"
                 + config_filename
-                + '\n\nis not an expected I/O file.\n\nIt is one of three restricted files:\n license_config.csv\n NLP_default_package_language_config.csv\n NLP_setup_external_software_config.csv.\n\nThe Run button will be disabled.\n\nPlease, selected an expected I/O config file and try again.\n\nAlternatively, click on the "Select INPUT/OUTPUT configuration" button to setup a new I/O csv config file.',
+                + '\n\nis not an expected I/O file.\n\nIt is one of three restricted files:\n license_config.csv\n NLP_default_package_language_config.csv\n NLP_setup_external_software_config.csv.\n\nThe Run button will be disabled.\n\nPlease, selected an expected I/O config file and try again.\n\nAlternatively, click on the "Select input/output configuration" button to setup a new I/O csv config file.',
             )
             missing_IO = "Wrong I/O csv config file\n"
             last_missing_IO = missing_IO
@@ -2254,7 +2254,7 @@ def GUI_top(config_input_output_numeric_options, config_filename, IO_setup_displ
 
         keep = mb.askyesno(
             "Quick test text still active",
-            "The INPUT file is currently set to the quick-test text file:\n\n"
+            "The input file is currently set to the quick-test text file:\n\n"
             + inputFilename.get()
             + "\n\nThis was pasted in a previous session via the paste-text button. "
             "It will remain in effect for this GUI unless you clear it."

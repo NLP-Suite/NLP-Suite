@@ -6,7 +6,7 @@ The NLP Suite is a free, open-source set of tools for analyzing and visualizing 
 
 # How it works
 
-The NLP Suite menu lists its tools by kind on the left; click a kind to see its tools, or type in **Search all tools** (*topic*, *sentiment*), then open one. Each tool is a window: choose your INPUT (a txt file, a folder of them, or a csv file) and OUTPUT folder (see [Setting up INPUT and OUTPUT](<TIPS_NLP_Setup INPUT-OUTPUT options.pdf>)), set its options, and click **RUN**. The results, csv files, charts and maps, go to the OUTPUT folder and open when the run ends.
+The NLP Suite menu lists its tools by kind on the left; click a kind to see its tools, or type in **Search all tools** (*topic*, *sentiment*), then open one. Each tool is a window: choose your input (a txt file, a folder of them, or a csv file) and output folder (see [Setting up input and output](<TIPS_NLP_Setup INPUT-OUTPUT options.pdf>)), set its options, and click **RUN**. The results, csv files, charts and maps, go to the output folder and open when the run ends.
 
 ![](media/TIPS_NLP_NLP_Suite_Package_description/menu-1.6.58.png)
 

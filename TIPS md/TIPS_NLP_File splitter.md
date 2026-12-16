@@ -28,13 +28,13 @@ _Split using Table of Contents (TOC)_
 
 You can split a text file into separate files using a Table of Contents as the criterion for splitting. **The tool will work well for books or any document that has a Table of Contents.**
 
-In INPUT the splitter script expects two types of txt-type files
+In input the splitter script expects two types of txt-type files
 
 1. a main txt file (e.g., The Philosopher’s Stone.txt) with the body of a text and section headings (e.g., chapter titles of the Harry Potter book);
 
 2. a TOC (Table of Content) file that contains all the section headings of the main document.
 
-In OUTPUT, the script will split the main file into sub-documents, one document for each of the headings listed in the TOC file.
+In output, the script will split the main file into sub-documents, one document for each of the headings listed in the TOC file.
 
 ### Split by number of words
 
@@ -80,13 +80,13 @@ But there may be also analytical reasons for splitting a text. Thus, if you are 
 
 # Input
 
-In INPUT the different split scripts expect either a single file or a set of text files in an input directory.
+In input the different split scripts expect either a single file or a set of text files in an input directory.
 
 The option “Split using Table of Contents (TOC)” has different arguments (see above).
 
 # Output
 
-In OUTPUT, the script writes the split files to a subdirectory whose name starts with split_files and names the option and the input file (e.g., split_files_9000_\<file name> for a split by 9,000 words); the TOC option writes them to \<file name>_sections.
+In output, the script writes the split files to a subdirectory whose name starts with split_files and names the option and the input file (e.g., split_files_9000_\<file name> for a split by 9,000 words); the TOC option writes them to \<file name>_sections.
 
 # References
 

@@ -38,7 +38,7 @@ If you run the NLP Suite from source code, you can also open the same GUI with `
 
 # What does a files merger do?
 
-It takes a set of text files in input, as found in the INPUT files directory and merges them together in a single output file.
+It takes a set of text files in input, as found in the input files directory and merges them together in a single output file.
 
 ## Merge options
 
@@ -81,11 +81,11 @@ The answer to that question depends upon the NLP tools you are planning to use t
 
 # Input
 
-In INPUT the routine expects a set of text files in an input directory.
+In input the routine expects a set of text files in an input directory.
 
 # Output
 
-In OUTPUT, the script produces one text file, `merged_Dir_<input folder name>.txt`, in the output folder, with all the text files processed in the input directory.
+In output, the script produces one text file, `merged_Dir_<input folder name>.txt`, in the output folder, with all the text files processed in the input directory.
 
 # References
 

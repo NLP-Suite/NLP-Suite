@@ -28,7 +28,7 @@ The NLP Suite computes the edit distance directly, in its string_similarity_util
 
 Be aware that a single similarity threshold behaves differently on short and on long words. On a short surname one edit already costs a large share of the score (Lee and Loe score 67), so a genuine typo may fall below the threshold; two genuinely distinct short names, meanwhile, may sit above it (Macon and Bacon score 80). On longer strings the opposite holds: Atlanta Constitution and Atlanta Constitutional score 95 in spite of two edits. Inspect the suggested variants, therefore, rather than accepting them wholesale.
 
-## INPUT
+## Input
 
 The algorithm can either process all the txt files in a directory (Fig. 1), including its subdirectories, computing for each file the user-selected NER values and comparing values with the NER values of every other file.
 
@@ -46,7 +46,7 @@ The algorithm can also limit the computation and computing of user-selected NER 
 
 Figure 2 – Event subdirectories structure
 
-## OUTPUT
+## Output
 
 The algorithm writes two csv files whose names contain WordSimil, the threshold you entered and Edit_dist_algo: a Full-table with every occurrence and a Concise-table with each word once per document. Each row gives the word, its NER tag, its frequency, the similar word found and that word’s frequency, the similarity score and edit distance, and the sentence and document where the word occurs.
 

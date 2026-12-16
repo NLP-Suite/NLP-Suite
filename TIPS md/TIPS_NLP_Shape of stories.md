@@ -78,7 +78,7 @@ Reagan et al. (2016) took up Kurt Vonnegut’s challenge of drawing story shapes
 
 The **Shape of stories** window follows Reagan et al. (2016): it scores the sentiment of every sentence of every story, then groups the stories whose sentiment rises and falls alike. It needs a folder of stories, ideally a large one (Reagan et al. used 1,327 stories), each in its own txt file.
 
-1. **Compute the sentiment scores first (from a folder of txt files)**, with the **Algorithm** BERT (English model), the default, or BERT (Multilingual model), or the older Stanford CoreNLP, Stanza or spaCy (see [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>)). The scores are written to csv files; on a later run, untick it and choose those csv files as INPUT, and the window reuses them.
+1. **Compute the sentiment scores first (from a folder of txt files)**, with the **Algorithm** BERT (English model), the default, or BERT (Multilingual model), or the older Stanford CoreNLP, Stanza or spaCy (see [Sentiment analysis](<TIPS_NLP_Sentiment analysis.pdf>)). The scores are written to csv files; on a later run, untick it and choose those csv files as input, and the window reuses them.
 2. **Compute & visualize corpus statistics** charts the words and sentences of each story. A story much shorter or longer than the rest will bend the shapes: check before you cluster. Here, the five sample newspaper articles:
 
 ![](media/TIPS_NLP_Shape_of_stories/corpus_stats_chart.png)

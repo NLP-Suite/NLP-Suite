@@ -180,7 +180,7 @@ def run():
             else:
                 mb.showerror(
                     title="Option not available",
-                    message="You have selected to run the option 'Annotate corpus' but you have not selected a csv input file.\n\nPlease, select an INPUT csv file and try again.",
+                    message="You have selected to run the option 'Annotate corpus' but you have not selected a csv input file.\n\nPlease, select an input csv file and try again.",
                 )
                 return
             sel_col = ""
@@ -232,7 +232,7 @@ def run():
             else:
                 result = mb.askokcancel(
                     title="Missing required information",
-                    message="You have selected to run the option 'Zoom out/up: classify the lemmatized words of a csv' with the 'NOUN' option but the csv file currently selected does not contain the expected subscript 'nouns_lemma'.\n\nIf this an overshigth, click on the Select INPUT csv file button to select a different csv file and try again.",
+                    message="You have selected to run the option 'Zoom out/up: classify the lemmatized words of a csv' with the 'NOUN' option but the csv file currently selected does not contain the expected subscript 'nouns_lemma'.\n\nIf this an overshigth, click on the Select input csv file button to select a different csv file and try again.",
                 )
                 if result == False:
                     return
@@ -242,7 +242,7 @@ def run():
             else:
                 result = mb.askokcancel(
                     title="Missing required information",
-                    message="You have selected to run the option 'Zoom out/up: classify the lemmatized words of a csv' with the 'VERB' option but the csv file currently selected does not contain the expected subscript 'verbs_lemma'.\n\nIf this an overshigth, click on the Select INPUT csv file button to select a different csv file and try again.",
+                    message="You have selected to run the option 'Zoom out/up: classify the lemmatized words of a csv' with the 'VERB' option but the csv file currently selected does not contain the expected subscript 'verbs_lemma'.\n\nIf this an overshigth, click on the Select input csv file button to select a different csv file and try again.",
                 )
                 if result == False:
                     return
@@ -331,7 +331,7 @@ def run():
                 title="Word sense disambiguation",
                 message="Word sense disambiguation needs a CoNLL table in input (it disambiguates each "
                 "noun/verb using its sentence as context).\n\nPlease select a CoNLL table via the "
-                "Select INPUT csv file button and try again.",
+                "Select input csv file button and try again.",
             )
             return
         outputFiles = semantic_aggregation_util.wsd_aggregate_WordNet(
@@ -456,7 +456,7 @@ def select_input_csv(window):
         filePath = chosen
     else:
         filePath = tk.filedialog.askopenfilename(
-            title="Select INPUT csv file",
+            title="Select input csv file",
             initialdir=os.path.dirname(os.path.abspath(__file__)),
             filetypes=[("dictionary files", "*.csv")],
         )
@@ -482,7 +482,7 @@ def pack(widget, gap=16):
 
 
 input_row = theme.row_frame(P)
-csv_file_button = pack(theme.button(input_row, "Select INPUT csv file", lambda: select_input_csv(window)), 10)
+csv_file_button = pack(theme.button(input_row, "Select input csv file", lambda: select_input_csv(window)), 10)
 csv_file = pack(theme.file_field(input_row, csv_file_var), 0)
 csv_file.config(state="disabled")
 place_row(input_row, "input_csv")
@@ -665,7 +665,7 @@ def run_reason():
     if annotate and zoom_out_csv:
         return "Annotate or zoom out/up a csv"  # both read the INPUT csv, of different kinds
     if (annotate or zoom_out_csv) and not csv_file_var.get().lower().endswith(".csv"):
-        return "Choose the INPUT csv file"
+        return "Choose the input csv file"
     return ""
 
 

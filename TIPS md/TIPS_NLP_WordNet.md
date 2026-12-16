@@ -110,7 +110,7 @@ Typing your own terms is particularly helpful if you want to restrict your searc
 
 ### Output
 
-In OUTPUT the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), how often the term occurs with that sense in WordNet’s sense-tagged texts, the semantic concordance (column 4: _person_ 6833 times, _someone_ 17), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
+In output the script will create 2 csv files, one marked as _verbose_, containing five columns: a list of terms found (column 1), the selected WordNet category (column 2), the definition of each term’s sense (column 3), how often the term occurs with that sense in WordNet’s sense-tagged texts, the semantic concordance (column 4: _person_ 6833 times, _someone_ 17), examples of use (column 5). Each filename contains the synset used for searching the database, e.g., NLP_WordNet_DOWN_social-list.csv and NLP_WordNet_DOWN_social-list-verbose.csv when the synset _social_ is used.
 
 | Term | WordNet Category | Definition | Frequency | Examples |
 |---|---|---|---|---|
@@ -153,7 +153,7 @@ Holonym is the name of the whole of which the meronym names is a part. Y is a ho
 
 ## Input
 
-In **INPUT**, the Zoom OUT/UP (classify/aggregate lemmatized words in csv file) option expects a **csv file** whose first column lists the lemmatized NOUNS or VERBS to be aggregated; the Zoom OUT/UP (aggregate nouns & verbs from input text document(s) into WordNet, VerbNet, FrameNet categories) option takes your txt files directly. The question is: where do you get a list of nouns and words that you wish to aggregate? A good start is your CoNLL table, obtained from running the Parsers & annotators GUI, which builds the table with the NLP package you selected in the NLP Suite setup (Stanford CoreNLP, Stanza, or spaCy).
+In **Input**, the Zoom OUT/UP (classify/aggregate lemmatized words in csv file) option expects a **csv file** whose first column lists the lemmatized NOUNS or VERBS to be aggregated; the Zoom OUT/UP (aggregate nouns & verbs from input text document(s) into WordNet, VerbNet, FrameNet categories) option takes your txt files directly. The question is: where do you get a list of nouns and words that you wish to aggregate? A good start is your CoNLL table, obtained from running the Parsers & annotators GUI, which builds the table with the NLP package you selected in the NLP Suite setup (Stanford CoreNLP, Stanza, or spaCy).
 
 ### Nouns & verbs from the CoNLL table
 
@@ -176,7 +176,7 @@ What kind of verbs are they? Can we aggregate them into a smaller set of verb cl
 
 ## Output
 
-In **OUTPUT** the script will create a csv file (NLP_WordNet_UP_NOUN_… or NLP_WordNet_UP_VERB_…) with the original nouns/verbs, their aggregate WordNet category, and the intermediate synsets on the way up, as shown in the figure below (first two columns), plus a …_frequency.csv file with the number of words in each category.
+In **Output** the script will create a csv file (NLP_WordNet_UP_NOUN_… or NLP_WordNet_UP_VERB_…) with the original nouns/verbs, their aggregate WordNet category, and the intermediate synsets on the way up, as shown in the figure below (first two columns), plus a …_frequency.csv file with the number of words in each category.
 
 | Word | WordNet Category | Intermediate synset 1 |
 |---|---|---|
@@ -215,11 +215,11 @@ This option is in the CoNLL table analyzer GUI, under Advanced CoNLL analyses. I
 
 ### Input
 
-In INPUT, the script expects a csv CoNLL table, which you select in the IO widgets at the top of the GUI. It builds the WordNet classification of the table’s lemmas itself (a Zoom OUT/UP run for the selected Knowledge base and NOUN/VERB) and asks you for a dictionary csv only if that yields nothing.
+In input, the script expects a csv CoNLL table, which you select in the IO widgets at the top of the GUI. It builds the WordNet classification of the table’s lemmas itself (a Zoom OUT/UP run for the selected Knowledge base and NOUN/VERB) and asks you for a dictionary csv only if that yields nothing.
 
 ### Output
 
-In OUTPUT, the script produces a csv file and an Excel line plot of the aggregate WordNet categories by sentence index. Here is an example of the line plot (drawn with Plotly) for the four most frequent noun categories in the first sample article.
+In output, the script produces a csv file and an Excel line plot of the aggregate WordNet categories by sentence index. Here is an example of the line plot (drawn with Plotly) for the four most frequent noun categories in the first sample article.
 
 ![](media/TIPS_NLP_WordNet/wordnet_by_sentence.png)
 

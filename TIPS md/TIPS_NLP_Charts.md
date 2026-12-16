@@ -55,7 +55,7 @@ With hundreds of values, the outer rings break into slivers. **Fixed parameter**
 
 Use a heatmap for values that have an order or a size (counts, scores), not to tell categories apart.
 
-**Comparative bar charts**: the same column across several csv files, the 20 most frequent values of each, as grouped bars. Choose the **Y-axis** column and press **Add csv file…** for each file beyond the INPUT one. The POS tags of three corpora (State of the Union addresses, the sample newspaper articles, a corpus on HIV in Africa):
+**Comparative bar charts**: the same column across several csv files, the 20 most frequent values of each, as grouped bars. Choose the **Y-axis** column and press **Add csv file…** for each file beyond the input one. The POS tags of three corpora (State of the Union addresses, the sample newspaper articles, a corpus on HIV in Africa):
 
 ![](media/TIPS_NLP_Charts/03-0002-00.png)
 

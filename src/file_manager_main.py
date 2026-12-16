@@ -71,7 +71,7 @@ def run():
     if inputDir == outputDir and list_var == 0:
         command = tk.messagebox.askyesno(
             "File manager: Input and Output paths",
-            "You have selected the same directory for both input and output.\n\nThis is not A good idea, particularly if you do not have backups of the files in the INPUT directory!\n\nAre you sure you want to do continue?",
+            "You have selected the same directory for both input and output.\n\nThis is not A good idea, particularly if you do not have backups of the files in the input directory!\n\nAre you sure you want to do continue?",
         )
         if command == False:
             return
@@ -543,7 +543,7 @@ def run():
             message="No files "
             + msg
             + operation
-            + '.\n\nPlease, check the following information:\n 1. INPUT files directory;\n 2. selected file type (if you ticked the By file type option);\n 3. Include subdirectory option;\n 4. the correct "Number of items" when you are using the option "By number of embedded items".',
+            + '.\n\nPlease, check the following information:\n 1. Input files directory;\n 2. selected file type (if you ticked the By file type option);\n 3. Include subdirectory option;\n 4. the correct "Number of items" when you are using the option "By number of embedded items".',
         )
 
 
@@ -676,7 +676,7 @@ add_file_button = pack(
     theme.button(
         csv_row,
         "Files listed in a csv",
-        lambda: add_csvFile(window, "Select INPUT csv file", [("csv files", "*.csv")]),
+        lambda: add_csvFile(window, "Select input csv file", [("csv files", "*.csv")]),
     ),
     10,
 )
@@ -696,8 +696,8 @@ GUI_IO_util.show_when(
 OPERATIONS = {
     "List": "list_var",
     "Rename": "rename_var",
-    "Copy to OUTPUT": "copy_var",
-    "Move to OUTPUT": "move_var",
+    "Copy to output": "copy_var",
+    "Move to output": "move_var",
     "Delete": "delete_var",
     "Count": "count_file_manager_var",
     "Split the names into items": "split_file_manager_var",

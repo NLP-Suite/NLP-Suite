@@ -121,14 +121,14 @@ def run():
         else:
             mb.showwarning(
                 title="No input file",
-                message="The dynamic / static analyses need a Social-actors csv.\n\nClick Select INPUT "
+                message="The dynamic / static analyses need a Social-actors csv.\n\nClick Select input "
                 "csv. The picker lists the tables the build step produces, or you can Browse to one.",
             )
             return
 
     if not outputDir:
         mb.showwarning(
-            title="No output directory", message="Please select an OUTPUT files directory (the top I/O row, or Setup)."
+            title="No output directory", message="Please select an output files directory (the top I/O row, or Setup)."
         )
         return
 
@@ -410,7 +410,7 @@ def refresh_run_button():
     # custom button (not the standard IO widget) must populate. Pass missing='' when the
     # output dir is set so activateRunButton validates the live inputFilename and enables RUN.
     out_dir = GUI_util.output_dir_path.get()
-    missing = "" if out_dir != "" else "OUTPUT files directory\n"
+    missing = "" if out_dir != "" else "Output files directory\n"
     cfg = GUI_util.config_filename_selected_config.get() or config_filename
     try:
         GUI_util.activateRunButton(cfg, IO_setup_display_brief, scriptName, missing, True)
@@ -448,7 +448,7 @@ def select_csv_file():
             "picker will list it.\n\nOr browse now for a table you already have.",
         )
         f = filedialog.askopenfilename(
-            title="Select INPUT csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
+            title="Select input csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
         )
         if f:
             _apply_selected_csv(f)
@@ -463,7 +463,7 @@ def select_csv_file():
         return
     if chosen == "__BROWSE__":
         f = filedialog.askopenfilename(
-            title="Select INPUT csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
+            title="Select input csv file", filetypes=[("csv files", "*.csv"), ("All files", "*.*")]
         )
     else:
         f = chosen
@@ -488,7 +488,7 @@ def pack(widget, gap=16):
 
 
 input_row = theme.row_frame(P)
-csv_file_button = pack(theme.button(input_row, "Select INPUT csv file", select_csv_file), 10)
+csv_file_button = pack(theme.button(input_row, "Select input csv file", select_csv_file), 10)
 csv_file = pack(theme.file_field(input_row, csv_file_var), 0)
 csv_file.config(state="disabled")
 place_row(input_row, "input_csv")

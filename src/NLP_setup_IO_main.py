@@ -608,8 +608,8 @@ if config_filename == "NLP_default_IO_config.csv":
         # check the input filename
         if (config_input_output_alphabetic_options[0][0] != "") and config_input_output_numeric_options[0] == 0:
             err_msg = (
-                "The Default I/O configuration used by all scripts in the NLP Suite is currently set up with a FILE in INPUT.\n\n"
-                "But the current script expects a DIRECTORY in INPUT.\n\n"
+                "The Default I/O configuration used by all scripts in the NLP Suite is currently set up with a FILE in input.\n\n"
+                "But the current script expects a DIRECTORY in input.\n\n"
             )
         # check the input directory
         if (config_input_output_alphabetic_options[1][0] != "") and config_input_output_numeric_options[1] == 0:
@@ -632,8 +632,8 @@ if config_filename == "NLP_default_IO_config.csv":
             elif config_input_output_numeric_options[0] == 6:
                 file_type = "txt or csv"
             err_msg = (
-                "The Default I/O configuration used by all scripts in the NLP Suite is currently set up with a DIRECTORY in INPUT.\n\n"
-                "But the current script expects a " + file_type + " FILE in INPUT.\n\n"
+                "The Default I/O configuration used by all scripts in the NLP Suite is currently set up with a DIRECTORY in input.\n\n"
+                "But the current script expects a " + file_type + " FILE in input.\n\n"
             )
             err_msg = (
                 err_msg
@@ -645,10 +645,10 @@ videos_lookup = {"Setup Input/Output (I/O) options": ""}
 videos_options = "Setup Input/Output (I/O) options"
 
 TIPS_lookup = {
-    "Setup INPUT-OUTPUT options": "TIPS_NLP_Setup INPUT-OUTPUT options.pdf",
+    "Setup input-output options": "TIPS_NLP_Setup INPUT-OUTPUT options.pdf",
     "Date embedded in filename": "TIPS_NLP_Date embedded in filename.pdf",
 }
-TIPS_options = "Setup INPUT-OUTPUT options", "Date embedded in filename"
+TIPS_options = "Setup input-output options", "Date embedded in filename"
 
 
 def changed_filename(tracedInputFile, tracedInputDir):
@@ -970,14 +970,14 @@ def close_GUI(IO_configuration_upon_entry):
     if missing_input and missing_output:
         msg = (
             msg
-            + "\n\nYou MUST select either an INPUT txt file or an INPUT files directory.\n\nYou MUST also select an OUTPUT files directory where all output files from the NLP Suite algorithms will be saved."
+            + "\n\nYou MUST select either an input txt file or an input files directory.\n\nYou MUST also select an output files directory where all output files from the NLP Suite algorithms will be saved."
         )
     if missing_input and not missing_output:
-        msg = msg + "You MUST select either an INPUT txt file or an INPUT files directory."
+        msg = msg + "You MUST select either an input txt file or an input files directory."
     if not missing_input and missing_output:
         msg = (
             msg
-            + "You MUST select an OUTPUT files directory where all output files from the NLP Suite algorithms will be saved."
+            + "You MUST select an output files directory where all output files from the NLP Suite algorithms will be saved."
         )
     if msg != "" and missing_IO != "":
         msg = msg + "\n\nAre you sure you want to EXIT the NLP_setup IO_main script anyway?"

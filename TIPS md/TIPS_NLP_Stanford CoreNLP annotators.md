@@ -57,7 +57,7 @@ Normalized dates may give us automatic clues on how an author organizes a narrat
 
 ### Input
 
-In INPUT the routine expects a text file or a set of text files in a directory.
+In input the routine expects a text file or a set of text files in a directory.
 
 ### Output
 
@@ -187,11 +187,11 @@ A name listed under both genders takes the gender with the larger frequency in t
 
 Personal pronouns (“he”, “she” and so on) are not colored, even when NER tags them PERSON (Stanford CoreNLP does).
 
-### INPUT
+### Input
 
 The algorithm can either process a single file or all the txt files in a directory.
 
-### OUTPUT
+### Output
 
 - an html file with the text of every input file, the first names colored by gender;
 - a csv file listing each first name colored, its gender and the document it is in;

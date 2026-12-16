@@ -16,12 +16,12 @@ Open **Text classifier (label some documents, classify the rest)** from the menu
 
 A csv file with two columns:
 
-- **Document**: the path of each document (a path relative to the INPUT folder, or to the csv file's own folder, works too; the NLP Suite's hyperlinked Document columns work as they are);
+- **Document**: the path of each document (a path relative to the input folder, or to the csv file's own folder, works too; the NLP Suite's hyperlinked Document columns work as they are);
 - **Label**: your category for the documents you have coded, and nothing for the documents you want the classifier to code.
 
 You need at least two labels, and at least two coded documents for each. More is better: a few dozen documents per label is a reasonable start.
 
-Tick **Write a label template (the corpus's documents, Label column empty)** and click **Run** to get a csv of the INPUT folder's .txt files with an empty Label column: fill in labels for some of them, save, select the file with **Select labels csv file**, untick the template box, and click **Run** again.
+Tick **Write a label template (the corpus's documents, Label column empty)** and click **Run** to get a csv of the input folder's .txt files with an empty Label column: fill in labels for some of them, save, select the file with **Select labels csv file**, untick the template box, and click **Run** again.
 
 The NLP Suite comes with an example, `classifier_labels_sample.csv`, in the sample data,: four book reviews and four short stories labeled, one of each left for the classifier.
 

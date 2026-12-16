@@ -131,7 +131,7 @@ def test_every_widget_builds_and_run_says_why_it_is_disabled():
         assert tip.pinned and tip.tip is not None
         tip.toggle_pinned()
         assert not tip.pinned and tip.tip is None
-        theme.path_line(c.body, "INPUT DIR", os.path.expanduser(os.path.join("~", "corpus")))
+        theme.path_line(c.body, "Input dir", os.path.expanduser(os.path.join("~", "corpus")))
         bar, run, reason = theme.run_close_bar(root)
         theme.set_run_state(run, reason, "Set the Input files directory")
         assert run.cget("state") == "disabled" and reason.cget("text") == "Set the Input files directory"
@@ -163,7 +163,7 @@ def test_the_paths_lay_out_side_by_side_or_stacked():
         box = theme.PathsBox(root, side_by_side=True)
         box.frame.pack()
         home = os.path.expanduser("~")
-        box.set_lines([("INPUT DIR", os.path.join(home, "corpus"), None, ""), ("OUTPUT DIR", home, None, "")])
+        box.set_lines([("Input dir", os.path.join(home, "corpus"), None, ""), ("Output dir", home, None, "")])
         root.update_idletasks()
         assert {int(line.grid_info()["row"]) for line in box.lines} == {0}
         assert box.width(True) > box.width(False) > 0  # side by side needs both widths, stacked the longer

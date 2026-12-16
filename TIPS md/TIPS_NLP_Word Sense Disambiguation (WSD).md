@@ -16,7 +16,7 @@ Lesk is simple and transparent, but often wrong: definitions are short, and an o
 
 # Running it
 
-WSD reads a CoNLL table, which you make with **Parsers & annotators** (any parser; see [Stanford CoreNLP CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)). In the **Semantic analysis** window, choose the table with **Select INPUT csv file** (the button lists the tables found for your corpus), or set it as your INPUT file, and tick **Word sense disambiguation (WSD), from a CoNLL table**.
+WSD reads a CoNLL table, which you make with **Parsers & annotators** (any parser; see [Stanford CoreNLP CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)). In the **Semantic analysis** window, choose the table with **Select input csv file** (the button lists the tables found for your corpus), or set it as your input file, and tick **Word sense disambiguation (WSD), from a CoNLL table**.
 
 # What it writes
 

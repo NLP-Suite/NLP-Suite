@@ -495,7 +495,7 @@ corefed_txt_file_button = theme.button(
     corefed_file_row,
     "Select coreferenced txt file",
     command=lambda: get_corefed_txt_file(
-        window, "Select INPUT coreferenced txt file", [("coreferenced file", "*.txt")]
+        window, "Select input coreferenced txt file", [("coreferenced file", "*.txt")]
     ),
 )
 corefed_txt_file_button.pack(side="left", padx=(0, 10))

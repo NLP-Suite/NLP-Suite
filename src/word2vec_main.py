@@ -270,7 +270,7 @@ distance_file_row = theme.row_frame(GUI_IO_util.tool_parent(window))
 word_distance_button = theme.button(
     distance_file_row,
     "Select distance file",
-    command=lambda: get_word_distance_file(window, "Select INPUT distance file", [("distance files", "*.csv")]),
+    command=lambda: get_word_distance_file(window, "Select input distance file", [("distance files", "*.csv")]),
 )
 word_distance_button.pack(side="left", padx=(0, 10))
 word_distance_file = theme.file_field(distance_file_row, word_distance_file_var)

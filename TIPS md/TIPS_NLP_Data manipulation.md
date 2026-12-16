@@ -4,21 +4,21 @@ title: "Data manipulation (csv files)"
 
 ## csv Data Manipulation
 
-The **csv Data Manipulation** GUI lets you reshape and clean csv files with point-and-click, with no programming. In INPUT it takes one csv file (two or more for the APPEND and MERGE operations); in OUTPUT it writes a new csv file (or a txt file for the EXTRACT operation). You choose a single operation at a time from a dropdown menu, and only the widgets that operation needs become active.
+The **csv Data Manipulation** GUI lets you reshape and clean csv files with point-and-click, with no programming. In input it takes one csv file (two or more for the APPEND and MERGE operations); in output it writes a new csv file (or a txt file for the EXTRACT operation). You choose a single operation at a time from a dropdown menu, and only the widgets that operation needs become active.
 
-## 1. Selecting the INPUT csv file(s)
+## 1. Selecting the input csv file(s)
 
-Use the **Select INPUT csv file** button to pick your csv file; it opens in the NLP output directory set in your configuration and pre-selects the most recent csv. The chosen file is added to the **file dropdown**, which you can use to roll through every file you have added and make any one of them the current file; its fields then load in the _Select field_ menu below.
+Use the **Select input csv file** button to pick your csv file; it opens in the NLP output directory set in your configuration and pre-selects the most recent csv. The chosen file is added to the **file dropdown**, which you can use to roll through every file you have added and make any one of them the current file; its fields then load in the _Select field_ menu below.
 
 - The APPEND and MERGE operations require two or more files. Use the **`+`** file button (on the operation row) to add another csv file.
 
-- Re-clicking **Select INPUT csv file** starts a fresh list (you are warned first if you would lose an accumulated list).
+- Re-clicking **Select input csv file** starts a fresh list (you are warned first if you would lose an accumulated list).
 
 ## 2. Choosing an operation
 
 Pick what to do from the **operation dropdown menu**. The widgets on the same row activate according to your choice: the _Select field_ menu, the _Character separator_ box, the _WHERE clause_ button, the two **`+`** buttons (add another field / add another file), and the **OK** button.
 
-|**Operation**|**In INPUT**|**In OUTPUT**|
+|**Operation**|**In input**|**In output**|
 |---|---|---|
 |**APPEND rows**|2+ csv files with the same fields|one csv stacking the rows of all files|
 |**CONCATENATE fields**|1 csv, 2+ fields, a separator character|csv with a new field joining the values|

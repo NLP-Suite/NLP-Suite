@@ -29,7 +29,7 @@ def reason(missing_IO, input_problem):
         missing.remove(dirs[0])
     if missing:
         parts.append(
-            "RUN is disabled until these I/O options are entered, with the Setup INPUT/OUTPUT configuration button:"
+            "RUN is disabled until these I/O options are entered, with the Setup input/output configuration button:"
             "\n\n" + "\n".join("    " + m for m in missing)
         )
     problem = " ".join(_lines(input_problem))
@@ -50,7 +50,7 @@ def short(missing_IO, input_problem):
     """
     missing = _lines(missing_IO)
     if missing:
-        return "RUN is disabled: set the " + "; ".join(missing) + " (Setup INPUT/OUTPUT configuration)."
+        return "RUN is disabled: set the " + "; ".join(missing) + " (Setup input/output configuration)."
     problem = _lines(input_problem)
     if problem:
         first = re.sub(r"^The script '[^']*' ", "this tool ", problem[0])

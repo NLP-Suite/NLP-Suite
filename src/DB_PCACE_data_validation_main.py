@@ -73,7 +73,7 @@ def run():
     if not inputDir or not os.path.isdir(inputDir):
         mb.showwarning(
             title="Warning",
-            message="No INPUT directory selected.\n\nPlease, select the PC-ACE database directory and try again.",
+            message="No input directory selected.\n\nPlease, select the PC-ACE database directory and try again.",
         )
         return
 
@@ -365,7 +365,7 @@ def run():
             mb.showwarning(
                 title="Aggregate validation",
                 message="No PC-ACE database directories selected.\n\n"
-                "Use the + button to add database directories, or set an INPUT directory.",
+                "Use the + button to add database directories, or set an input directory.",
             )
         else:
             if run_cross_db:
@@ -692,8 +692,8 @@ def get_csv_file(window, title, fileType, annotate):
 csv_file_button = tk.Button(
     window,
     width=GUI_IO_util.select_file_directory_button_width,
-    text="Select INPUT csv file",
-    command=lambda: get_csv_file(window, "Select INPUT csv file", [("csv files", "*.csv")], True),
+    text="Select input csv file",
+    command=lambda: get_csv_file(window, "Select input csv file", [("csv files", "*.csv")], True),
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window, GUI_IO_util.labels_x_coordinate, y_multiplier_integer, csv_file_button, True
@@ -714,7 +714,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.IO_configuration_menu,
-    "Open INPUT csv file",
+    "Open input csv file",
 )
 
 # CSV file path entry
@@ -744,7 +744,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.run_button_x_coordinate,
-    "Click to clear the INPUT csv file.",
+    "Click to clear the input csv file.",
 )
 
 
@@ -1320,7 +1320,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     GUI_IO_util.open_setup_x_coordinate,
     "List of PC-ACE database directories to compare.\n"
     "Use + to add directories, − to remove.\n"
-    "The INPUT directory (if set) is automatically included.",
+    "The input directory (if set) is automatically included.",
 )
 agg_db_menu.bind("<<ComboboxSelected>>", _combobox_release_focus)
 
@@ -1748,7 +1748,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         y_multiplier_integer,
         "NLP Suite Help",
         "Use the dropdown menu to open a related GUI. Each one opens on the SAME corpus you are working on "
-        "here (your INPUT/OUTPUT configuration is passed on to it).\n\n"
+        "here (your input/output configuration is passed on to it).\n\n"
         "   Open DB SQL GUI: run SQL queries on your data. The SQLite database is built automatically from "
         "the xlsx/csv tables in your input directory (and rebuilt only when they change), so there is "
         "nothing to export first.\n\n"
@@ -1768,8 +1768,8 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         help_button_x_coordinate,
         y_multiplier_integer,
         "NLP Suite Help",
-        "The INPUT csv file widget displays a csv filename. There are two ways of entering a filename.\n\n"
-        "   1. Click on the button 'Select INPUT csv file' to select a file of your choice.\n\n"
+        "The input csv file widget displays a csv filename. There are two ways of entering a filename.\n\n"
+        "   1. Click on the button 'Select input csv file' to select a file of your choice.\n\n"
         "   2. The text widget is filled automatically after running a validation task.\n\n"
         "Click the small button between the 'Select...' button and the text widget to open the file.\n\n"
         "Click 'Clear' to remove the loaded csv.\n\n"
@@ -1847,7 +1847,7 @@ def help_buttons(window, help_button_x_coordinate, y_multiplier_integer):
         "NLP Suite Help",
         "AGGREGATE CODE VALIDATION: compare and inspect aggregate codes.\n\n"
         "  Use + / − to add/remove PC-ACE database directories.\n"
-        "  The INPUT directory is automatically included." + GUI_IO_util.msg_Esc,
+        "  The input directory is automatically included." + GUI_IO_util.msg_Esc,
     )
 
     # Row 7: Cross-DB + Side-by-side + Original values + Aggregate codes + Reset

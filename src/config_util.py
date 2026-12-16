@@ -557,7 +557,7 @@ def check_missing_IO(window, config_filename, scriptName, IO_setup_display_brief
         run_button_disabled_msg = "The RUN button is disabled until the required information for the selected Input/Output fields is entered.\n\n"
     if "setup_IO_main" in scriptName:
         run_button_disabled_msg = ""
-        enter_required_IO = "Press OK to enter the required I/O information using the 'Select INPUT and Select OUTPUT' buttons at the top of the GUI.\nPress CANCEL to exit without entering I/O information then press CLOSE."
+        enter_required_IO = "Press OK to enter the required I/O information using the 'Select input and Select output' buttons at the top of the GUI.\nPress CANCEL to exit without entering I/O information then press CLOSE."
     elif "NLP_menu_main" in scriptName:
         enter_required_IO = "The 'NLP_setup_IO_main' GUI will now open where you can enter missing required IO information.\n\nYou can also click on 'Set up' next to 'Input & output' in the Setup panel to enter the required I/O information."
     elif not IO_setup_display_brief:
@@ -565,12 +565,12 @@ def check_missing_IO(window, config_filename, scriptName, IO_setup_display_brief
     else:
         enter_required_IO = "Press OK to enter the required I/O information when the I/O setup GUI opens next.\nPress CANCEL to exit without entering I/O information."
     if IO_setup_display_brief == True:
-        IO_button_name = "Setup INPUT/OUTPUT configuration"  # when displaying brief
+        IO_button_name = "Setup input/output configuration"  # when displaying brief
     if IO_setup_display_brief == False:
         if "NLP_menu_main" in scriptName:
             IO_button_name = "Setup default I/O options"  # when displaying from NLP_menu_main
         else:
-            IO_button_name = "Select INPUT & Select OUTPUT"  # when displaying full
+            IO_button_name = "Select input & Select output"  # when displaying full
             button = "buttons"
     Run_Button_Off = False
     # do not check IO requirements for NLP.py; too many IO options available depending upon the script run
@@ -590,7 +590,7 @@ def check_missing_IO(window, config_filename, scriptName, IO_setup_display_brief
             if (not IO_setup_display_brief) and ("setup_IO_main" not in scriptName):
                 mb.showwarning(
                     title="Warning",
-                    message="The following required INPUT/OUTPUT information is missing in config file "
+                    message="The following required input/output information is missing in config file "
                     + config_filename
                     + ":\n\n"
                     + missing_IO
@@ -603,7 +603,7 @@ def check_missing_IO(window, config_filename, scriptName, IO_setup_display_brief
             else:
                 open_setup_IO_GUI = mb.askokcancel(
                     title="Warning",
-                    message="The following required INPUT/OUTPUT information is missing in config file "
+                    message="The following required input/output information is missing in config file "
                     + config_filename
                     + ":\n\n"
                     + missing_IO
@@ -682,7 +682,7 @@ def write_IO_config_file(
             window,
             2000,
             "Warning",
-            "INPUT and OUTPUT paths configuration have been saved to config file   " + config_filename,
+            "Input and output paths configuration have been saved to config file   " + config_filename,
             False,
         )
 

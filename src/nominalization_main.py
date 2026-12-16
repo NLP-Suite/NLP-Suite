@@ -117,9 +117,9 @@ check_nom_verb_ending_var = tk.IntVar()
 
 csv_file_button = theme.button(
     GUI_IO_util.tool_parent(window),
-    "Select INPUT csv file",
+    "Select input csv file",
     command=lambda: IO_files_util.get_corpus_CoNLL_csv(
-        window, csv_file_var, "Select INPUT csv CoNLL table file", [("csv files", "*.csv")], True
+        window, csv_file_var, "Select input csv CoNLL table file", [("csv files", "*.csv")], True
     ),
 )
 y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -147,7 +147,7 @@ y_multiplier_integer = GUI_IO_util.placeWidget(
     False,
     90,
     GUI_IO_util.IO_configuration_menu,
-    "Open INPUT csv CoNLL table file",
+    "Open input csv CoNLL table file",
 )
 
 csv_file = theme.file_field(GUI_IO_util.tool_parent(window), csv_file_var)

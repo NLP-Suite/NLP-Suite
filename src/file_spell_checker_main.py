@@ -389,7 +389,7 @@ def get_dictionary_file():
 
     initialFolder = os.path.dirname(selectedCsvFile_var.get()) or os.path.dirname(os.path.abspath(__file__))
     filePath = filedialog.askopenfilename(
-        title="Select INPUT dictionary file", initialdir=initialFolder, filetypes=[("dictionary files", "*.csv")]
+        title="Select input dictionary file", initialdir=initialFolder, filetypes=[("dictionary files", "*.csv")]
     )
     if filePath:
         selectedCsvFile_var.set(filePath)
@@ -448,7 +448,7 @@ def run_reason():
         if bydictionary_value_var.get() and not selectedCsvFile_var.get():
             return "Select the dictionary file"
         if GUI_util.inputFilename.get():
-            return "Levenshtein needs a folder in INPUT"
+            return "Levenshtein needs a folder in input"
     return ""
 
 

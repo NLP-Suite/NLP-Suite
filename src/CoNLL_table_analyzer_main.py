@@ -598,8 +598,8 @@ def run():
                 and (not inputFilename.strip()[-4:] == ".csv")
             ):
                 mb.showwarning(
-                    title="INPUT File Path Error",
-                    message="Please, check INPUT file path and try again. The file must be a CoNLL table (extension .conll or .csv).",
+                    title="Input File Path Error",
+                    message="Please, check input file path and try again. The file must be a CoNLL table (extension .conll or .csv).",
                 )
                 return
             msg = "Please, check the 'Searched token' field and try again.\n\nThe value entered must be different from the default value (e.g.: father)."
@@ -899,7 +899,7 @@ csv_file_button = theme.button(
     csv_file_row,
     "Select CoNLL table",
     command=lambda: IO_files_util.get_corpus_CoNLL_csv(
-        window, csv_file_var, "Select INPUT csv CoNLL table file", [("csv files", "*.csv")], True
+        window, csv_file_var, "Select input csv CoNLL table file", [("csv files", "*.csv")], True
     ),
 )
 csv_file_button.pack(side="left", padx=(0, 10))
@@ -1087,7 +1087,7 @@ def changed_filename(tracedInputFile):
             mb.showwarning(
                 title="Input file",
                 message=problem
-                + "\n\nRun stays disabled until a CoNLL table is selected (Setup INPUT/OUTPUT configuration), "
+                + "\n\nRun stays disabled until a CoNLL table is selected (Setup input/output configuration), "
                 "or until you parse your texts first ('Parse your texts first' in Open another tool).",
             )
             activate_all_options()
@@ -1240,7 +1240,7 @@ elif GUI_util.input_main_dir_path.get() != "" or (os.path.basename(GUI_util.inpu
     GUI_util.run_button.configure(state="disabled")
     # said in the red line beside RUN (GUI_util.show_run_status), not in a popup when the window opens (UI overhaul #9)
     GUI_util.last_input_problem = (
-        "the CoNLL table analyzer needs a CoNLL table (csv, from Stanford CoreNLP, Stanza or spaCy) in INPUT"
+        "the CoNLL table analyzer needs a CoNLL table (csv, from Stanford CoreNLP, Stanza or spaCy) in input"
     )
     error = True
     activate_all_options()

@@ -17,6 +17,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ### Easier to read
 - **Help links go to the documentation site.** About, The NLP Suite team and How to cite in the menu, the README and the TIPS now open the pages of https://nlp-suite.github.io/NLP-Suite/, which replaces the GitHub wiki.
+- **"Input" and "output" in sentence case.** Every window's buttons, labels, help and messages write them so: "Select input files directory", "Setup input/output configuration", "Input dir" and "Output dir" under the I/O row. Nothing else changes.
 - **Plainer messages in the course tools.** The messages of NER, sentiment analysis, topic modeling, word embeddings, coreference, the corpus profiler, N-grams & co-occurrences, SVO, parsers & annotators and shape of stories are shorter, have titles that say what is wrong ("Nothing selected", not "Warning"), and say what Yes and No do. Two were wrong: the N-grams viewers said a checkbox for Excel charts was unticked when the chart menu was set to 'No charts', and a typo ("previosuly") is gone.
 - **The text classifier draws its results (#1834).** Besides its tables, it now draws a bar chart of precision, recall and F1 for each label, in the chart package chosen at the bottom of the window (Excel or Plotly), and the confusion matrix as a heat map (true label down the side, predicted label across: a dark cell off the diagonal shows two labels it mixes up; Plotly, since Excel has no heat map). Its window has the chart menus again.
 

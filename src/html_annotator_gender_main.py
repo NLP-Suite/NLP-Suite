@@ -343,7 +343,7 @@ annotator_dictionary_button = pack(
     theme.button(
         dictionary_row,
         "Select dictionary file",
-        lambda: get_dictionary_file(window, "Select INPUT dictionary file", [("dictionary files", "*.csv")]),
+        lambda: get_dictionary_file(window, "Select input dictionary file", [("dictionary files", "*.csv")]),
     ),
     10,
 )
@@ -401,10 +401,10 @@ def get_new_SS_folders(window):
     )
     for i in range(2):
         if len(new_SS_folders) == 0:
-            title = "Select INPUT new SS folder for the 'National data' database (downloaded folder 'names')"
+            title = "Select input new SS folder for the 'National data' database (downloaded folder 'names')"
         else:
             title = (
-                "Select INPUT new SS folder for the 'State-specific data' database (downloaded folder 'namesbystate')"
+                "Select input new SS folder for the 'State-specific data' database (downloaded folder 'namesbystate')"
             )
         folderPath = tk.filedialog.askdirectory(initialdir=GUI_IO_util.namesGender_libPath, title=title)
         if len(folderPath) > 0:

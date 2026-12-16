@@ -163,7 +163,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
                 title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename. The filename is currently blank.\n\nPlease, select a valid INPUT filename and try again.",
+                + " requires a valid input filename. The filename is currently blank.\n\nPlease, select a valid input filename and try again.",
             )
             return False
         if IO_values_local == 3 and inputFilename == "" and input_dir_path == "":
@@ -171,7 +171,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
                 title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid input filename or directory and try again.",
             )
         # RF return False
         # check file extension
@@ -182,10 +182,10 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
                     title="Warning",
                     message="The script "
                     + script
-                    + " requires a valid INPUT file with extension "
+                    + " requires a valid input file with extension "
                     + str(fileExtension)
                     + "."
-                    + "\n\nPlease, select a valid INPUT file and try again.",
+                    + "\n\nPlease, select a valid input file and try again.",
                 )
                 return False
 
@@ -196,7 +196,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
                 title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT directory. The directory is currently blank.\n\nPlease, select a valid INPUT directory and try again.",
+                + " requires a valid input directory. The directory is currently blank.\n\nPlease, select a valid input directory and try again.",
             )
             return False
 
@@ -207,7 +207,7 @@ def checkIO_Filename_InputDir(script, IO_values_local=0, fileExtension=""):
                 title="Warning",
                 message="The script "
                 + script
-                + " requires a valid INPUT filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid INPUT filename or directory and try again.",
+                + " requires a valid input filename and/or directory. Both filename and directory are currently blank.\n\nPlease, select a valid input filename or directory and try again.",
             )
             return False
 
@@ -556,7 +556,7 @@ panel.grid_rowconfigure(0, weight=1)
 
 # --- Setup (left) ----------------------------------------------------------------------------------------------
 IO_setup_help = (
-    "Please, click on the Set up button to open the GUI that will allow you to setup default I/O options:\n   INPUT file and/or directory of files (your corpus) and\n   OUTPUT directory where all files (csv, txt, html, kml, jpg) produced by the NLP-Suite tools will be saved.\n\nThese default I/O options will be used for all GUIs.\n\nThe status reads Ready if all INPUT/OUTPUT options have been successfully selected and saved in the NLP_default_IO_config.csv file under the subdirectory config.\n\nYou can open the NLP_default_IO_config.csv file by clicking on the csv button."
+    "Please, click on the Set up button to open the GUI that will allow you to setup default I/O options:\n   Input file and/or directory of files (your corpus) and\n   Output directory where all files (csv, txt, html, kml, jpg) produced by the NLP-Suite tools will be saved.\n\nThese default I/O options will be used for all GUIs.\n\nThe status reads Ready if all input/output options have been successfully selected and saved in the NLP_default_IO_config.csv file under the subdirectory config.\n\nYou can open the NLP_default_IO_config.csv file by clicking on the csv button."
     + GUI_IO_util.msg_IO_config
 )
 package_language_setup_help = "Please, click on the Set up button to open the GUI that will allow you to setup default NLP package to be used for parsers and annotators (spaCy, Stanford CoreNLP, Stanza) and the language of your corpus.\n\nThe status reads Ready if the NLP package and corpus language options have been saved in the NLP_default_package_language_config.csv file under the subdirectory config.\n\nYou can open the NLP_default_package_language_config.csv file by clicking on the csv button."

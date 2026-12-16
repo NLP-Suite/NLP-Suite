@@ -202,7 +202,7 @@ def clause_stats(
     #    stats_clauses(data)
     # else:
     if not os.path.isdir(outputDir):
-        mb.showwarning(title="Output file path error", message="Please check OUTPUT directory path and try again")
+        mb.showwarning(title="Output file path error", message="Please check output directory path and try again")
         return
 
     # process the Json file for clause tags

@@ -6,7 +6,7 @@ The Corpus profiler is the first look at a new corpus. It runs a set of analyses
 
 # Running it
 
-Open **Corpus profiler: a sweeping view of what's in your corpus** from the menu, select a folder of txt files (or a single file) in the INPUT/OUTPUT row, and click **Run**. Every group is ticked, and each group's menu is set to **All**. Untick a group, or pick one analysis from its menu, to run less.
+Open **Corpus profiler: a sweeping view of what's in your corpus** from the menu, select a folder of txt files (or a single file) in the input/output row, and click **Run**. Every group is ticked, and each group's menu is set to **All**. Untick a group, or pick one analysis from its menu, to run less.
 
 | Group | What it runs by default |
 |---|---|

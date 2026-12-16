@@ -297,21 +297,21 @@ if __name__ == "__main__":
         type=str,
         dest="inputFilename",
         default="",
-        help='a string to hold the INPUT path and filename if only ONE txt file is processed; enter --file "" or eliminate --file flag to process ALL txt files in input directory; use "" if path and filenames contain spaces',
+        help='a string to hold the input path and filename if only ONE txt file is processed; enter --file "" or eliminate --file flag to process ALL txt files in input directory; use "" if path and filenames contain spaces',
     )
     parser.add_argument(
         "--dir",
         type=str,
         dest="inputDir",
         default="",
-        help='a string to hold the INPUT path of the directory of ALL txt files to be processed; use "" if path contains spaces',
+        help='a string to hold the input path of the directory of ALL txt files to be processed; use "" if path contains spaces',
     )
     parser.add_argument(
         "--out",
         type=str,
         dest="outputDir",
         default="",
-        help='a string to hold the path of the OUTPUT directory; use "" if path contains spaces',
+        help='a string to hold the path of the output directory; use "" if path contains spaces',
     )
     parser.add_argument(
         "--configFileName", type=str, dest="configFileName", default="", help="a string to hold the configFileName"

@@ -50,7 +50,7 @@ If you open the Excel file for the data:Complex table it will look something lik
 
 ![](media/TIPS_NLP_PC_ACE_Export_ACCESS_tables_to_Excel/0005-00.png)
 
-**You will need to export to Excel all 18 data tables and 6 setup tables. Of the 4 utility tables you will need to export the utility:Security table.** Save all the exported files in one folder, keeping the names Access proposes (data:Complex becomes data_Complex.xlsx), and select that folder as the INPUT directory in the NLP Suite’s PC-ACE data analysis GUI.
+**You will need to export to Excel all 18 data tables and 6 setup tables. Of the 4 utility tables you will need to export the utility:Security table.** Save all the exported files in one folder, keeping the names Access proposes (data:Complex becomes data_Complex.xlsx), and select that folder as the input directory in the NLP Suite’s PC-ACE data analysis GUI.
 
 ## Userlog database
 

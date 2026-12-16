@@ -252,7 +252,7 @@ def do_compare(input_list, file_end, sort_order, compare_split, date_format, dat
                 + compare_split
                 + "' stored for the filenames in your corpus is not contained in the filename\n   "
                 + filename1
-                + "\nYou should edit the filename settings using the button 'Setup INPUT/OUTPUT configuration at the top of the GUI.\n\n"
+                + "\nYou should edit the filename settings using the button 'Setup input/output configuration at the top of the GUI.\n\n"
             )
             raise UncomparableFilenames(filename1)
         if compare_split not in filename2:
@@ -262,7 +262,7 @@ def do_compare(input_list, file_end, sort_order, compare_split, date_format, dat
                 + compare_split
                 + "' stored for the filenames in your corpus is not contained in the filename\n   "
                 + filename2
-                + "\nYou should edit the filename settings using the button 'Setup INPUT/OUTPUT configuration at the top of the GUI.\n\n"
+                + "\nYou should edit the filename settings using the button 'Setup input/output configuration at the top of the GUI.\n\n"
             )
             raise UncomparableFilenames(filename2)
 
@@ -303,7 +303,7 @@ def do_compare(input_list, file_end, sort_order, compare_split, date_format, dat
                 + str(date_loc)
                 + " stored for the filenames in your corpus are not valid for the filename\n   "
                 + filename2
-                + "\nYou should edit the filename settings using the button 'Setup INPUT/OUTPUT configuration at the top of the GUI.\n\n"
+                + "\nYou should edit the filename settings using the button 'Setup input/output configuration at the top of the GUI.\n\n"
             )
             print(filename1, "\n", filename2)
             raise UncomparableFilenames(filename2) from e
@@ -369,14 +369,14 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
                         title="Input config file error",
                         message="The default I/O config file "
                         + configFileName
-                        + ' does not exist.\n\nPlease, use the "Setup INPUT/OUTPUT configuration" button to setup the I/O config file and try again.',
+                        + ' does not exist.\n\nPlease, use the "Setup input/output configuration" button to setup the I/O config file and try again.',
                     )
             elif not silent:
                 mb.showwarning(
                     title="Input config file error",
                     message="The GUI-specific config file "
                     + configFileName
-                    + ' does not exist.\n\nPlease, click on the "Setup INPUT/OUTPUT configuration" button to setup the I/O config file and try again.',
+                    + ' does not exist.\n\nPlease, click on the "Setup input/output configuration" button to setup the I/O config file and try again.',
                 )
             return files
         # drop records with nan in Sort order
@@ -393,7 +393,7 @@ def getFileList(inputFile, inputDir, fileType=".*", silent=False, configFileName
                 GUI_util.window,
                 2000,
                 "Warning",
-                "No sort order available. Files will be read without sorting.\nIf you wish to sort the input files in a specific order, you should edit the filename settings using the button 'Setup INPUT/OUTPUT configuration' at the top of the GUI.\n\n",
+                "No sort order available. Files will be read without sorting.\nIf you wish to sort the input files in a specific order, you should edit the filename settings using the button 'Setup input/output configuration' at the top of the GUI.\n\n",
                 False,
                 "",
                 True,
@@ -834,7 +834,7 @@ def checkFile(inputFilename, extension=None, silent=False):
                 title="Input file not found",
                 message="Error in input filename and path.\n\nThe file "
                 + inputFilename
-                + " could not be found.\n\nPlease, check the INPUT file path and try again.",
+                + " could not be found.\n\nPlease, check the input file path and try again.",
             )
         return False
     if extension != None and not "." + inputFilename.rsplit(".", 1)[1] == extension:
@@ -846,7 +846,7 @@ def checkFile(inputFilename, extension=None, silent=False):
                 + inputFilename
                 + " does not have the expected extension "
                 + extension
-                + "\n\nPlease, check the INPUT file and try again.",
+                + "\n\nPlease, check the input file and try again.",
             )
         return False
     else:
@@ -1753,7 +1753,7 @@ def select_path_from_list(
 def get_corpus_CoNLL_csv(
     window,
     target_var,
-    title="Select INPUT csv CoNLL table file",
+    title="Select input csv CoNLL table file",
     fileType=(("csv files", "*.csv"),),
     set_inputFilename=True,
 ):
@@ -1791,7 +1791,7 @@ def get_corpus_CoNLL_csv(
 def pick_corpus_csv(
     window,
     current_path="",
-    title="Select INPUT csv file",
+    title="Select input csv file",
     fileType=(("csv files", "*.csv"),),
     path_filter=None,
     validator=None,

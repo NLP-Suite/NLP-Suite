@@ -1184,7 +1184,7 @@ def convert_2_ASCII(window, inputFilename, inputDir, outputDir, configFileName):
                 message=str(Ndocs)
                 + " document(s) processed.\n\n"
                 + str(docError)
-                + " document was edited to convert non-ASCII apostrophes and/or quotes and % to percent.\n\nChanges were made directly in the INPUT file.",
+                + " document was edited to convert non-ASCII apostrophes and/or quotes and % to percent.\n\nChanges were made directly in the input file.",
             )
         else:
             mb.showwarning(
@@ -1192,7 +1192,7 @@ def convert_2_ASCII(window, inputFilename, inputDir, outputDir, configFileName):
                 message=str(Ndocs)
                 + " document(s) processed.\n\n"
                 + str(docError)
-                + " documents were edited to convert non-ASCII apostrophes and/or quotes and % to percent.\n\nChanges were made directly in the INPUT files.",
+                + " documents were edited to convert non-ASCII apostrophes and/or quotes and % to percent.\n\nChanges were made directly in the input files.",
             )
     else:
         mb.showwarning(
@@ -1327,7 +1327,7 @@ def find_replace_string(
                     + str(string_IN[0])
                     + " with the string "
                     + str(string_OUT)
-                    + "\n\nChanges were made directly in the INPUT file.",
+                    + "\n\nChanges were made directly in the input file.",
                 )
             else:
                 print(
@@ -1346,7 +1346,7 @@ def find_replace_string(
                 message=str(Ndocs)
                 + " document(s) processed.\n\n"
                 + str(docError)
-                + " document(s) edited replacing strings.\n\nChanges were made directly in the INPUT file(s).",
+                + " document(s) edited replacing strings.\n\nChanges were made directly in the input file(s).",
             )
         else:
             print(

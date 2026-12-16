@@ -35,7 +35,7 @@ TagCrowd can lemmatize, so that *worked*, *works* and *working* count as one wor
 
 # Clouds from a csv file
 
-Any csv file a tool writes can become a cloud: choose it as the input. A **CoNLL table** (see [Stanford CoreNLP CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)) is drawn at once, with words colored by part of speech. For another csv, choose the column to draw. Tick **Different colors for different columns (csv file as INPUT)** to give each column its own color: in a file of subjects, verbs and objects, for instance, choose each column under **csv field**, click **Pick color…**, and the cloud shows subjects in one color and objects in another. **Reset** clears the columns and colors.
+Any csv file a tool writes can become a cloud: choose it as the input. A **CoNLL table** (see [Stanford CoreNLP CoNLL table](<TIPS_NLP_Stanford CoreNLP CoNLL table.pdf>)) is drawn at once, with words colored by part of speech. For another csv, choose the column to draw. Tick **Different colors for different columns (csv file as input)** to give each column its own color: in a file of subjects, verbs and objects, for instance, choose each column under **csv field**, click **Pick color…**, and the cloud shows subjects in one color and objects in another. **Reset** clears the columns and colors.
 
 # What the window writes
 

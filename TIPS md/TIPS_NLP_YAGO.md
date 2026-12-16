@@ -28,9 +28,9 @@ title: "YAGO"
 
 YAGO is annotated from the same GUI as DBpedia (Knowledge graphs: DBpedia, YAGO & Wikipedia). Select YAGO from the ‘Knowledge bases (Knowledge graphs)’ dropdown, then choose one or more ontology classes (and, if you wish, more specific sub-classes). You must select at least one class: with the Ontology class widget empty, RUN asks you to select one. (Thing, which tags all classes, is available for DBpedia only.)
 
-- INPUT: one or more .txt files.
+- Input: one or more .txt files.
 
-- OUTPUT: annotated .html files, plus a .csv of the words matched to each class.
+- Output: annotated .html files, plus a .csv of the words matched to each class.
 
 # Further readings: more TIPS files
 

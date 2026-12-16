@@ -255,7 +255,7 @@ def main(
             "Warning",
             "No target subdirectories.\n\nNo target subdirectories found in\n\n"
             + inputTargetDir
-            + "\n\nPlease, check your target directory in the INPUT secondary directory in the IO widgets.",
+            + "\n\nPlease, check your target directory in the input secondary directory in the IO widgets.",
         )
         filesToOpen = []
         sys.stdout = terminal_output

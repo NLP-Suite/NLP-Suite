@@ -70,10 +70,10 @@ If all your files **must** start with the prefix TIPS_NLP_, the File manager’s
 
 Fig. 1 shows that some dates embedded in the filenames are formatted incorrectly (e.g., Cordele Dispatch_05_23_1918_1_1.pdf) where date items are separated by _ instead of -; and in other cases, the month, or day, or year are missing (e.g., The Quitman Free Press_05-1918_1_2.pdf). In the File manager, tick Filename embeds date and set the Date format, Date character separator and Date position.
 
-## INPUT
+## Input
 
-In INPUT the scripts take a set of files in a directory (and subdirectories). No point in checking a single file. You can do that without an algorithm.
+In input the scripts take a set of files in a directory (and subdirectories). No point in checking a single file. You can do that without an algorithm.
 
-## OUTPUT
+## Output
 
-In OUTPUT the File manager’s List option writes a csv file (List_files_ followed by the input folder’s name) with one row per file listed: File_Name, Path_To_File, File_Name_With_Path and File_Type, plus a column for each filter used (e.g., Embedded items count, Date).
+In output the File manager’s List option writes a csv file (List_files_ followed by the input folder’s name) with one row per file listed: File_Name, Path_To_File, File_Name_With_Path and File_Type, plus a column for each filter used (e.g., Embedded items count, Date).

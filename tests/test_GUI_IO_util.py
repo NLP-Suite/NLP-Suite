@@ -252,7 +252,7 @@ left = tk.Frame(footer, width=400, height=30)
 left.pack(side="left")
 corner = tk.Frame(root, width=200, height=30)  # Run and Close: the window's child, packed in the footer
 corner.pack(in_=footer, side="right")
-status = tk.Label(root, text="RUN is disabled: set the INPUT folder (Setup INPUT/OUTPUT configuration).")
+status = tk.Label(root, text="RUN is disabled: set the INPUT folder (Setup input/output configuration).")
 status.place(in_=corner, relx=0.0, rely=0.5, anchor="e", x=-gui_io.BUTTON_GAP)
 gui_io.fit_left_of(status, footer, corner)  # as GUI_util does it: before the window is shown
 root.deiconify()

@@ -4,7 +4,7 @@
 WHY THIS EXISTS
 The ~50 `src/*_main.py` GUIs are built by hand-placed Tk widgets and have NO automated coverage,
 so a refactor can silently break a GUI's construction, or drop a whole widget row -- exactly what
-happened to the DB_SQL "Select INPUT csv file" row (removed as a side effect of an unrelated
+happened to the DB_SQL "Select input csv file" row (removed as a side effect of an unrelated
 data-validation commit, caught only by eye weeks later). This script gives that class of regression
 a tripwire.
 
@@ -35,7 +35,7 @@ _SRC = os.path.join(os.path.dirname(_HERE), "src")
 # GUIs whose specific widget LABELS must exist (catches a dropped/renamed load-bearing row).
 # Keep these to rows that matter -- not every button.
 GOLDEN = {
-    "DB_SQL_main.py": ["Select INPUT csv file", "Generate SQL query", "WHERE filter"],
+    "DB_SQL_main.py": ["Select input csv file", "Generate SQL query", "WHERE filter"],
     "corpus_profiler_main.py": ["Who did what to whom? (narrative)", "What do the words mean? (semantics)"],
 }
 

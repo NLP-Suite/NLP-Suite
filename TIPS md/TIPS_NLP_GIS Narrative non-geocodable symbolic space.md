@@ -64,7 +64,7 @@ A **proper name** is never classified. WordNet does not know that Harry is a sch
 
 They run in order, and each one hands its output to the next.
 
-- **1. BUILD: Extract characters in non-geocodable space.** Reads a CoNLL table of your parsed corpus and finds every “actor in a place” event: a place word in a locative phrase, and the subject of the verb that governs it. It writes NLP_GIS_symbolic_actor_space_events_\<corpus>.csv, one row per event, with the actor, the actor type, the space noun, the space type, the preposition and the sentence. That file is pushed straight into the INPUT box for the next two steps.
+- **1. BUILD: Extract characters in non-geocodable space.** Reads a CoNLL table of your parsed corpus and finds every “actor in a place” event: a place word in a locative phrase, and the subject of the verb that governs it. It writes NLP_GIS_symbolic_actor_space_events_\<corpus>.csv, one row per event, with the actor, the actor type, the space noun, the space type, the preposition and the sentence. That file is pushed straight into the input box for the next two steps.
 
 - **2. DYNAMIC: MAP characters moving.** Traces how characters move between **kinds** of space over the narrative (door → house → field → woods) and draws a directed movement graph. Set Location = space_noun and Sequence = Sentence ID; both are selected for you.
 

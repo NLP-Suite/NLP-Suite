@@ -152,8 +152,8 @@ def run():
         if "CoNLL" not in inputFilename and "CoNLL" not in csv_file.get():
             mb.showwarning(
                 title="Warning",
-                message="The script Word Sense Disambiguation (WSD) algorithm requires a CoNLL file in INPUT.\n\n"
-                "Please, select a csv CoNLL file in I/O comfiguration or select a CoNLL file using the 'Select INPUT csv file' button and try again.",
+                message="The script Word Sense Disambiguation (WSD) algorithm requires a CoNLL file in input.\n\n"
+                "Please, select a csv CoNLL file in I/O comfiguration or select a CoNLL file using the 'Select input csv file' button and try again.",
             )
             return
         import semantic_aggregation_util
@@ -338,9 +338,9 @@ window.bind("<Escape>", clear)
 csv_file_row = theme.row_frame(GUI_IO_util.tool_parent(window))
 csv_file_button = theme.button(
     csv_file_row,
-    "Select INPUT csv file",
+    "Select input csv file",
     command=lambda: IO_files_util.get_corpus_CoNLL_csv(
-        window, csv_file_var, "Select INPUT csv CoNLL table file", [("csv files", "*.csv")], True
+        window, csv_file_var, "Select input csv CoNLL table file", [("csv files", "*.csv")], True
     ),
 )
 csv_file_button.pack(side="left", padx=(0, 10))
@@ -462,7 +462,7 @@ WSIdictionary_row = theme.row_frame(GUI_IO_util.tool_parent(window))
 WSIdictionary_button = theme.button(
     WSIdictionary_row,
     "Select dictionary file",
-    command=lambda: get_dictionary_file(window, "Select INPUT dictionary file", [("dictionary files", "*.csv")]),
+    command=lambda: get_dictionary_file(window, "Select input dictionary file", [("dictionary files", "*.csv")]),
 )
 WSIdictionary_button.pack(side="left", padx=(0, 10))
 WSIdictionary_file = theme.file_field(WSIdictionary_row, WSIdictionary_file_var)

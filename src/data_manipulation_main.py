@@ -311,15 +311,15 @@ if __name__ == "__main__":
         # click doesn't silently lose their selections.
         if reset and len(csv_files_list) > 1:
             if not mb.askyesno(
-                "Reset the INPUT csv file list?",
+                "Reset the input csv file list?",
                 "You currently have " + str(len(csv_files_list)) + " csv files in the roll-through "
-                "list.\n\nSelecting a new INPUT csv file will clear that list and start over with "
+                "list.\n\nSelecting a new input csv file will clear that list and start over with "
                 "only the file you pick.\n\nDo you want to continue?",
             ):
                 return
         initial_dir, initial_file = _default_open_dir_and_file()
         fp = tk.filedialog.askopenfilename(
-            title="Select INPUT csv file",
+            title="Select input csv file",
             initialdir=initial_dir,
             initialfile=initial_file,
             filetypes=[("csv files", "*.csv")],
@@ -335,7 +335,7 @@ if __name__ == "__main__":
     csv_file_button = tk.Button(
         window,
         width=GUI_IO_util.select_file_directory_button_width,
-        text="Select INPUT csv file",
+        text="Select input csv file",
         command=lambda: _select_csv_file(reset=True),
     )
     y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -364,7 +364,7 @@ if __name__ == "__main__":
         False,
         90,
         GUI_IO_util.labels_x_coordinate,
-        "Roll through the INPUT csv files you have added; select one to make it the current file (its fields load in the dropdowns below).",
+        "Roll through the input csv files you have added; select one to make it the current file (its fields load in the dropdowns below).",
     )
 
     # open the current file
@@ -796,7 +796,7 @@ if __name__ == "__main__":
         width=GUI_IO_util.add_button_width,
         height=1,
         state="disabled",
-        command=lambda: add_csvFile(window, "Select INPUT csv file", [("csv files", "*.csv")]),
+        command=lambda: add_csvFile(window, "Select input csv file", [("csv files", "*.csv")]),
     )
     # place widget with hover-over info
     y_multiplier_integer = GUI_IO_util.placeWidget(
@@ -1372,7 +1372,7 @@ if __name__ == "__main__":
         GUI_util.run_button.configure(state="disabled")
         # said in the red line beside RUN (GUI_util.show_run_status), not in a popup at open (UI overhaul #9)
         GUI_util.last_input_problem = (
-            "the Data manipulation tools need a csv FILE in INPUT (Setup INPUT/OUTPUT configuration)"
+            "the Data manipulation tools need a csv FILE in input (Setup input/output configuration)"
         )
         error = True
     else:

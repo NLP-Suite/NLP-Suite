@@ -53,7 +53,7 @@ It also draws a wordcloud of subjects (red), verbs (blue) and objects (green), s
 
 # Many files or one
 
-With a folder in INPUT each file is processed in turn. To treat a corpus as one text instead, merge it first (see [File merger](<TIPS_NLP_File merger.pdf>)). The texts must be utf-8 (see [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)).
+With a folder in input each file is processed in turn. To treat a corpus as one text instead, merge it first (see [File merger](<TIPS_NLP_File merger.pdf>)). The texts must be utf-8 (see [Text encoding (utf-8)](<TIPS_NLP_Text encoding (utf-8).pdf>)).
 
 # References
 
