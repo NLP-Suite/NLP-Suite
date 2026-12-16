@@ -3,6 +3,8 @@
 import sys
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 # imported at the top of CoNLL_table_search_util for the charts and network graphs, not used by the search itself
 with patch.dict(sys.modules, {"Gephi_util": MagicMock()}):
     import CoNLL_table_search_util as search_util
@@ -60,3 +62,83 @@ def test_ud_deprel_translates_the_old_stanford_labels():
     assert ud_deprel("dobj") == "obj"
     assert ud_deprel("aux:pass") == "aux:pass"
     assert ud_deprel("*") == "*"
+
+
+# #1561, the issue's own search: Search token "*", FORM, searched token POSTAG "VB* - Any verb", DEPREL "aux:pass -
+# passive auxiliary", co-occurring "*", on small tables laid out as each parser writes them, read as the CoNLL table
+# analyzer reads them (normalize_to_canonical, then CoNLL_record_division)
+
+import CoNLL_util  # noqa: E402
+
+# "Let's say I was born in June. The cake was eaten."
+_WORDS = [
+    # sentence, ID, form, lemma, UPOS, Penn, head, UD deprel, spaCy deprel
+    (1, 1, "Let", "let", "VERB", "VB", 0, "root", "ROOT"),
+    (1, 2, "'s", "we", "PRON", "PRP", 1, "obj", "nsubj"),
+    (1, 3, "say", "say", "VERB", "VB", 1, "xcomp", "ccomp"),
+    (1, 4, "I", "I", "PRON", "PRP", 6, "nsubj:pass", "nsubjpass"),
+    (1, 5, "was", "be", "AUX", "VBD", 6, "aux:pass", "auxpass"),
+    (1, 6, "born", "bear", "VERB", "VBN", 3, "ccomp", "ccomp"),
+    (1, 7, "in", "in", "ADP", "IN", 8, "case", "prep"),
+    (1, 8, "June", "June", "PROPN", "NNP", 6, "obl", "pobj"),
+    (1, 9, ".", ".", "PUNCT", ".", 1, "punct", "punct"),
+    (2, 1, "The", "the", "DET", "DT", 2, "det", "det"),
+    (2, 2, "cake", "cake", "NOUN", "NN", 4, "nsubj:pass", "nsubjpass"),
+    (2, 3, "was", "be", "AUX", "VBD", 4, "aux:pass", "auxpass"),
+    (2, 4, "eaten", "eat", "VERB", "VBN", 0, "root", "ROOT"),
+    (2, 5, ".", ".", "PUNCT", ".", 4, "punct", "punct"),
+]
+_FEATS = {"was": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin", "born": "Tense=Past|VerbForm=Part|Voice=Pass"}
+_FEATS["eaten"] = _FEATS["born"]
+
+
+def _corenlp_table():
+    header = list(CoNLL_util.CANONICAL_COLUMNS)
+    rows = []
+    for n, (s, i, form, lemma, _, penn, head, ud, _) in enumerate(_WORDS, 1):
+        rows.append([str(i), form, lemma, penn, "O", str(head), ud, f"{head}:{ud}", "", str(n), str(s), "1", "doc.txt"])
+    return header, rows
+
+
+def _stanza_table():
+    # Stanza writes a contraction as a row of its own before its words: ID "(1, 2)", no POS, head or DepRel
+    header = ["ID", "Form", "Lemma", "POS", "NER", "feats", "Multi-Word Expression", "Head", "DepRel", "Clause Tag",
+              "Record ID", "Sentence ID", "Document ID", "Document"]  # fmt: skip
+    rows, n = [], 0
+    for s, i, form, lemma, upos, _, head, ud, _ in _WORDS:
+        if (s, i) == (1, 1):
+            n += 1
+            rows.append(["(1, 2)", "Let's", "", "", "O", "", "", "", "", "", str(n), "1", "1", "doc.txt"])
+        n += 1
+        rows.append([str(i), form, lemma, upos, "O", _FEATS.get(form, ""), "", f"{head}.0", ud, "", str(n), str(s), "1",
+                     "doc.txt"])  # fmt: skip
+    return header, rows
+
+
+def _spacy_table():
+    header = ["ID", "Form", "Lemma", "POS", "NER", "Multi-Word Expression", "Head", "DepRel", "Sentence ID", "Sentence",
+              "Document ID", "Document"]  # fmt: skip
+    rows = []
+    for s, i, form, lemma, upos, _, head, _, sp in _WORDS:
+        rows.append([str(i), form, lemma, upos, "O", "", str(head), sp, str(s), "", "1", "doc.txt"])
+    return header, rows
+
+
+def _issue_search(header, rows):
+    header, data = CoNLL_util.normalize_to_canonical(header, rows)
+    found = []
+    for sentence in CoNLL_util.CoNLL_record_division(data):
+        if sentence:
+            found += search_util.query_sentence("*", sentence, "FORM", "VB*", search_util.ud_deprel("aux:pass"))
+    return found
+
+
+@pytest.mark.parametrize("table", [_corenlp_table, _stanza_table, _spacy_table], ids=["CoreNLP", "Stanza", "spaCy"])
+def test_issue_1561_passive_auxiliaries_and_their_verbs(table):
+    found = _issue_search(*table())
+    # one row per passive auxiliary, each with the verb it belongs to; no ROOT, obl or other searched token
+    pairs = sorted((r[0], r[3], r[4], r[5]) for r in found)
+    assert [(form, search_util.ud_deprel(deprel), co_form, str(co_id)) for form, deprel, co_form, co_id in pairs] == [
+        ("was", "aux:pass", "born", "6"),
+        ("was", "aux:pass", "eaten", "4"),
+    ]

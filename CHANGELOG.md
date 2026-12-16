@@ -4,6 +4,11 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## v1.6.61
+
+### Right results
+- **CoNLL table analyzer: the search for passive verbs finds them, with their verbs, in every parser's table (#1561).** Searching any token with POSTAG 'VB* - Any verb' and DEPREL 'aux:pass - passive auxiliary' found nothing in spaCy's tables, which write the passive auxiliary as "auxpass" (and the root as "ROOT", not "root"); a DepRel is now matched whichever way the parser writes it. In Stanza's tables a contraction ("Let's") has a row of its own before its words, and every word after it in the sentence was paired with its neighbour instead of its head: "was" in "Let's say I was born" came out with "was" as its verb instead of "born". Words are now looked up by their ID. On the sample book reviews: 29 passive auxiliaries with Stanza, 30 with spaCy, each with the verb it belongs to.
+
 ## v1.6.60
 
 ### Right results

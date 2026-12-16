@@ -77,6 +77,25 @@ def dependency_heads(token):
     return heads
 
 
+def id_of(token):
+    """A token's ID as a number, or None for a row with no ID of its own: Stanza writes a contraction ("Let's") as a
+    row, ID "(1, 2)", before its words."""
+    try:
+        value = float(str(token[SearchField.ID.value]).strip())
+    except ValueError:
+        return None
+    return int(value) if value == int(value) else None
+
+
+def token_with_id(sentence_CoNLL_records, index):
+    """The row of the sentence whose ID is index. Rows are not looked up by position: in Stanza's tables a
+    contraction's row shifts the words after it, and the search reported a word next to the one it meant (#1561)."""
+    for token in sentence_CoNLL_records:
+        if id_of(token) == int(index):
+            return token
+    return None
+
+
 # Chen
 def search_deps(token_id_in_sentence, sentence_CoNLL_records, searchedCoNLLField):
     """
@@ -92,9 +111,8 @@ def search_deps(token_id_in_sentence, sentence_CoNLL_records, searchedCoNLLField
     -------
     res: a list of ((head_form, head_postag, head_deprel), index)
     """
-    try:
-        token = sentence_CoNLL_records[int(token_id_in_sentence) - 1]
-    except Exception:
+    token = token_with_id(sentence_CoNLL_records, token_id_in_sentence)
+    if token is None:
         mb.showwarning(
             title="CoNLL table error",
             message="The records in the CoNLL table appear to be out of sequence, leading to computing errors. Please, make sure that you haven't tinkered with the file sorting the data by any columns other than RecordID.\n\nSort the data by RecordID (col. 9) and try again.",
@@ -104,18 +122,15 @@ def search_deps(token_id_in_sentence, sentence_CoNLL_records, searchedCoNLLField
     res = []
     deps_list = dependency_heads(token)
     for index in deps_list:
-        if index != token[SearchField.ID.value] and index != 0:
+        head = token_with_id(sentence_CoNLL_records, index) if index != 0 else None
+        if head is not None and head is not token:
             if searchedCoNLLField == "FORM":
-                head_form = sentence_CoNLL_records[index - 1][SearchField.FORM.value]  # form
+                head_form = head[SearchField.FORM.value]  # form
             else:
-                head_form = sentence_CoNLL_records[index - 1][SearchField.LEMMA.value]  # lemma
-            head_postag = sentence_CoNLL_records[index - 1][SearchField.POSTAG.value]  # postag
-            head_deprel = sentence_CoNLL_records[index - 1][SearchField.DEPREL.value]  # deprel
+                head_form = head[SearchField.LEMMA.value]  # lemma
+            head_postag = head[SearchField.POSTAG.value]  # postag
+            head_deprel = head[SearchField.DEPREL.value]  # deprel
             res.append(((head_form, head_postag, head_deprel), index))
-        elif index == 0:
-            continue
-        else:
-            return res
 
     return res
 
@@ -216,14 +231,23 @@ _UD_DEPREL = {"auxpass": "aux:pass", "nsubjpass": "nsubj:pass", "csubjpass": "cs
 
 def ud_deprel(label):
     """The label as the CoNLL table has it: 'auxpass' is 'aux:pass' there, and a search for it found nothing."""
-    return _UD_DEPREL.get(label, label)
+    return _UD_DEPREL.get(label) or label
+
+
+def same_deprel(table_label, wanted):
+    """True when a table's DepRel is the label searched for, whichever parser wrote it: spaCy writes the old Stanford
+    labels ('auxpass', 'ROOT'), CoreNLP and Stanza Universal Dependencies ('aux:pass', 'root'), so a search for
+    passive auxiliaries found nothing in spaCy's tables (#1561)."""
+    return ud_deprel(str(table_label)).lower() == ud_deprel(str(wanted)).lower()
 
 
 def filter_list_by_deprel(keyword_list, kw_desired_deprel="*"):
     if kw_desired_deprel == "*":
         keyword_list = keyword_list
     else:
-        keyword_list = [keyword for keyword in keyword_list if keyword[SearchField.DEPREL.value] == kw_desired_deprel]
+        keyword_list = [
+            keyword for keyword in keyword_list if same_deprel(keyword[SearchField.DEPREL.value], kw_desired_deprel)
+        ]
     return keyword_list
 
 
@@ -262,7 +286,7 @@ def filter_output_list(list_queried, header, related_token_DEPREL="*", Sentence_
     else:
         postag_list_queried = list_queried
     if "*" not in related_token_DEPREL:
-        deprel_list_queried = list(filter(lambda tok: tok[7] == related_token_DEPREL, postag_list_queried))
+        deprel_list_queried = list(filter(lambda tok: same_deprel(tok[7], related_token_DEPREL), postag_list_queried))
     else:
         deprel_list_queried = postag_list_queried
     # re-insert the header filtered out
@@ -312,12 +336,12 @@ def search_in_sentence(
     keyword_list = filter_list_by_POStag(keyword_list, kw_desired_postag)
     # the GUI's 'DEPREL of searched token' arrives here; it was never applied, so every DepRel was returned
     keyword_list = filter_list_by_deprel(keyword_list, kw_desired_deprel)
-    keyword_index_list = [int(word[0]) for word in keyword_list]
+    keyword_index_list = [id_of(word) for word in keyword_list]
     targets_governors = search_governors(sentence_CoNLL_records, __field__, searched_token, keyword_index_list)
 
     for governor in targets_governors:
         # Return form of search governors: [(governor_index, governor_word, target_index)]
-        list_indices_related_word.append((governor[0], 2, sentence_CoNLL_records[governor[2] - 1]))
+        list_indices_related_word.append((governor[0], 2, token_with_id(sentence_CoNLL_records, governor[2])))
 
     for keyword in keyword_list:
         token_id = keyword[0]
@@ -385,6 +409,55 @@ class CoNLLFilter:
 
 
 # Chen
+
+
+def query_sentence(
+    form_of_token, sentence_record, _field_="FORM", _tok_postag_="*", _tok_deprel_="*", *, whole_sent=""
+):
+    """The output rows of one sentence: each searched token with each word related to it (its heads and the words
+    that depend on it), as (searched word, its ID, POS, DepRel, related word, its ID, POS, DepRel, 1 for a head and
+    2 for a dependent, Sentence ID, sentence, Document ID, Document)."""
+    compare_term = 1 if _field_ == "FORM" else 2
+    rows = []
+    list_word_indices = search_in_sentence(form_of_token, sentence_record, _field_, _tok_postag_, _tok_deprel_)
+    for node in list_word_indices:
+        co_token_ID = node[0]
+        is_head = node[1]
+        keyword = node[2]
+        searched_token_ID = keyword[0]
+        row = token_with_id(sentence_record, co_token_ID)
+        if row is None:
+            continue
+        tok_form = row[compare_term]
+        tok_postag = row[3]
+        tok_deprel = row[6]
+        tok_Sentence_ID = row[10]
+        tok_Document_ID = row[11]
+        if "hyperlink" not in row[12]:
+            tok_Document = IO_csv_util.dressFilenameForCSVHyperlink(row[12])
+        else:
+            tok_Document = row[12]
+        searched_keyword = keyword[compare_term]
+        rows.append(
+            (
+                searched_keyword,
+                searched_token_ID,
+                keyword[3],
+                keyword[6],
+                tok_form,
+                co_token_ID,
+                tok_postag,
+                tok_deprel,
+                is_head,
+                tok_Sentence_ID,
+                whole_sent,
+                tok_Document_ID,
+                tok_Document,
+            )
+        )
+    return rows
+
+
 def search_CoNLL_table(
     inputFilename,
     outputDir,
@@ -454,42 +527,9 @@ def search_CoNLL_table(
                 # the sentence should always consist of FORM values, i.e., compare_term=1
                 whole_sent += token[1] + " "
         whole_sent = whole_sent.strip()
-        # record is a list of all the CoNLL table records for a given sentence
-        list_word_indices = search_in_sentence(form_of_token, sentence_record, _field_, _tok_postag_, _tok_deprel_)
-        for node in list_word_indices:
-            co_token_ID = node[0]
-            is_head = node[1]
-            keyword = node[2]
-            searched_token_ID = keyword[0]
-            row = sentence_record[int(co_token_ID) - 1]
-            tok_form = row[compare_term]
-            tok_postag = row[3]
-            tok_deprel = row[6]
-            tok_Sentence_ID = row[10]
-            tok_Document_ID = row[11]
-            if "hyperlink" not in row[12]:
-                tok_Document = IO_csv_util.dressFilenameForCSVHyperlink(row[12])
-            else:
-                tok_Document = row[12]
-            token_id = str(tok_Document_ID)[:-2] + str("-" + tok_Sentence_ID)
-            searched_keyword = keyword[compare_term]
-            list_queried.append(
-                (
-                    searched_keyword,
-                    searched_token_ID,
-                    keyword[3],
-                    keyword[6],
-                    tok_form,
-                    co_token_ID,
-                    tok_postag,
-                    tok_deprel,
-                    is_head,
-                    tok_Sentence_ID,
-                    whole_sent,
-                    tok_Document_ID,
-                    tok_Document,
-                )
-            )
+        list_queried += query_sentence(
+            form_of_token, sentence_record, _field_, _tok_postag_, _tok_deprel_, whole_sent=whole_sent
+        )
     list_queried.insert(0, header)
 
     # filter the output list
