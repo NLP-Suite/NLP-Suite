@@ -1495,6 +1495,60 @@ def correlation_heatmap(inputFilename, outputDir, columns=None):
     return out_path
 
 
+def matrix_heatmap(inputFilename, outputDir, chart_title, x_label, y_label, *, static=False, max_label=30):
+    """A heat map of a csv matrix: the first column names the rows, the other headers name the columns, each cell a
+    count (e.g., a classifier's confusion matrix, true label by predicted label). Labels longer than max_label
+    characters are shortened with an ellipsis on the axes (the full label shows on hover). Returns the html (or, with
+    static, png) path, or '' when the matrix has no rows."""
+    df = pd.DataFrame(csv_words_util.read_csv(inputFilename, encoding="utf-8", on_bad_lines="skip"))
+    if df.shape[0] == 0 or df.shape[1] < 2:
+        return ""
+    rows = [str(v) for v in df.iloc[:, 0]]
+    columns = [str(c) for c in df.columns[1:]]
+    values = df.iloc[:, 1:].apply(pd.to_numeric, errors="coerce").fillna(0).to_numpy()
+
+    def short(label):
+        return label if len(label) <= max_label else label[: max_label - 1] + "\u2026"
+
+    fig = go.Figure(
+        go.Heatmap(
+            z=values,
+            x=list(range(len(columns))),
+            y=list(range(len(rows))),
+            customdata=[[[r, c] for c in columns] for r in rows],
+            hovertemplate=y_label + ": %{customdata[0]}<br>" + x_label + ": %{customdata[1]}<br>%{z}<extra></extra>",
+            colorscale="Blues",
+            text=values,
+            texttemplate="%{text}" if len(rows) * len(columns) <= 625 else None,  # numbers in the cells up to 25 labels
+            colorbar=dict(title="Documents"),
+        )
+    )
+    longest = max(len(short(label)) for label in rows + columns)
+    cell = 40 if len(rows) <= 15 else 24
+    fig.update_layout(
+        title=chart_title,
+        width=max(600, len(columns) * cell + longest * 7 + 250),
+        height=max(500, len(rows) * cell + longest * 7 + 200),
+        xaxis=dict(
+            title=x_label, tickmode="array", tickvals=list(range(len(columns))), ticktext=[short(c) for c in columns]
+        ),
+        yaxis=dict(
+            title=y_label,
+            tickmode="array",
+            tickvals=list(range(len(rows))),
+            ticktext=[short(r) for r in rows],
+            autorange="reversed",
+        ),
+    )
+    base = os.path.splitext(os.path.basename(inputFilename))[0]
+    out_path = os.path.join(outputDir, base + "_heatmap" + (".png" if static else ".html"))
+    if static:
+        fig.write_image(out_path)
+    else:
+        fig.write_html(out_path)
+    return out_path
+
+
 def heatmap_calendar(inputFilename, outputDir, date_col, value_col=None, date_format="mm-dd-yyyy"):
     """Build a calendar heatmap showing daily values or event counts.
 

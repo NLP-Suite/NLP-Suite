@@ -139,9 +139,9 @@ def embed_documents(texts, encode=None):
     import numpy as np
 
     if encode is None:
-        import embedding_model_util
         from sentence_transformers import SentenceTransformer
 
+        import embedding_model_util
         import IO_internet_util
 
         model_id = embedding_model_util.model_for("text classifier")
@@ -275,3 +275,61 @@ def write(result, docs, output_dir, base="NLP_text_classifier"):
             writer.writerows(table)
         paths.append(path)
     return paths
+
+
+def report_label_rows(report_csv, max_label=30):
+    """The report's rows for the labels (header first), without the accuracy row, which has no precision or recall;
+    for a chart, labels longer than max_label characters are shortened with an ellipsis (unless two would then read
+    the same), or a few long labels squeeze the bars into a strip."""
+    with open(report_csv, encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    body = [r for r in rows[1:] if r and r[0] != "(accuracy)"]
+    short = [r[0] if len(r[0]) <= max_label else r[0][: max_label - 1] + "\u2026" for r in body]
+    if len(set(short)) == len(short):
+        body = [[s] + r[1:] for s, r in zip(short, body, strict=True)]
+    return rows[:1] + body
+
+
+def charts(paths, output_dir, chart_package, data_transformation):
+    """Two charts from the tables run wrote (#1834): a bar chart of precision, recall and F1 for each label (in the
+    chart package chosen) and the confusion matrix as a heat map (true label by predicted label; Plotly, the only
+    package here with heat maps, a png when the static package is chosen). Returns the chart paths."""
+    import tempfile
+
+    import charts_util
+
+    report = next(p for p in paths if p.endswith("_report.csv"))
+    confusion = next(p for p in paths if p.endswith("_confusion_matrix.csv"))
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        # the bar chart reads every row of its csv: a copy of the report without the accuracy row, under the
+        # report's name, so that the chart is named after it
+        labels_only = os.path.join(tmp, os.path.basename(report))
+        with open(labels_only, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(report_label_rows(report))
+        bar = charts_util.run_all(
+            [[0, 1], [0, 2], [0, 3]],
+            labels_only,
+            output_dir,
+            "",
+            chart_package,
+            data_transformation,
+            ["bar"],
+            "Precision, recall and F1 by label",
+            "Label",
+            column_yAxis_label_var="Score (0 to 1)",
+            series_label_list=["Precision", "Recall", "F1"],
+        )
+    if bar:
+        out.extend(bar if isinstance(bar, list) else [bar])
+    heat = charts_util.matrix_heatmap(
+        confusion,
+        output_dir,
+        "Confusion matrix: which labels the classifier mixes up",
+        "Predicted label",
+        "True label",
+        static="static" in str(chart_package).lower(),
+    )
+    if heat:
+        out.append(heat)
+    return out

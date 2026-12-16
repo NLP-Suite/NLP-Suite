@@ -132,3 +132,56 @@ def test_classifier_on_embeddings(tmp_path):
     if "No module named" in done.stderr and "sklearn" in done.stderr:
         pytest.skip("scikit-learn is not installed")
     assert done.returncode == 0, done.stderr[-2000:]
+
+
+def _report(tmp_path, rows):
+    path = tmp_path / "NLP_text_classifier_report.csv"
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows([tc.REPORT_HEADER] + rows + [["(accuracy)", "", "", 0.9, 10]])
+    return str(path)
+
+
+def test_the_bar_chart_has_the_labels_not_the_accuracy(tmp_path):
+    # #1834: the accuracy row has no precision or recall; a bar chart of it would show an F1 that is not one
+    rows = tc.report_label_rows(_report(tmp_path, [["sport", 1.0, 0.8, 0.889, 5], ["food", 0.8, 1.0, 0.889, 5]]))
+    assert rows == [tc.REPORT_HEADER, ["sport", "1.0", "0.8", "0.889", "5"], ["food", "0.8", "1.0", "0.889", "5"]]
+
+
+def test_long_labels_are_shortened_for_the_chart_unless_two_would_read_the_same(tmp_path):
+    long = "letters, diaries and memoirs of travellers in Italy"
+    rows = tc.report_label_rows(_report(tmp_path, [[long, 1, 1, 1, 2], ["sport", 1, 1, 1, 2]]))
+    assert rows[1][0] == long[:29] + "…" and len(rows[1][0]) == 30
+    assert rows[2][0] == "sport"
+    same_start = [[long + " (north)", 1, 1, 1, 2], [long + " (south)", 1, 1, 1, 2]]
+    rows = tc.report_label_rows(_report(tmp_path, same_start))
+    assert [r[0] for r in rows[1:]] == [long + " (north)", long + " (south)"]
+
+
+def test_charts_draws_the_scores_and_the_confusion_matrix(tmp_path, monkeypatch):
+    import charts_util  # conftest's stub
+
+    seen = {}
+
+    def run_all(*args, **kw):
+        columns, inputFilename, outputDir, _label, package = args[:5]
+        with open(inputFilename, encoding="utf-8") as f:
+            seen["bar"] = (columns, list(csv.reader(f)), outputDir, package, kw["series_label_list"])
+        return os.path.join(outputDir, "bar.xlsx")
+
+    def matrix_heatmap(*args, static=False):
+        inputFilename, outputDir, _title, x, y = args
+        seen["heat"] = (os.path.basename(inputFilename), x, y, static)
+        return os.path.join(outputDir, "heat.png" if static else "heat.html")
+
+    monkeypatch.setattr(charts_util, "run_all", run_all, raising=False)
+    monkeypatch.setattr(charts_util, "matrix_heatmap", matrix_heatmap, raising=False)
+    report = _report(tmp_path, [["sport", 1.0, 0.8, 0.889, 5]])
+    confusion = str(tmp_path / "NLP_text_classifier_confusion_matrix.csv")
+    paths = [str(tmp_path / "NLP_text_classifier_predictions.csv"), report, confusion]
+    out = tc.charts(paths, str(tmp_path), "Plotly (static)", "No transformation")
+    assert out == [str(tmp_path / "bar.xlsx"), str(tmp_path / "heat.png")]
+    columns, rows, outputDir, package, series = seen["bar"]
+    assert columns == [[0, 1], [0, 2], [0, 3]] and series == ["Precision", "Recall", "F1"]
+    assert rows[-1][0] == "sport" and outputDir == str(tmp_path) and package == "Plotly (static)"
+    assert seen["heat"] == ("NLP_text_classifier_confusion_matrix.csv", "Predicted label", "True label", True)
+    assert os.listdir(tmp_path) == ["NLP_text_classifier_report.csv"]  # the copy for the chart is not left behind

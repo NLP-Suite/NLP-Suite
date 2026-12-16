@@ -26,6 +26,8 @@ def run():
     labels_csv = labels_csv_var.get()
     template = template_var.get()
     features = FEATURES[features_var.get()]
+    chartPackage = GUI_util.charts_package_options_widget.get()
+    dataTransformation = GUI_util.data_transformation_options_widget.get()
 
     import text_classifier_util
 
@@ -46,12 +48,16 @@ def run():
         import stopwords_util
 
         try:
-            filesToOpen.extend(
-                text_classifier_util.run(labels_csv, outputDir, inputDir, stopwords_util.stopword_set(), features)
-            )
+            tables = text_classifier_util.run(labels_csv, outputDir, inputDir, stopwords_util.stopword_set(), features)
         except ValueError as e:
             mb.showwarning("Text classifier", "The classifier cannot run:\n\n" + str(e))
             return
+        filesToOpen.extend(tables)
+        # the charts of the scores and the confusion matrix (#1834); the tables are written whatever happens to them
+        try:
+            filesToOpen.extend(text_classifier_util.charts(tables, outputDir, chartPackage, dataTransformation))
+        except Exception as e:
+            mb.showwarning("Text classifier", "The tables are written, but the charts could not be drawn:\n\n" + str(e))
 
     if openOutputFiles == 1:
         IO_files_util.OpenOutputFiles(GUI_util.window, openOutputFiles, filesToOpen, outputDir, scriptName)

@@ -661,7 +661,6 @@ NO_CHART_GUIS = {
     "file_merger_main.py",
     "GIS_symbolic_main.py",
     "narrative_analysis_ALL_main.py",
-    "text_classifier_main.py",
     "wordclouds_main.py",
 }
 

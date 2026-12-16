@@ -28,7 +28,6 @@ All on one branch, `release/1.6.60`, one commit per item. Release checks that co
 
 **What users see**
 
-8. **Text classifier charts** (#1834): precision, recall and F1 per label, and a confusion-matrix heat map.
 9. **The dialog messages' prose**: shorter and plainer [UI overhaul].
 10. **INPUT and OUTPUT in sentence case** [INPUT and OUTPUT in capitals]. Last, because it touches about 70 files.
 

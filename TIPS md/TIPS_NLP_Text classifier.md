@@ -59,6 +59,8 @@ What Meaning cannot do is explain itself: the 384 numbers are not words, so ther
 - **NLP_text_classifier_report.csv**: for each label, precision (of the documents predicted with that label, the share that have it), recall (of the documents with that label, the share predicted with it) and F1 (their harmonic mean), plus the overall accuracy.
 - **NLP_text_classifier_confusion_matrix.csv**: for each true label (rows), how many of its documents were predicted with each label (columns). The off-diagonal cells show which categories the classifier confuses.
 - **NLP_text_classifier_top_words.csv** (Words only): for each label, the 15 words and phrases that weigh most for it.
+- **A bar chart of precision, recall and F1 for each label** (since 1.6.60), in the chart package you chose at the bottom of the window (Excel or Plotly). A label whose bars are low is one the classifier gets wrong; labels longer than 30 characters are shortened on the chart.
+- **NLP_text_classifier_confusion_matrix_heatmap.html** (a .png with Plotly static): the confusion matrix as a heat map, true label down the side, predicted label across. The dark diagonal is the documents labeled right; a dark cell off it shows two labels the classifier mixes up. Excel has no heat map, so this one is always Plotly; point at a cell for its labels and count.
 
 # Read the top words
 
