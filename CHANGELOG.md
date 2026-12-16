@@ -19,6 +19,7 @@ release workflow). Keep the newest version's section at the very top and update 
 - **Fewer popups on a first run (#580).** Setup external software opens with no popup: the warning listing the missing software (its "Missing external software" row lists it) and the question offering the video (the Videos menu has it) are gone, and the row's ⓘ says that all of it is optional and what download and install mean. SVO asks whether to set up Gephi once, not once for each network graph. Ticking All analyses in the CoNLL table analyzer no longer shows a reminder about CoreNLP's neural-network parser whatever parser made the table. Warnings about wrong results, long runs, downloads and the licence stay.
 
 ### Wording
+- **INPUT DIR and OUTPUT DIR in capitals again.** The small labels on the paths in each window's input/output row (INPUT FILE, INPUT DIR, OUTPUT DIR) are back in capitals, as before 1.6.60; buttons, help and messages stay in sentence case. In the narrowest windows the two paths can go back to two lines.
 - **Clearer messages in more windows.** The menu, the two setup windows (input/output, parser & language), the CoNLL table analyzer, word clouds and shape of stories' checks of the sentiment scores now give titles that say what is wrong ("No language selected", "Config file not found", not "Warning"), no "Please,", and say what each answer of a question does. Same messages otherwise.
 
 ### Faster

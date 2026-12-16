@@ -1598,25 +1598,25 @@ def _make_paths_box():
 
 
 def _io_path_lines(display_string):
-    """What the INPUT/OUTPUT lines show, read from the path variables; display_string (as the tools write it, e.g.
+    """What the INPUT/OUTPUT lines show (their labels in capitals, as before 1.6.60: Cora, 16 Dec), read from the path variables; display_string (as the tools write it, e.g.
     "INPUT DIR: corpus\nOUTPUT DIR: out") only says whether the input is a file or a folder."""
     first = display_string.split("\n")[0]
     if "INPUT FILE" in first and "INPUT DIR" not in first:
         input_line = (
-            "Input file",
+            "INPUT FILE",
             inputFilename.get(),
             lambda: IO_files_util.open_file_removing_date_from_filename(window, inputFilename.get(), True),
             "Open the input file",
         )
     else:
         input_line = (
-            "Input dir",
+            "INPUT DIR",
             input_main_dir_path.get(),
             lambda: IO_files_util.open_directory_removing_date_from_directory(window, input_main_dir_path.get(), True),
             "Open the input folder",
         )
     output_line = (
-        "Output dir",
+        "OUTPUT DIR",
         output_dir_path.get(),
         lambda: IO_files_util.openExplorer(window, output_dir_path.get()),
         "Open the output folder",

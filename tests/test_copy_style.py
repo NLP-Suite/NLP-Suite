@@ -208,3 +208,20 @@ def test_rewritten_dialogs_say_what_is_wrong_without_please(name):
         if "Please," in text:
             bad.append((line, "Please,"))
     assert not bad, bad
+
+
+def test_the_io_rows_path_labels_are_in_capitals():
+    """The small labels of the I/O row's paths are field labels and stay in capitals (Cora, 16 Dec; sentence case in
+    1.6.60 only); the buttons and copy around them are in sentence case."""
+    with open(os.path.join(SRC, "GUI_util.py"), encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    lines = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_io_path_lines")
+    labels = [
+        t.elts[0].value
+        for t in ast.walk(lines)
+        if isinstance(t, ast.Tuple)
+        and t.elts
+        and isinstance(t.elts[0], ast.Constant)
+        and isinstance(t.elts[0].value, str)
+    ]
+    assert sorted(labels) == ["INPUT DIR", "INPUT FILE", "OUTPUT DIR"]
