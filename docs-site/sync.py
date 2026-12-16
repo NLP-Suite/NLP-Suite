@@ -428,6 +428,8 @@ def main(offline=False):
 
 
 if __name__ == "__main__":
+    # a folder's name in a message must not stop the run on a Windows console that cannot show it (cp1252 and 文)
+    sys.stdout.reconfigure(errors="replace")  # type: ignore[union-attr]
     args = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     args.add_argument("--offline-build", metavar="DEST", help="build the offline copy into DEST (the zip's TIPS/)")
     a = args.parse_args()
