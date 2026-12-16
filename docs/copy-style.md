@@ -14,7 +14,7 @@ How the words in the NLP Suite's windows are written (1.6.58). The tool list of 
 - Names keep their owners' spelling: CoNLL, CoreNLP, WordNet, VerbNet, FrameNet, Word2Vec, BERT, BERTopic,
   MALLET, Gensim, spaCy, Stanza, DBpedia, YAGO, Google Earth Pro, PC-ACE. Acronyms stay in capitals (NER, SVO,
   SRL, WSD, WSI, POS, NLP).
-- **No capitals for emphasis.** Input and output too are in sentence case (1.6.60): "Select input files directory", "Setup input/output configuration". They stay in capitals only where code reads them (the I/O display string "INPUT DIR: …", a TIPS pdf's file name) and in the reminder texts, which users' `reminders.csv` repeats.
+- **No capitals for emphasis.** Input and output too are in sentence case (1.6.60): "Select input files directory", "Setup input/output configuration". They stay in capitals only where code reads them (the I/O display string "INPUT DIR: …", a TIPS pdf's file name).
 
 ## Words
 

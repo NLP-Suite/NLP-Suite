@@ -215,7 +215,7 @@ Python stays on 3.13 (supported to October 2029).
 
 ### Dialog prose
 
-1.6.60 rewrote the dialogs that the course tools' windows show (NER, sentiment analysis, topic modeling, word embeddings, coreference, the corpus profiler, N-grams & co-occurrences, SVO, parsers & annotators, shape of stories) and the "not set up" message of the ten windows that have it, per `docs/copy-style.md`: titles that say what is wrong ("Nothing selected", not "Warning"), no "Please,", what each button of a question does. Left: the other windows, and the messages the `*_util.py` files and the messages built in variables (shape of stories' input checks) show. The reminder texts (`reminders_util`) kept INPUT and OUTPUT in capitals in 1.6.60, as a changed text does not reach a user's `reminders.csv` (UI overhaul, Settings files); sentences written all in capitals kept them too.
+1.6.60 rewrote the dialogs that the course tools' windows show (NER, sentiment analysis, topic modeling, word embeddings, coreference, the corpus profiler, N-grams & co-occurrences, SVO, parsers & annotators, shape of stories) and the "not set up" message of the ten windows that have it, per `docs/copy-style.md`: titles that say what is wrong ("Nothing selected", not "Warning"), no "Please,", what each button of a question does. Left: the other windows, and the messages the `*_util.py` files and the messages built in variables (shape of stories' input checks) show. Sentences written all in capitals kept INPUT and OUTPUT in capitals in 1.6.60.
 
 ### Google Earth Pro
 

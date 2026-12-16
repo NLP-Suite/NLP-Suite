@@ -67,12 +67,12 @@ Your selected corpus language is English.
 Your selected NLP package for basic functions (e.g., sentence splitting, tokenizing, lemmatizing) is Stanza.
 
 You can always view your default selection saved in the config file NLP_default_package_language_config.csv by hovering over the Setup widget at the bottom of this GUI and change your default options by selecting Setup NLP package and corpus language.",OFF
-NLP_setup_IO,Input/Output options,"The two widgets for INPUT FILE and INPUT DIRECTORY are mutually exclusive. You can select one OR the other but not both. Click on either button to make your selection.
+NLP_setup_IO,Input/Output options,"The two widgets for input file and input directory are mutually exclusive. You can select one OR the other but not both. Click on either button to make your selection.
 
 To change an already selected option from FILE to DIRECTORY or from DIRECTORY to FILE, simply click on the button you want to select, make your selection, and the I/O configuration will automatically update.",OFF
 NLP_setup_IO,Date options,"Some of the algorithms in the NLP Suite (e.g., GIS models and network models) can build dynamic models (i.e., models that vary with tiime) when time/date is known.
 
-Tick the checkbox, if the filenames in the selected INPUT option embed a date (e.g., The New York Times_12-19-1899), the NLP Suite can use that metadata information to build dynamic models. If that is the case, using the dropdown menu, select the date format of the date embedded in the filename (default mm-dd-yyyy).
+Tick the checkbox, if the filenames in the selected input option embed a date (e.g., The New York Times_12-19-1899), the NLP Suite can use that metadata information to build dynamic models. If that is the case, using the dropdown menu, select the date format of the date embedded in the filename (default mm-dd-yyyy).
 
 Please, enter the character used to separate the date field embedded in the filenames from the other fields (e.g., _ in the filename The New York Times_12-23-1992) (default _).
 
@@ -212,9 +212,9 @@ GIS,GIS/Google Earth Pro with CoNLL input,"You are using a GIS visualization too
 Thus, each word in 'New York City' would have a separate NER CITY tag.
 
 As input, you should use the csv file of NER values produced by 'NER_main.py.'",OFF
-GIS,Input csv file,"You have a csv file in the 'Select INPUT CSV file' widget. The RUN command would process this file in input rather than the file stored in the I/O configuration.
+GIS,Input csv file,"You have a csv file in the 'Select input csv file' widget. The RUN command would process this file in input rather than the file stored in the I/O configuration.
 
-Press ESC if you want to clear the 'Select INPUT CSV file' widget.",OFF
+Press ESC if you want to clear the 'Select input csv file' widget.",OFF
 Stanford_CoreNLP,CoreNLP normalized date timing,"Beware that the CoreNLP normalized date algortithm on the 296 files (2042312 words total) of the President of the United States Inaugural and State of the Union speeches, takes approximately 50 minutes on a standard laptop.",OFF
 Stanford_CoreNLP_coreference,Stanford CoreNLP coref merged files,"The Stanford CoreNLP coref annotator with a corpus of files in a directory in input will create a merged corefed file (with filenames embedded in <@# #@>) in output.
 
@@ -245,7 +245,7 @@ Your selected NLP package for basic functions (e.g., sentence splitting, tokeniz
 You can always view your default selection saved in the config file NLP_default_package_language_config.csv by hovering over the Setup widget at the bottom of this GUI and change your default options by selecting Setup NLP package and corpus language.",OFF
 NGrams_CoOccurrences,subprocess.call(cmd) error,"subprocess.call(cmd) error
 
-If the VIEWER you are running exits with an error code about a file not found, most likely your selected INPUT & OUTPUT directory options are too long for Windows to handle.
+If the VIEWER you are running exits with an error code about a file not found, most likely your selected input & output directory options are too long for Windows to handle.
 
 You may need to move your input and output folders so as to have a shorter path (e.g., desktop).",OFF
 *,NLP Suite reminders,Several NLP Suite scripts will fire up reminders for the user. You can turn them off once you are familiar with a script. You can always turn any reminder back ON (or OFF for that matter) if you select the reminders dropdown menu at the bottom of each GUI and then select a specific reminder (if reminders are available for that GUI).,OFF
@@ -310,12 +310,12 @@ The WordNet_UP function will automatically compute VERB frequencies with/without
 You may want to untick either/both checkboxes and try again.",ON
 *,Output directory of split files,"This is a reminder that all file splitter scripts save the split files inside a subdirectory by the name of split_files of the directory where the input txt files are located, regardless of the choice of output directory.",ON
 *,% sign in file,"The file contains % sign. This will break Stanford CoreNLP annotators. The % sign was temporarily replaced with ""percent"" for processing. But... you should run the script ""Convert non-ASCII apostrophes & quotes and % to percent"" to change the sign permanently.",ON
-*,Input/Output options,"The two widgets for INPUT FILE and INPUT DIRECTORY are mutually exclusive. You can select one OR the other but not both. Click on either button to make your selection.
+*,Input/Output options,"The two widgets for input file and input directory are mutually exclusive. You can select one OR the other but not both. Click on either button to make your selection.
 
 To change an already selected option from FILE to DIRECTORY or from DIRECTORY to FILE, simply click on the button you want to select, make your selection, and the I/O configuration will automatically update.",OFF
 *,Date options,"Some of the algorithms in the NLP Suite (e.g., GIS models and network models) can build dynamic models (i.e., models that vary with tiime) when time/date is known.
 
-Tick the checkbox, if the filenames in the selected INPUT option embed a date (e.g., The New York Times_12-19-1899), the NLP Suite can use that metadata information to build dynamic models. If that is the case, using the dropdown menu, select the date format of the date embedded in the filename (default mm-dd-yyyy).
+Tick the checkbox, if the filenames in the selected input option embed a date (e.g., The New York Times_12-19-1899), the NLP Suite can use that metadata information to build dynamic models. If that is the case, using the dropdown menu, select the date format of the date embedded in the filename (default mm-dd-yyyy).
 
 Please, enter the character used to separate the date field embedded in the filenames from the other fields (e.g., _ in the filename The New York Times_12-23-1992) (default _).
 
@@ -362,7 +362,7 @@ A better way to obtain frequency distributions of NER values is to run the NER a
 *,CoNLL table - Verb modality,"The categories of Verb modality (Obligation, Will/would, Can/may) computed from the CoNLL table are NOT mutually exclusive. The same verb may appear in several categories.",OFF
 *,subprocess.call(cmd) error,"subprocess.call(cmd) error
 
-If the VIEWER you are running exits with an error code about a file not found, most likely your selected INPUT & OUTPUT directory options are too long for Windows to handle.
+If the VIEWER you are running exits with an error code about a file not found, most likely your selected input & output directory options are too long for Windows to handle.
 
 You may need to move your input and output folders so as to have a shorter path (e.g., desktop).",OFF
 *,English language & Gensim topic modeling,Gensim topic modeling is only available for texts in the English language.,OFF

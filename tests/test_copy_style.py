@@ -137,8 +137,7 @@ def test_file_types_are_written_in_lower_case():
 
 
 # where INPUT and OUTPUT stay in capitals (1.6.60): the format the I/O display string is written and read in, the
-# check of a directory dialog's title, a TIPS pdf's file name, sentences written all in capitals, and the reminder
-# texts, which a user's reminders.csv repeats (future-work, UI overhaul, Settings files)
+# check of a directory dialog's title, a TIPS pdf's file name, and sentences written all in capitals
 _IO_CAPS_KEPT = re.compile(
     r"(INPUT|OUTPUT) (FILE|DIR)\b|^[\"']INPUT[\"']$|INPUT-OUTPUT options\.pdf|[A-Z]{3,} [A-Z]{3,} [A-Z]{3,}|INPUT MUST BE"
 )
@@ -148,12 +147,14 @@ def test_input_and_output_are_in_sentence_case():
     # 1.6.60 (Cora, 10 Dec): "Select input files directory", "Setup input/output configuration"
     found = []
     for path in sorted(glob.glob(os.path.join(SRC, "*.py"))):
-        if os.path.basename(path) == "reminders_util.py":
-            continue
         for row, s in _visible_strings(path):
             if re.search(r"\b(INPUT|OUTPUT)\b", s) and not _IO_CAPS_KEPT.search(s):
                 found.append(f"{os.path.basename(path)}:{row}")
     for where, paragraph in _help_paragraphs():
         if re.search(r"\b(INPUT|OUTPUT)\b", paragraph):
             found.append(where)
+    with open(os.path.join(ROOT, "lib", "reminders.csv"), encoding="utf-8") as f:  # replaced by every release
+        for row, line in enumerate(f, 1):
+            if re.search(r"\b(INPUT|OUTPUT)\b", line) and not _IO_CAPS_KEPT.search(line):
+                found.append(f"lib/reminders.csv:{row}")
     assert not found, "write input and output in sentence case: " + ", ".join(found)
