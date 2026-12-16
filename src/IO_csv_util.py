@@ -29,6 +29,15 @@ def csvFile_has_header(file_path):
 # Take in file name, output is a list of rows each with columns 1->11 in the conll table
 # Used to divide sentences etc.
 def get_csv_data(inputFilename, withHeader):
+    """(rows, header) of a csv file. A PermissionError while reading it carries its name, so a file open in Excel
+    gets the dialog that names it (file_lock_util, #572), whichever read failed."""
+    import file_lock_util
+
+    with file_lock_util.naming(inputFilename):
+        return _get_csv_data(inputFilename, withHeader)
+
+
+def _get_csv_data(inputFilename, withHeader):
     data = []
     headers = ""
     delimiter = ","
@@ -50,9 +59,7 @@ def get_csv_data(inputFilename, withHeader):
 
     # NUL bytes break the csv reader (https://stackoverflow.com/questions/4166070): dropped as the file is read. The
     # file itself was rewritten without them on every read, which also failed on a file open in Excel (#572).
-    import file_lock_util
-
-    with file_lock_util.naming(inputFilename), open(inputFilename, "rb") as f:
+    with open(inputFilename, "rb") as f:
         text = f.read().replace(b"\x00", b"").decode("utf-8-sig", errors="ignore")
     # split into lines as reading the file as text did (universal newlines: only \n, \r\n and \r end a line)
     lines = io.StringIO(text, newline=None).readlines()
