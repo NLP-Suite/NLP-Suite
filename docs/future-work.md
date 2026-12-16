@@ -33,7 +33,6 @@ It has two parts. **Open work** is the to-do pool: delete an item, or the fixed 
 
 From reading the code on 16 Dec. Delete each with its fix.
 
-- **Download messages:** only Stanza's goes through `IO_internet_util.run_with_progress`. GLiNER shows a 6-second alert for 0.75 GB; the other `from_pretrained` and `SentenceTransformer` calls vary.
 - **Statistics:** `compute_csv_column_statistics_NoGroupBy` reads the whole csv again for each column.
 - **A newer GLiNER:** candidates seen in a web search, licences and scores not checked: `gliner-community`'s v2.5 checkpoints, `gliner_large-v2.1`, GLiNER2 / GLiNER2.5 (Fastino, its own package). The bar, on LitBank's names as in NER and coreference below: at least 3 points of overall F1 above 57.9, at most 3 times the running time, runs on an 8 GB Mac, a licence that allows use, and no new dependency. If none clears it, record the numbers there and add nothing.
 
@@ -248,7 +247,7 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 - SRL (#129, already planned).
 - Imperatives (#1494); nominalization (#288, #312).
 - A documentation site in place of the wiki (see Documentation site).
-- Expected running time in reminders (#883, #547); first-run experience (#580, with the UI overhaul).
+- Expected running time in reminders (#883, #547).
 
 **Roberto's call: wishlist or close.**
 - Charts: #44, #302, #445, #695, #734, #735, #1203, #1308, #1331, #1339.

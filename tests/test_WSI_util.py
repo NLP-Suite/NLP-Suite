@@ -71,7 +71,6 @@ def test_a_rare_keyword_is_skipped_not_fatal(monkeypatch, tmp_path):
     )
     monkeypatch.setattr(WSI_classes, "cluster_embeddings", fake_cluster)
     monkeypatch.setattr(WSI_util, "_model_id", lambda: "bert-base-uncased")
-    monkeypatch.setattr(WSI_util, "_first_download_alert", lambda model_id: None)
     monkeypatch.setattr(WSI_util.mb, "showwarning", lambda **k: warned.append(k["message"]))
     monkeypatch.setattr(WSI_util.np, "save", lambda *a: None)
     monkeypatch.setattr(WSI_util, "tqdm", lambda items, **k: items)  # stubbed in this file

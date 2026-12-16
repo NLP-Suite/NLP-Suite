@@ -39,7 +39,6 @@ import numpy as np
 import spacy
 from tqdm import tqdm
 
-import embedding_model_util
 import IO_files_util
 import WSI_classes
 from WSI_classes import TooFewOccurrences
@@ -182,21 +181,13 @@ def _model_id():
     return WSI_MODEL
 
 
-def _first_download_alert(model_id):
-    cache_dir = os.path.join(
-        os.path.expanduser("~"), ".cache", "huggingface", "hub", embedding_model_util.cache_folder_name(model_id)
-    )
-    if not os.path.isdir(cache_dir):
-        import GUI_util
-        import IO_user_interface_util
+def _load_model(model_id):
+    """(tokenizer, model), downloaded the first time behind a window; None when it could not be loaded (shown)."""
+    import IO_internet_util
 
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            6000,
-            "Model download",
-            f'Downloading the model "{model_id}" for the first time.\n\nThis is a one-time download. Please be patient.',
-            False,
-        )
+    return IO_internet_util.load_model(
+        "WSI_util.py", lambda: WSI_classes.load_model(model_id), 'the model "' + model_id + '"', repo_ids=[model_id]
+    )
 
 
 def split_found_missing(all_sent, vocab):
@@ -228,8 +219,10 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
     print("\nStarted word sense induction...\n")  # noqa: T201
     model_id = _model_id()
     print(f"Model: {model_id}")  # noqa: T201
-    _first_download_alert(model_id)
-    tokenizer, model = WSI_classes.load_model(model_id)
+    loaded = _load_model(model_id)
+    if loaded is None:
+        return []
+    tokenizer, model = loaded
     c_path = f"{Word2Vec_Dir}/output/centroids"
     if not os.path.exists(c_path):
         os.makedirs(c_path)
@@ -263,8 +256,10 @@ def get_centroids(all_sent, all_vocab, Word2Vec_Dir, k_range, sample=None):
 def match_embeddings(all_sent, all_vocab, Word2Vec_Dir):
     """Each occurrence of a clustered keyword with its nearest sense, in output/senses: user, keyword, sense."""
     model_id = _model_id()
-    _first_download_alert(model_id)
-    tokenizer, model = WSI_classes.load_model(model_id)
+    loaded = _load_model(model_id)
+    if loaded is None:
+        return
+    tokenizer, model = loaded
     c_path = f"{Word2Vec_Dir}/output/centroids"
     centroids_d = {
         w: np.load(f"{c_path}/{w}.npy", allow_pickle=True)

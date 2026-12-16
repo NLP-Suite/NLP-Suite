@@ -142,7 +142,18 @@ def embed_documents(texts, encode=None):
         import embedding_model_util
         from sentence_transformers import SentenceTransformer
 
-        model = SentenceTransformer(embedding_model_util.model_for("text classifier"))
+        import IO_internet_util
+
+        model_id = embedding_model_util.model_for("text classifier")
+        # downloaded the first time behind a window
+        model = IO_internet_util.load_model(
+            "Text classifier",
+            lambda: SentenceTransformer(model_id),
+            'the embedding model "' + model_id + '"',
+            repo_ids=[model_id],
+        )
+        if model is None:
+            raise ValueError("the embedding model " + model_id + " is not available.")
 
         def encode(windows):
             return model.encode(windows, normalize_embeddings=True, show_progress_bar=len(windows) > 50)

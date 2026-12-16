@@ -57,7 +57,17 @@ def document_similarity_clustering(
         from sentence_transformers import SentenceTransformer
         from sklearn.metrics.pairwise import cosine_similarity
 
-        model = SentenceTransformer(model_id)
+        import IO_internet_util
+
+        # downloaded the first time behind a window; None when it could not be (the reason has been shown)
+        model = IO_internet_util.load_model(
+            "Semantic similarity",
+            lambda: SentenceTransformer(model_id),
+            'the embedding model "' + model_id + '"',
+            repo_ids=[model_id],
+        )
+        if model is None:
+            return []
         emb = model.encode(docs, show_progress_bar=False)
     except Exception as e:
         mb.showerror(

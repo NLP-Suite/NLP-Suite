@@ -891,3 +891,87 @@ def test_model_tools_no_longer_ask_about_the_internet_before_every_run():
     for name in ("GIS_geocode_util.py", "knowledge_graphs_main.py"):
         with open(os.path.join(src, name), encoding="utf-8") as f:
             assert "check_internet_availability_warning(" in f.read(), name
+
+
+def test_a_finished_file_is_not_counted_twice(tmp_path):
+    # the Hugging Face cache keeps each file once, in blobs/, and links to it from snapshots/: following the link
+    # counted it twice, and the download window jumped from 80 MB to 173 at the end of a 90 MB model
+    blobs = tmp_path / "blobs"
+    blobs.mkdir()
+    (blobs / "abc").write_bytes(b"x" * 2 * 1024 * 1024)
+    snapshot = tmp_path / "snapshots" / "rev"
+    snapshot.mkdir(parents=True)
+    os.symlink(blobs / "abc", snapshot / "model.safetensors")
+    assert net.folder_size_mb(str(tmp_path)) == 2
+
+
+def _calls_outside_load_model(path, names):
+    """Calls to any of `names` in the file that are not inside an IO_internet_util.load_model(...) call."""
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    parents = {}
+    for node in ast.walk(tree):
+        for child in ast.iter_child_nodes(node):
+            parents[child] = node
+
+    def name_of(func):
+        return func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", "")
+
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and name_of(node.func) in names:
+            up = parents.get(node)
+            while up is not None and not (isinstance(up, ast.Call) and name_of(up.func) == "load_model"):
+                up = parents.get(up)
+            if up is None:
+                found.append(node.lineno)
+    return found
+
+
+def test_every_model_a_tool_downloads_goes_through_the_download_window():
+    # a model's first download shows the window with its name, size and MB so far (#580); a SentenceTransformer or
+    # from_pretrained call outside load_model downloads with no window, or only a 6-second alert
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    loads = {"SentenceTransformer", "sentiment_pipeline", "FCoref", "Maverick", "load_GLiNER"}
+    for name in (
+        "BERT_util.py",
+        "GLiNER_util.py",
+        "semantic_similarity_util.py",
+        "text_classifier_util.py",
+        "topic_modeling_bert_util.py",
+        "coreference_neural_util.py",
+        "WSI_util.py",
+    ):
+        path = os.path.join(src, name)
+        outside = _calls_outside_load_model(path, loads)
+        # BERT_util's sentiment_analysis_BERT reuses the pipeline load_model built first (sentiment_pipeline caches it)
+        allowed = {"BERT_util.py": 1}
+        assert len(outside) <= allowed.get(name, 0), (name, outside)
+    for name in ("BERT_util.py", "WSI_util.py", "topic_modeling_bert_util.py", "spaCy_util.py"):
+        with open(os.path.join(src, name), encoding="utf-8") as f:
+            assert "for the first time" not in f.read(), name  # the 6-second alerts the window replaces
+
+
+def test_a_spacy_model_downloads_behind_the_window(monkeypatch):
+    import spacy_model_util
+
+    monkeypatch.setattr(net, "internet_on", lambda: True)
+    shown = _windows(monkeypatch)
+    ran = []
+    monkeypatch.setattr(spacy_model_util.subprocess, "check_call", ran.append)
+    spacy_model_util.download("en_core_web_sm")
+    assert ran and ran[0][-1] == "en_core_web_sm"
+    assert 'the spaCy model "en_core_web_sm" (about 13 MB)' in shown[0]["message"]
+
+
+def test_no_spacy_download_when_the_user_says_no(monkeypatch):
+    import spacy_model_util
+
+    _offline(monkeypatch, answer=False)
+    ran = []
+    monkeypatch.setattr(spacy_model_util.subprocess, "check_call", ran.append)
+    try:
+        spacy_model_util.download("en_core_web_sm")
+        raise AssertionError("no OSError")
+    except OSError:
+        pass
+    assert ran == []

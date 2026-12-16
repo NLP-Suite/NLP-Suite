@@ -21,6 +21,7 @@ import pandas as pd
 import coref_names_util
 import GUI_util
 import IO_files_util
+import IO_internet_util
 import IO_user_interface_util
 
 # same pronoun inventory used by the Stanza coref path (Stanza_util._PRONOUNS)
@@ -202,6 +203,8 @@ def _resolve(  # noqa: PLR0917 (the GUI's run() arguments, as fastcoref_coref)
 
     try:
         model = load_model()  # the first call downloads the model
+        if model is None:  # not downloaded: the reason has been shown
+            return [], True
     except Exception as e:
         mb.showerror(
             title=display_name + " model error",
@@ -280,9 +283,16 @@ def _resolve(  # noqa: PLR0917 (the GUI's run() arguments, as fastcoref_coref)
 # ======================================================================================
 def _load_fastcoref():
     # fastcoref's F-coref model, vendored (fastcoref_vendored: the package is unmaintained since 2023)
-    from fastcoref_vendored import FCoref
+    from fastcoref_vendored import MODEL_ID, FCoref
 
-    return FCoref()  # first call downloads the model (~500 MB)
+    # the first run downloads the model (about 360 MB) behind a window; None when it could not be loaded
+    return IO_internet_util.load_model(
+        "coreference (BERT)",
+        FCoref,
+        'the fastcoref model "' + MODEL_ID + '"',
+        repo_ids=[MODEL_ID],
+        window=GUI_util.window,
+    )
 
 
 def _fastcoref_clusters(model, text):
@@ -326,7 +336,15 @@ MAVERICK_CHUNK_WORDS = 2000
 def _load_maverick():
     import maverick_vendored
 
-    return maverick_vendored.Maverick()  # first call downloads the model (about 2 GB)
+    # the first run downloads the model (about 2 GB) and its encoder's tokenizer behind a window; None when it
+    # could not be loaded
+    return IO_internet_util.load_model(
+        "coreference (Maverick)",
+        maverick_vendored.Maverick,
+        'the Maverick model "' + maverick_vendored.MODEL_ID + '"',
+        repo_ids=[maverick_vendored.MODEL_ID, "microsoft/deberta-v3-large"],
+        window=GUI_util.window,
+    )
 
 
 def _maverick_clusters(model, text):

@@ -209,16 +209,6 @@ def spaCy_annotate(
     # the small model, or the transformer one when the setup says "spaCy (transformer)" (spacy_model_util)
     transformer = spacy_model_util.setup_wants_transformer()
     model_name = spacy_model_util.model_name(lang, transformer)
-    if not spacy_model_util.installed(model_name):
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            6000,
-            "spaCy model download",
-            'Downloading the spaCy language model "'
-            + model_name
-            + '" for the first time.\n\nThis is a one-time download. Please be patient.',
-            False,
-        )
     try:
         # a fresh pipeline: the sentiment option below adds a component to it
         nlp = spacy_model_util.load(lang, transformer, notify=lambda t, m: mb.showinfo(t, m), fresh=True)

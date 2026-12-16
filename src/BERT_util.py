@@ -57,23 +57,6 @@ import statistics_txt_util
 import word2vec_distances_util
 import word2vec_tsne_plot_util
 
-
-def _bert_first_download_alert(model_id):
-    cache_dir = os.path.join(
-        os.path.expanduser("~"), ".cache", "huggingface", "hub", "models--" + model_id.replace("/", "--")
-    )
-    if not os.path.isdir(cache_dir):
-        IO_user_interface_util.timed_alert(
-            GUI_util.window,
-            6000,
-            "BERT model download",
-            'Downloading the BERT model "'
-            + model_id
-            + '" for the first time.\n\nThis is a one-time download. Please be patient, it may take several minutes depending on your internet connection.',
-            False,
-        )
-
-
 # Provides NER tags per sentence for every doc and stores in a csv file
 # How the NER pipeline joins word pieces into entities. "first" gives each whole word the tag of its first piece, then
 # joins words into multi-word entities ("New York" one GPE). "simple" (until 1.6.57) let a word's pieces disagree and
@@ -289,7 +272,16 @@ def word_embeddings_BERT(
 
     # the model chosen in the Parser & language setup, or all-distilroberta-v1, the one word embeddings always used
     model_id = embedding_model_util.model_for("word embeddings")
-    _bert_first_download_alert(model_id)
+    # downloaded the first time behind a window; the in-context vectors below read the same files
+    sentence_model = IO_internet_util.load_model(
+        "BERT_util.py (Function word_embeddings_BERT)",
+        lambda: SentenceTransformer(model_id),
+        'the embedding model "' + model_id + '"',
+        repo_ids=[model_id],
+        window=GUI_util.window,
+    )
+    if sentence_model is None:
+        return []
     inputDocs = IO_files_util.getFileList(
         inputFilename, inputDir, fileType=".txt", silent=False, configFileName=configFileName
     )
@@ -402,8 +394,7 @@ def word_embeddings_BERT(
     # a word that only occurs past the model's length limit: encoded alone, as before
     _alone = [w for w in _unique_words if w not in word_embeddings]
     if _alone:
-        model = SentenceTransformer(model_id)
-        for w, e in zip(_alone, model.encode(_alone), strict=True):
+        for w, e in zip(_alone, sentence_model.encode(_alone), strict=True):
             word_embeddings[w] = e
     word_embeddings = {w: word_embeddings[w] for w in _unique_words}  # first-occurrence order, as before
     word_vectors = [word_embeddings[w] for w in _unique_words]  # the distances step takes them in this order

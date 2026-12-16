@@ -91,11 +91,9 @@ def load(lang, transformer=None, notify=None, fresh=False, **kwargs):
         try:
             nlp = spacy.load(name, **kwargs)
         except OSError:
-            # not installed yet: download once (a transformer model also installs spacy-curated-transformers)
-            try:
-                subprocess.check_call([sys.executable, "-m", "spacy", "download", name])
-            except (subprocess.CalledProcessError, OSError) as e:
-                raise OSError("spaCy could not download the model " + name + ": " + str(e)) from e
+            # not installed yet: download once (a transformer model also installs spacy-curated-transformers),
+            # behind a window that names it and closes by itself
+            download(name)
             import importlib
 
             importlib.invalidate_caches()
@@ -104,6 +102,28 @@ def load(lang, transformer=None, notify=None, fresh=False, **kwargs):
             return nlp
         _loaded[key] = nlp
     return _loaded[key]
+
+
+# what a first download weighs, in MB; a model not listed is shown without a size
+DOWNLOAD_MB = {"en_core_web_sm": 13, "en_core_web_trf": 460}
+
+
+def download(name):
+    """Install a spaCy model with spaCy's own downloader, behind IO_internet_util's progress window (when a GUI is
+    open). Asks about the internet first. Raises OSError when it cannot be installed."""
+    import IO_internet_util
+
+    if not IO_internet_util.internet_needed("spaCy", True):
+        raise OSError("spaCy could not download the model " + name + ": no internet connection")
+    try:
+        IO_internet_util.run_with_progress(
+            lambda: subprocess.check_call([sys.executable, "-m", "spacy", "download", name]),
+            IO_internet_util._default_window(),
+            title="Model download",
+            message=IO_internet_util.model_download_message('the spaCy model "' + name + '"', DOWNLOAD_MB.get(name)),
+        )
+    except (subprocess.CalledProcessError, OSError) as e:
+        raise OSError("spaCy could not download the model " + name + ": " + str(e)) from e
 
 
 def installed(name):

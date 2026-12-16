@@ -427,14 +427,17 @@ def stanza_model_present(lang="en", resources_dir=None):
 
 
 def folder_size_mb(path):
-    """Size of everything under `path`, in whole MB (0 if it does not exist yet)."""
+    """Size of everything under `path`, in whole MB (0 if it does not exist yet). Links are not followed."""
     import os
 
     total = 0
     for root, _dirs, files in os.walk(path):
         for name in files:
+            file = os.path.join(root, name)
+            if os.path.islink(file):  # Hugging Face's snapshots link to blobs/: count each file once
+                continue
             try:
-                total += os.path.getsize(os.path.join(root, name))
+                total += os.path.getsize(file)
             except OSError:
                 continue  # a file the download is renaming or unpacking right now; counted on the next pass
     return total // (1024 * 1024)
