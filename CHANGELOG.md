@@ -18,6 +18,9 @@ release workflow). Keep the newest version's section at the very top and update 
 ### Fewer interruptions
 - **Fewer popups on a first run (#580).** Setup external software opens with no popup: the warning listing the missing software (its "Missing external software" row lists it) and the question offering the video (the Videos menu has it) are gone, and the row's ⓘ says that all of it is optional and what download and install mean. SVO asks whether to set up Gephi once, not once for each network graph. Ticking All analyses in the CoNLL table analyzer no longer shows a reminder about CoreNLP's neural-network parser whatever parser made the table. Warnings about wrong results, long runs, downloads and the licence stay.
 
+### Faster
+- **Excel charts are written a little faster.** Each value on a chart's x-axis was checked against the disk, in case it was a document's path; now only values that could be a path are. An N-grams run on 200,000 words: 27.3 s instead of 28.4 (on a Mac), with the same workbooks.
+
 ## v1.6.60
 
 ### Right results

@@ -143,6 +143,15 @@ def series_names_to_column_positions(headers, selected_series):
     return positions, missing
 
 
+def file_tail(value):
+    """The x-axis value as the chart shows it: a document's file name for a path to a file (or its hyperlink), else
+    the value. IO_files_util.getFilename asks the disk about every value; a value with no separator and no hyperlink
+    is shown as it is whatever the disk says, so only the others are asked (N-grams: 2.4 s of 41, 16 Dec)."""
+    if "=hyperlink" in value or "/" in value or os.sep in value:
+        return IO_files_util.getFilename(value)[0]
+    return value
+
+
 def create_excel_chart(
     window,
     data_to_be_plotted,
@@ -387,7 +396,7 @@ def create_excel_chart(
             index = 0
             for stats_list in data_to_be_plotted:  # Iterate through all the lists
                 if i < len(stats_list):  # if i is smaller than the length of the current series
-                    tail, tail_noExtension, filename_no_hyperlink = IO_files_util.getFilename(str(stats_list[i][0]))
+                    tail = file_tail(str(stats_list[i][0]))
                     stats_list[i][0] = tail
                     if index > 0:
                         row.append(stats_list[i][1])  # then we append the data
@@ -449,7 +458,7 @@ def create_excel_chart(
                 # when X-axis values contain a document dressed for hyperlink and with full path
                 #   undressed the hyperlink and only display the tail of the document
                 if i < len(stats_list):  # if i is smaller than the length of the current series
-                    tail, tail_noExtension, filename_no_hyperlink = IO_files_util.getFilename(str(stats_list[i][0]))
+                    tail = file_tail(str(stats_list[i][0]))
                     stats_list[i][0] = tail
                     # if index > 0:
                     #     row.append(stats_list[i][1]) # then we append the data

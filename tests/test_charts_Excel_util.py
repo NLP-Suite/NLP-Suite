@@ -140,3 +140,36 @@ def test_run_charts_by_position_and_calls_create_excel_chart_in_its_order(tmp_pa
     assert create.args[3] == str(tmp_path)  # outputDir
     assert create.args[5] == "Sentiment"  # chart_title
     assert create.args[6] == ["line"]  # chart_type_list
+
+
+def test_file_tail_shows_what_getFilename_shows(tmp_path, monkeypatch):
+    """An x-axis value is shown as its file name only when it is a path to a file; file_tail asks the disk only for
+    values that could be one, so every value is shown as before (the chart's workbook is the same)."""
+    import importlib.util
+    import types
+
+    spec = importlib.util.spec_from_file_location("IO_files_util_real", os.path.join(SRC, "IO_files_util.py"))
+    io_files = types.SimpleNamespace()
+    real = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(real)
+        io_files.getFilename = real.getFilename
+    except ImportError:
+        pytest.skip("IO_files_util needs its libraries")
+    file_tail = _function("charts_Excel_util.py", "file_tail", {"os": os, "IO_files_util": io_files})
+    doc = tmp_path / "The Three Little Pigs.txt"
+    doc.write_text("x")
+    (tmp_path / "the").write_text("a file named like a word, in the folder the run started from")
+    monkeypatch.chdir(tmp_path)
+    for value in [
+        "the",
+        "of the",
+        "3",
+        "",
+        "nan",
+        str(doc),
+        str(tmp_path / "missing.txt"),
+        '=hyperlink("' + str(doc) + '")',
+        "and/or",
+    ]:
+        assert file_tail(value) == real.getFilename(value)[0], value
