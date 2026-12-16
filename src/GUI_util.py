@@ -26,6 +26,22 @@ tk9_fonts_util.apply()  # before the first window: macOS + Tk 9 draws point size
 # suite (GUI_util is imported at the top of essentially every script). No-op on pandas >= 1.3.
 
 window = tk.Tk()
+
+
+def _report_callback_exception(exc, val, tb, default=window.report_callback_exception):
+    """An error that stops a Run: a file Windows reports as held by another program (Excel, #572) gets one dialog
+    naming it; every other error is reported as before (its traceback in the terminal)."""
+    import file_lock_util
+
+    path = file_lock_util.held_by_another_program(val)
+    if path:
+        print("Stopped: " + path + " is open in another program.")  # noqa: T201
+        file_lock_util.tell_user(path)
+    else:
+        default(exc, val, tb)
+
+
+window.report_callback_exception = _report_callback_exception
 # hidden while the GUI is built, so it opens once, laid out, instead of growing and shifting on screen (Cora, 7 Dec);
 # GUI_bottom shows it, and so does this timer if a GUI never calls GUI_bottom
 window.withdraw()

@@ -1421,13 +1421,11 @@ def openCSVFile(inputfile, open_type, encoding_type="utf-8"):
     try:
         csvfile = open(inputfile, open_type, newline="", encoding=encoding_type, errors="ignore")
         return csvfile
-    except OSError:
-        mb.showwarning(
-            title="File error",
-            message="Could not open the file "
-            + inputfile
-            + "\n\nA file with the same name is already open.\n\nPlease, close the Excel file and then click OK to resume.",
-        )
+    except OSError as e:
+        import file_lock_util
+
+        doing = "read" if "r" in open_type and "+" not in open_type else "write"
+        mb.showwarning(title="File error", message=file_lock_util.could_not(inputfile, e, doing))
         return ""
 
 

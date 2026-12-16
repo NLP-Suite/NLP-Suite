@@ -5,6 +5,7 @@
 # 								['os', 'tkinter','csv','pandas']) == False:
 # 	sys.exit(0)
 import csv
+import io
 import os
 import tkinter.messagebox as mb
 
@@ -47,27 +48,18 @@ def get_csv_data(inputFilename, withHeader):
     # TODO does not work; gives an error
     # print ("\n\n\n\ndetectCsvHeader(file_name) ",detectCsvHeader(file_name))
 
-    # Write empty string to all null bytes before we open the file.
-    fi = open(inputFilename, "rb")
-    data = fi.read()
-    fi.close()
-    fo = open(inputFilename, "wb")
-    # remove NUL bytes that would break the code in line 53
-    fo.write(data.replace(b"\x00", b""))
-    fo.close()
+    # NUL bytes break the csv reader (https://stackoverflow.com/questions/4166070): dropped as the file is read. The
+    # file itself was rewritten without them on every read, which also failed on a file open in Excel (#572).
+    import file_lock_util
 
-    with open(inputFilename, encoding="utf-8-sig", errors="ignore") as f:
-        # can throw a NUL line error
-        # https://stackoverflow.com/questions/4166070/python-csv-error-line-contains-null-byte
-        # https://stackoverflow.com/questions/38883476/how-to-remove-those-x00-x00
-        # remove the NUL byte
-        lines = [line.replace("\x00", "") for line in f.readlines()]
-        reader = csv.reader(lines, delimiter=delimiter)
-        if withHeader == True:
-            headers = next(reader, None)  # ADDED to skip header in new .csv CoNLL
-        # data = [r[:numColumns] for r in reader]
-        data = [r for r in reader]
-        # f.close()
+    with file_lock_util.naming(inputFilename), open(inputFilename, "rb") as f:
+        text = f.read().replace(b"\x00", b"").decode("utf-8-sig", errors="ignore")
+    # split into lines as reading the file as text did (universal newlines: only \n, \r\n and \r end a line)
+    lines = io.StringIO(text, newline=None).readlines()
+    reader = csv.reader(lines, delimiter=delimiter)
+    if withHeader == True:
+        headers = next(reader, None)  # ADDED to skip header in new .csv CoNLL
+    data = [r for r in reader]
     if len(data) == 0:
         mb.showwarning(
             title="Empty csv file",
@@ -262,19 +254,18 @@ def df_to_csv(window, data_frame, outputFilename, headers=None, index=False, lan
                 data_frame.to_csv(outputFilename, columns=headers, header=None, index=index, encoding=language_encoding)
             break  # exit loop
         except OSError as e:
-            # mb.showwarning(title='Output file error', message="Could not write the file " + outputFilename + "\n\nA file with the same name is already open. Please, close the Excel file and then click OK to resume.")
-            mb.showwarning(
-                title="Output file error",
-                message="Could not write the file "
-                + outputFilename
-                + "\n\n"
-                + str(e)
-                + "\n\nClose the file to exit loop...",
-            )
-            if "Permission" not in str(e):
-                outputFilename = ""
-                break  # exit loop; the error is not due to file being open
-            # restart the loop
+            import file_lock_util
+
+            # a file open in Excel: try again once it is closed; any other error (a folder the user may not write
+            # to) was taken for that too, and asked again and again
+            if file_lock_util.held_by_another_program(file_lock_util.named(e, outputFilename)):
+                message = file_lock_util.message(outputFilename, then="click Retry (Cancel: no file)")
+                if mb.askretrycancel(title="File open in another program", message=message):
+                    continue
+            else:
+                mb.showwarning(title="Output file error", message=file_lock_util.could_not(outputFilename, e))
+            outputFilename = ""
+            break
     return outputFilename
 
 
@@ -314,13 +305,10 @@ def openCSVOutputFile(outputCSVFilename, IO="w", encoding="utf-8", errors="ignor
                 + outputCSVFilename
                 + "\n\nThe filename contains an invalid argument. Please, check the filename and try again!",
             )
-        elif "Permission denied" in str(e):
-            mb.showwarning(
-                title="Output file error",
-                message="Could not write the file "
-                + outputCSVFilename
-                + "\n\nA file with the same name is already open. Please, close the csv file and try again!",
-            )
+        elif isinstance(e, PermissionError):
+            import file_lock_util
+
+            mb.showwarning(title="Output file error", message=file_lock_util.could_not(outputCSVFilename, e))
         else:
             mb.showwarning(
                 title="Output file error",

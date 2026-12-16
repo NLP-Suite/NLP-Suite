@@ -700,18 +700,11 @@ def create_excel_chart(
     try:
         wb.save(chart_outputFilename)
     except OSError as e:
-        # mb.showwarning(title='Output file error', message="Could not write the file " + outputFilename + "\n\nA file with the same name is already open. Please, close the Excel file and then click OK to resume.")
-        mb.showwarning(
-            title="Output file error",
-            message="Could not write the file "
-            + chart_outputFilename
-            + "\n\n"
-            + str(e)
-            + "\n\nClose the file to exit loop...",
-        )
-        if "Permission" not in str(e):
-            chart_outputFilename = ""
-            return
+        import file_lock_util
+
+        # it said "Close the file to exit loop..." with no loop, and went on as if the chart were written
+        mb.showwarning(title="Output file error", message=file_lock_util.could_not(chart_outputFilename, e))
+        return ""
 
         # mb.showwarning(title='Output file error', message="Could not write the Excel chart file " + chart_outputFilename + "\n\nA file with the same name is already open. Please close the Excel file and try again!")
         # return
