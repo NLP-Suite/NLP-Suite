@@ -42,7 +42,7 @@ On `release/1.6.61`, cut from 1.6.60's commit (b8406ac8), one commit per item. *
 7. **Excel charts: the file-name check on every cell** (2.4 of 41 s of an N-grams run), with identical workbooks [Performance].
 8. **The NER evaluation written down**: a script that scores `gliner_medium-v2.1` on LitBank, then the newer GLiNER candidates against it, as an option, never the default [Found for 1.6.60].
 9. **Dialog prose** in the windows 1.6.60 did not reach [Dialog prose].
-10. **PDF to Word on the Mac**: 2 of 3 images placed [Tech debt].
+10. **PDF to Word on the Mac**: already fixed on 7 Dec (55f07d22, in 1.6.59: a JPEG with an Adobe APP14 marker is re-saved as PNG); the test passes in `~/envs/NLP313` (16 Dec). No package version to find.
 11. If time allows: #1836 and #1835, the two small charts.
 
 Also: 1.6.60's CHANGELOG cites #580 for the download window and #1561 for verb voice, and neither issue asks for that; correct both references.
