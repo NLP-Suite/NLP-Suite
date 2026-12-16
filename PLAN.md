@@ -27,15 +27,29 @@ Left out, with the measurements in future-work:
 
 **After 1.6.60 is published:** turn the GitHub wiki off, after asking Cora (Settings > Features > Wikis on NLP-Suite/NLP-Suite); `docs/wiki/` stays, as the source of the site's pages.
 
-Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files; #1835 and #1836.
+Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files.
 
 ## 1.6.61
 
-1. **The TIPS offline as a copy of the documentation site**, in place of the pdfs [Documentation site].
+On `release/1.6.61`, cut from 1.6.60's commit (b8406ac8), one commit per item. **Same rule as 1.6.60:** it lands during the course, so no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line. Not tagged before 1.6.60 is published: its release checks need 1.6.60 as the baseline.
+
+1. **The TIPS offline as a copy of the documentation site**, in place of the pdfs [Documentation site]. Only if it opens from disk in Safari, Chrome and Firefox on the Mac and Edge on Windows (CI); if not, the pdfs stay and the result is recorded.
+2. **TIPS edits from students**: an "Edit this page" link on each TIPS page to its Markdown on GitHub, and a pull request that changes only a `.md` passes the tests without a rebuilt pdf [TIPS files].
+3. **The CoNLL table search for passive verbs** (#1561): run the issue's own search (any verb, `aux:pass`) on tables from the three parsers, and fix what is still wrong. 1.6.60 fixed verb voice, another tool.
+4. **A file open in Excel** (#572, and the crash in #1561): reading or writing a csv or xlsx that Windows has locked says which file to close, instead of "Permission denied".
+5. **Fewer interruptions for a first-time user** (#580): list every reminder and popup a new install shows on the course tools' path; take out the ones that repeat what the window already says, and the last popups at opening [UI overhaul, finding 9].
+6. **Running times for the tools not timed** (#883, #547): semantic similarity, the text classifier, and one by one the tools now sharing a "2.5 to 6 minutes" range [Performance].
+7. **Excel charts: the file-name check on every cell** (2.4 of 41 s of an N-grams run), with identical workbooks [Performance].
+8. **The NER evaluation written down**: a script that scores `gliner_medium-v2.1` on LitBank, then the newer GLiNER candidates against it, as an option, never the default [Found for 1.6.60].
+9. **Dialog prose** in the windows 1.6.60 did not reach [Dialog prose].
+10. **PDF to Word on the Mac**: 2 of 3 images placed [Tech debt].
+11. If time allows: #1836 and #1835, the two small charts.
+
+Also: 1.6.60's CHANGELOG cites #580 for the download window and #1561 for verb voice, and neither issue asks for that; correct both references.
 
 ## Later, or not at all
 
-- **TIPS edits from forks**: the stale-PDF test only on `roberto`, PDFs rebuilt after a merge (Cora, 10 Dec; `docs-site/` is on `roberto` since 1.6.59) [TIPS files]. The `docs-site` branch is gone (15 Dec): all of it was on `roberto` but four wiki pages, which are on `docs/wiki-pages`.
+- The `docs-site` branch is gone (15 Dec): all of it was on `roberto` but four wiki pages, which are on `docs/wiki-pages`.
 - **SRL** (#129) [SRL, SVO, OpenIE].
 - **A non-CoreNLP path** for OpenIE, dates and the gender annotator: little gain, since the zip bundles Java and clauses, quote attribution and SVO's enhanced dependencies already run on Stanza [Outdated NLP tools and models, Proposed order].
 - **The updater's other limit:** no resume of a broken download [The updater].
