@@ -210,6 +210,8 @@ POPUPS = [
 
 _POPUP_WORKER = r"""
 import sys, os, time, types, queue
+# drawn for real: under NLP_SILENT (set on the release-checks runners) the messages print and the slider answers itself
+os.environ.pop("NLP_SILENT", None)
 SRC = r"{src}"
 sys.path.insert(0, SRC)
 import IO_libraries_util
