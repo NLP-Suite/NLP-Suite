@@ -245,12 +245,16 @@ def main(
                 if nFile == 0:
                     return
 
+                n_docs = nFile
                 for file in inputDocs:
                     filename = os.path.join(inputDir, os.fsdecode(file))
                     if filename.endswith(".txt"):
                         start_time = time.time()
                         # print("Started SentiWordNet sentiment analysis of " + filename + "...")
                         documentID += 1
+                        print(
+                            "Processing file " + str(documentID) + "/" + str(n_docs) + " " + os.path.basename(filename)
+                        )  # the progress window
                         filesToOpen.append(analyzefile(filename, outputDir, outputFilename, mode, documentID, filename))
                         # print("Finished SentiWordNet sentiment analysis of " + filename + " in " + str((time.time() - start_time)) + " seconds")
                         # print("Finished SentiWordNet sentiment analysis of " + filename + " in " + str((time.time() - start_time)) + " seconds")

@@ -21,6 +21,7 @@ import html as _html
 import os
 
 import csv_words_util
+import progress_window_util
 
 # ---------------------------------------------------------------------------------------------
 # Category metadata (order + user-question titles). Adding/moving categories is done here.
@@ -2039,6 +2040,9 @@ def run_profile(ctx, selected):
         )
         if entry["kind"] == "batch":
             _done += 1
+            _run = progress_window_util.current()
+            if _run is not None:
+                _run.send(title=f"Corpus Profiler: analysis {_done} of {_n}")
             _have = reusable_from_manifest(ctx, aid, _previous, _corpus_ok)
             if _have:
                 rec["files"] = _have

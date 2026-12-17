@@ -7,19 +7,27 @@ No third-party imports. Tested in tests/test_text_batches_util.py.
 """
 
 
-def parse_documents(nlp, texts, max_docs=30, max_words=12_000):
+def parse_documents(nlp, texts, max_docs=30, max_words=12_000, total=0):
     """Each text's Stanza document, in order, parsed in batches of up to max_docs documents and max_words words (a
-    longer document is a batch of its own), so a batch of chapters does not fill the memory."""
-    batch, words = [], 0
+    longer document is a batch of its own), so a batch of chapters does not fill the memory. With the number of
+    documents (total), each batch is announced, "Processing documents 1-30/300", for the Run's progress window."""
+    batch, words, done = [], 0, 0
+
+    def parse(batch):
+        if total:
+            print(f"Processing documents {done + 1}-{done + len(batch)}/{total}")  # noqa: T201 (read by the progress window)
+        return nlp.bulk_process(batch)
+
     for text in texts:
         n = len(text.split())
         if batch and (len(batch) == max_docs or words + n > max_words):
-            yield from nlp.bulk_process(batch)
+            yield from parse(batch)
+            done += len(batch)
             batch, words = [], 0
         batch.append(text)
         words += n
     if batch:
-        yield from nlp.bulk_process(batch)
+        yield from parse(batch)
 
 
 def predict_by_length(predict, sentences, size=8):

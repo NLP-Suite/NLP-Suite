@@ -139,6 +139,14 @@ def snap_to_step(value, lower, step):
     return round(snapped, 10)
 
 
+def slider_preset(value, lower, upper, step=1):
+    """What a slider preset to `value` gives when its OK is pressed at once: the value held between the bounds (the
+    slider stops at its ends) and on the step. Used where the recommended value is taken without showing the slider
+    (Shape of stories, 1.6.62), so that it gives what accepting the slider did."""
+    held = min(max(float(value), float(lower)), float(upper)) if float(upper) >= float(lower) else float(lower)
+    return snap_to_step(held, lower, step)
+
+
 def Slider(parent, from_, to, step=1, length=120):
     """A slider with its value shown beside it, in place of tk.Scale (future-work, UI overhaul #15): a frame whose
     get() gives the value on the step (a whole number for whole steps), as tk.Scale did, and whose

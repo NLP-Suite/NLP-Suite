@@ -46,6 +46,7 @@ import IO_user_interface_util
 # Esri tiles: OpenStreetMap refuses a map page opened from disk (map_tiles_util)
 import map_tiles_util
 import pandas_compat_util
+import progress_window_util
 import statistics_csv_util
 
 # Prepare the data (data_to_be_plotted) to be used in charts_Excel_util.create_excel_chart with the format:
@@ -489,6 +490,9 @@ def visualize_chart(
     column_yAxis_label="Frequencies",
     pivot=False,
 ):
+    run = progress_window_util.current()
+    if run is not None:
+        run.activity("Making the charts")
     outputFiles = []
     filesToOpen = []
     columns_to_be_plotted_numeric = []

@@ -136,7 +136,7 @@ def spaCy_annotate(
         2000,
         "Analysis start",
         "Started running spaCy "
-        + str(annotator_params[0])
+        + str(annotator_params if isinstance(annotator_params, str) else annotator_params[0])  # "SVO", not "S"
         + (" extraction" if "SVO" in str(annotator_params).upper() else " annotator")
         + " at",
         True,
@@ -313,7 +313,7 @@ def spaCy_annotate(
         2000,
         "Analysis end",
         "Finished running spaCy "
-        + str(annotator_params[0])
+        + str(annotator_params if isinstance(annotator_params, str) else annotator_params[0])  # "SVO", not "S"
         + (" extraction" if "SVO" in str(annotator_params).upper() else " annotator")
         + " at",
         True,

@@ -8,6 +8,8 @@ from sklearn.feature_extraction.text import CountVectorizer
 from umap import UMAP
 
 import GUI_util
+import IO_user_interface_util
+import progress_window_util
 
 # BERTopic's default min_topic_size: HDBSCAN needs at least this many documents to fit at all
 #   (with fewer, BERTopic stops with "k must be less than or equal to the number of training points")
@@ -66,6 +68,10 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
             f"{len(docs)}.\n\nPlease, add documents or tick 'Split documents into sentences', and try again.",
         )
         return []
+    # silent: no box where there is no progress window, as before; the window shows the step (1.6.62)
+    startTime = IO_user_interface_util.timed_alert(
+        GUI_util.window, 2000, "Analysis start", "Started running BERTopic at", True, "", True, "", True
+    )
     import embedding_model_util
 
     # the model chosen in the Parser & language setup, or bge-small-en-v1.5 (all-MiniLM-L6-v2, BERTopic's own, before 1.6.57)
@@ -81,7 +87,9 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
     )
     if sentence_model is None:
         return []
+    _activity("Embedding " + str(len(docs)) + " documents")
     embeddings = sentence_model.encode(docs, show_progress_bar=True)
+    _activity("Finding the topics")
     vectorizer_model = CountVectorizer(stop_words="english")
     # BERTopic's own default UMAP, plus the seed (which also makes UMAP run on one core)
     umap_model = UMAP(n_neighbors=15, n_components=5, min_dist=0.0, metric="cosine", random_state=RANDOM_SEED)
@@ -115,8 +123,16 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
     fig = topic_model.visualize_hierarchy(hierarchical_topics=hierarchical_topics)
     fig.write_html(f"{outputDir}/topic_hierarchy.html")
     filesToOpen.append(f"{outputDir}/topic_hierarchy.html")
-
+    IO_user_interface_util.timed_alert(
+        GUI_util.window, 2000, "Analysis end", "Finished running BERTopic at", True, "", True, startTime, True
+    )
     return filesToOpen
+
+
+def _activity(text):
+    run = progress_window_util.current()
+    if run is not None:
+        run.activity(text)
 
 
 def main():

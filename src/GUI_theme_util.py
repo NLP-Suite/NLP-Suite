@@ -14,6 +14,8 @@ and tested without it (CI) and without a Tk root. Tested in tests/test_GUI_theme
 
 from typing import Literal
 
+import progress_window_util
+
 # colours, light mode only (the menu has always set light); each text colour passes WCAG AA on what it sits on,
 # checked in the tests
 WINDOW_BG = "#f3f3f5"
@@ -817,6 +819,8 @@ def run_button(parent, command=None):
         def configure(self, require_redraw=False, **kwargs):
             if "state" in kwargs and "fg_color" not in kwargs:
                 kwargs["fg_color"] = RUN_DISABLED if str(kwargs["state"]) == "disabled" else RUN
+            if kwargs.get("command"):  # every tool sets its Run here: one progress window for all of them (1.6.62)
+                kwargs["command"] = progress_window_util.with_progress_window(kwargs["command"], parent)
             super().configure(require_redraw, **kwargs)
 
         def config(self, require_redraw=False, **kwargs):  # pyright: ignore[reportIncompatibleMethodOverride] (Tk alias the tools call)

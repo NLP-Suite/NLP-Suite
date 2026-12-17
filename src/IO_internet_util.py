@@ -4,10 +4,13 @@
 # 								['os', 'tkinter','urllib']) == False:
 # 	sys.exit(0)
 
+import contextlib
 import os
 from tkinter import *
 import tkinter.messagebox as mb
 from urllib.request import urlopen  # to check internet connection
+
+import progress_window_util
 
 # check internet connection
 # if internet connection is available, return True #otherwise, return False
@@ -493,7 +496,14 @@ class xet_off:
         return False
 
 
-def run_with_progress(work, window=None, *, title="Please wait", message="", watch_dir=None, poll_seconds=0.1):
+def run_with_progress(work, window=None, **options):
+    """_run_with_progress, with the Run's progress window (progress_window_util) out of the way of this one."""
+    run = progress_window_util.current()
+    with run.hidden() if run is not None and window is not None else contextlib.nullcontext():
+        _run_with_progress(work, window, **options)
+
+
+def _run_with_progress(work, window=None, *, title="Please wait", message="", watch_dir=None, poll_seconds=0.1):
     """Run `work()` in a background thread, keeping the GUI alive until it ends.
 
     With a `window`, a small modal window shows `message` (and, with `watch_dir`, how many MB have been

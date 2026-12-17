@@ -378,7 +378,9 @@ def Stanza_annotate(
     in_batches = len(language) == 1 and language[0] != "multilingual" and annotator in ("SVO", "depparse")
     parsed_docs = iter(())
     if in_batches:
-        parsed_docs = text_batches_util.parse_documents(nlp, (_document_text(d, language_encoding) for d in inputDocs))
+        parsed_docs = text_batches_util.parse_documents(
+            nlp, (_document_text(d, language_encoding) for d in inputDocs), total=len(inputDocs)
+        )
 
     for doc in inputDocs:
         docID = docID + 1

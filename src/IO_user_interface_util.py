@@ -6,6 +6,7 @@ import tkinter.messagebox as mb
 
 import GUI_IO_util
 import IO_csv_util
+import progress_window_util
 
 logger = logging.getLogger()
 
@@ -59,6 +60,7 @@ def timed_alert(
     startTime="",
     silent=False,
 ):
+    said = message_text  # before the time is added
     if time_needed == True:
         # time has year [0], month [1], dat [2], hour [3], minute [4], second [5] & more
         time_report = time.localtime()
@@ -85,6 +87,9 @@ def timed_alert(
         if "Opening" in print_message_text:
             print_message_text = print_message_text.replace("Opening", "\nOpening")
         print(print_message_text)
+    run = progress_window_util.current()
+    if run is not None and run.message(said, extraLine):
+        return time.time()  # a step's start or end, shown in the Run's progress window (1.6.62)
     if not silent:
         if "Finished" not in message_text and "Opening" not in message_text:
             message_text = message_text + "\n\nYou can follow the algorithm in command line."

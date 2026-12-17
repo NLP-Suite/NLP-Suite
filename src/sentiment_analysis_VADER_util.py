@@ -311,10 +311,14 @@ def main(inputFilename, inputDir, outputDir, mode, chartPackage="Excel", dataTra
             if os.path.isdir(inputDir):
                 directory = os.fsencode(inputDir)
                 documentID = 0
+                n_docs = len([f for f in os.listdir(inputDir) if f.endswith(".txt")])
                 for file in os.listdir(directory):
                     filename = os.path.join(inputDir, os.fsdecode(file))
                     if filename.endswith(".txt"):
                         documentID += 1
+                        print(
+                            "Processing file " + str(documentID) + "/" + str(n_docs) + " " + os.path.basename(filename)
+                        )  # the progress window
                         start_time = time.time()
                         # print("Started VADER sentiment analysis of " + filename + "...")
                         filesToOpen.append(analyzefile(filename, outputDir, outputFilename, mode, documentID, filename))

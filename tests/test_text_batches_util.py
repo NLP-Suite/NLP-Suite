@@ -62,3 +62,9 @@ def test_stanza_coreference_builds_only_the_steps_it_needs():
         k.value.value for n in ast.walk(coref) if isinstance(n, ast.Call) for k in n.keywords if k.arg == "processors"
     ]
     assert processors == ["tokenize,mwt,coref"]
+
+
+def test_each_batch_is_announced_for_the_progress_window(capsys):
+    docs = list(tb.parse_documents(_Pipeline(), ["a", "b", "c"], max_docs=2, max_words=100, total=3))
+    assert len(docs) == 3
+    assert capsys.readouterr().out.splitlines() == ["Processing documents 1-2/3", "Processing documents 3-3/3"]

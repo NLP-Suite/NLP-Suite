@@ -27,6 +27,7 @@ import GUI_util
 import IO_csv_util
 import IO_libraries_util
 import IO_user_interface_util
+import progress_window_util
 import reminders_util
 
 # There are 3 methods and a 2 constants present:
@@ -1090,8 +1091,17 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
                 + " most relevant output files from the different subfolders: all charts and main csv files.\n"
             )
 
-    # always open outputDir
-    openExplorer(window, temp_outputDir)
+    run = progress_window_util.current()
+    opened = 0
+    if openOutputFiles == True and (nFilesProduced <= 10 or len(filesToOpenSubset) > 0):
+        opened = progress_window_util.count(filesToOpen)
+    produced = max(nFilesProduced, progress_window_util.count(filesToOpen))  # a nested list counts as its files
+    if run is not None and run.files(produced, opened, max(nFiles, produced), temp_outputDir):
+        reported = True  # the progress window's last screen gives the count and an Open folder button (1.6.62)
+    else:
+        reported = False
+        # always open outputDir
+        openExplorer(window, temp_outputDir)
 
     if nFiles > nFilesProduced:
         total_label = (
@@ -1103,21 +1113,22 @@ def OpenOutputFiles(window, openOutputFiles, filesToOpen, outputDir, scriptName=
         )
     else:
         total_label = ""
-    mb.showwarning(
-        title="Output files",
-        message="The "
-        + scriptName
-        + " has produced "
-        + str(nFilesProduced)
-        + " "
-        + produced_singular_plural
-        + " in output."
-        + total_label
-        + wayTooMany
-        + label
-        + subsetLabel
-        + opened_folder_label,
-    )
+    if not reported:
+        mb.showwarning(
+            title="Output files",
+            message="The "
+            + scriptName
+            + " has produced "
+            + str(nFilesProduced)
+            + " "
+            + produced_singular_plural
+            + " in output."
+            + total_label
+            + wayTooMany
+            + label
+            + subsetLabel
+            + opened_folder_label,
+        )
 
     # Auto-open decision based on files produced by the CURRENT run, not total in directory.
     # A caller that passes filesToOpenSubset has already curated exactly what to open, so honor

@@ -283,3 +283,24 @@ def test_the_run_status_line_keeps_clear_of_the_footer_buttons_before_the_window
     if "NO TK" in result.stdout:
         pytest.skip("no Tk")
     assert result.returncode == 0 and "OK" in result.stdout, result.stderr[-2000:]
+
+
+# --- Shape of stories takes its sliders' recommended values without showing them (#580, 1.6.62) ----------
+
+
+def test_slider_preset_is_what_accepting_the_preset_slider_gave(gui_io):
+    assert gui_io.slider_preset(5, 1, 9) == 5
+    assert isinstance(gui_io.slider_preset(7.0, 1, 9), int)  # numpy's whole numbers come back as int too
+    assert gui_io.slider_preset(0, 1, 10) == 1  # a recommended 0 clusters: the slider stopped at 1
+    assert gui_io.slider_preset(12, 1, 10) == 10
+    assert gui_io.slider_preset(4.6, 1, 10) == 5
+
+
+def test_shape_of_stories_asks_only_when_the_tick_says_so():
+    import ast
+
+    path = os.path.join(_SRC, "shape_of_stories_main.py")
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "ask_setting"]
+    assert len(calls) == 3 and all(ast.unparse(c.args[0]) == "choose" for c in calls)
+    assert "slider_widget" not in ast.unparse(tree).split("def ask_setting")[0]

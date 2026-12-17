@@ -345,6 +345,7 @@ def _visualize_chart_namespace(pd):
         "os": os,
         "IO_csv_util": io_csv,
         "IO_user_interface_util": MagicMock(),
+        "progress_window_util": MagicMock(current=lambda: None),
         "GUI_util": MagicMock(),
         "run_all": MagicMock(return_value=["chart.xlsx"]),
     }

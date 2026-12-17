@@ -284,10 +284,14 @@ def main(inputFilename, inputDir, outputDir, chartPackage="Excel", dataTransform
         elif len(inputDir) > 0:
             if os.path.isdir(inputDir):
                 documentID = 0
+                n_docs = len([f for f in os.listdir(inputDir) if f.endswith(".txt")])
                 for file in sorted(os.listdir(inputDir)):
                     filename = os.path.join(inputDir, file)
                     if filename.endswith(".txt"):
                         documentID += 1
+                        print(
+                            "Processing file " + str(documentID) + "/" + str(n_docs) + " " + os.path.basename(filename)
+                        )  # the progress window
                         analyzefile(filename, outputDir, writer, documentID, filename)
             else:
                 print('Input directory "' + inputDir + '" is invalid.')

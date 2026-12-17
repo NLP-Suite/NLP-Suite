@@ -35,6 +35,17 @@ import shape_of_stories_clustering_util as cl
 import shape_of_stories_vectorizer_util as vec
 import shape_of_stories_visualization_util as viz
 
+
+def ask_setting(choose, name, caption, low, high, recommended):
+    """The recommended value, or the one picked on a slider preset to it when the user chooses the settings (#580).
+    Unticked it gives what pressing OK on the preset slider gave: the value held between the slider's ends."""
+    if not choose:
+        value = GUI_IO_util.slider_preset(recommended, low, high)
+        print(name + ": " + str(value) + ", the recommended value")  # noqa: T201
+        return value
+    return GUI_IO_util.slider_widget(GUI_util.window, caption, low, high, recommended)
+
+
 # RUN section ______________________________________________________________________________________________________________________________________________________
 
 
@@ -354,13 +365,15 @@ def run():
 
         vectz = vec.Vectorizer(sentiment_scores_input)
 
-        # pop up window
-        # window size
+        # the recommended values, or three sliders preset to them when "Choose the settings myself" is ticked (#580)
+        choose = choose_settings_var.get()
 
-        val = GUI_IO_util.slider_widget(
-            GUI_util.window,
-            "Please, select the value for window size. Window size is the number of sentences "
-            + "that will be averaged to obtain one point of the story arc. The recommend value is "
+        # window size
+        val = ask_setting(
+            choose,
+            "Window size",
+            "Select the value for window size. Window size is the number of sentences "
+            + "that will be averaged to obtain one point of the story arc. The recommended value is "
             + str(vectz.window_size)
             + ".",
             1,
@@ -370,10 +383,11 @@ def run():
         vectz.window_size = val
 
         # sentiment_vector_size
-        val = GUI_IO_util.slider_widget(
-            GUI_util.window,
-            "Please, select the value for sentiment vector size. Sentiment vector size is the number of values "
-            + "that each document will be represented with. The recommend value is "
+        val = ask_setting(
+            choose,
+            "Sentiment vector size",
+            "Select the value for sentiment vector size. Sentiment vector size is the number of values "
+            + "that each document will be represented with. The recommended value is "
             + str(vectz.ideal_sent_v_size)
             + ".",
             1,
@@ -394,11 +408,10 @@ def run():
         filesToOpen.append(PCAFilename)
 
         # number of clusters
-        val = GUI_IO_util.slider_widget(
-            GUI_util.window,
-            "Please, select the value for number of clusters (modes). The recommend value is "
-            + str(rec_n_clusters)
-            + ".",
+        val = ask_setting(
+            choose,
+            "Number of clusters",
+            "Select the value for number of clusters (modes). The recommended value is " + str(rec_n_clusters) + ".",
             1,
             vectz.sentiment_vector_size,
             rec_n_clusters,
@@ -590,6 +603,7 @@ hierarchical_clustering_var = tk.IntVar()
 SVD_var = tk.IntVar()
 NMF_var = tk.IntVar()
 best_topic_estimation_var = tk.IntVar()
+choose_settings_var = tk.IntVar()
 
 IO_widget = (
     "\n\nPlease, use the 'Select input/output configuration' button to select the appropriate input/output options."
@@ -684,6 +698,8 @@ reduction_menu = theme.tick_menu(
     reduction_row, list(REDUCTION), reduction_chosen, defaults=list(REDUCTION), command=set_reduction
 )
 reduction_menu.pack(side="left")
+choose_settings_checkbox = theme.checkbox(reduction_row, "Choose the settings myself", choose_settings_var)
+choose_settings_checkbox.pack(side="left", padx=(14, 0))
 y_multiplier_integer = GUI_IO_util.placeWidget(
     window,
     GUI_IO_util.labels_x_coordinate,

@@ -83,7 +83,7 @@ The **Shape of stories** window follows Reagan et al. (2016): it scores the sent
 
 ![](media/TIPS_NLP_Shape_of_stories/corpus_stats_chart.png)
 
-3. **Data reduction**: tick one or more of **Hierarchical clustering (HC)**, **Singular value decomposition (SVD)** and **Non-negative matrix factorization (NMF)** (all three by default). Each groups the stories by the shape of their sentiment arcs: HC by how close the arcs are, SVD and NMF by the few basic shapes that the arcs combine. See [Data reduction algorithms](<TIPS_NLP_Data reduction algorithms.pdf>) for how each works and its parameters.
+3. **Data reduction**: tick one or more of **Hierarchical clustering (HC)**, **Singular value decomposition (SVD)** and **Non-negative matrix factorization (NMF)** (all three by default). Each groups the stories by the shape of their sentiment arcs: HC by how close the arcs are, SVD and NMF by the few basic shapes that the arcs combine. See [Data reduction algorithms](<TIPS_NLP_Data reduction algorithms.pdf>) for how each works and its parameters. The three parameters (window size, sentiment vector size, number of clusters) take their recommended values, computed from the corpus; tick **Choose the settings myself** to set each on a slider that starts at its recommended value.
 4. **Best topic estimation** suggests how many shapes (*k*) to ask for (see [Shape of stories: choosing the number of topics](<TIPS_NLP_Shape of stories_Best topic estimation.pdf>)).
 
 # What it writes

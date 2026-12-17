@@ -436,12 +436,16 @@ def main(inputFilename, inputDir, outputDir, mode, chartPackage="Excel", dataTra
                 directory = os.fsencode(inputDir)
                 Document_ID = 0
                 # check each word in sentence for sentiment and write to outputFilename
+                n_docs = len([f for f in os.listdir(inputDir) if f.endswith(".txt")])
                 for file in os.listdir(directory):
                     filename = os.path.join(inputDir, os.fsdecode(file))
                     if filename.endswith(".txt"):
                         start_time = time.time()
                         # print("Started ANEW sentiment analysis of " + filename + "...")
                         Document_ID += 1
+                        print(
+                            "Processing file " + str(Document_ID) + "/" + str(n_docs) + " " + os.path.basename(filename)
+                        )  # the progress window
                         filesToOpen.append(
                             analyzefile(filename, outputDir, outputFilename, csvfile, mode, Document_ID, filename)
                         )
