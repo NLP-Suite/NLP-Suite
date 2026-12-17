@@ -1319,16 +1319,18 @@ def open_paste_text_popup():
         )
         return
 
-    popup = tk.Toplevel(window)
-    popup.title("Paste text for quick test run")
+    import GUI_theme_util as theme
+
+    popup = theme.popup(window, "Paste text for quick test run")  # the tools' look (1.6.62)
     popup.geometry("700x450")
     popup.resizable(True, True)
     popup.transient(window)
     popup.grab_set()
+    body = getattr(popup, "body")  # noqa: B009 (set by theme.popup)
 
-    tk.Label(
-        popup, text="Paste or type your text below, then click 'Use this text'.", wraplength=660, justify="left"
-    ).pack(side="top", padx=10, pady=(10, 5))
+    theme.popup_text(body, "Paste or type your text below, then click 'Use this text'.", width=660).pack(
+        side="top", fill="x", pady=(0, 10)
+    )
 
     test_file = os.path.join(out_dir, "_test_text.txt")
 
@@ -1354,19 +1356,29 @@ def open_paste_text_popup():
     def clear_text():
         text_widget.delete("1.0", "end")
 
-    btn_frame = tk.Frame(popup)
-    btn_frame.pack(side="bottom", pady=(5, 10))
-    tk.Button(btn_frame, text="Use this text", width=15, command=use_text).pack(side="left", padx=5)
-    tk.Button(btn_frame, text="Clear", width=10, command=clear_text).pack(side="left", padx=5)
-    tk.Button(btn_frame, text="Cancel", width=10, command=popup.destroy).pack(side="left", padx=5)
+    btn_frame, _buttons = theme.popup_buttons(
+        body, [("Use this text", use_text), ("Clear", clear_text), ("Cancel", popup.destroy)]
+    )
+    btn_frame.pack(side="bottom", fill="x", pady=(10, 0))
 
-    text_frame = tk.Frame(popup)
-    text_frame.pack(side="top", fill="both", expand=True, padx=10, pady=5)
+    text_frame = tk.Frame(body, background=theme.BUTTON_BORDER, padx=1, pady=1)  # a thin border, as the fields have
+    text_frame.pack(side="top", fill="both", expand=True)
 
     scrollbar = tk.Scrollbar(text_frame)
     scrollbar.pack(side="right", fill="y")
 
-    text_widget = tk.Text(text_frame, wrap="word", yscrollcommand=scrollbar.set)
+    text_widget = tk.Text(
+        text_frame,
+        wrap="word",
+        yscrollcommand=scrollbar.set,
+        background=theme.CARD,
+        foreground=theme.TEXT,
+        relief="flat",
+        borderwidth=0,
+        highlightthickness=0,
+        padx=8,
+        pady=6,
+    )
     text_widget.pack(side="left", fill="both", expand=True)
     scrollbar.config(command=text_widget.yview)
 

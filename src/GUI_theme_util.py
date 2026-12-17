@@ -1091,3 +1091,75 @@ class PathsBox:
         if not widths:
             return 0
         return sum(widths) + 8 * (len(widths) - 1) if side_by_side else max(widths)
+
+
+# Popups the NLP Suite draws itself (1.6.62): the timed messages and reminders, the sliders, the download window and
+# the small windows that ask for a value, in the tools' look. A change of look only: each keeps its words, its answers
+# and the order of its buttons. Not tkinter.messagebox (the system's own dialogs). The progress window
+# (progress_window.py) is drawn the same way.
+POPUP_TEXT_WIDTH = 520  # where a popup's text wraps
+POPUP_BUTTON_HEIGHT = 34  # as GUI_util's Close
+POPUP_BUTTON_WIDTH = 92
+
+
+def popup(parent=None, title="NLP Suite"):
+    """A tk.Toplevel on the window colour, its content to go in its .body, inside the tools' margin."""
+    import tkinter as tk
+
+    top = tk.Toplevel(parent) if parent is not None else tk.Toplevel()
+    init()
+    top.title(title)
+    top.configure(background=WINDOW_BG)
+    body = tk.Frame(top, background=WINDOW_BG)
+    body.pack(fill="both", expand=True, padx=PAD, pady=PAD)
+    setattr(top, "body", body)  # noqa: B010 (tk.Toplevel declares no such attribute)
+    return top
+
+
+def popup_text(parent, text, *, width=POPUP_TEXT_WIDTH, muted=False, bold=False, size=13):
+    """A popup's text, wrapped at width, left-aligned; pack or grid it."""
+    import customtkinter as ctk
+
+    return ctk.CTkLabel(
+        parent,
+        text=text,
+        font=font(size, "bold" if bold else "normal"),
+        text_color=MUTED if muted else TEXT,
+        anchor="w",
+        justify="left",
+        wraplength=width,
+    )
+
+
+def popup_buttons(parent, buttons, *, side: Literal["left", "right"] = "right"):
+    """A row of the tools' outlined buttons, left to right in the order given as (text, command); returns the row
+    (a frame to pack or grid) and the buttons. side: where they sit in the row."""
+    import tkinter as tk
+
+    row = tk.Frame(parent, background=WINDOW_BG)
+    made = []
+    holder = tk.Frame(row, background=WINDOW_BG)
+    holder.pack(side=side)
+    for i, (text, command) in enumerate(buttons):
+        b = button(holder, text, command=command, width=POPUP_BUTTON_WIDTH)
+        b.configure(height=POPUP_BUTTON_HEIGHT, font=font(14))
+        b.pack(side="left", padx=(0 if i == 0 else 10, 0))
+        made.append(b)
+    return row, made
+
+
+def popup_entry(parent, width=360):
+    """A popup's text field, as the tools' fields look."""
+    import customtkinter as ctk
+
+    return ctk.CTkEntry(
+        parent,
+        width=width,
+        height=30,
+        font=font(13),
+        text_color=TEXT,
+        fg_color=CARD,
+        border_color=BUTTON_BORDER,
+        border_width=1,
+        corner_radius=CORNER,
+    )

@@ -503,6 +503,22 @@ def run_with_progress(work, window=None, **options):
         _run_with_progress(work, window, **options)
 
 
+def download_box(window, title, message):
+    """The download window, in the tools' look (GUI_theme_util.popup, 1.6.62): the message, and under it a line for
+    how many MB have come so far. Returns the window and that line. No button: it closes by itself."""
+    import GUI_theme_util as theme
+
+    box = theme.popup(window, title)
+    box.resizable(False, False)
+    box.transient(window)  # stays in front of the tool's window
+    box.protocol("WM_DELETE_WINDOW", lambda: None)  # it closes by itself when the work ends
+    body = getattr(box, "body")  # noqa: B009 (set by theme.popup)
+    theme.popup_text(body, message, width=440).pack(fill="x", anchor="w")
+    status = theme.popup_text(body, "", width=440, muted=True, size=12)
+    status.pack(fill="x", anchor="w", pady=(10, 0))
+    return box, status
+
+
 def _run_with_progress(work, window=None, *, title="Please wait", message="", watch_dir=None, poll_seconds=0.1):
     """Run `work()` in a background thread, keeping the GUI alive until it ends.
 
@@ -512,7 +528,6 @@ def _run_with_progress(work, window=None, *, title="Please wait", message="", wa
     An exception raised by `work` is re-raised here, on the calling thread."""
     watch_dirs = [watch_dir] if isinstance(watch_dir, str) else list(watch_dir or [])
     import threading
-    import tkinter as tk
 
     outcome = {}
 
@@ -525,14 +540,7 @@ def _run_with_progress(work, window=None, *, title="Please wait", message="", wa
     thread = threading.Thread(target=target, daemon=True)
     box = status = None
     if window is not None:
-        box = tk.Toplevel(window)
-        box.title(title)
-        box.resizable(False, False)
-        box.transient(window)  # stays in front of the tool's window
-        box.protocol("WM_DELETE_WINDOW", lambda: None)  # it closes by itself when the work ends
-        tk.Label(box, text=message, justify=tk.LEFT, wraplength=440, padx=20, pady=12).pack()
-        status = tk.Label(box, text="", padx=20, pady=8)
-        status.pack()
+        box, status = download_box(window, title, message)
         box.grab_set()  # no second RUN while the first one waits for its model
         # No lift() or focus_force(), and the work starts only once the window is drawn: on a Mac, raising
         # the window while the Hugging Face download opened its connections crashed the whole process

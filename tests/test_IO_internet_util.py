@@ -375,6 +375,8 @@ class TestProgressWindowOnMac:
         fake = _FakeTk(events)
         monkeypatch.setattr(tkinter, "Toplevel", fake.Toplevel)
         monkeypatch.setattr(tkinter, "Label", fake.Label)
+        # the window as download_box builds it (GUI_theme_util.popup, 1.6.62): a Toplevel and its status line
+        monkeypatch.setattr(net, "download_box", lambda window, title, message: (fake.Toplevel(), fake.Label()))
         net.run_with_progress(lambda: events.append("work starts"), window=object(), poll_seconds=0.01)
         return events
 

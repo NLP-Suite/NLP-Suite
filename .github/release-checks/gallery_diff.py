@@ -3,6 +3,8 @@
     python .github/release-checks/gallery_diff.py results/gallery-base/gui_screenshots results/gallery-cand/gui_screenshots
 
 Prints one line per GUI that is missing on one side, changed size, or has different pixels, then a count line.
+A picture only the candidate has (a GUI or popup new in it, such as the gallery's Popups of 1.6.62 against an older
+baseline) is "new": listed after the changes and counted apart, since there is nothing to compare it with.
 With GITHUB_STEP_SUMMARY set, the same list goes to the job summary as a table. Always exits 0: the gallery is
 for a person to look at (PLAN: "look at the Mac gallery, not only the job colours"), and this list only says
 where to look. On 30 Nov the first 1.6.49 candidate drew every Mac GUI's text a third larger (#1819): every
@@ -43,7 +45,8 @@ def changed_fraction(a, b, tolerance=TOLERANCE):
 
 def compare_dirs(base_dir, cand_dir, load=load_png):
     """One row per GUI: (name, status, detail). status is one of
-    same, pixels, size, only-base, only-cand, unreadable. Byte-identical files are 'same' without decoding.
+    same, pixels, size, only-base, new, unreadable. Byte-identical files are 'same' without decoding; 'new' is a
+    picture the baseline does not have.
 
     Rows are ordered so the likeliest accidents come first: unreadable and missing screenshots, then pixel
     changes from smallest to largest, then size changes. On a release that redesigns GUIs on purpose nearly
@@ -61,7 +64,7 @@ def compare_dirs(base_dir, cand_dir, load=load_png):
             rows.append((name, "only-base", "no candidate screenshot"))
             continue
         if f not in base:
-            rows.append((name, "only-cand", "no baseline screenshot"))
+            rows.append((name, "new", "no baseline screenshot"))
             continue
         pb, pc = os.path.join(base_dir, f), os.path.join(cand_dir, f)
         with open(pb, "rb") as fb, open(pc, "rb") as fc:
@@ -82,24 +85,29 @@ def compare_dirs(base_dir, cand_dir, load=load_png):
             else:
                 n = round(amount[name] * sb[0] * sb[1])
                 rows.append((name, "pixels", f"{n} px changed ({amount[name]:.1%})"))
-    rank = {"unreadable": 0, "only-base": 1, "only-cand": 1, "pixels": 2, "size": 3, "same": 4}
+    rank = {"unreadable": 0, "only-base": 1, "pixels": 2, "size": 3, "new": 4, "same": 5}
     return sorted(rows, key=lambda r: (rank[r[1]], amount.get(r[0], 0.0)))
 
 
 def report(rows):
     """The text the job log shows, and the Markdown for the job summary."""
-    differ = [r for r in rows if r[1] != "same"]
+    new = [r for r in rows if r[1] == "new"]
+    differ = [r for r in rows if r[1] not in ("same", "new")]
     shaded = sum(1 for r in rows if r[2] == "within tolerance")
-    same = len(rows) - len(differ)
-    text = [f"{name}: {status} {detail}".rstrip() for name, status, detail in differ]
+    compared = len(rows) - len(new)
+    same = compared - len(differ)
+    text = [f"{name}: {status} {detail}".rstrip() for name, status, detail in differ + new]
     text.append(
-        f"gallery: {len(rows)} GUIs, {same} identical ({shaded} only within the colour tolerance of"
-        f" {TOLERANCE}), {len(differ)} differ"
+        f"gallery: {compared} GUIs, {same} identical ({shaded} only within the colour tolerance of"
+        f" {TOLERANCE}), {len(differ)} differ" + (f"; {len(new)} new, not in the baseline" if new else "")
     )
-    md = [f"### Gallery, candidate against baseline: {len(differ)} of {len(rows)} GUIs differ", ""]
+    md = [f"### Gallery, candidate against baseline: {len(differ)} of {compared} GUIs differ", ""]
+    if new:
+        md += [f"{len(new)} new, not in the baseline: " + ", ".join(name for name, _s, _d in new), ""]
     if differ:
         md += ["| GUI | change | detail |", "|---|---|---|"]
         md += [f"| {name} | {status} | {detail} |" for name, status, detail in differ]
+    if differ or new:
         md += ["", "Open `gallery-base` and `gallery-cand` in this job's artifact and look at these before the tag."]
     return "\n".join(text), "\n".join(md) + "\n"
 

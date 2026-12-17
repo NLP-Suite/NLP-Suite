@@ -1,10 +1,12 @@
 """Build every src/*_main.py under real Tk, screenshot each window, and assemble ONE HTML page so you
 can scan all the GUIs at a glance and spot anything off.
 
-The page has a table of contents and two sections:
+The page has a table of contents and three sections:
   * Full-grid GUIs      -- the standard GUIs laid out by the grid (placeWidget -> columns)
   * Special GUIs        -- the few kept on absolute .place (GUI_IO_util.GRID_OPT_OUT: DB_SQL, NLP_menu,
                            the PC-ACE tools, parsers)
+  * Popups              -- the windows the NLP Suite draws itself during a run (progress, download, timed
+                           message, reminder, slider), with made-up text (1.6.62), as tests/gui_screenshots/popup_*.png
 Each card is titled with the GUI's own window caption and carries a PASS/FAIL badge (same
 overflow/overlap check as gui_layout_gate.py); flagged GUIs sort to the top of their section.
 
@@ -192,12 +194,134 @@ except Exception as e:
     print("SHOT_FAIL", str(e)[:120])
 """.replace("{src}", _SRC)
 
+# The Popups section (1.6.62): the windows the NLP Suite draws itself during a run, one picture each, with made-up
+# text; nothing runs. One process builds them all on the tools' Tk, shows each alone at the same place, grabs it and
+# closes it. A src/ without one of them (an older baseline: no progress window before 1.6.62) skips it, and
+# gallery_diff.py counts the candidate's picture as new.
+POPUPS = [
+    ("progress_documents", "Progress window: documents counted"),
+    ("progress_moving", "Progress window: a step that counts no documents"),
+    ("progress_last", "Progress window: the last screen"),
+    ("download", "Download window"),
+    ("timed_message", "Timed message"),
+    ("reminder", "Reminder"),
+    ("slider", "Slider"),
+]
+
+_POPUP_WORKER = r"""
+import sys, os, time, types, queue
+SRC = r"{src}"
+sys.path.insert(0, SRC)
+import IO_libraries_util
+IO_libraries_util.install_all_Python_packages = lambda *a, **k: True
+IO_libraries_util.check_java_installation = lambda *a, **k: (False, 0, '', '')
+import tkinter as tk
+import GUI_util, GUI_IO_util
+root = GUI_util.window
+root.mainloop = lambda *a, **k: None
+root.withdraw()
+shots = sys.argv[1]
+# a parent for the windows that stay in front of a tool's (transient): tiny, in the screen's corner
+parent = tk.Toplevel(root)
+parent.geometry("1x1+%d+%d" % (root.winfo_screenwidth() - 2, root.winfo_screenheight() - 2))
+parent.update()
+
+def toplevels():
+    found = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel) and w is not parent]
+    return found + [w for w in parent.winfo_children() if isinstance(w, tk.Toplevel)]
+
+def grab(win, png):
+    from PIL import ImageGrab
+    import subprocess as _s
+    _fake = _s.Popen
+    _s.Popen = getattr(_s, "_REAL_POPEN", _fake)  # ImageGrab runs screencapture on a Mac (see the GUIs' worker)
+    try:
+        full = ImageGrab.grab()
+    finally:
+        _s.Popen = _fake
+    scale = full.width / win.winfo_screenwidth()
+    x, y, w, h = win.winfo_rootx(), win.winfo_rooty(), win.winfo_width(), win.winfo_height()
+    full.crop((round(x * scale), round(y * scale), round((x + w) * scale), round((y + h) * scale))).save(png)
+
+def shoot(name, win):
+    try:
+        win.geometry("+40+60")
+        win.lift()
+        win.update_idletasks()
+        win.update()
+        time.sleep(0.3)  # under the countdowns' first second
+        win.update()
+        grab(win, os.path.join(shots, "popup_" + name + ".png"))
+        print("POPUP_SHOT", name, win.winfo_width(), win.winfo_height())
+    except Exception as e:
+        print("POPUP_FAIL", name, type(e).__name__, str(e)[:120])
+    for w in toplevels():
+        w.destroy()
+    root.update()
+
+def newest():
+    found = toplevels()
+    return found[-1] if found else None
+
+# the progress window, drawn as its process draws it, at a fixed time so the moving bar is in one place each run
+try:
+    import progress_window
+except ImportError:
+    progress_window = None
+    for name in ("progress_documents", "progress_moving", "progress_last"):
+        print("POPUP_SKIP", name, "no progress window in this src/")
+if progress_window is not None:
+    NOW = 1000.0
+    progress_window.time = types.SimpleNamespace(time=lambda: NOW, sleep=time.sleep)
+    def progress(messages, started=NOW - 75):
+        win = tk.Toplevel(root)
+        window = progress_window.Window(win, queue.Queue())
+        window.started = started
+        window.show({"title": "NER (sample corpus)"})
+        for m in messages:
+            window.show(m)
+        window.tick()
+        window.draw_bar()
+        return win
+    shoot("progress_documents", progress([{"step": "Stanza NER annotator"}, {"document": [12, 60, "The Three Little Pigs.txt"]}]))
+    shoot("progress_moving", progress([{"step": "Stanza NER annotator"}, {"activity": "Making the charts"}]))
+    shoot("progress_last", progress([{"step": "Stanza NER annotator"}, {"done": {
+        "headline": "Finished in 4 min 10 s",
+        "text": "12 files produced, 4 of them opened now. The folder holds 15 files in all.",
+        "folder": os.path.join("Documents", "NLP output", "NER_Stanza_sample")}}]))
+
+import IO_internet_util
+if hasattr(IO_internet_util, "download_box"):
+    box, status = IO_internet_util.download_box(parent, "Downloading a model", "Downloading the BERT NER model "
+        "(about 1.3 GB).\n\nThis happens only the first time the model is used. It may take several minutes, "
+        "depending on your internet connection.\n\nThis window closes by itself when the download is done.")
+    status.configure(text="Downloaded so far: 412 MB")
+    shoot("download", box)
+else:
+    print("POPUP_SKIP download no download_box in this src/")
+
+GUI_IO_util.message_box_widget(root, "Analysis start", "Started running Stanza NER at 10:12.\n\nIt may take about "
+    "3 minutes for your 2,300 words (an estimate: it varies by computer).", "OK", 60000)
+shoot("timed_message", newest())
+GUI_IO_util.message_box_widget(root, "Paste text", "You can paste or type a text in Paste text to try a tool on it, "
+    "without setting up an input file.", "Yes-No", 60000)
+shoot("reminder", newest())
+try:
+    GUI_IO_util.slider_widget(root, "Select the value for window size. Window size is the number of sentences that "
+        "will be averaged to obtain one point of the story arc. The recommended value is 5.", 1, 20, 5)
+except NameError:
+    pass  # the slider's answer, read when OK is pressed; nobody presses it here
+shoot("slider", newest())
+""".replace("{src}", _SRC)
+
+
 # Answer every dialog and start nothing a GUI launches while it opens, so the run needs no one at the
 # keyboard (a CI runner, or a machine left alone); see gui_harness_util.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gui_harness_util  # noqa: E402
 
 _WORKER = gui_harness_util.UNATTENDED + _WORKER
+_POPUP_WORKER = gui_harness_util.UNATTENDED + _POPUP_WORKER
 PER_GUI_TIMEOUT = int(os.environ.get("NLP_GUI_TIMEOUT", "120"))  # seconds per GUI; the whole tree is killed after it
 
 
@@ -242,6 +366,40 @@ def _run_stamp():
     evidence that the GUIs are fine.
     """
     return time.strftime("%d %B %Y, %H:%M")
+
+
+def shoot_popups():
+    """The Popups section's cards: one process draws each popup and grabs it (_POPUP_WORKER)."""
+    print("Popups ...", flush=True)  # noqa: T201
+    for name, _label in POPUPS:  # no picture left from an earlier run
+        old = os.path.join(_SHOTS, "popup_" + name + ".png")
+        if os.path.exists(old):
+            os.remove(old)
+    try:
+        p = gui_harness_util.run_bounded([sys.executable, "-c", _POPUP_WORKER, _SHOTS], PER_GUI_TIMEOUT, cwd=_SRC)
+        out, err = p.stdout, p.stderr or ""
+    except subprocess.TimeoutExpired:
+        out, err = "", "timeout"
+    said = {}
+    for line in out.splitlines():
+        parts = line.split(" ", 2)
+        if len(parts) >= 2 and parts[0] in ("POPUP_SHOT", "POPUP_SKIP", "POPUP_FAIL"):
+            said[parts[1]] = (parts[0], parts[2] if len(parts) > 2 else "")
+    cards = []
+    for name, label in POPUPS:
+        png = os.path.join(_SHOTS, "popup_" + name + ".png")
+        kind, rest = said.get(name, ("POPUP_FAIL", (err.strip().splitlines() or ["no answer from the worker"])[-1]))
+        if kind == "POPUP_SKIP":
+            print(f"  {name:<20} skipped: {rest}", flush=True)  # noqa: T201
+            continue
+        ok = kind == "POPUP_SHOT" and os.path.exists(png)
+        note = " &times; ".join(rest.split()[:2]) if kind == "POPUP_SHOT" else "&#9888; " + esc(rest[:200])
+        shot = png if os.path.exists(png) else None
+        cards.append(
+            dict(status="OK" if ok else "BUILD?", file="popup_" + name, title=label, note=note, opted=False, png=shot)
+        )
+        print(f"  {name:<20} {'ok' if ok else rest[:120]}", flush=True)  # noqa: T201
+    return cards
 
 
 def main():
@@ -347,6 +505,8 @@ def main():
         # clip the (long, uninformative) window title on OK rows.
         tail = reason if reason else title[:70]
         print("[%d/%d] %-8s %-46s %s" % (i, total, status, f, tail), flush=True)
+
+    popups = shoot_popups()
 
     order = {"OFF": 0, "BUILD?": 1, "OK": 2}
     flagged = sorted([c for c in cards if c["status"] != "OK"], key=lambda c: (order.get(c["status"], 3), c["file"]))
@@ -460,6 +620,11 @@ def main():
         + str(len(special_ok))
         + """</span></h3><ul>"""
         + toc(special_ok, "special")
+        + """</ul>
+  <h3>Popups <span class="cnt">"""
+        + str(len(popups))
+        + """</span></h3><ul>"""
+        + toc(popups)
         + """</ul></div>
  <div><h3>Full-grid &mdash; OK <span class="cnt">"""
         + str(len(grid_ok))
@@ -476,6 +641,11 @@ def main():
         )
         + section("Full-grid GUIs &mdash; OK", "Standard layout via the grid; these fit cleanly.", grid_ok)
         + section("Special GUIs &mdash; OK", "Kept on absolute .place (GUI_IO_util.GRID_OPT_OUT).", special_ok)
+        + section(
+            "Popups",
+            "The windows the NLP Suite draws itself during a run, with made-up text (nothing runs).",
+            popups,
+        )
     )
 
     out_path = os.path.join(_HERE, "gui_gallery.html")

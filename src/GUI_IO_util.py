@@ -1912,6 +1912,23 @@ def GUI_settings(
 from tkinter import Toplevel
 
 
+def message_box_buttons(buttonType):
+    """message_box_widget's buttons, left to right, each with the answer it gives ("Cancel" and "OK" give none)."""
+    if buttonType == "Yes-No":
+        return [("Yes", "Yes"), ("No", "No")]
+    if buttonType == "Yes-No-Cancel":
+        return [("Yes", "Yes"), ("No", "No"), ("Cancel", "Cancel")]
+    return [("OK", "OK")]
+
+
+def message_box_seconds(buttonType, timeout):
+    """message_box_widget's countdown in seconds: the timeout given, rounded, at least 1 for a message (OK); a
+    reminder's is the timeout's whole seconds, as before."""
+    if buttonType == "OK":
+        return max(1, round(timeout / 1000))
+    return int(timeout / 1000)
+
+
 def message_box_widget(window, message_title, message_text, buttonType="OK", timeout=3000):
     global yes_no_button
     yes_no_button = ""
@@ -1926,9 +1943,14 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
     if buttonType != "OK":
         message_title = "Reminder: " + message_title
     # a window of its own, not a module global: OK alerts no longer wait (below), so several can be open,
-    # and each countdown must close its own
-    top_message = tk.Toplevel()
-    top_message.title(message_title)
+    # and each countdown must close its own. In the tools' look (GUI_theme_util.popup, 1.6.62): the same words,
+    # answers and buttons, in the same order
+    import GUI_theme_util as theme
+
+    top_message = theme.popup(None, message_title)
+    top_message.attributes("-topmost", "true")
+    body = getattr(top_message, "body")  # noqa: B009 (set by theme.popup)
+    seconds = message_box_seconds(buttonType, timeout)
 
     # define the countdown func.
     def countdown(countdown_timer):
@@ -1937,8 +1959,8 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
         if countdown_timer <= 0:
             top_message.destroy()
         else:
-            countdownLabel2.configure(text=f"{countdown_timer}")
-            countdownLabel2.after(1000, lambda: countdown(countdown_timer - 1))
+            countdownLabel.configure(text=f"Countdown to automatic closing: {countdown_timer}")
+            countdownLabel.after(1000, lambda: countdown(countdown_timer - 1))
 
     # timer
     def wait_for_answer(button_type):
@@ -1951,150 +1973,23 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
             top_message.destroy()
         elif button_type == "Cancel":
             top_message.destroy()
+        else:  # OK
+            top_message.destroy()
 
-    if buttonType == "OK":
-        mbox = tk.Message(top_message, width=600, text=message_text + "\n\n\n\n")
-        top_message.attributes("-topmost", "true")
-        mbox.pack()  # put the widget on the window
-        top_message.update_idletasks()
-
-        screen_height = top_message.winfo_height()
-
-        button = tk.Button(
-            top_message,
-            text="OK",
-            command=top_message.destroy,
-            fg="red",
+    mbox = theme.popup_text(body, message_text)
+    mbox.pack(fill="x", anchor="w")
+    if buttonType != "OK":
+        theme.popup_text(body, "Do you want to see this message again?", bold=True).pack(
+            fill="x", anchor="w", pady=(12, 0)
         )
-
-        if sys.platform == "darwin":
-            button.configure(padx=8, pady=2)
-
-        button.place(x=5, y=screen_height - 35)
-
-        # the countdown is the timeout given; it used to run timeout/500 s (timeout/1500 s for "Started/Finished
-        # running") while showing timeout/1000
-        seconds = max(1, round(timeout / 1000))
-
-        countdownLabel1 = tk.Label(
-            top_message,
-            text="Countdown to automatic closing:",
-        )
-        countdownLabel2 = tk.Label(
-            top_message,
-            text=f"{seconds}",
-            fg="red",
-        )
-
-        countdown_label_x = countdownLabelOK1_X
-        countdown_value_x = countdownLabelOK2_X
-
-        if sys.platform == "darwin":
-            countdown_label_x = max(
-                countdown_label_x,
-                5 + button.winfo_reqwidth() + 10,
-            )
-            countdown_value_x = max(
-                countdown_value_x,
-                countdown_label_x + countdownLabel1.winfo_reqwidth() + 10,
-            )
-
-        countdownLabel1.place(
-            x=countdown_label_x,
-            y=screen_height - 35,
-        )
-        countdownLabel2.place(
-            x=countdown_value_x,
-            y=screen_height - 35,
-        )
-
-        countdown(seconds)
-
-    elif buttonType == "Yes-No":
-        mbox = tk.Message(top_message, width=600, text=message_text + "\n\n\n\n")
-        top_message.attributes("-topmost", "true")
-        mbox.pack()  # put the widget on the window
-        top_message.update_idletasks()
-        screen_height = top_message.winfo_height()
-
-        Yes = tk.Button(
-            top_message,
-            text="Yes",
-            command=lambda: wait_for_answer("Yes"),
-            fg="red",
-        )
-        No = tk.Button(
-            top_message,
-            text="No",
-            command=lambda: wait_for_answer("No"),
-            fg="red",
-        )
-
-        question = tk.Label(
-            top_message,
-            text="Do you want to see this message again?",
-            fg="red",
-        )
-        countdownLabel1 = tk.Label(
-            top_message,
-            text="Countdown to automatic closing:",
-        )
-        countdownLabel2 = tk.Label(
-            top_message,
-            text=f"{int(timeout / 1000)}",
-            fg="red",
-        )
-
-        yes_x = 5
-        no_x = no_reminder
-        countdown_label_x = countdownLabel1_X
-        countdown_value_x = countdownLabel2_X
-
-        if sys.platform == "darwin":
-            Yes.configure(padx=8, pady=2)
-            No.configure(padx=8, pady=2)
-
-            no_x = yes_x + Yes.winfo_reqwidth() + 8
-            countdown_label_x = no_x + No.winfo_reqwidth() + 12
-            countdown_value_x = countdown_label_x + countdownLabel1.winfo_reqwidth() + 10
-
-        Yes.place(x=yes_x, y=screen_height - 35)
-        No.place(x=no_x, y=screen_height - 35)
-        question.place(x=5, y=screen_height - 60)
-        countdownLabel1.place(
-            x=countdown_label_x,
-            y=screen_height - 35,
-        )
-        countdownLabel2.place(
-            x=countdown_value_x,
-            y=screen_height - 35,
-        )
-
-        countdown(int(timeout / 1000))
-
-    elif buttonType == "Yes-No-Cancel":
-        mbox = tk.Message(top_message, width=600, text=message_text + "\n\n\n\n")
-        top_message.attributes("-topmost", "true")
-        mbox.pack()  # put the widget on the window
-        top_message.update_idletasks()
-        screen_height = top_message.winfo_height()
-
-        Yes = tk.Button(top_message, text="Yes", command=lambda: wait_for_answer("Yes"))
-        No = tk.Button(top_message, text="No", command=lambda: wait_for_answer("No"))
-        Cancel = tk.Button(top_message, text="Cancel", command=lambda: wait_for_answer("Cancel"))
-
-        Yes.place(x=0, y=screen_height - 35)
-        No.place(x=50, y=screen_height - 35)
-        Cancel.place(x=100, y=screen_height - 35)
-        # created before it is placed: it was placed first, which stopped this dialog with UnboundLocalError (9 Dec)
-        question = tk.Label(top_message, text="Do you want to see this message again?", fg="red")
-        countdownLabel1 = tk.Label(top_message, text="Countdown to automatic closing:")
-        countdownLabel2 = tk.Label(top_message, text=f"{int(timeout / 1000)}", fg="red")
-
-        countdownLabel1.place(x=200, y=screen_height - 35)
-        countdownLabel2.place(x=410, y=screen_height - 35)
-        question.place(x=10, y=screen_height - 60)
-        countdown(int(timeout / 1000))
+    row, _buttons = theme.popup_buttons(
+        body,
+        [(text, lambda answer=answer: wait_for_answer(answer)) for text, answer in message_box_buttons(buttonType)],
+    )
+    row.pack(fill="x", pady=(theme.PAD, 0))
+    countdownLabel = theme.popup_text(row, f"Countdown to automatic closing: {seconds}", muted=True, size=12)
+    countdownLabel.pack(side="left")
+    countdown(seconds)
 
     if buttonType == "OK":
         # An OK alert only informs: show it and return, so the analysis starts (or the outputs open) at once
@@ -2104,7 +1999,7 @@ def message_box_widget(window, message_title, message_text, buttonType="OK", tim
         return yes_no_button
     top_message.wait_window()
     if yes_no_button != "":
-        mbox.after_cancel(mbox)
+        mbox.after_cancel(str(mbox))
     mbox.after(timeout, top_message.destroy)
 
     return yes_no_button
@@ -2190,18 +2085,20 @@ def dropdown_menu_widget2(window, textCaption, menu_values, default_value, callb
         callback(val)
         # top.update()
 
-    top = Toplevel()
-    top.wm_title(textCaption)
-    top.focus_force()
-    menuButton = ttk.Combobox(top, width=len(textCaption) + 30)
-    menuButton["values"] = menu_values
-    menuButton.pack()  # put the widget on the window
+    import GUI_theme_util as theme
 
-    menuButton.grid(row=0, column=1)  # , sticky=W)
+    # in the tools' look (1.6.62): the caption, also written in the window (a title bar cuts it), the menu, then OK
+    top = theme.popup(None, textCaption)
+    top.focus_force()
+    body = getattr(top, "body")  # noqa: B009 (set by theme.popup)
+    theme.popup_text(body, textCaption).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, theme.PAD))
+    menuButton = ttk.Combobox(body, width=40)
+    menuButton["values"] = menu_values
+    menuButton.grid(row=1, column=0, sticky="w")
     callback = callback
 
-    ok_button = tk.Button(top, text="OK", command=get_value)
-    ok_button.grid(row=0, column=1)
+    row, _buttons = theme.popup_buttons(body, [("OK", get_value)])
+    row.grid(row=1, column=1, sticky="e", padx=(10, 0))
 
     window.wait_window(top)
 
@@ -2212,12 +2109,20 @@ def slider_widget(window, textCaption, lower_bound, upper_bound, default_value):
     # unattended/silent mode (NLP_SILENT): skip the modal, return the recommended default
     if os.environ.get("NLP_SILENT", "").strip().lower() not in ("", "0", "false", "no", "off"):
         return default_value
-    top = tk.Toplevel(window)
-    l = tk.Label(top, text=textCaption)
-    l.pack()  # put the widget on the window
-    s = Slider(top, lower_bound, upper_bound)
+    import GUI_theme_util as theme
+
+    top = theme.popup(window)  # the tools' look (1.6.62); the same caption, slider and OK
+    body = getattr(top, "body")  # noqa: B009 (set by theme.popup)
+    theme.popup_text(body, textCaption).pack(fill="x", anchor="w")
+    s = Slider(body, lower_bound, upper_bound, length=theme.POPUP_TEXT_WIDTH // 2)
     s.set(default_value)
-    s.pack()  # put the widget on the window
+    s.configure(background=theme.WINDOW_BG)
+    for part in s.winfo_children():  # the value beside the slider, and the slider's own corners, on the popup's colour
+        if isinstance(part, tk.Label):
+            part.configure(background=theme.WINDOW_BG, foreground=theme.TEXT)
+        else:
+            getattr(part, "configure")(bg_color=theme.WINDOW_BG)  # noqa: B009 (a CTkSlider, typed as a tk widget)
+    s.pack(anchor="w", pady=(theme.PAD, 0))  # put the widget on the window
 
     def get_value():
         global val
@@ -2230,7 +2135,8 @@ def slider_widget(window, textCaption, lower_bound, upper_bound, default_value):
 
     top.protocol("WM_DELETE_WINDOW", _delete_window)
 
-    tk.Button(top, text="OK", command=lambda: get_value()).pack()
+    row, _buttons = theme.popup_buttons(body, [("OK", get_value)])
+    row.pack(fill="x", pady=(theme.PAD, 0))
     window.wait_window(top)
     return val
 
@@ -2242,57 +2148,39 @@ def enter_value_widget(masterTitle, textCaption, numberOfWidgets=1, defaultValue
     # unattended/silent mode (NLP_SILENT): skip the modal, return the default value(s)
     if os.environ.get("NLP_SILENT", "").strip().lower() not in ("", "0", "false", "no", "off"):
         return defaultValue, defaultValue2
-    value1 = defaultValue
-    value2 = defaultValue2
     masterTitle = masterTitle + " (Esc to quit)"
+    import GUI_theme_util as theme
 
-    # TODO should not restrict to 2; should have a loop
-    if numberOfWidgets == 2:
-        # TODO should have a list and break it up assigning values in a loop
-        value2 = defaultValue2
-    master = tk.Tk()
-    master.focus_force()
+    # a popup in the tools' look over the tool's window (1.6.62), in place of a second tk.Tk(); the same captions,
+    # fields and OK, and Return and Esc still close it with what is typed
+    master = theme.popup(None, masterTitle)
+    body = getattr(master, "body")  # noqa: B009 (set by theme.popup)
+    captions = [textCaption] + ([textCaption2] if numberOfWidgets == 2 else [])
+    defaults = [defaultValue, defaultValue2]
+    entries = []
+    for row, caption in enumerate(captions):
+        theme.popup_text(body, caption, width=0).grid(row=row, column=0, sticky="w", padx=(0, 10), pady=(0, 8))
+        entry = theme.popup_entry(body, width=max(240, 7 * (len(masterTitle) + 30)))
+        entry.grid(row=row, column=1, sticky="w", pady=(0, 8))
+        entry.insert(0, str(defaults[row]))  # display a default value
+        entries.append(entry)
+    typed = [str(defaultValue), str(defaultValue2)]
 
-    tk.Label(master, width=len(textCaption), text=textCaption).grid(row=0)
-    # TODO should not restrict to 2; should have a loop
-    if numberOfWidgets == 2:
-        tk.Label(master, width=len(textCaption2), text=textCaption2).grid(row=1)
+    def finish(_event=None):
+        for i, entry in enumerate(entries):
+            typed[i] = str(entry.get())
+        master.destroy()
 
-    master.title(masterTitle)
-    # the width in tk.Entry determines the overall width of the widget;
-    #   MUST be entered
-    #   + 30 to add room for - [] and X in a widget window
-    e1 = tk.Entry(master, width=len(masterTitle) + 30)
-    e1.focus_force()
-
-    # TODO 2 could be a larger number; should have a loop
-    if numberOfWidgets == 2:
-        e2 = tk.Entry(master, width=len(masterTitle) + 30)
-
-    e1.grid(row=0, column=1)
-    # TODO 2 could be a larger number; should have a loop
-    if numberOfWidgets == 2:
-        e2.grid(row=1, column=1)
-
-    e1.insert(len(textCaption), defaultValue)  # display a default value
-    # TODO 2 could be a larger number; should have a loop
-    if numberOfWidgets == 2:
-        e2.insert(len(textCaption2), defaultValue2)  # display a default value
-
-    tk.Button(master, text="OK", command=master.quit).grid(row=3, column=0, sticky=tk.W, pady=4)
-
-    def func(event):
-        master.quit()
-
-    master.bind("<Return>", func)
-    master.bind("<Escape>", func)
-
-    master.mainloop()
-    value1 = str(e1.get())
-    # TODO 2 could be a larger number; should have a loop
-    if numberOfWidgets == 2:
-        value2 = str(e2.get())
-    master.destroy()
+    row_frame, _buttons = theme.popup_buttons(body, [("OK", finish)], side="left")
+    row_frame.grid(row=3, column=0, columnspan=2, sticky="w", pady=(theme.PAD - 8, 0))
+    master.bind("<Return>", finish)
+    master.bind("<Escape>", finish)
+    master.protocol("WM_DELETE_WINDOW", finish)
+    entries[0].focus_force()
+    master.grab_set()
+    master.wait_window()
+    value1 = typed[0]
+    value2 = typed[1] if numberOfWidgets == 2 else defaultValue2
     # convert to list; value1 is checked for length in calling function
     #   so do not convert if empty or its length will be the length of ['']
     # if value1!='':

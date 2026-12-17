@@ -1668,16 +1668,31 @@ def select_path_from_list(
         return "__BROWSE__"
     paths = list(paths)  # local copy; the Remove-file button may delete entries
     result = {"value": None}
-    top = tk.Toplevel(window)
-    top.title(title)
+    import GUI_theme_util as theme
+
+    top = theme.popup(window, title)  # the tools' look (1.6.62): the same text, list and buttons, in the same order
     top.transient(window)
     top.grab_set()
-    tk.Label(top, text=intro_text, justify="left", wraplength=820).pack(padx=12, pady=(12, 6), anchor="w")
-    frame = tk.Frame(top)
-    frame.pack(padx=12, fill="both", expand=True)
+    body = getattr(top, "body")  # noqa: B009 (set by theme.popup)
+    theme.popup_text(body, intro_text, width=820).pack(pady=(0, 10), anchor="w", fill="x")
+    frame = tk.Frame(body, background=theme.BUTTON_BORDER, padx=1, pady=1)  # a thin border, as the fields have
+    frame.pack(fill="both", expand=True)
     sb = tk.Scrollbar(frame)
     sb.pack(side="right", fill="y")
-    lb = tk.Listbox(frame, width=95, height=min(12, len(paths)), yscrollcommand=sb.set)
+    lb = tk.Listbox(
+        frame,
+        width=95,
+        height=min(12, len(paths)),
+        yscrollcommand=sb.set,
+        background=theme.CARD,
+        foreground=theme.TEXT,
+        selectbackground=theme.ACCENT,
+        selectforeground=theme.CARD,
+        relief="flat",
+        borderwidth=0,
+        highlightthickness=0,
+        activestyle="none",
+    )
     for p in paths:
         lb.insert("end", os.path.join(os.path.basename(os.path.dirname(p)), os.path.basename(p)))
     lb.pack(side="left", fill="both", expand=True)
@@ -1748,13 +1763,17 @@ def select_path_from_list(
         lb.selection_set(min(i, len(paths) - 1))
 
     lb.bind("<Double-Button-1>", lambda e: do_select())
-    btns = tk.Frame(top)
-    btns.pack(pady=10)
-    tk.Button(btns, text="Select", width=12, command=do_select).pack(side="left", padx=5)
-    tk.Button(btns, text="Open file", width=10, command=do_open).pack(side="left", padx=5)
-    tk.Button(btns, text="Remove file", width=11, command=do_remove).pack(side="left", padx=5)
-    tk.Button(btns, text="Browse for another file...", width=22, command=do_browse).pack(side="left", padx=5)
-    tk.Button(btns, text="Cancel", width=10, command=top.destroy).pack(side="left", padx=5)
+    btns, _buttons = theme.popup_buttons(
+        body,
+        [
+            ("Select", do_select),
+            ("Open file", do_open),
+            ("Remove file", do_remove),
+            ("Browse for another file...", do_browse),
+            ("Cancel", top.destroy),
+        ],
+    )
+    btns.pack(fill="x", pady=(theme.PAD, 0))
     top.wait_window()
     return result["value"]
 

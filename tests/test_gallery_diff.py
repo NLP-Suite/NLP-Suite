@@ -56,7 +56,7 @@ def test_compare_dirs_classifies_each_gui(tmp_path):
     assert rows["size"] == ("size", "2x1 -> 3x1")
     assert rows["broken"][0] == "unreadable"
     assert rows["gone"][0] == "only-base"
-    assert rows["new"][0] == "only-cand"
+    assert rows["new"][0] == "new"
 
 
 def test_order_puts_likely_accidents_first(tmp_path):
@@ -73,8 +73,9 @@ def test_order_puts_likely_accidents_first(tmp_path):
         _write(base, name, b)
         _write(cand, name, c)
     _write(base, "z_gone", b"a")
+    _write(cand, "popup_new", b"a")
     order = [r[0] for r in gallery_diff.compare_dirs(base, cand, load=_load)]
-    assert order == ["z_gone", "c_little", "b_much", "a_size", "d_same"]
+    assert order == ["z_gone", "c_little", "b_much", "a_size", "popup_new", "d_same"]
 
 
 def test_report_lists_only_differences():
@@ -87,3 +88,15 @@ def test_report_lists_only_differences():
 
 def test_missing_folder_is_empty(tmp_path):
     assert gallery_diff.compare_dirs(str(tmp_path / "x"), str(tmp_path / "y"), load=_load) == []
+
+
+def test_pictures_the_baseline_lacks_are_new_not_differences():
+    """1.6.62's gallery adds Popups, which a 1.6.61 baseline has no pictures of: counted apart, not as changes."""
+    rows = [("a", "same", ""), ("popup_slider", "pixels", "9 px changed (1.0%)"), ("popup_progress", "new", "x")]
+    text, md = gallery_diff.report(rows)
+    assert text.splitlines()[-1] == (
+        "gallery: 2 GUIs, 1 identical (0 only within the colour tolerance of 16), 1 differ; 1 new, not in the baseline"
+    )
+    assert "1 of 2 GUIs differ" in md
+    assert "1 new, not in the baseline: popup_progress" in md
+    assert "| popup_progress |" not in md

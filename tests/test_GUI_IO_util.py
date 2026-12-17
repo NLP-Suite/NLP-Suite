@@ -304,3 +304,44 @@ def test_shape_of_stories_asks_only_when_the_tick_says_so():
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "ask_setting"]
     assert len(calls) == 3 and all(ast.unparse(c.args[0]) == "choose" for c in calls)
     assert "slider_widget" not in ast.unparse(tree).split("def ask_setting")[0]
+
+
+# ---- 1.6.62: the popups in the tools' look keep their buttons, their order and their answers ---------------------
+
+
+def test_message_box_buttons_keep_their_order_and_answers(gui_io):
+    assert gui_io.message_box_buttons("OK") == [("OK", "OK")]
+    assert gui_io.message_box_buttons("Yes-No") == [("Yes", "Yes"), ("No", "No")]
+    assert gui_io.message_box_buttons("Yes-No-Cancel") == [("Yes", "Yes"), ("No", "No"), ("Cancel", "Cancel")]
+
+
+def test_message_box_countdown_is_the_timeout_given(gui_io):
+    assert gui_io.message_box_seconds("OK", 3000) == 3
+    assert gui_io.message_box_seconds("OK", 200) == 1  # a message shows for at least a second
+    assert gui_io.message_box_seconds("Yes-No", 10500) == 10
+
+
+def test_the_popups_are_drawn_by_the_shared_helper():
+    """The timed messages and reminders, the slider, the value and menu popups (GUI_IO_util), the paste window
+    (GUI_util), the file picker (IO_files_util) and the download window (IO_internet_util) use GUI_theme_util.popup
+    and its buttons, not a bare tk.Toplevel or tk.Button."""
+    import ast
+
+    wanted = {
+        "GUI_IO_util.py": ["message_box_widget", "slider_widget", "enter_value_widget", "dropdown_menu_widget2"],
+        "GUI_util.py": ["open_paste_text_popup"],
+        "IO_files_util.py": ["select_path_from_list"],
+        "IO_internet_util.py": ["download_box"],
+    }
+    for filename, names in wanted.items():
+        tree = ast.parse(open(os.path.join(_SRC, filename), encoding="utf-8-sig").read())
+        functions = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+        for name in names:
+            source = ast.unparse(functions[name])
+            assert "theme.popup(" in source, (filename, name)
+            assert "Toplevel(" not in source and "tk.Button(" not in source and "tk.Tk(" not in source, (filename, name)
+    download = ast.unparse(
+        next(n for n in ast.walk(ast.parse(open(os.path.join(_SRC, "IO_internet_util.py"), encoding="utf-8").read()))
+             if isinstance(n, ast.FunctionDef) and n.name == "download_box")
+    )  # fmt: skip
+    assert "lift" not in download and "focus_force" not in download  # #1725: raising it crashed the Mac
