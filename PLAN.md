@@ -13,13 +13,11 @@ What comes next, in order, one line each. The evidence and the how for every ite
 
 It lands during the course: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line.
 
-On `release/1.6.62` (coralynnkc fork), one commit per item. Done: the security alerts, one progress window (#580, #1616), Shape of stories' recommended values, the Document ID and links of the charts by document (#1566), the Suite's own popups in the tools' look, and the gallery's Popups [Popups during a run]. Left:
+On `release/1.6.62` (coralynnkc fork), one commit per item. Done: the security alerts, one progress window (#580, #1616), Shape of stories' recommended values, the Document ID and links of the charts by document (#1566), the Suite's own popups in the tools' look, the gallery's Popups [Popups during a run], and the first-run speed on Windows measured [Opening a GUI]. Left:
 
-1. **Cora to confirm** that the output folder no longer opens by itself at the end of a run (the progress window's Open folder does it).
-2. **The release checks** on NLP-Suite/NLP-Suite with baseline 1.6.61, then promote and tag [Release checks].
-3. **First-run speed on Windows**, measured on the zip: needs a `checks/...` branch on the fork [Opening a GUI].
-4. **What the Windows check finds.**
-5. If time allows: dialog prose in the windows not reached yet [Dialog prose].
+1. **The release checks** on NLP-Suite/NLP-Suite with baseline 1.6.61, then promote and tag [Release checks].
+2. **What the Windows check finds.**
+3. If time allows: dialog prose in the windows not reached yet [Dialog prose].
 
 ## Later, or not at all
 

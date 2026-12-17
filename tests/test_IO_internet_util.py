@@ -395,7 +395,6 @@ class TestProgressWindowOnMac:
         events = self._run(monkeypatch)
         assert "grab_set" in events and events[-1] == "destroy"
 
-
     def test_the_mb_so_far_are_written_while_the_download_runs(self, monkeypatch, tmp_path):
         """The status line is a CustomTkinter label since 1.6.62, and .config() on one raises: every model
         download stopped there, and the tools that needed the model with it (found by the tool sweep)."""

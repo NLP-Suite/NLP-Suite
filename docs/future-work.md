@@ -133,8 +133,8 @@ Left after 1.6.62's progress window and restyled popups:
 1.6.56 took pandas, the blocking alerts, the fixed sleeps and the network checks off every GUI's start, and moved 54 heavy imports from the `*_main.py` files into the functions that use them (Mac, every GUI opened warm: 239 → 126 s) and the Parser & language setup's Stanza download out of its opening (19 → 1.6 s). Left:
 
 - The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
-- Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's). Not done for 1.6.62: it needs a `checks/...` branch on the fork.
-- **The first open after unzipping is the slow one** (Mac, 27 Nov): BERTopic 40 s against 9.7 warm, spaCy 21–26 s against 1.2–1.4. 1.6.56 imports the heavy libraries once in the background when a new version's menu opens (`first_open_warmup_util`); measure a fresh unzip's first BERTopic run with and without it on both systems.
+- Windows, measured 17 Dec on the 1.6.61 zip (GitHub runner, first / warm, s): BERTopic 221 / 45, sentence-transformers 41 / 30, seaborn 27 / 11, spaCy 25 / 13, Stanza 22 / 18, all the GUIs 248 / 186. The background import below was not running in that test.
+- **The first open after unzipping is the slow one** (Mac, 27 Nov): BERTopic 40 s against 9.7 warm, spaCy 21–26 s against 1.2–1.4. 1.6.56 imports the heavy libraries once in the background when a new version's menu opens (`first_open_warmup_util`); measure a fresh unzip's first BERTopic run with it on both systems.
 
 ### The analyses themselves
 
