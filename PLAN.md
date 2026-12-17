@@ -2,7 +2,7 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 16 Dec 2026. v1.6.61 is published. Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 17 Dec 2026. v1.6.61 is published; 1.6.62 is ready on the fork for its release checks. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
@@ -13,15 +13,13 @@ What comes next, in order, one line each. The evidence and the how for every ite
 
 It lands during the course: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line.
 
-On `release/1.6.62` (coralynnkc fork), one commit per item:
+On `release/1.6.62` (coralynnkc fork), one commit per item. Done: the security alerts, one progress window (#580, #1616), Shape of stories' recommended values, the Document ID and links of the charts by document (#1566), the Suite's own popups in the tools' look, and the gallery's Popups [Popups during a run]. Left:
 
-1. **The 17 security alerts**, all in the documentation site's build tools [Documentation site].
-2. **One progress window** in place of the "Analysis start" and "Analysis end" boxes: the step, the document count where the tool goes through documents one by one (a moving bar where a library does it all at once), the time so far; its last screen replaces the "Output files" box, with an Open folder button (#580, #1616) [First-time popups]. Course tools first.
-3. **Shape of stories' three sliders:** the recommended values without asking, and a "Choose these myself" tick box [First-time popups].
-4. **Excel charts by document:** the Document ID and the link to the document (#1566; its "Normalize" label waits for Roberto).
-5. **First-run speed on Windows**, measured on the zip [Opening a GUI].
-6. **What the Windows check finds.**
-7. If time allows: dialog prose in the windows not reached yet [Dialog prose].
+1. **Cora to confirm** that the output folder no longer opens by itself at the end of a run (the progress window's Open folder does it).
+2. **The release checks** on NLP-Suite/NLP-Suite with baseline 1.6.61, then promote and tag [Release checks].
+3. **First-run speed on Windows**, measured on the zip: needs a `checks/...` branch on the fork [Opening a GUI].
+4. **What the Windows check finds.**
+5. If time allows: dialog prose in the windows not reached yet [Dialog prose].
 
 ## Later, or not at all
 

@@ -118,13 +118,13 @@ What QTM 446W (spring 2027, from 11 Jan) asks of the Suite.
 - **Sample corpora** for weeks 1 and 2: the proposal asked for one each of news, fiction, speeches and social media; `lib/sampleData` has five book reviews and a few short stories, and the course site promises only those. Adding corpora needs them chosen and their licences checked: Cora's call.
 - **Characters from coreference** (week 10), known limit: with names in place of pronouns, two names side by side can read as one person ("Miss Bennet he acknowledged" gives "Miss Bennet Darcy").
 
-### First-time popups (#580, 1.6.61)
+### Popups during a run (#580; 1.6.61, 1.6.62)
 
-Every popup of a first run was recorded for 1.6.61 (16 Dec; not on CoreNLP paths), and the ones that repeated the window were removed. Kept: licence, downloads, long runs, wrong results. To change in 1.6.62 (Cora, 16 Dec; PLAN):
+Left after 1.6.62's progress window and restyled popups:
 
-- the "Analysis start" and "Analysis end" boxes that close themselves (2 per step: 6 in SVO and in Shape of stories);
-- "Output files", which gives the count and says the folder opens;
-- Shape of stories' three sliders in turn, each preset to its recommended value.
+- A tool that prints no "Processing file i/n" lines gets a moving bar, not a count. The old-look windows' popups are not restyled.
+- Stanza's language menu promises Esc for all languages; Esc does nothing (as before).
+- The output folder no longer opens by itself: Cora to confirm.
 
 ## Performance
 
@@ -133,7 +133,7 @@ Every popup of a first run was recorded for 1.6.61 (16 Dec; not on CoreNLP paths
 1.6.56 took pandas, the blocking alerts, the fixed sleeps and the network checks off every GUI's start, and moved 54 heavy imports from the `*_main.py` files into the functions that use them (Mac, every GUI opened warm: 239 → 126 s) and the Parser & language setup's Stanza download out of its opening (19 → 1.6 s). Left:
 
 - The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
-- Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's).
+- Re-measure on Windows with `tests/startup_bench.py` on the zip (the 9 Nov Windows figures were 2–3 times the Mac's). Not done for 1.6.62: it needs a `checks/...` branch on the fork.
 - **The first open after unzipping is the slow one** (Mac, 27 Nov): BERTopic 40 s against 9.7 warm, spaCy 21–26 s against 1.2–1.4. 1.6.56 imports the heavy libraries once in the background when a new version's menu opens (`first_open_warmup_util`); measure a fresh unzip's first BERTopic run with and without it on both systems.
 
 ### The analyses themselves
@@ -178,15 +178,15 @@ Edit the Markdown in `TIPS md/`; students can from "Edit this page" on the site,
 
 ## Open issues
 
-Counts and titles: `gh issue list`. Partly done: #580 (First-time popups), #883 and #547 (The analyses themselves).
+Counts and titles: `gh issue list`. Partly done: #580 (Popups during a run), #883 and #547 (The analyses themselves).
 
 ### Since 2025
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1616 | Progress indicator never shows "complete" | Needs info | Probably the OS busy cursor; reporter asked for OS and screenshot (1 Dec) |
+| 1616 | Progress indicator never shows "complete" | Needs info | 1.6.62's progress window ends on "Finished in"; close on release |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
-| 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | |
+| 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | ID and links done in 1.6.62; the "Normalize" label waits for Roberto |
 
 ### Roberto's notes (2021–2024)
 
@@ -206,7 +206,7 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 - Data and knowledge bases: #186, #481, #496, #497, #498, #770, #825, #1491.
 - Other analyses: #310, #860, #862, #1106, #1502, #1515.
 - The suite itself: #887, #979, #1330.
-- Done in 1.6.61, to close when it is published: #572 (a file open in Excel), #1561 (the passive search), #580 (first-run popups; the doubtful ones are listed under Course needs).
+- Done in 1.6.61, to close when it is published: #572 (a file open in Excel), #1561 (the passive search), #580 (first-run popups; partly 1.6.62).
 - Mostly done or overtaken: #768 (BERT: NER, coreference, embeddings and sentiment exist); #882 (NER output: IBM gone, GLiNER writes the shared layout); #884 and #989 (audio and videos); #581 (Harry Potter notebook).
 
 ## Tech debt
@@ -244,7 +244,7 @@ Cut `release/X` from `roberto`, one commit per item, the version in `lib/release
 
 **When a Mac job stops for no reason of ours** ("not acquired by Runner", cancelled after 15 minutes; "lost communication"): `gh run rerun <id> --failed` keeps what passed. 1.6.60 took five attempts.
 
-**Read the results, not only the colours.** `sweep-compare` fails on lost outputs but only lists changed ones: each has to be meant and in the CHANGELOG (1.6.61's word search on Stanza tables was found there). It has no list of intended losses. The Mac runner's 1024 px screen fails the widest windows in every version: compare with the baseline, and look at the gallery (`check-macOS`, `check-Windows`), which is how 1.6.49's text drawn a third larger was caught (#1819). `sweep=false` only when no analysis code changed since a sweep that was read.
+**Read the results, not only the colours.** The gallery's Popups (1.6.62) are "new" against an older baseline. `sweep-compare` fails on lost outputs but only lists changed ones: each has to be meant and in the CHANGELOG (1.6.61's word search on Stanza tables was found there). It has no list of intended losses. The Mac runner's 1024 px screen fails the widest windows in every version: compare with the baseline, and look at the gallery (`check-macOS`, `check-Windows`), which is how 1.6.49's text drawn a third larger was caught (#1819). `sweep=false` only when no analysis code changed since a sweep that was read.
 
 ### Settled decisions and checks
 
