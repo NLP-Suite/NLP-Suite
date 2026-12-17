@@ -87,7 +87,7 @@ def run_BERTopic(inputDir, outputDir, openOutputFiles, split_docs_var):
     )
     if sentence_model is None:
         return []
-    _activity("Embedding " + str(len(docs)) + " documents")
+    _activity("Embedding " + str(len(docs)) + (" sentences" if split_docs_var == 1 else " documents"))
     embeddings = sentence_model.encode(docs, show_progress_bar=True)
     _activity("Finding the topics")
     vectorizer_model = CountVectorizer(stop_words="english")
