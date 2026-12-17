@@ -30,6 +30,7 @@ warnings.simplefilter(action="ignore", category=RuntimeWarning)
 
 from collections import Counter
 import os
+import time
 import tkinter.messagebox as mb
 
 import pandas as pd
@@ -493,6 +494,7 @@ def visualize_chart(
     run = progress_window_util.current()
     if run is not None:
         run.activity("Making the charts")
+    started = time.time() - 1  # the by-document tables written from now on (link_tables_by_document)
     outputFiles = []
     filesToOpen = []
     columns_to_be_plotted_numeric = []
@@ -737,21 +739,38 @@ def visualize_chart(
             chartPackage,
             dataTransformation,
         )
-        # the by-document frequency table was computed without hyperlinks; with its charts and statistics done,
-        #   its documents are made clickable again (#1566)
-        if byDoc and count_var == 1 and str(temp_inputFilename).lower().endswith(".csv"):
-            try:
-                csv_hyperlink_util.hyperlink_documents(temp_inputFilename)
-            except (OSError, csv.Error, UnicodeDecodeError) as e:
-                print("Could not add hyperlinks to " + str(temp_inputFilename) + ": " + str(e))  # noqa: T201
-
         if outputFiles != None:
             if isinstance(outputFiles, str):
                 filesToOpen.append(outputFiles)
             else:
                 filesToOpen.extend(outputFiles)
 
+    if byDoc:
+        link_tables_by_document(inputFilename, outputDir, started)
     return filesToOpen
+
+
+def tables_by_document(outputDir, since):
+    """The by-document tables this chart run wrote in outputDir: the long frequency table, the one its chart is drawn
+    from (NLP_byDoc_freq_..._chart.csv) and the statistics by document (..._group_stats.csv)."""
+    found = []
+    for name in sorted(os.listdir(outputDir)) if os.path.isdir(outputDir) else []:
+        path = os.path.join(outputDir, name)
+        if "byDoc_freq" in name and name.lower().endswith(".csv"):
+            if os.path.getmtime(path) >= since:
+                found.append(path)
+    return found
+
+
+def link_tables_by_document(inputFilename, outputDir, since):
+    """The tables of the charts by document, computed without hyperlinks: with their charts and statistics done, the
+    Document ID goes back before the Document and the Document is a link again (#1566)."""
+    ids = csv_hyperlink_util.document_ids(inputFilename)
+    for path in tables_by_document(outputDir, since):
+        try:
+            csv_hyperlink_util.link_documents(path, ids)
+        except (OSError, csv.Error, UnicodeDecodeError) as e:
+            print("Could not add the documents' links to " + path + ": " + str(e))  # noqa: T201
 
 
 # best approach when all the columns to be plotted are already in the file

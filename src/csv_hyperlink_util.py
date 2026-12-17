@@ -43,3 +43,44 @@ def hyperlink_documents(csv_path, column="Document"):
     with open(csv_path, "w", encoding="utf-8", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows(rows)
     return True
+
+
+def document_ids(csv_path):
+    """{document path: its Document ID} from a table that has both columns (the table the charts came from), or {}."""
+    try:
+        with open(csv_path, encoding="utf-8", errors="ignore", newline="") as f:
+            reader = csv.reader(f)
+            header = next(reader, [])
+            if "Document ID" not in header or "Document" not in header:
+                return {}
+            i, d = header.index("Document ID"), header.index("Document")
+            ids = {}
+            for row in reader:
+                if len(row) > max(i, d):
+                    ids.setdefault(undress(row[d]), row[i])
+            return ids
+    except OSError:
+        return {}
+
+
+def link_documents(csv_path, ids):
+    """A table by document as the NLP Suite's other tables are (#1566): the Document ID just before the Document,
+    read from ids (document_ids) when the table lacks it, and the Document as a hyperlink. True when it had a
+    Document column."""
+    with open(csv_path, encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    if not rows or "Document" not in rows[0]:
+        return False
+    d = rows[0].index("Document")
+    if "Document ID" not in rows[0] and ids:
+        rows[0].insert(d, "Document ID")
+        for row in rows[1:]:
+            if d < len(row):
+                row.insert(d, ids.get(undress(row[d]), ""))
+        d += 1
+    for row in rows[1:]:
+        if d < len(row):
+            row[d] = dress(row[d])
+    with open(csv_path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
+    return True

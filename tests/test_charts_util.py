@@ -346,6 +346,7 @@ def _visualize_chart_namespace(pd):
         "IO_csv_util": io_csv,
         "IO_user_interface_util": MagicMock(),
         "progress_window_util": MagicMock(current=lambda: None),
+        "time": __import__("time"),
         "GUI_util": MagicMock(),
         "run_all": MagicMock(return_value=["chart.xlsx"]),
     }
@@ -451,3 +452,19 @@ def test_excel_plotly_chart_without_an_X_axis_warns_instead_of_running():
     run_all, mb = _run_excel_chart(X_axis="")
     assert run_all.call_count == 0
     assert mb.showwarning.call_count == 1
+
+
+def test_the_tables_by_document_of_this_run_are_found(tmp_path):
+    """#1566: the long by-document table, its chart's table and its statistics by document get the Document ID and
+    the links; tables of an earlier run and other tables are left alone."""
+    import time as _time
+
+    tables_by_document = _function("charts_util.py", "tables_by_document", {"os": os})
+    old = tmp_path / "NLP_byDoc_freq_old.csv"
+    old.write_text("x")
+    os.utime(old, (1, 1))
+    since = _time.time() - 1
+    for name in ("NLP_byDoc_freq_x.csv", "NLP_byDoc_freq_x_chart.csv", "NLP_byDoc_freq_x_POS_group_stats.csv", "a.csv"):
+        (tmp_path / name).write_text("x")
+    found = [os.path.basename(p) for p in tables_by_document(str(tmp_path), since)]
+    assert found == ["NLP_byDoc_freq_x.csv", "NLP_byDoc_freq_x_POS_group_stats.csv", "NLP_byDoc_freq_x_chart.csv"]

@@ -36,3 +36,40 @@ def test_no_document_column_no_change(tmp_path):
 def test_undress():
     assert hl.undress('=hyperlink("/c/a b.txt")') == "/c/a b.txt"
     assert hl.undress("/c/a.txt") == "/c/a.txt"
+
+
+# ---- #1566: the tables of the charts by document also lacked the Document ID before the Document -------------------
+
+
+def test_document_ids_are_read_from_the_table_the_charts_came_from(tmp_path):
+    p = tmp_path / "in.csv"
+    p.write_text('Document ID,Document,Form\n1,"=hyperlink(""/c/a.txt"")",x\n2,/c/b.txt,y\n1,/c/a.txt,z\n', encoding="utf-8")
+    assert hl.document_ids(str(p)) == {"/c/a.txt": "1", "/c/b.txt": "2"}
+    q = tmp_path / "no_ids.csv"
+    q.write_text("Document,Form\n/c/a.txt,x\n", encoding="utf-8")
+    assert hl.document_ids(str(q)) == {}
+
+
+def test_the_document_id_goes_before_the_document_and_the_document_is_a_link(tmp_path):
+    p = tmp_path / "chart.csv"
+    p.write_text("Document,Adjective (JJ)\n/c/a.txt,181\n/c/b.txt,4\n", encoding="utf-8")
+    assert hl.link_documents(str(p), {"/c/a.txt": "1", "/c/b.txt": "2"})
+    assert p.read_text(encoding="utf-8").splitlines() == [
+        "Document ID,Document,Adjective (JJ)",
+        '1,"=hyperlink(""/c/a.txt"")",181',
+        '2,"=hyperlink(""/c/b.txt"")",4',
+    ]
+
+
+def test_a_table_that_has_the_document_id_keeps_it(tmp_path):
+    p = tmp_path / "t.csv"
+    p.write_text("Document ID,Document,Lemma\n1,/c/a.txt,may\n", encoding="utf-8")
+    assert hl.link_documents(str(p), {"/c/a.txt": "7"})
+    assert p.read_text(encoding="utf-8").splitlines() == ["Document ID,Document,Lemma", '1,"=hyperlink(""/c/a.txt"")",may']
+
+
+def test_without_ids_only_the_links_are_added(tmp_path):
+    p = tmp_path / "t.csv"
+    p.write_text("Document,N\n/c/a.txt,3\n", encoding="utf-8")
+    assert hl.link_documents(str(p), {})
+    assert p.read_text(encoding="utf-8").splitlines() == ["Document,N", '"=hyperlink(""/c/a.txt"")",3']
