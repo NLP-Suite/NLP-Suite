@@ -2,46 +2,28 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 16 Dec 2026. v1.6.59, the course release, published 15 Dec (1.6.57 and 1.6.58, never published, are in its CHANGELOG section). 1.6.60 is ready on `release/1.6.60` (coralynnkc fork), waiting for Cora; 1.6.61 is ready on `release/1.6.61`, waiting for 1.6.60. Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 16 Dec 2026. v1.6.61 is published. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
-1. **Windows by hand, on the 1.6.59 zip** (Cora or a volunteer): the checklist below. Nobody has used the app on a real Windows machine since 1.6.42; CI covers layout and display scaling, not SmartScreen or what a first model download looks like to someone waiting.
-2. **The documentation site** [Documentation site], live since 16 Dec (https://nlp-suite.github.io/NLP-Suite/): tell Roberto (draft in Cora's notes). The app's and README's links to the wiki point at the site from 1.6.60, and `publish-wiki.yml` is gone, so the GitHub wiki no longer changes.
+1. **Windows by hand, on the 1.6.61 zip** (Cora or a volunteer): the checklist below. Nobody has used the app on a real Windows machine since 1.6.42; CI does not cover SmartScreen or what a first model download looks like to someone waiting.
+2. **Tell Roberto about the documentation site** (draft in Cora's notes), and that it replaced the wiki.
 3. **Sample corpora** for the course [Course needs] (Cora).
 
-## 1.6.60, in order
+## 1.6.62
 
-All on one branch, `release/1.6.60`, one commit per item. Release checks that count run on **NLP-Suite/NLP-Suite**, on the exact commit that gets tagged: `build-installers.yml` publishes only the zips of a passing run in its own repository. A run on the fork first is a rehearsal.
+It lands during the course: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line.
 
-**Rule for this release:** it lands during the course, so no default model, parser or algorithm changes. An output changes only where the old one was wrong, and the CHANGELOG says so.
-
-Done on the branch, in its CHANGELOG section: verb voice (#1561), the statistics' Sum header, the model tools offline, one download window, running-time estimates, the statistics' csv read once, the text classifier's charts (#1834), plainer messages in the course tools, help links to the documentation site, input and output in sentence case.
-
-Left out, with the measurements in future-work:
-
-6. **Excel charts' workbooks**, about half of an N-grams run [Performance]: measured 16 Dec. openpyxl's own cell writing is the cost; its write-only mode saved 3%, not the 25% asked for. Only fewer rows (a change to the workbooks) or a writer of our own would gain much.
-11. **A newer GLiNER** beside `gliner_medium-v2.1`, as an option, never the default [Found for 1.6.60]: the 8 Dec score of 57.9 could not be reproduced (its gold selection was not recorded), so no candidate could be measured against it; the evaluation has to be written down first.
-
-**Before the tag, by a person:** what the Windows check finds (Before classes, 1).
-
-**After 1.6.60 is published:** turn the GitHub wiki off, after asking Cora (Settings > Features > Wikis on NLP-Suite/NLP-Suite); `docs/wiki/` stays, as the source of the site's pages.
-
-Not in 1.6.60: the windows left in the old look (Excel charts, Data manipulation, PC-ACE data analysis and validation, DB SQL; Cora, 9.8); Google Earth Pro, which goes before June 2027 (Deadlines); SRL (no maintained replacement found on 16 Dec either); the CTk conversion and the settings files.
-
-## 1.6.61
-
-On `release/1.6.61` (coralynnkc fork), cut from 1.6.60's commit (b8406ac8), one commit per item; `lib/release_version.txt` says 1.6.61. **Not tagged before 1.6.60 is published:** its release checks need 1.6.60 as the baseline. Then: the release checks on NLP-Suite/NLP-Suite with `baseline` 1.6.60, and Cora's go.
-
-Done on the branch, in its CHANGELOG section: the TIPS offline as a copy of the documentation site (the pdfs removed, in a commit of their own), "Edit this page" links, the CoNLL table search for passive verbs (#1561), a file open in Excel (#572), fewer first-time popups (#580), the Excel charts' file-name check, dialog prose, the NER evaluation script and its scores, running times one by one, INPUT DIR back in capitals, Run no longer red at opening, and 1.6.60's CHANGELOG references to #580 and #1561 corrected. PDF to Word on the Mac was already fixed in 1.6.59.
-
-Left out: #1836 and #1835, the two small charts (item 11, if time allowed; not started).
-
-**Decisions for Cora before the tag:** whether the TIPS go as html in place of the pdfs (printing a TIPS is then from the browser, and the offline copy has no search); the popups that stay (the Analysis start/end boxes that close themselves, the "Output files" warning, Shape of stories' three sliders) [First-time popups].
+1. **The 17 security alerts**, all in the documentation site's build tools [Documentation site].
+2. **What the Windows check finds.**
+3. **Dialog prose** in the windows not reached yet [Dialog prose].
+4. **The doubtful popups** (#580), once Cora decides [First-time popups].
+5. If time allows: #1836 and #1835, two small charts.
 
 ## Later, or not at all
 
-- The `docs-site` branch is gone (15 Dec): all of it was on `roberto` but four wiki pages, which are on `docs/wiki-pages`.
+- Four unmerged wiki pages are on the branch `docs/wiki-pages`: merge them into `docs/wiki/` or drop them.
+- **The windows in the old look**, the settings files and the hubs [UI overhaul].
 - **SRL** (#129) [SRL, SVO, OpenIE].
 - **A non-CoreNLP path** for OpenIE, dates and the gender annotator: little gain, since the zip bundles Java and clauses, quote attribution and SVO's enhanced dependencies already run on Stanza [Outdated NLP tools and models, Proposed order].
 - **The updater's other limit:** no resume of a broken download [The updater].
@@ -56,7 +38,6 @@ Left out: #1836 and #1835, the two small charts (item 11, if time allowed; not s
 
 - His notes, triaged 3 Dec: send him the "his call" list (wishlist or close) and the 1.6.56 analysis features to confirm [Open issues, Roberto's notes].
 - #1566's "Normalize" label.
-- Removing `NLP_welcome_main` and `DB_PCACE_data_analysis_tabbed_main`, which nothing opens [UI overhaul].
 
 ## Only if needed
 
@@ -65,11 +46,12 @@ Left out: #1836 and #1835, the two small charts (item 11, if time allowed; not s
 
 ## Windows check by hand (Before classes, 1)
 
-CI covers the rest (sweep, bundle gate, layout at 1920x1080, gallery, self-updater). By hand, on the 1.6.59 zip:
+CI covers the rest (sweep, bundle gate, layout at 1920x1080, gallery, self-updater). By hand, on the 1.6.61 zip:
 
 1. The menu from the zip, and the first run of each tool that downloads models: BERT NER, BERTopic, fastcoref and Stanza coreference, WSI with BERT, a first Stanza download (#1704), a CoreNLP parse with the bundled JRE.
 2. Shape of Stories with Hierarchical Clustering; NRC and SentiWordNet; #1705's start-up popups (the menu with an empty `config/`, each Setup GUI); the logo.
 3. The self-updater from an older install (1.6.46 or 1.6.47) through the Windows (PowerShell) swap script. Read `%TEMP%\NLP_Suite_update.log`.
-4. MALLET 2.1: build a Java runtime with `jdk.jshell` by the jlink command in future-work's MALLET 2.1, put it in place of the zip's `jre`, then run Topic modeling via MALLET with 2.1.1 (`mallet.bat`) and one CoreNLP parse. Compare the CoreNLP output with the bundled JRE's.
+4. Topic modeling with MALLET, which the zip brings, and a csv open in Excel while a tool needs it (the message should name the file).
+5. A TIPS with the internet off: it opens in the browser from the zip.
 
 Ask students who report update problems to send the update log to coralynn.yang@emory.edu.

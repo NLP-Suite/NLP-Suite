@@ -875,7 +875,7 @@ def test_size_text():
 
 
 def test_model_tools_no_longer_ask_about_the_internet_before_every_run():
-    # they asked whether or not the model was on disk, and No ended the run (docs/future-work.md, Found for 1.6.60);
+    # they asked whether or not the model was on disk, and No ended the run (docs/future-work.md);
     # the network tools (geocoding, DBpedia, YAGO, websites) keep the question
     src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
     for name in (

@@ -85,7 +85,7 @@ def test_the_sum_is_headed_sum_not_count():
 
 
 def test_the_csv_is_read_once_not_once_per_column():
-    # compute_csv_column_statistics_NoGroupBy read the whole csv again for each column (future-work, Found for 1.6.60)
+    # compute_csv_column_statistics_NoGroupBy read the whole csv again for each column (future-work)
     (func,) = [n for n in _tree.body if getattr(n, "name", "") == "compute_csv_column_statistics_NoGroupBy"]
     for loop in [n for n in ast.walk(func) if isinstance(n, ast.For)]:
         calls = [n for n in ast.walk(loop) if isinstance(n, ast.Call)]
