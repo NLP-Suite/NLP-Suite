@@ -120,11 +120,11 @@ What QTM 446W (spring 2027, from 11 Jan) asks of the Suite.
 
 ### First-time popups (#580, 1.6.61)
 
-Every popup of a first run was recorded for 1.6.61 (16 Dec; not on CoreNLP paths), and the ones that repeated the window were removed. Kept: licence, downloads, long runs, wrong results. Kept but doubtful, Cora's call:
+Every popup of a first run was recorded for 1.6.61 (16 Dec; not on CoreNLP paths), and the ones that repeated the window were removed. Kept: licence, downloads, long runs, wrong results. To change in 1.6.62 (Cora, 16 Dec; PLAN):
 
 - the "Analysis start" and "Analysis end" boxes that close themselves (2 per step: 6 in SVO and in Shape of stories);
 - "Output files", which gives the count and says the folder opens;
-- Shape of stories' three sliders in turn, each preset to its recommended value: they could be rows of the window.
+- Shape of stories' three sliders in turn, each preset to its recommended value.
 
 ## Performance
 
