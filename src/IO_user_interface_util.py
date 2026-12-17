@@ -57,7 +57,7 @@ def timed_alert(
     time_needed=False,
     extraLine="",
     printInCommandLine=True,
-    startTime="",
+    startTime: float | str = "",
     silent=False,
 ):
     said = message_text  # before the time is added
@@ -65,7 +65,7 @@ def timed_alert(
         # time has year [0], month [1], dat [2], hour [3], minute [4], second [5] & more
         time_report = time.localtime()
         message_text = message_text + " " + str(time_report[3]) + ":" + str(time_report[4])
-        if startTime != "":
+        if not isinstance(startTime, str):  # a time.time() from the start message
             endTime = time.time()
             totalTime = endTime - startTime  # in number of seconds
             hours, minutes, seconds, time_message = convert_time(totalTime)

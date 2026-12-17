@@ -28,6 +28,7 @@ import GUI_IO_util
 import GUI_theme_util as theme
 import IO_files_util
 import IO_user_interface_util
+import progress_window_util
 
 
 # what each group's menu shows to run all its analyses; it showed "*" (UI review, 7 Dec)
@@ -287,6 +288,8 @@ def run():
         print(">>> Corpus Profiler: opening it...")
         if not IO_files_util.open_in_desktop(summary_abs):
             print("Corpus Profiler: could not auto-open the summary. Open it manually:\n  " + summary_abs)
+        # the progress window's last screen: the profile folder (made new for each run) and its count (1.6.62)
+        progress_window_util.report_folder(outputDir, opened=1)
 
         IO_user_interface_util.timed_alert(
             GUI_util.window,

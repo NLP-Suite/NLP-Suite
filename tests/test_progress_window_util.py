@@ -35,6 +35,13 @@ def opened(monkeypatch):
     return runs
 
 
+def now():
+    """The run under way (a test calls it only inside one)."""
+    run = pw.current()
+    assert run is not None
+    return run
+
+
 def sent(run, key):
     return [m[key] for m in run.process.sent if key in m]
 
@@ -59,7 +66,8 @@ def test_step_of(text, step):
     ["Processing file 12/300 a b.txt", "Processing file  12 \\ 300 a b.txt", "OCR processing file 12/300 a b.txt"],
 )
 def test_document_lines(line):
-    assert pw.DOCUMENT.match(line).groups() == ("12", "300", "a b.txt")
+    found = pw.DOCUMENT.match(line)
+    assert found is not None and found.groups() == ("12", "300", "a b.txt")
 
 
 def test_duration():
@@ -68,7 +76,7 @@ def test_duration():
 
 def test_a_run_shows_its_step_documents_and_result(opened, tmp_path, capsys):
     def tool():
-        run = pw.current()
+        run = now()
         assert run.message("Started running BERT NER at", "It may take 3 minutes. Please, be patient...")
         for i in (1, 2, 3):
             print(f"Processing file {i}/3 doc{i}.txt")  # noqa: T201 (what the tools print)
@@ -94,13 +102,13 @@ def test_a_run_stopped_by_a_message_opens_no_window(opened):
 
 
 def test_a_run_that_stops_after_its_start_just_closes(opened):
-    pw.with_progress_window(lambda: pw.current().message("Started running X at"))()
+    pw.with_progress_window(lambda: now().message("Started running X at"))()
     assert sent(opened[0], "quit") and not sent(opened[0], "done")
 
 
 def test_an_error_closes_the_window_and_is_raised(opened):
     def tool():
-        pw.current().message("Started running X at")
+        now().message("Started running X at")
         raise KeyError("column")
 
     before = sys.stdout
@@ -112,8 +120,8 @@ def test_an_error_closes_the_window_and_is_raised(opened):
 
 def test_the_next_run_closes_the_last_window(opened):
     def tool():
-        pw.current().message("Started running X at")
-        pw.current().message("Finished running X at")
+        now().message("Started running X at")
+        now().message("Finished running X at")
 
     run = pw.with_progress_window(tool)
     run()
@@ -126,8 +134,8 @@ def test_hidden_while_a_dialog_waits(opened):
     from tkinter import commondialog
 
     def tool():
-        pw.current().message("Started running X at")
-        commondialog.Dialog.show(FakeDialog())
+        now().message("Started running X at")
+        commondialog.Dialog.show(FakeDialog())  # pyright: ignore[reportArgumentType] (a stand-in)
 
     class FakeDialog:
         def _fixoptions(self):
@@ -152,7 +160,7 @@ def test_a_window_whose_process_ended_does_not_stop_the_analysis():
         stdin = io.StringIO()
 
     Gone.stdin.close()
-    run.process = Gone()
+    run.process = Gone()  # pyright: ignore[reportAttributeAccessIssue] (a stand-in for the window's process)
     assert run.send(step="X") is False
 
 
@@ -212,7 +220,7 @@ def test_closed_by_the_user_stays_closed_until_the_result():
 
 
 def test_step_names_start_with_a_capital(opened):
-    pw.with_progress_window(lambda: pw.current().message("Started running the lemma/filter algorithm at"))()
+    pw.with_progress_window(lambda: now().message("Started running the lemma/filter algorithm at"))()
     assert sent(opened[0], "step") == ["The lemma/filter algorithm"]
 
 
@@ -242,8 +250,23 @@ def test_nested_lists_of_output_files_count_their_files():
 
 def test_documents_read_together_are_shown_as_one_batch(opened):
     def tool():
-        pw.current().message("Started running Stanza depparse annotator at")
+        now().message("Started running Stanza depparse annotator at")
         print("Processing documents 1-30/300")  # noqa: T201
 
     pw.with_progress_window(tool)()
     assert sent(opened[0], "batch") == [[1, 30, 300]]
+
+
+def test_a_tool_without_OpenOutputFiles_gives_its_folder(opened, tmp_path):
+    (tmp_path / "sub").mkdir()
+    for name in ("a.csv", "sub/b.html", "sub/c.png"):
+        (tmp_path / name).write_text("x")
+
+    def tool():
+        now().message("Started running the Corpus Profiler at")
+        assert pw.report_folder(str(tmp_path), opened=1)
+
+    pw.with_progress_window(tool)()
+    (done,) = sent(opened[0], "done")
+    assert done["text"].startswith("3 files produced, 1 of them opened now") and done["folder"] == str(tmp_path)
+    assert pw.report_folder(str(tmp_path)) is False  # no run under way

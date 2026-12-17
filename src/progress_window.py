@@ -266,7 +266,7 @@ def main():
     root.withdraw()  # shown once, where and how big it belongs: no blink of an empty window in a corner first
     no_dock_icon()
     if sys.platform == "darwin":  # shown without taking the keyboard from the tool
-        root.tk.call("::tk::unsupported::MacWindowStyle", "style", root._w, "document", "noActivates closeBox")
+        root.tk.call("::tk::unsupported::MacWindowStyle", "style", str(root), "document", "noActivates closeBox")
     place = [int(a) for a in sys.argv[1:3]] if len(sys.argv) > 2 else [None, None]
     Window(root, messages, *place)
     root.update_idletasks()

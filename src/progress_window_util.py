@@ -63,6 +63,16 @@ def count(files):
     return sum(count(f) if isinstance(f, (list, tuple)) else 1 for f in files)
 
 
+def report_folder(folder, opened=0):
+    """A tool that makes its files without OpenOutputFiles (the corpus profiler) gives its folder to the last screen:
+    every file in it and its subfolders counts as made by this run."""
+    run = current()
+    if run is None or not folder or not os.path.isdir(folder):
+        return False
+    made = sum(len(files) for _, _, files in os.walk(folder))
+    return run.files(made, opened, made, folder)
+
+
 def result_text(produced, opened, in_folder):
     """The last screen's words: how many files this run made, and which of them opened."""
     if not produced:
