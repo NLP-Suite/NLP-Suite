@@ -42,6 +42,9 @@ spacytextblob
 spacy-langdetect
 
 # Transformers / deep learning (all on torch)
+# torch is held below 2.16 (17 Dec 2026): 2.16 no longer opens the older model files Stanza and the BERT tools
+# download (UnpicklingError) and has no torch.jit.script (GLiNER). Raise it only after a full tool sweep.
+torch<2.16
 # transformers >= 5.10 fixes every open advisory (remote-code paths, save_pretrained path traversal, the custom
 # generation code downloaded before trust consent). 5.x needs Python 3.11 (1.6.47). Before 1.6.47 it was held at
 # 4.51.3 by bert-extractive-summarizer, which is gone (nothing called it).

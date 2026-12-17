@@ -282,6 +282,8 @@ Open problems: the disabled comboboxes (UI overhaul) and Windows on Tk 9 (Python
 
 ### Dependencies
 
+**Lock the versions a release is built with.** The build takes the newest of every library without a pin, so two builds a few hours apart differ: on 17 Dec torch 2.16 came out between the 1.6.62 rehearsal and its official checks and stopped every model-based tool (held at `torch<2.16` in `requirements.txt`; to lift it, Stanza and GLiNER must support it). A constraints file written by the last passing build would stop this.
+
 Dependabot has no open alert on the app's requirements (16 Dec; the 17 open are the docs site's, Documentation site); re-read it when a requirement changes. It does not see the SRL env (`setup_SRL.py`: `transformer-srl==2.4.6`, torch 1.7, allennlp, spaCy 2, Python 3.8): old, with advisories of its own, but opt-in and local, with no newer release to move to. The moves Python 3.11 brought (python-dateutil 4, datasets 5.2, numpy 2.4, scikit-learn 1.9, scipy 1.17) are not pinned: the 1.6.47 sweep showed no change from them.
 
 ## Looks dead, is not
