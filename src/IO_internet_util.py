@@ -551,7 +551,7 @@ def _run_with_progress(work, window=None, *, title="Please wait", message="", wa
         while thread.is_alive():
             if box is not None:
                 if watch_dirs and status is not None:
-                    status.config(text="Downloaded so far: " + str(downloaded_mb(watch_dirs)) + " MB")
+                    status.configure(text="Downloaded so far: " + str(downloaded_mb(watch_dirs)) + " MB")
                 box.update()
             thread.join(poll_seconds)
     finally:

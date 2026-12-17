@@ -354,6 +354,8 @@ class _FakeTk:
                 pass
 
             def __getattr__(self, name):
+                if name == "config":  # as a CustomTkinter widget does: only configure works
+                    raise AttributeError("'config' is not implemented for CTk widgets")
                 return lambda *a, **k: outer.events.append(name)
 
         class _Toplevel(_Widget):
@@ -392,6 +394,46 @@ class TestProgressWindowOnMac:
     def test_the_window_still_blocks_a_second_run_and_closes(self, monkeypatch):
         events = self._run(monkeypatch)
         assert "grab_set" in events and events[-1] == "destroy"
+
+
+    def test_the_mb_so_far_are_written_while_the_download_runs(self, monkeypatch, tmp_path):
+        """The status line is a CustomTkinter label since 1.6.62, and .config() on one raises: every model
+        download stopped there, and the tools that needed the model with it (found by the tool sweep)."""
+        events = []
+        fake = _FakeTk(events)
+        monkeypatch.setattr(net, "download_box", lambda window, title, message: (fake.Toplevel(), fake.Label()))
+        net.run_with_progress(lambda: time.sleep(0.1), window=object(), watch_dir=str(tmp_path), poll_seconds=0.01)
+        assert "configure" in events and events[-1] == "destroy"
+
+
+_REAL_DOWNLOAD = """
+import sys, time, tkinter
+sys.path.insert(0, sys.argv[1])
+try:
+    root = tkinter.Tk()
+except tkinter.TclError:
+    print("NO DISPLAY")
+    sys.exit(0)
+import IO_internet_util
+IO_internet_util.run_with_progress(lambda: time.sleep(0.5), root, title="t", message="m", watch_dir=sys.argv[2])
+print("DONE", len(root.winfo_children()))
+"""
+
+
+def test_the_real_download_window_lives_through_a_download(tmp_path):
+    """The same with the real widgets, in a process of its own (conftest stubs them here)."""
+    import subprocess
+    import sys
+
+    import pytest
+
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+    done = subprocess.run(
+        [sys.executable, "-c", _REAL_DOWNLOAD, src, str(tmp_path)], capture_output=True, text=True, timeout=120
+    )
+    if "NO DISPLAY" in done.stdout or "No module named 'customtkinter'" in done.stderr:
+        pytest.skip("needs a display and CustomTkinter")
+    assert done.stdout.split() == ["DONE", "0"], done.stderr[-2000:]
 
 
 class TestDownloadMessage:
