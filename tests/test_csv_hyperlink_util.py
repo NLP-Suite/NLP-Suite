@@ -43,7 +43,9 @@ def test_undress():
 
 def test_document_ids_are_read_from_the_table_the_charts_came_from(tmp_path):
     p = tmp_path / "in.csv"
-    p.write_text('Document ID,Document,Form\n1,"=hyperlink(""/c/a.txt"")",x\n2,/c/b.txt,y\n1,/c/a.txt,z\n', encoding="utf-8")
+    p.write_text(
+        'Document ID,Document,Form\n1,"=hyperlink(""/c/a.txt"")",x\n2,/c/b.txt,y\n1,/c/a.txt,z\n', encoding="utf-8"
+    )
     assert hl.document_ids(str(p)) == {"/c/a.txt": "1", "/c/b.txt": "2"}
     q = tmp_path / "no_ids.csv"
     q.write_text("Document,Form\n/c/a.txt,x\n", encoding="utf-8")
@@ -65,7 +67,10 @@ def test_a_table_that_has_the_document_id_keeps_it(tmp_path):
     p = tmp_path / "t.csv"
     p.write_text("Document ID,Document,Lemma\n1,/c/a.txt,may\n", encoding="utf-8")
     assert hl.link_documents(str(p), {"/c/a.txt": "7"})
-    assert p.read_text(encoding="utf-8").splitlines() == ["Document ID,Document,Lemma", '1,"=hyperlink(""/c/a.txt"")",may']
+    assert p.read_text(encoding="utf-8").splitlines() == [
+        "Document ID,Document,Lemma",
+        '1,"=hyperlink(""/c/a.txt"")",may',
+    ]
 
 
 def test_without_ids_only_the_links_are_added(tmp_path):
