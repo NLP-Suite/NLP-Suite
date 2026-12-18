@@ -109,7 +109,6 @@ Docusaurus on GitHub Pages, https://nlp-suite.github.io/NLP-Suite/, live since 1
 - **In the app:** a TIPS menu opens the live page when it answers (3 s), else the offline copy in the zip's `TIPS/`, else a user's own pdf of that name, else a message with the address (`TIPS_site_util`).
 - **The offline copy** (`sync.py --offline-build TIPS`) uses Docusaurus's experimental hash router: check it at each upgrade (`docs-offline.yml` opens all 125 TIPS in Edge and Chrome). The one `TIPS_NLP_<name>.html` per TIPS must sit beside `index.html`: Safari refuses a page opened from disk that goes up a folder. Build with its own `node_modules`; a symlinked one crashed every page. Safari was checked on 4 pages, Firefox not at all.
 - **Open:** an offline search (the search plugin fails a hash-router build); interactive parts (a sample input and its output, a picture of the menu's categories); one look shared with the menu and the course site (cards for each tool).
-- **Security alerts** (17 on 16 Dec: 3 critical, 8 high, 5 medium, 1 low): all in `docs-site/package-lock.json` (tinypool, websocket-driver, serialize-javascript, css-what, uuid), none in the app's requirements. Planned for 1.6.62: update the packages to the fixed versions, then rebuild and check both copies of the site.
 
 ## Course needs
 
@@ -124,7 +123,7 @@ Left after 1.6.62's progress window and restyled popups:
 
 - A tool that prints no "Processing file i/n" lines gets a moving bar, not a count. The old-look windows' popups are not restyled.
 - Stanza's language menu promises Esc for all languages; Esc does nothing (as before).
-- The output folder no longer opens by itself: Cora to confirm.
+- The CoNLL table analyzer skips the clause analysis when the table's file name lacks "CoNLL" (seen 17 Dec, not fixed).
 
 ## Performance
 
@@ -184,9 +183,8 @@ Counts and titles: `gh issue list`. Partly done: #580 (Popups during a run), #88
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1616 | Progress indicator never shows "complete" | Needs info | 1.6.62's progress window ends on "Finished in"; close on release |
 | 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
-| 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | ID and links done in 1.6.62; the "Normalize" label waits for Roberto |
+| 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | ID and links shipped in 1.6.62; open for the "Normalize" label (Roberto) |
 
 ### Roberto's notes (2021–2024)
 
@@ -206,7 +204,6 @@ Roberto's own notes (`Emory-NLP`), triaged on 3 Dec, sorted by what to do with e
 - Data and knowledge bases: #186, #481, #496, #497, #498, #770, #825, #1491.
 - Other analyses: #310, #860, #862, #1106, #1502, #1515.
 - The suite itself: #887, #979, #1330.
-- Done in 1.6.61, to close when it is published: #572 (a file open in Excel), #1561 (the passive search), #580 (first-run popups; partly 1.6.62).
 - Mostly done or overtaken: #768 (BERT: NER, coreference, embeddings and sentiment exist); #882 (NER output: IBM gone, GLiNER writes the shared layout); #884 and #989 (audio and videos); #581 (Harry Potter notebook).
 
 ## Tech debt

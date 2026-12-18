@@ -2,22 +2,21 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 17 Dec 2026. v1.6.61 is published; 1.6.62 is ready on the fork for its release checks. Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 17 Dec 2026. v1.6.62 is published. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
-1. **Windows by hand, on the 1.6.61 zip** (Cora or a volunteer): the checklist below. Nobody has used the app on a real Windows machine since 1.6.42; CI does not cover SmartScreen or what a first model download looks like to someone waiting.
+1. **Windows by hand, on the 1.6.62 zip** (Cora or a volunteer): the checklist below. Nobody has used the app on a real Windows machine since 1.6.42; CI does not cover SmartScreen or what a first model download looks like to someone waiting.
 2. **Sample corpora** for the course, only if weeks 1 and 2 need more than `lib/sampleData` [Course needs] (Cora, undecided).
 
-## 1.6.62
+## 1.6.63, only if something needs it
 
-It lands during the course: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line.
+1.6.62 is the stopping point for the course: no release is planned. If the Windows check or a student finds a real problem, it goes here, under the same rule: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line. Candidates, in order:
 
-On `release/1.6.62` (coralynnkc fork), one commit per item. Done: the security alerts, one progress window (#580, #1616), Shape of stories' recommended values, the Document ID and links of the charts by document (#1566), the Suite's own popups in the tools' look, the gallery's Popups [Popups during a run], and the first-run speed on Windows measured [Opening a GUI]. Left:
-
-1. **The release checks** on NLP-Suite/NLP-Suite with baseline 1.6.61, then promote and tag [Release checks].
-2. **What the Windows check finds.**
-3. If time allows: dialog prose in the windows not reached yet [Dialog prose].
+1. **Lock the library versions a release is built with** (torch 2.16 broke the first 1.6.62 checks) [Python, Tcl/Tk and dependencies].
+2. **CoNLL table analyzer** skips the clause analysis when the file name lacks "CoNLL".
+3. **Stanza's language menu** promises Esc for all languages; Esc does nothing [Popups during a run].
+4. Dialog prose in the windows not reached yet [Dialog prose].
 
 ## Later, or not at all
 
