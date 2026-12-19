@@ -214,12 +214,22 @@ for _t in _texts:
 
 
 def _smoke_one(target, config_dir=None):
-    env = dict(os.environ)
+    # the GUIs print "↗", "…": on Windows the child wrote them in the console code page and the parent decoded
+    # with cp1252, the decoding failed in subprocess's reader thread and p.stdout came back None (TypeError
+    # below, the whole smoke stopped). Both ends now use UTF-8, as gui_harness_util.run_bounded already
+    # tolerates with errors="replace" (found running the 1.6.62 Windows check, 19 Dec 2026).
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     if config_dir:
         env["NLP_SMOKE_CONFIG_DIR"] = config_dir
     try:
         p = subprocess.run(
-            [sys.executable, "-c", _HARNESS, _SRC, target], capture_output=True, text=True, timeout=180, env=env
+            [sys.executable, "-c", _HARNESS, _SRC, target],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+            env=env,
         )
     except subprocess.TimeoutExpired:
         return False, [], "(timed out)"
