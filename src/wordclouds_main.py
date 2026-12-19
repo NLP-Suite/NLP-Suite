@@ -271,7 +271,7 @@ def clear(e):
     wordclouds_var.set("Python WordCloud")
     font_var.set("Default")
     differentColumns_differentColor_var.set(0)
-    differentColumns_differentColor_checkbox.config(state="normal")
+    differentColumns_differentColor_checkbox.configure(state="normal")
     wordcloud_title_var.set("")
     selectedImage_var.set("")
     use_contour_only_var.set(1)

@@ -545,7 +545,6 @@ def check_csv_file_headers(csv_file):
         geocode_locations_var.set(0)
         geocode_locations_checkbox.configure(state="disabled")
         geocode_locations = 0
-        geocode_locations_checkbox.config(state="disabled")
     elif location_menu_var.get() == "":
         mb.showwarning(
             title="Warning",

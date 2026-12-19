@@ -4,6 +4,11 @@ The most recent release is at the top. Each release's bullets are shown as **"Wh
 on the corresponding GitHub Release page (the top section is added automatically by the
 release workflow). Keep the newest version's section at the very top and update it before tagging.
 
+## Unreleased (for a 1.6.63, if one is made)
+
+### Right results
+- **GIS: the Geocode checkbox is greyed out again for a csv that is already geocoded, and Word clouds' Clear works.** Both called an old Tk method that the tools' new checkboxes do not have, so GIS raised an error while checking the csv's columns (the checkbox stayed active, the maps were still made) and Clear in Word clouds stopped with an error. Found by the Windows tool sweep of 1.6.62.
+
 ## v1.6.62
 
 ### Fewer interruptions
