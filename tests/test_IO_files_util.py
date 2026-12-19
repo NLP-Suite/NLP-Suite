@@ -703,9 +703,13 @@ def test_open_each_reports_what_it_could_not_open(tmp_path):
     bad = tmp_path / "bad.html"
     bad.write_text("<p>", encoding="utf-8")
     long_dir = tmp_path / ("d" * 120) / ("e" * 120)
-    long_dir.mkdir(parents=True)
-    (long_dir / "f.csv").write_text("a\n", encoding="utf-8")
     long_name = str(long_dir / "f.csv")
+    # make the file through Windows' extended-length prefix: without it, on a Windows with long paths off (the
+    # default, and the students' machines) the test failed in its own setup (WinError 3), before reaching the code
+    prefix = "\\\\?\\" if sys.platform == "win32" else ""
+    os.makedirs(prefix + str(long_dir))
+    with open(prefix + long_name, "w", encoding="utf-8") as f:
+        f.write("a\n")
     opened = []
 
     def fake_open(window, f):

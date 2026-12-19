@@ -157,7 +157,8 @@ def test_a_moved_sweep_still_normalizes_its_original_folder(tmp_path):
     (moved / "meta.json").write_text(json.dumps({"out": "/scratch/sweep"}))
     roots = tc.roots_of(str(moved))
     assert tc.norm_path("/scratch/sweep/a.csv", roots) == "<OUT>/a.csv"
-    assert tc.norm_path(str(moved / "a.csv"), roots) == "<OUT>/a.csv"
+    # the folder is what is replaced; the separator after it is the platform's (a backslash on Windows)
+    assert tc.norm_path(str(moved / "a.csv"), roots) == os.path.join("<OUT>", "a.csv")
 
 
 def test_files_named_after_unstable_names_are_compared_by_count(tmp_path):

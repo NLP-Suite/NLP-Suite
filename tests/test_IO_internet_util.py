@@ -944,7 +944,12 @@ def test_a_finished_file_is_not_counted_twice(tmp_path):
     (blobs / "abc").write_bytes(b"x" * 2 * 1024 * 1024)
     snapshot = tmp_path / "snapshots" / "rev"
     snapshot.mkdir(parents=True)
-    os.symlink(blobs / "abc", snapshot / "model.safetensors")
+    try:
+        os.symlink(blobs / "abc", snapshot / "model.safetensors")
+    except OSError as e:  # Windows makes links only for an administrator or in Developer Mode (WinError 1314)
+        import pytest
+
+        pytest.skip("cannot make a symbolic link here: %s" % e)
     assert net.folder_size_mb(str(tmp_path)) == 2
 
 
