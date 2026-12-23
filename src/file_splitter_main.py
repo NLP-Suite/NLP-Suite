@@ -152,7 +152,17 @@ def run():
                 return
             # split file length --------------------------------------------------------------------------------------
             elif splitByFileLength:
-                specialOutputPath = inputDir + os.sep + "split_files_" + split_docLength + "_" + title
+                import file_splitter_ByLength_util
+
+                try:
+                    # beside the document when a single file is the input: with no input folder the path began at the
+                    # root of the disk
+                    specialOutputPath, short_title = file_splitter_ByLength_util.split_names(
+                        inputDir or os.path.dirname(file), "split_files_" + split_docLength + "_", title
+                    )
+                except file_splitter_ByLength_util.PathTooLongError as e:
+                    mb.showerror(title="Path too long", message=str(e))
+                    return
                 # no matter what the input of outputfile is, it will always generate a subfile that includes all output
                 if not os.path.exists(specialOutputPath):
                     os.mkdir(specialOutputPath)
@@ -164,10 +174,15 @@ def run():
                         + " - requires a valid number of words for splitting the document.\n\nPlease, enter a value and try again.",
                     )
                     return
-                import file_splitter_ByLength_util
 
                 file_splitter_ByLength_util.split_byLength(
-                    GUI_util.window, inputDir, file, specialOutputPath, maxLength=int(split_docLength), inSentence=True
+                    GUI_util.window,
+                    inputDir,
+                    file,
+                    specialOutputPath,
+                    maxLength=int(split_docLength),
+                    inSentence=True,
+                    title=short_title,
                 )
             # split keyword --------------------------------------------------------------------------------------
             elif splitByKeyword:

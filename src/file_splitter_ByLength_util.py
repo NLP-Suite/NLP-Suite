@@ -17,8 +17,10 @@ if (
 ):
     sys.exit(0)
 
+import hashlib
 import os
 import shutil
+import tkinter.messagebox as mb
 
 import GUI_util
 
@@ -26,38 +28,45 @@ import GUI_util
 import IO_user_interface_util
 import reminders_util
 
+SENTENCE_ENDS = ".!?"
+OTHER_SENTENCE_ENDS = "。！？｡؟۔।"  # Chinese and Japanese, Arabic, Urdu, Hindi
 
-# Jack Hester
-# the function is used to split a document longer than 100K characters since Stanford CoreNLP can only deal with text files of 100K characters max.
-def splitAt(text, index):
-    # consider ." !" ?" for speech
-    #   otherwise you end up with an unaccounted " in the next chunk of text
-    limit = sys.getrecursionlimit()
-    first_limit = limit
-    while True:
-        try:
-            if text[index] in [".", "!", "?"]:
-                return index
-            else:
-                return splitAt(text, index - 1)
-        except RecursionError:
-            IO_user_interface_util.timed_alert(
-                GUI_util.window,
-                4000,
-                "Warning",
-                "The file being split is a VERY large ("
-                + str(len(text))
-                + " characters) file.\n\nTo deal with such large a file, the system recursion limit will be temporarily doubled, then restored to its original limit.",
-                False,
-                "",
-                True,
-                "",
-                False,
-            )
-            # mb.showwarning("Warning", "The file being split is a VERY large (" + str(len(text)) + " characters) file.\n\nTo deal with such large a file, the system recursion limit will be temporarily doubled, then restored to its original limit.\n\nClick OK to continue processing...")
-            limit = limit * 2
-            sys.setrecursionlimit(limit)
-    sys.setrecursionlimit(first_limit)
+
+class PathTooLongError(OSError):
+    """No name short enough for Windows fits in the folder the split files go to."""
+
+
+def split_names(parent, prefix, title, windows=os.name == "nt"):
+    """(folder, title) for a document's split files: <parent>/<prefix><title>/<title>_1.txt. The title is there twice,
+    so on Windows, which refuses a folder over 247 characters and a file over 259 (long paths are off by default), a
+    long one is cut and given a few characters computed from the whole title, which keep two documents apart."""
+
+    def fits(name):
+        folder = os.path.abspath(os.path.join(parent, prefix + name))
+        return len(folder) <= 247 and len(os.path.join(folder, name + "_99999.txt")) <= 259
+
+    if not windows or fits(title):
+        return os.path.join(parent, prefix + title), title
+    stamp = "_" + hashlib.sha256(title.encode("utf-8", "replace")).hexdigest()[:6]
+    for length in range(len(title) - 1, 0, -1):
+        short = title[:length].rstrip(" .") + stamp
+        if fits(short):
+            return os.path.join(parent, prefix + short), short
+    raise PathTooLongError(
+        "The split files cannot be written: Windows allows 260 characters in a file's path, and this folder's path "
+        "is too long:\n\n" + str(parent) + "\n\nMove the documents to a folder with a shorter path and run again."
+    )
+
+
+def cut_position(text, start, last):
+    """Where to end the part of text that begins at start and may go up to last: the last sentence end between them,
+    or else the last space, or else last itself. It looks no further back than start: a sentence end before it was
+    used already, and going back to it made the same cut for ever."""
+    for marks in (SENTENCE_ENDS, OTHER_SENTENCE_ENDS, " \n\t"):
+        found = max(text.rfind(mark, start, last + 1) for mark in marks)
+        if found >= 0:
+            return found
+    return last
 
 
 # Jack Hester
@@ -86,7 +95,6 @@ def splitDocument_byLength(window, config_filename, filename_path, output_path="
     # Stanford_CoreNLP_parser_util does not pass the output dir
     if output_path == "":
         output_path = head
-    new_splitFiles_folder = output_path + os.sep + "split_files_" + str(maxLength) + "_" + filename[:-4]
     with open(filename_path, encoding="utf-8", errors="ignore") as F:
         text = F.read()
         length = len(text)
@@ -96,6 +104,13 @@ def splitDocument_byLength(window, config_filename, filename_path, output_path="
     F.close()
     if length > maxLength:
         # IO_user_interface_util.timed_alert(window, 2000, 'File split warning', 'The file ' + filename_path + ' was too long for ' + software + ' to process, and was split into sub-files and stored in the split_files sub-folder:\n\n' + new_splitFiles_folder)
+        try:
+            new_splitFiles_folder, title = split_names(
+                output_path, "split_files_" + str(maxLength) + "_", filename[:-4]
+            )
+        except PathTooLongError as e:
+            mb.showerror(title="Path too long", message=str(e))
+            raise
         if os.path.exists(new_splitFiles_folder):
             shutil.rmtree(new_splitFiles_folder)
         try:
@@ -103,28 +118,20 @@ def splitDocument_byLength(window, config_filename, filename_path, output_path="
         except Exception as e:
             print("error: ", e.__doc__)
         splits = [-1]  # start at -1 not 0 because of +1 later in loop
-        if inWords:
-            i = maxLength - 5
-        else:
-            i = maxLength - 2
+        step = max(1, maxLength - (5 if inWords else 2))
+        i = step
         while i < length:
-            i = splitAt(text, i)
+            i = cut_position(text, splits[-1] + 1, i)
             splits.append(i)
-            if inWords:
-                i = i + maxLength - 5
-            else:
-                i = i + maxLength - 2
-        splits.append(length - 1)
+            i = i + step
+        if splits[-1] < length - 1:
+            splits.append(length - 1)
         for i in range(1, len(splits)):
             # write output file
-            fname = os.path.basename(os.path.normpath(filename_path))
-
-            # SplitFile=os.path.join(output_path,fname).split('.txt')[0]+'_'+str(i)+'.txt'
-            SplitFile = os.path.join(new_splitFiles_folder, fname).split(".txt")[0] + "_" + str(i) + ".txt"
+            SplitFile = os.path.join(new_splitFiles_folder, title + "_" + str(i) + ".txt")
             with open(SplitFile, "w+", newline="", encoding="utf-8", errors="ignore") as sf:
                 sf.write(text[splits[i - 1] + 1 : splits[i] + 1])
                 filesToReturn.append(SplitFile)
-            sf.close()
         head, scriptName = os.path.split(os.path.basename(__file__))
         if (
             "SVO" in config_filename
@@ -158,7 +165,8 @@ def splitDocument_byLength(window, config_filename, filename_path, output_path="
 # contrary to the function splitDocument_byLength that carries out
 #   making the split_files subdirectory, for this function
 #   the creation of the directory is carried out in the calling script
-def split_byLength(window, input_path, filename, output_path, maxLength, inSentence=False):
+#   title is the name the split files start with, the document's own unless given (split_names shortens a long one)
+def split_byLength(window, input_path, filename, output_path, maxLength, inSentence=False, title=None):
     from Stanza_functions_util import (
         sentence_split_stanza_text,
         stanzaPipeLine,
@@ -167,19 +175,27 @@ def split_byLength(window, input_path, filename, output_path, maxLength, inSente
 
     # inSentence: no incomplete sentence in subfiles
     docname = os.path.split(filename)[1]
-    title = docname.partition(".")[0]  # get the title of the file(without path and .txt)
-    len_sentences = 0
+    if title is None:
+        title = docname.partition(".")[0]  # get the title of the file(without path and .txt)
+
+    def write_part(index, part):
+        path = os.path.join(output_path, title + "_" + str(index) + ".txt")
+        with open(path, "w", encoding="utf-8", errors="ignore") as subfile:
+            subfile.write(part)
+        return index + 1
+
     with open(filename, encoding="utf-8", errors="ignore") as F:
         text = F.read()
-        sentences = sentence_split_stanza_text(stanzaPipeLine(text))  # sentnece list of the input txt
-        len_sentences = len(sentences)
-    F.close()
-    if maxLength > len_sentences:
+    doc = stanzaPipeLine(text)
+    sentences = sentence_split_stanza_text(doc)  # sentence list of the input txt
+    if len(tokenize_stanza_text(doc)) <= maxLength:
         IO_user_interface_util.timed_alert(
-            window, 2000, "File split warning", "The length of file " + filename + " is less than " + str(maxLength)
+            window,
+            2000,
+            "File split warning",
+            "The file " + filename + " is not longer than " + str(maxLength) + " words: it is copied whole.",
         )
-        subfile = open(output_path + "/" + title + "_1" + ".txt", "w", encoding="utf-8", errors="ignore")
-        subfile.write(text)
+        write_part(1, text)
         return
     splitText = ""
     subfileIndex = 1
@@ -191,19 +207,12 @@ def split_byLength(window, input_path, filename, output_path, maxLength, inSente
             l += len(words)
         elif l + len(words) == maxLength:
             splitText += sent
-            subfile = open(
-                output_path + "/" + title + "_" + str(subfileIndex) + ".txt", "w", encoding="utf-8", errors="ignore"
-            )
-            subfile.write(splitText)
-            subfileIndex += 1
+            subfileIndex = write_part(subfileIndex, splitText)
             splitText = ""
             l = 0
         elif inSentence:  # the subfile's word count is less than max limit, but contain no incomplete sentences
-            subfile = open(
-                output_path + "/" + title + "_" + str(subfileIndex) + ".txt", "w", encoding="utf-8", errors="ignore"
-            )
-            subfile.write(splitText)
-            subfileIndex += 1
+            if splitText:  # empty when this sentence alone is over the limit: it gets a file of its own, whole
+                subfileIndex = write_part(subfileIndex, splitText)
             splitText = sent + " "
             l = len(words)
         else:
@@ -212,14 +221,7 @@ def split_byLength(window, input_path, filename, output_path, maxLength, inSente
                 words.index(words[diff - 1]) == diff - 1
             ):  # no other same word in the setence or that's the first occurrence of the word
                 splitText += sent.partition(words[diff - 1])[0] + sent.partition(words[diff - 1])[1]
-                subfile = open(
-                    output_path + "/" + title + "_" + str(subfileIndex) + ".txt",
-                    "w",
-                    encoding="utf-8",
-                    errors="ignore",
-                )
-                subfile.write(splitText)
-                subfileIndex += 1
+                subfileIndex = write_part(subfileIndex, splitText)
                 splitText = sent.partition(words[diff - 1])[2] + " "
                 l = len(words) - diff
             else:
@@ -230,19 +232,9 @@ def split_byLength(window, input_path, filename, output_path, maxLength, inSente
                 ):  # check each same word until the previous text reached the maxLength
                     subsent += restsent.partition(words[diff - 1])[0] + restsent.partition(words[diff - 1])[1]
                     restsent = restsent.partition(words[diff - 1])[2]
-                subfile = open(
-                    output_path + "/" + title + "_" + str(subfileIndex) + ".txt",
-                    "w",
-                    encoding="utf-8",
-                    errors="ignore",
-                )
-                subfile.write(splitText + subsent)
-                subfileIndex += 1
+                subfileIndex = write_part(subfileIndex, splitText + subsent)
                 splitText = restsent + " "
                 l = len(tokenize_stanza_text(stanzaPipeLine(restsent)))
 
     if len(splitText) > 0:
-        subfile = open(
-            output_path + "/" + title + "_" + str(subfileIndex) + ".txt", "w", encoding="utf-8", errors="ignore"
-        )
-        subfile.write(splitText)
+        subfileIndex = write_part(subfileIndex, splitText)

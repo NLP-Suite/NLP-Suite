@@ -8,6 +8,9 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ### Right results
 - **GIS: the Geocode checkbox is greyed out again for a csv that is already geocoded, and Word clouds' Clear works.** Both called an old Tk method that the tools' new checkboxes do not have, so GIS raised an error while checking the csv's columns (the checkbox stayed active, the maps were still made) and Clear in Word clouds stopped with an error. Found by the Windows tool sweep of 1.6.62.
+- **File splitter by number of words: the file is split whenever it is longer than the number typed.** The number of words was compared with the file's number of sentences, so a file of 500 sentences and 10,000 words, to be split every 1,000 words, came out whole, with a message that it was shorter than 1,000. A sentence longer than the limit no longer leaves an empty file before it. With a single file as input, the split files go to a folder beside it (the folder was looked for at the root of the disk).
+- **Long texts without full stops no longer stop CoreNLP and DBpedia.** A text too long for them is cut at the end of a sentence; one with no full stop, question or exclamation mark stopped with an error, and one with none for a long stretch never finished. It is now cut at the sentence marks of Chinese, Japanese, Arabic, Urdu and Hindi, or else at a space. Other texts are cut where they were.
+- **Splitting a file with a very long name works on Windows.** The name is used twice in the path of the split files, which could pass Windows' limit of 260 characters. A name that does not fit is now shortened; when the folder itself is too deep, a message says so.
 
 ## v1.6.62
 
