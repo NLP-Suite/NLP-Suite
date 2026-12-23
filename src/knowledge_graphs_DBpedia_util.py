@@ -17,7 +17,6 @@ if (
     sys.exit(0)
 
 import os
-import shutil
 import ssl
 
 from bs4 import BeautifulSoup
@@ -33,6 +32,28 @@ ssl._create_default_https_context = ssl._create_unverified_context
 
 SPOTLIGHT_URL = "http://api.dbpedia-spotlight.org/en/annotate"
 REQUEST_TIMEOUT = 30
+
+
+def split_too_long(doc, outputDir):
+    """The parts of a text file Spotlight refused as too long, or [] when it is too short to split further. The first
+    size, from 7,000 characters down to 2,000, that the text is over: given a size it is under, the splitter returns
+    the file itself, whose folder (the user's corpus) was then deleted as the folder of the split files."""
+    with open(doc, encoding="utf-8", errors="ignore") as f:
+        length = len(f.read())
+    for size in range(7000, 1000, -1000):
+        if length > size:
+            return file_splitter_ByLength_util.splitDocument_byLength(GUI_util.window, "DBpedia", doc, outputDir, size)
+    return []
+
+
+def remove_split_files(split_files):
+    """Delete the split files, and their folders once empty: never a folder with anything else in it."""
+    for path in split_files:
+        if os.path.isfile(path):
+            os.remove(path)
+    for folder in {os.path.dirname(path) for path in split_files}:
+        if os.path.isdir(folder) and not os.listdir(folder):
+            os.rmdir(folder)
 
 
 def DBpedia_annotate(
@@ -81,11 +102,9 @@ def DBpedia_annotate(
         head, tail = os.path.split(file)
         print("Processing file " + str(i) + "/" + str(nFile) + " " + tail)
 
-        defaultSize = 8000
         listOfSplitFiles = [file]
-        splitFilesDir = ""
+        splitFiles = []  # every part made of this document, to delete at the end
         splitHtmlFileList = []
-        numberOfSplitSubfiles = 0
 
         j = 0
         while j < len(listOfSplitFiles):
@@ -93,20 +112,8 @@ def DBpedia_annotate(
             _, doc_tail = os.path.split(doc)
             outFilename = os.path.join(outputDir, "NLP_DBpedia_annotated_" + doc_tail[:-4] + ".html")
 
-            if numberOfSplitSubfiles > 0:
-                if listOfSplitFiles[0] == file:
-                    j += 1
-                    continue
-                print(
-                    "   Processing split file "
-                    + str(j + 1)
-                    + "/"
-                    + str(len(listOfSplitFiles))
-                    + " "
-                    + doc_tail
-                    + " with DBpedia size "
-                    + str(defaultSize)
-                )
+            if splitFiles:
+                print("   Processing split file " + str(j + 1) + "/" + str(len(listOfSplitFiles)) + " " + doc_tail)
                 splitHtmlFileList.append(outFilename)
 
             with open(doc, encoding="utf-8", errors="ignore") as _f:
@@ -131,18 +138,14 @@ def DBpedia_annotate(
                 continue
 
             if r.status_code == 414:
-                print("   ERROR: Line too long (size " + str(defaultSize) + "). Splitting document.")
-                defaultSize -= 1000
-                if defaultSize < 2000:
-                    print("   Split size below 2000. Skipping file.")
-                    break
-                listOfSplitFiles = file_splitter_ByLength_util.splitDocument_byLength(
-                    GUI_util.window, "DBpedia", doc, outputDir, defaultSize
-                )
-                head2, _ = os.path.split(listOfSplitFiles[0])
-                splitFilesDir = head2
-                numberOfSplitSubfiles = len(listOfSplitFiles)
-                j = 0
+                parts = split_too_long(doc, outputDir)
+                if parts:
+                    print("   Too long for DBpedia: split into " + str(len(parts)) + " files.")
+                    splitFiles += parts
+                    listOfSplitFiles[j : j + 1] = parts  # in the place of the text they are the parts of
+                else:
+                    print("   Too long for DBpedia, and too short to split further. Skipping " + doc_tail + ".")
+                    j += 1
                 continue
 
             if r.status_code != 200:
@@ -184,7 +187,7 @@ def DBpedia_annotate(
 
             j += 1
 
-        if numberOfSplitSubfiles > 0:
+        if splitFiles:
             outFilename = os.path.join(
                 outputDir, "NLP_DBpedia_annotated_" + os.path.split(file)[1].split(".txt")[0] + ".html"
             )
@@ -199,8 +202,7 @@ def DBpedia_annotate(
                         os.remove(htmlDoc)
                     except Exception:
                         continue
-                if os.path.exists(splitFilesDir):
-                    shutil.rmtree(splitFilesDir)
+            remove_split_files(splitFiles)
 
         filesToOpen.append(outFilename)
 
