@@ -2,24 +2,27 @@
 
 What comes next, in order, one line each. The evidence and the how for every item are in [docs/future-work.md](docs/future-work.md), under the section named in brackets. How to fix an issue is in [CLAUDE.md](CLAUDE.md#fixing-an-issue); how a release goes and is checked is in future-work's [Release checks](docs/future-work.md#release-checks). What has shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-**Last updated:** 19 Dec 2026 (the Windows check, below). v1.6.62 is published. Releases are Roberto's or Cora's; the decisions below are Cora's.
+**Last updated:** 23 Dec 2026 (1.6.63 prepared). v1.6.62 is published. Releases are Roberto's or Cora's; the decisions below are Cora's.
 
 ## Before classes (11 January), not a release
 
 1. **Windows by hand, on the 1.6.62 zip: done on 19 Dec, nothing blocking** (Windows 11 laptop at 150 % scaling; results in the checklist below). Still by hand: a CoreNLP parse (CoreNLP was not set up), SmartScreen on a browser download, the three Setup windows looked at whole, and a TIPS with the network really off.
 2. **Sample corpora** for the course, only if weeks 1 and 2 need more than `lib/sampleData` [Course needs] (Cora, undecided).
 
-## 1.6.63, only if something needs it
+## 1.6.63 (branch `release/1.6.63`)
 
-1.6.62 is the stopping point for the course: no release is planned. If the Windows check or a student finds a real problem, it goes here, under the same rule: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line. Candidates, in order:
+Made for two bugs found on 23 Dec: DBpedia deleted the input folder when it refused a short text as too long (and left out parts of long ones), and the file splitter by number of words left most files whole. Also in it: long texts without full stops, long file names on Windows, and GIS's and Word clouds' checkboxes. Same rule as before: no default model, parser or algorithm changes, and an output changes only where the old one was wrong, with a CHANGELOG line.
+
+Left before the tag: the release checks on the branch's last commit, read; Cora's go. To try on a real Windows after it: splitting a file with a very long name.
+
+## After 1.6.63, only if something needs it
 
 1. **Lock the library versions a release is built with** (torch 2.16 broke the first 1.6.62 checks) [Python, Tcl/Tk and dependencies].
 2. **CoNLL table analyzer** skips the clause analysis when the file name lacks "CoNLL".
 3. **Stanza's language menu** promises Esc for all languages; Esc does nothing [Popups during a run].
 4. Dialog prose in the windows not reached yet [Dialog prose].
 5. **Package and Language Setup has Tk's feather in its title bar**; the other Setup windows and the tools have the NLP Suite icon (Windows check, 19 Dec).
-
-Already fixed on `roberto` (Unreleased in CHANGELOG): GIS and Word clouds called `.config()` on CustomTkinter checkboxes (AttributeError; GIS raised it in the sweep, Word clouds' Clear stopped), with `tests/test_ctk_config_calls.py`. The file splitter by length (words compared with sentences, texts without full stops, long paths on Windows), with `tests/test_file_splitter_ByLength_util.py`; the long names are still to be tried on a real Windows.
+6. **File splitter by keyword, with a single file as input**, looks for its folder at the root of the disk (`file_splitter_main.py`, `splitByKeyword`); by length was fixed in 1.6.63.
 
 ## Later, or not at all
 
@@ -63,7 +66,7 @@ Ask students who report update problems to send the update log to coralynn.yang@
 
 - **Tool sweep on the zip** (`tests/tool_sweep.py run`, 37 min): 128 ok, 1 FAILED, 7 EMPTY, 9 WARNED, 9 SKIPPED. The failure is the file splitter's long path (fixed since, for 1.6.63). The skips are the 9 CoreNLP recipes (CoreNLP not set up). EMPTY by design: the five file checks on clean sample texts, character N-grams ("only word N-grams are available"), BERTopic on the whole corpus ("needs at least 10 documents"; the split recipe ran and downloaded its model). WARNED: GIS (the `.config` bug, fixed on `roberto`) and the file and search tools' usual warnings. Run it with `APPDATA` pointing at a plain folder when it runs from inside a packaged app (the Claude desktop app redirects `AppData\Roaming`, and NLTK's pathsec then refuses its own `nltk_data`: three sentiment recipes failed for that reason alone).
 - **1. Model downloads:** NER BERT and GLiNER, BERTopic (split), fastcoref, Maverick and Stanza coreference, WSI with BERT, word2vec BERT, BERT sentiment, Shape of Stories with BERT, spaCy and Stanza: all ok, first downloads included. **Not done: a CoreNLP parse.**
-- **2. Start-up and windows:** with an empty `config/`, the menu and the three Setup windows open with no popup at all (#1705 holds); the menu writes the two default config files. Logo and version label on every window; the Package and Language Setup's title bar has Tk's feather (1.6.63, 5). NRC, SentiWordNet ok. `gui_smoke.py`: 165 builds, 150 ok, 0 crashed, 0 missing golden (it stopped on Windows before a UTF-8 fix to the script itself, now on `roberto`). The gallery's popups: all 7 ok; its window flags at 150 % are its own measurement (Later, "The layout checks at real display scaling").
+- **2. Start-up and windows:** with an empty `config/`, the menu and the three Setup windows open with no popup at all (#1705 holds); the menu writes the two default config files. Logo and version label on every window; the Package and Language Setup's title bar has Tk's feather (After 1.6.63, 5). NRC, SentiWordNet ok. `gui_smoke.py`: 165 builds, 150 ok, 0 crashed, 0 missing golden (it stopped on Windows before a UTF-8 fix to the script itself, now on `roberto`). The gallery's popups: all 7 ok; its window flags at 150 % are its own measurement (Later, "The layout checks at real display scaling").
 - **3. Self-updater 1.6.47 -> 1.6.62** (`.github/release-checks/self_update_check.py`, the old release's own updater and the real PowerShell swap): all 12 checks passed: every file, sizes, the version, the user's lib file, folder, reminders and config line kept, backup marked then removed. The swap log ends "The NLP Suite was updated to 1.6.62".
 - **4. MALLET** topic modeling ok. **A csv held open as Excel holds it:** `tests/test_file_lock_util.py` and the updater's PowerShell tests pass on this Windows (in the full suite).
 - **5. TIPS offline:** all 124 TIPS the code names have their page in the zip's `TIPS/`; with the site unreachable (requests raising ConnectionError) all 124 open the local page; no offline page loads anything from the web. Not done: a page opened with the network really off.
