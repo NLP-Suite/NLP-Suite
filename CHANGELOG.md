@@ -8,6 +8,7 @@ release workflow). Keep the newest version's section at the very top and update 
 
 ### Right results
 - **File splitter by keyword works with a single file.** With one file as input and no input folder, the tool looked for its folder at the root of the disk and stopped with an error; the split files now go to a folder beside the file, as for the number of words. Splitting a CoNLL table by keyword, which is always a single file, never got to the end: it now writes the parts of each document and the csv of the sentences found, and Lemmatize and First occurrence only count there too. Splitting the same file a second time no longer stops with an error, and a very long file name is shortened on Windows.
+- **CoNLL table analyzer: a table can have any file name.** Run stayed grey ("it is not a CoNLL file") for a table whose name lacks "CoNLL", for instance after renaming it, and the clause analysis was left out without a word. The table is now recognized by its columns, and the clause analysis runs whenever the table has clause tags.
 
 ## v1.6.63
 

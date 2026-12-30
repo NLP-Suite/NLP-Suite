@@ -978,7 +978,9 @@ def check_fileName(scriptName, file_type, config_input_output_numeric_options):
         err_msg = "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
     elif inputFilename.get().endswith("csv"):
         if config_input_output_numeric_options[0] == 1:
-            if "CoNLL" not in inputFilename.get():
+            import CoNLL_util  # here, not at the top: it imports GUI_util
+
+            if not CoNLL_util.is_CoNLL_table(inputFilename.get()):
                 err_msg = (
                     "The script '" + scriptName + "' requires a " + file_type + " FILE in input.\n\n"
                     "Although the input file is a csv file, it is not a CoNLL file.\n\n"

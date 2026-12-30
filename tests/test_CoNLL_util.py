@@ -274,3 +274,49 @@ def test_a_txt_file_and_a_missing_file_and_nothing(tmp_path):
 def test_one_missing_column_is_singular(tmp_path):
     p = _csv(tmp_path / "t.csv", [h for h in HEADER if h != "NER"])
     assert "has no NER column." in CoNLL_util.CoNLL_input_problem(p)
+
+
+# ---- a CoNLL table is known by its columns, whatever its name (1.6.64): Run was grey, and the clause analysis left out
+# without a word, for a table whose file name lacks "CoNLL"
+
+
+def _csv_named(tmp_path, monkeypatch, name, header):
+    import types
+
+    path = tmp_path / name
+    path.write_text(",".join(header) + "\n", encoding="utf-8")
+    headers = types.SimpleNamespace(
+        get_csvfile_headers=lambda p: open(p, encoding="utf-8").readline().strip().split(",")
+    )
+    monkeypatch.setattr(CoNLL_util, "IO_csv_util", headers)
+    return str(path)
+
+
+def test_a_renamed_conll_table_is_one(tmp_path, monkeypatch):
+    path = _csv_named(tmp_path, monkeypatch, "my_corpus.csv", CoNLL_util.CANONICAL_COLUMNS)
+    assert CoNLL_util.is_CoNLL_table(path)
+
+
+def test_another_csv_is_not(tmp_path, monkeypatch):
+    assert not CoNLL_util.is_CoNLL_table(_csv_named(tmp_path, monkeypatch, "my_corpus.csv", ["Word", "Frequency"]))
+
+
+def test_a_name_with_conll_is_accepted_as_before(tmp_path, monkeypatch):
+    assert CoNLL_util.is_CoNLL_table(str(tmp_path / "NLP_CoNLL_not_there.csv"))
+
+
+def test_clause_tags_are_looked_for_in_the_table():
+    header = ["ID", "Clause Tag"]
+    assert CoNLL_util.has_clause_tags(header, [["1", " "], ["2", "NP"]])
+    assert not CoNLL_util.has_clause_tags(header, [["1", " "], ["2"]])
+    assert not CoNLL_util.has_clause_tags(["ID"], [["1"]])
+
+
+def test_a_renamed_csv_that_is_missing_or_empty_is_not_a_table_and_opens_no_dialog(tmp_path, monkeypatch):
+    import types
+
+    monkeypatch.setattr(CoNLL_util, "IO_csv_util", types.SimpleNamespace(get_csvfile_headers=lambda p: None))
+    (tmp_path / "empty.csv").write_text("")
+    assert not CoNLL_util.is_CoNLL_table(str(tmp_path / "empty.csv"))
+    monkeypatch.delattr(CoNLL_util.IO_csv_util, "get_csvfile_headers")
+    assert not CoNLL_util.is_CoNLL_table(str(tmp_path / "gone.csv"))

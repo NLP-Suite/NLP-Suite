@@ -323,7 +323,7 @@ def CoNLL_input_problem(filename):
 
 def check_CoNLL(filename, skipWarning=False):
     headers = IO_csv_util.get_csvfile_headers(filename)
-    header_set = set(headers)
+    header_set = set(headers or [])  # None for an empty file
     missing = REQUIRED_COLUMNS - header_set
     if missing:
         if not skipWarning:
@@ -337,6 +337,19 @@ def check_CoNLL(filename, skipWarning=False):
             )
         return False
     return True
+
+
+def is_CoNLL_table(filename):
+    """Whether a csv is taken for a CoNLL table: by its name, or, when renamed, by its columns."""
+    return "CoNLL" in filename or (os.path.isfile(filename) and check_CoNLL(filename, skipWarning=True))
+
+
+def has_clause_tags(header, data):
+    """Whether any row has a clause tag (CoreNLP's PCFG parser and Stanza's constituency parser write them)."""
+    if "Clause Tag" not in header:
+        return False
+    i = header.index("Clause Tag")
+    return any(row[i].strip() != "" for row in data if i < len(row))
 
 
 def process_df_headers(df, word_type):
