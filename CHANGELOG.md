@@ -11,6 +11,9 @@ release workflow). Keep the newest version's section at the very top and update 
 - **CoNLL table analyzer: a table can have any file name.** Run stayed grey ("it is not a CoNLL file") for a table whose name lacks "CoNLL", for instance after renaming it, and the clause analysis was left out without a word. The table is now recognized by its columns, and the clause analysis runs whenever the table has clause tags.
 - **Stanza with several languages: Esc processes all of them, as the menu says.** Esc did nothing, and closing the menu stopped the run with an error. Both now keep the table and the charts of all languages; OK with a language still adds that language's own table and charts.
 
+### Under the hood
+- **The libraries in the zip are the ones 1.6.63 was tested with.** A new version of a library published just before a release could change the NLP Suite or break it, as torch 2.16 did while 1.6.62 was being checked. Each release is now built with a fixed list of versions, which changes only on purpose.
+
 ## v1.6.63
 
 ### Right results
