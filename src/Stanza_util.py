@@ -489,13 +489,14 @@ def Stanza_annotate(
             "Stanza languages",
             callback,
         )
-        # filter with selected language (using Pandas dataframe)
-        selected_lang_df = df.loc[df["Language"] == selected_language]
-        selected_lang_outputFilename = IO_files_util.generate_output_file_name(
-            inputFilename, inputDir, outputDir, ".csv", "Stanza_" + f"{selected_language}" + "_" + annotator_params
-        )
-        selected_lang_df.to_csv(selected_lang_outputFilename, index=False, encoding=language_encoding)
-        filesToOpen.append(selected_lang_outputFilename)
+        # one language: its own table is added and charted too; Esc, or no choice: all languages, the whole table only
+        if selected_language in language_list:
+            selected_lang_df = df.loc[df["Language"] == selected_language]
+            selected_lang_outputFilename = IO_files_util.generate_output_file_name(
+                inputFilename, inputDir, outputDir, ".csv", "Stanza_" + f"{selected_language}" + "_" + annotator_params
+            )
+            selected_lang_df.to_csv(selected_lang_outputFilename, index=False, encoding=language_encoding)
+            filesToOpen.append(selected_lang_outputFilename)
 
     if "Lemma" in str(annotator_params) and "Lemma" in outputFilename:
         vocab_df = excludePOS(df)

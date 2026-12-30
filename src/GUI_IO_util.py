@@ -2078,8 +2078,11 @@ def dropdown_menu_widget(window, textCaption, menu_values, default_value, callba
 
 # modified dropdown_menu_widget that will stay open without command=lambda:
 def dropdown_menu_widget2(window, textCaption, menu_values, default_value, callback):
+    """The value chosen with OK; "" when the window is left with Esc or closed."""
+    val = ""
+
     def get_value():
-        global val
+        nonlocal val
         val = menuButton.get()
         top.destroy()
         callback(val)
@@ -2100,6 +2103,8 @@ def dropdown_menu_widget2(window, textCaption, menu_values, default_value, callb
     row, _buttons = theme.popup_buttons(body, [("OK", get_value)])
     row.grid(row=1, column=1, sticky="e", padx=(10, 0))
 
+    top.bind("<Escape>", lambda _event: top.destroy())
+    top.protocol("WM_DELETE_WINDOW", top.destroy)
     window.wait_window(top)
 
     return val
