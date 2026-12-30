@@ -150,9 +150,9 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install --no-cache-dir pyinstaller
-          pip install --no-cache-dir -r requirements.txt
+          python -m pip install -c requirements-lock.txt --upgrade pip
+          pip install -c requirements-lock.txt --no-cache-dir pyinstaller
+          pip install -c requirements-lock.txt --no-cache-dir -r requirements.txt
           # Pin setuptools < 70 as the LAST dependency step. setuptools 70 removed pkg_resources
           # internals (incl. NullProvider) that PyInstaller's pyi_rth_pkgres runtime hook needs, so
           # the FROZEN app crashed at launch with
@@ -164,11 +164,11 @@ jobs:
 
       - name: Install Windows-only dependencies
         if: runner.os == 'Windows'
-        run: pip install --no-cache-dir -r requirements-windows.txt
+        run: pip install -c requirements-lock.txt --no-cache-dir -r requirements-windows.txt
 
       - name: Install macOS-only dependencies
         if: runner.os == 'macOS'
-        run: pip install --no-cache-dir -r requirements-mac.txt
+        run: pip install -c requirements-lock.txt --no-cache-dir -r requirements-mac.txt
 
       - name: Build with PyInstaller
         run: python -m PyInstaller NLP_Suite.spec --noconfirm
@@ -231,13 +231,16 @@ jobs:
           # python-build-standalone 20261124: the Mac CPython 3.13.18 carries Tcl/Tk 9, the Windows one Tcl/Tk 8.6
           if [ "$RUNNER_OS" = "macOS" ]; then WANT_TK="9."; else WANT_TK="8.6."; fi
           "$PYTHON" -c "import sys, tkinter; v = tkinter.Tcl().eval('info patchlevel'); print('python-env Tcl/Tk', v); sys.exit(0 if v.startswith('$WANT_TK') else 'python-env has Tcl/Tk ' + v + ', expected $WANT_TK on $RUNNER_OS')"
-          "$PYTHON" -m pip install --upgrade pip
-          "$PYTHON" -m pip install --no-cache-dir -r requirements.txt
+          "$PYTHON" -m pip install -c requirements-lock.txt --upgrade pip
+          "$PYTHON" -m pip install -c requirements-lock.txt --no-cache-dir -r requirements.txt
           if [ "$RUNNER_OS" = "Windows" ]; then
-            "$PYTHON" -m pip install --no-cache-dir -r requirements-windows.txt
+            "$PYTHON" -m pip install -c requirements-lock.txt --no-cache-dir -r requirements-windows.txt
           else
-            "$PYTHON" -m pip install --no-cache-dir -r requirements-mac.txt
+            "$PYTHON" -m pip install -c requirements-lock.txt --no-cache-dir -r requirements-mac.txt
           fi
+          # -c: the last release's versions (requirements-lock.txt), so a library published since cannot change the
+          # zip (torch 2.16 did, 17 Dec); the check fails the build on anything installed outside the lock
+          "$PYTHON" .github/lock_versions.py check
           # spaCy English model — NOT pulled in by `pip install spacy`; the suite loads
           # en_core_web_sm widely (spell-checker, SRL, statistics, topic modeling, WSI, spaCy parser).
           # spacy download installs the model wheel matching the installed spaCy version.

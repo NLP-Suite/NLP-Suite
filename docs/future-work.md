@@ -263,7 +263,7 @@ Open problems: the disabled comboboxes (UI overhaul) and Windows on Tk 9 (Python
 
 ### Dependencies
 
-**Lock the versions a release is built with.** The build takes the newest of every library without a pin, so two builds a few hours apart differ: on 17 Dec torch 2.16 came out between the 1.6.62 rehearsal and its official checks and stopped every model-based tool (held at `torch<2.16` in `requirements.txt`; to lift it, Stanza and GLiNER must support it). A constraints file written by the last passing build would stop this.
+**The versions a release is built with are locked** (1.6.64: `requirements-lock.txt`, pip constraints from the 1.6.63 zips, checked by the build). So they move only on purpose: `.github/lock_versions.py` says how. torch stays below 2.16 until Stanza and GLiNER support it. A library with a security fix has to be moved in the lock too.
 
 Dependabot has one open alert on the app's requirements (29 Dec): Pillow up to 13.0.0, a crash in `ImageMath` (GHSA-rr9w-vmjp-9cg9), with no fixed release yet; `src/` does not use `ImageMath`. The other 7 are the docs site's (`domutils`, `parse5`). Re-read it when a requirement changes. It does not see the SRL env (`setup_SRL.py`: `transformer-srl==2.4.6`, torch 1.7, allennlp, spaCy 2, Python 3.8): old, with advisories of its own, but opt-in and local, with no newer release to move to. The moves Python 3.11 brought (python-dateutil 4, datasets 5.2, numpy 2.4, scikit-learn 1.9, scipy 1.17) are not pinned: the 1.6.47 sweep showed no change from them.
 
