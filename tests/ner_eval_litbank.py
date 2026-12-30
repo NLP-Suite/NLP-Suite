@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Score the NLP Suite's NER models on LitBank's names: the evaluation behind the GLiNER and BERT figures in
-docs/future-work.md (NER and coreference).
+docs/reference.md (Models).
 
 WHAT IS SCORED
 - Texts: LitBank's 100 novel excerpts (about 2,000 words each), https://github.com/dbamman/litbank, the files

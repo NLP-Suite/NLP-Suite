@@ -3,7 +3,7 @@ the MES model of Martinelli, Barba and Navigli, "Maverick: Efficient and Accurat
 Recent Trends", ACL 2024 (https://aclanthology.org/2024.acl-long.722).
 
 Why it is here (1.6.57): on LitBank's ten held-out novels Maverick with its LitBank weights scored 75.0 CoNLL F1,
-against 60.6 for fastcoref and 71.4 for Stanza (docs/future-work.md, NER and coreference). The PyPI package pins
+against 60.6 for fastcoref and 71.4 for Stanza (docs/reference.md, Models). The PyPI package pins
 protobuf 3.20, nltk 3.8.1 and sentencepiece 0.2.0 and pulls hydra and pytorch-lightning, so its inference path is
 copied here instead, changed only where noted:
   - the checkpoint (a pytorch-lightning file) is read by torch.load with a restricted unpickler: tensors, plain

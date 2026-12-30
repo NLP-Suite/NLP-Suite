@@ -4,7 +4,7 @@ name: Build NLP Suite Installers
 #   not a tag push (Actions tab, or release-checks.yml through workflow_call): `build` builds both zips as artifacts.
 #   a v* tag push: nothing is built. `checked-zips` takes the zips of the passing "Release candidate checks"
 #   run for the tagged commit and `release` publishes those, so users download the zips that were checked.
-#   It refuses when there is no such run (run the checks on the release branch first; docs/future-work.md, How a release goes).
+#   It refuses when there is no such run (run the checks on the release branch first; docs/reference.md, How a release goes).
 #   Before 1.6.50 the tag rebuilt the zips, which resolved unpinned packages again.
 on:
   workflow_dispatch:
@@ -289,7 +289,7 @@ jobs:
           # dist/NLP_Suite/jre; IO_libraries_util.get_java_executable() finds <app>/jre/bin/java at runtime.
           # Since 1.6.57 it is jlinked from the JDK: Temurin's JRE lacks jdk.jshell, which MALLET 2.1 needs
           # (NoClassDefFoundError: jdk/jshell/JShellException). The modules are the JRE's own 50 plus
-          # jdk.jshell (future-work, MALLET 2.1: 52 MB compressed on the Mac, against 43 for the JRE and 177
+          # jdk.jshell (docs/reference.md, MALLET: 52 MB compressed on the Mac, against 43 for the JRE and 177
           # for the whole JDK; CoreNLP output byte-identical to the JRE's).
           JRE_DIR="dist/NLP_Suite/jre"
           # A pinned release with its published SHA256, so every build of a tag ships the same Java.
@@ -600,7 +600,7 @@ jobs:
           WARN=1932735283       # 1.8 GiB
           echo "$ZIP: $SIZE bytes ($((SIZE / 1048576)) MiB); limit $((LIMIT / 1048576)) MiB"
           if [ "$SIZE" -ge "$LIMIT" ]; then
-            echo "::error::$ZIP is $((SIZE / 1048576)) MiB; GitHub does not accept a release file of 2048 MiB or more. Shrink the build (docs/future-work.md, Bundle size) before tagging."
+            echo "::error::$ZIP is $((SIZE / 1048576)) MiB; GitHub does not accept a release file of 2048 MiB or more. Shrink the build (docs/reference.md, Bundle size) before tagging."
             exit 1
           elif [ "$SIZE" -ge "$WARN" ]; then
             echo "::warning::$ZIP is $((SIZE / 1048576)) MiB, close to GitHub's 2048 MiB release-file limit."
@@ -649,7 +649,7 @@ jobs:
 
       # The zips' checksums as a release file. The self-updater checks the download against GitHub's own digest from
       # the API; when a campus network has used up GitHub's 60 API calls an hour, it reads this file instead (a
-      # release file, not an API call), and without either it installs nothing (docs/future-work.md, The updater: known limits).
+      # release file, not an API call), and without either it installs nothing (docs/future-work.md, Code and updater).
       - name: Write SHA256SUMS.txt
         run: |
           ( cd NLP-Suite-windows-x64 && sha256sum NLP-Suite-windows-x64.zip ) > SHA256SUMS.txt

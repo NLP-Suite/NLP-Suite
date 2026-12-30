@@ -1,6 +1,6 @@
 """How long a long analysis may take, from the corpus's word count (#883, #547; 1.6.60).
 
-The minutes are those measured on 117,000 words on a Mac (docs/future-work.md, Performance): most on 300 news
+The minutes are those measured on 117,000 words on a Mac (docs/reference.md, How long the analyses take): most on 300 news
 articles (12 Dec 2026); BERT and Stanza NER, Stanza sentiment and BERT word embeddings, timed together there at "2.5
 to 6 minutes", one by one on 300 pieces of LitBank's novels of 390 words each (16 Dec, 1.6.61), a corpus on which
 GLiNER and Stanza's parse came within 15% of their 12 Dec minutes. BERT sentiment has no start message to show its
@@ -34,7 +34,7 @@ MINUTES = {
     "Maverick coreference": (5.4, 5.4),
 }
 
-# the Windows figures of 9 Nov were 2 to 3 times the Mac's (docs/future-work.md, Performance, Opening a GUI)
+# the Windows figures of 9 Nov were 2 to 3 times the Mac's (docs/future-work.md, Speed)
 SLOWER = 3
 # no estimate for a run that should take less (upper end of the range, in minutes)
 SHORT = 2

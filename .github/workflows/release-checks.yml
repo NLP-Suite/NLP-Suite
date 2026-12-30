@@ -172,7 +172,7 @@ jobs:
           retention-days: 30
 
   # Tool sweep: each tool's real run() on lib/sampleData, on each zip's own python-env and src/.
-  # Off with sweep: false (docs/future-work.md, Release checks). The tag's publish step accepts a run either way.
+  # Off with sweep: false (docs/reference.md, Release checks). The tag's publish step accepts a run either way.
   sweep:
     needs: build
     if: inputs.sweep
@@ -293,7 +293,7 @@ jobs:
           path: sweep-compare.txt
           retention-days: 30
 
-  # The self-updater (docs/future-work.md, Release checks): the baseline's own updater installs the candidate.
+  # The self-updater (docs/reference.md, Release checks): the baseline's own updater installs the candidate.
   self-update:
     needs: build
     timeout-minutes: 120

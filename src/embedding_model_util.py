@@ -19,7 +19,7 @@ CONFIG_FILE = "NLP_embedding_model_config.csv"
 HEADER = "Embedding model"
 
 # each tool's model when none is chosen. bge-small replaced all-MiniLM-L6-v2 in 1.6.57 (Cora, 9 Dec): better on
-# sentence similarity, topic clustering and classification, at about twice the time (docs/future-work.md, Embeddings
+# sentence similarity, topic clustering and classification, at about twice the time (docs/reference.md, Embeddings
 # and topics); word embeddings keep all-distilroberta-v1
 TOOL_DEFAULTS = {
     "BERTopic": "BAAI/bge-small-en-v1.5",
