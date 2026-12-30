@@ -6,7 +6,7 @@ What comes next, in order. What is known about each item is in [docs/future-work
 
 ## Now: 1.6.64
 
-Written, on `release/1.6.64`: the splitter by keyword, CoNLL tables under any name, Esc in Stanza's language menu, and the locked library versions. Left: the release checks, read; Cora's go; the tag.
+Written, on `release/1.6.64`: the splitter by keyword, CoNLL tables under any name, Esc in Stanza's language menu, the locked library versions, and CoreNLP 4.6.1 (out 26 Dec; every CoreNLP tool of 1.6.63 fails with it). Left: the release checks, run again and read; Cora's go; the tag.
 
 ## Before classes (11 January), not a release
 

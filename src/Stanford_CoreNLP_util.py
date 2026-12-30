@@ -810,11 +810,11 @@ def CoreNLP_annotate(
         run_output = []
         POS_WordNet = False
 
+    # no path of this computer here: CoreNLP refuses such a request since 4.6.1
     params = {
         "annotators": param_string,
         "parse.model": lang_models["pcfg"],
         "outputFormat": "json",
-        "outputDirectory": outputDir,
         "replaceExtension": True,
         "parse.maxlen": str(sentence_length),
         "ner.maxlen": str(sentence_length),

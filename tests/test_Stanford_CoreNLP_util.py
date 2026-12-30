@@ -219,3 +219,13 @@ def test_every_parser_offered_for_CoreNLP_maps_to_an_annotator():
     # the list NLP_setup_package_language_main and config_util offer for Stanford CoreNLP
     for choice in ("Neural Network", "Probabilistic Context Free Grammar (PCFG)"):
         assert Stanford_CoreNLP_util.CoreNLP_parser_annotator(choice) != ""
+
+
+def test_the_request_names_no_folder():
+    # CoreNLP 4.6.1 (26 Dec 2026) refuses a request with a path of this computer: every CoreNLP tool failed on
+    # outputDirectory, which the server never used (it answers with the result itself)
+    source = open(Stanford_CoreNLP_util.__file__, encoding="utf-8").read()
+    start = source.index("    params = {\n")
+    request = source[start : source.index("    }\n", start)]
+    assert '"annotators"' in request
+    assert "Directory" not in request and "outputDir" not in request
