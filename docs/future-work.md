@@ -64,20 +64,12 @@ Scanned 28 Nov 2026 from `requirements.txt`, the model IDs in `src/` and the GUI
 
 ### NER and coreference
 
-- **NER:** BERT (`djagatiya/ner-roberta-base-ontonotesv5-englishv4`) and GLiNER side by side. Score a candidate with `tests/ner_eval_litbank.py` (3,540 names of LitBank's coreference layer in 100 texts; exact span and type). F1 and seconds, Mac, 16 Dec:
-
-  | | People | GPE | LOC | FAC | ORG | All | s |
-  |---|---|---|---|---|---|---|---|
-  | `gliner_medium-v2.1` (the Suite's) | 79.9 | 71.6 | 10.6 | 35.1 | 7.9 | **71.5** | 362 |
-  | BERT | 55.1 | 75.0 | 32.6 | 46.9 | 19.8 | 55.7 | 126 |
-  | `gliner-community/gliner_medium-v2.5` (Apache-2.0) | 83.1 | 74.9 | 14.6 | 39.5 | 6.5 | 74.4 | 405 |
-
-  BERT finds people but misses the exact span (87.0 with overlap). To add a model, as an option and never the default: at least 3 points above the Suite's, at most 3 times its time, an 8 GB Mac, a usable licence, no new dependency. v2.5 gains 2.9. Not scored: `urchade/gliner_large-v2.1` and `gliner-community/gliner_large-v2.5` (Apache-2.0, about 1.8 GB each).
-- **Coreference:** four packages: CoreNLP (about 2016, pronouns only), Stanza, fastcoref ("BERT", the quick look) and, since 1.6.57, [Maverick](https://aclanthology.org/2024.acl-long.722) (ACL 2024) with its LitBank weights, vendored as `maverick_vendored.py` (its PyPI package pins protobuf 3.20 and pulls hydra and lightning; on current torch it no longer loads its checkpoint, and on transformers 5 its encoder came up in half precision and crashed). Licence CC BY-NC-SA 4.0, accepted by Cora on 7 Dec (the Suite is non-commercial). **Measured on LitBank**, its ten held-out novels, CoNLL F1 without and with singletons, people's chains only, and seconds per text (about 2,000 words) on Cora's Mac (8 Dec): fastcoref 60.6 / 52.2 / 61.3, 0.5 s; LingMess 65.4 / 55.5 / 65.5, 8.9 s; Maverick OntoNotes 66.2 / 56.6 / 67.7, 30 s; Maverick PreCo 63.6 / 51.8 / 77.7, 32 s; Stanza 71.4 / 75.4 / 78.9, 26 s; **Maverick LitBank 75.0 / 78.1 / 82.9, 34 s**. Ten texts is small: trust the gap between fastcoref and the top two, not 2 or 3 points. Stanza's model is trained on CorefUD, which holds LitBank, so its score may be a little high. The vendored copy scores the same 75.0 (9 Dec). It reads a text in chunks of whole sentences of at most 2,000 words (`MAVERICK_CHUNK_WORDS`): DeBERTa-v3-large's attention and the sentence mask grow with the square of the length, and on an 8 GB Mac 4,000 words ran out of memory; on the same ten novels 1,500-word chunks score 72.5 and 1,000-word chunks 69.1, below Stanza.
+- **NER:** BERT (`djagatiya/ner-roberta-base-ontonotesv5-englishv4`) and GLiNER side by side. Score a candidate with `tests/ner_eval_litbank.py`. F1 on LitBank (Mac, 16 Dec): the Suite's `gliner_medium-v2.1` 71.5 (people 79.9, organizations 7.9), BERT 55.7 (it misses the exact span), `gliner-community/gliner_medium-v2.5` 74.4. To add a model, as an option and never the default: at least 3 points above the Suite's, at most 3 times its time, an 8 GB Mac, a usable licence, no new dependency; v2.5 gains 2.9. Not scored: the two GLiNER large models (Apache-2.0, about 1.8 GB each).
+- **Coreference:** CoreNLP (about 2016, pronouns only), Stanza, fastcoref ("BERT", the quick look) and [Maverick](https://aclanthology.org/2024.acl-long.722) with its LitBank weights, vendored as `maverick_vendored.py` (CC BY-NC-SA 4.0, accepted by Cora on 7 Dec). CoNLL F1 on LitBank's ten held-out novels and seconds per 2,000 words (Mac, 8 Dec): **Maverick 75.0, 34 s**; Stanza 71.4, 26 s (trained on CorefUD, which holds LitBank, so perhaps a little high); fastcoref 60.6, 0.5 s. Ten texts is small: do not trust 2 or 3 points. Maverick reads at most 2,000 words at a time (`MAVERICK_CHUNK_WORDS`): 4,000 ran out of memory on an 8 GB Mac, and 1,000 score below Stanza.
 
 ### Sentiment and emotion
 
-- **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, but measured on narrative (4 Dec 2026, `tests/sentiment_model_eval.py`: Alm's annotated fairy tales and SST-5) the English one is the best licensed model: 67% on the fairy tales against 70% for j-hartmann's 3-class RoBERTa-large (no licence, 13 times slower) and 29% for SiEBERT (no neutral class; most story sentences are neutral). Kept as the default; the multilingual one stays for other languages.
+- **Cardiff RoBERTa / XLM-R** (`cardiffnlp/twitter-*`): trained on tweets, but the best licensed model on narrative (4 Dec, `tests/sentiment_model_eval.py`: 67% on Alm's fairy tales; j-hartmann's 70% has no licence and is 13 times slower). Kept as the default; the multilingual one stays for other languages.
 - **Keep:** VADER, hedonometer (also feeds Shape of Stories), NRC EmoLex.
 
 ### SRL, SVO, OpenIE
@@ -88,12 +80,12 @@ Scanned 28 Nov 2026 from `requirements.txt`, the model IDs in `src/` and the GUI
 
 ### Embeddings and topics
 
-- `all-MiniLM-L6-v2`, `all-distilroberta-v1` (2021), `bert-base-uncased` (2018) are dated. **Measured on 9 Dec** (`embed_eval.py`, CPU): STS-B Spearman, 20 Newsgroups k-means V-measure (as BERTopic clusters) and classifier accuracy, and seconds for the 657 sentences of the sample stories: all-MiniLM-L6-v2 82.0 / 58.6 / 72.1, 1.0 s; all-distilroberta-v1 82.4 / 55.4 / 73.2, 2.8 s; bge-small-en-v1.5 85.9 / 62.3 / 73.0, 2.3 s; bge-base-en-v1.5 86.4 / 63.8 / 74.2, 5.2 s; Qwen3-Embedding-0.6B (full precision; in bfloat16, how sentence-transformers loads it, it was slower still on CPU) 85.3 / 62.1 / 74.4, 33.7 s. So Qwen3 is not in the Embedding model menu: no better than the BGE models already there, and 6 to 15 times slower, with a 1.2 GB download. EmbeddingGemma is not either: its download needs a Hugging Face sign-in and Google's Gemma terms. bge-small is the default of BERTopic, semantic similarity and the classifier since 1.6.57 (Cora, 9 Dec); word embeddings keep all-distilroberta-v1. The tool sweep's compare will list those three tools' outputs as changed.
+- **bge-small-en-v1.5** is the default of BERTopic, semantic similarity and the classifier (Cora, 9 Dec); word embeddings keep all-distilroberta-v1. STS-B Spearman / clustering V-measure (9 Dec): bge-small 85.9 / 62.3, bge-base 86.4 / 63.8 at twice the time, all-MiniLM-L6-v2 82.0 / 58.6. Left out: Qwen3-Embedding-0.6B (no better, 6 to 15 times slower, 1.2 GB) and EmbeddingGemma (needs a Hugging Face sign-in and Google's terms).
 - **Keep:** Gensim Word2Vec, BERTopic (swap its embedder), MALLET; Gensim LDA as the no-Java fallback.
 
 ### MALLET 2.1
 
-MALLET 2.1.1 ships in the zip at `mallet/` and runs through Java directly (`topic_modeling_mallet_util.java_command`); a source checkout downloads it on the first run (`ensure_MALLET`). It needs the `jdk.jshell` module, so the build jlinks the pinned Temurin 17 JDK with the JRE's 50 modules plus that one and fails if any is missing (75 MB on disk, 52 compressed; the full JDK would be 177). `jshell_missing` stops a run on a Java without it. CoreNLP 4.6.0's output on this runtime was byte-identical to the plain JRE's (Mac, 5 Dec). It ran on a real Windows laptop on 19 Dec.
+MALLET 2.1.1 ships in the zip at `mallet/` and runs through Java directly (`topic_modeling_mallet_util.java_command`); a source checkout downloads it on the first run (`ensure_MALLET`). It needs the `jdk.jshell` module, so the build jlinks the pinned Temurin 17 JDK with the JRE's modules plus that one (52 MB compressed) and fails if any is missing; `jshell_missing` stops a run on a Java without it.
 
 ### Knowledge graphs, lexicons, utilities
 
@@ -117,19 +109,15 @@ What QTM 446W (spring 2027, from 11 Jan) asks of the Suite.
 - **Sample corpora** for weeks 1 and 2: the proposal asked for one each of news, fiction, speeches and social media; `lib/sampleData` has five book reviews and a few short stories, and the course site promises only those. Adding corpora needs them chosen and their licences checked: Cora's call.
 - **Characters from coreference** (week 10), known limit: with names in place of pronouns, two names side by side can read as one person ("Miss Bennet he acknowledged" gives "Miss Bennet Darcy").
 
-### Popups during a run (#580; 1.6.61, 1.6.62)
-
-Left after 1.6.62's progress window and restyled popups:
+### Popups during a run
 
 - A tool that prints no "Processing file i/n" lines gets a moving bar, not a count. The old-look windows' popups are not restyled.
-- Stanza's language menu promises Esc for all languages; Esc does nothing (as before).
-- The CoNLL table analyzer skips the clause analysis when the table's file name lacks "CoNLL" (seen 17 Dec, not fixed).
 
 ## Performance
 
 ### Opening a GUI
 
-1.6.56 took pandas, the blocking alerts, the fixed sleeps and the network checks off every GUI's start, and moved 54 heavy imports from the `*_main.py` files into the functions that use them (Mac, every GUI opened warm: 239 → 126 s) and the Parser & language setup's Stanza download out of its opening (19 → 1.6 s). Left:
+What is left after 1.6.56 (which halved the time every GUI takes to open):
 
 - The shared `_util` modules still import their heavy libraries at the top, so any tool that imports one pays for all of them at RUN.
 - Windows, measured 17 Dec on the 1.6.61 zip (GitHub runner, first / warm, s): BERTopic 221 / 45, sentence-transformers 41 / 30, seaborn 27 / 11, spaCy 25 / 13, Stanza 22 / 18, all the GUIs 248 / 186. The background import below was not running in that test.
@@ -183,7 +171,6 @@ Counts and titles: `gh issue list`. Partly done: #580 (Popups during a run), #88
 
 | # | Title | Kind | Note |
 |---|---|---|---|
-| 1614 | GIS country-bias list has only 2 countries | Needs info | Not reproduced; reporter asked for a screenshot (1 Dec) |
 | 1566 | Excel "by Document" charts: no Document ID, no hyperlink | Enhancement | ID and links shipped in 1.6.62; open for the "Normalize" label (Roberto) |
 
 ### Roberto's notes (2021–2024)
@@ -247,15 +234,13 @@ Cut `release/X` from `roberto`, one commit per item, the version in `lib/release
 ### Settled decisions and checks
 
 - **WSI keeps bert-base-uncased** (Cora, 7 Dec, back to the 3 Dec decision after trying the other way): the Embedding model setting is one choice shared by four sentence-level tools, and its sentence encoders are not trained to separate the senses of one word, so WSI does not read it (`WSI_util.WSI_MODEL`). A WSI-only model option could come later, after measuring sense quality.
-- **coreferee** is gone from `requirements.txt` (it pins `spacy<3.6` and broke the PyInstaller build). `fastcoref` replaces it. Don't re-add it. spaCy is unpinned.
 - **pygit2** is no longer a requirement (1.6.41): the source-checkout updater uses the `git` program. Don't re-add it.
 - **`lib/release_manifest.tsv`** is written by the build's last step before zipping (1.6.41). The self-updater relies on it to tell the user's files from the release's: any step that adds files to `dist/` must come before it.
 - **A release may delete files.** The self-updater installs the new release as a whole folder and carries over only `config/`, `reminders/` and files the user added (not in the old manifest); a release file the new release drops is left in `<folder>_previous` and goes with it. A dropped file the user had edited stays in that backup, which is then kept (`user_files` in `NLP_setup_self_update_util.py`).
-- **Pillow** is pinned to 13.0.0 (1.6.47). The old 10.4.0 pin was for a Tcl/Tk crash in `PIL.ImageTk`, which only the Google Earth icon preview still uses, inside a try/except. Don't add new `ImageTk` callers: use `GUI_util.tk_image_from_pil`.
-- **transformers** is `>=5.10` (1.6.47). Don't add a package that holds it below 5; `bert-extractive-summarizer` did, and was removed for it.
-- **CI Python:** 3.13 for tests and installers (1.6.56; 3.11 before). The bundled `python-env` is CPython 3.13.18 from python-build-standalone `20261124`: Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows; the build fails if that changes (Tcl/Tk 9 on the Mac).
+- **Pillow:** don't add new `ImageTk` callers (an old Tcl/Tk crash); use `GUI_util.tk_image_from_pil`. Only the Google Earth icon preview still uses it.
+- **transformers** stays at 5 or later (`requirements.txt` says why): don't add a package that holds it below.
+- **Python:** 3.13 for tests, installers and the bundled `python-env` (CPython 3.13.18 from python-build-standalone `20261124`: Tcl/Tk 9.0.4 on the Mac, 8.6.15 on Windows); the build fails if that changes.
 - **Mac runners:** `macos-15` since 2 Nov 2026 (`macos-14` retired). No Intel Mac build.
-- **`src/` is Ruff-formatted** (v1.6.40). PRs opened before that need a rebase, not a hand merge.
 - **Update order matters.** The in-app check reads `current-stable`'s `lib/release_version.txt`, which changes before the tag's zips finish building. The self-updater and the launch popup both wait until that version's zip is on the release page.
 - **When a release changes analysis code**, compare outputs zip against zip with `tests/tool_sweep.py`: `run` each unzipped zip (the last release and the candidate) into its own folder, pass `--external-config config/NLP_setup_external_software_config.csv` so the CoreNLP recipes find CoreNLP, then `compare` the two folders. Use `--only` for the changed tools when `pip list` of the two `python-env`s is the same; run everything when it is not. Differences that are noise, seen on 1.6.44 and 1.6.45: langdetect's confidence and vocd-D (random sampling); CoreNLP's speed assessment (timing); Character Emotion Arcs' character order within a sentence and "Lady Elliot"/"Elliot" (set order); floating-point noise around 1e-14. `tool_sweep_compare.NOISE` encodes these. Without `--external-config`, CoreNLP recipes are SKIPPED (a fresh unzip has no CoreNLP path).
 - **Display scaling on Windows.** The Suite is DPI-aware: CustomTkinter makes the process per-monitor aware when its first window opens (awareness 0 before, 2 after, scaling 1.5 at 150 %; a Windows 11 laptop, 19 Dec). So `windows-scaling-check.yml` (the layout gate and the gallery at lower resolutions, which stood for 125 % and 150 %; 51 of 51 windows passed on 10 Dec) shows small screens, not scaling; its header and `dpi_probe.py`'s still say the Suite is not DPI-aware. At a real 150 % `gui_gallery.py` flags 44 of 52 windows (overflow 610 px at most) because it measures CTk's scaled widgets against Tk's unscaled window; those looked at by eye (Word clouds, Syntactic analysis, the menu) are fine. To fix: scale the measurement by `ScalingTracker.get_window_scaling`, or run the gate at 100 % only.
@@ -266,10 +251,6 @@ Cut `release/X` from `roberto`, one commit per item, the version in `lib/release
 - **`bundle_gate.py` sets `DO_NOT_TRACK=1`** for every program it runs, and ignores CustomTkinter's `application has been destroyed` traceback when it closes the menu (both were false alarms on 17 Nov). `lib/release_version.txt` must equal the tag (CI enforces it).
 
 ## Python, Tcl/Tk and dependencies
-
-### Python 3.13 (1.6.56)
-
-1.6.56 bundles CPython 3.13.18 from python-build-standalone `20261124` (3.11.18 before), with Tcl/Tk 9 on the Mac and 8.6 on Windows; the build's Tcl check expects exactly that. Support runs to October 2029.
 
 ### Tcl/Tk 9 on the Mac (since 1.6.49)
 

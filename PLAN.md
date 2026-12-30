@@ -16,7 +16,7 @@ No release is planned. Same rule as before: no default model, parser or algorith
 
 1. **Lock the library versions a release is built with** (torch 2.16 broke the first 1.6.62 checks) [Python, Tcl/Tk and dependencies].
 2. **CoNLL table analyzer** skips the clause analysis when the file name lacks "CoNLL".
-3. **Stanza's language menu** promises Esc for all languages; Esc does nothing [Popups during a run].
+3. **Stanza's language menu** promises Esc for all languages; Esc does nothing.
 4. Dialog prose in the windows not reached yet [Dialog prose].
 5. **Package and Language Setup has Tk's feather in its title bar** on Windows; the other Setup windows and the tools have the NLP Suite icon.
 6. **File splitter by keyword, with a single file as input**, looks for its folder at the root of the disk (`file_splitter_main.py`, `splitByKeyword`); by length was fixed in 1.6.63.
