@@ -23,7 +23,6 @@ No release is planned. Same rule as before: no default model, parser or algorith
 
 ## Later, or not at all
 
-- Four rewritten wiki pages are on the local branch `docs/wiki-pages`: merge them into `docs/wiki/` or drop them.
 - #1836 and #1835, two small charts.
 - **The windows in the old look** (Cora, 16 Dec: ignore for now), the settings files and the hubs [UI overhaul].
 - **SRL** (#129) [SRL, SVO, OpenIE].

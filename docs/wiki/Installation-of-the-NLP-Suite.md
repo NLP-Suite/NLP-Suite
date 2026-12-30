@@ -1,8 +1,8 @@
 ### NLP Suite  ![GitHub release (latest by date)](https://img.shields.io/github/v/release/NLP-Suite/NLP-Suite?color=Green&label=Latest%20Version)  
 
-## Quick Install (recommended)
+The NLP Suite comes as a zip for Windows or a Mac with everything it needs inside: there is nothing else to install first, no Python, Anaconda or Java.
 
-The NLP Suite is distributed as a standalone application: no Python, Anaconda, or Java installation required.
+## Install
 
 ### 1. Download
 
@@ -13,23 +13,23 @@ The NLP Suite is distributed as a standalone application: no Python, Anaconda, o
 
 No GitHub account needed.
 
-### System Requirements
+### What your computer needs
 
 | Resource | Minimum |
 |----------|---------|
 | Free disk space | **5 GB minimum**; **8 GB** with BERT features; **~10 GB** with all optional software (see breakdown below) |
-| internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
+| Internet | Required for first run (model downloads) and for optional features (geocoding, web scraping) |
 | RAM | 4 GB (8 GB recommended for large corpora) |
 
-#### Disk space breakdown
+#### Where the space goes
 
 | Component | Size | When downloaded |
 |-----------|------|-----------------|
-| Release zip | About 750 MB (Mac) to 800 MB (Windows) | Initial download |
-| Extracted application | About 2.3 GB | On extraction |
-| Stanza English model | About 1 GB | First time you run a Stanza analysis |
+| Release zip | About 650 MB (Mac) to 680 MB (Windows) | Initial download |
+| Extracted application | About 2 GB | On extraction |
+| Stanza English model | Several hundred MB to 1 GB | First time you run a Stanza analysis |
 | spaCy English model | ~50 MB | First time you run a spaCy analysis |
-| NLTK data (WordNet, punkt, etc.) | A few MB | Downloaded automatically the first time a tool needs it |
+| NLTK data (WordNet, VerbNet, FrameNet, punkt) | Tens of MB | Downloaded automatically the first time a tool needs it |
 | BERT models (NER, similarity, topic modeling, WSI) | Up to ~3 GB | Only if you use BERT features, downloaded on first use of each |
 | Stanford CoreNLP | ~550 MB | Only if you use CoreNLP instead of Stanza; the Java runtime it needs is included |
 | Google Earth Pro | ~50 MB | Only if you use KML/Google Earth visualizations; Folium (included) is an alternative |
@@ -62,7 +62,7 @@ Do **not** double-click the `NLP_Suite` file itself: without the launcher it fai
 
 > **Why is this needed?** macOS blocks unsigned applications downloaded from the internet (Gatekeeper). The launcher removes this quarantine flag so the NLP Suite can run.
 
-### 4. First Run
+### 4. First run
 
 On the very first launch, the NLP Suite automatically creates two default configuration files so you can start testing right away:
 
@@ -73,7 +73,7 @@ On the very first launch, the NLP Suite automatically creates two default config
 | NLP package | Stanza |
 | Language | English |
 
-You can change these at any time via the **I/O Configuration** options at the top of the main window.
+Change them in the NLP Suite menu with **Set up** beside **Input & output** and **Parser & language** (see [Setting up INPUT and OUTPUT](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/TIPS/TIPS_NLP_Setup%20INPUT-OUTPUT%20options.pdf)).
 
 ### 5. Updates
 
@@ -83,104 +83,34 @@ The NLP Suite can only update a folder it can write to: not Program Files, and p
 
 **Release 1.6.40 or older:** these cannot update themselves. Download the latest zip from [Releases](https://github.com/NLP-Suite/NLP-Suite/releases), unzip it in place of your current folder and copy your `config` folder across. You only need to do this once.
 
----
+## What comes with it
 
-## What's Included
+Python and every library the tools use (Stanza, spaCy, NLTK, the BERT libraries, Plotly), a Java runtime, MALLET for topic modeling, the word lists and lexicons (NRC emotions, concreteness and iconicity ratings, first names and genders, sentiment dictionaries), sample texts in `lib/sampleData`, and the help pages. Language models and NLTK's data (WordNet among them) download themselves the first time a tool needs them.
 
-The standalone distribution bundles everything the NLP Suite needs:
+A few programs are optional and not included: Stanford CoreNLP, Google Earth Pro, a Google Maps API key and Gephi. See [Installing external software](Install-External-Software) for what each is for and what the NLP Suite uses without it.
 
-- **Python runtime** and all Python packages (Stanza, spaCy, NLTK, the BERT libraries, Plotly, matplotlib, etc.). The BERT and Stanza language models themselves download on first use
-- **A Java runtime** (for MALLET and the optional Stanford CoreNLP tools)
-- **MALLET 2.1.1**, for topic modeling via MALLET (nothing to set up)
-- **WordNet** lexical database (via NLTK; its data downloads automatically on first use)
-- **Word lists and lexicons:** NRC Emotion Lexicon, concreteness and iconicity ratings, the names/gender database, sentiment lexicons
-- **Sample data** for testing (`lib/sampleData/`)
-- **TIPS** documentation (150+ files) and reminders
+## Your settings: the config folder
 
-### What is NOT included
+The `config` folder, made on the first run, holds your settings; updates keep it.
 
-| Tool | When needed | What to do |
-|------|------------|------------|
-| Stanford CoreNLP | Only if you select CoreNLP as your NLP package, or use a CoreNLP-only annotator (gender, quote, normalized dates, OpenIE) | Download [from Stanford](https://stanfordnlp.github.io/CoreNLP/). Java is already included. **Stanza** (included) covers parsing, NER and sentiment without it |
-| Google Earth Pro | Only for KML/Google Earth map visualizations | [Download](https://www.google.com/earth/about/versions/#earth-pro), or use **Folium** (included) as an alternative |
-| Google Maps API key | Only for Google Maps visualizations | [Get an API key](https://developers.google.com/maps/documentation/javascript/get-api-key), or use **Folium** (included) |
-| Gephi | Only for network graph visualization | [Download](https://gephi.org/users/download/) |
+- `NLP_default_IO_config.csv`: your INPUT and OUTPUT
+- `NLP_default_package_language_config.csv`: your parser and language
+- one file per INPUT you analyze (named after it, e.g. `newspaperArticles.csv`), so a tool opens with the same settings next time
+- `Google-geocode-API_config.csv`, `Google-Maps-API_config.csv`: your Google API keys, if you use them
+- `NLP_setup_external_software_config.csv`: where the optional programs are
 
-> **Tip:** For most users, the bundled tools (Stanza, Folium, vis.js) cover all functionality without any additional downloads. See [Install External Software](Install-External-Software).
+## If it does not start
 
----
+See [Troubleshooting](Troubleshooting): Windows and Mac warnings, antivirus, downloads that stall, updates.
 
-## The Config Folder
+## Running from the source code
 
-The `config` folder, created on first run, stores your settings. Updates keep it.
-
-- `NLP_default_IO_config.csv`: your input and output folders (change them in I/O Configuration)
-- `NLP_default_package_language_config.csv`: your NLP package and language (change them in Setup)
-- One file per analysis you run (named after its input, e.g. `newspaperArticles.csv`), so you can re-run it with the same settings
-- `Google-geocode-API_config.csv`, `Google-Maps-API_config.csv`: your Google API keys, if you use the GIS tools or Google Maps
-- `NLP_setup_external_software_config.csv`: where the optional external tools (Stanford CoreNLP, Gephi, etc.) are installed
-
----
-
-## Developer Setup (run from source)
-
-If you want to modify the NLP Suite source code or contribute to development:
-
-### Prerequisites
-
-- [Anaconda](https://www.anaconda.com/download) (the NLP Suite is built and tested on Python 3.13)
-- [Git](https://git-scm.com/downloads)
-
-### Steps
+To change the code or contribute, get the code with [Git](https://git-scm.com/downloads) and run it on your own Python:
 
 ```bash
-# Clone the repository
 git clone https://github.com/NLP-Suite/NLP-Suite.git
-cd NLP-Suite
-
-# Create a conda environment
-conda create -n NLP python=3.13 -y
-conda activate NLP
-
-# Install dependencies (the file pins the versions the NLP Suite needs)
-pip install -r requirements.txt
-pip install -r requirements-windows.txt   # on a Mac: requirements-mac.txt
-python -m spacy download en_core_web_sm
-
-# Run the NLP Suite
-python src/NLP_menu_main.py
 ```
 
-### Branch structure
+The branch `roberto` is where new work goes: open pull requests against it. `current-stable` is what users get.
 
-| Branch | Purpose |
-|--------|---------|
-| `roberto` | Integration branch: all pull requests target it |
-| `current-stable` | What users get. A source checkout on this branch updates itself with Git when you close the NLP Suite |
-
----
-
-## Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| Windows: "Windows protected your PC" (SmartScreen) | Click **More info** → **Run anyway**. Or right-click **NLP_Suite.exe** → **Properties** → tick **Unblock** (bottom right) → **OK** |
-| macOS: "cannot be opened because it is from an unidentified developer" | Right-click **Launch NLP Suite (Mac).command** → **Open** → **Open** (first time only) |
-| macOS: "NLP_Suite is damaged and can't be opened" or "code signature not valid" | Start the NLP Suite with **Launch NLP Suite (Mac).command**, not the `NLP_Suite` file. If that doesn't work, open Terminal and run: `xattr -cr /path/to/NLP_Suite` (the extracted folder) |
-| First run: no config files found | Normal: the app creates them automatically. If it doesn't, check that your Documents folder is writable |
-| Stanza model download fails | Check your internet connection. Stanza downloads language models on first use (about 1 GB for English) |
-
-More in [Troubleshooting](Troubleshooting).
-
----
-
-## Need Help?
-
-- Click the **?** buttons next to each option in any GUI for explanations
-- Use the **TIPS** and **README** buttons at the bottom of each GUI
-- Visit the [Troubleshooting](Troubleshooting) wiki page
-- [Report an issue](https://github.com/NLP-Suite/NLP-Suite/issues)
-
----
-
-Visit the [**NLP Suite Architecture**](NLP-Suite-Architecture) page for information on the NLP Suite design.
+For the Python setup, see [Running from source](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/TIPS/TIPS_NLP_Running%20from%20source.pdf); for how the code is organized, [How the NLP Suite is built](NLP-Suite-Architecture).

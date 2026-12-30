@@ -1,50 +1,21 @@
 ### NLP Suite  ![GitHub release (latest by date)](https://img.shields.io/github/v/release/NLP-Suite/NLP-Suite?color=Green&label=Latest%20Version)  
 
-**A freeware, open-source package for Natural Language Processing and visualization**
+**Free, open-source tools for analyzing and visualizing text, with no programming.**
 
-The NLP Suite provides humanists and social scientists a wide range of computational tools for the analysis and visualization of text data, with no programming required. Our target user is someone with little-to-no NLP expertise.
+The NLP Suite is made for humanists and social scientists: count and compare the words of a corpus, find its topics, people and places, measure its sentiment, extract who did what to whom, and turn the results into charts, networks and maps. Each tool is a window with its options laid out and its help beside them.
 
-## Get Started
+## Get started
 
-**Download [and install the NLP Suite](Installation-of-the-NLP-Suite)**: download a zip, extract, and double-click. No Python, Anaconda, or Java installation needed.
+1. [Install the NLP Suite](Installation-of-the-NLP-Suite): download a zip for Windows or a Mac, unzip it and start it. Python, Java and every library come with it.
+2. Read [what the NLP Suite does](What-the-NLP-Suite-Does), to find the tools for your questions.
+3. Try a tool on the sample texts that come with it, then on your own.
 
-Available for:
-- **Windows** 10/11 (64-bit)
-- **macOS** (Apple Silicon: M1/M2/M3/M4/M5)
+Windows 10 and 11 and Macs with Apple chips are supported; Stanza parses some 60 languages (see [Supported systems & languages](Supported-Systems-Languages)).
 
-## What Can It Do?
+## Help
 
-The NLP Suite offers 50+ GUIs covering:
+- Every window has an ⓘ beside each row, a **Read Me**, and **Open TIPS files** for its help pages.
+- Something not working? See [Troubleshooting](Troubleshooting), or [report an issue](https://github.com/NLP-Suite/NLP-Suite/issues).
+- [What's new](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/CHANGELOG.md) in each release.
 
-- **Text analysis:** tokenization, lemmatization, POS tagging, named entity recognition, dependency parsing, coreference resolution, SVO (Subject-Verb-Object) extraction
-- **Sentiment & emotion analysis:** BERT, Stanza, VADER, SentiWordNet, ANEW, hedonometer, NRC emotion wheel (with Plutchik visualization)
-- **Topic modeling:** BERTopic, Gensim LDA, MALLET
-- **Word embeddings:** BERT, Gensim Word2Vec
-- **Knowledge graphs:** WordNet aggregation, DBpedia, YAGO
-- **Data visualization:** geographic maps (Google Earth, Folium), network graphs (Gephi, vis.js), word clouds, Sankey charts, sunburst charts, boxplots, treemaps, heatmaps, timelines, and more
-- **Corpus tools:** n-grams, co-occurrences, text readability, style analysis
-- **File handling & pre-processing:** file conversion (PDF/DOCX/RTF to txt), file merging/splitting, spell checking, filename standardization, file searching, duplicate detection, encoding validation
-- **Style analysis & corpus statistics:** sentence complexity (Yngve, Frazier, subordination ratio, dependency distance), lexical diversity (TTR, MTLD, vocd-D), readability scores (Flesch, Gunning Fog, Coleman-Liau), character emotion arcs, entity timelines, frequency distributions, word type/token ratio
-
-## Key Features
-
-- **No programming needed:** everything is accessed through graphical user interfaces with ? help buttons and hover-over tooltips
-- **Self-contained:** the standalone build bundles Python, a Java runtime, Stanza, spaCy, NLTK, the BERT libraries and 50+ other packages. Language models (Stanza, spaCy, BERT) download the first time a tool needs them
-- **150+ TIPS files:** extensive documentation accessible from every GUI
-- **Sample data included:** start testing immediately on first launch
-
-## Resources
-
-- [Installation of the NLP Suite](Installation-of-the-NLP-Suite)
-- [Supported Systems & Languages](Supported-Systems-Languages)
-- [NLP Suite Architecture](NLP-Suite-Architecture)
-- [Troubleshooting](Troubleshooting)
-- [Release History](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/CHANGELOG.md)
-- [The History](A-Brief-History-of-the-NLP-Suite)
-- [Report an issue](https://github.com/NLP-Suite/NLP-Suite/issues)
-
-## Development
-
-Created by Roberto Franzosi at Emory University. Licensed under the GNU General Public License.
-
-See the [About](About) page for citation information and the [NLP Suite Team](The-NLP-Suite-Team) page for contributors.
+The NLP Suite is developed by Roberto Franzosi and [a team](The-NLP-Suite-Team) at Emory University, under the GNU General Public License ([how to cite it](How-to-Cite-the-NLP-Suite)).

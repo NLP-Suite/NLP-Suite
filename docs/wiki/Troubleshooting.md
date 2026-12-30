@@ -1,6 +1,6 @@
 ### NLP Suite  ![GitHub release (latest by date)](https://img.shields.io/github/v/release/NLP-Suite/NLP-Suite?color=Green&label=Latest%20Version)  
 
-## Standalone Application (PyInstaller build)
+## The downloaded NLP Suite
 
 ### Windows
 
@@ -27,12 +27,13 @@
 | Problem | Solution |
 |---------|----------|
 | **First run: "No config file found"** | Normal: the app creates default config files automatically on first launch. If it fails, check that your Documents folder exists and is writable. |
-| **Stanza model download fails** | Stanza downloads language models on first use (~525 MB for English). Check your internet connection. If behind a proxy, set the `HTTPS_PROXY` environment variable. |
+| **Stanza model download fails** | Stanza downloads its language models on first use (several hundred MB to 1 GB for English). Check your internet connection. If behind a proxy, set the `HTTPS_PROXY` environment variable. |
 | **spaCy model download fails** | Same as Stanza: requires internet on first use (~50 MB for the English model). Run the NLP Suite once with a working connection to download the models. |
 | **BERT model download is slow** | BERT models (up to ~3 GB total) are downloaded from Hugging Face on first use of each BERT feature. This is normal and only happens once per model. From 1.6.60 a window names the model, gives its size and the MB downloaded so far, and closes by itself; once a model is downloaded, its tools run without the internet. Check your internet connection if the download stalls. |
 | **Charts/visualizations don't open** | Check that your default browser is set. Plotly charts open as html files in your browser. PNG charts open in your default image viewer. |
-| **"No module named X" error** | This should not happen with the standalone build. If it does, [report the issue](https://github.com/NLP-Suite/NLP-Suite/issues) with the full error message. |
-| **Output files are empty** | Check that your input files are valid (utf-8 encoded txt or csv). Check the output folder: files may have been written to a subdirectory. |
+| **"No module named X" error** | This should not happen in the downloaded NLP Suite. If it does, [report the issue](https://github.com/NLP-Suite/NLP-Suite/issues) with the full error message. |
+| **Output files are empty** | Check that your input files are valid (utf-8 encoded txt or csv: see [Text encoding](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/TIPS/TIPS_NLP_Text%20encoding%20%28utf-8%29.pdf)). Check the output folder: files may have been written to a subdirectory. |
+| **Strange characters (â€œ) in a csv file opened in Excel** | Excel on Windows misreads utf-8: import the file instead (see [Text encoding](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/TIPS/TIPS_NLP_Text%20encoding%20%28utf-8%29.pdf)). |
 
 ### Updating
 
@@ -44,9 +45,9 @@
 
 ---
 
-## Running from Source (developer setup)
+## Running from source
 
-If you are running the NLP Suite from source code rather than the standalone build:
+If you run the NLP Suite from the source code rather than the download (see [Running from source](https://github.com/NLP-Suite/NLP-Suite/blob/current-stable/TIPS/TIPS_NLP_Running%20from%20source.pdf)):
 
 ### Verify your environment
 
@@ -66,7 +67,7 @@ python -c "import plotly; print(plotly.__version__)"
 |---------|----------|
 | **ModuleNotFoundError** | From the repository folder, in your `NLP` environment: `pip install -r requirements.txt`. |
 | **NLTK resource not found** | Run `python -c "import nltk; nltk.download('wordnet'); nltk.download('punkt'); nltk.download('averaged_perceptron_tagger')"` |
-| **Tkinter not found** | On Linux: `sudo apt install python3-tk`. On macOS with Homebrew Python: `brew install python-tk`. Anaconda includes tkinter by default. |
+| **Tkinter not found** | On Linux: `sudo apt install python3-tk`. On macOS with Homebrew Python: `brew install python-tk`. |
 | **Stanford CoreNLP connection refused** | CoreNLP requires Java (from source: install a Java 17 runtime, e.g. [Temurin](https://adoptium.net); the standalone build bundles one). Consider using **Stanza** instead (pure Python, no Java). |
 
 ---
@@ -77,5 +78,5 @@ If your problem is not listed above:
 
 1. Note the **exact error message** (copy-paste from the terminal/command line)
 2. Note your **platform** (Windows 10/11, macOS version, Intel/Apple Silicon)
-3. Note whether you are using the **standalone build** or **running from source**
+3. Note whether you are using the **downloaded NLP Suite** or **running from source**
 4. [Open an issue](https://github.com/NLP-Suite/NLP-Suite/issues) with this information

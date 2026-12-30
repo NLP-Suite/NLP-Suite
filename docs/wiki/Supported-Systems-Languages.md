@@ -17,7 +17,7 @@ The NLP Suite supports **60+ languages** through integration with multiple NLP p
 |---------|-----------|----------|
 | **Stanza** | 60+ languages | Tokenization, POS tagging, NER, lemmatization, dependency parsing, sentiment analysis |
 | **spaCy** | 20+ languages | Tokenization, POS tagging, NER, lemmatization |
-| **BERT** | English + Multilingual | Sentiment analysis (English and multilingual models) |
+| **BERT** and other transformer models | English; some multilingual | Sentiment (English and multilingual models), NER, coreference, word embeddings and word senses, topic modeling (BERTopic) |
 
 ### English-only features
 
