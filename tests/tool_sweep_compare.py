@@ -237,6 +237,11 @@ def compare_file(recipe, rel, path_a, path_b, roots_a, roots_b):  # noqa: PLR091
     return "unchecked", ""
 
 
+def is_error_report(rel):
+    """The csv in which CoreNLP's tools list the documents they stopped at."""
+    return rel.endswith("_file_ERRORS.csv")
+
+
 def compare_sweeps(base_dir, cand_dir):
     """Every recipe both sweeps ran: [(recipe, problems, file_results)].
 
@@ -276,7 +281,12 @@ def compare_sweeps(base_dir, cand_dir):
         files_a = [f for f in files_a if f not in unstable_a]
         files_b = [f for f in files_b if f not in unstable_b]
         lost = [f for f in files_a if f not in files_b and not removed_on_purpose(recipe, f)]
-        if lost:
+        # the baseline stopped at documents and wrote an error report, the candidate did not and wrote other files: what
+        # only the failing run wrote is listed for review, not lost
+        repaired = any(is_error_report(f) for f in lost) and not any(is_error_report(f) for f in files_b)
+        if lost and repaired and set(files_b) - set(files_a):
+            file_results.append(("(files of the baseline's failed run)", "gone", ", ".join(lost)))
+        elif lost:
             problems.append(f"{len(lost)} file(s) missing: {', '.join(lost[:5])}")
         slower = timing(a, b)
         if slower:

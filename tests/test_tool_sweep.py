@@ -119,6 +119,24 @@ def test_compare_flags_lost_status_and_lost_files_only(tmp_path):
     assert regressions == 2 and "REGRESSION  a" in text and "REGRESSION  b" in text
 
 
+def test_the_error_report_of_a_baseline_that_failed_is_not_lost(tmp_path):
+    # CoreNLP 4.6.1 stopped 1.6.63 at every document; 1.6.64, which works, was "missing" its error report (30 Dec 2026)
+    ran = [{"recipe": "a", "status": "ok"}]
+    failing = {"a/x/NLP_CoreNLP_file_ERRORS.csv": "k\n1\n", "a/x/NLP_CoreNLP_speed_assessment.csv": "k\n1\n"}
+    base = _sweep(tmp_path, "base", ran, failing)
+    fixed = _sweep(tmp_path, "fixed", ran, {"a/NLP_CoreNLP_nn_CoNLL.csv": "k\n1\n"})
+    [(_, problems, files)] = tc.compare_sweeps(base, fixed)
+    assert problems == []
+    assert any(verdict == "gone" and "speed_assessment" in detail for _, verdict, detail in files)  # still listed
+    # nothing written in place of them: a loss
+    [(_, problems, _)] = tc.compare_sweeps(base, _sweep(tmp_path, "empty", ran, {}))
+    assert problems
+    # still failing, and a file fewer: a loss
+    worse = _sweep(tmp_path, "worse", ran, {"a/x/NLP_CoreNLP_file_ERRORS.csv": "k\n1\n"})
+    [(_, problems, _)] = tc.compare_sweeps(base, worse)
+    assert problems
+
+
 def test_files_removed_on_purpose_are_not_lost(tmp_path):
     rec = [{"recipe": "semantic_WSI_BERT", "status": "ok"}]
     base = _sweep(
