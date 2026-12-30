@@ -41,7 +41,7 @@ from Stanza_functions_util import (
 # https://stackoverflow.com/questions/18902608/generating-the-plural-form-of-a-noun/19018986#comment27903114_18902608
 
 
-def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True, title=None):
+def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True, *, title=None):
     """title: the name the split files begin with, when the document's own is too long (keyword_names)."""
     title_keyword = name_safe(keyword)
     title = title or os.path.split(inputFilename)[1].partition(".")[0]

@@ -15,10 +15,8 @@ import file_splitter_ByLength_util as names
 @pytest.fixture
 def conll(monkeypatch):
     fake = types.ModuleType("Stanza_functions_util")
-    for name in ("sentence_split_stanza_text", "lemmatize_stanza_word"):
-        setattr(fake, name, lambda text: text)
-    fake.stanzaPipeLine = lambda text: text
-    fake.tokenize_stanza_text = lambda text: text.split()
+    for name, stand_in in (("stanzaPipeLine", lambda text: text), ("tokenize_stanza_text", lambda text: text.split())):
+        setattr(fake, name, stand_in)
     monkeypatch.setitem(sys.modules, "Stanza_functions_util", fake)
     monkeypatch.delitem(sys.modules, "file_splitter_ByKeyword_conll_util", raising=False)
     import file_splitter_ByKeyword_conll_util

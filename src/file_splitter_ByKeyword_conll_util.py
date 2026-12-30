@@ -23,8 +23,8 @@ import itertools
 import os
 
 import CoNLL_util
-import IO_csv_util
 from file_splitter_ByLength_util import name_safe
+import IO_csv_util
 from Stanza_functions_util import stanzaPipeLine, tokenize_stanza_text
 
 
@@ -36,7 +36,7 @@ def has_keyword(sentence, keyword, lemmatize):
         return word == row["Form"].lower() or (lemmatize and word == row["Lemma"].lower())
 
     return bool(keyword) and any(
-        all(same(row, word) for row, word in zip(sentence[i:], keyword))
+        all(same(row, word) for row, word in zip(sentence[i:], keyword, strict=False))
         for i in range(len(sentence) - len(keyword) + 1)
     )
 

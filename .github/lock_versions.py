@@ -69,6 +69,6 @@ if __name__ == "__main__":
         wrong = differences(installed(), lock)
         if wrong:
             sys.exit("::error::Not the versions of requirements-lock.txt:\n" + "\n".join(wrong))
-        print(f"{len(installed())} libraries, all at the versions of requirements-lock.txt")
+        sys.stdout.write(f"{len(installed())} libraries, all at the versions of requirements-lock.txt\n")
     else:
         sys.exit(__doc__)
