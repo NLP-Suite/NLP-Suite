@@ -17,7 +17,7 @@ answers No unless the question's default is Yes); every question is recorded eit
 their own; in a `set` value '{csv}' becomes its path ('{input}' the I/O input file, '{articles}' the
 input folder, '{lib}' the bundle's lib/).
 `own_input` gives the recipe its own copy of the input folder, for tools that write into it (the file
-splitter, cleaners, sample corpus); files they add there are moved to the recipe's _written_in_input/.
+splitter, cleaners, sample corpus), or of the one file when `input` is a file; files they add there are moved to the recipe's _written_in_input/.
 `set` also takes module-level lists and strings (ngrams_options_list = [...]), which have no .set().
 `tab` selects that tab of Data visualization before RUN, or from 1.6.58 the tab's kind of chart (its TAB_KINDS).
 `known` notes a failure the baseline already has, so it is not mistaken for news.
@@ -853,6 +853,20 @@ add(
         "file_splitter_main",
         own_input=True,
         set=dict(docLength_var=1, split_docLength_var="2000"),
+    ),
+    R(
+        "file_splitter_by_keyword",
+        "file_splitter_main",
+        own_input=True,
+        set=dict(keyword_var=1, keyword_value_var="book", lemmatize_var=1),
+    ),
+    R(
+        "file_splitter_by_keyword_CoNLL",
+        "file_splitter_main",
+        input=CONLL_STANZA,
+        own_input=True,
+        set=dict(keyword_var=1, keyword_value_var="book", lemmatize_var=1),
+        known="1.6.63 and earlier: looks for its folder at the root of the disk",
     ),
     R(
         "file_splitter_BME_sentences",

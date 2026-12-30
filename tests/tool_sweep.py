@@ -377,7 +377,13 @@ def run_one(name, bundle, sweep, external_config=None):
             emit()
             return
     before = set()
-    if r.own_input and input_dir:
+    if r.own_input and input_file:  # one file: the tool writes in the file's folder
+        input_dir = os.path.join(sweep, "_inputs", "_own", name)
+        shutil.rmtree(input_dir, ignore_errors=True)
+        os.makedirs(input_dir)
+        input_file = shutil.copy(input_file, input_dir)
+        before = {input_file}
+    elif r.own_input and input_dir:
         own = os.path.join(sweep, "_inputs", "_own", name, os.path.basename(input_dir))
         shutil.rmtree(os.path.dirname(own), ignore_errors=True)
         shutil.copytree(input_dir, own)

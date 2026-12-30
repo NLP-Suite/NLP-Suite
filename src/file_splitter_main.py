@@ -186,33 +186,15 @@ def run():
                 )
             # split keyword --------------------------------------------------------------------------------------
             elif splitByKeyword:
-                # The following reserved characters for Windows filenames and directory names:
-                # < (less than)
-                # > (greater than)
-                # : (colon)
-                # " (double quote)
-                # / (forward slash)
-                # \ (backslash)
-                # | (vertical bar or pipe)
-                # ? (question mark)
-                # * (asterisk)
-                # if '<' or '>' or ':' or '"' or '/' or '\\' or '|' or '?' or '*' in keyword_value_var:
-                # Strip the keyword_value_var of any character that would leaad to an illegal folder name
-                title_var = keyword_value_var
-                for letter in title_var:
-                    if (
-                        letter == "<"
-                        or letter == ">"
-                        or letter == ":"
-                        or letter == '"'
-                        or letter == "/"
-                        or letter == "\\"
-                        or letter == "|"
-                        or letter == "?"
-                        or letter == "*"
-                    ):
-                        title_var = title_var.replace(letter, "")
-                specialOutputPath = inputDir + os.sep + "split_files_" + title_var + "_" + title
+                import file_splitter_ByLength_util
+
+                try:
+                    specialOutputPath, short_title = file_splitter_ByLength_util.keyword_names(
+                        inputDir, file, keyword_value_var
+                    )
+                except file_splitter_ByLength_util.PathTooLongError as e:
+                    mb.showerror(title="Path too long", message=str(e))
+                    return
                 # no matter what the input of outputfile is, it will always generate a subfile that includes all output
                 if not os.path.exists(specialOutputPath):
                     os.mkdir(specialOutputPath)
@@ -220,13 +202,18 @@ def run():
                     import file_splitter_ByKeyword_txt_util
 
                     file_splitter_ByKeyword_txt_util.run(
-                        file, specialOutputPath, keyword_value_var, first_occurrence_var, lemmatize_var
+                        file,
+                        specialOutputPath,
+                        keyword_value_var,
+                        first_occurrence_var,
+                        lemmatize_var,
+                        title=short_title,
                     )
                 elif file[-4:] == ".csv":
                     import file_splitter_ByKeyword_conll_util
 
                     file_splitter_ByKeyword_conll_util.run(
-                        file, specialOutputPath, keyword_value_var, first_occurrence_var, generateForm=False
+                        file, specialOutputPath, keyword_value_var, first_occurrence_var, lemmatize_var
                     )
 
             elif splitByString:  # created for MLK comments

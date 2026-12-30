@@ -25,6 +25,7 @@ import os
 from nltk.corpus import wordnet  # lemmatization
 
 import csv_words_util
+from file_splitter_ByLength_util import name_safe
 from Stanza_functions_util import (
     lemmatize_stanza_word,
     sentence_split_stanza_text,
@@ -40,21 +41,10 @@ from Stanza_functions_util import (
 # https://stackoverflow.com/questions/18902608/generating-the-plural-form-of-a-noun/19018986#comment27903114_18902608
 
 
-def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True):
-    title_keyword = keyword
-    for letter in keyword:
-        if (
-            letter == "<"
-            or letter == ">"
-            or letter == ":"
-            or letter == '"'
-            or letter == "/"
-            or letter == "\\"
-            or letter == "|"
-            or letter == "?"
-            or letter == "*"
-        ):
-            title_keyword = keyword.replace(letter, "")
+def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True, title=None):
+    """title: the name the split files begin with, when the document's own is too long (keyword_names)."""
+    title_keyword = name_safe(keyword)
+    title = title or os.path.split(inputFilename)[1].partition(".")[0]
     # kwtokens = word_tokenize(keyword.lower())
     # kwtokens = tokenize_stanza_text(stanzaPipeLine(keyword.lower()))
     kwtokens = tokenize_stanza_text(stanzaPipeLine(keyword))
@@ -84,7 +74,7 @@ def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True
             kwlist.append(list(dict.fromkeys(forms)))  # reduce repetitions
         else:  # mlconjug can't conjugate punctuation(if that's a part of the keyword)
             kwlist.append([token])
-    csvtitle = outputPath + "/" + os.path.split(inputFilename)[1].split(".")[0] + "_" + title_keyword + ".csv"
+    csvtitle = outputPath + "/" + title + "_" + title_keyword + ".csv"
     csvExist = os.path.exists(csvtitle)
     with open(csvtitle, "a", newline="", encoding="utf-8", errors="ignore") as csvFile:
         writer = csv.writer(csvFile)
@@ -107,12 +97,10 @@ def run(inputFilename, outputPath, keyword, first_occurrence, lemmatization=True
             if len(df) == 0:
                 docIndex = 1
             else:
-                docIndex = df.iloc[-1][0] + 1
+                docIndex = df.iloc[-1, 0] + 1
         first_occurrence_index = 0
         frequency = 0
         contents = []
-        head, docname = os.path.split(inputFilename)
-        title = docname.partition(".")[0]
         f = open(inputFilename, encoding="utf-8", errors="ignore")
         docText = f.read()
         f.close()

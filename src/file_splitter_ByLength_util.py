@@ -36,14 +36,15 @@ class PathTooLongError(OSError):
     """No name short enough for Windows fits in the folder the split files go to."""
 
 
-def split_names(parent, prefix, title, windows=os.name == "nt"):
+def split_names(parent, prefix, title, windows=os.name == "nt", longest="_99999.txt"):
     """(folder, title) for a document's split files: <parent>/<prefix><title>/<title>_1.txt. The title is there twice,
     so on Windows, which refuses a folder over 247 characters and a file over 259 (long paths are off by default), a
-    long one is cut and given a few characters computed from the whole title, which keep two documents apart."""
+    long one is cut and given a few characters computed from the whole title, which keep two documents apart.
+    longest: what the longest file written adds to the title (with any folder of its own)."""
 
     def fits(name):
         folder = os.path.abspath(os.path.join(parent, prefix + name))
-        return len(folder) <= 247 and len(os.path.join(folder, name + "_99999.txt")) <= 259
+        return len(folder) <= 247 and len(os.path.join(folder, name + longest)) <= 259
 
     if not windows or fits(title):
         return os.path.join(parent, prefix + title), title
@@ -55,6 +56,26 @@ def split_names(parent, prefix, title, windows=os.name == "nt"):
     raise PathTooLongError(
         "The split files cannot be written: Windows allows 260 characters in a file's path, and this folder's path "
         "is too long:\n\n" + str(parent) + "\n\nMove the documents to a folder with a shorter path and run again."
+    )
+
+
+def name_safe(text):
+    """text without the characters Windows refuses in the name of a file or folder."""
+    return "".join(c for c in text if c not in '<>:"/\\|?*')
+
+
+def keyword_names(inputDir, file, keyword, windows=os.name == "nt"):
+    """(folder, title) for a document split by keyword: in the input folder or, when a single file is the input, beside
+    the file (with no input folder the path began at the root of the disk)."""
+    word = name_safe(keyword)
+    # the files written: subfile_1/<title>_1.txt (first occurrence only), <title>_<number>.txt, <title>_<keyword>.csv
+    longest = max("_99999.txt", "/subfile_1_1.txt", "_" + word + ".csv", key=len)
+    return split_names(
+        inputDir or os.path.dirname(file),
+        "split_files_" + word + "_",
+        os.path.basename(file).partition(".")[0],
+        windows=windows,
+        longest=longest,
     )
 
 
